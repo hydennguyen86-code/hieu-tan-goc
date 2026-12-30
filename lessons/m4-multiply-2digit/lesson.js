@@ -405,7 +405,7 @@
             figure: { svg: picColP2, alt: q('Tích riêng thứ hai 72 viết lùi sang trái một cột nghĩa là 72 chục.', 'Second partial product 72 shifted left means 72 tens.') } },
           { id: 'm4x2-r2',
             front: q('Mô hình diện tích giúp tính 25 × 12 bằng cách cộng mấy tích nhỏ?', 'How many smaller products does the area model add for 25 × 12?'),
-            back: q('Bốn tích nhỏ: 20 × 10 = 200, 5 × 10 = 50, 20 × 2 = 40 và 5 × 2 = 10; cộng lại bằng 300.', 'Four parts: 20 × 10 = 200, 5 × 10 = 50, 20 × 2 = 40, and 5 × 2 = 10, totaling 300.') },
+            back: q('Bốn tích nhỏ: 20 × 10 = 200, 5 × 10 = 50, 20 × 2 = 40 và 5 × 2 = 10; cộng lại bằng 300.', 'Four parts: 20 × 10 = 200, 5 × 10 = 50, 20 × 2 = 40, and 5 × 2 = 10, totalling 300.') },
           { id: 'm4x2-r3',
             front: q('Nếu viết nhầm 36 × 23 = 36 × 2 + 36 × 3 thì sai ở đâu?', 'What is wrong with writing 36 × 23 = 36 × 2 + 36 × 3?'),
             back: q('Chữ số 2 trong 23 là 2 chục (20) chứ không phải 2 đơn vị. Đúng phải là 36 × 20 + 36 × 3.', 'The 2 in 23 stands for 2 tens (20), not 2 ones. It must be 36 × 20 + 36 × 3.') },

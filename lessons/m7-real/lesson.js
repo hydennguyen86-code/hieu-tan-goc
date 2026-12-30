@@ -474,9 +474,9 @@
           { type: 'chain', title: { vi: 'Số thực lấp đầy trục số', en: 'The reals fill the line' }, items: [
             { svg: picSets, alt: { vi: 'Bốn hình lồng nhau: ℕ trong ℤ trong ℚ trong ℝ, cùng hình 𝕀 nằm trong ℝ nhưng rời ℚ.', en: 'Four nested shapes: N inside Z inside Q inside R, plus the shape I inside R but separate from Q.' },
               text: { vi: 'ℚ và 𝕀 rời nhau; gộp lại thành tập số thực ℝ.', en: 'Q and I are disjoint; together they make the real set R.' } },
-            { svg: picLineFull, alt: { vi: 'Trục số từ −2 đến 4 với các điểm −√3, 0,(3), √2 và π đặt đúng vị trí.', en: 'A number line from -2 to 4 with the points -√3, 0.(3), √2 and pi placed exactly.' },
+            { svg: picLineFull, alt: { vi: 'Trục số từ −2 đến 4 với các điểm −√3, 0,(3), √2 và π đặt đúng vị trí.', en: 'A number line from −2 to 4 with the points -√3, 0.(3), √2 and pi placed exactly.' },
               text: { vi: 'Mỗi số thực là một điểm, mỗi điểm là một số thực: trục không còn chỗ trống.', en: 'Each real is a point and each point is a real: the line has no gaps left.' } },
-            { svg: picAbs, alt: { vi: 'Trục số từ −3 đến 3, đoạn cam từ điểm −2,5 đến gốc 0 và điểm 2,5 đối diện.', en: 'A line from -3 to 3 with an orange band from -2.5 to the origin and the opposite point 2.5.' },
+            { svg: picAbs, alt: { vi: 'Trục số từ −3 đến 3, đoạn cam từ điểm −2,5 đến gốc 0 và điểm 2,5 đối diện.', en: 'A line from −3 to 3 with an orange band from −2.5 to the origin and the opposite point 2.5.' },
               text: { vi: '|a| là khoảng cách tới 0 nên |a| không bao giờ âm.', en: '|a| is a distance to 0, so |a| is never negative.' } }
           ] },
           { type: 'callout', kind: 'myth', text: {

@@ -376,7 +376,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"34\" y=\"36\" width=\"332\" height=\"62\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"76\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">6 000 : 3 = 2 000</text><rect x=\"34\" y=\"120\" width=\"332\" height=\"62\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">60 000 : 3 = ?</text></svg>",
    "alt": {
     "vi": "So sánh 6 000 : 3 = 2 000 với 60 000 : 3 = ?",
-    "en": "Comparing 6 000 : 3 = 2 000 with 60 000 : 3 = ?"
+    "en": "Comparing 6 000 ÷ 3 = 2 000 with 60 000 ÷ 3 = ?"
    }
   },
   "p-why": {
@@ -501,12 +501,12 @@
      {
       "text": {
        "vi": "40 000 × 2",
-       "en": "40 000 x 2"
+       "en": "40 000 × 2"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"36\" width=\"176\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">40 000 × 2</text></svg>",
       "alt": {
        "vi": "Thẻ nhẩm 40 000 × 2",
-       "en": "Card 40 000 x 2"
+       "en": "Card 40 000 × 2"
       },
       "bucket": "b2",
       "feedback": {
@@ -522,7 +522,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"36\" width=\"176\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">16 000 : 2</text></svg>",
       "alt": {
        "vi": "Thẻ nhẩm 16 000 : 2",
-       "en": "Card 16 000 : 2"
+       "en": "Card 16 000 ÷ 2"
       },
       "bucket": "b1",
       "feedback": {
@@ -573,18 +573,18 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">12 000 : 4</text></svg>",
       "alt": {
        "vi": "Thẻ tiền 12 000 : 4",
-       "en": "Money card 12 000 : 4"
+       "en": "Money card 12 000 ÷ 4"
       }
      },
      {
       "text": {
        "vi": "2 000 × 4",
-       "en": "2 000 x 4"
+       "en": "2 000 × 4"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 000 × 4</text></svg>",
       "alt": {
        "vi": "Thẻ tiền 2 000 × 4",
-       "en": "Money card 2 000 x 4"
+       "en": "Money card 2 000 × 4"
       }
      },
      {
@@ -595,18 +595,18 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">60 000 : 3</text></svg>",
       "alt": {
        "vi": "Thẻ tiền 60 000 : 3",
-       "en": "Money card 60 000 : 3"
+       "en": "Money card 60 000 ÷ 3"
       }
      },
      {
       "text": {
        "vi": "20 000 × 2",
-       "en": "20 000 x 2"
+       "en": "20 000 × 2"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">20 000 × 2</text></svg>",
       "alt": {
        "vi": "Thẻ tiền 20 000 × 2",
-       "en": "Money card 20 000 x 2"
+       "en": "Money card 20 000 × 2"
       }
      }
     ],
@@ -623,7 +623,7 @@
   "kind": "find-error",
   "prompt": {
    "vi": "Lan tính nhẩm 5 000 × 2 = 1 000. Con chỉ ra chỗ sai và tính lại giúp Lan.",
-   "en": "Lan computes 5 000 x 2 = 1 000 in her head. Show her mistake and help her fix it."
+   "en": "Lan computes 5 000 × 2 = 1 000 in her head. Show her mistake and help her fix it."
   },
   "points": [
    {
@@ -647,7 +647,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"52\" width=\"320\" height=\"114\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"176\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">5 000 × 2 = 1 000 ?</text><circle cx=\"364\" cy=\"62\" r=\"22\" fill=\"#ea580c\"/><text x=\"364\" y=\"70\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Bài tính sai của Lan 5 000 × 2 = 1 000 ?",
-    "en": "Lan wrong maths 5 000 x 2 = 1 000 ?"
+    "en": "Lan wrong maths 5 000 × 2 = 1 000 ?"
    }
   }
  }

@@ -367,7 +367,7 @@
           [{"vi":"60 J","en":"60 J","loi":{"vi":"Số này mới tính hơi ấm. Con nghĩ xem máy còn làm gì nữa để tay mau khô.","en":"This counts only the warmth. What else does the dryer do to help hands dry?"}},
             {"vi":"100 J","en":"100 J","loi":{"vi":"Số này là tất cả điện năng cấp vào. Con nghĩ xem tiếng ù của máy có giúp tay khô không.","en":"This is all the energy supplied. Does the humming noise help dry hands?"}},
             {"vi":"10 J","en":"10 J","loi":{"vi":"Đó là phần năng lượng âm thanh hao phí, không phải tổng năng lượng có ích của máy.","en":"That is the wasted sound energy, not the machine's total useful energy."}}],
-          {"vi":"Năng lượng có ích của máy sấy tay gồm nhiệt làm ấm (60 J) và luồng gió thổi (30 J), tổng là 60 + 30 = 90 J.","en":"Useful energy includes useful heat (60 J) and useful airflow (30 J), totaling 60 + 30 = 90 J."},
+          {"vi":"Năng lượng có ích của máy sấy tay gồm nhiệt làm ấm (60 J) và luồng gió thổi (30 J), tổng là 60 + 30 = 90 J.","en":"Useful energy includes useful heat (60 J) and useful airflow (30 J), totalling 60 + 30 = 90 J."},
           {"loai":"cot","donVi":{"vi":"J","en":"J"},"vach":10,"cot":[{"so":60,"nhan":{"vi":"Nhiệt","en":"Heat"}},{"so":30,"nhan":{"vi":"Gió","en":"Moving air"}},{"so":10,"nhan":{"vi":"Âm thanh","en":"Sound"}}],"alt":{"vi":"Biểu đồ cột, đơn vị J: nhiệt 60, gió 30, âm thanh 10.","en":"Bar chart in J: heat 60, moving air 30, sound 10."}}),
         q("p6-es-renew-tt1", "p6-energy-saving", 3,
           {"vi":"Bảng dưới đây ghi bốn nguồn năng lượng được dùng để phát điện ở các địa phương. Nguồn nào là năng lượng không tái tạo?","en":"The table lists four energy sources used to generate electricity in different regions. Which source is non-renewable?"},

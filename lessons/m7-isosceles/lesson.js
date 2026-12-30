@@ -604,7 +604,7 @@
   ],
   "model": {
    "vi": "Nam sai vì chưa rõ 50° là góc ở đáy hay ở đỉnh. Nếu 50° là góc đáy thì góc kia là 50° và 80°. Nếu 50° là góc đỉnh thì hai góc đáy đều bằng (180° − 50°) : 2 = 65°.",
-   "en": "Nam is wrong because 50° could be at the base or apex. At the base, the other angles are 50° and 80°. At the apex, each base angle is (180° - 50°) : 2 = 65°."
+   "en": "Nam is wrong because 50° could be at the base or apex. At the base, the other angles are 50° and 80°. At the apex, each base angle is (180° − 50°) ÷ 2 = 65°."
   },
   "explain": {
    "vi": "Với góc nhọn trong tam giác cân, luôn xét đủ hai trường hợp: góc đó nằm ở đáy hoặc nằm ở đỉnh cân.",

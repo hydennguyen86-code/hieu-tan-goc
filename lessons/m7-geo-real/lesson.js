@@ -345,7 +345,7 @@
               o('24 m', '24 m', 'Đúng! Vì ∠B = 90° và ∠C = 45° nên ∠A = 45° = ∠C. Tam giác ABC cân tại B nên AB = BC = 24 m.', 'Right! With ∠B = 90° and ∠C = 45°, ∠A = 45° = ∠C. Triangle ABC is isosceles at B, so AB = BC = 24 m.', true),
               o('12 m, vì 45° là nửa góc vuông', '12 m, because 45° is half of 90°', 'Góc chia đôi không làm cạnh chia đôi. Con tính góc A để xem ΔABC thuộc dạng tam giác đặc biệt nào nhé.', 'Halving the angle does not halve the side. Find angle A to see what special triangle ABC is.'),
               o('Không tính được nếu không ra cồn cát đo', 'Cannot be found without going to the sandbar', 'Ta tính được ∠A = 45° = ∠C nên ΔABC cân tại B; biết BC trên bờ là suy ra ngay AB.', 'We find ∠A = 45° = ∠C so ΔABC is isosceles at B; knowing BC on shore gives AB straight away.')
-            ], 'Trong tam giác ABC vuông tại B, ta có ∠A = 180° − 90° − 45° = 45° = ∠C. Vậy ΔABC cân tại B, suy ra AB = BC = 24 m.', 'In right triangle ABC at B, ∠A = 180° - 90° - 45° = 45° = ∠C. Thus ΔABC is isosceles at B, so AB = BC = 24 m.',
+            ], 'Trong tam giác ABC vuông tại B, ta có ∠A = 180° − 90° − 45° = 45° = ∠C. Vậy ΔABC cân tại B, suy ra AB = BC = 24 m.', 'In right triangle ABC at B, ∠A = 180° − 90° − 45° = 45° = ∠C. Thus ΔABC is isosceles at B, so AB = BC = 24 m.',
             fig(figSandbar, 'Tam giác vuông ABC tại B với B, C nằm trên bờ, A trên cồn cát, BC = 24 m, góc ACB bằng 45°, AB ghi dấu hỏi.', 'Right triangle ABC at B with B and C on the bank, A on a sandbar, BC = 24 m, angle ACB = 45°, and AB marked with a question mark.'))
         ]
       },

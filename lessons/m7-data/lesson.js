@@ -474,10 +474,10 @@
             commonErrors: [
               { value: 30, feedback: q('30 là tỉ lệ phần trăm. Lấy 300 · 30 : 100.', '30 is the percentage. Work out 300 · 30 : 100.') },
               { value: 210, feedback: q('210 là phần 70% còn lại, tức những bạn không thích bơi.', '210 is the other 70%, the students who do not like swimming.') },
-              { value: 10, feedback: q('Con lấy 300 : 30. Phải nhân: 300 · 30 : 100 = 90.', 'You did 300 : 30. Multiply instead: 300 · 30 : 100 = 90.') }
+              { value: 10, feedback: q('Con lấy 300 : 30. Phải nhân: 300 · 30 : 100 = 90.', 'You did 300 ÷ 30. Multiply instead: 300 · 30 ÷ 100 = 90.') }
             ],
             wrongFeedback: q('Số bạn ≈ tổng số · tỉ lệ = 300 · 30 : 100.', 'Count ≈ total · share = 300 · 30 : 100.'),
-            explain: q('300 · 30 : 100 = 90 bạn. Đây chỉ là con số ước lượng, không chắc chắn đúng 90.', '300 · 30 : 100 = 90 students. It is only an estimate, not exactly 90 for sure.')
+            explain: q('300 · 30 : 100 = 90 bạn. Đây chỉ là con số ước lượng, không chắc chắn đúng 90.', '300 · 30 ÷ 100 = 90 students. It is only an estimate, not exactly 90 for sure.')
           },
           {
             id: 'rain-gap', type: 'numeric', kind: 'compute',
@@ -561,8 +561,8 @@
               { value: 32.4, feedback: q('Con nhân số người (9) với 3,6. Phải nhân tỉ lệ: 45 × 3,6.', 'You multiplied the count (9) by 3.6. Multiply the share: 45 × 3.6.') },
               { value: 9, feedback: q('9 là số người. Đổi ra tỉ lệ 45% rồi nhân 3,6.', '9 is the count. Turn it into 45%, then multiply by 3.6.') }
             ],
-            wrongFeedback: q('Bước 1: 9 : 20 = 45%. Bước 2: 45 × 3,6°.', 'Step 1: 9 : 20 = 45%. Step 2: 45 × 3.6°.'),
-            explain: q('9 : 20 = 45%, rồi 45 × 3,6° = 162°.', '9 : 20 = 45%, then 45 × 3.6° = 162°.')
+            wrongFeedback: q('Bước 1: 9 : 20 = 45%. Bước 2: 45 × 3,6°.', 'Step 1: 9 ÷ 20 = 45%. Step 2: 45 × 3.6°.'),
+            explain: q('9 : 20 = 45%, rồi 45 × 3,6° = 162°.', '9 ÷ 20 = 45%, then 45 × 3.6° = 162°.')
           },
           {
             id: 'representative', type: 'mcq', kind: 'real-world',

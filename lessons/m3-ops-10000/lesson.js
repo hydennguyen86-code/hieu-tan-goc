@@ -540,14 +540,14 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"26\" y=\"32\" width=\"348\" height=\"60\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">1 250 : 4 = 312 (dư 2)</text><text class=\"en\" x=\"200\" y=\"85\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">1 250 ÷ 4 = 312 remainder 2</text></g><line x1=\"200\" y1=\"98\" x2=\"200\" y2=\"118\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"200,126 196.4,118 203.6,118\" fill=\"#ea580c\"/><rect x=\"26\" y=\"132\" width=\"348\" height=\"60\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"172\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">1 252 : 4 = ?</text></svg>",
    "alt": {
     "vi": "1 250 : 4 = 312 (dư 2) tăng thành 1 252 : 4 = ?",
-    "en": "1 250 : 4 = 312 rem 2 changing to 1 252 : 4 = ?"
+    "en": "1 250 ÷ 4 = 312 rem 2 changing to 1 252 ÷ 4 = ?"
    }
   },
   "p-zero": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"66\" y=\"32\" width=\"268\" height=\"156\" rx=\"14\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"150\" y=\"84\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">3 618</text><line x1=\"210\" y1=\"46\" x2=\"210\" y2=\"162\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"210\" y1=\"98\" x2=\"314\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"262\" y=\"84\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#16a34a\">3</text><text x=\"262\" y=\"142\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Đặt tính chia 3 618 : 3 hỏi lượt hạ chữ số 1",
-    "en": "Long division 3 618 : 3 asking bring-down 1"
+    "en": "Long division 3 618 ÷ 3 asking bring-down 1"
    }
   },
   "p-mental": {
@@ -609,7 +609,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"24\" y=\"48\" width=\"352\" height=\"74\" rx=\"14\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"95\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">312 × 4 + 2 = 1 250</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thương × Số chia + Dư</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Quotient × Divisor + Remainder</text></g></svg>",
    "alt": {
     "vi": "Thử lại phép chia 312 × 4 + 2 = 1 250",
-    "en": "Checking division 312 x 4 + 2 = 1 250"
+    "en": "Checking division 312 × 4 + 2 = 1 250"
    }
   },
   "link-place": {
@@ -626,7 +626,7 @@
   "kind": "connect",
   "prompt": {
    "vi": "Khôi tính 6 000 − 2 450 = 4 450. Dùng phép cộng để thử lại xem Khôi đúng hay sai.",
-   "en": "Khoi calculates 6 000 - 2 450 = 4 450. Use addition to check whether Khoi is right or wrong."
+   "en": "Khoi calculates 6 000 − 2 450 = 4 450. Use addition to check whether Khoi is right or wrong."
   },
   "points": [
    {
@@ -650,7 +650,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"32\" width=\"352\" height=\"64\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">6 000 − 2 450 = 4 450 ?</text><rect x=\"24\" y=\"120\" width=\"352\" height=\"64\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">4 450 + 2 450 = ?</text></svg>",
    "alt": {
     "vi": "Bài trừ 6 000 − 2 450 = 4 450 ? và khung thử lại",
-    "en": "Subtraction 6 000 - 2 450 = 4 450 ? with check box"
+    "en": "Subtraction 6 000 − 2 450 = 4 450 ? with check box"
    }
   }
  }

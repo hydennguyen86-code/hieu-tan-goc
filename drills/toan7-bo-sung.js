@@ -236,7 +236,7 @@
       o('48 dm', '48 dm', 'Số này lớn hơn cả bóng cây. Cọc thấp hơn bóng của nó, vậy con xem lại đã đặt đúng chiều cao ở trên chưa.', 'This is longer than the tree’s shadow. The pole is shorter than its own shadow, so check that you put height on top both times.'),
       // lỗi: chia 36 cho hiệu 12 − 9
       o('12 dm', '12 dm', 'Số này là 36 chia cho hiệu 12 − 9. Tỉ số so sánh bằng phép chia, không bằng phép trừ.', 'This divides 36 by the difference 12 − 9. A ratio compares by division, not subtraction.')],
-    'Bóng cây dài gấp 36 : 12 = 3 lần bóng cọc nên cây cũng cao gấp 3 lần cọc: 9 · 3 = 27 (dm).', 'The tree’s shadow is 36 : 12 = 3 times the pole’s, so the tree is 3 times as high: 9 · 3 = 27 (dm).', FIG.shadow),
+    'Bóng cây dài gấp 36 : 12 = 3 lần bóng cọc nên cây cũng cao gấp 3 lần cọc: 9 · 3 = 27 (dm).', 'The tree’s shadow is 36 ÷ 12 = 3 times the pole’s, so the tree is 3 times as high: 9 · 3 = 27 (dm).', FIG.shadow),
 
     q('prop-share-de1', 'compute', PR, 0, 'Xếp 84 quả trứng vào khay A và khay B theo tỉ lệ 5 : 7. Mỗi phần có bao nhiêu quả trứng?', '84 eggs are put into tray A and tray B in the ratio 5 : 7. How many eggs are in one part?', [
       o('7 quả', '7 eggs', 'Đúng rồi. Có 12 phần bằng nhau, lấy 84 : 12.', 'Right. There are 12 equal parts, so work out 84 : 12.'),
@@ -246,12 +246,12 @@
       o('12 quả', '12 eggs', 'Số này là 84 chia cho số ô của riêng khay B. Con phải chia cho tổng số ô của cả hai khay.', 'This divides 84 by the cells of tray B only. Divide by the cells of both trays together.'),
       // lỗi: lấy luôn số trứng của khay A
       o('35 quả', '35 eggs', 'Đây là số trứng của cả khay A. Câu hỏi chỉ hỏi một ô.', 'This is the whole of tray A. The question asks about one cell only.')],
-    'Có 5 + 7 = 12 phần nên mỗi phần có 84 : 12 = 7 quả. Khay A có 35 quả, khay B có 49 quả.', 'There are 5 + 7 = 12 parts, so one part is 84 : 12 = 7 eggs. Tray A holds 35 and tray B holds 49.', FIG.eggs),
+    'Có 5 + 7 = 12 phần nên mỗi phần có 84 : 12 = 7 quả. Khay A có 35 quả, khay B có 49 quả.', 'There are 5 + 7 = 12 parts, so one part is 84 ÷ 12 = 7 eggs. Tray A holds 35 and tray B holds 49.', FIG.eggs),
 
     q('prop-share-de2', 'explain', PR, 3, 'Số sách ba đội Một, Hai, Ba góp được tỉ lệ với 2; 5; 6. Biết thêm điều nào thì tính được số sách của mỗi đội?', 'The numbers of books given by Teams One, Two and Three are in the ratio 2; 5; 6. Which extra fact lets you find how many books each team gave?', [
       o('Đội Ba góp nhiều hơn đội Một 48 quyển', 'Team Three gave 48 more books than Team One', 'Đúng rồi. 48 quyển ứng với 6 − 2 = 4 phần nên tìm được một phần.', 'Right. 48 books match 6 − 2 = 4 parts, so one part can be found.'),
       // lỗi: thông tin đã có trong tỉ lệ
-      o('Đội Hai góp gấp 2,5 lần số sách của đội Một', 'Team Two gave 2.5 times as many as Team One', 'Điều này có sẵn trong tỉ lệ vì 5 : 2 = 2,5. Con cần một con số tính bằng quyển.', 'The ratio already says this, since 5 : 2 = 2.5. You need a number counted in books.'),
+      o('Đội Hai góp gấp 2,5 lần số sách của đội Một', 'Team Two gave 2.5 times as many as Team One', 'Điều này có sẵn trong tỉ lệ vì 5 : 2 = 2,5. Con cần một con số tính bằng quyển.', 'The ratio already says this, since 5 ÷ 2 = 2.5. You need a number counted in books.'),
       // lỗi: nhầm số phần với số quyển
       o('Tổng số sách của ba đội ứng với 13 phần', 'The books of the three teams make 13 parts', '13 là số phần, cộng từ 2 + 5 + 6. Chưa biết mỗi phần có bao nhiêu quyển.', '13 is the number of parts, from 2 + 5 + 6. You still do not know how many books are in a part.'),
       // lỗi: chỉ biết thứ tự
@@ -261,7 +261,7 @@
     q('pq-kind-de1', 'compute', PQ, 2, 'Nhìn bảng giá trị. Hai đại lượng x và y liên hệ với nhau theo kiểu nào?', 'Look at the table of values. How are the quantities x and y related?', [
       o('Tỉ lệ nghịch, hệ số 60', 'Inverse proportion, constant 60', 'Đúng rồi. Ở cột nào tích x · y cũng bằng nhau.', 'Right. The product x · y is the same in every column.'),
       // lỗi: chỉ tính y/x ở cột đầu
-      o('Tỉ lệ thuận, hệ số 15', 'Direct proportion, constant 15', '30 : 2 = 15 chỉ là cột đầu. Con tính y : x ở cột tiếp theo xem có còn bằng 15 không.', '30 : 2 = 15 is only the first column. Work out y : x in the next column and see if it is still 15.'),
+      o('Tỉ lệ thuận, hệ số 15', 'Direct proportion, constant 15', '30 : 2 = 15 chỉ là cột đầu. Con tính y : x ở cột tiếp theo xem có còn bằng 15 không.', '30 ÷ 2 = 15 is only the first column. Work out y ÷ x in the next column and see if it is still 15.'),
       // lỗi: dùng tổng x + y
       o('Tỉ lệ nghịch, hệ số 32', 'Inverse proportion, constant 32', '32 là tổng 2 + 30. Với tỉ lệ nghịch, con kiểm tra tích chứ không kiểm tra tổng.', '32 is the sum 2 + 30. For inverse proportion check the product, not the sum.'),
       // lỗi: không kiểm tích
@@ -296,7 +296,7 @@
       o('150 viên', '150 tiles', 'Cạnh thêm 10 cm không có nghĩa là bớt 10 viên. Con tìm đại lượng giữ nguyên, đó là diện tích hành lang.', 'A side 10 cm longer does not mean 10 fewer tiles. Look for what stays the same: the area of the corridor.'),
       // lỗi: dùng tỉ lệ thuận
       o('Khoảng 213 viên', 'About 213 tiles', 'Gạch to hơn mà lại cần nhiều viên hơn thì vô lí. Cách này dùng tỉ lệ thuận cho bài tỉ lệ nghịch.', 'Bigger tiles cannot need more tiles. This treats an inverse proportion as a direct one.')],
-    'Diện tích hành lang là 160 · 900 = 144 000 (cm²). Mỗi viên mới rộng 40 · 40 = 1 600 (cm²) nên cần 144 000 : 1 600 = 90 (viên).', 'The corridor’s area is 160 · 900 = 144 000 (cm²). Each new tile covers 40 · 40 = 1 600 (cm²), so 144 000 : 1 600 = 90 tiles are needed.', FIG.tiles),
+    'Diện tích hành lang là 160 · 900 = 144 000 (cm²). Mỗi viên mới rộng 40 · 40 = 1 600 (cm²) nên cần 144 000 : 1 600 = 90 (viên).', 'The corridor’s area is 160 · 900 = 144 000 (cm²). Each new tile covers 40 · 40 = 1 600 (cm²), so 144 000 ÷ 1 600 = 90 tiles are needed.', FIG.tiles),
 
     q('prob-value-de1', 'compute', PB, 2, 'Quay mũi tên ở mỗi vòng quay trong hình. Vòng nào cho mọi ô số cùng xác suất 1/5?', 'The arrow is spun on each spinner in the picture. On which spinner does every sector have probability 1/5?', [
       o('Vòng 3', 'Spinner 3', 'Đúng rồi. Các ô rộng như nhau và số ô khớp với mẫu số.', 'Right. The sectors are equal and their number matches the denominator.'),
@@ -420,7 +420,7 @@
       o('x + 10', 'x + 10', 'Biểu thức này lấy chiều dài cộng 3. Muốn có diện tích thì phải nhân chiều dài với chiều rộng.', 'This adds 3 to the length. To get an area, multiply length by width.')],
     'Phần thêm có diện tích 3(x + 7) = 3x + 21 (m²).', 'The new part has area 3(x + 7) = 3x + 21 (m²).', FIG.yard),
 
-    q('pdiv-mono-de1', 'compute', PD, 1, 'Tính −20x⁷ : 4x³ (với x khác 0).', 'Work out −20x⁷ : 4x³ (with x not equal to 0).', [
+    q('pdiv-mono-de1', 'compute', PD, 1, 'Tính −20x⁷ : 4x³ (với x khác 0).', 'Work out −20x⁷ ÷ 4x³ (with x not equal to 0).', [
       o('−5x⁴', '−5x⁴', 'Đúng rồi. Hệ số chia cho nhau, số mũ trừ cho nhau.', 'Right. Divide the coefficients and subtract the exponents.'),
       // lỗi: mất dấu âm
       o('5x⁴', '5x⁴', 'Số mũ đúng, nhưng con xem lại dấu. Số âm chia cho số dương thì được số gì?', 'The exponent is right, but check the sign. What do you get when a negative is divided by a positive?'),

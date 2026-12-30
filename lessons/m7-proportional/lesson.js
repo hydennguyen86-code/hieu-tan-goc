@@ -407,7 +407,7 @@
               { text: { vi: 'Tỉ lệ thuận', en: 'Directly proportional' }, feedback: { vi: 'Tỉ lệ thuận thì x gấp 2 thì y cũng gấp 2. Ở đây x từ 1 lên 2 mà y lại giảm từ 10 xuống 9.', en: 'In direct proportion, doubling x doubles y. Here x goes from 1 to 2 but y drops from 10 to 9.' } }
             ],
             explain: { vi: 'Muốn biết kiểu nào, con tính từng cột: y/x không đổi là tỉ lệ thuận, x · y không đổi là tỉ lệ nghịch. Cả hai đều đổi thì không phải cả hai.', en: 'To decide, compute each column: constant y/x means direct, constant x · y means inverse. If neither stays the same, it is neither.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Một đại lượng tăng, đại lượng kia giảm là tỉ lệ nghịch."** Sai. Với cuốn sách 11 trang, đọc x trang thì còn y = 11 − x trang. Nhưng 1 · 10 = 10 còn 2 · 9 = 18, tích không giữ nguyên.', en: '**"One goes up while the other goes down, so it is inverse proportion."** Wrong. An 11-page book: read x pages and y = 11 - x are left. But 1 · 10 = 10 and 2 · 9 = 18: the product does not stay the same.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Một đại lượng tăng, đại lượng kia giảm là tỉ lệ nghịch."** Sai. Với cuốn sách 11 trang, đọc x trang thì còn y = 11 − x trang. Nhưng 1 · 10 = 10 còn 2 · 9 = 18, tích không giữ nguyên.', en: '**"One goes up while the other goes down, so it is inverse proportion."** Wrong. An 11-page book: read x pages and y = 11 − x are left. But 1 · 10 = 10 and 2 · 9 = 18: the product does not stay the same.' } },
           { type: 'chain', title: { vi: 'Giải toán: biết ba số, tìm số thứ tư', en: 'Solving problems: know three numbers, find the fourth' }, items: [
             { svg: picSolveDir, alt: { vi: 'Bảng x = 5, 8; y = 30, ?. Tỉ lệ thức 30/5 = y/8 với hai đường nhân chéo. Ra 5 · y = 30 · 8, y = 48.', en: 'Table x = 5, 8; y = 30, ?. The proportion 30/5 = y/8 with two cross-multiplying lines. So 5 · y = 30 · 8, y = 48.' },
               text: { vi: 'Thuận: 5 quyển giá 30 nghìn, 8 quyển giá y nghìn. y/x không đổi nên 30/5 = y/8, nhân chéo ra y = 48.', en: 'Direct: 5 books cost 30 thousand, 8 books cost y. Since y/x is constant, 30/5 = y/8; cross-multiply to get y = 48.' } },
@@ -423,7 +423,7 @@
           { type: 'check', question: { id: 'c-speed', type: 'mcq',
             prompt: { vi: 'Một xe đi một quãng đường với vận tốc 40 km/h hết 3 giờ. Trên cùng quãng đường đó, đi với vận tốc 60 km/h thì hết bao lâu?', en: 'A car covers a road at 40 km/h in 3 hours. On the same road at 60 km/h, how long does it take?' },
             options: [
-              { text: { vi: '2 giờ', en: '2 hours' }, correct: true, feedback: { vi: 'Cùng quãng đường thì vận tốc và thời gian tỉ lệ nghịch, nên 40 · 3 = 60 · t, suy ra t = 120 : 60 = 2 giờ.', en: 'On the same road, speed and time are inversely proportional: 40 · 3 = 60 · t, so t = 120 : 60 = 2 hours.' } },
+              { text: { vi: '2 giờ', en: '2 hours' }, correct: true, feedback: { vi: 'Cùng quãng đường thì vận tốc và thời gian tỉ lệ nghịch, nên 40 · 3 = 60 · t, suy ra t = 120 : 60 = 2 giờ.', en: 'On the same road, speed and time are inversely proportional: 40 · 3 = 60 · t, so t = 120 ÷ 60 = 2 hours.' } },
               { text: { vi: '4,5 giờ', en: '4.5 hours' }, feedback: { vi: 'Con dùng cách tính tỉ lệ thuận: 3 · 60/40 = 4,5. Nhưng đi nhanh hơn thì phải tới sớm hơn, không thể lâu hơn.', en: 'You used the direct rule: 3 · 60/40 = 4.5. But going faster must get you there sooner, not later.' } },
               { text: { vi: '1 giờ', en: '1 hour' }, feedback: { vi: 'Con thấy vận tốc tăng 20 nên bớt thời gian bằng phép trừ. Tỉ lệ nghịch đi theo phép nhân, nên 40 · 3 = 60 · t.', en: 'You saw the speed rise by 20 and took time away by subtracting. Inverse proportion works by multiplying: 40 · 3 = 60 · t.' } }
             ],
@@ -434,7 +434,7 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: giữa là hai đại lượng x, y. Nhánh trái tỉ lệ thuận: ba cột cao dần đều, y = ax, y/x = a. Nhánh phải tỉ lệ nghịch: ba hình chữ nhật cùng 12 ô, y = a/x, xy = a. Ô đỏ dưới cùng: kiểm y/x hay x · y có không đổi; y = x + 2 và y = 11 − x bị gạch.', en: 'Map: in the middle, two quantities x, y. Left branch, direct proportion: three evenly rising bars, y = ax, y/x = a. Right branch, inverse proportion: three rectangles of 12 squares, y = a/x, xy = a. Red box at the bottom: check whether y/x or x · y is constant; y = x + 2 and y = 11 - x are crossed out.' },
+          alt: { vi: 'Sơ đồ: giữa là hai đại lượng x, y. Nhánh trái tỉ lệ thuận: ba cột cao dần đều, y = ax, y/x = a. Nhánh phải tỉ lệ nghịch: ba hình chữ nhật cùng 12 ô, y = a/x, xy = a. Ô đỏ dưới cùng: kiểm y/x hay x · y có không đổi; y = x + 2 và y = 11 − x bị gạch.', en: 'Map: in the middle, two quantities x, y. Left branch, direct proportion: three evenly rising bars, y = ax, y/x = a. Right branch, inverse proportion: three rectangles of 12 squares, y = a/x, xy = a. Red box at the bottom: check whether y/x or x · y is constant; y = x + 2 and y = 11 − x are crossed out.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { svg: picDirRatio, alt: { vi: 'Bảng có dòng y/x = 6, 6, 6 và y = 6x.', en: 'A table with the row y/x = 6, 6, 6 and y = 6x.' },
@@ -443,7 +443,7 @@
             text: { vi: 'Tỉ lệ nghịch: y = a/x, tích xy luôn bằng a.', en: 'Inverse proportion: y = a/x, and xy always equals a.' } },
           { svg: picBothArrows, alt: { vi: 'Hai bảng nhỏ: thuận có mũi tên ×2 cùng chiều ở hai dòng; nghịch có mũi tên ×2 ngược chiều.', en: 'Two small tables: direct has ×2 arrows pointing the same way on both rows; inverse has them pointing opposite ways.' },
             text: { vi: 'x gấp 2 thì y gấp 2 (thuận) hoặc giảm 2 lần (nghịch).', en: 'Double x: y doubles (direct) or halves (inverse).' } },
-          { svg: picTrap, alt: { vi: 'y = x + 2: cùng tăng nhưng 3/1 ≠ 4/2, không thuận. y = 11 − x: một tăng một giảm nhưng 1 · 10 ≠ 2 · 9, không nghịch.', en: 'y = x + 2: both go up but 3/1 ≠ 4/2, not direct. y = 11 - x: one up, one down, but 1 · 10 ≠ 2 · 9, not inverse.' },
+          { svg: picTrap, alt: { vi: 'y = x + 2: cùng tăng nhưng 3/1 ≠ 4/2, không thuận. y = 11 − x: một tăng một giảm nhưng 1 · 10 ≠ 2 · 9, không nghịch.', en: 'y = x + 2: both go up but 3/1 ≠ 4/2, not direct. y = 11 − x: one up, one down, but 1 · 10 ≠ 2 · 9, not inverse.' },
             text: { vi: 'Cùng tăng chưa chắc thuận; một tăng một giảm chưa chắc nghịch.', en: 'Growing together is not always direct; one up, one down is not always inverse.' } },
           { svg: picSolveBoth, alt: { vi: 'Thuận: y₁/x₁ = y₂/x₂. Nghịch: x₁y₁ = x₂y₂. Biết 3 số, tìm số thứ tư.', en: 'Direct: y₁/x₁ = y₂/x₂. Inverse: x₁y₁ = x₂y₂. Know 3 numbers, find the 4th.' },
             text: { vi: 'Giải toán: lập tỉ lệ thức (thuận) hoặc đẳng thức tích (nghịch).', en: 'To solve: write a proportion (direct) or an equal-products equation (inverse).' } }
@@ -469,7 +469,7 @@
               { text: { vi: 'Vận tốc và thời gian đi hết cùng một quãng đường', en: 'Speed and time to cover the same distance' }, bucket: 'inverse', feedback: { vi: 'v · t = quãng đường, không đổi. Tích không đổi nên tỉ lệ nghịch.', en: 'v · t = distance, which is fixed. A constant product means inverse.' } },
               { text: { vi: 'Số người và số ngày làm xong một việc (năng suất như nhau)', en: 'People and days to finish a job (equal work rates)' }, bucket: 'inverse', feedback: { vi: 'Số người × số ngày = số ngày công cần làm, không đổi.', en: 'People × days = the person-days the job needs, which is fixed.' } },
               { text: { vi: 'Tuổi và chiều cao của một bạn', en: 'A child\'s age and height' }, bucket: 'neither', feedback: { vi: 'Cùng tăng nhưng không theo dạng y = ax, vì gấp đôi tuổi không gấp đôi chiều cao.', en: 'Both grow, but not as y = ax: double the age does not mean double the height.' } },
-              { text: { vi: 'Số trang đã đọc và số trang còn lại của một cuốn sách', en: 'Pages read and pages left in a book' }, bucket: 'neither', feedback: { vi: 'Tổng hai số không đổi (y = 11 − x nếu sách 11 trang), chứ không phải tích không đổi.', en: 'Their sum is fixed (y = 11 - x for an 11-page book), not their product.' } }
+              { text: { vi: 'Số trang đã đọc và số trang còn lại của một cuốn sách', en: 'Pages read and pages left in a book' }, bucket: 'neither', feedback: { vi: 'Tổng hai số không đổi (y = 11 − x nếu sách 11 trang), chứ không phải tích không đổi.', en: 'Their sum is fixed (y = 11 − x for an 11-page book), not their product.' } }
             ],
             explain: { vi: 'Con tìm công thức nối hai đại lượng. Dạng y = ax là thuận, dạng xy = a là nghịch. Tổng không đổi hay "cùng tăng" chưa đủ.', en: 'Find the formula linking the two quantities. y = ax is direct, xy = a is inverse. A fixed sum or "growing together" is not enough.' } },
 
@@ -520,7 +520,7 @@
               { value: 22, feedback: { vi: 'Bớt 2 người không phải là thêm 2 phút. Dùng tích: 6 · 20 = 4 · t.', en: 'Two fewer people does not mean 2 more minutes. Use the product: 6 · 20 = 4 · t.' } }
             ],
             wrongFeedback: { vi: 'Số bạn và số phút tỉ lệ nghịch: 6 · 20 = 4 · t, nên t = 120 : 4.', en: 'Children and minutes are inversely proportional: 6 · 20 = 4 · t, so t = 120 : 4.' },
-            explain: { vi: '6 · 20 = 120 "phút công". 4 bạn cần 120 : 4 = 30 phút.', en: '6 · 20 = 120 "person-minutes". 4 children need 120 : 4 = 30 minutes.' } },
+            explain: { vi: '6 · 20 = 120 "phút công". 4 bạn cần 120 : 4 = 30 phút.', en: '6 · 20 = 120 "person-minutes". 4 children need 120 ÷ 4 = 30 minutes.' } },
 
           { id: 'p-ratio', type: 'mcq', kind: 'explain',
             prompt: { vi: 'x và y tỉ lệ nghịch. Hai giá trị x₁, x₂ có x₁/x₂ = 2/5. Tỉ số y₁/y₂ của hai giá trị tương ứng bằng bao nhiêu?', en: 'x and y are inversely proportional. Two values have x₁/x₂ = 2/5. What is the ratio y₁/y₂ of the matching values?' },
@@ -536,7 +536,7 @@
             options: [
               { text: { vi: '1/4', en: '1/4' }, correct: true, feedback: { vi: 'y = 4x thì x = y/4 = (1/4) · y. Đổi vai thì hệ số thành số nghịch đảo.', en: 'y = 4x gives x = y/4 = (1/4) · y. Swapping the roles turns the constant into its reciprocal.' } },
               { text: { vi: '4', en: '4' }, feedback: { vi: 'Hệ số 4 chỉ giữ nguyên khi đổi vai ở tỉ lệ nghịch. Ở tỉ lệ thuận, hệ số đổi thành số nghịch đảo.', en: 'The constant 4 only stays the same for inverse proportion. For direct proportion, take the reciprocal.' } },
-              { text: { vi: '−4', en: '-4' }, feedback: { vi: 'Đổi vai không đổi dấu hệ số. Từ y = 4x, con chia cả hai vế cho 4 để tìm hệ số mới nhé.', en: 'Swapping variables does not change the sign. Divide both sides of y = 4x by 4 to find the new constant.' } }
+              { text: { vi: '−4', en: '−4' }, feedback: { vi: 'Đổi vai không đổi dấu hệ số. Từ y = 4x, con chia cả hai vế cho 4 để tìm hệ số mới nhé.', en: 'Swapping variables does not change the sign. Divide both sides of y = 4x by 4 to find the new constant.' } }
             ],
             explain: { vi: 'Thuận: y = ax thì x = (1/a)y. Nghịch: xy = a thì đổi vai hệ số vẫn là a.', en: 'Direct: y = ax gives x = (1/a)y. Inverse: xy = a, so swapping keeps the constant a.' } }
         ]
@@ -561,7 +561,7 @@
           { id: 'a-bike', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'An đi bộ từ nhà đến trường với vận tốc 4 km/h hết 45 phút. Nếu An đi xe đạp với vận tốc 12 km/h trên cùng đường đó thì hết bao lâu?', en: 'An walks to school at 4 km/h in 45 minutes. Cycling the same way at 12 km/h, how long does it take?' },
             options: [
-              { text: { vi: '15 phút', en: '15 minutes' }, correct: true, feedback: { vi: 'Vận tốc gấp 3 lần (4 lên 12) nên thời gian giảm 3 lần: 45 : 3 = 15 phút.', en: 'The speed is 3 times as much (4 to 12), so the time is a third: 45 : 3 = 15 minutes.' } },
+              { text: { vi: '15 phút', en: '15 minutes' }, correct: true, feedback: { vi: 'Vận tốc gấp 3 lần (4 lên 12) nên thời gian giảm 3 lần: 45 : 3 = 15 phút.', en: 'The speed is 3 times as much (4 to 12), so the time is a third: 45 ÷ 3 = 15 minutes.' } },
               { text: { vi: '135 phút', en: '135 minutes' }, feedback: { vi: 'Con nhân 45 · 3 như tỉ lệ thuận. Đi xe đạp nhanh hơn thì tới sớm hơn, không thể mất hơn 2 giờ.', en: 'You did 45 · 3 as if it were direct. Cycling faster gets there sooner, it cannot take over 2 hours.' } },
               { text: { vi: '37 phút', en: '37 minutes' }, feedback: { vi: 'Con thấy vận tốc tăng 8 nên bớt 8 phút. Tỉ lệ nghịch đi theo phép chia, vận tốc gấp 3 thì thời gian giảm 3 lần.', en: 'You saw the speed rise by 8 and took off 8 minutes. Inverse proportion divides: 3 times the speed, a third of the time.' } }
             ],
@@ -582,7 +582,7 @@
             prompt: { vi: 'Quầy A bán táo: 2 kg 70k, 4 kg 140k, 6 kg 210k. Quầy B: 2 kg 70k, 4 kg 130k, 6 kg 190k. Quầy nào bán theo tỉ lệ thuận?', en: 'Stall A sells apples at 2 kg for 70k, 4 kg for 140k, 6 kg for 210k. Stall B: 2 kg 70k, 4 kg 130k, 6 kg 190k. Which stall is proportional?' },
             figure: { svg: picApples, alt: { vi: 'Hai bảng giá táo: Quầy A (2 kg 70k, 4 kg 140k, 6 kg 210k); Quầy B (2 kg 70k, 4 kg 130k, 6 kg 190k). Số liệu minh hoạ, k là nghìn đồng.', en: 'Two apple price lists: Stall A (70k, 140k, 210k for 2, 4, 6 kg); Stall B (70k, 130k, 190k). Made-up numbers, k means thousand dong.' } },
             options: [
-              { text: { vi: 'Chỉ quầy A, với hệ số tỉ lệ 35 nghìn/kg', en: 'Only Stall A, with constant ratio 35k per kg' }, correct: true, feedback: { vi: 'Quầy A có 70 : 2 = 140 : 4 = 210 : 6 = 35 nghìn/kg không đổi. Quầy B có 70 : 2 = 35 nhưng 130 : 4 = 32,5.', en: 'Stall A keeps 70 : 2 = 140 : 4 = 210 : 6 = 35k/kg. Stall B changes from 35 to 130 : 4 = 32.5.' } },
+              { text: { vi: 'Chỉ quầy A, với hệ số tỉ lệ 35 nghìn/kg', en: 'Only Stall A, with constant ratio 35k per kg' }, correct: true, feedback: { vi: 'Quầy A có 70 : 2 = 140 : 4 = 210 : 6 = 35 nghìn/kg không đổi. Quầy B có 70 : 2 = 35 nhưng 130 : 4 = 32,5.', en: 'Stall A keeps 70 ÷ 2 = 140 ÷ 4 = 210 ÷ 6 = 35k/kg. Stall B changes from 35 to 130 ÷ 4 = 32.5.' } },
               { text: { vi: 'Chỉ quầy B, vì mua càng nhiều giá càng rẻ', en: 'Only Stall B, because buying more gets cheaper' }, feedback: { vi: 'Quầy B có ưu đãi giảm đơn giá khi mua nhiều nên tỉ số tiền : kg bị thay đổi, không còn tỉ lệ thuận.', en: 'Stall B lowers the unit price for bulk buys, which changes the cost-per-kg ratio so it is not proportional.' } },
               { text: { vi: 'Cả hai quầy, vì cứ thêm 2 kg đều tăng tiền', en: 'Both stalls, because adding 2 kg raises the price' }, feedback: { vi: 'Quầy B tăng đều 60 nghìn mỗi 2 kg nhưng không bắt đầu từ 0 nghìn ở 0 kg (2 kg đầu là 70 nghìn), nên tỉ số lệch.', en: 'Stall B adds 60k per extra 2 kg but charges 70k for the first 2 kg, so the cost-per-kg ratio is not constant.' } }
             ],

@@ -758,7 +758,7 @@
    },
    {
     "vi": "Kim dài ở số 9 là 45 phút (9 × 5 = 45).",
-    "en": "The long hand at 9 means 45 minutes (9 x 5 = 45)."
+    "en": "The long hand at 9 means 45 minutes (9 × 5 = 45)."
    }
   ],
   "model": {

@@ -42,13 +42,13 @@
       hook: {
         scenario: {
           vi: 'Theo Tổ chức Khí tượng Thế giới, trung bình 1991–2020, mỗi năm Hà Nội mưa 1 628 mm, còn TP.HCM mưa 1 653 mm. Hai con số gần bằng nhau.',
-          en: 'According to the World Meteorological Organization, on average over 1991–2020, Hanoi gets 1,628 mm of rain a year and Ho Chi Minh City gets 1,653 mm. The two numbers are almost equal.'
+          en: 'According to the World Meteorological Organisation, on average over 1991–2020, Hanoi gets 1,628 mm of rain a year and Ho Chi Minh City gets 1,653 mm. The two numbers are almost equal.'
         },
         prompt: { vi: 'Con đoán xem, tính gộp ba tháng 1, 2 và 3 thì nơi nào mưa nhiều hơn?', en: 'Take a guess: over January, February and March together, which city gets more rain?' },
         figure: {
           svg: picHook,
           alt: { vi: 'Hai thanh ngang: Hà Nội 1 628 mm và TP.HCM 1 653 mm, dài gần bằng nhau', en: 'Two horizontal bars: Hanoi 1,628 mm and HCMC 1,653 mm, almost the same length' },
-          caption: { vi: 'Nguồn: Tổ chức Khí tượng Thế giới (WMO), World Weather Information Service, trung bình 1991–2020.', en: 'Source: World Meteorological Organization (WMO), World Weather Information Service, averages 1991–2020.' }
+          caption: { vi: 'Nguồn: Tổ chức Khí tượng Thế giới (WMO), World Weather Information Service, trung bình 1991–2020.', en: 'Source: World Meteorological Organisation (WMO), World Weather Information Service, averages 1991–2020.' }
         },
         options: [
           { text: { vi: 'TP.HCM, vì cả năm mưa nhiều hơn', en: 'Ho Chi Minh City, because it has more rain in the year' } },

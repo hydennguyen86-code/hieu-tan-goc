@@ -627,7 +627,7 @@ KL.registerLesson({
               },
               "feedback": {
                 "vi": "65° mới chỉ là nửa góc yOz (130° : 2), con quên cộng thêm nửa góc xOy (25°).",
-                "en": "65° is only half of yOz (130° / 2); remember to add half of xOy (25°)."
+                "en": "65° is only half of yOz (130° ÷ 2); remember to add half of xOy (25°)."
               },
               "correct": false
             },

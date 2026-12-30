@@ -600,16 +600,16 @@
   "points": [
    {
     "vi": "Bước 1 tính tiền vở: 5 000 × 3 = 15 000 đồng.",
-    "en": "Step 1 find notebook cost: 5 000 x 3 = 15 000 dong."
+    "en": "Step 1 find notebook cost: 5 000 × 3 = 15 000 dong."
    },
    {
     "vi": "Bước 2 tính tiền thối: 20 000 − 15 000 = 5 000 đồng.",
-    "en": "Step 2 find change: 20 000 - 15 000 = 5 000 dong."
+    "en": "Step 2 find change: 20 000 − 15 000 = 5 000 dong."
    }
   ],
   "model": {
    "vi": "Bước 1 tính tiền vở: 5 000 × 3 = 15 000 đồng. Bước 2 tính tiền thối: 20 000 − 15 000 = 5 000 đồng.",
-   "en": "Step 1 multiply for 3 notebooks: 5 000 x 3 = 15 000 dong. Step 2 subtract cost from paid bill: 20 000 - 15 000 = 5 000 dong."
+   "en": "Step 1 multiply for 3 notebooks: 5 000 × 3 = 15 000 dong. Step 2 subtract cost from paid bill: 20 000 − 15 000 = 5 000 dong."
   },
   "explain": {
    "vi": "Phép nhân giúp tính nhanh tổng tiền nhiều món giống nhau trước khi trừ để tìm tiền thối.",

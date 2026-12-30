@@ -68,17 +68,17 @@
           o('2/15 = 5/6', '2/15 = 5/6', 'Con đặt hai thừa số của cùng một tích (2 và 15) vào cùng một tỉ số.', 'You put both factors of one product (2 and 15) into the same ratio.'),
           o('2/6 = 15/5', '2/6 = 15/5', 'Con ghép nhầm 2 và 5 thành hai số ngoài, nhưng 2 · 5 không bằng 6 · 15.', 'Here the outer terms are 2 and 5, but 2 · 5 is not 6 · 15.')
         ], 'Với a = 2, d = 15, b = 5, c = 6, từ a · d = b · c ta được a/b = c/d. Tức là 2/5 = 6/15 (cùng bằng 0,4).', 'With a = 2, d = 15, b = 5, c = 6: 2/5 = 6/15 (both 0.4).'),
-        q('m7-solve-dec', 'compute', 'Tìm x, biết x : 0,4 = 5 : 2.', 'Find x if x : 0.4 = 5 : 2.', [
+        q('m7-solve-dec', 'compute', 'Tìm x, biết x : 0,4 = 5 : 2.', 'Find x if x ÷ 0.4 = 5 ÷ 2.', [
           ok('x = 1', 'x = 1'),
           o('x = 0,16', 'x = 0.16', 'Con nhân chéo sai cặp (x · 5 = 0,4 · 2). Đúng là x · 2 = 0,4 · 5.', 'Wrong cross pair. It is x · 2 = 0.4 · 5.'),
           o('x = 4', 'x = 4', 'Con nhân cả ba số 0,4 · 5 · 2. Đáng lẽ con phải chia cho 2.', 'You multiplied all three numbers. Divide by 2 instead.'),
           o('x = 6,25', 'x = 6.25', 'Con lấy 5 : (0,4 · 2). x nằm cùng tỉ số với 0,4, nên x = 0,4 · 5 : 2.', 'You did 5 : (0.4 · 2). x = 0.4 · 5 : 2.')
-        ], 'x · 2 = 0,4 · 5 = 2, nên x = 1. Thử lại, ta thấy 1 : 0,4 = 2,5 = 5 : 2.', 'x · 2 = 2, so x = 1. Check: 1 : 0.4 = 2.5 = 5 : 2.'),
+        ], 'x · 2 = 0,4 · 5 = 2, nên x = 1. Thử lại, ta thấy 1 : 0,4 = 2,5 = 5 : 2.', 'x · 2 = 2, so x = 1. Check: 1 ÷ 0.4 = 2.5 = 5 : 2.'),
         q('m7-lemonade', 'real-world', 'Pha nước chanh theo tỉ lệ 2 thìa đường cho 5 cốc nước. Với 15 cốc nước cần mấy thìa đường?', 'Lemonade uses 2 spoons of sugar for 5 cups of water. How many spoons for 15 cups?', [
           ok('6 thìa', '6 spoons'),
           o('12 thìa', '12 spoons', 'Con cộng thêm 10 như số cốc (2 + 10). Tỉ lệ giữ nguyên khi **nhân** cùng một số.', 'You added 10 like the cups. A ratio stays the same when you **multiply**.'),
           o('37,5 thìa', '37.5 spoons', 'Con đảo tỉ số (15 · 5 : 2). Số thìa/số cốc = 2/5, không phải 5/2.', 'You flipped the ratio. Spoons per cup is 2/5, not 5/2.'),
-          o('3 thìa', '3 spoons', 'Con chỉ lấy 15 : 5 = 3 (số lần gấp lên) mà quên nhân với 2 thìa.', 'You found 15 : 5 = 3 times but forgot to multiply by 2 spoons.')
+          o('3 thìa', '3 spoons', 'Con chỉ lấy 15 : 5 = 3 (số lần gấp lên) mà quên nhân với 2 thìa.', 'You found 15 ÷ 5 = 3 times but forgot to multiply by 2 spoons.')
         ], '15 cốc gấp 3 lần 5 cốc nên lượng đường cũng gấp 3, tức là 2 · 3 = 6 thìa. Con cũng có thể giải x/15 = 2/5.', '15 cups is 3 times 5 cups, so 2 · 3 = 6 spoons.'),
         q('m7-swap', 'explain', 'Biết a/b = c/d (a, b, c, d khác 0). Khẳng định nào chắc chắn đúng?', 'If a/b = c/d (all non-zero), which statement must be true?', [
           ok('a/c = b/d', 'a/c = b/d'),
@@ -97,7 +97,7 @@
           ok('x = 12, y = 20', 'x = 12, y = 20'),
           o('x = 20, y = 12', 'x = 20, y = 12', 'Con đổi chỗ hai số. x đi với 3 nên x là phần nhỏ hơn.', 'You swapped them. x goes with 3, so x is the smaller part.'),
           o('x = 16, y = 16', 'x = 16, y = 16', 'Con chia đều 32. Phải chia theo tỉ lệ 3 : 5.', 'You split 32 equally. Split it in the ratio 3 : 5.'),
-          o('x = 96, y = 160', 'x = 96, y = 160', 'Con nhân 32 với 3 và 5. Phải lấy 32 : (3 + 5) = 4 trước.', 'You multiplied 32 by 3 and 5. First find 32 : 8 = 4.')
+          o('x = 96, y = 160', 'x = 96, y = 160', 'Con nhân 32 với 3 và 5. Phải lấy 32 : (3 + 5) = 4 trước.', 'You multiplied 32 by 3 and 5. First find 32 ÷ 8 = 4.')
         ], 'x/3 = y/5 = (x + y)/(3 + 5) = 32/8 = 4. Vậy x = 12, y = 20. Thử lại, ta thấy 12 + 20 = 32.', 'x/3 = y/5 = 32/8 = 4, so x = 12, y = 20.'),
         q('m7-diff', 'compute', 'Tìm x, y biết x/7 = y/4 và x − y = 9.', 'Find x, y if x/7 = y/4 and x − y = 9.', [
           ok('x = 21, y = 12', 'x = 21, y = 12'),
@@ -109,7 +109,7 @@
           ok('40; 50; 60', '40; 50; 60'),
           o('50; 50; 50', '50; 50; 50', 'Con chia đều. Đề yêu cầu chia theo tỉ lệ 4 : 5 : 6.', 'You shared equally. Share in the ratio 4 : 5 : 6.'),
           o('60; 50; 40', '60; 50; 40', 'Con ghép ngược thứ tự rồi, vì lớp 7A ứng với 4 phần nên phải được ít nhất.', 'You matched them backwards: 7A has 4 parts, the fewest.'),
-          o('600; 750; 900', '600; 750; 900', 'Con nhân 150 với 4, 5, 6. Phải tìm một phần trước bằng cách lấy 150 : 15 = 10.', 'You multiplied 150 by 4, 5, 6. First find one part: 150 : 15 = 10.')
+          o('600; 750; 900', '600; 750; 900', 'Con nhân 150 với 4, 5, 6. Phải tìm một phần trước bằng cách lấy 150 : 15 = 10.', 'You multiplied 150 by 4, 5, 6. First find one part: 150 ÷ 15 = 10.')
         ], 'a/4 = b/5 = c/6 = 150/15 = 10, nên a = 40, b = 50, c = 60. Tổng đúng bằng 150.', 'a/4 = b/5 = c/6 = 150/15 = 10: 40, 50, 60.'),
         q('m7-chain', 'find-error', 'Cho x/2 = y/3 = z/4. Khẳng định nào đúng?', 'Given x/2 = y/3 = z/4, which statement is right?', [
           ok('x/2 = (x + y + z)/9', 'x/2 = (x + y + z)/9'),
@@ -120,7 +120,7 @@
         q('m7-ages', 'real-world', 'Tuổi anh và tuổi em tỉ lệ với 5 và 3. Anh hơn em 6 tuổi. Anh bao nhiêu tuổi?', 'The brothers’ ages are in the ratio 5 : 3. The older is 6 years older. How old is he?', [
           ok('15 tuổi', '15'),
           o('9 tuổi', '9', 'Con tìm nhầm sang tuổi em. Đề hỏi tuổi anh.', 'That is the younger brother’s age.'),
-          o('30 tuổi', '30', 'Con lấy 6 · 5 là sai. Phải tìm một phần trước, lấy 6 : (5 − 3) = 3.', 'You did 6 · 5. First find one part: 6 : 2 = 3.'),
+          o('30 tuổi', '30', 'Con lấy 6 · 5 là sai. Phải tìm một phần trước, lấy 6 : (5 − 3) = 3.', 'You did 6 · 5. First find one part: 6 ÷ 2 = 3.'),
           o('3,75 tuổi', '3.75', 'Con chia 6 cho 5 + 3. Đề cho **hiệu** nên chia cho 5 − 3.', 'You divided by 5 + 3. A **difference** means divide by 5 − 3.')
         ], 'a/5 = e/3 = (a − e)/(5 − 3) = 6/2 = 3. Vậy anh 3 · 5 = 15 tuổi, còn em 9 tuổi.', 'a/5 = e/3 = 6/2 = 3: 15 and 9.')
       ] },
@@ -184,18 +184,18 @@
           o('22,5', '22.5', 'Con tính như tỉ lệ thuận (15 · 6 : 4). Tỉ lệ nghịch thì x tăng, y giảm.', 'You used direct proportion. Here y goes down as x goes up.'),
           o('13', '13', 'Con nghĩ x tăng 2 thì y giảm 2. Phải giữ tích x · y = 60.', 'You took 2 away. Keep x · y = 60.'),
           o('90', '90', 'Con nhân 15 · 6. Phải lấy tích 60 chia cho 6.', 'You multiplied 15 · 6. Divide 60 by 6.')
-        ], 'a = 4 · 15 = 60, nên y = 60 : 6 = 10.', 'a = 60, so y = 60 : 6 = 10.'),
+        ], 'a = 4 · 15 = 60, nên y = 60 : 6 = 10.', 'a = 60, so y = 60 ÷ 6 = 10.'),
         q('m7-workers', 'real-world', '6 công nhân làm xong một việc trong 10 ngày. Nếu có 15 công nhân (năng suất như nhau) thì làm xong trong mấy ngày?', '6 workers finish a job in 10 days. How many days for 15 workers at the same rate?', [
           ok('4 ngày', '4 days'),
           o('25 ngày', '25 days', 'Con tính như tỉ lệ thuận. Nhiều người hơn thì xong **sớm** hơn.', 'You used direct proportion. More workers finish **sooner**.'),
           o('1 ngày', '1 day', 'Con nghĩ thêm 9 người thì bớt 9 ngày. Phải giữ tích số người · số ngày = 60.', 'You took 9 days off for 9 more workers. Keep workers · days = 60.')
-        ], 'Số người và số ngày tỉ lệ nghịch nên 6 · 10 = 60, suy ra 60 : 15 = 4 ngày.', 'Workers · days = 60, so 60 : 15 = 4 days.'),
+        ], 'Số người và số ngày tỉ lệ nghịch nên 6 · 10 = 60, suy ra 60 : 15 = 4 ngày.', 'Workers · days = 60, so 60 ÷ 15 = 4 days.'),
         q('m7-car', 'real-world', 'Ô tô đi từ A đến B với vận tốc 40 km/h hết 3 giờ. Nếu đi với vận tốc 60 km/h thì hết bao lâu?', 'A car takes 3 hours from A to B at 40 km/h. How long at 60 km/h?', [
           ok('2 giờ', '2 hours'),
           o('4,5 giờ', '4.5 hours', 'Con tính như tỉ lệ thuận. Đi nhanh hơn thì đến **sớm** hơn.', 'You used direct proportion. Faster means **less** time.'),
           o('3 giờ, vì quãng đường không đổi', '3 hours: the distance is the same', 'Con tưởng thời gian giữ nguyên. Quãng đường không đổi nên vận tốc tăng thì thời gian giảm.', 'The distance is fixed, so more speed means less time.'),
           o('1 giờ', '1 hour', 'Con nghĩ vận tốc tăng 20 km/h thì bớt 2 giờ. Phải giữ tích vận tốc · thời gian = 120.', 'You took off 2 hours for 20 km/h more. Keep speed · time = 120.')
-        ], 'Quãng đường AB = 40 · 3 = 120 km. Thời gian đi là 120 : 60 = 2 giờ.', 'AB = 120 km, so 120 : 60 = 2 hours.'),
+        ], 'Quãng đường AB = 40 · 3 = 120 km. Thời gian đi là 120 : 60 = 2 giờ.', 'AB = 120 km, so 120 ÷ 60 = 2 hours.'),
         q('m7-which-inverse', 'explain', 'Hai đại lượng nào tỉ lệ nghịch với nhau?', 'Which two quantities are inversely proportional?', [
           ok('Số máy cày và số ngày cày xong cánh đồng', 'Number of ploughs and days to plough a field'),
           o('Số quyển vở và số tiền mua vở', 'Number of notebooks and their total cost', 'Con chọn nhầm tỉ lệ thuận, vì mua nhiều vở thì trả nhiều tiền hơn.', 'More notebooks cost more: that is direct proportion.'),
@@ -215,7 +215,7 @@
     { id: 'w1', points: 1,
       prompt: { vi: '**Bài 1** (1 điểm). Tìm x trong tỉ lệ thức 3,6 : x = 2,4 : 5.', en: '**Problem 1** (1 point). Find x if 3.6 : x = 2.4 : 5.' },
       solution: { vi: 'Tích hai số ngoài bằng tích hai số trong:\nx · 2,4 = 3,6 · 5\nx · 2,4 = 18\nx = 18 : 2,4 = **7,5**.\nThử lại, ta thấy 3,6 : 7,5 = 0,48 và 2,4 : 5 = 0,48. Đúng.\nTự chấm: Đúng hết khi ra x = 7,5. Đúng một phần khi viết đúng x · 2,4 = 3,6 · 5 nhưng tính sai.',
-        en: 'Outer product = inner product: x · 2.4 = 3.6 · 5 = 18, so x = 18 : 2.4 = **7.5**. Check: 3.6 : 7.5 = 0.48 = 2.4 : 5.\nSelf-marking: all right if x = 7.5; partly right if x · 2.4 = 3.6 · 5 is set up but the arithmetic is wrong.' } },
+        en: 'Outer product = inner product: x · 2.4 = 3.6 · 5 = 18, so x = 18 ÷ 2.4 = **7.5**. Check: 3.6 ÷ 7.5 = 0.48 = 2.4 ÷ 5.\nSelf-marking: all right if x = 7.5; partly right if x · 2.4 = 3.6 · 5 is set up but the arithmetic is wrong.' } },
     { id: 'w2', points: 1,
       prompt: { vi: '**Bài 2** (1 điểm). Ba lớp 7A, 7B, 7C trồng được tất cả 180 cây. Số cây của ba lớp tỉ lệ với 3; 4; 5. Tính số cây mỗi lớp trồng được.', en: '**Problem 2** (1 point). Classes 7A, 7B, 7C planted 180 trees, in the ratio 3 : 4 : 5. How many trees did each class plant?' },
       solution: { vi: 'Gọi số cây của 7A, 7B, 7C lần lượt là a, b, c.\nTa có a/3 = b/4 = c/5 và a + b + c = 180.\nTheo tính chất dãy tỉ số bằng nhau:\na/3 = b/4 = c/5 = (a + b + c)/(3 + 4 + 5) = 180/12 = 15.\nVậy a = 3 · 15 = **45**, b = 4 · 15 = **60**, c = 5 · 15 = **75** (cây).\nThử lại, ta thấy 45 + 60 + 75 = 180. Đúng.\nTự chấm: Đúng hết khi đủ cả ba số. Đúng một phần khi lập đúng dãy tỉ số và tìm được 15 nhưng sai hoặc thiếu một lớp.',

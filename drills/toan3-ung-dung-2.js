@@ -265,7 +265,7 @@
           [{"vi":"4 quả ổi","en":"4 guavas","loi":{"vi":"Số này mới là 1/5 của riêng Rổ 1. Cần gộp cả hai rổ rồi mới chia cho 5.","en":"That is only 1/5 of Basket 1. Combine both baskets first before dividing by 5."}},
             {"vi":"5 quả ổi","en":"5 guavas","loi":{"vi":"Số này mới là 1/5 của riêng Rổ 2. Tính tổng số ổi cả hai rổ rồi chia 5.","en":"That is only 1/5 of Basket 2. Find the combined total of both baskets, then divide by 5."}},
             {"vi":"40 quả ổi","en":"40 guavas","loi":{"vi":"Cách này lấy tổng 45 trừ đi 5 thay vì chia cho 5. Muốn tìm 1/5 phải dùng phép chia.","en":"This subtracted 5 from 45 instead of dividing. Finding 1/5 requires dividing by 5."}}],
-          {"vi":"Rổ 1 có 4 × 5 = 20 quả, Rổ 2 có 5 × 5 = 25 quả; tổng là 20 + 25 = 45 quả. Mẹ biếu bà 45 : 5 = 9 quả ổi.","en":"Basket 1 has 4 × 5 = 20 and Basket 2 has 5 × 5 = 25, totaling 45 guavas. Grandma gets 45 ÷ 5 = 9 guavas."},
+          {"vi":"Rổ 1 có 4 × 5 = 20 quả, Rổ 2 có 5 × 5 = 25 quả; tổng là 20 + 25 = 45 quả. Mẹ biếu bà 45 : 5 = 9 quả ổi.","en":"Basket 1 has 4 × 5 = 20 and Basket 2 has 5 × 5 = 25, totalling 45 guavas. Grandma gets 45 ÷ 5 = 9 guavas."},
           {"loai":"tranh","moiHinh":5,"vat":{"vi":"quả ổi","en":"guavas"},"hang":[{"soHinh":4,"nhan":{"vi":"Rổ 1","en":"Basket 1"}},{"soHinh":5,"nhan":{"vi":"Rổ 2","en":"Basket 2"}}],"alt":{"vi":"Biểu đồ tranh số ổi giả sử, mỗi hình 5 quả: Rổ 1 có 4 hình, Rổ 2 có 5 hình.","en":"Sample guava pictograph, each icon = 5 guavas: Basket 1 has 4 icons, Basket 2 has 5 icons."}})
       ]
     },

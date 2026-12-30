@@ -376,12 +376,12 @@
     version: 3,
     minutes: 36,
     summary: { vi: 'Đường cao có thể rơi ngoài cạnh. Vì sao tam giác tù vẫn có trực tâm, và nó nằm đâu?',
-      en: 'An altitude can land outside the side. Why does an obtuse triangle still have an orthocenter, and where is it?' },
+      en: 'An altitude can land outside the side. Why does an obtuse triangle still have an orthocentre, and where is it?' },
 
     terms: [
       { vi: 'đường cao', en: 'altitude', note: { vi: 'đoạn vuông góc từ một đỉnh đến đường thẳng chứa cạnh đối diện', en: 'from a corner, perpendicular to the line containing the opposite side' } },
       { vi: 'chân đường cao', en: 'foot of an altitude', note: { vi: 'giao điểm của đường cao với đường thẳng chứa cạnh đối', en: 'where the altitude meets that line' } },
-      { vi: 'trực tâm', en: 'orthocenter', note: { vi: 'điểm chung của ba đường cao', en: 'the common point of the three altitudes' } },
+      { vi: 'trực tâm', en: 'orthocentre', note: { vi: 'điểm chung của ba đường cao', en: 'the common point of the three altitudes' } },
       { vi: 'đường trung trực của tam giác', en: 'perpendicular bisector of a triangle', note: { vi: 'đi qua trung điểm một cạnh và vuông góc với cạnh ấy', en: 'through the midpoint of a side, at right angles to it' } },
       { vi: 'điểm cách đều ba đỉnh', en: 'point equidistant from the three corners', note: { vi: 'giao điểm ba đường trung trực, thường gọi là O', en: 'the crossing of the three perpendicular bisectors, usually called O' } },
       { vi: 'tam giác tù', en: 'obtuse triangle' },
@@ -400,10 +400,10 @@
         title: { vi: 'Ba đường cao đồng quy tại trực tâm', en: 'Three altitudes meet at the orthocentre' },
         url: 'https://www.youtube.com/watch?v=vwYeG-29qrA' },
       { kind: 'search', lang: 'en', source: 'YouTube',
-        title: { vi: 'Orthocenter of an obtuse triangle (tiếng Anh)', en: 'Orthocenter of an obtuse triangle' },
+        title: { vi: 'Orthocenter of an obtuse triangle (tiếng Anh)', en: 'Orthocentre of an obtuse triangle' },
         url: search('orthocenter of a triangle inside outside obtuse') },
       { kind: 'search', lang: 'en', source: 'YouTube',
-        title: { vi: 'Perpendicular bisectors and the circumcenter (tiếng Anh)', en: 'Perpendicular bisectors and the circumcenter' },
+        title: { vi: 'Perpendicular bisectors and the circumcenter (tiếng Anh)', en: 'Perpendicular bisectors and the circumcentre' },
         url: search('perpendicular bisectors circumcenter equidistant from vertices') }
     ],
 
@@ -419,7 +419,7 @@
           { text: { vi: 'Chỉ khi tam giác cân.', en: 'Only when the triangle is isosceles.' } }
         ],
         answer: 0,
-        reveal: { vi: 'Ba **đường cao** của một tam giác luôn cùng đi qua một điểm, gọi là **trực tâm**. Điều đó đúng cả khi tam giác tù và chân đường cao rơi ra ngoài cạnh - con sẽ thấy ngay trong bài.', en: 'The three **altitudes** of a triangle always pass through one point, the **orthocenter**. That stays true even when the triangle is obtuse and a foot lands outside the side - you will see it in this lesson.' }
+        reveal: { vi: 'Ba **đường cao** của một tam giác luôn cùng đi qua một điểm, gọi là **trực tâm**. Điều đó đúng cả khi tam giác tù và chân đường cao rơi ra ngoài cạnh - con sẽ thấy ngay trong bài.', en: 'The three **altitudes** of a triangle always pass through one point, the **orthocentre**. That stays true even when the triangle is obtuse and a foot lands outside the side - you will see it in this lesson.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
@@ -429,7 +429,7 @@
         tasks: [
           { id: 'altitudes', auto: true, text: { vi: 'Ở chế độ đường cao, ba đường có cùng đi qua một điểm không? Kéo A đi nơi khác rồi xem lại.', en: 'In altitude mode, do the three lines pass through one point? Drag A somewhere else and look again.' } },
           { id: 'outside', auto: true, text: { vi: 'Bấm "Tù tại A". Có bao nhiêu chân đường cao rơi ngoài cạnh, và H nằm ở đâu?', en: 'Press "Obtuse at A". How many feet fall outside a side, and where is H now?' } },
-          { id: 'right', auto: true, text: { vi: 'Bấm "Vuông tại A". Trực tâm trùng với điểm nào của tam giác?', en: 'Press "Right at A". Which point of the triangle is the orthocenter now?' } },
+          { id: 'right', auto: true, text: { vi: 'Bấm "Vuông tại A". Trực tâm trùng với điểm nào của tam giác?', en: 'Press "Right at A". Which point of the triangle is the orthocentre now?' } },
           { id: 'circum', auto: true, text: { vi: 'Chuyển sang chế độ trung trực. Ba khoảng cách OA, OB, OC quan hệ với nhau thế nào?', en: 'Switch to bisector mode. How do the three distances OA, OB and OC compare?' } }
         ]
       },
@@ -437,24 +437,24 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'chain', title: { vi: 'Đường cao và trực tâm', en: 'Altitudes and the orthocenter' }, items: [
+          { type: 'chain', title: { vi: 'Đường cao và trực tâm', en: 'Altitudes and the orthocentre' }, items: [
             { svg: picAltDef, alt: { vi: 'Tam giác nhọn ABC, đoạn AD kẻ từ A vuông góc với BC tại D, có dấu vuông góc tại D.', en: 'Acute triangle ABC with AD drawn from A perpendicular to BC at D, marked with a right-angle square at D.' },
               text: { vi: 'Từ đỉnh A kẻ đoạn **vuông góc** xuống đường thẳng chứa BC. Đoạn đó là **đường cao**, D là **chân** đường cao.', en: 'From corner A drop a segment **perpendicular** to the line containing BC. That is an **altitude** and D is its **foot**.' } },
             { svg: picThreeAlt, alt: { vi: 'Tam giác nhọn ABC vẽ ba đường cao AD, BE, CF gặp nhau tại điểm H tô đỏ nằm trong tam giác.', en: 'Acute triangle ABC with its three altitudes AD, BE, CF meeting at the red point H inside the triangle.' },
-              text: { vi: 'Vẽ đủ ba đường cao: chúng **đồng quy** tại trực tâm H. Ở tam giác nhọn, H nằm bên trong.', en: 'Draw all three: they are **concurrent** at the orthocenter H. In an acute triangle H is inside.' } },
-            { svg: picObtuse, alt: { vi: 'Tam giác tù ABC tại A. Chân đường cao từ B và từ C nằm ngoài cạnh, phần cạnh kéo dài vẽ nét đứt. Trực tâm H nằm ngoài tam giác, phía trên đỉnh A.', en: 'Triangle ABC obtuse at A. The feet of the altitudes from B and from C lie outside the sides, which are produced as dashed lines. The orthocenter H is outside the triangle, above corner A.' },
+              text: { vi: 'Vẽ đủ ba đường cao: chúng **đồng quy** tại trực tâm H. Ở tam giác nhọn, H nằm bên trong.', en: 'Draw all three: they are **concurrent** at the orthocentre H. In an acute triangle H is inside.' } },
+            { svg: picObtuse, alt: { vi: 'Tam giác tù ABC tại A. Chân đường cao từ B và từ C nằm ngoài cạnh, phần cạnh kéo dài vẽ nét đứt. Trực tâm H nằm ngoài tam giác, phía trên đỉnh A.', en: 'Triangle ABC obtuse at A. The feet of the altitudes from B and from C lie outside the sides, which are produced as dashed lines. The orthocentre H is outside the triangle, above corner A.' },
               text: { vi: 'Tam giác **tù** thì hai chân ra ngoài cạnh. Kéo dài cạnh, đường cao vẫn vuông góc và H vẫn nằm **ngoài** tam giác.', en: 'In an **obtuse** triangle two feet miss the sides. Produce the side and the altitude stays perpendicular - now H lies **outside**.' } },
-            { svg: picRight, alt: { vi: 'Tam giác ABC vuông tại A với hai cạnh góc vuông AB, AC. Hai cạnh này chính là hai đường cao, nên trực tâm trùng đỉnh A.', en: 'Triangle ABC right-angled at A; the two legs AB and AC are themselves two altitudes, so the orthocenter is corner A.' },
+            { svg: picRight, alt: { vi: 'Tam giác ABC vuông tại A với hai cạnh góc vuông AB, AC. Hai cạnh này chính là hai đường cao, nên trực tâm trùng đỉnh A.', en: 'Triangle ABC right-angled at A; the two legs AB and AC are themselves two altitudes, so the orthocentre is corner A.' },
               text: { vi: 'Tam giác **vuông tại A**: hai cạnh góc vuông đã là đường cao, nên **H trùng A**.', en: 'In a triangle **right-angled at A** the two legs already are altitudes, so **H is A**.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Đường cao luôn nằm trong tam giác."** Sai. Đường cao vuông góc với **đường thẳng chứa cạnh**, nên ở tam giác tù chân của nó rơi ngoài đoạn cạnh, và trực tâm ra ngoài tam giác.', en: '**"An altitude always lies inside the triangle."** False. An altitude is perpendicular to the **line containing** the side, so in an obtuse triangle its foot falls outside the segment and the orthocenter leaves the triangle.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Đường cao luôn nằm trong tam giác."** Sai. Đường cao vuông góc với **đường thẳng chứa cạnh**, nên ở tam giác tù chân của nó rơi ngoài đoạn cạnh, và trực tâm ra ngoài tam giác.', en: '**"An altitude always lies inside the triangle."** False. An altitude is perpendicular to the **line containing** the side, so in an obtuse triangle its foot falls outside the segment and the orthocentre leaves the triangle.' } },
           { type: 'check', question: { id: 'c-foot', type: 'mcq',
             figure: { svg: picObtuse, alt: { vi: 'Tam giác tù ABC với chân đường cao E nằm ngoài cạnh AC, trên phần kéo dài của cạnh này.', en: 'Obtuse triangle ABC whose altitude foot E lies outside side AC, on the produced part of that side.' } },
             prompt: { vi: 'Chân đường cao kẻ từ B là E. Vì sao E không nằm trên đoạn AC?', en: 'E is the foot of the altitude from B. Why is E not on the segment AC?' },
             options: [
               { text: { vi: 'Vì đường cao vuông góc với đường thẳng chứa AC.', en: 'Because the altitude is perpendicular to the line containing AC.' }, correct: true, feedback: { vi: 'Đúng. Vuông góc với AC kéo dài thì chân có thể rơi ngoài đoạn AC; ở hình này nó ở phía ngoài A.', en: 'Right. Perpendicular to the produced line AC means the foot can miss the segment; here it lands beyond A.' } },
               { text: { vi: 'Vì E nằm ngoài đoạn AC nghĩa là đã kẻ sai.', en: 'Because an E outside segment AC means it was drawn wrongly.' }, feedback: { vi: 'Thử kẻ lại: đoạn từ B vuông góc với AC phải cắt đường thẳng ấy ở E, và E nằm ngoài đoạn. Không có cách kẻ nào khác.', en: 'Try again: the perpendicular from B must meet line AC at E, and E is outside the segment. There is no other perpendicular.' } },
-              { text: { vi: 'Vì tam giác tù không có đủ ba đường cao như tam giác nhọn.', en: 'Because an obtuse triangle lacks the three altitudes of an acute one.' }, feedback: { vi: 'Mọi tam giác đều có ba đường cao. Tam giác tù chỉ khác chỗ chân và trực tâm nằm ngoài.', en: 'Every triangle has three altitudes. An obtuse one differs only in where the feet and the orthocenter land.' } }
+              { text: { vi: 'Vì tam giác tù không có đủ ba đường cao như tam giác nhọn.', en: 'Because an obtuse triangle lacks the three altitudes of an acute one.' }, feedback: { vi: 'Mọi tam giác đều có ba đường cao. Tam giác tù chỉ khác chỗ chân và trực tâm nằm ngoài.', en: 'Every triangle has three altitudes. An obtuse one differs only in where the feet and the orthocentre land.' } }
             ],
             explain: { vi: 'Trong widget, ô "Chân ngoài cạnh" đếm đúng số chân như vậy cho hình con đang xem.', en: 'In the widget, the "Feet outside a side" box counts exactly these feet for the triangle you see.' } } },
 
@@ -463,18 +463,18 @@
               text: { vi: 'Các đường trung trực đồng quy tại O. Điểm O **cách đều ba đỉnh**, nên đường tròn tâm O đi qua A, B, C.', en: 'Perpendicular bisectors concur at O, **equally far from the corners**, so a circle centred at O passes through A, B and C.' } },
             { svg: picObisRight, alt: { vi: 'Tam giác vuông ABC tại A với các đường trung trực gặp nhau tại O là trung điểm cạnh huyền BC; đường tròn tâm O đi qua A, B, C.', en: 'Triangle ABC right-angled at A whose perpendicular bisectors meet at O, the midpoint of the hypotenuse BC; the circle centred at O passes through A, B and C.' },
               text: { vi: 'Tam giác vuông tại A: O là **trung điểm cạnh huyền**, nên OA = OB = OC = BC / 2.', en: 'Right-angled at A: O is the **midpoint of the hypotenuse**, so OA = OB = OC = BC / 2.' } },
-            { svg: picObisObtuse, alt: { vi: 'Tam giác tù ABC tại A: trực tâm H nằm phía trên tam giác, điểm O nằm phía dưới cạnh BC, hai điểm nối với nhau bằng nét đứt tím, đường tròn tâm O đi qua A, B, C.', en: 'Triangle ABC obtuse at A: the orthocenter H sits above the triangle while O sits below BC, the two joined by a purple dashed segment, with the circle centred at O through A, B and C.' },
+            { svg: picObisObtuse, alt: { vi: 'Tam giác tù ABC tại A: trực tâm H nằm phía trên tam giác, điểm O nằm phía dưới cạnh BC, hai điểm nối với nhau bằng nét đứt tím, đường tròn tâm O đi qua A, B, C.', en: 'Triangle ABC obtuse at A: the orthocentre H sits above the triangle while O sits below BC, the two joined by a purple dashed segment, with the circle centred at O through A, B and C.' },
               text: { vi: 'Tam giác tù: O cũng ra ngoài, và nằm **phía khác** của BC so với H. Hai điểm này không phải một.', en: 'Obtuse: O goes outside too, on the **other side** of BC from H. These two points are not the same one.' } }
           ] },
           { type: 'callout', kind: 'model', text: { vi: 'Hình vẽ dùng tam giác tù có hai chân đường cao ngoài cạnh để con nhìn thấy phần kéo dài. Trong widget, bấm "Tù tại A" để tự dựng lại hình đó và đọc số đo.', en: 'The drawing uses an obtuse triangle whose two feet miss the sides, so the produced parts are visible. In the widget press "Obtuse at A" to rebuild it and read the numbers.' } },
           { type: 'check', question: { id: 'c-where', type: 'mcq',
-            prompt: { vi: 'Giữ B và C, hạ A xuống gần cạnh BC hơn sao cho tam giác vẫn tù tại A. Trực tâm H đi đâu?', en: 'Keep B and C and lower A closer to BC, still obtuse at A. Where does the orthocenter H go?' },
+            prompt: { vi: 'Giữ B và C, hạ A xuống gần cạnh BC hơn sao cho tam giác vẫn tù tại A. Trực tâm H đi đâu?', en: 'Keep B and C and lower A closer to BC, still obtuse at A. Where does the orthocentre H go?' },
             options: [
               { text: { vi: 'H càng ra xa BC.', en: 'H moves further from BC.' }, correct: true, feedback: { vi: 'Ngược đời nhưng đúng: hai đường cao từ B và C gần như song song nên gặp nhau rất xa.', en: 'Counter-intuitive but true: the altitudes from B and C become nearly parallel, so they meet far away.' } },
               { text: { vi: 'H lại gần BC hơn.', en: 'H comes closer to BC.' }, feedback: { vi: 'Trong widget, con bấm "Tù tại A" rồi kéo A xuống đúng một nấc, tới A(2; 1,5), và xem H.', en: 'In the widget press "Obtuse at A", drag A down one grid step to A(2, 1.5) and watch H.' } },
               { text: { vi: 'H đứng yên vì B, C không đổi.', en: 'H stays put, since B and C do not move.' }, feedback: { vi: 'H tính từ cả ba đỉnh, nên đổi A là H đổi ngay.', en: 'H comes from all three corners, so moving A moves H.' } }
             ],
-            explain: { vi: 'Với A(2; 2) thì H(2; 6); hạ A xuống A(2; 1,5) thì H lên tới (2; 8).', en: 'For A(2, 2) the orthocenter is H(2, 6); drop A to A(2, 1.5) and H climbs to (2, 8).' } } },
+            explain: { vi: 'Với A(2; 2) thì H(2; 6); hạ A xuống A(2; 1,5) thì H lên tới (2; 8).', en: 'For A(2, 2) the orthocentre is H(2, 6); drop A to A(2, 1.5) and H climbs to (2, 8).' } } },
           { type: 'check', question: { id: 'm7-tpa-whatif-collinear', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Đào giếng cách đều ba nhà A, B, C, nhưng ba nhà nằm thẳng hàng trên một con đường. Có điểm O nào cách đều cả ba không?', en: 'A well must be equally far from houses A, B and C, but the three sit in a straight line on one road. Is there a point O equally far from all three?' },
             figure: { svg: picCollinear, alt: { vi: 'Ba ngôi nhà A, B, C nằm thẳng hàng trên một con đường ngang, với hai đường trung trực thẳng đứng d₁ của AB và d₂ của BC.', en: 'Three houses A, B, and C in a straight horizontal line, with vertical perpendicular bisectors d1 of AB and d2 of BC.' } },
@@ -508,7 +508,7 @@
             text: { vi: 'Ba đường cao đồng quy tại trực tâm H.', en: 'The three altitudes are concurrent at H.' } },
           { svg: picObtuse, alt: { vi: 'Tam giác tù: hai chân ngoài cạnh, H ngoài tam giác.', en: 'Obtuse triangle: two feet outside, H outside.' },
             text: { vi: 'Tam giác tù: chân ra ngoài cạnh, H ra ngoài tam giác.', en: 'Obtuse: feet outside the sides, H outside the triangle.' } },
-          { svg: picRight, alt: { vi: 'Tam giác vuông tại A có trực tâm trùng A.', en: 'A right triangle has its orthocenter at the right corner.' },
+          { svg: picRight, alt: { vi: 'Tam giác vuông tại A có trực tâm trùng A.', en: 'A right triangle has its orthocentre at the right corner.' },
             text: { vi: 'Tam giác vuông tại A thì H trùng đỉnh A.', en: 'Right-angled at A: H is corner A.' } },
           { svg: picPerpBis, alt: { vi: 'Các đường trung trực gặp nhau tại O cách đều ba đỉnh.', en: 'Perpendicular bisectors meet at O, equally far from the corners.' },
             text: { vi: 'Ba trung trực đồng quy tại O, O cách đều ba đỉnh.', en: 'The bisectors meet at O, equally far from the three corners.' } },
@@ -516,7 +516,7 @@
             text: { vi: 'Tam giác đều: G, I, H, O cùng một điểm.', en: 'Equilateral: G, I, H and O are one point.' } }
         ],
         links: [
-          { lesson: 'm7-triangle-medians-bisectors', note: { vi: 'Bài trước con đã phân biệt trọng tâm G và giao điểm ba đường phân giác. Bài này thêm hai điểm nữa: trực tâm H và điểm O cách đều ba đỉnh.', en: 'The previous lesson separated the centroid G from the crossing of the bisectors. This one adds two more points: the orthocenter H and the point O equidistant from the corners.' } },
+          { lesson: 'm7-triangle-medians-bisectors', note: { vi: 'Bài trước con đã phân biệt trọng tâm G và giao điểm ba đường phân giác. Bài này thêm hai điểm nữa: trực tâm H và điểm O cách đều ba đỉnh.', en: 'The previous lesson separated the centroid G from the crossing of the bisectors. This one adds two more points: the orthocentre H and the point O equidistant from the corners.' } },
           { lesson: 'm7-triangle-sides', note: { vi: 'Nhớ lại quan hệ góc - cạnh: tam giác tù tại A có cạnh BC dài nhất, và chỉ chân đường cao xuống BC còn nằm trên cạnh.', en: 'Recall the angle-side link: a triangle obtuse at A has the longest side BC, and only the foot on BC stays on its side.' } },
           { lesson: 'm7-isosceles', note: { vi: 'Trong tam giác cân tại A, đường cao từ A đồng thời là đường trung trực, phân giác và trung tuyến. Vì vậy điểm O nằm ngay trên đường cao ấy.', en: 'In a triangle isosceles at A, the altitude from A is at the same time the perpendicular bisector, the angle bisector and the median, so the point O lies on that very altitude.' } },
           { lesson: 'm7-angles', note: { vi: 'Đường cao chỉ cần một khái niệm: hai đường vuông góc với nhau, tức góc tạo thành bằng 90°. Bài Góc đã định nghĩa điều đó.', en: 'An altitude needs one idea only: two lines at right angles, meaning the angle between them is 90 degrees, which the angles lesson defined.' } },
@@ -532,7 +532,7 @@
             options: [
               { text: { vi: 'Vuông góc từ A đến đường thẳng chứa BC.', en: 'From A, perpendicular to the line containing BC.' }, correct: true, feedback: { vi: 'Đúng: vuông góc với **đường thẳng chứa** cạnh đối, không nhất thiết cắt ngay đoạn BC.', en: 'Right: perpendicular to the **line containing** the opposite side, not necessarily meeting the segment BC.' } },
               { text: { vi: 'Nối đỉnh A với trung điểm của cạnh BC.', en: 'Joins corner A to the midpoint of side BC.' }, feedback: { vi: 'Đó là trung tuyến của bài trước. Chân đường cao chỉ là trung điểm khi tam giác cân tại A.', en: 'That is a median, from the previous lesson. The foot becomes the midpoint only when the triangle is isosceles at A.' } },
-              { text: { vi: 'Nối đỉnh A với trực tâm H của tam giác.', en: 'Joins corner A to the orthocenter of the triangle.' }, feedback: { vi: 'Trực tâm là kết quả của ba đường cao, không dùng để định nghĩa một đường cao.', en: 'The orthocenter is what the three altitudes produce; it cannot define one of them.' } },
+              { text: { vi: 'Nối đỉnh A với trực tâm H của tam giác.', en: 'Joins corner A to the orthocentre of the triangle.' }, feedback: { vi: 'Trực tâm là kết quả của ba đường cao, không dùng để định nghĩa một đường cao.', en: 'The orthocentre is what the three altitudes produce; it cannot define one of them.' } },
               { text: { vi: 'Vuông góc từ đỉnh A đến chính cạnh AB.', en: 'From A, perpendicular to the side AB itself.' }, feedback: { vi: 'AB là cạnh đi qua chính A; cạnh đối diện với A là BC.', en: 'AB passes through A itself; the side opposite A is BC.' } }
             ],
             explain: { vi: 'Hai chữ quyết định: "vuông góc" và "đường thẳng chứa cạnh".', en: 'Two phrases decide it: "perpendicular" and "the line containing the side".' } },
@@ -541,14 +541,14 @@
             prompt: { vi: 'Chọn **tất cả** phát biểu đúng về ba đường cao của một tam giác.', en: 'Choose **all** correct statements about the three altitudes of a triangle.' },
             options: [
               { text: { vi: 'Mỗi tam giác có đúng ba đường cao.', en: 'Every triangle has exactly three altitudes.' }, correct: true, feedback: { vi: 'Một đường kẻ từ mỗi đỉnh.', en: 'One from each corner.' } },
-              { text: { vi: 'Ba đường cao cùng đi qua một điểm.', en: 'The three altitudes pass through one point.' }, correct: true, feedback: { vi: 'Điểm đó gọi là trực tâm.', en: 'That point is the orthocenter.' } },
+              { text: { vi: 'Ba đường cao cùng đi qua một điểm.', en: 'The three altitudes pass through one point.' }, correct: true, feedback: { vi: 'Điểm đó gọi là trực tâm.', en: 'That point is the orthocentre.' } },
               { text: { vi: 'Ở tam giác tù, có hai chân đường cao nằm ngoài cạnh.', en: 'In an obtuse triangle, two feet lie outside their sides.' }, correct: true, feedback: { vi: 'Đúng như hình tam giác tù: chỉ chân kẻ từ đỉnh tù là còn trên cạnh.', en: 'As in the obtuse picture: only the foot from the obtuse corner stays on its side.' } },
-              { text: { vi: 'Trực tâm luôn nằm trong tam giác.', en: 'The orthocenter is always inside the triangle.' }, feedback: { vi: 'Tam giác tù thì H ra ngoài; tam giác vuông thì H tại đỉnh vuông.', en: 'For an obtuse triangle H is outside; for a right one it is at the right corner.' } }
+              { text: { vi: 'Trực tâm luôn nằm trong tam giác.', en: 'The orthocentre is always inside the triangle.' }, feedback: { vi: 'Tam giác tù thì H ra ngoài; tam giác vuông thì H tại đỉnh vuông.', en: 'For an obtuse triangle H is outside; for a right one it is at the right corner.' } }
             ],
             explain: { vi: 'Ba đường cao luôn đồng quy; chỉ vị trí của H thay đổi theo dạng tam giác.', en: 'The three altitudes always concur; only the place of H changes with the shape.' } },
 
           { id: 'q-foot', type: 'mcq', kind: 'find-error',
-            figure: { svg: picObtuse, alt: { vi: 'Tam giác tù ABC với hai chân đường cao ngoài cạnh và trực tâm H ở ngoài tam giác.', en: 'Obtuse triangle ABC with two feet outside the sides and the orthocenter H outside.' } },
+            figure: { svg: picObtuse, alt: { vi: 'Tam giác tù ABC với hai chân đường cao ngoài cạnh và trực tâm H ở ngoài tam giác.', en: 'Obtuse triangle ABC with two feet outside the sides and the orthocentre H outside.' } },
             prompt: { vi: 'Bạn Hà nói: "Trong mọi tam giác, chân đường cao đều nằm trên cạnh đối diện." Câu đó sai ở đâu?', en: 'Ha says: "In every triangle the foot of an altitude lies on the opposite side." Where is that wrong?' },
             options: [
               { text: { vi: 'Sai với tam giác tù: chân rơi trên cạnh kéo dài.', en: 'Wrong for an obtuse one: the foot is on the produced side.' }, correct: true, feedback: { vi: 'Đúng. Hình này có hai chân như vậy: E ngoài đoạn AC và F ngoài đoạn AB.', en: 'Right. This picture has two such feet: E outside segment AC and F outside segment AB.' } },
@@ -558,7 +558,7 @@
             explain: { vi: 'Chân đường cao luôn nằm trên **đường thẳng chứa cạnh**; nó có thuộc đoạn cạnh hay không còn tuỳ dạng tam giác.', en: 'A foot always lies on the **line containing** the side; whether it also lies on the segment depends on the shape.' } },
 
           { id: 'q-where', type: 'mcq', kind: 'predict',
-            prompt: { vi: 'Một tam giác có trực tâm H nằm ngay tại một đỉnh. Tam giác đó là loại gì?', en: 'A triangle has its orthocenter H exactly at one corner. What kind of triangle is it?' },
+            prompt: { vi: 'Một tam giác có trực tâm H nằm ngay tại một đỉnh. Tam giác đó là loại gì?', en: 'A triangle has its orthocentre H exactly at one corner. What kind of triangle is it?' },
             options: [
               { text: { vi: 'Tam giác vuông.', en: 'A right-angled triangle.' }, correct: true, feedback: { vi: 'Hai cạnh góc vuông là hai đường cao, gặp nhau ở chính đỉnh vuông.', en: 'The two legs are altitudes that meet at the right corner.' } },
               { text: { vi: 'Tam giác đều.', en: 'An equilateral triangle.' }, feedback: { vi: 'Tam giác đều có G, I, H, O trùng nhau, nhưng điểm chung ấy nằm bên trong, không trùng đỉnh nào.', en: 'An equilateral triangle does have G, I, H and O at one point, but that point lies inside, not at a corner.' } },
@@ -568,14 +568,14 @@
 
           { id: 'q-what', type: 'mcq', kind: 'what-if',
             figure: { svg: picTrack, alt: { vi: 'Cạnh BC nằm ngang, đường thẳng đứng nét đứt đi qua D vuông góc với BC. Đỉnh A vẽ ở hai vị trí trên đường ấy, một cao một thấp, mũi tên chỉ A trượt xuống.', en: 'Base BC horizontal and a dashed vertical line through D, perpendicular to BC. Corner A is drawn at two places on that line, one high and one low, with an arrow showing A sliding down.' } },
-            prompt: { vi: 'Giữ B, C và cho A trượt xuống dọc đường thẳng đứng qua D. Trực tâm H đi thế nào?', en: 'Keep B and C and let A slide down the vertical line through D. How does the orthocenter H move?' },
+            prompt: { vi: 'Giữ B, C và cho A trượt xuống dọc đường thẳng đứng qua D. Trực tâm H đi thế nào?', en: 'Keep B and C and let A slide down the vertical line through D. How does the orthocentre H move?' },
             options: [
               { text: { vi: 'H leo ngược lên, vượt qua A lúc tam giác vuông rồi ra ngoài.', en: 'H climbs back up, passes A at the right-angle moment, then exits.' }, correct: true, feedback: { vi: 'Đúng: A càng xuống thấp, hai đường cao từ B và C càng dốc ngược lên và cắt nhau càng cao.', en: 'Right: the lower A goes, the steeper the altitudes from B and C climb, and the higher they cross.' } },
               { text: { vi: 'H xuống theo A và vẫn ở trong tam giác, vì H luôn nằm dưới A.', en: 'H moves down with A and stays inside, since H always sits below A.' }, feedback: { vi: 'Chỉ khi góc A còn nhọn thì H mới ở dưới A. Hãy xem ô "Trực tâm H ở đâu?" trong widget lúc kéo A xuống.', en: 'H stays below A only while angle A is acute. Watch the "Where is the orthocentre H?" box in the widget while you drag A down.' } },
               { text: { vi: 'H đứng yên vì đường thẳng đứng qua D không đổi.', en: 'H stays put, since the vertical line through D is fixed.' }, feedback: { vi: 'Đường thẳng qua D chứa H thật, nhưng vị trí của nó trên đường ấy đổi theo A.', en: 'That vertical line does contain H, but where H sits on it follows A.' } },
               { text: { vi: 'H nhảy tức khắc ra ngoài khi A vừa xuống dưới D.', en: 'H jumps straight outside the moment A drops below point D.' }, feedback: { vi: 'H không nhảy: nó leo dần, đổi chỗ cho A đúng lúc góc A thành vuông (khi A còn ở độ cao khoảng 3,5 ô) rồi mới ra ngoài.', en: 'H does not jump: it climbs steadily, swaps places with A exactly when angle A becomes right (A at a height of about 3.5 squares) and only then leaves the triangle.' } }
             ],
-            explain: { vi: 'Với B(0; 0), C(8; 0), A(2; h) thì H = (2; 12/h). h = 6 cho H(2; 2); h = 2 cho H(2; 6); h = √12 ≈ 3,5 (vuông tại A) cho H ≡ A.', en: 'For B(0,0), C(8,0), A(2,h) the orthocenter is H = (2; 12/h). h = 6 gives H(2,2); h = 2 gives H(2,6); h = sqrt(12) ≈ 3.5 (right angle at A) gives H = A.' } },
+            explain: { vi: 'Với B(0; 0), C(8; 0), A(2; h) thì H = (2; 12/h). h = 6 cho H(2; 2); h = 2 cho H(2; 6); h = √12 ≈ 3,5 (vuông tại A) cho H ≡ A.', en: 'For B(0,0), C(8,0), A(2,h) the orthocentre is H = (2; 12/h). h = 6 gives H(2,2); h = 2 gives H(2,6); h = sqrt(12) ≈ 3.5 (right angle at A) gives H = A.' } },
 
           { id: 'q-alt-num', type: 'numeric', kind: 'compute',
             figure: { svg: picRight, alt: { vi: 'Tam giác vuông tại A với cạnh huyền BC nằm ngang và đường cao AD từ A xuống BC.', en: 'Right triangle at A with hypotenuse BC horizontal and the altitude AD from A down to BC.' } },
@@ -590,8 +590,8 @@
             explain: { vi: 'Diện tích = (3·4)/2 = 6, cũng bằng (BC·AD)/2 = (5·AD)/2, suy ra AD = 12/5 = 2,4 cm.', en: 'Area = (3 · 4)/2 = 6, and also (BC · AD)/2 = (5 AD)/2, so AD = 12/5 = 2.4 cm.' } },
 
           { id: 'q-bhc', type: 'numeric', kind: 'compute',
-            figure: { svg: picBhc, alt: { vi: 'Tam giác tù ABC có góc A đánh dấu 100°, hai chân đường cao E, F nằm ngoài cạnh và trực tâm H ở ngoài tam giác, phía trên A.', en: 'Obtuse triangle ABC with angle A marked 100°; the feet E and F sit outside the sides and the orthocenter H is outside the triangle, above A.' } },
-            prompt: { vi: 'Tam giác tù ABC có góc A = 100° và trực tâm H nằm ngoài tam giác như hình. Tính góc BHC (đơn vị độ).', en: 'The obtuse triangle ABC has angle A = 100° and its orthocenter H outside the triangle, as shown. Find angle BHC (in degrees).' },
+            figure: { svg: picBhc, alt: { vi: 'Tam giác tù ABC có góc A đánh dấu 100°, hai chân đường cao E, F nằm ngoài cạnh và trực tâm H ở ngoài tam giác, phía trên A.', en: 'Obtuse triangle ABC with angle A marked 100°; the feet E and F sit outside the sides and the orthocentre H is outside the triangle, above A.' } },
+            prompt: { vi: 'Tam giác tù ABC có góc A = 100° và trực tâm H nằm ngoài tam giác như hình. Tính góc BHC (đơn vị độ).', en: 'The obtuse triangle ABC has angle A = 100° and its orthocentre H outside the triangle, as shown. Find angle BHC (in degrees).' },
             answer: 80, tolerance: 0, unit: { vi: 'độ', en: 'degrees' },
             commonErrors: [
               { value: 100, feedback: { vi: 'Hai góc này không bằng nhau. Hãy tính góc HBC và góc HCB trước, rồi dùng tổng ba góc của tam giác HBC.', en: 'Those two angles are not equal. Work out angles HBC and HCB first, then use the angle sum of triangle HBC.' } },
@@ -606,7 +606,7 @@
             prompt: { vi: 'Điểm O cách đều ba đỉnh A, B, C là giao điểm của ba đường nào?', en: 'The point O that is equally far from A, B and C is the crossing of which three lines?' },
             options: [
               { text: { vi: 'Ba đường trung trực.', en: 'Three perpendicular bisectors.' }, correct: true, feedback: { vi: 'Mọi điểm trên trung trực của BC đều cách đều B và C.', en: 'Every point on the bisector of BC is equally far from B and from C.' } },
-              { text: { vi: 'Ba đường cao.', en: 'Three altitudes of the triangle.' }, feedback: { vi: 'Ba đường cao cho trực tâm H; H không cách đều ba đỉnh.', en: 'The altitudes give the orthocenter H, which is not equidistant from the corners.' } },
+              { text: { vi: 'Ba đường cao.', en: 'Three altitudes of the triangle.' }, feedback: { vi: 'Ba đường cao cho trực tâm H; H không cách đều ba đỉnh.', en: 'The altitudes give the orthocentre H, which is not equidistant from the corners.' } },
               { text: { vi: 'Ba đường phân giác.', en: 'Three interior angle bisectors.' }, feedback: { vi: 'Ba phân giác cho điểm cách đều ba **cạnh**, không phải ba đỉnh.', en: 'The bisectors give the point equidistant from the three **sides**, not the corners.' } },
               { text: { vi: 'Ba đường trung tuyến.', en: 'Three medians of the triangle.' }, feedback: { vi: 'Ba trung tuyến cho trọng tâm G.', en: 'The medians give the centroid G.' } }
             ],
@@ -617,14 +617,14 @@
       /* 6 ---------------------------------------------------------------- */
       apply: {
         intro: { vi: 'Trên sân trường có ba vạch sơn cắt nhau thành một tam giác. Hai bài toán thật sau dùng đúng hai điểm vừa học.', en: 'On the schoolyard three painted lines form a triangle. The two real problems below use exactly the points you just met.' },
-        figure: { svg: picObisObtuse, alt: { vi: 'Tam giác tù ABC với trực tâm H phía trên và điểm O phía dưới cạnh BC, có đường tròn tâm O đi qua A, B, C vẽ nét đứt.', en: 'Obtuse triangle ABC with the orthocenter H above and the point O below BC, plus the dashed circle centred at O through A, B and C.' } },
+        figure: { svg: picObisObtuse, alt: { vi: 'Tam giác tù ABC với trực tâm H phía trên và điểm O phía dưới cạnh BC, có đường tròn tâm O đi qua A, B, C vẽ nét đứt.', en: 'Obtuse triangle ABC with the orthocentre H above and the point O below BC, plus the dashed circle centred at O through A, B and C.' } },
         mission: { vi: 'Cắt một tam giác tù bằng bìa, dùng ê-ke kẻ hai đường cao (phải kéo dài cạnh ra), đánh dấu giao điểm H. So xem H có nằm ngoài tam giác như trong hình không.', en: 'Cut an obtuse triangle from card, use a set square to draw two altitudes (the sides must be produced), and mark their crossing H. Check whether H really falls outside the triangle as in the picture.' },
         questions: [
           { id: 'q-well', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Ba nhà dân ở ba góc một mảnh vườn hình tam giác. Muốn đào một giếng cách đều ba nhà, phải dựng gì?', en: 'Three houses stand at the corners of a triangular garden. To dig a well equally far from all three, what should you build?' },
             options: [
               { text: { vi: 'Hai đường trung trực, lấy giao điểm.', en: 'Two perpendicular bisectors, then their crossing.' }, correct: true, feedback: { vi: 'Giao điểm đó cách đều ba đỉnh. Với vườn tù, giếng nằm ngoài vườn.', en: 'That crossing is equally far from the three corners. For an obtuse garden the well lands outside it.' } },
-              { text: { vi: 'Hai đường cao, lấy giao điểm.', en: 'Two altitudes, then their crossing point.' }, feedback: { vi: 'Trực tâm không cách đều ba đỉnh; nó chỉ là điểm chung của ba đường vuông góc với cạnh.', en: 'The orthocenter is not equidistant from the corners; it only joins the three lines perpendicular to the sides.' } },
+              { text: { vi: 'Hai đường cao, lấy giao điểm.', en: 'Two altitudes, then their crossing point.' }, feedback: { vi: 'Trực tâm không cách đều ba đỉnh; nó chỉ là điểm chung của ba đường vuông góc với cạnh.', en: 'The orthocentre is not equidistant from the corners; it only joins the three lines perpendicular to the sides.' } },
               { text: { vi: 'Hai đường phân giác trong, lấy giao điểm.', en: 'Two interior angle bisectors, then their crossing point.' }, feedback: { vi: 'Điểm đó cách đều ba **cạnh** của vườn, tức ba hàng rào, chứ không phải ba ngôi nhà.', en: 'That point is equally far from the three **sides**, i.e. from the three fences, not from the houses.' } }
             ],
             explain: { vi: 'Cách đều ba đỉnh thì dùng trung trực; cách đều ba cạnh thì dùng phân giác.', en: 'Equidistant from corners: perpendicular bisectors. Equidistant from sides: angle bisectors.' } },
@@ -634,7 +634,7 @@
             prompt: { vi: 'Vì sao trong tam giác **đều** chỉ có một điểm chung cho G, I, H và O?', en: 'Why does an **equilateral** triangle have just one shared point for G, I, H and O?' },
             options: [
               { text: { vi: 'Vì mỗi đường cao cũng là trung tuyến, phân giác, trung trực.', en: 'Each altitude is also a median, angle bisector and perpendicular bisector.' }, correct: true, feedback: { vi: 'Đúng. Tam giác cân tại A thì đường cao từ A đồng thời là trung trực, phân giác, trung tuyến; tam giác đều cân tại cả ba đỉnh.', en: 'Right. In a triangle isosceles at A the altitude from A is also the perpendicular bisector, the angle bisector and the median; an equilateral triangle is isosceles at all three corners.' } },
-              { text: { vi: 'Vì tam giác đều không có trực tâm, chỉ có trọng tâm.', en: 'An equilateral triangle has no orthocenter at all, only a centroid.' }, feedback: { vi: 'Nó có đủ bốn điểm, chỉ là bốn điểm trùng nhau.', en: 'It has all four points; they simply coincide.' } },
+              { text: { vi: 'Vì tam giác đều không có trực tâm, chỉ có trọng tâm.', en: 'An equilateral triangle has no orthocentre at all, only a centroid.' }, feedback: { vi: 'Nó có đủ bốn điểm, chỉ là bốn điểm trùng nhau.', en: 'It has all four points; they simply coincide.' } },
               { text: { vi: 'Vì ba đường cao song song với nhau nên chẳng bao giờ gặp nhau.', en: 'Its three altitudes run parallel to each other, so they never meet.' }, feedback: { vi: 'Song song thì không gặp nhau; ở đây ba đường cao rõ ràng cắt nhau trong tam giác.', en: 'Parallel lines never meet; here the three altitudes clearly cross inside the triangle.' } }
             ],
             explain: { vi: 'Tam giác cân tại A: đường cao từ A đồng thời là trung trực, phân giác, trung tuyến. Tam giác đều cân tại mỗi đỉnh, nên ba loại đường trùng nhau và G, I, H, O gom làm một.', en: 'Isosceles at A: the altitude from A is also the perpendicular bisector, the angle bisector and the median. An equilateral triangle is isosceles at every corner, so the lines coincide and G, I, H, O merge into one.' } },
@@ -654,9 +654,9 @@
       review: {
         cards: [
           { id: 'card-alt', front: { vi: 'Đường cao của tam giác khác trung tuyến ở chỗ nào?', en: 'How does an altitude differ from a median?' }, back: { vi: 'Trung tuyến nối đỉnh với trung điểm cạnh đối. Đường cao nối đỉnh với chân vuông góc trên đường thẳng chứa cạnh đối.', en: 'A median joins a corner to the midpoint of the opposite side. An altitude joins a corner to the perpendicular foot on the line containing that side.' } },
-          { id: 'card-ortho', front: { vi: 'Trực tâm là gì?', en: 'What is the orthocenter?' }, back: { vi: 'Điểm chung của ba đường cao tam giác.', en: 'The common point of the three altitudes of a triangle.' }, figure: { svg: picThreeAlt, alt: { vi: 'Ba đường cao gặp nhau tại H.', en: 'Three altitudes meeting at H.' } } },
-          { id: 'card-obtuse', front: { vi: 'Tam giác tù thì ba đường cao thế nào?', en: 'What happens to the altitudes of an obtuse triangle?' }, back: { vi: 'Hai chân đường cao rơi ngoài cạnh, phải kéo dài cạnh. Trực tâm nằm ngoài tam giác.', en: 'Two feet land outside their sides, so the sides must be produced. The orthocenter lies outside the triangle.' }, figure: { svg: picObtuse, alt: { vi: 'Tam giác tù với hai chân ngoài cạnh và H ở ngoài.', en: 'Obtuse triangle with two outside feet and H outside.' } } },
-          { id: 'card-right', front: { vi: 'Tam giác vuông tại A có trực tâm ở đâu?', en: 'Where is the orthocenter of a triangle right-angled at A?' }, back: { vi: 'Tại đỉnh A, vì AB và AC đã là hai đường cao.', en: 'At corner A, since AB and AC are already two altitudes.' }, figure: { svg: picRight, alt: { vi: 'Tam giác vuông với H trùng A.', en: 'Right triangle with H at A.' } } },
+          { id: 'card-ortho', front: { vi: 'Trực tâm là gì?', en: 'What is the orthocentre?' }, back: { vi: 'Điểm chung của ba đường cao tam giác.', en: 'The common point of the three altitudes of a triangle.' }, figure: { svg: picThreeAlt, alt: { vi: 'Ba đường cao gặp nhau tại H.', en: 'Three altitudes meeting at H.' } } },
+          { id: 'card-obtuse', front: { vi: 'Tam giác tù thì ba đường cao thế nào?', en: 'What happens to the altitudes of an obtuse triangle?' }, back: { vi: 'Hai chân đường cao rơi ngoài cạnh, phải kéo dài cạnh. Trực tâm nằm ngoài tam giác.', en: 'Two feet land outside their sides, so the sides must be produced. The orthocentre lies outside the triangle.' }, figure: { svg: picObtuse, alt: { vi: 'Tam giác tù với hai chân ngoài cạnh và H ở ngoài.', en: 'Obtuse triangle with two outside feet and H outside.' } } },
+          { id: 'card-right', front: { vi: 'Tam giác vuông tại A có trực tâm ở đâu?', en: 'Where is the orthocentre of a triangle right-angled at A?' }, back: { vi: 'Tại đỉnh A, vì AB và AC đã là hai đường cao.', en: 'At corner A, since AB and AC are already two altitudes.' }, figure: { svg: picRight, alt: { vi: 'Tam giác vuông với H trùng A.', en: 'Right triangle with H at A.' } } },
           { id: 'card-obis', front: { vi: 'Giao điểm ba đường trung trực có tính chất gì?', en: 'What is special about the crossing of the three perpendicular bisectors?' }, back: { vi: 'Nó cách đều ba đỉnh, nên đường tròn tâm O đi qua cả ba đỉnh A, B, C.', en: 'It is equally far from the three corners, so the circle centred at O passes through A, B and C.' }, figure: { svg: picPerpBis, alt: { vi: 'Ba trung trực gặp nhau tại O với đường tròn tâm O đi qua ba đỉnh.', en: 'Three perpendicular bisectors meeting at O with the circle centred at O through the three corners.' } } },
           { id: 'card-pairs', front: { vi: 'Phân biệt bốn điểm G, I, H, O của một tam giác thường.', en: 'Tell apart the four points G, I, H, O of a general triangle.' }, back: { vi: 'G: ba trung tuyến, G nằm trên mỗi trung tuyến, cách đỉnh 2/3 độ dài trung tuyến. I: ba phân giác, cách đều ba cạnh. H: ba đường cao. O: ba trung trực, cách đều ba đỉnh. Chỉ tam giác đều mới gom cả bốn về một điểm.', en: 'G: three medians, G lies on each median at 2/3 of its length from the corner. I: three bisectors, equidistant from the sides. H: three altitudes. O: three perpendicular bisectors, equidistant from the corners. Only an equilateral triangle merges all four.' } }
         ]

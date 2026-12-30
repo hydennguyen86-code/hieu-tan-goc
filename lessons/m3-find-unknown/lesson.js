@@ -368,7 +368,7 @@
             prompt: q('Kết nối bài Nhân, chia trong bảng: 7 túi kẹo giống nhau có tất cả 63 viên (? × 7 = 63). Mỗi túi có bao nhiêu viên kẹo?', 'Connecting to Times Tables: 7 equal candy bags hold 63 candies in total (? × 7 = 63). How many candies are in each bag?'),
             figure: {
               svg: figConnectMulDiv(),
-              alt: q('Sơ đồ 7 phần bằng nhau chưa biết ghép lại thành tổng 63.', 'Bar diagram of 7 equal unknown parts totaling 63.')
+              alt: q('Sơ đồ 7 phần bằng nhau chưa biết ghép lại thành tổng 63.', 'Bar diagram of 7 equal unknown parts totalling 63.')
             },
             options: [
               {

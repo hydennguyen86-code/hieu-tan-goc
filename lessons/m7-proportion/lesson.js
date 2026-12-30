@@ -464,7 +464,7 @@
             { via: q('Giữ tỉ số quả cam trên số ly', 'Keep the ratio of oranges to glasses'),
               title: q('Tam suất thuận', 'Direct proportion'),
               body: q('2 : 3 = x : 6. Nhân chéo được 3 × x = 2 × 6. Vậy x = (2 × 6) : 3.',
-                '2 : 3 = x : 6. Cross multiply: 3 × x = 2 × 6. So x = (2 × 6) ÷ 3.'),
+                '2 ÷ 3 = x ÷ 6. Cross multiply: 3 × x = 2 × 6. So x = (2 × 6) ÷ 3.'),
               skill: 'prop-cross' },
             { via: q('Cả hai cách đều cho', 'Both methods give'),
               title: q('4 quả cam', '4 oranges'),

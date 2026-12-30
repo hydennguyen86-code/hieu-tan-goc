@@ -609,7 +609,7 @@
               { value: 5940, feedback: { vi: 'Con đã nhân với 3. Trong 1 giây, dây chỉ thực hiện một phần ba số dao động đó.', en: 'You multiplied by 3. In 1 second the string makes only a third of those vibrations.' } }
             ],
             wrongFeedback: { vi: 'Tần số là số dao động trong 1 giây. Trong 3 giây có 1 980 dao động, vậy 1 giây có bao nhiêu?', en: 'Frequency is vibrations per second. 1,980 vibrations in 3 seconds: how many in 1 second?' },
-            explain: { vi: '1 980 : 3 = 660 dao động mỗi giây, tức là 660 Hz.', en: '1,980 / 3 = 660 vibrations per second, that is 660 Hz.' } },
+            explain: { vi: '1 980 : 3 = 660 dao động mỗi giây, tức là 660 Hz.', en: '1,980 ÷ 3 = 660 vibrations per second, that is 660 Hz.' } },
 
           { id: 'p-media', type: 'order', kind: 'explain',
             prompt: { vi: 'Con hãy sắp xếp theo tốc độ truyền âm, từ **chậm nhất** đến **nhanh nhất**.', en: 'Put these in order of the speed of sound, from SLOWEST to FASTEST:' },

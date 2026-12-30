@@ -418,7 +418,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"90\" y=\"44\" width=\"200\" height=\"120\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M130,44V164M170,44V164M210,44V164M250,44V164M90,84H290M90,124H290\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"190\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"322\" y=\"112\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 cm</text></svg>",
    "alt": {
     "vi": "Hình chữ nhật 5×3 vẽ trên lưới ô 1 cm",
-    "en": "5x3 rectangle drawn on 1 cm grid"
+    "en": "5×3 rectangle drawn on 1 cm grid"
    }
   }
  },
@@ -612,12 +612,12 @@
    },
    {
     "vi": "An cần mở compa rộng bằng nửa đường kính: 8 : 2 = 4 cm.",
-    "en": "An must open the compass to half the diameter: 8 : 2 = 4 cm."
+    "en": "An must open the compass to half the diameter: 8 ÷ 2 = 4 cm."
    }
   ],
   "model": {
    "vi": "An làm sai. Mở compa 8 cm sẽ cho đường kính 16 cm. An chỉ cần mở 8 : 2 = 4 cm thôi.",
-   "en": "An is wrong. Compass width is the radius, so 8 cm makes a 16 cm diameter. An should open it to 8 : 2 = 4 cm."
+   "en": "An is wrong. Compass width is the radius, so 8 cm makes a 16 cm diameter. An should open it to 8 ÷ 2 = 4 cm."
   },
   "explain": {
    "vi": "Đường kính luôn dài gấp đôi bán kính, nên độ mở compa bằng một nửa đường kính muốn vẽ.",

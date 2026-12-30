@@ -545,7 +545,7 @@
   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"28\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Cùng 12 m rào</text><text class=\"en\" x=\"200\" y=\"51\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">Same 12 m of fence</text></g><rect x=\"24\" y=\"96\" width=\"150\" height=\"30\" fill=\"#dcfce7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><path d=\"M54,96V126M84,96V126M114,96V126M144,96V126\" stroke=\"#92400e\" stroke-width=\"1.5\"/><text x=\"99\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">A: 5 × 1</text><rect x=\"236\" y=\"58\" width=\"90\" height=\"90\" fill=\"#dcfce7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><path d=\"M266,58V148M296,58V148M236,88H326M236,118H326\" stroke=\"#92400e\" stroke-width=\"1.5\"/><text x=\"281\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">B: 3 × 3</text><circle cx=\"200\" cy=\"112\" r=\"20\" fill=\"#ea580c\"/><text x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
   "alt": {
    "vi": "Hai vườn A (5×1) và B (3×3) cùng 12 m hàng rào",
-   "en": "Gardens A (5x1) and B (3x3) both with 12 m fence"
+   "en": "Gardens A (5×1) and B (3×3) both with 12 m fence"
   }
  },
  "figures": {
@@ -560,21 +560,21 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"40\" y=\"44\" width=\"168\" height=\"92\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"44\" x2=\"208\" y2=\"44\" stroke=\"#dc2626\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"44\" x2=\"40\" y2=\"136\" stroke=\"#dc2626\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">6 cm</text><text x=\"20\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">2</text><rect x=\"224\" y=\"54\" width=\"158\" height=\"84\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"303\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Bi: 6 + 2</text><text x=\"303\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">= 8 cm?</text><circle cx=\"356\" cy=\"176\" r=\"22\" fill=\"#ea580c\"/><text x=\"356\" y=\"185\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
    "alt": {
     "vi": "Hình chữ nhật 6×2 chỉ tô đậm 2 cạnh kèm lời Bi 6+2=8?",
-    "en": "Rectangle 6x2 with only 2 sides highlighted and Bi 6+2=8?"
+    "en": "Rectangle 6×2 with only 2 sides highlighted and Bi 6+2=8?"
    }
   },
   "p-square": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"66\" y=\"46\" width=\"120\" height=\"120\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M106,46V166M146,46V166M66,86H186M66,126H186\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"126\" y=\"36\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">3 cm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Chu vi: ? cm</text><text class=\"en\" x=\"294\" y=\"105\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Perimeter: ? cm</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">Diện tích: ? cm²</text><text class=\"en\" x=\"294\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#16a34a\">Area: ? cm²</text></g></svg>",
    "alt": {
     "vi": "Hình vuông 3×3 ô hỏi chu vi và diện tích",
-    "en": "3x3 square grid asking perimeter and area"
+    "en": "3×3 square grid asking perimeter and area"
    }
   },
   "p-whatif": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"44\" y=\"60\" width=\"138\" height=\"92\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><path d=\"M90,60V152M136,60V152M44,106H182\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><rect x=\"182\" y=\"60\" width=\"138\" height=\"92\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><text x=\"113\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">3 cm</text><text x=\"251\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ 3 cm</text><text x=\"251\" y=\"116\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">? cm²</text></svg>",
    "alt": {
     "vi": "Hình 3×2 kéo dài gấp đôi thành 6×2",
-    "en": "3x2 rectangle doubled to 6x2"
+    "en": "3×2 rectangle doubled to 6×2"
    }
   },
   "p-number": {
@@ -588,7 +588,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"128\" y=\"34\" width=\"144\" height=\"114\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"26\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4 m</text><text x=\"286\" y=\"98\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Diện tích nền nhà: ?</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Floor area: ?</text></g></svg>",
    "alt": {
     "vi": "Sàn 4×3 ô vuông 1 m hỏi số tấm xốp",
-    "en": "4x3 metre floor grid asking number of tiles"
+    "en": "4×3 metre floor grid asking number of tiles"
    }
   }
  },
@@ -601,7 +601,7 @@
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"60\" y=\"20\" width=\"80\" height=\"60\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M80,20V80M100,20V80M120,20V80M60,40H140M60,60H140\" stroke=\"#64748b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">12 tấm</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">12 tiles</text></g></svg>",
     "alt": {
      "vi": "12 tấm xốp kèm lưới 4×3",
-     "en": "12 tiles with 4x3 grid"
+     "en": "12 tiles with 4×3 grid"
     }
    },
    {
@@ -654,7 +654,7 @@
   "points": [
    {
     "vi": "Diện tích vườn A là 5 × 1 = 5 m², vườn B là 3 × 3 = 9 m².",
-    "en": "Garden A area is 5 x 1 = 5 sq m; Garden B is 3 x 3 = 9 sq m."
+    "en": "Garden A area is 5 × 1 = 5 sq m; Garden B is 3 × 3 = 9 sq m."
    },
    {
     "vi": "Vườn B trồng được nhiều rau hơn vì có diện tích lớn hơn.",
@@ -663,7 +663,7 @@
   ],
   "model": {
    "vi": "Vườn A có diện tích 5 × 1 = 5 m². Vườn B có diện tích 3 × 3 = 9 m². Vậy vườn B trồng được nhiều rau hơn.",
-   "en": "Garden A has area 5 x 1 = 5 sq m. Garden B has area 3 x 3 = 9 sq m. So Garden B grows more vegetables."
+   "en": "Garden A has area 5 × 1 = 5 sq m. Garden B has area 3 × 3 = 9 sq m. So Garden B grows more vegetables."
   },
   "explain": {
    "vi": "Hai hình cùng chu vi vẫn có thể có diện tích rất khác nhau; diện tích quyết định phần đất trồng bên trong.",
@@ -673,7 +673,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"24\" y=\"72\" width=\"150\" height=\"30\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><path d=\"M54,72V102M84,72V102M114,72V102M144,72V102\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"99\" y=\"148\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">A: ? m²</text><rect x=\"236\" y=\"44\" width=\"90\" height=\"90\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M266,44V134M296,44V134M236,74H326M236,104H326\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"281\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">B: ? m²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Cùng 12 m rào</text><text class=\"en en-swap\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Same 12 m of fence</text></g></svg>",
    "alt": {
     "vi": "Vườn A (5×1) và B (3×3) cùng 12 m rào hỏi diện tích",
-    "en": "Gardens A (5x1) and B (3x3) asking areas"
+    "en": "Gardens A (5×1) and B (3×3) asking areas"
    }
   }
  }

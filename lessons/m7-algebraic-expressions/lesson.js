@@ -262,7 +262,7 @@
               text: q('Tìm phần nhỏ trước: lập phương của y là y³. Rồi ghép: tổng của x và y³ là x + y³.', 'Find the small part first: the cube of y is y³. Then join: the sum of x and y³ is x + y³.') },
             { svg: picCubeTest, alt: q('Với x = 2, y = 2: x + y³ = 2 + 8 = 10, còn (x + y)³ = 64.', 'At x = 2, y = 2: x + y³ = 2 + 8 = 10, but (x + y)³ = 64.'),
               text: q('Đặt ngoặc sai là ra biểu thức khác: thử x = 2, y = 2 được 10 và 64.', 'Misplaced brackets give a different expression: at x = 2, y = 2 you get 10 and 64.') },
-            { svg: picHalf, alt: q('Nửa tổng của a và b: (a + b) : 2 đúng, a + b : 2 sai. Với a = 4, b = 6: 5 và 7.', 'Half the sum of a and b: (a + b) : 2 right, a + b : 2 wrong. At a = 4, b = 6: 5 and 7.'),
+            { svg: picHalf, alt: q('Nửa tổng của a và b: (a + b) : 2 đúng, a + b : 2 sai. Với a = 4, b = 6: 5 và 7.', 'Half the sum of a and b: (a + b) ÷ 2 right, a + b ÷ 2 wrong. At a = 4, b = 6: 5 and 7.'),
               text: q('“Nửa tổng” là chia cả tổng, nên tổng phải nằm trong ngoặc: (a + b) : 2.', '“Half the sum” halves the whole sum, so the sum needs brackets: (a + b) : 2.') }
           ] },
           { type: 'check', question: { id: 'c-words', type: 'mcq',
@@ -292,7 +292,7 @@
           { type: 'callout', kind: 'myth', text: q('**“Cộng hai giá rồi nhân với tổng số vé.”** Sai, vì mỗi loại vé có giá riêng. 80 000(x + y) chỉ đúng khi không mua vé nào. Phải nhân từng loại rồi cộng: 55 000x + 25 000y.',
             '**“Add the two prices and multiply by all the tickets.”** Wrong: each kind has its own price. 80,000(x + y) is only right when nothing is bought. Multiply each kind, then add: 55,000x + 25,000y.') },
           { type: 'callout', kind: 'myth', text: q('**“Đọc chữ nào viết ngay chữ đó.”** Viết “nửa tổng của a và b” thành a + b : 2 là sai, vì phép chia làm trước phép cộng. Phần nào cần làm trước thì đặt trong ngoặc.',
-            '**“Write each word as you read it.”** Writing “half the sum of a and b” as a + b : 2 is wrong, because division is done before addition. Put the part done first in brackets.') },
+            '**“Write each word as you read it.”** Writing “half the sum of a and b” as a + b ÷ 2 is wrong, because division is done before addition. Put the part done first in brackets.') },
           { type: 'callout', kind: 'tip', text: q('Viết xong, thử ngay với một hai bộ số nhỏ: tính thẳng từ tình huống rồi so với biểu thức. Lệch một lần là biểu thức sai.',
             'When done, test with one or two small sets of numbers: work the situation out directly and compare. One mismatch means the expression is wrong.') }
         ]
@@ -307,7 +307,7 @@
           { svg: picPerTicket, alt: q('55 000 · x viết gọn 55 000x.', '55,000 · x written 55,000x.'), text: q('Giá một vé nhân số vé: 55 000x.', 'One ticket\'s price times the count: 55,000x.') },
           { svg: picSum, alt: q('55 000x + 25 000y, không phải 80 000(x + y).', '55,000x + 25,000y, not 80,000(x + y).'), text: q('Mỗi loại một giá thì nhân riêng rồi cộng.', 'Different prices: multiply each, then add.') },
           { svg: picTree, alt: q('Tổng của x và lập phương của y là x + y³.', 'The sum of x and the cube of y is x + y³.'), text: q('Đọc lời: tìm phần nhỏ trước, ghép sau.', 'Words: small part first, then join.') },
-          { svg: picHalf, alt: q('(a + b) : 2 khác a + b : 2.', '(a + b) : 2 is not a + b : 2.'), text: q('Phần làm trước đặt trong ngoặc.', 'Brackets round what is done first.') },
+          { svg: picHalf, alt: q('(a + b) : 2 khác a + b : 2.', '(a + b) ÷ 2 is not a + b ÷ 2.'), text: q('Phần làm trước đặt trong ngoặc.', 'Brackets round what is done first.') },
           { svg: picPerim, alt: q('Chu vi 2(a + b), diện tích ab.', 'Perimeter 2(a + b), area ab.'), text: q('Chu vi là đi một vòng: 2(a + b).', 'Perimeter is one walk round: 2(a + b).') }
         ],
         links: [
@@ -318,11 +318,11 @@
       practice: {
         questions: [
           { id: 'p-half', type: 'mcq', kind: 'find-error',
-            prompt: q('Lan viết “nửa hiệu của m và n” là m − n : 2. Lan sai ở đâu?', 'Lan writes “half the difference of m and n” as m − n : 2. Where is her mistake?'),
+            prompt: q('Lan viết “nửa hiệu của m và n” là m − n : 2. Lan sai ở đâu?', 'Lan writes “half the difference of m and n” as m − n ÷ 2. Where is her mistake?'),
             options: [
-              { text: q('Thiếu ngoặc: phải là (m − n) : 2', 'Missing brackets: it should be (m − n) : 2'), correct: true, feedback: q('Đúng. Không có ngoặc thì chỉ n bị chia 2. Thử m = 10, n = 4: (10 − 4) : 2 = 3, còn 10 − 4 : 2 = 8.', 'Right. Without brackets only n is halved. Try m = 10, n = 4: (10 − 4) : 2 = 3, but 10 − 4 : 2 = 8.') },
+              { text: q('Thiếu ngoặc: phải là (m − n) : 2', 'Missing brackets: it should be (m − n) : 2'), correct: true, feedback: q('Đúng. Không có ngoặc thì chỉ n bị chia 2. Thử m = 10, n = 4: (10 − 4) : 2 = 3, còn 10 − 4 : 2 = 8.', 'Right. Without brackets only n is halved. Try m = 10, n = 4: (10 − 4) ÷ 2 = 3, but 10 − 4 ÷ 2 = 8.') },
               { text: q('Phải nhân đôi hiệu thành 2(m − n)', 'She must double the difference: 2(m − n)'), feedback: q('2(m − n) là gấp đôi hiệu. Nửa hiệu thì phải chia 2.', '2(m − n) doubles the difference. Half the difference divides by 2.') },
-              { text: q('Lan viết đúng vì chia làm sau trừ', 'Lan is right: division comes after subtraction'), feedback: q('Chia làm trước trừ, nên m − n : 2 = m − (n : 2). Đó không phải nửa hiệu.', 'Division comes before subtraction, so m − n : 2 = m − (n : 2). That is not half the difference.') }
+              { text: q('Lan viết đúng vì chia làm sau trừ', 'Lan is right: division comes after subtraction'), feedback: q('Chia làm trước trừ, nên m − n : 2 = m − (n : 2). Đó không phải nửa hiệu.', 'Division comes before subtraction, so m − n ÷ 2 = m − (n ÷ 2). That is not half the difference.') }
             ],
             explain: q('Cụm “nửa hiệu” tác động lên cả hiệu, nên hiệu phải được đặt trong ngoặc.', '“Half the difference” acts on the whole difference, so the difference goes in brackets.') },
 
@@ -474,7 +474,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"196\" height=\"36\" rx=\"6\" fill=\"#2563eb\" opacity=\"0.85\"/><text x=\"122\" y=\"59\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">m</text><rect x=\"24\" y=\"80\" width=\"110\" height=\"36\" rx=\"6\" fill=\"#ea580c\" opacity=\"0.85\"/><text x=\"79\" y=\"105\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">n</text><path d=\"M134,82 Q134,94 146,94 L165,94 Q177,94 177,106 Q177,94 189,94 L208,94 Q220,94 220,82\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"177\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#475569\">m − n</text><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"172\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Chia đôi cả hiệu</text><text class=\"en\" x=\"122\" y=\"191\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Halve the whole difference</text></g><rect x=\"246\" y=\"34\" width=\"136\" height=\"106\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Lan viết:</text><text class=\"en\" x=\"314\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Lan writes:</text></g><text x=\"314\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">m − n : 2</text></svg>",
    "alt": {
     "vi": "Thanh m dài hơn thanh n, phần chênh m − n cần chia đôi, cạnh bảng Lan ghi m − n : 2.",
-    "en": "Bar m is longer than bar n; the gap m − n is to be halved, beside Lan writing m − n : 2."
+    "en": "Bar m is longer than bar n; the gap m − n is to be halved, beside Lan writing m − n ÷ 2."
    }
   },
   "p-price-up": {
@@ -518,7 +518,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"14\" width=\"180\" height=\"192\" rx=\"12\" fill=\"#fff1f2\"/><rect x=\"206\" y=\"14\" width=\"180\" height=\"192\" rx=\"12\" fill=\"#ecfdf5\"/><line x1=\"200\" y1=\"14\" x2=\"200\" y2=\"206\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><text x=\"104\" y=\"44\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a + b : 2</text><rect x=\"34\" y=\"70\" width=\"76\" height=\"34\" rx=\"5\" fill=\"#2563eb\"/><rect x=\"112\" y=\"70\" width=\"60\" height=\"34\" rx=\"5\" fill=\"#ea580c\"/><line x1=\"142\" y1=\"62\" x2=\"142\" y2=\"112\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4,3\"/><text x=\"72\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">a</text><text x=\"142\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Chỉ chia b</text><text class=\"en\" x=\"104\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Halve b only</text></g><text x=\"296\" y=\"44\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">(a + b) : 2</text><rect x=\"226\" y=\"70\" width=\"76\" height=\"34\" rx=\"5\" fill=\"#2563eb\"/><rect x=\"304\" y=\"70\" width=\"60\" height=\"34\" rx=\"5\" fill=\"#ea580c\"/><line x1=\"295\" y1=\"62\" x2=\"295\" y2=\"112\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-dasharray=\"4,3\"/><text x=\"260\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">a</text><text x=\"334\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Chia cả tổng</text><text class=\"en\" x=\"296\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Halve whole sum</text></g></svg>",
    "alt": {
     "vi": "So sánh a + b : 2 chỉ chia b với (a + b) : 2 chia cả tổng.",
-    "en": "Comparison of a + b : 2 halving only b versus (a + b) : 2 halving the entire sum."
+    "en": "Comparison of a + b ÷ 2 halving only b versus (a + b) ÷ 2 halving the entire sum."
    }
   }
  },

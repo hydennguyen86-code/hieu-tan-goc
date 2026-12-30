@@ -452,12 +452,12 @@
               'A drummer keeps 120 BPM while a flute plays a 440 Hz note. Each second, how do the flute’s cycles compare with the drum’s beats?'
             ),
             options: [
-              opt('Sóng sáo lặp 440 lần/s, gấp 220 lần nhịp 2 phách/s', 'Flute repeats 440/s, 220 times the 2 beats/s pace', true, q('Đúng! 440 / 2 = 220 lần.', 'Right! 440 / 2 = 220 times.')),
+              opt('Sóng sáo lặp 440 lần/s, gấp 220 lần nhịp 2 phách/s', 'Flute repeats 440/s, 220 times the 2 beats/s pace', true, q('Đúng! 440 / 2 = 220 lần.', 'Right! 440 ÷ 2 = 220 times.')),
               opt('Sóng sáo lặp 440 lần/s, gấp 3,7 lần số 120 BPM', 'Flute repeats 440/s, about 3.7 times the 120 BPM', false, q('120 BPM tính theo phút, còn 440 Hz tính theo giây; phải đổi 120 BPM = 2 phách/s trước khi chia.', '120 BPM is per minute while 440 Hz is per second; convert 120 BPM = 2 beats/s first.')),
               opt('Hai đại lượng bằng nhau vì chơi chung một bản nhạc', 'Both are equal because they play the exact same song', false, q('Cùng bản nhạc là cùng nhịp BPM (2 phách/s), còn sóng âm sáo rung 440 lần/s.', 'Playing together means sharing BPM (2 beats/s), while the flute wave vibrates 440 times/s.')),
               opt('Tốc độ trống lớn hơn vì 120 phách kéo dài cả phút', 'Drum rate is larger since 120 beats fill a minute', false, q('Quy về cùng 1 giây: trống có 2 phách/s, nhỏ hơn rất nhiều so với 440 dao động/s của sáo.', 'In the same 1 second: 2 beats/s is far smaller than the flute’s 440 cycles/s.'))
             ],
-            explain: q('Đổi về cùng đơn vị giây: 120 BPM = 2 phách/s; sóng âm sáo có 440 dao động/s, gấp 440 / 2 = 220 lần tốc độ phách.', 'In the same 1 s unit: 120 BPM = 2 beats/s; the flute wave has 440 cycles/s, which is 440 / 2 = 220 times faster.')
+            explain: q('Đổi về cùng đơn vị giây: 120 BPM = 2 phách/s; sóng âm sáo có 440 dao động/s, gấp 440 / 2 = 220 lần tốc độ phách.', 'In the same 1 s unit: 120 BPM = 2 beats/s; the flute wave has 440 cycles/s, which is 440 ÷ 2 = 220 times faster.')
           },
           {
             id: 'p7tp-a2',

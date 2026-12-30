@@ -853,19 +853,19 @@
         o("Khi x = 0 cả hai đều là −6 nên Khoa đúng", "At x = 0 both give −6 so Khoa is right", "Khớp tại x = 0 chỉ kiểm được hệ số tự do −6, không phát hiện thiếu hạng tử −x.", "Matching at x = 0 checks only the constant −6 and misses the −x term.")], // lỗi: tưởng khớp tại x = 0 là đủ
       "Với x = 1, (x + 2)(x − 3) = −6 còn x² − 6 = −5. Kết quả đúng là x² − x − 6.",
       "At x = 1, (x + 2)(x − 3) = −6 while x² − 6 = −5. Correct expansion: x² − x − 6."),
-    q("tm-tell-de1", "explain", "tm-tell", "m7-triangle-medians-bisectors", "Trong ΔABC không cân, G là giao điểm ba đường trung tuyến và I là giao điểm ba đường phân giác. Khẳng định nào đúng?", "In scalene ΔABC, G is the centroid (medians) and I is the incenter (angle bisectors). Which statement is true?",
+    q("tm-tell-de1", "explain", "tm-tell", "m7-triangle-medians-bisectors", "Trong ΔABC không cân, G là giao điểm ba đường trung tuyến và I là giao điểm ba đường phân giác. Khẳng định nào đúng?", "In scalene ΔABC, G is the centroid (medians) and I is the incentre (angle bisectors). Which statement is true?",
       [
         o("G cách đều ba cạnh của tam giác", "G is equidistant from the three sides", "Trọng tâm G không có tính chất cách đều ba cạnh của tam giác. Hãy nhớ lại vai trò của G.", "The centroid G is not equidistant from the three sides. Recall the property of G."), // lỗi: nhầm tính chất của I sang G
         o("I chia mỗi đường phân giác theo tỉ lệ 2/3 từ đỉnh", "I splits each bisector in a 2/3 ratio from the vertex", "Giao điểm ba đường phân giác I không chia đường phân giác theo tỉ lệ 2/3 từ đỉnh.", "The intersection of the angle bisectors I does not divide them in a 2/3 ratio from the vertex."), // lỗi: nhầm tính chất của G sang I
-        o("G cách đỉnh 2/3 trung tuyến, còn I cách đều ba cạnh", "G lies 2/3 down each median, while I is equidistant from the three sides", "Trọng tâm G thỏa AG = (2/3)AM; còn giao điểm ba đường phân giác I cách đều ba cạnh.", "Centroid G satisfies AG = (2/3)AM, and incenter I is equidistant from all sides.", true),
+        o("G cách đỉnh 2/3 trung tuyến, còn I cách đều ba cạnh", "G lies 2/3 down each median, while I is equidistant from the three sides", "Trọng tâm G thỏa AG = (2/3)AM; còn giao điểm ba đường phân giác I cách đều ba cạnh.", "Centroid G satisfies AG = (2/3)AM, and incentre I is equidistant from all sides.", true),
         o("Trong mọi tam giác, hai điểm G và I luôn trùng nhau", "In every triangle, G and I always coincide", "Chỉ tam giác đều mới có G trùng I; trong tam giác thường, G và I là hai điểm khác nhau.", "G and I coincide only in equilateral triangles, not in scalene triangles.")], // lỗi: nhầm tính chất tam giác đều cho mọi tam giác
       "Trọng tâm G cách mỗi đỉnh 2/3 độ dài đường trung tuyến; giao điểm ba đường phân giác I cách đều ba cạnh.",
-      "Centroid G is 2/3 along each median from its vertex; incenter I is equidistant from all three sides.", FIG["tm-tell-de1"]),
+      "Centroid G is 2/3 along each median from its vertex; incentre I is equidistant from all three sides.", FIG["tm-tell-de1"]),
     q("tm-tell-de2", "real-world", "tm-tell", "m7-triangle-medians-bisectors", "Một công viên hình tam giác ABC có ba con đường dọc ba cạnh. Muốn đặt đài phun nước cách đều cả ba con đường, kỹ sư chọn điểm nào?", "A triangular park ABC has roads along all three sides. Where should a fountain be placed to be equidistant from all three roads?",
       [
-        o("Giao điểm ba đường phân giác của ΔABC", "Intersection of the three angle bisectors", "Giao điểm ba đường phân giác trong tam giác luôn cách đều ba cạnh (ba con đường).", "The incenter (intersection of angle bisectors) is equidistant from all three sides.", true),
+        o("Giao điểm ba đường phân giác của ΔABC", "Intersection of the three angle bisectors", "Giao điểm ba đường phân giác trong tam giác luôn cách đều ba cạnh (ba con đường).", "The incentre (intersection of angle bisectors) is equidistant from all three sides.", true),
         o("Trọng tâm (giao điểm ba đường trung tuyến)", "Centroid (intersection of medians)", "Trọng tâm là điểm cân bằng khối lượng của tấm tam giác, không cách đều ba cạnh trong tam giác thường.", "The centroid is the balance point, not equidistant from the sides in general."), // lỗi: nhầm trọng tâm với điểm cách đều ba cạnh
-        o("Trực tâm (giao điểm ba đường cao)", "Orthocenter (intersection of altitudes)", "Trực tâm có thể nằm ngoài tam giác nếu tam giác tù, và không cách đều ba cạnh.", "The orthocenter can even lie outside an obtuse triangle and is not equidistant from sides."), // lỗi: nhầm trực tâm với điểm cách đều ba cạnh
+        o("Trực tâm (giao điểm ba đường cao)", "Orthocentre (intersection of altitudes)", "Trực tâm có thể nằm ngoài tam giác nếu tam giác tù, và không cách đều ba cạnh.", "The orthocentre can even lie outside an obtuse triangle and is not equidistant from sides."), // lỗi: nhầm trực tâm với điểm cách đều ba cạnh
         o("Trung điểm cạnh dài nhất", "Midpoint of the longest side", "Điểm nằm trên một cạnh có khoảng cách tới cạnh đó bằng 0, không thể cách đều hai cạnh kia.", "A point on one road has distance 0 to it, so it cannot be equidistant from all three.")], // lỗi: chọn điểm nằm ngay trên một cạnh
       "Điểm cách đều ba cạnh của tam giác là giao điểm ba đường phân giác trong.",
       "The point equidistant from all three sides of a triangle is the intersection of its angle bisectors.", FIG["tm-tell-de2"]),
@@ -877,14 +877,14 @@
         o("Chân đường cao H nằm ngoài đoạn AC", "Foot H lies outside segment AC", "Khi ∠A = 120° > 90°, đường vuông góc từ B rơi vào tia đối của tia AC, tức nằm ngoài tam giác.", "With ∠A = 120° > 90°, the perpendicular from B lands on the extension of CA outside ΔABC.", true)],
       "Trong tam giác tù tại A, đường cao kẻ từ B cắt đường thẳng AC tại điểm H nằm ngoài đoạn AC.",
       "In a triangle obtuse at A, the altitude from B meets line AC outside segment AC.", FIG["alt-foot-de1"]),
-    q("alt-foot-de2", "explain", "alt-foot", "m7-triangle-perpendicular-altitudes", "Trong tam giác tù ΔMNP có ∠M = 110°, gọi H là trực tâm (giao điểm ba đường thẳng chứa ba đường cao). Vị trí của điểm H ở đâu?", "In obtuse ΔMNP with ∠M = 110°, let H be the orthocenter (intersection of the three altitude lines). Where does H lie?",
+    q("alt-foot-de2", "explain", "alt-foot", "m7-triangle-perpendicular-altitudes", "Trong tam giác tù ΔMNP có ∠M = 110°, gọi H là trực tâm (giao điểm ba đường thẳng chứa ba đường cao). Vị trí của điểm H ở đâu?", "In obtuse ΔMNP with ∠M = 110°, let H be the orthocentre (intersection of the three altitude lines). Where does H lie?",
       [
         o("Nằm bên trong ΔMNP", "Inside ΔMNP", "Chỉ tam giác nhọn mới có trực tâm nằm bên trong. Hãy vẽ thử đường cao của tam giác tù.", "Only acute triangles have the orthocentre inside. Try drawing the altitudes of an obtuse triangle."), // lỗi: nhầm tam giác tù với tam giác nhọn
         o("Nằm bên ngoài ΔMNP", "Outside ΔMNP", "Trong tam giác tù, hai đường cao nằm ngoài nên ba đường thẳng chứa ba đường cao giao nhau ở ngoài tam giác.", "In an obtuse triangle, two altitudes lie outside, so the three altitude lines meet outside.", true),
-        o("Trùng với đỉnh góc tù M", "Coincides with obtuse vertex M", "Chỉ ở tam giác vuông thì trực tâm mới trùng đỉnh góc vuông, không phải ở tam giác tù.", "The orthocenter sits at the vertex only in a right triangle, not an obtuse one."), // lỗi: nhầm tam giác tù với tam giác vuông
+        o("Trùng với đỉnh góc tù M", "Coincides with obtuse vertex M", "Chỉ ở tam giác vuông thì trực tâm mới trùng đỉnh góc vuông, không phải ở tam giác tù.", "The orthocentre sits at the vertex only in a right triangle, not an obtuse one."), // lỗi: nhầm tam giác tù với tam giác vuông
         o("Nằm trên cạnh đối diện NP", "Lies on opposite side NP", "Chân đường cao từ M nằm trên NP, nhưng trực tâm H là giao điểm của cả ba đường cao.", "The foot of the altitude from M lies on NP, but the orthocentre H is where all three altitudes meet.")], // lỗi: nhầm trực tâm với chân đường cao từ M
       "Trong tam giác tù, trực tâm luôn nằm bên ngoài tam giác.",
-      "In an obtuse triangle, the orthocenter always lies outside the triangle.", FIG["alt-foot-de2"])
+      "In an obtuse triangle, the orthocentre always lies outside the triangle.", FIG["alt-foot-de2"])
       ] }
   ];
 

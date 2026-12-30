@@ -691,7 +691,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"34\" y=\"18\" width=\"332\" height=\"122\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1)  18 000x</text><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">2)  12 000(x + 5)</text><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">3)  15 000(x + 3)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"120\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Phần theo x</text><text class=\"en\" x=\"120\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">x-term</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Hệ số tự do = ?</text><text class=\"en\" x=\"284\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Constant = ?</text></g></svg>",
    "alt": {
     "vi": "Hoá đơn ba món 18 000x, 12 000(x+5) và 15 000(x+3) chỉ xuống tổng tiền.",
-    "en": "Receipt of three items 18,000x, 12,000(x+5), and 15,000(x+3) totaling below."
+    "en": "Receipt of three items 18,000x, 12,000(x+5), and 15,000(x+3) totalling below."
    }
   }
  },
@@ -701,12 +701,12 @@
   "kind": "connect",
   "prompt": {
    "vi": "Hà rút gọn (2x + 5) − (x − 3) thành x + 2. Con hãy thử một số x nhỏ (nối bài giá trị đa thức) để chứng tỏ Hà sai và chỉ rõ chỗ nhầm dấu.",
-   "en": "Ha simplifies (2x + 5) - (x - 3) to x + 2. Without redoing it first, test one small x value to prove Ha is wrong and spot the sign error."
+   "en": "Ha simplifies (2x + 5) − (x − 3) to x + 2. Without redoing it first, test one small x value to prove Ha is wrong and spot the sign error."
   },
   "points": [
    {
     "vi": "Thử x = 1: đề bài cho (2 + 5) − (1 − 3) = 7 − (−2) = 9, còn x + 2 = 3",
-    "en": "At x = 1: original gives 7 - (-2) = 9, while x + 2 gives 3"
+    "en": "At x = 1: original gives 7 − (−2) = 9, while x + 2 gives 3"
    },
    {
     "vi": "Hai kết quả 9 và 3 khác nhau nên Hà rút gọn sai",
@@ -714,12 +714,12 @@
    },
    {
     "vi": "Hà quên đổi dấu −3 thành +3 khi phá ngoặc có dấu trừ đằng trước (đúng là x + 8)",
-    "en": "Ha forgot to flip -3 to +3 when removing parentheses after minus (correct is x + 8)"
+    "en": "Ha forgot to flip −3 to +3 when removing parentheses after minus (correct is x + 8)"
    }
   ],
   "model": {
    "vi": "Thử x = 1: biểu thức đầu cho (2 + 5) − (1 − 3) = 7 − (−2) = 9, còn đáp số x + 2 của Hà chỉ ra 3. Vậy Hà sai vì phá ngoặc −(x − 3) quên đổi −3 thành +3; kết quả đúng là x + 8.",
-   "en": "At x = 1, the original gives 7 - (-2) = 9, while Ha's x + 2 gives 3. Ha forgot to flip -3 to +3 when distributing the minus sign; the right result is x + 8."
+   "en": "At x = 1, the original gives 7 − (−2) = 9, while Ha's x + 2 gives 3. Ha forgot to flip −3 to +3 when distributing the minus sign; the right result is x + 8."
   },
   "explain": {
    "vi": "Thay một số nhỏ như x = 1 vào đề và đáp số là cách cực nhanh để phát hiện lỗi phá ngoặc hay nhầm dấu.",

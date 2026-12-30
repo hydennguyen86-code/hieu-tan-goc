@@ -540,7 +540,7 @@
     ],
     "wrongFeedback": {
      "vi": "I đứng trước V là trừ 1: IV = 5 − 1 = 4, là chương nhỏ nhất.",
-     "en": "I before V subtracts 1: IV = 5 - 1 = 4, the smallest chapter."
+     "en": "I before V subtracts 1: IV = 5 − 1 = 4, the smallest chapter."
     }
    }
   }
@@ -565,7 +565,7 @@
   ],
   "model": {
    "vi": "Trong số La Mã, vị trí rất quan trọng. I đứng trái V thì trừ (5 − 1 = 4). I đứng phải V thì cộng (5 + 1 = 6).",
-   "en": "Position matters in Roman numerals. I to the left of V means subtract (5 - 1 = 4). I to the right of V means add (5 + 1 = 6)."
+   "en": "Position matters in Roman numerals. I to the left of V means subtract (5 − 1 = 4). I to the right of V means add (5 + 1 = 6)."
   },
   "explain": {
    "vi": "Chữ số nhỏ đứng trước chữ số lớn thì trừ đi, đứng sau chữ số lớn thì cộng thêm vào.",

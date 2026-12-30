@@ -325,7 +325,7 @@
         ],
         answer: 0,
         reveal: q('Chiều dài = diện tích : chiều rộng, nên ta cần (x² + 5x + 6) : (x + 2). Chia đa thức làm giống chia số và được x + 3.\nThử lại: (x + 2)(x + 3) = x² + 5x + 6. Không cần biết x vẫn tìm được chiều dài.',
-          'Length = area ÷ width, so we need (x² + 5x + 6) : (x + 2). Polynomials divide like numbers, giving x + 3.\nCheck: (x + 2)(x + 3) = x² + 5x + 6. The length is found without knowing x.')
+          'Length = area ÷ width, so we need (x² + 5x + 6) ÷ (x + 2). Polynomials divide like numbers, giving x + 3.\nCheck: (x + 2)(x + 3) = x² + 5x + 6. The length is found without knowing x.')
       },
 
       explore: {
@@ -343,41 +343,41 @@
       why: {
         blocks: [
           { type: 'chain', title: q('Chia đơn thức cho đơn thức', 'A monomial divided by a monomial'), items: [
-            { svg: picPow, alt: q('Năm ô x ở hàng trên, hai ô x ở hàng dưới; hai cặp ô bị gạch. Còn lại ba ô: x⁵ : x² = x³.', 'Five x boxes on top, two x boxes below; two pairs are crossed out. Three are left: x⁵ : x² = x³.'),
+            { svg: picPow, alt: q('Năm ô x ở hàng trên, hai ô x ở hàng dưới; hai cặp ô bị gạch. Còn lại ba ô: x⁵ : x² = x³.', 'Five x boxes on top, two x boxes below; two pairs are crossed out. Three are left: x⁵ ÷ x² = x³.'),
               text: q('x⁵ có năm thừa số x. Chia cho x² là bớt hai thừa số, còn x³.', 'x⁵ has five factors of x. Dividing by x² removes two, leaving x³.') },
-            { svg: picMonoRule, alt: q('10x⁵ : 2x²: hệ số 10 : 2 = 5, luỹ thừa x⁵ : x² = x³, kết quả 5x³; thử lại 2x² · 5x³ = 10x⁵.', '10x⁵ : 2x²: coefficients 10 : 2 = 5, powers x⁵ : x² = x³, result 5x³; check 2x² · 5x³ = 10x⁵.'),
-              text: q('Hệ số thì chia, số mũ thì trừ: 10x⁵ : 2x² = 5x³. Nhân lại để thử.', 'Divide the coefficients, subtract the exponents: 10x⁵ : 2x² = 5x³. Multiply back to check.') },
-            { svg: picNotDiv, alt: q('Khung xanh: 7x³ : 7x³ = x⁰ = 1. Khung đỏ: x² : x³ không ra đơn thức vì bậc 2 nhỏ hơn bậc 3.', 'Green box: 7x³ : 7x³ = x⁰ = 1. Red box: x² : x³ is not a monomial because degree 2 is less than 3.'),
+            { svg: picMonoRule, alt: q('10x⁵ : 2x²: hệ số 10 : 2 = 5, luỹ thừa x⁵ : x² = x³, kết quả 5x³; thử lại 2x² · 5x³ = 10x⁵.', '10x⁵ ÷ 2x²: coefficients 10 ÷ 2 = 5, powers x⁵ ÷ x² = x³, result 5x³; check 2x² · 5x³ = 10x⁵.'),
+              text: q('Hệ số thì chia, số mũ thì trừ: 10x⁵ : 2x² = 5x³. Nhân lại để thử.', 'Divide the coefficients, subtract the exponents: 10x⁵ ÷ 2x² = 5x³. Multiply back to check.') },
+            { svg: picNotDiv, alt: q('Khung xanh: 7x³ : 7x³ = x⁰ = 1. Khung đỏ: x² : x³ không ra đơn thức vì bậc 2 nhỏ hơn bậc 3.', 'Green box: 7x³ ÷ 7x³ = x⁰ = 1. Red box: x² ÷ x³ is not a monomial because degree 2 is less than 3.'),
               text: q('Cùng bậc thì thương là một số. Số mũ bị chia nhỏ hơn thì không chia hết.', 'Same degree gives a number. A smaller exponent on top does not divide.') }
           ] },
           { type: 'check', question: { id: 'c-mono', type: 'mcq',
-            prompt: q('18x⁶ : 6x² bằng bao nhiêu?', 'What is 18x⁶ : 6x²?'),
+            prompt: q('18x⁶ : 6x² bằng bao nhiêu?', 'What is 18x⁶ ÷ 6x²?'),
             options: [
-              { text: q('3x⁴', '3x⁴'), correct: true, feedback: q('Đúng. 18 : 6 = 3 và 6 − 2 = 4. Thử lại: 6x² · 3x⁴ = 18x⁶.', 'Right. 18 : 6 = 3 and 6 − 2 = 4. Check: 6x² · 3x⁴ = 18x⁶.') },
-              { text: q('3x³', '3x³'), feedback: q('Con lấy số mũ chia nhau, 6 : 2 = 3. Khi chia luỹ thừa thì trừ số mũ: 6 − 2 = 4.', 'You divided the exponents, 6 : 2 = 3. Dividing powers subtracts them: 6 − 2 = 4.') },
-              { text: q('12x⁴', '12x⁴'), feedback: q('Con lấy 18 − 6. Hệ số phải chia: 18 : 6 = 3.', 'You did 18 − 6. Coefficients are divided: 18 : 6 = 3.') },
+              { text: q('3x⁴', '3x⁴'), correct: true, feedback: q('Đúng. 18 : 6 = 3 và 6 − 2 = 4. Thử lại: 6x² · 3x⁴ = 18x⁶.', 'Right. 18 ÷ 6 = 3 and 6 − 2 = 4. Check: 6x² · 3x⁴ = 18x⁶.') },
+              { text: q('3x³', '3x³'), feedback: q('Con lấy số mũ chia nhau, 6 : 2 = 3. Khi chia luỹ thừa thì trừ số mũ: 6 − 2 = 4.', 'You divided the exponents, 6 ÷ 2 = 3. Dividing powers subtracts them: 6 − 2 = 4.') },
+              { text: q('12x⁴', '12x⁴'), feedback: q('Con lấy 18 − 6. Hệ số phải chia: 18 : 6 = 3.', 'You did 18 − 6. Coefficients are divided: 18 ÷ 6 = 3.') },
               { text: q('3x⁸', '3x⁸'), feedback: q('Cộng số mũ là phép nhân. Thử lại: 6x² · 3x⁸ = 18x¹⁰, không phải 18x⁶.', 'Adding exponents is for multiplying. Check: 6x² · 3x⁸ = 18x¹⁰, not 18x⁶.') }
             ],
-            explain: q('axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ khi m ≥ n. Nhân thương với số chia phải ra số bị chia.', 'axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ when m ≥ n. Quotient times divisor must give back the dividend.') } },
+            explain: q('axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ khi m ≥ n. Nhân thương với số chia phải ra số bị chia.', 'axᵐ ÷ bxⁿ = (a ÷ b)xᵐ⁻ⁿ when m ≥ n. Quotient times divisor must give back the dividend.') } },
           { type: 'chain', title: q('Chia đa thức cho đơn thức', 'A polynomial divided by a monomial'), items: [
             { svg: picTerms, alt: q('Ba ô 8x³, −4x², 2x, mỗi ô có mũi tên “: 2x” xuống ô 4x², −2x, 1. Kết quả 4x² − 2x + 1.', 'Three boxes 8x³, −4x², 2x, each with an arrow “: 2x” down to 4x², −2x, 1. Result 4x² − 2x + 1.'),
               text: q('Chia từng hạng tử cho 2x rồi cộng lại. Dấu của mỗi hạng tử đi theo nó.', 'Divide every term by 2x, then add. Each term keeps its own sign.') },
-            { svg: picOne, alt: q('Tại x = 1: (8 − 4 + 2) : 2 = 3. Đáp 4x² − 2x + 1 cho 3, đúng; đáp 4x² − 2x cho 2, sai.', 'At x = 1: (8 − 4 + 2) : 2 = 3. The answer 4x² − 2x + 1 gives 3, right; 4x² − 2x gives 2, wrong.'),
+            { svg: picOne, alt: q('Tại x = 1: (8 − 4 + 2) : 2 = 3. Đáp 4x² − 2x + 1 cho 3, đúng; đáp 4x² − 2x cho 2, sai.', 'At x = 1: (8 − 4 + 2) ÷ 2 = 3. The answer 4x² − 2x + 1 gives 3, right; 4x² − 2x gives 2, wrong.'),
               text: q('2x : 2x = 1 chứ không mất đi. Thử x = 1 là thấy ngay.', '2x : 2x is 1, it does not vanish. Try x = 1 to see it.') }
           ] },
           { type: 'check', question: { id: 'c-poly-mono', type: 'mcq',
             prompt: q('(9x³ − 6x² + 3x) : 3x bằng đa thức nào?', 'Which polynomial is (9x³ − 6x² + 3x) : 3x?'),
             options: [
-              { text: q('3x² − 2x + 1', '3x² − 2x + 1'), correct: true, feedback: q('Đúng. 9x³ : 3x = 3x², −6x² : 3x = −2x, 3x : 3x = 1.', 'Right. 9x³ : 3x = 3x², −6x² : 3x = −2x, 3x : 3x = 1.') },
+              { text: q('3x² − 2x + 1', '3x² − 2x + 1'), correct: true, feedback: q('Đúng. 9x³ : 3x = 3x², −6x² : 3x = −2x, 3x : 3x = 1.', 'Right. 9x³ ÷ 3x = 3x², −6x² ÷ 3x = −2x, 3x ÷ 3x = 1.') },
               { text: q('3x² − 2x', '3x² − 2x'), feedback: q('Con bỏ sót hạng tử cuối. 3x : 3x = 1, không phải 0.', 'You dropped the last term. 3x : 3x = 1, not 0.') },
-              { text: q('3x² + 2x + 1', '3x² + 2x + 1'), feedback: q('Con làm mất dấu trừ. −6x² : 3x = −2x, dấu trừ vẫn còn.', 'You lost the minus. −6x² : 3x = −2x, the minus stays.') },
+              { text: q('3x² + 2x + 1', '3x² + 2x + 1'), feedback: q('Con làm mất dấu trừ. −6x² : 3x = −2x, dấu trừ vẫn còn.', 'You lost the minus. −6x² ÷ 3x = −2x, the minus stays.') },
               { text: q('3x³ − 2x² + x', '3x³ − 2x² + x'), feedback: q('Con mới chia hệ số mà quên trừ số mũ đi 1.', 'You divided the coefficients but forgot to take 1 off each exponent.') }
             ],
             explain: q('Chia đa thức cho đơn thức: chia từng hạng tử, giữ dấu, rồi cộng các kết quả.', 'Polynomial by monomial: divide each term, keep its sign, add the results.') } },
           { type: 'callout', kind: 'myth', text: q('**“Chia thì chia luôn số mũ”** và **“hạng tử chia hết thành 0”** đều sai. 18x⁶ : 6x² = 3x⁴ vì 6 − 2 = 4; còn 3x : 3x = 1. Nhân thương với số chia để thử lại.',
-            '**“Divide the exponents too”** and **“a term that divides fully becomes 0”** are both wrong. 18x⁶ : 6x² = 3x⁴ since 6 − 2 = 4, and 3x : 3x = 1. Multiply back to check.') },
+            '**“Divide the exponents too”** and **“a term that divides fully becomes 0”** are both wrong. 18x⁶ ÷ 6x² = 3x⁴ since 6 − 2 = 4, and 3x ÷ 3x = 1. Multiply back to check.') },
           { type: 'chain', title: q('Đặt tính chia như chia số', 'Long division, like with numbers'), items: [
-            { svg: picLD1, alt: q('Đặt tính: x² + 5x + 6 bên trái, vạch đứng, x + 2 bên phải, dưới có gạch ngang và thương x. Ghi chú x² : x = x.', 'Layout: x² + 5x + 6 on the left, a vertical bar, x + 2 on the right with a rule under it and the quotient x. Note: x² : x = x.'),
+            { svg: picLD1, alt: q('Đặt tính: x² + 5x + 6 bên trái, vạch đứng, x + 2 bên phải, dưới có gạch ngang và thương x. Ghi chú x² : x = x.', 'Layout: x² + 5x + 6 on the left, a vertical bar, x + 2 on the right with a rule under it and the quotient x. Note: x² ÷ x = x.'),
               text: q('Viết như chia số. Lấy hạng tử cao nhất x² chia cho x, được x, ghi vào thương.', 'Write it like a number division. Divide the top term x² by x: x goes into the quotient.') },
             { svg: picLD2, alt: q('Dưới x² + 5x + 6 có dấu trừ và dòng x² + 2x, gạch ngang, rồi dư thứ nhất 3x + 6.', 'Under x² + 5x + 6: a minus sign and the row x² + 2x, a rule, then the first remainder 3x + 6.'),
               text: q('Nhân x với cả x + 2, viết thẳng cột theo bậc, rồi trừ. Hạng tử x² mất, còn 3x + 6.', 'Multiply x by all of x + 2, line it up by degree, subtract. The x² goes; 3x + 6 is left.') },
@@ -391,9 +391,9 @@
             prompt: q('Chia 6x² − 7x + 5 cho 2x − 1. Hạng tử đầu tiên của thương là gì?', 'Divide 6x² − 7x + 5 by 2x − 1. What is the first term of the quotient?'),
             figure: { svg: figLongQ, alt: q('Đặt tính 6x² − 7x + 5 chia 2x − 1, thương còn để dấu hỏi.', 'The layout of 6x² − 7x + 5 divided by 2x − 1, the quotient still a question mark.') },
             options: [
-              { text: q('3x', '3x'), correct: true, feedback: q('Đúng. 6x² : 2x = 3x. Nhân lại: 3x · 2x = 6x² khử được hạng tử đầu.', 'Right. 6x² : 2x = 3x. Multiplying back, 3x · 2x = 6x² cancels the top term.') },
+              { text: q('3x', '3x'), correct: true, feedback: q('Đúng. 6x² : 2x = 3x. Nhân lại: 3x · 2x = 6x² khử được hạng tử đầu.', 'Right. 6x² ÷ 2x = 3x. Multiplying back, 3x · 2x = 6x² cancels the top term.') },
               { text: q('3x³', '3x³'), feedback: q('Con cộng số mũ rồi. Khi chia luỹ thừa cùng cơ số thì trừ số mũ: 2 − 1 = 1.', 'You added the exponents. When dividing powers with the same base, subtract the exponents: 2 − 1 = 1.') },
-              { text: q('4x', '4x'), feedback: q('Con lấy 6 − 2. Hệ số phải chia: 6 : 2 = 3.', 'You did 6 − 2. Coefficients are divided: 6 : 2 = 3.') },
+              { text: q('4x', '4x'), feedback: q('Con lấy 6 − 2. Hệ số phải chia: 6 : 2 = 3.', 'You did 6 − 2. Coefficients are divided: 6 ÷ 2 = 3.') },
               { text: q('−7x', '−7x'), feedback: q('Luôn bắt đầu từ hạng tử bậc cao nhất, 6x², không lấy hạng tử giữa.', 'Always start from the highest term, 6x², not a middle one.') }
             ],
             explain: q('Mỗi bước: hạng tử cao nhất của phần còn lại chia cho hạng tử cao nhất của đa thức chia.', 'Each step: the top term of what is left divided by the top term of the divisor.') } },
@@ -438,7 +438,7 @@
       summary: {
         figure: { svg: figMap,
           alt: q('Sơ đồ: giữa trên là A = B · Q + R, nối bốn ô: Đơn thức (10x⁵ : 2x² = 5x³), Chia từng hạng tử (8x³ : 2x = 4x², 2x : 2x = 1), Đặt tính chia (x² + 5x + 6 = (x + 2)(x + 3)), Dừng và thử lại (bậc R < bậc B; x = 2: 15 = 15).',
-            'Map: at the top A = B · Q + R, linked to four boxes: Monomials (10x⁵ : 2x² = 5x³), Term by term (8x³ : 2x = 4x², 2x : 2x = 1), Long division (x² + 5x + 6 = (x + 2)(x + 3)), Stop, then check (deg R < deg B; x = 2: 15 = 15).'),
+            'Map: at the top A = B · Q + R, linked to four boxes: Monomials (10x⁵ ÷ 2x² = 5x³), Term by term (8x³ ÷ 2x = 4x², 2x ÷ 2x = 1), Long division (x² + 5x + 6 = (x + 2)(x + 3)), Stop, then check (deg R < deg B; x = 2: 15 = 15).'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picMonoRule, alt: q('10x⁵ : 2x² = 5x³.', '10x⁵ : 2x² = 5x³.'), text: q('Đơn thức: hệ số chia nhau, số mũ trừ nhau.', 'Monomials: divide coefficients, subtract exponents.') },
@@ -456,13 +456,13 @@
       practice: {
         questions: [
           { id: 'p-mono-err', type: 'mcq', kind: 'find-error',
-            prompt: q('An tính 12x⁶ : 3x² = 4x³, vì 6 : 2 = 3. An sai ở đâu?', 'An writes 12x⁶ : 3x² = 4x³, because 6 : 2 = 3. Where is the mistake?'),
+            prompt: q('An tính 12x⁶ : 3x² = 4x³, vì 6 : 2 = 3. An sai ở đâu?', 'An writes 12x⁶ ÷ 3x² = 4x³, because 6 ÷ 2 = 3. Where is the mistake?'),
             options: [
               { text: q('Phải trừ số mũ: 6 − 2 = 4, kết quả là 4x⁴', 'Subtract the exponents: 6 − 2 = 4, giving 4x⁴'), correct: true, feedback: q('Đúng. Thử lại: 3x² · 4x⁴ = 12x⁶.', 'Right. Check: 3x² · 4x⁴ = 12x⁶.') },
-              { text: q('Phải trừ hệ số: 12 − 3 = 9, kết quả là 9x³', 'Subtract the coefficients: 12 − 3 = 9, giving 9x³'), feedback: q('Hệ số vẫn chia: 12 : 3 = 4. An đúng phần này.', 'Coefficients are divided: 12 : 3 = 4. An got that part right.') },
+              { text: q('Phải trừ hệ số: 12 − 3 = 9, kết quả là 9x³', 'Subtract the coefficients: 12 − 3 = 9, giving 9x³'), feedback: q('Hệ số vẫn chia: 12 : 3 = 4. An đúng phần này.', 'Coefficients are divided: 12 ÷ 3 = 4. An got that part right.') },
               { text: q('An làm đúng vì hệ số và số mũ đều chia', 'An is right: divide both numbers and powers'), feedback: q('Thử lại: 3x² · 4x³ = 12x⁵, không phải 12x⁶. Vậy số mũ sai.', 'Check: 3x² · 4x³ = 12x⁵, not 12x⁶. So the exponent is wrong.') }
             ],
-            explain: q('xᵐ : xⁿ = xᵐ⁻ⁿ. Thử lại bằng phép nhân là cách nhanh nhất để bắt lỗi số mũ.', 'xᵐ : xⁿ = xᵐ⁻ⁿ. Multiplying back is the quickest way to catch an exponent slip.') },
+            explain: q('xᵐ : xⁿ = xᵐ⁻ⁿ. Thử lại bằng phép nhân là cách nhanh nhất để bắt lỗi số mũ.', 'xᵐ ÷ xⁿ = xᵐ⁻ⁿ. Multiplying back is the quickest way to catch an exponent slip.') },
 
           { id: 'p-whatif-mono', type: 'mcq', kind: 'what-if',
             prompt: q('(6x³ + 4x) : 2x = 3x² + 2. Nếu chia 6x³ + 4x cho 2x² thì sao?', '(6x³ + 4x) : 2x = 3x² + 2. What if 6x³ + 4x is divided by 2x² instead?'),
@@ -477,9 +477,9 @@
             prompt: q('Hạng tử nào CÓ trong thương (10x⁴ − 5x³ + 15x²) : 5x²?', 'Which terms ARE in the quotient (10x⁴ − 5x³ + 15x²) : 5x²?'),
             buckets: [ { id: 'in', label: q('Có trong thương', 'In the quotient') }, { id: 'out', label: q('Không có', 'Not in it') } ],
             items: [
-              { text: q('2x²', '2x²'), bucket: 'in', feedback: q('Có: 10x⁴ : 5x² = 2x².', 'Yes: 10x⁴ : 5x² = 2x².') },
-              { text: q('−x', '−x'), bucket: 'in', feedback: q('Có: −5x³ : 5x² = −x, dấu trừ giữ nguyên.', 'Yes: −5x³ : 5x² = −x, the minus stays.') },
-              { text: q('3', '3'), bucket: 'in', feedback: q('Có: 15x² : 5x² = 3, cùng bậc nên ra một số.', 'Yes: 15x² : 5x² = 3; same degree gives a number.') },
+              { text: q('2x²', '2x²'), bucket: 'in', feedback: q('Có: 10x⁴ : 5x² = 2x².', 'Yes: 10x⁴ ÷ 5x² = 2x².') },
+              { text: q('−x', '−x'), bucket: 'in', feedback: q('Có: −5x³ : 5x² = −x, dấu trừ giữ nguyên.', 'Yes: −5x³ ÷ 5x² = −x, the minus stays.') },
+              { text: q('3', '3'), bucket: 'in', feedback: q('Có: 15x² : 5x² = 3, cùng bậc nên ra một số.', 'Yes: 15x² ÷ 5x² = 3; same degree gives a number.') },
               { text: q('x', 'x'), bucket: 'out', feedback: q('Không: hạng tử này bị mất dấu trừ, phải là −x.', 'No: this lost its minus; it should be −x.') },
               { text: q('3x²', '3x²'), bucket: 'out', feedback: q('Không: con chia hệ số nhưng quên trừ số mũ 2 − 2 = 0.', 'No: you divided 15 : 5 but forgot the exponent 2 − 2 = 0.') },
               { text: q('2x⁶', '2x⁶'), bucket: 'out', feedback: q('Không: con cộng số mũ 4 + 2. Chia thì trừ: 4 − 2 = 2.', 'No: you added 4 + 2. Dividing subtracts: 4 − 2 = 2.') }
@@ -557,9 +557,9 @@
             prompt: q('Một tấm bảng hình chữ nhật có diện tích 6x³ + 4x² (dm²) và chiều cao 2x (dm). Chiều dài là bao nhiêu?', 'A rectangular board has area 6x³ + 4x² (dm²) and height 2x (dm). How long is it?'),
             figure: { svg: figWall, alt: q('Hình chữ nhật cam ghi 6x³ + 4x², cạnh trái 2x, cạnh dưới dấu hỏi.', 'An orange rectangle reading 6x³ + 4x², left side 2x, bottom side a question mark.') },
             options: [
-              { text: q('3x² + 2x (dm)', '3x² + 2x (dm)'), correct: true, feedback: q('Đúng. 6x³ : 2x = 3x² và 4x² : 2x = 2x. Thử lại: 2x(3x² + 2x) = 6x³ + 4x².', 'Right. 6x³ : 2x = 3x² and 4x² : 2x = 2x. Check: 2x(3x² + 2x) = 6x³ + 4x².') },
+              { text: q('3x² + 2x (dm)', '3x² + 2x (dm)'), correct: true, feedback: q('Đúng. 6x³ : 2x = 3x² và 4x² : 2x = 2x. Thử lại: 2x(3x² + 2x) = 6x³ + 4x².', 'Right. 6x³ ÷ 2x = 3x² and 4x² ÷ 2x = 2x. Check: 2x(3x² + 2x) = 6x³ + 4x².') },
               { text: q('3x⁴ + 2x³ (dm)', '3x⁴ + 2x³ (dm)'), feedback: q('Con cộng số mũ như khi nhân. Chia thì trừ: 3 − 1 = 2 và 2 − 1 = 1.', 'You added exponents as in multiplying. Dividing subtracts: 3 − 1 = 2 and 2 − 1 = 1.') },
-              { text: q('3x³ + 2x² (dm)', '3x³ + 2x² (dm)'), feedback: q('Con chia hệ số nhưng giữ nguyên số mũ. x³ : x = x².', 'You divided the coefficients but kept the exponents. x³ : x = x².') },
+              { text: q('3x³ + 2x² (dm)', '3x³ + 2x² (dm)'), feedback: q('Con chia hệ số nhưng giữ nguyên số mũ. x³ : x = x².', 'You divided the coefficients but kept the exponents. x³ ÷ x = x².') },
               { text: q('3x² (dm)', '3x² (dm)'), feedback: q('Con quên chia hạng tử 4x². Mọi hạng tử đều phải chia cho 2x.', 'You forgot to divide 4x². Every term is divided by 2x.') }
             ],
             explain: q('Chiều dài = diện tích : chiều cao = (6x³ + 4x²) : 2x = 3x² + 2x.', 'Length = area : height = (6x³ + 4x²) : 2x = 3x² + 2x.') },
@@ -602,10 +602,10 @@
       review: {
         cards: [
           { id: 'pd7-mono', front: q('Chia 10x⁵ cho 2x² làm thế nào?', 'How do you divide 10x⁵ by 2x²?'),
-            back: q('Chia hệ số 10 : 2 = 5, trừ số mũ 5 − 2 = 3. Được 5x³.', 'Divide 10 : 2 = 5, subtract 5 − 2 = 3. You get 5x³.'),
+            back: q('Chia hệ số 10 : 2 = 5, trừ số mũ 5 − 2 = 3. Được 5x³.', 'Divide 10 ÷ 2 = 5, subtract 5 − 2 = 3. You get 5x³.'),
             figure: { svg: picMonoRule, alt: q('10x⁵ : 2x² = 5x³.', '10x⁵ : 2x² = 5x³.') } },
           { id: 'pd7-when', front: q('Khi nào axᵐ chia hết cho bxⁿ?', 'When does bxⁿ divide axᵐ exactly?'),
-            back: q('Khi b ≠ 0 và m ≥ n. Ví dụ x² : x³ không ra đơn thức.', 'When b ≠ 0 and m ≥ n. For example x² : x³ is not a monomial.') },
+            back: q('Khi b ≠ 0 và m ≥ n. Ví dụ x² : x³ không ra đơn thức.', 'When b ≠ 0 and m ≥ n. For example x² ÷ x³ is not a monomial.') },
           { id: 'pd7-one', front: q('Vì sao (9x³ − 6x² + 3x) : 3x có hạng tử 1 ở cuối?', 'Why does (9x³ − 6x² + 3x) : 3x end with the term 1?'),
             back: q('Vì 3x : 3x = 1. Hạng tử chia hết cho chính nó ra 1, không mất đi.', 'Because 3x : 3x = 1. A term divided by itself gives 1; it does not vanish.'),
             figure: { svg: picOne, alt: q('Thử x = 1 cho thấy thiếu hạng tử 1 là sai.', 'Trying x = 1 shows that dropping the 1 is wrong.') } },
@@ -649,7 +649,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"24\" y=\"24\" width=\"236\" height=\"170\" rx=\"10\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"142\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">6x² − 7x + 5 | 2x − 1</text><line x1=\"40\" y1=\"74\" x2=\"244\" y2=\"74\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"142\" y=\"106\" text-anchor=\"middle\" font-size=\"20\" fill=\"#64748b\">...</text><circle cx=\"112\" cy=\"154\" r=\"22\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"112\" y=\"161\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"184\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Dư</text><text class=\"en\" x=\"184\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Rem</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Dừng lại?</text><text class=\"en\" x=\"328\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Stop here?</text></g></svg>",
    "alt": {
     "vi": "Đặt tính chia đa thức 6x² − 7x + 5 cho 2x − 1 dừng ở số dư 3.",
-    "en": "Long division of 6x squared - 7x + 5 by 2x - 1 stopping at remainder 3."
+    "en": "Long division of 6x squared - 7x + 5 by 2x − 1 stopping at remainder 3."
    }
   },
   "p-divisible": {

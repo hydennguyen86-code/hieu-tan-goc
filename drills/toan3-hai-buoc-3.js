@@ -123,7 +123,7 @@
           [{"vi":"12 cm","en":"12 cm","loi":{"vi":"Số này là đường kính của một bánh xe. Thử gấp đôi 12 cm cho một bánh xem hai bánh dài bao nhiêu.","en":"That is the diameter of one wheel. Double 12 cm to see how wide two wheels would be."}},
             {"vi":"8 cm","en":"8 cm","loi":{"vi":"Thử tính đường kính khi bán kính là 8 cm, rồi ghép hai bánh xe xem tổng có bằng 24 cm không.","en":"Find the diameter for an 8 cm radius, then put two wheels together to check against 24 cm."}},
             {"vi":"4 cm","en":"4 cm","loi":{"vi":"Nếu bán kính 4 cm thì hai bánh xếp sát nhau dài mấy cm? Thử tính ngược lại để kiểm tra.","en":"If the radius is 4 cm, how long are two wheels side by side? Check against 24 cm."}}],
-          {"vi":"Đường kính mỗi bánh xe là 24 : 2 = 12 cm. Bán kính bằng một nửa đường kính nên dài 12 : 2 = 6 cm.","en":"Each wheel's diameter is 24 : 2 = 12 cm. The radius is half the diameter, so 12 : 2 = 6 cm."}),
+          {"vi":"Đường kính mỗi bánh xe là 24 : 2 = 12 cm. Bán kính bằng một nửa đường kính nên dài 12 : 2 = 6 cm.","en":"Each wheel's diameter is 24 ÷ 2 = 12 cm. The radius is half the diameter, so 12 ÷ 2 = 6 cm."}),
         q("sm-circle-tt4", "m3-shapes-make", 2,
           {"vi":"Nhìn bảng kích thước bốn nắp hộp tròn. Cần chọn nắp có đường kính lớn hơn 10 cm nhưng nhỏ hơn 14 cm để vừa miệng hộp. Con chọn nắp nào?","en":"Look at the table of four round lids. Choose a lid with a diameter greater than 10 cm and less than 14 cm. Which lid fits?"},
           {"vi":"Nắp B","en":"Lid B"},
@@ -138,7 +138,7 @@
           [{"vi":"6 cm","en":"6 cm","loi":{"vi":"Số này là chiều dài cả hình chữ nhật đã ghép. Hãy chia đôi theo chiều ngang để xem một hình vuông.","en":"That is the full length of the joined rectangle. Split it in half to check one square."}},
             {"vi":"2 cm","en":"2 cm","loi":{"vi":"Thử đếm số ô theo chiều dọc của phần tô màu xem cạnh hình vuông có đúng 2 cm không.","en":"Count the vertical grid squares of the shaded shape to check if the side is 2 cm."}},
             {"vi":"9 cm","en":"9 cm","loi":{"vi":"Số này là số ô vuông của một hình vuông, không phải độ dài một cạnh. Hãy đếm số ô dọc theo một cạnh.","en":"That is the area of one square, not its side length. Count the squares along one side."}}],
-          {"vi":"Hình chữ nhật trên lưới dài 6 cm, rộng 3 cm. Chia đôi chiều dài 6 : 2 = 3 cm, ta được hai hình vuông bằng nhau cạnh 3 cm.","en":"The rectangle on the grid is 6 cm by 3 cm. Splitting the 6 cm length in half (6 : 2 = 3 cm) gives two 3 cm squares."},
+          {"vi":"Hình chữ nhật trên lưới dài 6 cm, rộng 3 cm. Chia đôi chiều dài 6 : 2 = 3 cm, ta được hai hình vuông bằng nhau cạnh 3 cm.","en":"The rectangle on the grid is 6 cm by 3 cm. Splitting the 6 cm length in half (6 ÷ 2 = 3 cm) gives two 3 cm squares."},
           {"loai":"luoi","dong":["######","######","######"],"alt":{"vi":"Lưới ô vuông 1 cm² tô kín hình chữ nhật gồm 3 hàng, mỗi hàng 6 ô vuông.","en":"A 1 cm² grid shaded as a rectangle with 3 rows of 6 squares."}}),
         q("sm-compose-tt4", "m3-shapes-make", 0,
           {"vi":"Ghép hai tấm bìa hình vuông cạnh 5 cm sát cạnh nhau thành một hình chữ nhật lớn. Hà nói hình chữ nhật mới dài 10 cm, rộng 10 cm. Hà nói đúng hay sai?","en":"Two 5 cm square cards are placed side by side to form a rectangle. Ha says the new rectangle is 10 cm long and 10 cm wide. Is Ha right?"},
@@ -176,7 +176,7 @@
           [{"vi":"Dịch sang phải 2 m","en":"Move 2 m to the right","loi":{"vi":"Nếu dịch sang phải 2 m thì dấu sẽ cách mép trái 5 m, mép phải 3 m. Thử tìm trung điểm của 8 m trước.","en":"Moving 2 m puts the mark 5 m from the left and 3 m from the right. Find half of 8 m first."}},
             {"vi":"Giữ nguyên không cần dịch","en":"Keep it without moving","loi":{"vi":"Ở mức 3 m thì bên trái 3 m, bên phải 5 m nên chưa cách đều hai mép tường.","en":"At 3 m, the left side is 3 m and the right is 5 m, so it is not centred."}},
             {"vi":"Dịch sang trái 1 m","en":"Move 1 m to the left","loi":{"vi":"Nếu dịch sang trái 1 m thì bên trái chỉ còn 2 m, càng lệch hơn. Hãy kiểm tra nửa của 8 m.","en":"Moving 1 m left makes the left side only 2 m, even further off centre. Find half of 8 m."}}],
-          {"vi":"Trung điểm của bức tường 8 m cách mép trái 8 : 2 = 4 m. Minh mới đo 3 m nên cần dịch sang phải 4 − 3 = 1 m.","en":"The midpoint of an 8 m wall is 8 : 2 = 4 m from the left. Since Minh marked 3 m, he must move 4 − 3 = 1 m right."})
+          {"vi":"Trung điểm của bức tường 8 m cách mép trái 8 : 2 = 4 m. Minh mới đo 3 m nên cần dịch sang phải 4 − 3 = 1 m.","en":"The midpoint of an 8 m wall is 8 ÷ 2 = 4 m from the left. Since Minh marked 3 m, he must move 4 − 3 = 1 m right."})
       ]
     },
     {
