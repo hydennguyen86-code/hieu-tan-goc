@@ -16,9 +16,12 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "label": {
           "vi": "Tờ 20 000 đ mua hai món",
-          "en": "20,000 đồng for two items"
+          "en": "20,000 dong for two items"
         },
-        "badge": "2 × 4 000 đ + 7 000 đ"
+        "badge": {
+          "vi": "2 × 4 000 đ + 7 000 đ",
+          "en": "2 × 4 000 dong + 7 000 dong"
+        }
       }
     ],
     [
@@ -29,7 +32,10 @@ window.KL.synthesisContent = [
           "vi": "Gộp hết tiền hàng trước",
           "en": "Add both items first"
         },
-        "badge": "8 000 + 7 000 = 15 000 đ"
+        "badge": {
+          "vi": "8 000 + 7 000 = 15 000 đ",
+          "en": "8 000 + 7 000 = 15 000 dong"
+        }
       },
       {
         "lesson": "m3-expressions",
@@ -38,7 +44,10 @@ window.KL.synthesisContent = [
           "vi": "Trừ từng món lần lượt",
           "en": "Subtract one item at a time"
         },
-        "badge": "20 000 − 8 000 = 12 000 đ"
+        "badge": {
+          "vi": "20 000 − 8 000 = 12 000 đ",
+          "en": "20 000 − 8 000 = 12 000 dong"
+        }
       }
     ],
     [
@@ -47,9 +56,12 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "label": {
           "vi": "Cùng còn 5 000 đ tiền thừa",
-          "en": "Both leave 5,000 đồng change"
+          "en": "Both leave 5,000 dong change"
         },
-        "badge": "5 000 đ"
+        "badge": {
+          "vi": "5 000 đ",
+          "en": "5 000 dong"
+        }
       }
     ]
   ],
@@ -67,11 +79,11 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Lấy 20 000 đ trừ tổng tiền hàng",
-        "en": "Subtract the combined bill from 20,000 đồng"
+        "en": "Subtract the combined bill from 20,000 dong"
       },
       {
         "vi": "Lấy 12 000 đ trừ tiếp tiền bút màu",
-        "en": "Subtract the crayons from 12,000 đồng"
+        "en": "Subtract the crayons from 12,000 dong"
       }
     ]
   ],
@@ -97,7 +109,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Không có ngoặc, ta tính từ trái sang phải: 20 000 − 8 000 = 12 000, rồi cộng 7 000 thành 19 000 đ. Muốn trừ cả hai món phải đặt ngoặc.",
-      "en": "Without parentheses, left-to-right gives 20,000 − 8,000 = 12,000, then adding 7,000 makes 19,000 đồng. Parentheses are needed to subtract both items."
+      "en": "Without parentheses, left-to-right gives 20,000 − 8,000 = 12,000, then adding 7,000 makes 19,000 dong. Parentheses are needed to subtract both items."
     }
   },
   "art": {
@@ -895,7 +907,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Rạp chiếu phim và phòng thu âm thường ốp mút xốp, treo rèm dày và trải thảm để giảm âm phản xạ, giúp lời thoại nghe rõ hơn.",
-    "en": "Movie theaters and recording studios use foam panels, heavy curtains, and carpets to reduce reflections so voices stay clear."
+    "en": "Movie theatres and recording studios use foam panels, heavy curtains, and carpets to reduce reflections so voices stay clear."
   },
   "video": {
     "title": {
@@ -1209,7 +1221,10 @@ window.KL.synthesisContent = [
           "vi": "Thương N : t không đổi nên độ cao giữ nguyên",
           "en": "Constant N ÷ t keeps the pitch unchanged"
         },
-        "badge": "4 : 0,01 = 400 Hz"
+        "badge": {
+          "vi": "4 : 0,01 = 400 Hz",
+          "en": "4 ÷ 0.01 = 400 Hz"
+        }
       }
     ]
   ],
@@ -1606,12 +1621,12 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "An lấy 1/4 giỏ 12 quả. Bình lấy 1/2 giỏ 6 quả. Ai lấy nhiều hơn?",
-      "en": "An takes a quarter of 12 fruits. Bình takes half of 6. Who takes more?"
+      "en": "An takes a quarter of 12 fruits. Binh takes half of 6. Who takes more?"
     },
     "choices": [
       {
         "vi": "Bình lấy nhiều hơn",
-        "en": "Bình takes more"
+        "en": "Binh takes more"
       },
       {
         "vi": "Hai bạn lấy bằng nhau",
@@ -1999,7 +2014,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Đông và Tây ngược hướng nên Minh đi qua trường 3 km rồi đi tiếp 7 - 3 = 4 km = 4 000 m về phía Tây. Cộng hai đoạn ngược hướng thành 10 000 m là sai.",
-      "en": "East and west are opposite directions, so Minh passes back through the school after 3 km and goes 7 - 3 = 4 km = 4,000 m west. Choosing 10,000 m east is wrong because it adds two distances in opposite directions."
+      "en": "East and west are opposite directions, so Minh passes back through the school after 3 km and goes 7 − 3 = 4 km = 4,000 m west. Choosing 10,000 m east is wrong because it adds two distances in opposite directions."
     }
   },
   "art": {
@@ -3527,7 +3542,10 @@ window.KL.synthesisContent = [
           "vi": "Đo theo diện tích mặt với đơn vị cm²",
           "en": "Measured as surface area in cm²"
         },
-        "badge": "Sxq 32 · Stp 62 cm²"
+        "badge": {
+          "vi": "Sxq 32 · Stp 62 cm²",
+          "en": "Lateral 32 · Total 62 cm²"
+        }
       }
     ]
   ],
@@ -3575,7 +3593,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Hộp không nắp gồm 4 mặt xung quanh 2 × (6 + 4) × 3 = 60 cm² và 1 mặt đáy 6 × 4 = 24 cm², tổng là 84 cm² (ít hơn 108 cm² đúng một đáy 24 cm²).",
-      "en": "An open-top box has lateral area 2 × (6 + 4) × 3 = 60 cm² plus one base 6 × 4 = 24 cm², totaling 84 cm² (24 cm² less than the 108 cm² six-face total)."
+      "en": "An open-top box has lateral area 2 × (6 + 4) × 3 = 60 cm² plus one base 6 × 4 = 24 cm², totalling 84 cm² (24 cm² less than the 108 cm² six-face total)."
     }
   },
   "art": {
@@ -3635,7 +3653,10 @@ window.KL.synthesisContent = [
           "vi": "So bậc của số dư R khác 0 với bậc của B",
           "en": "Compare degree of nonzero remainder R with B"
         },
-        "badge": "bậc(2x+5) = 1 = bậc(B)"
+        "badge": {
+          "vi": "bậc(2x+5) = 1 = bậc(B)",
+          "en": "deg(2x+5) = 1 = deg(B)"
+        }
       }
     ],
     [
@@ -3852,7 +3873,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Lốp – đường · Trục – ổ bi",
-          "en": "Tire – road · Axle – bearing"
+          "en": "Tyre – road · Axle – bearing"
         }
       }
     ],
@@ -3862,7 +3883,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "label": {
           "vi": "Mặt lốp có vân sâu tiếp xúc với mặt đường",
-          "en": "Grooved tire tread grips the road surface"
+          "en": "Grooved tyre tread grips the road surface"
         },
         "badge": {
           "vi": "Ma sát có ích",
@@ -3933,7 +3954,7 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Ma sát có lợi hay có hại tùy vị trí: mặt lốp cần bám chắc mặt đường để phanh an toàn, còn trục bánh cần ít ma sát để quay nhẹ.",
-    "en": "Friction helps or hinders by location: tire treads need grip for safe braking, while wheel axles need low friction to spin smoothly."
+    "en": "Friction helps or hinders by location: tyre treads need grip for safe braking, while wheel axles need low friction to spin smoothly."
   },
   "check": {
     "question": {
@@ -3962,7 +3983,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi con tra dầu vào xích và ổ bi xe đạp nhưng vẫn giữ lốp có gai rõ, xe vừa đạp nhẹ vừa không bị trượt khi trời mưa.",
-    "en": "Oiling your bike chain and wheel bearings while keeping deep tire treads lets you pedal easily without skidding on wet roads."
+    "en": "Oiling your bike chain and wheel bearings while keeping deep tyre treads lets you pedal easily without skidding on wet roads."
   },
   "video": {
     "title": {
@@ -4247,7 +4268,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Dù trồng khoai lang từ dây hay gieo cây đậu từ hạt, người trồng vẫn cần tưới nước và bón phân đều để cây non lớn khoẻ, ra hoa kết quả.",
-    "en": "Whether planting sweet potato cuttings or sowing bean seeds, growers still water and fertilize young plants so they grow well and fruit."
+    "en": "Whether planting sweet potato cuttings or sowing bean seeds, growers still water and fertilise young plants so they grow well and fruit."
   },
   "video": {
     "title": {
@@ -4671,7 +4692,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "label": {
           "vi": "Bình đi 1,5 giờ, nghỉ giữa đường 0,5 giờ",
-          "en": "Bình rides for 1.5 h and takes a 0.5 h break along the way"
+          "en": "Binh rides for 1.5 h and takes a 0.5 h break along the way"
         },
         "badge": {
           "vi": "1,5 + 0,5 = 2 giờ",
@@ -4784,7 +4805,10 @@ window.KL.synthesisContent = [
           "vi": "Cùng cân cốc 120,5 g, nước và muối",
           "en": "Weigh the 120.5 g cup, water, and salt together"
         },
-        "badge": "120,5 + 150,0 + 12,5 = 283,0 g"
+        "badge": {
+          "vi": "120,5 + 150,0 + 12,5 = 283,0 g",
+          "en": "120.5 + 150.0 + 12.5 = 283.0 g"
+        }
       }
     ],
     [
@@ -4821,7 +4845,10 @@ window.KL.synthesisContent = [
           "vi": "Cân vẫn 283,0 g vì muối không mất đi",
           "en": "Scale still reads 283.0 g since salt stays inside"
         },
-        "badge": "120,5 + 162,5 = 283,0 g"
+        "badge": {
+          "vi": "120,5 + 162,5 = 283,0 g",
+          "en": "120.5 + 162.5 = 283.0 g"
+        }
       }
     ]
   ],
@@ -4946,7 +4973,10 @@ window.KL.synthesisContent = [
           "vi": "Nhiều nhất 6 túi, mỗi túi 2 xanh và 3 đỏ",
           "en": "At most 6 bags, each with 2 blue and 3 red"
         },
-        "badge": "ƯCLN(12, 18) = 6"
+        "badge": {
+          "vi": "ƯCLN(12, 18) = 6",
+          "en": "GCD(12, 18) = 6"
+        }
       },
       {
         "lesson": "m6-gcd-lcm",
@@ -4955,7 +4985,10 @@ window.KL.synthesisContent = [
           "vi": "Lần trùng sớm nhất lớn hơn 0 là sau 36 phút",
           "en": "Earliest overlap after 0 is at 36 minutes"
         },
-        "badge": "BCNN(12, 18) = 36"
+        "badge": {
+          "vi": "BCNN(12, 18) = 36",
+          "en": "LCM(12, 18) = 36"
+        }
       }
     ]
   ],
@@ -5185,7 +5218,10 @@ window.KL.synthesisContent = [
           "vi": "Thước chia 5 khoảng (6 vạch) nên mỗi khoảng là 1/5 cm",
           "en": "5 intervals (6 ticks) make each division 1/5 cm"
         },
-        "badge": "ĐCNN = 1/5 cm = 0,2 cm"
+        "badge": {
+          "vi": "ĐCNN = 1/5 cm = 0,2 cm",
+          "en": "Smallest div. = 1/5 cm = 0.2 cm"
+        }
       },
       {
         "lesson": "p6-measuring",
@@ -5194,7 +5230,10 @@ window.KL.synthesisContent = [
           "vi": "Thước chia 10 khoảng (11 vạch) nên mỗi khoảng là 1/10 cm",
           "en": "10 intervals (11 ticks) make each division 1/10 cm"
         },
-        "badge": "ĐCNN = 1/10 cm = 0,1 cm"
+        "badge": {
+          "vi": "ĐCNN = 1/10 cm = 0,1 cm",
+          "en": "Smallest div. = 1/10 cm = 0.1 cm"
+        }
       }
     ],
     [
@@ -6046,7 +6085,10 @@ window.KL.synthesisContent = [
           "vi": "Chia đều 24 128 cho 4 theo từng hàng",
           "en": "Divide 24,128 by 4 one place at a time"
         },
-        "badge": "24 128 : 4"
+        "badge": {
+          "vi": "24 128 : 4",
+          "en": "24,128 ÷ 4"
+        }
       }
     ],
     [
@@ -6057,7 +6099,10 @@ window.KL.synthesisContent = [
           "vi": "Hạ 1 trăm chia 4 được 0 trăm",
           "en": "Bring down 1 hundred, 1 divided by 4 gives 0"
         },
-        "badge": "1 < 4 → viết 0"
+        "badge": {
+          "vi": "1 < 4 → viết 0",
+          "en": "1 < 4 → write 0"
+        }
       },
       {
         "lesson": "m3-numbers-100000",
@@ -6066,7 +6111,10 @@ window.KL.synthesisContent = [
           "vi": "Đổi 1 trăm thành 10 chục rồi chia",
           "en": "Regroup 1 hundred into 10 tens and divide"
         },
-        "badge": "12 chục : 4 = 3 chục"
+        "badge": {
+          "vi": "12 chục : 4 = 3 chục",
+          "en": "12 tens ÷ 4 = 3 tens"
+        }
       }
     ],
     [
@@ -6165,7 +6213,10 @@ window.KL.synthesisContent = [
           "vi": "Hai hình ghép đều có 4 ô mỗi nửa",
           "en": "Both grid shapes have 4 squares on each half"
         },
-        "badge": "4 ô | 4 ô"
+        "badge": {
+          "vi": "4 ô | 4 ô",
+          "en": "4 squares | 4 squares"
+        }
       }
     ],
     [
@@ -6176,7 +6227,10 @@ window.KL.synthesisContent = [
           "vi": "Hình A gấp dọc trục, mọi ô chồng khít",
           "en": "Shape A folds along the axis with every square matching"
         },
-        "badge": "Khớp 4/4 ô"
+        "badge": {
+          "vi": "Khớp 4/4 ô",
+          "en": "4/4 squares match"
+        }
       },
       {
         "lesson": "m3-shapes-make",
@@ -6185,7 +6239,10 @@ window.KL.synthesisContent = [
           "vi": "Hình B gấp dọc trục, hai ô bị lệch",
           "en": "Shape B folds along the axis with two squares misaligned"
         },
-        "badge": "Lệch vị trí ô"
+        "badge": {
+          "vi": "Lệch vị trí ô",
+          "en": "Misaligned squares"
+        }
       }
     ],
     [
@@ -6196,7 +6253,10 @@ window.KL.synthesisContent = [
           "vi": "Bằng số ô chưa đủ, phải đúng vị trí",
           "en": "Equal square counts are not enough without matching positions"
         },
-        "badge": "Đối xứng = khớp vị trí"
+        "badge": {
+          "vi": "Đối xứng = khớp vị trí",
+          "en": "Symmetry = matching positions"
+        }
       }
     ]
   ],
@@ -6284,7 +6344,10 @@ window.KL.synthesisContent = [
           "vi": "Cùng mốc 11 giờ có thể ghi là XI",
           "en": "The 11 o'clock mark can also be written as XI"
         },
-        "badge": "XI = 11 giờ"
+        "badge": {
+          "vi": "XI = 11 giờ",
+          "en": "XI = 11 o'clock"
+        }
       }
     ],
     [
@@ -6315,7 +6378,10 @@ window.KL.synthesisContent = [
           "vi": "Mốc kết thúc II khác khoảng 3 giờ",
           "en": "The ending mark II differs from the 3-hour span"
         },
-        "badge": "Mốc II ≠ 3 giờ"
+        "badge": {
+          "vi": "Mốc II ≠ 3 giờ",
+          "en": "Mark II ≠ 3 o'clock"
+        }
       }
     ]
   ],
@@ -6403,7 +6469,10 @@ window.KL.synthesisContent = [
           "vi": "Cùng thước nhựa đặt gần các mảnh giấy nhỏ",
           "en": "The same plastic ruler held near small paper bits"
         },
-        "badge": "Cùng vật liệu · cùng khoảng cách"
+        "badge": {
+          "vi": "Cùng vật liệu · cùng khoảng cách",
+          "en": "Same material · same distance"
+        }
       }
     ],
     [
@@ -6414,7 +6483,10 @@ window.KL.synthesisContent = [
           "vi": "Chưa cọ xát, mảnh giấy vẫn nằm yên",
           "en": "Without rubbing, the paper bits stay still"
         },
-        "badge": "Chưa cọ xát"
+        "badge": {
+          "vi": "Chưa cọ xát",
+          "en": "Not rubbed"
+        }
       },
       {
         "lesson": "s3-static",
@@ -6423,7 +6495,10 @@ window.KL.synthesisContent = [
           "vi": "Sau khi cọ xát, thước có thể hút giấy",
           "en": "After rubbing, the ruler can attract paper bits"
         },
-        "badge": "Đã cọ xát"
+        "badge": {
+          "vi": "Đã cọ xát",
+          "en": "Rubbed"
+        }
       }
     ],
     [
@@ -6434,7 +6509,10 @@ window.KL.synthesisContent = [
           "vi": "Chỉ biết vật liệu nhựa chưa đủ để đoán",
           "en": "Knowing the material is plastic is not enough to predict"
         },
-        "badge": "Vật liệu + trạng thái"
+        "badge": {
+          "vi": "Vật liệu + trạng thái",
+          "en": "Material + state"
+        }
       }
     ]
   ],
@@ -6522,7 +6600,10 @@ window.KL.synthesisContent = [
           "vi": "Cùng nghe một tiếng còi trong trò chơi",
           "en": "Hearing the exact same whistle cue in a game"
         },
-        "badge": "Cùng hiệu lệnh"
+        "badge": {
+          "vi": "Cùng hiệu lệnh",
+          "en": "Same signal"
+        }
       }
     ],
     [
@@ -6533,7 +6614,10 @@ window.KL.synthesisContent = [
           "vi": "Khi tỉnh táo, thần kinh xử lí nhanh",
           "en": "When well-rested, the nervous system processes quickly"
         },
-        "badge": "Tỉnh táo → nhanh"
+        "badge": {
+          "vi": "Tỉnh táo → nhanh",
+          "en": "Alert → fast"
+        }
       },
       {
         "lesson": "s3-harmful",
@@ -6542,7 +6626,10 @@ window.KL.synthesisContent = [
           "vi": "Khi mệt, con có thể phản ứng chậm hơn",
           "en": "When tired, you may react more slowly"
         },
-        "badge": "Mệt mỏi → chậm hơn"
+        "badge": {
+          "vi": "Mệt mỏi → chậm hơn",
+          "en": "Tired → slower"
+        }
       }
     ],
     [
@@ -6553,7 +6640,10 @@ window.KL.synthesisContent = [
           "vi": "Nghỉ ngơi đủ giúp cơ quan thần kinh khỏe",
           "en": "Enough rest helps keep the nervous system healthy"
         },
-        "badge": "Ngủ đủ · tránh chất hại"
+        "badge": {
+          "vi": "Ngủ đủ · tránh chất hại",
+          "en": "Enough sleep · avoid harm"
+        }
       }
     ]
   ],
@@ -6641,7 +6731,10 @@ window.KL.synthesisContent = [
           "vi": "Nơi A và nơi B cùng thuộc đới nóng",
           "en": "Place A and Place B are both in the warm zone"
         },
-        "badge": "Cùng đới khí hậu"
+        "badge": {
+          "vi": "Cùng đới khí hậu",
+          "en": "Same climate zone"
+        }
       }
     ],
     [
@@ -6652,7 +6745,10 @@ window.KL.synthesisContent = [
           "vi": "Cả hai đều nằm gần đường xích đạo",
           "en": "Both places lie near the equator on Earth"
         },
-        "badge": "Vị trí trên Trái Đất"
+        "badge": {
+          "vi": "Vị trí trên Trái Đất",
+          "en": "Position on Earth"
+        }
       },
       {
         "lesson": "s3-landforms",
@@ -6661,7 +6757,10 @@ window.KL.synthesisContent = [
           "vi": "Nơi A là đồng bằng, nơi B là núi",
           "en": "Place A is a flat plain while Place B is mountainous"
         },
-        "badge": "Bề mặt khác nhau"
+        "badge": {
+          "vi": "Bề mặt khác nhau",
+          "en": "Different landforms"
+        }
       }
     ],
     [
@@ -6672,7 +6771,10 @@ window.KL.synthesisContent = [
           "vi": "Đới khí hậu khác với dạng địa hình",
           "en": "Climate zone and landform are two different features"
         },
-        "badge": "Khí hậu ≠ địa hình"
+        "badge": {
+          "vi": "Khí hậu ≠ địa hình",
+          "en": "Climate ≠ landform"
+        }
       }
     ]
   ],
@@ -6890,7 +6992,10 @@ window.KL.synthesisContent = [
           "vi": "Hệ số x³ cộng lại khác 0 nên tổng giữ bậc 3",
           "en": "The x³ coefficients add to a nonzero number, keeping degree 3"
         },
-        "badge": "3x³ + x³ = 4x³ → bậc 3"
+        "badge": {
+          "vi": "3x³ + x³ = 4x³ → bậc 3",
+          "en": "3x³ + x³ = 4x³ → degree 3"
+        }
       },
       {
         "lesson": "m7-polynomial-operations",
@@ -6899,7 +7004,10 @@ window.KL.synthesisContent = [
           "vi": "Hai hạng tử bậc ba triệt tiêu, ví dụ này còn bậc hai",
           "en": "The cubic terms cancel, leaving degree two in this example"
         },
-        "badge": "3x³ − 3x³ = 0 → bậc 2"
+        "badge": {
+          "vi": "3x³ − 3x³ = 0 → bậc 2",
+          "en": "3x³ − 3x³ = 0 → degree 2"
+        }
       }
     ],
     [
@@ -6910,7 +7018,10 @@ window.KL.synthesisContent = [
           "vi": "Phải thu gọn hết rồi mới đọc bậc của tổng đa thức",
           "en": "Always simplify completely before reading the degree of the sum"
         },
-        "badge": "Bậc tổng ≤ bậc lớn nhất"
+        "badge": {
+          "vi": "Bậc tổng ≤ bậc lớn nhất",
+          "en": "Degree of sum ≤ highest degree"
+        }
       }
     ]
   ],
@@ -7009,7 +7120,10 @@ window.KL.synthesisContent = [
           "vi": "Chỉ biết cạnh huyền, vẫn vẽ được nhiều tam giác khác hình",
           "en": "Knowing only the hypotenuse still allows differently shaped triangles"
         },
-        "badge": "Chỉ 1 cạnh huyền → chưa đủ"
+        "badge": {
+          "vi": "Chỉ 1 cạnh huyền → chưa đủ",
+          "en": "Hypotenuse only → not enough"
+        }
       },
       {
         "lesson": "m7-right-triangle-congruence",
@@ -7029,7 +7143,10 @@ window.KL.synthesisContent = [
           "vi": "Huyền và một cạnh góc vuông đủ kết luận bằng nhau",
           "en": "Hypotenuse and one leg suffice for right-triangle congruence"
         },
-        "badge": "△ABC = △DEF (ch–cgv)"
+        "badge": {
+          "vi": "△ABC = △DEF (ch–cgv)",
+          "en": "△ABC = △DEF (RHS)"
+        }
       }
     ]
   ],
@@ -7128,7 +7245,10 @@ window.KL.synthesisContent = [
           "vi": "Trên đoạn nối AB, chỉ có duy nhất trung điểm M cách đều",
           "en": "On segment AB itself, only the midpoint M is equidistant"
         },
-        "badge": "MA = MB (1 điểm)"
+        "badge": {
+          "vi": "MA = MB (1 điểm)",
+          "en": "MA = MB (1 point)"
+        }
       },
       {
         "lesson": "m7-isosceles",
@@ -7148,7 +7268,10 @@ window.KL.synthesisContent = [
           "vi": "Không nhất thiết ở trung điểm, cả đường trung trực đều hợp lệ",
           "en": "Not limited to the midpoint, the whole perpendicular bisector works"
         },
-        "badge": "Vô số vị trí trên trung trực"
+        "badge": {
+          "vi": "Vô số vị trí trên trung trực",
+          "en": "Infinitely many points on bisector"
+        }
       }
     ]
   ],
@@ -7236,7 +7359,10 @@ window.KL.synthesisContent = [
           "vi": "Hai nhóm đo thời gian tan đường ở 20°C và 60°C",
           "en": "Two groups time sugar dissolving at 20°C and 60°C"
         },
-        "badge": "Cùng thang đo 0–100 s"
+        "badge": {
+          "vi": "Cùng thang đo 0–100 s",
+          "en": "Same 0–100 s scale"
+        }
       }
     ],
     [
@@ -7247,7 +7373,10 @@ window.KL.synthesisContent = [
           "vi": "Nhóm 1 chỉ đổi nhiệt độ, giữ nguyên các điều kiện khác",
           "en": "Group 1 changes only temperature and keeps other conditions fixed"
         },
-        "badge": "90 s → 30 s · đổi 1 biến"
+        "badge": {
+          "vi": "90 s → 30 s · đổi 1 biến",
+          "en": "90 s → 30 s · 1 variable changed"
+        }
       },
       {
         "lesson": "m7-data-problems",
@@ -7256,7 +7385,10 @@ window.KL.synthesisContent = [
           "vi": "Nhóm 2 vừa tăng nhiệt độ vừa khuấy thêm ở cốc ấm",
           "en": "Group 2 raises temperature and also stirs the warmer cup"
         },
-        "badge": "90 s → 15 s · đổi 2 biến"
+        "badge": {
+          "vi": "90 s → 15 s · đổi 2 biến",
+          "en": "90 s → 15 s · 2 variables changed"
+        }
       }
     ],
     [
@@ -7267,7 +7399,10 @@ window.KL.synthesisContent = [
           "vi": "Phép đo chỉ đáng tin kết luận khi giữ nguyên yếu tố khác",
           "en": "A comparison supports a fair conclusion only when other factors stay constant"
         },
-        "badge": "Quan sát ≠ kết luận nguyên nhân"
+        "badge": {
+          "vi": "Quan sát ≠ kết luận nguyên nhân",
+          "en": "Observation ≠ causal conclusion"
+        }
       }
     ]
   ],
@@ -7957,7 +8092,10 @@ window.KL.synthesisContent = [
           "vi": "Thời gian chờ tiếng vọng",
           "en": "Echo delay"
         },
-        "badge": "0,02 s · 20 ms"
+        "badge": {
+          "vi": "0,02 s · 20 ms",
+          "en": "0.02 s · 20 ms"
+        }
       }
     ],
     [
@@ -7968,7 +8106,10 @@ window.KL.synthesisContent = [
           "vi": "Âm đi cả hai lượt dài 6,8 m",
           "en": "Sound travels 6.8 m in total"
         },
-        "badge": "340 × 0,02 = 6,8"
+        "badge": {
+          "vi": "340 × 0,02 = 6,8",
+          "en": "340 × 0.02 = 6.8"
+        }
       }
     ],
     [
@@ -7979,7 +8120,10 @@ window.KL.synthesisContent = [
           "vi": "Vật cản cách dơi khoảng 3,4 m",
           "en": "The obstacle is about 3.4 m away"
         },
-        "badge": "6,8 : 2 = 3,4"
+        "badge": {
+          "vi": "6,8 : 2 = 3,4",
+          "en": "6.8 ÷ 2 = 3.4"
+        }
       }
     ],
     [
@@ -8340,7 +8484,10 @@ window.KL.synthesisContent = [
           "vi": "Chỉ là khoảng ước lượng gần đúng từ nơi an toàn",
           "en": "Only a rough distance estimate made from indoors"
         },
-        "badge": "≈ 1,36 km"
+        "badge": {
+          "vi": "≈ 1,36 km",
+          "en": "≈ 1.36 km"
+        }
       }
     ]
   ],
@@ -8637,7 +8784,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "label": {
           "vi": "Lá nhận ánh sáng, quang hợp và dùng dần khí CO₂",
-          "en": "Leaves use light to photosynthesize and consume CO₂"
+          "en": "Leaves use light to photosynthesise and consume CO₂"
         },
         "badge": {
           "vi": "Sinh × Hóa · CO₂",
@@ -8990,7 +9137,10 @@ window.KL.synthesisContent = [
           "vi": "Cọc chuẩn thẳng đứng cao 2 m đổ bóng dài 1,5 m",
           "en": "A vertical 2 m reference pole casts a 1.5 m shadow"
         },
-        "badge": "Cọc 2 m · bóng 1,5 m"
+        "badge": {
+          "vi": "Cọc 2 m · bóng 1,5 m",
+          "en": "Pole 2 m · shadow 1.5 m"
+        }
       },
       {
         "lesson": "p7-methods",
@@ -8999,7 +9149,10 @@ window.KL.synthesisContent = [
           "vi": "Cây thẳng đứng cùng lúc có bóng dài 4,5 m",
           "en": "A vertical tree at the same time casts a 4.5 m shadow"
         },
-        "badge": "Bóng cây 4,5 m"
+        "badge": {
+          "vi": "Bóng cây 4,5 m",
+          "en": "Tree shadow 4.5 m"
+        }
       }
     ],
     [
@@ -9010,7 +9163,10 @@ window.KL.synthesisContent = [
           "vi": "Bóng cây dài gấp 3 lần bóng cọc chuẩn",
           "en": "The tree's shadow is 3 times as long as the pole's"
         },
-        "badge": "4,5 : 1,5 = 3"
+        "badge": {
+          "vi": "4,5 : 1,5 = 3",
+          "en": "4.5 ÷ 1.5 = 3"
+        }
       },
       {
         "lesson": "m7-proportional",
@@ -9164,7 +9320,10 @@ window.KL.synthesisContent = [
           "vi": "An đi đường thẳng 600 m với tốc độ 60 m/phút",
           "en": "An walks the 600 m straight path at 60 m/min"
         },
-        "badge": "600 m · 60 m/phút"
+        "badge": {
+          "vi": "600 m · 60 m/phút",
+          "en": "600 m · 60 m/min"
+        }
       },
       {
         "lesson": "p7-speed",
@@ -9173,7 +9332,10 @@ window.KL.synthesisContent = [
           "vi": "Bình đi đường vòng 1 200 m nhanh hơn, 80 m/phút",
           "en": "Binh takes the 1,200 m detour faster, at 80 m/min"
         },
-        "badge": "1 200 m · 80 m/phút"
+        "badge": {
+          "vi": "1 200 m · 80 m/phút",
+          "en": "1,200 m · 80 m/min"
+        }
       }
     ],
     [
@@ -9184,16 +9346,22 @@ window.KL.synthesisContent = [
           "vi": "An đi hết 10 phút nên tới đích B trước",
           "en": "An takes 10 minutes and reaches B first"
         },
-        "badge": "600 : 60 = 10 phút"
+        "badge": {
+          "vi": "600 : 60 = 10 phút",
+          "en": "600 ÷ 60 = 10 min"
+        }
       },
       {
         "lesson": "m7-data",
         "tone": "peach",
         "label": {
           "vi": "Đường của Bình dốc hơn, nhưng Bình mất 15 phút",
-          "en": "Bình’s line is steeper, but his trip takes 15 minutes"
+          "en": "Binh’s line is steeper, but his trip takes 15 minutes"
         },
-        "badge": "1 200 : 80 = 15 phút"
+        "badge": {
+          "vi": "1 200 : 80 = 15 phút",
+          "en": "1,200 ÷ 80 = 15 min"
+        }
       }
     ],
     [
@@ -9215,7 +9383,10 @@ window.KL.synthesisContent = [
           "vi": "Đường dài gấp đôi cần tốc độ gấp đôi mới đến cùng lúc",
           "en": "Twice the path length requires twice the speed to tie"
         },
-        "badge": "1 200 : 10 = 120 m/phút"
+        "badge": {
+          "vi": "1 200 : 10 = 120 m/phút",
+          "en": "1,200 ÷ 10 = 120 m/min"
+        }
       }
     ]
   ],
@@ -11523,7 +11694,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "6 cánh → 6 : 2 = 3 con gà",
-          "en": "6 wings → 6 : 2 = 3 chickens"
+          "en": "6 wings → 6 ÷ 2 = 3 chickens"
         }
       },
       {
@@ -12428,7 +12599,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Chi vừa chạy xong, đếm được 24 nhịp trong 15 giây. Dũng đang ngồi nghỉ, đếm được 40 nhịp trong 30 giây. Ai có nhịp tim nhanh hơn lúc đo?",
-      "en": "Chi has just finished running and counts 24 beats in 15 seconds. Dũng is sitting at rest and counts 40 beats in 30 seconds. Whose heart is beating faster at that moment?"
+      "en": "Chi has just finished running and counts 24 beats in 15 seconds. Dung is sitting at rest and counts 40 beats in 30 seconds. Whose heart is beating faster at that moment?"
     },
     "choices": [
       {
@@ -12437,7 +12608,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Dũng, vì đếm được nhiều hơn",
-        "en": "Dũng, because he counted more"
+        "en": "Dung, because he counted more"
       }
     ],
     "correct": 0,
@@ -12938,7 +13109,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Cây D nhiều hơn vì có 16 quả",
-        "en": "Tree D has more, totaling 16 fruits"
+        "en": "Tree D has more, totalling 16 fruits"
       }
     ],
     "correct": 0,
@@ -13606,7 +13777,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Vòi C nhiều hơn, được 500 ml",
-        "en": "Tap C, totaling 500 ml"
+        "en": "Tap C, totalling 500 ml"
       }
     ],
     "correct": 1,
@@ -14142,7 +14313,7 @@ window.KL.synthesisContent = [
   "home": "b7-respiration",
   "title": {
     "vi": "Cây có hô hấp khi đang quang hợp không?",
-    "en": "Does a plant still respire while it is photosynthesizing?"
+    "en": "Does a plant still respire while it is photosynthesising?"
   },
   "rows": [
     [
@@ -14151,7 +14322,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "label": {
           "vi": "Khi cây đang quang hợp ban ngày, hô hấp có diễn ra?",
-          "en": "While a plant photosynthesizes in daylight, does respiration still occur?"
+          "en": "While a plant photosynthesises in daylight, does respiration still occur?"
         },
         "badge": {
           "vi": "Bình kín chỉ có cây và khí, đo trong 1 giờ",
@@ -14230,7 +14401,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Cần ánh sáng để lá quang hợp hấp thụ khí CO₂",
-        "en": "Light enables leaves to photosynthesize and absorb CO₂"
+        "en": "Light enables leaves to photosynthesise and absorb CO₂"
       },
       {
         "vi": "Hô hấp giải phóng năng lượng từ chất hữu cơ",
@@ -14260,7 +14431,7 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Cây vừa quang hợp vừa hô hấp dưới ánh sáng; biến thiên ròng bằng 0 chỉ nghĩa là hai quá trình cân bằng, không ngừng hẳn.",
-    "en": "Plants photosynthesize and respire at once in light; zero net CO₂ change means both processes balance, not that either stopped."
+    "en": "Plants photosynthesise and respire at once in light; zero net CO₂ change means both processes balance, not that either stopped."
   },
   "check": {
     "question": {
@@ -16451,7 +16622,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Khoảng cách từ đầu mút thứ nhất ở vạch 3 cm đến trục mới ở vạch 8 cm là 8 - 3 = 5 cm. Lấy đối xứng sang phía bên kia trên cùng đường vuông góc cho vạch 8 + 5 = 13 cm. Khi trục dịch 1 cm mà một đầu giữ nguyên, đầu kia phải dịch 2 cm.",
-      "en": "The distance from the first endpoint at 3 cm to the new axis at 8 cm is 8 - 3 = 5 cm. Reflecting to the other side along the same perpendicular line gives 8 + 5 = 13 cm. Shifting the axis by 1 cm while keeping one endpoint fixed moves the other by 2 cm."
+      "en": "The distance from the first endpoint at 3 cm to the new axis at 8 cm is 8 − 3 = 5 cm. Reflecting to the other side along the same perpendicular line gives 8 + 5 = 13 cm. Shifting the axis by 1 cm while keeping one endpoint fixed moves the other by 2 cm."
     }
   },
   "art": {
@@ -16460,7 +16631,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Thợ mộc và kỹ sư đặt thước đo khoảng cách vuông góc từ đường tâm sang hai bên để khoan lỗ và lắp ghép các chi tiết cân đối chính xác.",
-    "en": "Carpenters and engineers measure perpendicular distances from a centerline to drill holes and align symmetric parts accurately."
+    "en": "Carpenters and engineers measure perpendicular distances from a centreline to drill holes and align symmetric parts accurately."
   },
   "video": {
     "title": {
@@ -18262,7 +18433,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Thụ phấn xong còn cần thụ tinh",
-        "en": "Pollination still needs fertilization to fruit"
+        "en": "Pollination still needs fertilisation to fruit"
       }
     ]
   ],
@@ -20256,21 +20427,21 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Khi có hai nguồn sáng, vùng nằm trong bóng của đèn này vẫn nhận tia thẳng từ đèn kia nên lá vẫn có ánh sáng để quang hợp.",
-    "en": "With two lamps, a spot in one lamp's shadow still receives straight rays from the other, so the leaf still gets light to photosynthesize."
+    "en": "With two lamps, a spot in one lamp's shadow still receives straight rays from the other, so the leaf still gets light to photosynthesise."
   },
   "check": {
     "question": {
       "vi": "Dưới đèn A và B, màn chắn đục đã cản tia sáng thẳng từ đèn A tới điểm P trên lá. Nếu thêm màn chắn đục cản nốt tia sáng từ đèn B tới P, P ở vùng bóng nào và có quang hợp không?",
-      "en": "Under lamps A and B, an opaque screen already blocks straight light rays from lamp A to point P on a leaf. If a second opaque screen blocks the rays from lamp B to P, which shadow region is P in and can it photosynthesize?"
+      "en": "Under lamps A and B, an opaque screen already blocks straight light rays from lamp A to point P on a leaf. If a second opaque screen blocks the rays from lamp B to P, which shadow region is P in and can it photosynthesise?"
     },
     "choices": [
       {
         "vi": "Vùng bóng tối, không quang hợp được.",
-        "en": "Full shadow (umbra), cannot photosynthesize."
+        "en": "Full shadow (umbra), cannot photosynthesise."
       },
       {
         "vi": "Vùng bóng nửa tối, vẫn quang hợp.",
-        "en": "Partial shadow (penumbra), still photosynthesizes."
+        "en": "Partial shadow (penumbra), still photosynthesises."
       }
     ],
     "correct": 0,
@@ -21608,7 +21779,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Nhóm 3 phân tử O₂ có 3 × 2 = 6 nguyên tử O và 1 phân tử O₃ có 3 nguyên tử O, tổng là 9 nguyên tử O nên tỉ lệ thuộc O₃ là 3/9 = 1/3; đáp án 1/4 là do nhầm sang đếm số phân tử.",
-      "en": "Three O₂ molecules give 3 × 2 = 6 O atoms and one O₃ molecule gives 3 O atoms, totaling 9 O atoms, so the O₃ share is 3/9 = 1/3; 1/4 wrongly counts molecules instead of O atoms."
+      "en": "Three O₂ molecules give 3 × 2 = 6 O atoms and one O₃ molecule gives 3 O atoms, totalling 9 O atoms, so the O₃ share is 3/9 = 1/3; 1/4 wrongly counts molecules instead of O atoms."
     }
   },
   "art": {
@@ -23880,7 +24051,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Tổng quát cho n tầng chia đều",
-        "en": "Generalizes to n evenly split levels"
+        "en": "Generalises to n evenly split levels"
       }
     ]
   ],
@@ -25580,7 +25751,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Dùng số hữu tỉ ta có (+100) + (−100) = 0 kcal. Hai mức chênh trái dấu triệt tiêu nhau nên tổng hai ngày cân bằng.",
-      "en": "Using rational numbers, (+100) + (-100) = 0 kcal. Two opposite signed differences cancel out, leaving a balanced two-day total."
+      "en": "Using rational numbers, (+100) + (−100) = 0 kcal. Two opposite signed differences cancel out, leaving a balanced two-day total."
     }
   },
   "apply": {
@@ -25817,7 +25988,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "label": {
           "vi": "So hai thanh 47 − 18 = 29",
-          "en": "Compare two bars 47 - 18 = 29"
+          "en": "Compare two bars 47 − 18 = 29"
         }
       }
     ],
@@ -25889,8 +26060,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 1,
     "why": {
-      "vi": "Đổi 1 chục từ 3 chục thành 16 đơn vị, tính 16 − 9 = 7 và 2 − 1 = 1 nên 36 − 19 = 17 con. Quên trừ 1 chục đã mượn sẽ ra sai 23 con.",
-      "en": "Trade 1 ten from 3 tens to get 16 ones, then 16 − 9 = 7 and 2 − 1 = 1, so 36 − 19 = 17 animals. Forgetting to reduce the tens gives 23."
+      "vi": "Đổi 1 chục từ 3 chục thành 16 đơn vị, tính 16 − 9 = 7 và 2 − 1 = 1 nên 36 − 19 = 17 con. Lấy ngược 9 − 6 = 3 ở hàng đơn vị rồi tính 3 − 1 = 2 ở hàng chục sẽ ra sai 23 con.",
+      "en": "Trade 1 ten from 3 tens to get 16 ones, then 16 − 9 = 7 and 2 − 1 = 1, so 36 − 19 = 17 animals. Subtracting the ones backwards (9 − 6 = 3) and computing 3 − 1 = 2 gives the wrong answer 23."
     }
   },
   "apply": {
@@ -26279,7 +26450,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Chênh lệch 10 − 4 = 6 m dễ gây va chạm",
-        "en": "An extra 10 - 4 = 6 m raises crash risk"
+        "en": "An extra 10 − 4 = 6 m raises crash risk"
       }
     ],
     [
@@ -26886,7 +27057,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Che lưới 8 : 40 = 0,2",
-          "en": "Covered 8 : 40 = 0.2"
+          "en": "Covered 8 ÷ 40 = 0.2"
         }
       }
     ],
@@ -26923,7 +27094,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Không che 30 : 40 = 0,75",
-        "en": "Uncovered 30 : 40 = 0.75"
+        "en": "Uncovered 30 ÷ 40 = 0.75"
       }
     ],
     [
@@ -28613,7 +28784,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Bảng giúp con nhìn nhanh ngày nào xem màn hình lâu nhất. Xem quá lâu buổi tối làm mỏi mắt và mệt đầu óc, nên con hãy ngủ sớm.",
-    "en": "A data table helps you spot which evening had the most screen time. Long screen time at night tires your eyes and brain, so sleep early."
+    "en": "A data table helps you spot which evening had the most screen time. Long screen time at night tyres your eyes and brain, so sleep early."
   },
   "check": {
     "question": {
@@ -28633,7 +28804,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Tối Thứ Năm xem tới 3 giờ, lâu nhất trong bảng, dễ làm mỏi mắt và mệt cơ quan thần kinh. Giảm giờ xem vào tối đó giúp con ngủ sớm và khỏe hơn.",
-      "en": "Thursday has 3 hours, the longest in the table, which easily tires your eyes and nervous system. Cutting screen time that evening helps you sleep earlier and stay healthy."
+      "en": "Thursday has 3 hours, the longest in the table, which easily tyres your eyes and nervous system. Cutting screen time that evening helps you sleep earlier and stay healthy."
     }
   },
   "apply": {
@@ -29139,7 +29310,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Tối trời quang, con cùng người lớn ngắm trời và tập đếm xem có mấy ngôi sao sáng trên một góc trời.",
-    "en": "On a clear night, stargaze with an adult and practice counting how many bright stars you see in one patch of sky."
+    "en": "On a clear night, stargaze with an adult and practise counting how many bright stars you see in one patch of sky."
   },
   "video": {
     "title": {
@@ -30308,7 +30479,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Kĩ sư chế tạo chip điện thoại dùng thang nanomet và luỹ thừa của 1/10 để thiết kế các mạch dẫn siêu nhỏ chỉ rộng vài chục nguyên tử.",
-    "en": "Engineers use nanometers and powers of 1/10 to design smartphone chip circuits that are only a few dozen atoms wide."
+    "en": "Engineers use nanometres and powers of 1/10 to design smartphone chip circuits that are only a few dozen atoms wide."
   },
   "video": {
     "title": {
@@ -31762,7 +31933,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Cơ quan thần kinh mệt do thiếu ngủ",
-        "en": "Less sleep tires the nervous system"
+        "en": "Less sleep tyres the nervous system"
       },
       {
         "vi": "Không phải bạn nào cũng mệt giống nhau",
@@ -31786,7 +31957,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Thức khuya chơi điện tử làm cơ quan thần kinh mệt mỏi, sáng sau dễ buồn ngủ. Đi ngủ sớm giúp đầu óc con tỉnh táo hơn.",
-    "en": "Staying up late playing video games tires your nervous system and makes mornings sleepy. Going to bed early keeps your mind alert."
+    "en": "Staying up late playing video games tyres your nervous system and makes mornings sleepy. Going to bed early keeps your mind alert."
   },
   "check": {
     "question": {
@@ -32397,7 +32568,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Xác suất bằng số kết quả thuận lợi chia tổng số kết quả",
-          "en": "Probability equals favorable outcomes divided by total possible outcomes"
+          "en": "Probability equals favourable outcomes divided by total possible outcomes"
         }
       }
     ],
@@ -32444,7 +32615,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Đem số thuận lợi chia cho 8 kết quả",
-        "en": "Divide the favorable count by 8 outcomes"
+        "en": "Divide the favourable count by 8 outcomes"
       }
     ]
   ],
@@ -32560,11 +32731,11 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Thuận lợi",
-          "en": "Favorable"
+          "en": "Favourable"
         },
         "label": {
           "vi": "Có 3 kết quả thuận lợi ứng với 3 cây lá vàng",
-          "en": "There are 3 favorable outcomes matching the 3 yellow-leaf plants"
+          "en": "There are 3 favourable outcomes matching the 3 yellow-leaf plants"
         }
       }
     ],
@@ -32601,7 +32772,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Đếm số cây lá vàng để biết số kết quả thuận lợi",
-        "en": "Count the yellow-leaf seedlings to find the favorable outcomes"
+        "en": "Count the yellow-leaf seedlings to find the favourable outcomes"
       }
     ],
     [
@@ -32611,7 +32782,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Chia 3 kết quả thuận lợi cho tổng 10 kết quả",
-        "en": "Divide the 3 favorable outcomes by the 10 total outcomes"
+        "en": "Divide the 3 favourable outcomes by the 10 total outcomes"
       }
     ]
   ],
@@ -32808,7 +32979,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Trong số La Mã, I đứng sau X là cộng thêm 1 nên XI là 11 giờ tối, thức khuya giờ này hại cơ quan thần kinh. Chọn 9 giờ tối là nhầm với IX (10 - 1 = 9).",
-      "en": "In Roman numerals, placing I after X means adding 1, so XI is 10 + 1 = 11 p.m.; staying up that late harms the nervous system. Choosing 9 p.m. confuses the position of I with IX (10 - 1 = 9)."
+      "en": "In Roman numerals, placing I after X means adding 1, so XI is 10 + 1 = 11 p.m.; staying up that late harms the nervous system. Choosing 9 p.m. confuses the position of I with IX (10 − 1 = 9)."
     }
   },
   "apply": {
@@ -33361,7 +33532,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Xem lâu làm mỏi mắt, hại thần kinh",
-          "en": "Long screen time tires eyes and nerves"
+          "en": "Long screen time tyres eyes and nerves"
         }
       },
       {
@@ -33422,7 +33593,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Nhìn màn hình lâu dễ gây mỏi mắt",
-        "en": "Long viewing strains eyes and tires nerves"
+        "en": "Long viewing strains eyes and tyres nerves"
       },
       {
         "vi": "Ghi số phút ba ngày rồi so sánh",
@@ -33456,7 +33627,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Xem màn hình quá lâu làm mỏi mắt và hại thần kinh. Con so sánh số liệu từng ngày để biết ngày nào xem nhiều nhất và nghỉ ngơi hợp lý.",
-    "en": "Long screen time tires your eyes and nervous system. Compare daily numbers to spot your longest day and plan outdoor breaks."
+    "en": "Long screen time tyres your eyes and nervous system. Compare daily numbers to spot your longest day and plan outdoor breaks."
   },
   "check": {
     "question": {
@@ -37008,7 +37179,7 @@ window.KL.synthesisContent = [
   "grade": 6,
   "title": {
     "vi": "Tế bào dài 0,1 mm đổi sang micromet viết dưới dạng luỹ thừa cơ số 10 là bao nhiêu?",
-    "en": "How is a 0.1 mm cell length written in micrometers as a power of 10?"
+    "en": "How is a 0.1 mm cell length written in micrometres as a power of 10?"
   },
   "rows": [
     [
@@ -37035,7 +37206,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Tế bào đo bằng micromet với 1 mm = 1 000 µm",
-          "en": "Cells are measured in micrometers where 1 mm = 1,000 µm"
+          "en": "Cells are measured in micrometres where 1 mm = 1,000 µm"
         }
       },
       {
@@ -37096,7 +37267,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Đo tế bào rất nhỏ qua kính hiển vi bằng micromet",
-        "en": "Measure tiny cells under a microscope using micrometers"
+        "en": "Measure tiny cells under a microscope using micrometres"
       },
       {
         "vi": "Viết gọn các số tròn chục khi đo tế bào rất nhỏ",
@@ -37106,7 +37277,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Nhân 0,1 với 1 000 để đổi milimet sang micromet",
-        "en": "Multiply 0.1 by 1,000 to convert millimetres to micrometers"
+        "en": "Multiply 0.1 by 1,000 to convert millimetres to micrometres"
       },
       {
         "vi": "Tách 100 thành tích của hai thừa số 10",
@@ -37130,12 +37301,12 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Kích thước tế bào thường đo bằng micromet (µm) với 1 mm = 1 000 µm. Do đó 0,1 mm = 100 µm, viết gọn là 10² µm.",
-    "en": "Cell sizes are measured in micrometers (µm), where 1 mm = 1,000 µm. Thus 0.1 mm equals 100 µm, written as 10² µm."
+    "en": "Cell sizes are measured in micrometres (µm), where 1 mm = 1,000 µm. Thus 0.1 mm equals 100 µm, written as 10² µm."
   },
   "check": {
     "question": {
       "vi": "Dưới kính hiển vi, một dải mô thực vật gồm nhiều tế bào nối tiếp dài đúng một xentimét. Đổi sang micromet (đơn vị đo kích thước tế bào) rồi viết dưới dạng luỹ thừa cơ số mười, số mũ là bao nhiêu?",
-      "en": "Under a microscope, a strip of plant tissue made of cells lined up end-to-end is exactly one centimetre long. Converting this to micrometers (the unit for cell size) and writing it as a power of ten, what is the exponent?"
+      "en": "Under a microscope, a strip of plant tissue made of cells lined up end-to-end is exactly one centimetre long. Converting this to micrometres (the unit for cell size) and writing it as a power of ten, what is the exponent?"
     },
     "choices": [
       {
@@ -37150,7 +37321,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Ta có 1 cm = 10 mm, mà mỗi milimét bằng 1 000 micromet nên 1 cm = 10 000 µm = 10⁴ µm, suy ra số mũ là 4. Chọn số mũ là 5 là do đổi nhầm 1 cm thành 100 mm hoặc đếm thừa một chữ số 0 khi viết luỹ thừa.",
-      "en": "Since 1 cm = 10 mm and each millimetre equals 1,000 micrometers, 1 cm = 10,000 µm = 10⁴ µm, giving an exponent of 4. Choosing 5 comes from mistakenly converting 1 cm to 100 mm or counting an extra zero in the power of ten."
+      "en": "Since 1 cm = 10 mm and each millimetre equals 1,000 micrometres, 1 cm = 10,000 µm = 10⁴ µm, giving an exponent of 4. Choosing 5 comes from mistakenly converting 1 cm to 100 mm or counting an extra zero in the power of ten."
     }
   },
   "apply": {
@@ -38660,7 +38831,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Ở nhà, con xem số kWh trên hoá đơn tiền điện của gia đình rồi tách từng lớp số để tập đọc cho đúng.",
-    "en": "At home, check the kWh number on your family's electricity bill and split it into periods to practice reading it aloud."
+    "en": "At home, check the kWh number on your family's electricity bill and split it into periods to practise reading it aloud."
   },
   "video": {
     "title": {
@@ -39813,8 +39984,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Mỗi phân tử N₂ có 3 cặp electron dùng chung (liên kết ba). Thay x = 0, y = 4 vào 2x + 3y được 3 × 4 = 12 cặp. Chọn phải (8 cặp) sai vì nhầm N₂ chỉ có 2 cặp electron dùng chung như O₂ (2 × 4 = 8).",
-      "en": "Each N₂ molecule has 3 shared electron pairs (a triple bond). Substituting x = 0 and y = 4 into 2x + 3y gives 3 × 4 = 12 pairs. The right choice (8 pairs) is wrong because it confuses N₂ with O₂, which has 2 shared pairs (2 × 4 = 8)."
+      "vi": "Mỗi phân tử N₂ có 3 cặp electron dùng chung (liên kết ba). Thay x = 0, y = 4 vào 2x + 3y được 3 × 4 = 12 cặp. Chọn 8 cặp là sai vì nhầm N₂ chỉ có 2 cặp electron dùng chung như O₂ (2 × 4 = 8).",
+      "en": "Each N₂ molecule has 3 shared electron pairs (a triple bond). Substituting x = 0 and y = 4 into 2x + 3y gives 3 × 4 = 12 pairs. Choosing 8 pairs is wrong because it confuses N₂ with O₂, which has 2 shared pairs (2 × 4 = 8)."
     }
   },
   "apply": {
@@ -41328,8 +41499,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Phía đối diện lệch khoảng 12 giờ, nên Việt Nam 8 giờ tối thì bên kia 8 giờ sáng, thấy Mặt Trời. Chọn phải sai vì Mặt Trời chiếu sáng một nửa Trái Đất, hai phía không cùng ban đêm.",
-      "en": "The opposite side of Earth is about 12 hours apart, so 8 PM in Vietnam is 8 AM there, showing the Sun. The right choice is wrong because the Sun lights one half of Earth, so opposite sides cannot both have night."
+      "vi": "Phía đối diện lệch khoảng 12 giờ, nên Việt Nam 8 giờ tối thì bên kia 8 giờ sáng, thấy Mặt Trời. Lựa chọn còn lại sai vì Mặt Trời chiếu sáng một nửa Trái Đất, hai phía không cùng ban đêm.",
+      "en": "The opposite side of Earth is about 12 hours apart, so 8 PM in Vietnam is 8 AM there, showing the Sun. Choosing \"Moon and stars\" is wrong because the Sun lights one half of Earth, so opposite sides cannot both have night."
     }
   },
   "apply": {
@@ -41499,8 +41670,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 1,
     "why": {
-      "vi": "Dầu ăn nhẹ hơn nước nên có trọng lượng riêng nhỏ hơn nước ngọt, dẫn đến hệ số góc của đường thẳng áp suất nhỏ hơn 10 000 và đường đồ thị thoải hơn. Chọn trái sai vì dầu nổi chứng tỏ dầu nhẹ hơn nước nên gây áp suất nhỏ hơn ở cùng độ sâu.",
-      "en": "Cooking oil is less dense than freshwater, so its specific weight and positive slope are smaller than 10,000, making its pressure line flatter. The left option is wrong because floating confirms oil is lighter than water, which lowers pressure at the same depth."
+      "vi": "Dầu ăn nhẹ hơn nước nên có trọng lượng riêng nhỏ hơn nước ngọt, dẫn đến hệ số góc của đường thẳng áp suất nhỏ hơn 10 000 và đường đồ thị thoải hơn. Lựa chọn còn lại sai vì dầu nổi chứng tỏ dầu nhẹ hơn nước nên gây áp suất nhỏ hơn ở cùng độ sâu.",
+      "en": "Cooking oil is less dense than freshwater, so its specific weight and positive slope are smaller than 10,000, making its pressure line flatter. The other option is wrong because floating confirms oil is lighter than water, which lowers pressure at the same depth."
     }
   },
   "apply": {
@@ -41670,8 +41841,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Đảo ngược một pin làm hai pin đẩy dòng điện ngược chiều nhau nên hiệu điện thế tổng triệt tiêu về gần 0 V (1,5 − 1,5 = 0 V), bóng đèn gần như không sáng. Chọn phải sai vì chỉ khi ghép nối tiếp cùng chiều thì hiệu điện thế mới cộng thành 3 V.",
-      "en": "Reversing one battery makes the two 1.5 V cells push in opposite directions, cancelling their voltages to about 0 V (1.5 − 1.5 = 0 V), so the bulb barely lights. The right option is wrong because voltages add to 3 V only when aligned in series."
+      "vi": "Đảo ngược một pin làm hai pin đẩy dòng điện ngược chiều nhau nên hiệu điện thế tổng triệt tiêu về gần 0 V (1,5 − 1,5 = 0 V), bóng đèn gần như không sáng. Lựa chọn còn lại sai vì chỉ khi ghép nối tiếp cùng chiều thì hiệu điện thế mới cộng thành 3 V.",
+      "en": "Reversing one battery makes the two 1.5 V cells push in opposite directions, cancelling their voltages to about 0 V (1.5 − 1.5 = 0 V), so the bulb barely lights. The other option is wrong because voltages add to 3 V only when aligned in series."
     }
   },
   "apply": {
@@ -42350,8 +42521,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Khi chạy, tế bào cơ hô hấp mạnh để tạo nhiều năng lượng nên thải nhiều carbon dioxide (CO₂: C hoá trị IV, O hoá trị II); khí này làm nước vôi trong vẩn đục nhanh hơn. Chọn phải sai vì O₂ là khí được dùng cho hô hấp, không phải khí làm đục nước vôi trong.",
-      "en": "While running, muscle cells respire faster to release more energy, so they give off more carbon dioxide (CO₂: carbon valence IV, oxygen valence II); this gas clouds limewater faster. The right choice is wrong because O₂ is used up in respiration and does not cloud limewater."
+      "vi": "Khi chạy, tế bào cơ hô hấp mạnh để tạo nhiều năng lượng nên thải nhiều carbon dioxide (CO₂: C hoá trị IV, O hoá trị II); khí này làm nước vôi trong vẩn đục nhanh hơn. Lựa chọn còn lại sai vì O₂ là khí được dùng cho hô hấp, không phải khí làm đục nước vôi trong.",
+      "en": "While running, muscle cells respire faster to release more energy, so they give off more carbon dioxide (CO₂: carbon valence IV, oxygen valence II); this gas clouds limewater faster. The other choice is wrong because O₂ is used up in respiration and does not cloud limewater."
     }
   },
   "apply": {
@@ -42517,8 +42688,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 1,
     "why": {
-      "vi": "Ngày nhiều mây không thấy Mặt Trời, chim bồ câu dựa vào từ trường Trái Đất để định hướng. Nam châm nhỏ gắn gần đầu tạo từ trường mạnh tại chỗ làm nhiễu tín hiệu này nên chim dễ lạc. Chọn trái sai vì nam châm rất nhỏ, nặng ngang thanh đồng đối chứng nên không gây lạc hướng.",
-      "en": "On overcast days without the Sun, homing pigeons rely on sensing Earth's magnetic field to orient. A small magnet near the head creates a strong local field that disrupts Earth's magnetic signal, so the birds get lost more easily. The left choice is wrong because the magnet is tiny, matching the non-magnetic brass control bar in weight, so extra weight is not what causes disorientation."
+      "vi": "Ngày nhiều mây không thấy Mặt Trời, chim bồ câu dựa vào từ trường Trái Đất để định hướng. Nam châm nhỏ gắn gần đầu tạo từ trường mạnh tại chỗ làm nhiễu tín hiệu này nên chim dễ lạc. Lựa chọn còn lại sai vì nam châm rất nhỏ, nặng ngang thanh đồng đối chứng nên không gây lạc hướng.",
+      "en": "On overcast days without the Sun, homing pigeons rely on sensing Earth's magnetic field to orient. A small magnet near the head creates a strong local field that disrupts Earth's magnetic signal, so the birds get lost more easily. The other choice is wrong because the magnet is tiny, matching the non-magnetic brass control bar in weight, so extra weight is not what causes disorientation."
     }
   },
   "apply": {
@@ -42851,8 +43022,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Oxygen chỉ hoà tan một ít trong nước; khi đun sôi, khí hoà tan thoát ra ngoài nên nước vừa nguội còn rất ít oxygen. Tế bào của cá cần oxygen liên tục nên cá phải ngoi lên đớp không khí. Chọn phải sai vì nước đã để nguội bằng nhiệt độ phòng, thiếu oxygen mới là lí do cá đớp khí.",
-      "en": "Only a little oxygen dissolves in water; boiling drives the dissolved gas out, so freshly cooled water holds very little oxygen. The fish’s cells need oxygen all the time, so the fish rise to gulp air. The right choice is wrong because the water has cooled to room temperature; lack of oxygen is why the fish gulp air."
+      "vi": "Oxygen chỉ hoà tan một ít trong nước; khi đun sôi, khí hoà tan thoát ra ngoài nên nước vừa nguội còn rất ít oxygen. Tế bào của cá cần oxygen liên tục nên cá phải ngoi lên đớp không khí. Lựa chọn còn lại sai vì nước đã để nguội bằng nhiệt độ phòng, thiếu oxygen mới là lí do cá đớp khí.",
+      "en": "Only a little oxygen dissolves in water; boiling drives the dissolved gas out, so freshly cooled water holds very little oxygen. The fish’s cells need oxygen all the time, so the fish rise to gulp air. The other choice is wrong because the water has cooled to room temperature; lack of oxygen is why the fish gulp air."
     }
   },
   "apply": {
@@ -43641,7 +43812,7 @@ window.KL.synthesisContent = [
       {
         "label": {
           "vi": "Nguyên tố đồng (Cu) dẫn điện tốt nhưng không nhiễm từ",
-          "en": "Copper (Cu) conducts electricity well but cannot be magnetized"
+          "en": "Copper (Cu) conducts electricity well but cannot be magnetised"
         },
         "lesson": "c7-elements",
         "tone": "mint"
@@ -43651,7 +43822,7 @@ window.KL.synthesisContent = [
       {
         "label": {
           "vi": "Lõi sắt non bị nhiễm từ làm lực hút tăng mạnh",
-          "en": "Soft iron core becomes magnetized and strengthens magnetic pull"
+          "en": "Soft iron core becomes magnetised and strengthens magnetic pull"
         },
         "lesson": "p7-electromagnet",
         "tone": "blue"
@@ -43690,7 +43861,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Từ trường làm nhiễm từ lõi đặt bên trong",
-        "en": "Magnetic field magnetizes the core inside"
+        "en": "Magnetic field magnetises the core inside"
       },
       {
         "vi": "So sánh tính từ của đồng với sắt",
@@ -43714,7 +43885,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Nam châm điện dùng dây đồng dẫn điện tốt để tạo từ trường khi có dòng điện, kết hợp lõi sắt non dễ nhiễm từ để tăng mạnh lực hút.",
-    "en": "An electromagnet pairs conductive copper wire to generate a magnetic field with a soft iron core that magnetizes easily to boost pull."
+    "en": "An electromagnet pairs conductive copper wire to generate a magnetic field with a soft iron core that magnetises easily to boost pull."
   },
   "check": {
     "question": {
@@ -43733,8 +43904,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 1,
     "why": {
-      "vi": "Nickel (Ni) là nguyên tố thuộc nhóm vật liệu từ như sắt (Fe) và cobalt (Co), nên lõi nickel bị nhiễm từ và nam châm điện vẫn hút được ghim (có thể ít hơn lõi sắt non). Chọn trái sai vì không chỉ sắt mới bị nhiễm từ; điều quyết định là nguyên tố đó có phải vật liệu từ hay không.",
-      "en": "Nickel (Ni) is a magnetic material like iron (Fe) and cobalt (Co), so a nickel core becomes magnetised and the electromagnet still picks up clips (possibly fewer than with soft iron). The left choice is wrong because iron is not the only metal that can be magnetised; what matters is whether the element is a magnetic material."
+      "vi": "Nickel (Ni) là nguyên tố thuộc nhóm vật liệu từ như sắt (Fe) và cobalt (Co), nên lõi nickel bị nhiễm từ và nam châm điện vẫn hút được ghim (có thể ít hơn lõi sắt non). Lựa chọn còn lại sai vì không chỉ sắt mới bị nhiễm từ; điều quyết định là nguyên tố đó có phải vật liệu từ hay không.",
+      "en": "Nickel (Ni) is a magnetic material like iron (Fe) and cobalt (Co), so a nickel core becomes magnetised and the electromagnet still picks up clips (possibly fewer than with soft iron). The other choice is wrong because iron is not the only metal that can be magnetised; what matters is whether the element is a magnetic material."
     }
   },
   "apply": {
@@ -43901,7 +44072,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Hộp nhựa trong suốt không màu cho ánh sáng truyền qua, nên cây vẫn nhận đủ sáng để quang hợp và sinh trưởng bình thường với thân ngắn, lá xanh như ngoài sáng. Lựa chọn còn lại sai vì cây chỉ mọc vống dài, thân trắng khi bị hộp đen cản sáng.",
-      "en": "A clear colourless plastic box lets light pass through, so the seedlings still get enough light to photosynthesize and grow normally with short stems and green leaves like in open light. The other choice is wrong because sprouts only grow tall and pale when a black box blocks light."
+      "en": "A clear colourless plastic box lets light pass through, so the seedlings still get enough light to photosynthesise and grow normally with short stems and green leaves like in open light. The other choice is wrong because sprouts only grow tall and pale when a black box blocks light."
     }
   },
   "apply": {
@@ -44048,7 +44219,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Khi quang hợp dưới ánh sáng, rong nhả khí oxygen. Mỗi phân tử đơn chất oxygen gồm 2 nguyên tử O liên kết nên công thức là O₂.",
-    "en": "In sunlight, pondweed photosynthesizes and releases oxygen gas. Each oxygen molecule has 2 bonded O atoms, so its formula is O₂."
+    "en": "In sunlight, pondweed photosynthesises and releases oxygen gas. Each oxygen molecule has 2 bonded O atoms, so its formula is O₂."
   },
   "check": {
     "question": {
@@ -44067,8 +44238,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 1,
     "why": {
-      "vi": "Trong tối, rong không quang hợp nên không nhả oxygen, nhưng vẫn hô hấp và thải khí carbon dioxide; phân tử gồm 1 nguyên tử C và 2 nguyên tử O nên công thức là CO₂. Chọn trái sai vì O₂ chỉ được nhả ra khi có ánh sáng để quang hợp.",
-      "en": "In the dark the pondweed does not photosynthesise, so it gives off no oxygen, but it still respires and releases carbon dioxide; each molecule has 1 carbon atom and 2 oxygen atoms, so the formula is CO₂. The left choice is wrong because O₂ is released only when there is light for photosynthesis."
+      "vi": "Trong tối, rong không quang hợp nên không nhả oxygen, nhưng vẫn hô hấp và thải khí carbon dioxide; phân tử gồm 1 nguyên tử C và 2 nguyên tử O nên công thức là CO₂. Lựa chọn còn lại sai vì O₂ chỉ được nhả ra khi có ánh sáng để quang hợp.",
+      "en": "In the dark the pondweed does not photosynthesise, so it gives off no oxygen, but it still respires and releases carbon dioxide; each molecule has 1 carbon atom and 2 oxygen atoms, so the formula is CO₂. The other choice is wrong because O₂ is released only when there is light for photosynthesis."
     }
   },
   "apply": {
@@ -44568,8 +44739,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Nước chỉ đông đặc khi lạnh dưới 0 °C; ở khoảng 4 °C nước trong tế bào vẫn ở thể lỏng nên không nở ra làm rách màng tế bào, lá rau vẫn giòn. Chọn phải sai vì không có nước đá hình thành ở 4 °C.",
-      "en": "Water only freezes below 0 °C; at about 4 °C the water in the cells stays liquid, so it does not expand and tear the cell membranes, and the leaves stay crisp. The right choice is wrong because no ice forms at 4 °C."
+      "vi": "Nước chỉ đông đặc khi lạnh dưới 0 °C; ở khoảng 4 °C nước trong tế bào vẫn ở thể lỏng nên không nở ra làm rách màng tế bào, lá rau vẫn giòn. Lựa chọn còn lại sai vì không có nước đá hình thành ở 4 °C.",
+      "en": "Water only freezes below 0 °C; at about 4 °C the water in the cells stays liquid, so it does not expand and tear the cell membranes, and the leaves stay crisp. The other choice is wrong because no ice forms at 4 °C."
     }
   },
   "apply": {
@@ -46071,8 +46242,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 1,
     "why": {
-      "vi": "Bạn đi vòng bằng xe đạp mất 900 : 3 = 300 s, còn bạn đi thẳng đi bộ mất 600 : 1,2 = 500 s. Vì 300 s < 500 s nên bạn đi vòng đến trường trước 200 s. Lựa chọn trái sai vì chỉ so độ dài quãng đường mà bỏ qua tốc độ xe đạp lớn hơn nhiều.",
-      "en": "The cyclist on the detour takes 900 : 3 = 300 s, while the walker on the straight path takes 600 : 1.2 = 500 s. Since 300 s < 500 s, the cyclist arrives 200 s earlier. The left choice is wrong because it compares distance alone and ignores the much higher cycling speed."
+      "vi": "Bạn đi vòng bằng xe đạp mất 900 : 3 = 300 s, còn bạn đi thẳng đi bộ mất 600 : 1,2 = 500 s. Vì 300 s < 500 s nên bạn đi vòng đến trường trước 200 s. Lựa chọn còn lại sai vì chỉ so độ dài quãng đường mà bỏ qua tốc độ xe đạp lớn hơn nhiều.",
+      "en": "The cyclist on the detour takes 900 ÷ 3 = 300 s, while the walker on the straight path takes 600 ÷ 1.2 = 500 s. Since 300 s < 500 s, the cyclist arrives 200 s earlier. The other choice is wrong because it compares distance alone and ignores the much higher cycling speed."
     }
   },
   "apply": {
@@ -46572,8 +46743,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Bể mới vẫn 60 lít, nhưng mặt thoáng chỉ 30 × 25 = 750 cm², bằng nửa bể cũ (1 500 cm²). O₂ hoà vào nước chủ yếu qua mặt thoáng nên bể hẹp bổ sung O₂ chậm, cá dễ thiếu oxygen. Chọn phải sai vì cùng thể tích không có tốc độ hoà tan O₂ như nhau.",
-      "en": "The new tank still holds 60 litres, but its surface area is only 30 × 25 = 750 cm², half the old tank's (1,500 cm²). Since O₂ dissolves into water mainly through the surface, the narrow tank replenishes O₂ more slowly, leaving fish short of oxygen. The right choice is wrong because equal volumes do not mean equal O₂ dissolution rates."
+      "vi": "Bể mới vẫn 60 lít, nhưng mặt thoáng chỉ 30 × 25 = 750 cm², bằng nửa bể cũ (1 500 cm²). O₂ hoà vào nước chủ yếu qua mặt thoáng nên bể hẹp bổ sung O₂ chậm, cá dễ thiếu oxygen. Lựa chọn còn lại sai vì cùng thể tích không có tốc độ hoà tan O₂ như nhau.",
+      "en": "The new tank still holds 60 litres, but its surface area is only 30 × 25 = 750 cm², half the old tank's (1,500 cm²). Since O₂ dissolves into water mainly through the surface, the narrow tank replenishes O₂ more slowly, leaving fish short of oxygen. The other choice is wrong because equal volumes do not mean equal O₂ dissolution rates."
     }
   },
   "apply": {
@@ -46739,8 +46910,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 1,
     "why": {
-      "vi": "Trong tam giác AHB, theo bất đẳng thức tam giác ta luôn có AB < AH + HB. Cùng tốc độ 1,5 m/s, quãng đường thẳng AB ngắn hơn nên chắc chắn đến B nhanh hơn đi vòng AH + HB. Chọn trái sai vì AH chỉ ngắn nhất ra quốc lộ, không tới điểm B cố định.",
-      "en": "In triangle AHB, the triangle inequality gives AB < AH + HB. At the same walking speed of 1.5 m/s, the shorter straight path AB always reaches B faster than the detour AH + HB. The left choice is wrong because AH is shortest to the highway, not to fixed point B."
+      "vi": "Trong tam giác AHB, theo bất đẳng thức tam giác ta luôn có AB < AH + HB. Cùng tốc độ 1,5 m/s, quãng đường thẳng AB ngắn hơn nên chắc chắn đến B nhanh hơn đi vòng AH + HB. Lựa chọn còn lại sai vì AH chỉ ngắn nhất ra quốc lộ, không tới điểm B cố định.",
+      "en": "In triangle AHB, the triangle inequality gives AB < AH + HB. At the same walking speed of 1.5 m/s, the shorter straight path AB always reaches B faster than the detour AH + HB. The other choice is wrong because AH is shortest to the highway, not to fixed point B."
     }
   },
   "apply": {
@@ -46906,8 +47077,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Mái cần 2 × 3 = 6 tấm không thấm. Bìa giấy thấm nước nên không lợp được; có 4 tấm nhựa, thiếu 6 − 4 = 2 tấm. Chọn phải sai vì gộp 5 tấm bìa thành 9 tấm.",
-      "en": "The roof needs 2 × 3 = 6 waterproof sheets. Cardboard absorbs water and cannot be used; with 4 plastic sheets, 6 − 4 = 2 sheets are missing. The right choice is wrong because it counts the 5 cardboard sheets to get 9."
+      "vi": "Mái cần 2 × 3 = 6 tấm không thấm. Bìa giấy thấm nước nên không lợp được; có 4 tấm nhựa, thiếu 6 − 4 = 2 tấm. Lựa chọn còn lại sai vì gộp 5 tấm bìa thành 9 tấm.",
+      "en": "The roof needs 2 × 3 = 6 waterproof sheets. Cardboard absorbs water and cannot be used; with 4 plastic sheets, 6 − 4 = 2 sheets are missing. Choosing \"Yes\" is wrong because it counts the 5 cardboard sheets to get 9."
     }
   },
   "apply": {
@@ -47044,7 +47215,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Phép chia 6 : 2 = 3 cho ngay số a",
-        "en": "Dividing 6 : 2 = 3 gives the exact value of a"
+        "en": "Dividing 6 ÷ 2 = 3 gives the exact value of a"
       }
     ]
   ],
@@ -47240,8 +47411,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 1,
     "why": {
-      "vi": "Thay t = 0,4 s vào đa thức P(t) = 750t ta được P(0,4) = 300 m, nhưng 300 m chỉ là khoảng cách tới vật phản xạ đầu tiên là đàn cá lớn bơi lơ lửng giữa tàu và đáy, không phải đáy biển. Lựa chọn trái sai vì vội kết luận mọi âm phản xạ sớm đều dội từ đáy biển.",
-      "en": "Substituting t = 0.4 s into P(t) = 750t gives P(0.4) = 300 m, yet 300 m is only the distance to the first reflector, which is the large school of fish between the ship and the seabed, not the seabed itself. The left choice is wrong because it assumes every early echo comes from the seabed."
+      "vi": "Thay t = 0,4 s vào đa thức P(t) = 750t ta được P(0,4) = 300 m, nhưng 300 m chỉ là khoảng cách tới vật phản xạ đầu tiên là đàn cá lớn bơi lơ lửng giữa tàu và đáy, không phải đáy biển. Lựa chọn còn lại sai vì vội kết luận mọi âm phản xạ sớm đều dội từ đáy biển.",
+      "en": "Substituting t = 0.4 s into P(t) = 750t gives P(0.4) = 300 m, yet 300 m is only the distance to the first reflector, which is the large school of fish between the ship and the seabed, not the seabed itself. The other choice is wrong because it assumes every early echo comes from the seabed."
     }
   },
   "apply": {
@@ -47408,12 +47579,12 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Giấy nhám làm bề mặt tiếp xúc nhám hơn nên lực ma sát giữa hộp bút và mặt ván tăng lên. Ở góc 28°, ma sát vẫn giữ được hộp đứng yên nên phải nâng dốc hơn hộp mới trượt. Lựa chọn còn lại sai vì ma sát phụ thuộc vào cả hai bề mặt tiếp xúc.",
-      "en": "Sandpaper makes the contact surface rougher, which increases the friction between the pencil box and the board. Stronger friction still holds the box at 28°, so you must tilt the board steeper than 28° before it slides. The right choice is wrong because friction depends on both contacting surfaces, not just the box alone."
+      "en": "Sandpaper makes the contact surface rougher, which increases the friction between the pencil box and the board. Stronger friction still holds the box at 28°, so you must tilt the board steeper than 28° before it slides. The other choice is wrong because friction depends on both contacting surfaces, not just the box alone."
     }
   },
   "apply": {
     "vi": "Mặt đường dốc ở hầm gửi xe thường có các rãnh ngang nhám để tăng ma sát nghỉ, giúp bánh xe không bị trôi ngược khi dừng trên dốc.",
-    "en": "Parking garage ramps have grooved, rough surfaces to boost static friction so tires do not slip backward when stopping on a slope."
+    "en": "Parking garage ramps have grooved, rough surfaces to boost static friction so tyres do not slip backward when stopping on a slope."
   },
   "video": {
     "title": {
@@ -47712,7 +47883,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Khái quát thành công thức cho n quãng tám",
-        "en": "Generalize into one formula for n octaves"
+        "en": "Generalise into one formula for n octaves"
       }
     ]
   ],
@@ -47741,8 +47912,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Vì 2⁷ = 128 nên tần số còi là 220 · 128 = 28 160 Hz. Tai người chỉ nghe được âm khoảng 20 Hz đến 20 000 Hz, trên mức đó là siêu âm nên không nghe thấy. Chọn phải sai vì tần số đã vượt ngưỡng nghe 20 000 Hz.",
-      "en": "Since 2⁷ = 128, the whistle frequency is 220 · 128 = 28,160 Hz. Human ears hear sounds from about 20 Hz to 20,000 Hz, and anything above 20,000 Hz is inaudible ultrasound. The right choice is wrong because this frequency exceeds the 20,000 Hz hearing limit."
+      "vi": "Vì 2⁷ = 128 nên tần số còi là 220 · 128 = 28 160 Hz. Tai người chỉ nghe được âm khoảng 20 Hz đến 20 000 Hz, trên mức đó là siêu âm nên không nghe thấy. Lựa chọn còn lại sai vì tần số đã vượt ngưỡng nghe 20 000 Hz.",
+      "en": "Since 2⁷ = 128, the whistle frequency is 220 · 128 = 28,160 Hz. Human ears hear sounds from about 20 Hz to 20,000 Hz, and anything above 20,000 Hz is inaudible ultrasound. The other choice is wrong because this frequency exceeds the 20,000 Hz hearing limit."
     }
   },
   "apply": {
@@ -47961,7 +48132,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Khối lượng riêng gỗ D = m : V luôn không đổi",
-          "en": "Wood density D = m : V stays constant for the same wood"
+          "en": "Wood density D = m / V stays constant for the same wood"
         }
       },
       {
@@ -48462,7 +48633,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Âm dội vách cứng cách d mất t = 2d : v",
-          "en": "Sound reflecting off a hard wall at d takes t = 2d : v"
+          "en": "Sound reflecting off a hard wall at d takes t = 2d ÷ v"
         }
       },
       {
@@ -48543,7 +48714,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Mỗi tiếng vang mất 2 × 34 : 340 = 0,2 s",
-        "en": "Each echo takes 2 × 34 : 340 = 0.2 s"
+        "en": "Each echo takes 2 × 34 ÷ 340 = 0.2 s"
       },
       {
         "vi": "Hai quãng đường âm đi và về hoàn toàn bằng nhau",
@@ -48577,7 +48748,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Điểm đứng mới vẫn nằm trên tia phân giác nên vẫn cách đều hai tường 51 m. Thời gian mỗi tiếng vang là 2 × 51 : 340 = 0,3 s, nên hai tiếng vang vẫn về cùng lúc. Lựa chọn còn lại sai vì cả hai tường đều cách đều điểm đứng, không có tường nào gần hơn.",
-      "en": "The new standing point still lies on the angle bisector, so it remains 51 m from both walls. Each echo takes 2 × 51 : 340 = 0.3 s, so both echoes still arrive together. The other choice is wrong because both walls are equidistant from the standing point, with neither wall closer."
+      "en": "The new standing point still lies on the angle bisector, so it remains 51 m from both walls. Each echo takes 2 × 51 ÷ 340 = 0.3 s, so both echoes still arrive together. The other choice is wrong because both walls are equidistant from the standing point, with neither wall closer."
     }
   },
   "apply": {
