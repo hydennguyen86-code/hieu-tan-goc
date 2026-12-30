@@ -200,7 +200,7 @@
         title: { vi: 'Dùng ê ke nhận biết góc nhọn, góc tù, góc bẹt', en: 'Using a set square to spot acute, obtuse, straight angles' },
         url: 'https://www.youtube.com/watch?v=rrsaAjarpBQ' },
       { kind: 'video', lang: 'vi', source: 'CÔ THU', verified: '2026-12-16',
-        title: { vi: 'Làm quen đơn vị độ và thực hành đo góc cơ bản', en: 'Learning degrees and practicing basic angle measurement' },
+        title: { vi: 'Làm quen đơn vị độ và thực hành đo góc cơ bản', en: 'Learning degrees and practising basic angle measurement' },
         url: 'https://www.youtube.com/watch?v=XkAxkTUaaD8' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Các loại góc (tiếng Anh)', 'Types of angles for kids (English)'),

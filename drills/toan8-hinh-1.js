@@ -70,7 +70,7 @@
     s += text([A[0] - 14, 30], 'A') + text([B[0] + 14, 30], 'B') + text([C[0] + 16, y + 6], 'C') + text([D[0] - 16, y + 6], 'D') + text([H[0], y + 24], 'H');
     s += text([(A[0] + B[0]) / 2, 26], '7 cm') + text([110, y - 10], '?', { color: RED }) + dim(D[0], C[0], y + 40, '17 cm');
     FIG['m8-qu-isotrap-de1'] = svg(285, s, 'Hình thang cân ABCD có đáy nhỏ AB = 7 cm ở trên, đáy lớn CD = 17 cm ở dưới. Đường cao AH vuông góc với CD tại H, đoạn DH chưa biết.',
-      'Isosceles trapezoid ABCD with short base AB = 7 cm on top and long base CD = 17 cm below. The height AH meets CD at a right angle at H; DH is unknown.');
+      'Isosceles trapezium ABCD with short base AB = 7 cm on top and long base CD = 17 cm below. The height AH meets CD at a right angle at H; DH is unknown.');
   })();
   (function () {
     /* Vòm nửa hình tròn ghép từ 9 viên, mỗi viên chiếm 20° ở tâm O; viên ở đỉnh vòm tô đậm. */
@@ -80,7 +80,7 @@
     s += line(p(r, 80), O, { dash: true, w: 2, color: SOFT }) + line(p(r, 100), O, { dash: true, w: 2, color: SOFT }) + dot(O) + text([200, 224], 'O');
     s += arc(p(R, 100), p(r, 100), p(R, 80), 16, RED) + text([204, 66], '?', { color: RED });
     FIG['m8-qu-isotrap-de2'] = svg(235, s, 'Vòm cổng nửa vòng tròn tâm O ghép từ 9 viên đá hình thang cân bằng nhau, đáy lớn ở phía ngoài. Hai cạnh bên của viên trên cùng kéo dài gặp nhau tại O. Góc kề đáy lớn của viên này chưa biết.',
-      'A semicircular arch with centre O made of 9 equal isosceles trapezoid stones, long bases on the outside. The legs of the top stone, extended, meet at O. The angle at its long base is unknown.');
+      'A semicircular arch with centre O made of 9 equal isosceles trapezium stones, long bases on the outside. The legs of the top stone, extended, meet at O. The angle at its long base is unknown.');
   })();
   (function () {
     /* AB = 53, BC = AD = 61, suy ra AC = 96, BD = 62: 3,9 đơn vị hình cho 1 m. */
@@ -140,7 +140,7 @@
       reviews: [QU, PA, RR],
       levels: [
         { key: 'm8-qu-angles', title: { vi: 'Dùng tổng các góc của tứ giác', en: 'Using the angle sum of a quadrilateral' }, count: 2 },
-        { key: 'm8-qu-isotrap', title: { vi: 'Dùng tính chất hình thang cân', en: 'Using properties of an isosceles trapezoid' }, count: 2 },
+        { key: 'm8-qu-isotrap', title: { vi: 'Dùng tính chất hình thang cân', en: 'Using properties of an isosceles trapezium' }, count: 2 },
         { key: 'm8-pa-props', title: { vi: 'Dùng tính chất hình bình hành', en: 'Using properties of a parallelogram' }, count: 2 },
         { key: 'm8-pa-signs', title: { vi: 'Nhận biết hình bình hành', en: 'Recognising a parallelogram' }, count: 2 },
         { key: 'm8-rr-rect', title: { vi: 'Nhận biết và dùng hình chữ nhật', en: 'Recognising and using rectangles' }, count: 2 },
@@ -170,7 +170,7 @@
           'The angles of a quadrilateral always total 360°, but Khoa has 370°. So at least one measurement is wrong, though we cannot tell which. He should measure all four again.'),
         q('m8-qu-isotrap-de1', 'compute', 'm8-qu-isotrap', QU,
           'Hình thang cân ABCD có AB // CD, AB = 7 cm, CD = 17 cm. Kẻ AH vuông góc với CD tại H như hình. Đoạn DH dài bao nhiêu?',
-          'Isosceles trapezoid ABCD has AB // CD, AB = 7 cm and CD = 17 cm. AH is perpendicular to CD at H, as shown. How long is DH?',
+          'Isosceles trapezium ABCD has AB // CD, AB = 7 cm and CD = 17 cm. AH is perpendicular to CD at H, as shown. How long is DH?',
           [
             o('10 cm', '10 cm', 'Hiệu 17 − 7 là tổng hai phần thừa ở hai đầu đáy lớn. Con kẻ thêm đường cao từ B để thấy phần còn lại.', 'The difference 17 − 7 covers the extra pieces at both ends of the long base. Draw the height from B to see the other piece.'), // lỗi: quên chia đôi
             o('5 cm', '5 cm', 'Kẻ thêm BK ⊥ CD thì HK = AB = 7 cm và DH = CK, nên DH = (17 − 7) : 2 = 5 cm.', 'Draw BK ⊥ CD. Then HK = AB = 7 cm and DH = CK, so DH = (17 − 7) ÷ 2 = 5 cm.', true),
@@ -181,7 +181,7 @@
           'Draw BK perpendicular to CD at K. ABKH is a rectangle, so HK = 7 cm. Right triangles AHD and BKC have AD = BC and ∠D = ∠C, so they are congruent and DH = CK = (17 − 7) ÷ 2 = 5 cm.', FIG['m8-qu-isotrap-de1']),
         q('m8-qu-isotrap-de2', 'real-world', 'm8-qu-isotrap', QU,
           'Giả sử một vòm cổng được ghép từ 9 viên đá có mặt trước là những hình thang cân bằng nhau. Các cạnh bên kéo dài đều gặp nhau tại O, chín góc ở O bằng nhau và ghép thành góc bẹt. Góc kề **đáy lớn** của mỗi viên bằng bao nhiêu độ?',
-          'Suppose an arch is built from 9 stones whose front faces are equal isosceles trapezoids. All the legs, when extended, meet at O, and the nine equal angles at O form a straight angle. How many degrees is each angle at the **long base** of a stone?',
+          'Suppose an arch is built from 9 stones whose front faces are equal isosceles trapeziums. All the legs, when extended, meet at O, and the nine equal angles at O form a straight angle. How many degrees is each angle at the **long base** of a stone?',
           [
             o('80°', '80°', 'Góc ở O là 180° : 9 = 20°. Tam giác cân đỉnh O có góc ở đáy là (180° − 20°) : 2 = 80°.', 'The angle at O is 180° ÷ 9 = 20°. The isosceles triangle with apex O has base angles (180° − 20°) ÷ 2 = 80°.', true),
             o('100°', '100°', 'Đây là góc kề đáy nhỏ. Con nhìn xem đáy lớn nằm phía trong hay phía ngoài vòm.', 'This is the angle at the short base. Check whether the long base is on the inside or the outside of the arch.'), // lỗi: nhầm đáy lớn với đáy nhỏ
@@ -189,7 +189,7 @@
             o('20°', '20°', 'Đây là góc ở O giữa hai cạnh bên kéo dài. Con dùng góc này trong tam giác có đỉnh O và đáy là đáy lớn viên đá.', 'This is the angle at O between the extended legs. Use it in the triangle with apex O whose base is the long base of the stone.') // lỗi: dừng ở góc tại tâm
           ],
           'Kéo dài hai cạnh bên của một viên đá thì được tam giác đỉnh O, có góc ở O là 20°. Hai góc kề đáy lớn của hình thang cân bằng nhau, nên mỗi góc là (180° − 20°) : 2 = 80°.',
-          'Extending the legs of one stone makes a triangle with a 20° angle at O. The two angles at the long base of an isosceles trapezoid are equal, so each is (180° − 20°) ÷ 2 = 80°.', FIG['m8-qu-isotrap-de2']),
+          'Extending the legs of one stone makes a triangle with a 20° angle at O. The two angles at the long base of an isosceles trapezium are equal, so each is (180° − 20°) ÷ 2 = 80°.', FIG['m8-qu-isotrap-de2']),
         q('m8-pa-props-de1', 'compute', 'm8-pa-props', PA,
           'Hình bình hành ABCD có góc A gấp 3 lần góc B. Số đo góc C bằng bao nhiêu?',
           'In parallelogram ABCD, angle A is 3 times angle B. What is the size of angle C?',
@@ -249,13 +249,13 @@
           'Giả sử bác Năm căng dây làm móng nhà thành tứ giác lồi ABCD. Bác đo được AB = CD = 12 m và hai đường chéo AC = BD = 13 m. Chỉ có thước dây, bác cần làm gì để biết chắc móng nhà là hình chữ nhật?',
           'Suppose Mr Nam sets out a house foundation with string as convex quadrilateral ABCD. He measures AB = CD = 12 m and diagonals AC = BD = 13 m. With only a tape measure, what must he do to be sure it is a rectangle?',
           [
-            o('Không cần đo thêm, vì hai đường chéo đã bằng nhau', 'Nothing more, because the diagonals are equal', 'Hình thang cân cũng có hai đường chéo bằng nhau. Con thử vẽ hình thang cân có hai cạnh bên là AB và CD.', 'An isosceles trapezoid also has equal diagonals. Try drawing one whose legs are AB and CD.'), // lỗi: hai đường chéo bằng nhau là đủ
+            o('Không cần đo thêm, vì hai đường chéo đã bằng nhau', 'Nothing more, because the diagonals are equal', 'Hình thang cân cũng có hai đường chéo bằng nhau. Con thử vẽ hình thang cân có hai cạnh bên là AB và CD.', 'An isosceles trapezium also has equal diagonals. Try drawing one whose legs are AB and CD.'), // lỗi: hai đường chéo bằng nhau là đủ
             o('Không cần đo thêm, vì đã có hai cạnh đối bằng nhau', 'Nothing more, because two opposite sides are equal', 'Mới có một cặp cạnh đối bằng nhau thì chưa chắc là hình bình hành. Con nghĩ xem còn thiếu cặp cạnh nào.', 'One pair of equal opposite sides does not even guarantee a parallelogram. Think about which pair is missing.'), // lỗi: một cặp cạnh đối bằng nhau là đủ
             o('Đo AB và BC xem hai cạnh này có bằng nhau không', 'Measure AB and BC to see whether they are equal', 'Hai cạnh kề bằng nhau là điều cần để thành hình vuông. Con tìm điều kiện để ABCD là hình bình hành trước.', 'Equal adjacent sides matter for a square. First find a condition that makes ABCD a parallelogram.'), // lỗi: nhầm sang dấu hiệu hình vuông
             o('Đo AD và BC xem hai cạnh này có bằng nhau không', 'Measure AD and BC to see whether they are equal', 'Nếu AD = BC thì ABCD là hình bình hành có hai đường chéo bằng nhau, tức là hình chữ nhật.', 'If AD = BC, ABCD is a parallelogram with equal diagonals, which is a rectangle.', true)
           ],
           'Các số đã đo vẫn có thể là của một hình thang cân có hai cạnh bên AB, CD. Khi thêm AD = BC, các cạnh đối bằng nhau nên ABCD là hình bình hành. Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.',
-          'The numbers so far could also fit an isosceles trapezoid with legs AB and CD. With AD = BC as well, opposite sides are equal, so ABCD is a parallelogram. A parallelogram with equal diagonals is a rectangle.'),
+          'The numbers so far could also fit an isosceles trapezium with legs AB and CD. With AD = BC as well, opposite sides are equal, so ABCD is a parallelogram. A parallelogram with equal diagonals is a rectangle.'),
         q('m8-rr-rhsq-de1', 'compute', 'm8-rr-rhsq', RR,
           'Hình thoi ABCD có góc ABC bằng 116°. Số đo góc BAC bằng bao nhiêu?',
           'In rhombus ABCD, angle ABC is 116°. What is the size of angle BAC?',

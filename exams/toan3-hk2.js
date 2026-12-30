@@ -165,12 +165,12 @@
         o('6220', '6220', 'Hàng chục là 5 + 8 = 13, không phải 12. Viết 3 nhớ 1 để được 6230.', 'In the tens place, 5 + 8 = 13, not 12. Write 3 and carry 1 to get 6230.')   // lỗi: tính nhầm 5 + 8 = 12 ở hàng chục
       ], 'Đặt tính cộng thẳng cột từ phải sang trái, nhớ 1 ở hàng trăm và hàng nghìn, được 6230.', 'Line up the digits and add right to left, carrying 1 to hundreds and thousands, to get 6230.'),
       // q07 · từng bước: 6318 : 3 = 2106. Thử lại: 2106 × 3 = 6318.
-      q('q07', 'compute', 'm3-ops-10000', 'Kết quả của phép chia 6318 : 3 là bao nhiêu?', 'What is 6318 : 3?', [
-        o('2106', '2106', 'Khi hạ 1 chia 3 được 0, con viết 0 ở hàng chục rồi hạ tiếp 8 được 18 : 3 = 6.', '1 : 3 is 0, so write 0 in the tens place, then bring down 8: 18 : 3 = 6.', true),
+      q('q07', 'compute', 'm3-ops-10000', 'Kết quả của phép chia 6318 : 3 là bao nhiêu?', 'What is 6318 ÷ 3?', [
+        o('2106', '2106', 'Khi hạ 1 chia 3 được 0, con viết 0 ở hàng chục rồi hạ tiếp 8 được 18 : 3 = 6.', '1 ÷ 3 is 0, so write 0 in the tens place, then bring down 8: 18 ÷ 3 = 6.', true),
         o('216', '216', 'Hạ 1 không chia đủ cho 3 thì phải viết 0 vào thương trước khi hạ 8. 216 × 3 chỉ bằng 648.', 'Write 0 in the quotient when 1 cannot divide by 3. 216 × 3 is only 648.'),   // lỗi: quên viết chữ số 0 ở thương khi chữ số hạ xuống bé hơn số chia
         o('2160', '2160', 'Thử lại: 2160 × 3 = 6480, lớn hơn 6318. Chữ số 0 nằm ở hàng chục: 2106.', 'Check: 2160 × 3 = 6480, not 6318. The 0 belongs in the tens place: 2106.'),   // lỗi: đặt sai vị trí chữ số 0 ở cuối thương
-        o('2006', '2006', 'Hàng trăm là 3 : 3 = 1, không phải 0. Kết quả đúng là 2106.', 'In the hundreds place, 3 : 3 = 1, not 0. The right quotient is 2106.')   // lỗi: tính nhầm 3 : 3 = 0 ở hàng trăm
-      ], '6 : 3 = 2; 3 : 3 = 1; hạ 1 chia 3 được 0; hạ 8 được 18 : 3 = 6. Kết quả là 2106.', '6 : 3 = 2; 3 : 3 = 1; 1 : 3 = 0; bring down 8 for 18 : 3 = 6. Result: 2106.')
+        o('2006', '2006', 'Hàng trăm là 3 : 3 = 1, không phải 0. Kết quả đúng là 2106.', 'In the hundreds place, 3 ÷ 3 = 1, not 0. The right quotient is 2106.')   // lỗi: tính nhầm 3 : 3 = 0 ở hàng trăm
+      ], '6 : 3 = 2; 3 : 3 = 1; hạ 1 chia 3 được 0; hạ 8 được 18 : 3 = 6. Kết quả là 2106.', '6 ÷ 3 = 2; 3 ÷ 3 = 1; 1 ÷ 3 = 0; bring down 8 for 18 ÷ 3 = 6. Result: 2106.')
     ] },
     { title: { vi: 'Phần 4 · Các số đến 100 000 (Chủ đề 11)', en: 'Part 4 · Numbers to 100,000 (Topic 11)' }, items: [
       // q08 · từng bước: 75 408 = 70 000 + 5000 + 400 + 8 ⇒ chữ số 5 ở hàng nghìn, giá trị 5000.
@@ -231,12 +231,12 @@
     ] },
     { title: { vi: 'Phần 7 · Nhân, chia trong phạm vi 100 000 (Chủ đề 14)', en: 'Part 7 · Multiplying and dividing within 100,000 (Topic 14)' }, items: [
       // q15 · từng bước: 15 020 : 5 = 3004. Thử lại: 3004 × 5 = 15 020.
-      q('q15', 'find-error', 'm3-muldiv-100000', 'Huy tính 15 020 : 5 = 304. Huy sai ở chỗ nào?', 'Huy writes 15 020 : 5 = 304. Where is Huy\'s mistake?', [
-        o('Huy bỏ sót một chữ số 0 ở thương, kết quả đúng là 3004', 'Huy dropped a 0 in the quotient; the right answer is 3004', 'Hạ 0 được 0, hạ 2 chia 5 được 0 nữa, rồi hạ 0 thành 20 : 5 = 4, nên thương là 3004.', 'Both 0 : 5 and 2 : 5 give 0 in the quotient, then 20 : 5 = 4, so 3004.', true),
+      q('q15', 'find-error', 'm3-muldiv-100000', 'Huy tính 15 020 : 5 = 304. Huy sai ở chỗ nào?', 'Huy writes 15 020 ÷ 5 = 304. Where is Huy\'s mistake?', [
+        o('Huy bỏ sót một chữ số 0 ở thương, kết quả đúng là 3004', 'Huy dropped a 0 in the quotient; the right answer is 3004', 'Hạ 0 được 0, hạ 2 chia 5 được 0 nữa, rồi hạ 0 thành 20 : 5 = 4, nên thương là 3004.', 'Both 0 ÷ 5 and 2 ÷ 5 give 0 in the quotient, then 20 ÷ 5 = 4, so 3004.', true),
         o('Thương đúng phải là 3040', 'The right quotient should be 3040', 'Thử lại: 3040 × 5 = 15 200, không bằng 15 020. Kết quả đúng là 3004.', 'Check: 3040 × 5 = 15 200, not 15 020. The right quotient is 3004.'),   // lỗi: đặt sai vị trí chữ số 0 ở cuối thương
-        o('Phép chia này có dư 2', 'This division has a remainder of 2', 'Còn chữ số 0 ở hàng đơn vị để hạ xuống thành 20. 20 : 5 = 4 (dư 0).', 'Bring down the last 0 to make 20. 20 : 5 = 4 with no remainder.'),   // lỗi: thấy 2 không chia hết cho 5 nên dừng sớm
-        o('Huy tính đúng vì 15 : 5 = 3 và 20 : 5 = 4', 'Huy is right since 15 : 5 = 3 and 20 : 5 = 4', 'Thử lại: 304 × 5 = 1520, thiếu hẳn một hàng so với 15 020. Phải là 3004.', 'Check: 304 × 5 = 1520, missing a place compared to 15 020. It is 3004.')   // lỗi: chia tách từng cặp mà quên giữ đủ hàng
-      ], '15 : 5 = 3; hạ 0 chia 5 được 0; hạ 2 chia 5 được 0; hạ 0 được 20 : 5 = 4. Vậy thương là 3004.', '15 : 5 = 3; 0 : 5 = 0; 2 : 5 = 0; 20 : 5 = 4. So the quotient is 3004.'),
+        o('Phép chia này có dư 2', 'This division has a remainder of 2', 'Còn chữ số 0 ở hàng đơn vị để hạ xuống thành 20. 20 : 5 = 4 (dư 0).', 'Bring down the last 0 to make 20. 20 ÷ 5 = 4 with no remainder.'),   // lỗi: thấy 2 không chia hết cho 5 nên dừng sớm
+        o('Huy tính đúng vì 15 : 5 = 3 và 20 : 5 = 4', 'Huy is right since 15 ÷ 5 = 3 and 20 ÷ 5 = 4', 'Thử lại: 304 × 5 = 1520, thiếu hẳn một hàng so với 15 020. Phải là 3004.', 'Check: 304 × 5 = 1520, missing a place compared to 15 020. It is 3004.')   // lỗi: chia tách từng cặp mà quên giữ đủ hàng
+      ], '15 : 5 = 3; hạ 0 chia 5 được 0; hạ 2 chia 5 được 0; hạ 0 được 20 : 5 = 4. Vậy thương là 3004.', '15 ÷ 5 = 3; 0 ÷ 5 = 0; 2 ÷ 5 = 0; 20 ÷ 5 = 4. So the quotient is 3004.'),
       // q16 · từng bước: 12 405 × 4 = 48 000 + 1600 + 20 = 49 620.
       q('q16', 'compute', 'm3-muldiv-100000', 'Kết quả của phép nhân 12 405 × 4 là bao nhiêu?', 'What is 12 405 × 4?', [
         o('49 620', '49 620', 'Nhân từng hàng từ phải sang trái, nhớ 2 ở hàng chục và nhớ 1 ở hàng nghìn, được 49 620.', 'Multiply right to left, carrying 2 to the tens and 1 to the thousands, giving 49 620.', true),
@@ -246,11 +246,11 @@
       ], 'Nhân từng hàng từ phải sang trái: 12 405 × 4 = 49 620.', 'Multiply digit by digit from right to left: 12 405 × 4 = 49 620.'),
       // q17 · từng bước: 1 thùng: 14 400 : 6 = 2400 (cái). 2 thùng: 2400 × 2 = 4800 (cái).
       q('q17', 'real-world', 'm3-muldiv-100000', 'Cô Lan đóng đều 14 400 cái bánh vào 6 thùng rồi bán 2 thùng. Cô đã bán mấy cái bánh?', 'Ms Lan packs 14 400 cakes equally into 6 boxes and sells 2 boxes. How many cakes did she sell?', [
-        o('4800 cái bánh', '4800 cakes', 'Tuyệt vời! Mỗi thùng có 14 400 : 6 = 2400 cái bánh. 2 thùng có 2400 × 2 = 4800 cái bánh.', 'Great! Each box holds 14 400 : 6 = 2400 cakes. Two boxes hold 2400 × 2 = 4800 cakes.', true),
+        o('4800 cái bánh', '4800 cakes', 'Tuyệt vời! Mỗi thùng có 14 400 : 6 = 2400 cái bánh. 2 thùng có 2400 × 2 = 4800 cái bánh.', 'Great! Each box holds 14 400 ÷ 6 = 2400 cakes. Two boxes hold 2400 × 2 = 4800 cakes.', true),
         o('2400 cái bánh', '2400 cakes', '2400 cái là số bánh trong 1 thùng. Cô Lan bán 2 thùng nên cần nhân 2 được 4800 cái.', '2400 cakes is 1 box. She sold 2 boxes, so multiply by 2 to get 4800 cakes.'),   // lỗi: mới tìm số bánh 1 thùng, quên nhân 2
         o('7200 cái bánh', '7200 cakes', 'Chia cho 2 là số bánh của 3 thùng, không phải 2 thùng. Phải chia 6 trước rồi nhân 2.', 'Dividing by 2 gives 3 boxes, not 2 boxes. Divide by 6 first, then multiply by 2.'),   // lỗi: lấy 14 400 chia thẳng cho 2
         o('9600 cái bánh', '9600 cakes', '9600 cái là số bánh còn lại trong 4 thùng. Đề hỏi số bánh đã bán (2 thùng): 4800 cái.', '9600 is the 4 boxes left. The question asks for the 2 boxes sold: 4800 cakes.')   // lỗi: tính nhầm sang 4 thùng còn lại
-      ], 'Số bánh 1 thùng là 14 400 : 6 = 2400 (cái). Số bánh đã bán là 2400 × 2 = 4800 (cái).', 'One box has 14 400 : 6 = 2400 cakes. Two boxes have 2400 × 2 = 4800 cakes.')
+      ], 'Số bánh 1 thùng là 14 400 : 6 = 2400 (cái). Số bánh đã bán là 2400 × 2 = 4800 (cái).', 'One box has 14 400 ÷ 6 = 2400 cakes. Two boxes have 2400 × 2 = 4800 cakes.')
     ] },
     { title: { vi: 'Phần 8 · Thống kê, xác suất (Chủ đề 15)', en: 'Part 8 · Data and chance (Topic 15)' }, items: [
       // q18 · từng bước: So sánh 18, 25, 21, 16 ⇒ 25 lớn nhất ⇒ Tổ 2.

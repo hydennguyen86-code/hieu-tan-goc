@@ -210,15 +210,15 @@
   FIG['pa-which-g4'] = svg(460, 220, rect(30, 42, 120, 120, '6 cm', '', { fill: '#fde68a', size: 26 }) +
     rect(190, 82, 180, 80, '9 cm', '4 cm', { fill: '#bfdbfe', size: 26 }), 'Hình vuông cạnh 6 cm và hình chữ nhật dài 9 cm, rộng 4 cm.', 'A square with 6 cm sides and a rectangle 9 cm by 4 cm.');
   (function () {
-    var s = '', boxes = [['1 kệ', 60], ['4 ngăn', 165], ['4 hộp', 270], ['4 quyển', 375]];
+    var s = '', boxes = [['4 kệ', 60], ['4 ngăn', 165], ['4 hộp', 270], ['4 quyển', 375]];
     boxes.forEach(function (b, i) {
       s += '<rect x="' + (b[1] - 46) + '" y="40" width="92" height="44" rx="10" fill="' + FILL + '" stroke="' + INK + '" stroke-width="3"/>' + text(b[1], 70, b[0], { size: 21 });
       if (i) s += line(boxes[i - 1][1] + 46, 62, b[1] - 50, 62, { color: BLUE }) + text((boxes[i - 1][1] + b[1]) / 2, 112, '× 4', { size: 21, color: BLUE });
     });
-    FIG['pow-value-g3'] = svg(420, 130, s, 'Một kệ có 4 ngăn, mỗi ngăn 4 hộp, mỗi hộp 4 quyển sách.', 'One bookcase has 4 shelves, each shelf 4 boxes, each box 4 books.');
+    FIG['pow-value-g3'] = svg(436, 130, s, 'Bốn kệ, mỗi kệ 4 ngăn, mỗi ngăn 4 hộp, mỗi hộp 4 quyển sách.', 'Four bookcases, each with 4 shelves, each shelf 4 boxes, each box 4 books.');
   })();
   FIG['real-line-g1'] = numberLine(0, 5, null, 'Trục số có các số 0, 1, 2, 3, 4, 5.', 'A number line with 0, 1, 2, 3, 4, 5.');
-  FIG['real-line-g2'] = numberLine(-3, 1, null, 'Trục số có các số −3, −2, −1, 0, 1.', 'A number line with -3, -2, -1, 0, 1.');
+  FIG['real-line-g2'] = numberLine(-3, 1, null, 'Trục số có các số −3, −2, −1, 0, 1.', 'A number line with −3, −2, −1, 0, 1.');
   (function () {
     var W = 460, x0 = 34, u = 72, s = '';
     s += '<rect x="20" y="70" width="420" height="50" fill="#fef9c3" stroke="' + INK + '" stroke-width="3"/>';
@@ -254,7 +254,7 @@
   FIG['data-line-g2'] = lineChart(['T2', 'T3', 'T4', 'T5', 'T6'], [200, 180, 240, 210, 300], 150, 300, 50,
     'Biểu đồ lượt khách: T2 200, T3 180, T4 240, T5 210, T6 300.', 'Visitors chart: Mon 200, Tue 180, Wed 240, Thu 210, Fri 300.');
   FIG['data-line-g3'] = lineChart(['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4'], [120, 150, 150, 190], 100, 200, 25,
-    'Biểu đồ số sách mượn: tuần 1 120, tuần 2 150, tuần 3 150, tuần 4 190.', 'Books borrowed chart: week 1 is 120, week 2 is 150, week 3 is 150, week 4 is 190.');
+    'Biểu đồ số sách mượn: tuần 1: 120, tuần 2: 150, tuần 3: 150, tuần 4: 190.', 'Books borrowed chart: week 1 is 120, week 2 is 150, week 3 is 150, week 4 is 190.');
   FIG['data-line-g4'] = lineChart(['Tháng 9', 'Tháng 10', 'Tháng 11'], [40, 45, 65], 30, 70, 10,
     'Biểu đồ doanh thu (triệu đồng): tháng 9 40, tháng 10 45, tháng 11 65.', 'Sales chart (million dong): September 40, October 45, November 65.');
   FIG['pop-check-g3'] = svg(420, 240, rect(40, 30, 260, 150, '(x + 5) m', '(x + 1) m', { fill: '#bbf7d0' }), 'Vườn hình chữ nhật dài (x + 5) m, rộng (x + 1) m.', 'A rectangular garden (x + 5) m long and (x + 1) m wide.');
@@ -374,7 +374,7 @@
     s += poly(near.map(P), { fill: WATER });
     s += edges(P, [[near[0], far[0]], [near[1], far[1]], [far[0], far[1]], [near[2], far[2]], [far[1], far[2]]]) + edges(P, [[near[3], far[3]], [far[2], far[3]], [far[3], far[0]]], true);
     s += at(P, [50, 0, 0], '2 m', 0, -12) + at(P, [50, -60, 0], '1 m', 0, 30) + at(P, [0, -30, 0], '1 m', -12, 8, { anchor: 'end' }) + at(P, [100, -60, L / 2], '20 m', 18, 24, { anchor: 'start' });
-    FIG['prism-volume-g3'] = svg(440, 230, s, 'Mương nước dài 20 m, mặt cắt hình thang: miệng 2 m, đáy 1 m, sâu 1 m.', 'A canal 20 m long with a trapezoid cross-section: top 2 m, bottom 1 m, depth 1 m.');
+    FIG['prism-volume-g3'] = svg(440, 230, s, 'Mương nước dài 20 m, mặt cắt hình thang: miệng 2 m, đáy 1 m, sâu 1 m.', 'A canal 20 m long with a trapezium cross-section: top 2 m, bottom 1 m, depth 1 m.');
   })();
   (function () {
     var p = prism(70, 260, [[0, 0], [190, 0], [230, 120], [40, 120]], 160, { bottom: [2, 3], side: [3] }), P = p.P;
@@ -431,7 +431,7 @@
       questions: [
     q("fr-of-g1", "compute", "fr-of", "m3-fractions", "Tìm 1/5 của 35 quả cam.", "Find 1/5 of 35 oranges.",
       [
-        o("7 quả cam", "7 oranges", "Đúng rồi. 35 : 5 = 7 quả cam.", "Right. 35 / 5 = 7 oranges.", true),
+        o("7 quả cam", "7 oranges", "Đúng rồi. 35 : 5 = 7 quả cam.", "Right. 35 ÷ 5 = 7 oranges.", true),
         o("30 quả cam", "30 oranges", "Con lấy 35 trừ 5. Tìm 1/5 là chia 35 thành 5 phần bằng nhau.", "You took 5 away from 35. To find 1/5, split 35 into 5 equal parts."),
         o("175 quả cam", "175 oranges", "Con lấy 35 nhân 5. 1/5 của 35 phải nhỏ hơn 35, nên con chia.", "You multiplied 35 by 5. 1/5 of 35 must be less than 35, so divide."),
         o("5 quả cam", "5 oranges", "5 là số phần, không phải số quả. Mỗi phần có 35 : 5 = 7 quả.", "5 is the number of parts, not oranges. Each part has 35 / 5 = 7.")],
@@ -444,7 +444,7 @@
         o("18 cái bánh", "18 cakes", "Tìm 1/6 là chia đều thành 6 phần, không phải trừ đi 6.", "Finding 1/6 means dividing into 6 equal parts, not subtracting 6."),
         o("20 cái bánh", "20 cakes", "20 là số bánh còn lại ở nhà. Đề hỏi số bánh biếu bà là 4 cái.", "20 is the number of cakes left at home. Grandma gets 4 cakes.")],
       "Chia đều 24 cái bánh thành 6 phần, mỗi phần có 24 : 6 = 4 cái bánh.",
-      "Divide 24 cakes into 6 equal parts. Each part has 24 / 6 = 4 cakes.", FIG["fr-of-g2"]),
+      "Divide 24 cakes into 6 equal parts. Each part has 24 ÷ 6 = 4 cakes.", FIG["fr-of-g2"]),
     q("fr-of-g3", "find-error", "fr-of", "m3-fractions", "Để tìm 1/4 của 20 bông hoa, Nam tính 20 − 4 = 16 bông. Nam sai ở đâu?", "To find 1/4 of 20 flowers, Nam calculates 20 − 4 = 16 flowers. What is his mistake?",
       [
         o("Nam phải lấy 20 × 4 mới đúng", "Nam should multiply 20 by 4", "1/4 của 20 nhỏ hơn 20, nên không thể nhân 20 với 4.", "1/4 of 20 is smaller than 20, so you cannot multiply 20 by 4."),
@@ -452,7 +452,7 @@
         o("Nam làm phép trừ thay vì chia cho 4", "Nam subtracted instead of dividing by 4", "Đúng rồi. Tìm 1/4 của 20 phải lấy 20 : 4 = 5 bông hoa.", "Correct. To find 1/4 of 20, divide 20 by 4 to get 5 flowers.", true),
         o("Nam phải cộng thêm 4 vào 20", "Nam should add 4 to 20", "Tìm một phần mấy của một số luôn dùng phép chia, không dùng phép cộng.", "Finding a unit fraction of a number always uses division, not addition.")],
       "Muốn tìm một phần mấy của một số, ta lấy số đó chia cho số phần, tức 20 : 4 = 5.",
-      "To find a unit fraction of a number, divide the number by the number of parts: 20 / 4 = 5.", FIG["fr-of-g3"]),
+      "To find a unit fraction of a number, divide the number by the number of parts: 20 ÷ 4 = 5.", FIG["fr-of-g3"]),
     q("fr-of-g4", "what-if", "fr-of", "m3-fractions", "Một rổ có 12 quả ổi. 1/3 số ổi hay 1/4 số ổi, phần nào nhiều hơn?", "A basket has 12 guavas. Which is more: 1/3 of the guavas or 1/4 of the guavas?",
       [
         o("1/4 rổ nhiều hơn vì 4 lớn hơn 3", "1/4 is more because 4 is bigger than 3", "Chia thành 4 phần thì mỗi phần nhỏ hơn chia thành 3 phần. 12 : 4 = 3 quả.", "Dividing into 4 parts makes each part smaller than dividing into 3 parts. 12 / 4 = 3."),
@@ -460,7 +460,7 @@
         o("1/4 rổ nhiều hơn vì có 4 quả", "1/4 is more because it has 4 guavas", "4 là số phần, không phải số quả. 1/4 của 12 là 12 : 4 = 3 quả.", "4 is the number of parts, not guavas. 1/4 of 12 is 12 / 4 = 3 guavas."),
         o("1/3 rổ nhiều hơn vì được 4 quả", "1/3 is more because it is 4 guavas", "Đúng rồi. 1/3 của 12 là 4 quả, còn 1/4 của 12 chỉ là 3 quả.", "Correct. 1/3 of 12 is 4 guavas, while 1/4 of 12 is only 3 guavas.", true)],
       "Ta có 12 : 3 = 4 quả và 12 : 4 = 3 quả. Vì 4 lớn hơn 3 nên 1/3 rổ nhiều hơn.",
-      "12 / 3 = 4 guavas and 12 / 4 = 3 guavas. Since 4 > 3, 1/3 of the basket is more.", FIG["fr-of-g4"]),
+      "12 ÷ 3 = 4 guavas and 12 ÷ 4 = 3 guavas. Since 4 > 3, 1/3 of the basket is more.", FIG["fr-of-g4"]),
     q("ck-cal-g1", "compute", "ck-cal", "m3-clock", "Ngày 28 tháng 4 là Thứ Hai. Ngày 1 tháng 5 cùng năm đó là thứ mấy?", "April 28 is a Monday. What day of the week is May 1 of the same year?",
       [
         o("Thứ Sáu", "Friday", "Tháng 4 chỉ có 30 ngày, không có ngày 31. Nên ngày 1 tháng 5 là Thứ Năm.", "April has only 30 days, not 31, so May 1 is Thursday."),
@@ -506,17 +506,17 @@
         o("6000 quyển", "6,000 notebooks", "6000 quyển mới là số vở của 1 thùng. Nhân tiếp với 4.", "6,000 is only 1 box. Now multiply by 4."),
         o("9000 quyển", "9,000 notebooks", "Con chia 36 000 cho 4. Số vở được chia vào 6 thùng, nên chia cho 6.", "You divided 36,000 by 4. The notebooks fill 6 boxes, so divide by 6."),
         o("144 000 quyển", "144,000 notebooks", "Con nhân 36 000 với 4. 36 000 là số vở của cả 6 thùng.", "You multiplied 36,000 by 4. 36,000 is for all 6 boxes."),
-        o("24 000 quyển", "24,000 notebooks", "Đúng rồi. 1 thùng có 36 000 : 6 = 6000 quyển, 4 thùng có 24 000 quyển.", "Right. 1 box holds 36,000 / 6 = 6,000, so 4 boxes hold 24,000.", true)],
+        o("24 000 quyển", "24,000 notebooks", "Đúng rồi. 1 thùng có 36 000 : 6 = 6000 quyển, 4 thùng có 24 000 quyển.", "Right. 1 box holds 36,000 ÷ 6 = 6,000, so 4 boxes hold 24,000.", true)],
       "Một thùng có 36 000 : 6 = 6 000 quyển. Bốn thùng có 6 000 × 4 = 24 000 quyển vở.",
-      "One box holds 36,000 / 6 = 6,000 notebooks. Four boxes hold 6,000 × 4 = 24,000 notebooks.", FIG["m5-story-g2"]),
+      "One box holds 36,000 ÷ 6 = 6,000 notebooks. Four boxes hold 6,000 × 4 = 24,000 notebooks.", FIG["m5-story-g2"]),
     q("m5-story-g3", "find-error", "m5-story", "m3-muldiv-100000", "15 000 quả vải chia đều vào 5 sọt. Bán 2 sọt là mấy quả? Huy tính 15 000 : 2. Sai ở đâu?", "15,000 lychees are shared equally into 5 baskets. How many lychees are in 2 baskets? Huy computes 15,000 / 2. What is wrong?",
       [
-        o("Phải chia cho 5 tìm 1 sọt rồi nhân 2", "Must divide by 5 for 1 basket, then multiply by 2", "Đúng rồi. 1 sọt có 15 000 : 5 = 3000 quả, 2 sọt là 3000 × 2 = 6000 quả.", "Correct. 1 basket has 15,000 / 5 = 3,000 lychees, so 2 baskets have 6,000.", true),
+        o("Phải chia cho 5 tìm 1 sọt rồi nhân 2", "Must divide by 5 for 1 basket, then multiply by 2", "Đúng rồi. 1 sọt có 15 000 : 5 = 3000 quả, 2 sọt là 3000 × 2 = 6000 quả.", "Correct. 1 basket has 15,000 ÷ 5 = 3,000 lychees, so 2 baskets have 6,000.", true),
         o("Phải lấy 15 000 × 2 mới đúng", "Must multiply 15,000 by 2", "15 000 là tổng số vải của cả 5 sọt, không phải của 1 sọt.", "15,000 is the total for all 5 baskets, not 1 basket."),
         o("Chỉ cần lấy 15 000 : 5 = 3000 quả", "Just divide 15,000 by 5 to get 3,000", "3000 quả mới là số vải trong 1 sọt. Đã bán 2 sọt nên phải nhân tiếp với 2.", "3,000 is only 1 basket. Since 2 baskets were sold, you must multiply by 2."),
-        o("Huy tính sai phép chia 15 000 : 2", "Huy divided 15,000 by 2 incorrectly", "15 000 : 2 = 7500 không sai kết quả, mà sai ở cách lập phép tính.", "15,000 / 2 = 7,500 is right, but the problem needs dividing by 5 first.")],
+        o("Huy tính sai phép chia 15 000 : 2", "Huy divided 15,000 by 2 incorrectly", "15 000 : 2 = 7500 không sai kết quả, mà sai ở cách lập phép tính.", "15,000 ÷ 2 = 7,500 is right, but the problem needs dividing by 5 first.")],
       "Cần rút về đơn vị trước: 1 sọt có 15 000 : 5 = 3000 quả, nên 2 sọt có 3000 × 2 = 6000 quả.",
-      "Find 1 basket first: 15,000 / 5 = 3,000 lychees. Then 2 baskets have 3,000 × 2 = 6,000 lychees.", FIG["m5-story-g3"]),
+      "Find 1 basket first: 15,000 ÷ 5 = 3,000 lychees. Then 2 baskets have 3,000 × 2 = 6,000 lychees.", FIG["m5-story-g3"]),
     q("m5-story-g4", "real-world", "m5-story", "m3-muldiv-100000", "Kho A có 14 000 kg gạo, kho B gấp 3 lần kho A. Cả hai kho có bao nhiêu kg gạo?", "Warehouse A has 14,000 kg of rice. Warehouse B has 3 times as much as A. How much rice is in both?",
       [
         o("42 000 kg", "42,000 kg", "42 000 kg mới là gạo ở kho B. Đề hỏi tổng cả hai kho.", "42,000 kg is only Warehouse B. The question asks for both warehouses."),
@@ -572,7 +572,7 @@
         { key: "pop-check", title: { vi: "Thử lại bằng một số", en: "Checking with a number" }, count: 4 },
         { key: "data-line", title: { vi: "Đọc biểu đồ đoạn thẳng", en: "Reading line graphs" }, count: 4 }],
       questions: [
-    q("pow-rules-g1", "compute", "pow-rules", "m7-powers", "Tính giá trị của 2⁷ : 2⁴.", "Calculate the value of 2⁷ : 2⁴.",
+    q("pow-rules-g1", "compute", "pow-rules", "m7-powers", "Tính giá trị của 2⁷ : 2⁴.", "Calculate the value of 2⁷ ÷ 2⁴.",
       [
         o("8", "8", "Đúng rồi. 2⁷ : 2⁴ = 2³ = 8.", "Right. 2⁷ : 2⁴ = 2³ = 8.", true),
         o("3", "3", "3 là số mũ mới. Giá trị là 2³ = 8.", "3 is the new exponent. The value is 2³ = 8."),
@@ -635,7 +635,7 @@
         o("Cả hai đều bằng −25", "Both equal −25", "(−5)² = (−5) · (−5) = 25, là số dương.", "(−5)² = (−5) · (−5) = 25, which is positive."),
         o("(−5)² = −10 còn −5² = 10", "(−5)² = −10 while −5² = 10", "5² = 5 · 5 = 25, không phải 5 · 2 = 10.", "5² = 5 · 5 = 25, not 5 · 2 = 10.")],
       "(−5)² = (−5) · (−5) = 25, còn −5² = −(5 · 5) = −25. Hai biểu thức có giá trị đối nhau.",
-      "(−5)² = (−5) · (−5) = 25, whereas −5² = -(5 · 5) = −25. They are opposites.", FIG["pow-value-g4"]),
+      "(−5)² = (−5) · (−5) = 25, whereas −5² = −(5 · 5) = −25. They are opposites.", FIG["pow-value-g4"]),
     q("real-line-g1", "compute", "real-line", "m7-real", "Trên trục số, số √10 nằm giữa hai số nguyên liên tiếp nào?", "On the number line, √10 lies between which two consecutive integers?",
       [
         o("5 và 6", "5 and 6", "Con chia đôi 10. Căn bậc hai không phải là chia đôi: 5² = 25 lớn hơn 10 nhiều.", "You halved 10. A square root is not half: 5² = 25 is far more than 10."),
@@ -691,7 +691,7 @@
         o("Thời gian xả hết là t = 25 phút", "Time to drain is t = 25 minutes", "25 là số lít xả mỗi phút. Ta cần giải 200 − 25t = 0, được t = 8 phút.", "25 is the rate per minute. Solving 200 − 25t = 0 gives t = 8 minutes."),
         o("Thời gian xả hết là t = 175 phút", "Time to drain is t = 175 minutes", "Phải lấy 200 : 25 = 8 phút, không lấy 200 − 25.", "Divide 200 by 25 to get 8 minutes, do not subtract 25.")],
       "Bể cạn hết nước khi V(t) = 0, tức 200 − 25t = 0, suy ra t = 200 : 25 = 8 phút.",
-      "The tank is empty when V(t) = 0, so 200 − 25t = 0 and t = 200 / 25 = 8 minutes.", FIG["poly-root-g3"]),
+      "The tank is empty when V(t) = 0, so 200 − 25t = 0 and t = 200 ÷ 25 = 8 minutes.", FIG["poly-root-g3"]),
     q("poly-root-g4", "what-if", "poly-root", "m7-polynomial", "Đa thức M(x) = x² + 4 có bao nhiêu nghiệm?", "How many roots does the polynomial M(x) = x² + 4 have?",
       [
         o("Có hai nghiệm là x = 2 và x = −2", "Two roots: x = 2 and x = −2", "Thay x = 2 hay x = −2 đều ra 4 + 4 = 8 ≠ 0.", "Both x = 2 and x = −2 give 4 + 4 = 8 ≠ 0."),
@@ -853,13 +853,13 @@
         o("I chỉ cách đều hai cạnh AB và AC", "I is only equidistant from AB and AC", "I cách đều cả ba cạnh AB, BC và CA của tam giác ABC.", "I is equidistant from all three sides AB, BC, and CA."),
         o("I cách đều ba cạnh của tam giác, không phải cách đều ba đỉnh", "I is equidistant from the three sides, not the three vertices", "Đúng rồi. Giao điểm ba đường trung trực mới cách đều ba đỉnh A, B, C.", "Correct. The intersection of perpendicular bisectors is equidistant from the three vertices.", true)],
       "Giao điểm ba đường phân giác cách đều ba cạnh tam giác. Điểm cách đều ba đỉnh (OA = OB = OC) là giao điểm ba đường trung trực.",
-      "The incenter is equidistant from the three sides. The point equidistant from the three vertices is the circumcenter.", FIG["tm-bisector-g2"]),
+      "The incentre is equidistant from the three sides. The point equidistant from the three vertices is the circumcentre.", FIG["tm-bisector-g2"]),
     q("tm-bisector-g3", "real-world", "tm-bisector", "m7-triangle-medians-bisectors", "Mảnh vải hình tam giác ABC có ba mép vải. Thợ may muốn đính một chiếc cúc nằm bên trong mảnh vải, cách đều cả ba mép vải. Đặt cúc ở đâu?", "A triangular piece of fabric ABC has three edges. A tailor wants to sew a button inside the fabric, equidistant from all three edges. Where should the button go?",
       [
         o("Giao điểm hai đường phân giác trong của tam giác ABC", "Intersection of two interior angle bisectors of triangle ABC", "Đúng rồi. Điểm nằm bên trong tam giác và cách đều ba cạnh là giao điểm ba đường phân giác trong.", "Correct. The point inside the triangle equidistant from all three sides is where the interior angle bisectors meet.", true),
         o("Giao điểm hai đường trung tuyến của tam giác ABC", "Intersection of two medians of triangle ABC", "Trong tam giác thường, trọng tâm không cách đều ba cạnh của tam giác.", "In a general triangle, the centroid is not equidistant from the three sides."),
         o("Giao điểm hai đường trung trực của tam giác ABC", "Intersection of two perpendicular bisectors of triangle ABC", "Trong tam giác thường, giao điểm ba đường trung trực cách đều ba đỉnh, không cách đều ba mép vải.", "In a general triangle, perpendicular bisectors meet at a point equidistant from the vertices, not the edges."),
-        o("Giao điểm hai đường cao của tam giác ABC", "Intersection of two altitudes of triangle ABC", "Trong tam giác thường, trực tâm không cách đều ba cạnh của tam giác.", "In a general triangle, the orthocenter is not equidistant from the three sides.")],
+        o("Giao điểm hai đường cao của tam giác ABC", "Intersection of two altitudes of triangle ABC", "Trong tam giác thường, trực tâm không cách đều ba cạnh của tam giác.", "In a general triangle, the orthocentre is not equidistant from the three sides.")],
       "Ba mép vải là ba cạnh của tam giác ABC. Điểm nằm bên trong tam giác và cách đều ba cạnh là giao điểm ba đường phân giác trong.",
       "The three edges are the triangle's sides. The interior point equidistant from all three sides is the intersection of the interior angle bisectors.", FIG["tm-bisector-g3"]),
     q("tm-bisector-g4", "compute", "tm-bisector", "m7-triangle-medians-bisectors", "Trong tam giác ABC, giao điểm ba đường phân giác là I. Biết ∠BAC = 70°, tính số đo ∠BAI (độ).", "In triangle ABC, I is the intersection of the three angle bisectors. Given ∠BAC = 70°, find ∠BAI in degrees.",
@@ -898,7 +898,7 @@
       [
         o("Luôn nằm bên trong mọi tam giác", "Always inside every triangle", "Chỉ tam giác nhọn mới có O nằm bên trong; tam giác tù có O nằm ngoài tam giác.", "Only acute triangles have O inside; an obtuse triangle has O outside."),
         o("Nằm trùng với đỉnh góc tù A", "Coincides with the obtuse vertex A", "Nếu O trùng A thì OA = 0, không thể bằng OB và OC.", "If O were at A, OA would be 0, which cannot equal OB or OC."),
-        o("Nằm bên ngoài tam giác ABC", "Outside triangle ABC", "Đúng rồi. Trong tam giác tù, giao điểm ba đường trung trực nằm ngoài tam giác, vẫn đảm bảo OA = OB = OC.", "Correct. In an obtuse triangle, the circumcenter lies outside the triangle while still satisfying OA = OB = OC.", true),
+        o("Nằm bên ngoài tam giác ABC", "Outside triangle ABC", "Đúng rồi. Trong tam giác tù, giao điểm ba đường trung trực nằm ngoài tam giác, vẫn đảm bảo OA = OB = OC.", "Correct. In an obtuse triangle, the circumcentre lies outside the triangle while still satisfying OA = OB = OC.", true),
         o("Tam giác tù không có giao điểm ba đường trung trực", "An obtuse triangle has no such intersection", "Mọi tam giác đều có ba đường trung trực đồng quy tại một điểm O cách đều ba đỉnh.", "Every triangle has three concurrent perpendicular bisectors meeting at a single point O.")],
       "Trong tam giác nhọn O nằm trong, tam giác vuông O là trung điểm cạnh huyền, còn tam giác tù O nằm bên ngoài tam giác.",
       "O lies inside an acute triangle, at the hypotenuse midpoint of a right triangle, and outside an obtuse triangle.", FIG["alt-circum-g4"])
@@ -991,22 +991,22 @@
         o("Nam quên chia 2 khi tính diện tích tam giác đáy", "Nam forgot to divide by 2 for the triangular base area", "Đúng rồi. Diện tích tam giác đáy là (10 · 6) : 2 = 30 cm², nên thể tích đúng là 30 · 12 = 360 cm³.", "Correct. Base area is (10 · 6) / 2 = 30 cm², so the true volume is 30 · 12 = 360 cm³.", true)],
       "Diện tích đáy tam giác là 1/2 · 10 · 6 = 30 cm². Do đó V = 30 · 12 = 360 cm³, bằng một nửa kết quả của Nam.",
       "The triangular base area is 1/2 · 10 · 6 = 30 cm², so V = 30 · 12 = 360 cm³, half of Nam's result.", FIG["prism-volume-g2"]),
-    q("prism-volume-g3", "real-world", "prism-volume", "m7-prisms", "Mương nước dài 20 m, mặt cắt hình thang có hai đáy 2 m, 1 m và sâu 1 m. Khi đầy mương, thể tích nước là bao nhiêu m³?", "An irrigation canal is 20 m long with a trapezoid cross-section of bases 2 m and 1 m, and depth 1 m. When full, what is the volume of water in m³?",
+    q("prism-volume-g3", "real-world", "prism-volume", "m7-prisms", "Mương nước dài 20 m, mặt cắt hình thang có hai đáy 2 m, 1 m và sâu 1 m. Khi đầy mương, thể tích nước là bao nhiêu m³?", "An irrigation canal is 20 m long with a trapezium cross-section of bases 2 m and 1 m, and depth 1 m. When full, what is the volume of water in m³?",
       [
         o("30 m³", "30 m³", "Đúng rồi. Mặt cắt (2 + 1) · 1 : 2 = 1,5 m², V = 1,5 · 20 = 30 m³.", "Right. Cross-section (2 + 1) · 1 / 2 = 1.5 m², V = 1.5 · 20 = 30 m³.", true),
-        o("60 m³", "60 m³", "Con quên chia 2 khi tính diện tích hình thang.", "You forgot to halve when finding the trapezoid area."),
-        o("40 m³", "40 m³", "Con chỉ lấy miệng mương 2 m. Mặt cắt là hình thang, không phải hình chữ nhật.", "You used only the 2 m top. The cross-section is a trapezoid, not a rectangle."),
+        o("60 m³", "60 m³", "Con quên chia 2 khi tính diện tích hình thang.", "You forgot to halve when finding the trapezium area."),
+        o("40 m³", "40 m³", "Con chỉ lấy miệng mương 2 m. Mặt cắt là hình thang, không phải hình chữ nhật.", "You used only the 2 m top. The cross-section is a trapezium, not a rectangle."),
         o("1,5 m³", "1.5 m³", "1,5 m² là diện tích mặt cắt. Nhân tiếp với chiều dài 20 m.", "1.5 m² is the cross-section area. Multiply by the length 20 m.")],
       "Diện tích mặt cắt hình thang là (2 + 1) · 1 : 2 = 1,5 m². Thể tích nước là 1,5 · 20 = 30 m³.",
       "Cross-section area is (2 + 1) · 1 / 2 = 1.5 m². Water volume is 1.5 · 20 = 30 m³.", FIG["prism-volume-g3"]),
     q("prism-volume-g4", "compute", "prism-volume", "m7-prisms", "Một khối gỗ dạng lăng trụ đứng tứ giác có thể tích 180 cm³ và chiều cao 12 cm. Tính diện tích mặt đáy của khối gỗ (cm²).", "A right quadrangular prism wooden block has volume 180 cm³ and height 12 cm. Find its base area in cm².",
       [
         o("2160 cm²", "2160 cm²", "Con nhân 180 với 12. Từ V = S · h, muốn tìm S thì chia V cho h.", "You multiplied 180 by 12. From V = S · h, find S by dividing V by h."),
-        o("15 cm²", "15 cm²", "Đúng rồi. S đáy = V : h = 180 : 12 = 15 cm².", "Right. Base area = V / h = 180 / 12 = 15 cm².", true),
+        o("15 cm²", "15 cm²", "Đúng rồi. S đáy = V : h = 180 : 12 = 15 cm².", "Right. Base area = V / h = 180 ÷ 12 = 15 cm².", true),
         o("168 cm²", "168 cm²", "Con lấy 180 trừ 12. Từ V = S · h phải chia, không trừ.", "You did 180 − 12. From V = S · h, divide, do not subtract."),
         o("7,5 cm²", "7.5 cm²", "Con chia thêm cho 2. Đáy tứ giác không chia 2 như tam giác.", "You also halved it. A four-sided base is not halved like a triangle.")],
       "Từ công thức V = S đáy · h, suy ra S đáy = V : h = 180 : 12 = 15 cm².",
-      "From V = Base Area · h, we get Base Area = V / h = 180 / 12 = 15 cm².", FIG["prism-volume-g4"])
+      "From V = Base Area · h, we get Base Area = V / h = 180 ÷ 12 = 15 cm².", FIG["prism-volume-g4"])
       ] },
     /* Câu đề thi của bài m7-data-problems. Chương V là học kỳ 1, ngoài lịch đề tháng và đề ôn cuối năm (Chương VI–X), nên đặt ở bộ luyện này. */
     { id: "them-du-lieu", title: { vi: "Luyện thêm · Số liệu và biểu đồ gây hiểu lầm", en: "Extra practice · Invalid data and misleading charts" },

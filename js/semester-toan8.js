@@ -65,7 +65,7 @@
       tx(120, 40, 'A') + tx(240, 40, 'B') + tx(302, 188, 'C') + tx(58, 188, 'D') + tx(180, 68, 'I') +
       tx(144, 82, '3', '#b91c1c') + tx(244, 124, '7', '#b91c1c')),
     'Hình thang cân ABCD có hai đường chéo cắt nhau tại I. Đoạn IA ghi 3, đoạn IC ghi 7.',
-    'Isosceles trapezoid ABCD whose diagonals meet at I. IA is marked 3 and IC is marked 7.'
+    'Isosceles trapezium ABCD whose diagonals meet at I. IA is marked 3 and IC is marked 7.'
   );
 
   /* Hình 3 (m8-p3-4): hình chữ nhật 200 × 140, góc AOB = 2 · arctan(100/70) ≈ 110°. */
@@ -290,7 +290,7 @@
     {
       title: { vi: 'Phần 3 · Tứ giác (Chương III)', en: 'Part 3 · Quadrilaterals (Chapter III)' },
       recap: [
-        { vi: 'Tổng các góc của một tứ giác bằng 360°. Hai góc kề một cạnh bên của hình thang bù nhau.', en: 'The angles of a quadrilateral add up to 360°. In a trapezoid, the two angles next to a leg add up to 180°.' },
+        { vi: 'Tổng các góc của một tứ giác bằng 360°. Hai góc kề một cạnh bên của hình thang bù nhau.', en: 'The angles of a quadrilateral add up to 360°. In a trapezium, the two angles next to a leg add up to 180°.' },
         { vi: 'Muốn kết luận tên một hình, con phải có đủ **dấu hiệu nhận biết**, không đoán theo hình vẽ.', en: 'To name a shape, you need a full **set of conditions**, not a guess from the drawing.' }
       ],
       items: [
@@ -312,15 +312,15 @@
           review: 'm8-quadrilaterals',
           question: q('m8-p3-2', 'explain',
             'Hình thang cân ABCD (AB // CD) có hai đường chéo cắt nhau tại I. Biết IA = 3 cm, IC = 7 cm. Độ dài BD bằng bao nhiêu?',
-            'In isosceles trapezoid ABCD (AB // CD), the diagonals meet at I. Given IA = 3 cm and IC = 7 cm, how long is BD?',
+            'In isosceles trapezium ABCD (AB // CD), the diagonals meet at I. Given IA = 3 cm and IC = 7 cm, how long is BD?',
             [
               o('4 cm', '4 cm', 'Con đã lấy hiệu hai đoạn. I nằm giữa A và C, vậy AC gồm những đoạn nào?', 'You subtracted the two lengths. I lies between A and C, so which parts make up AC?'),
-              o('14 cm', '14 cm', 'Con đã coi I là trung điểm của đường chéo. Điều này không đúng với hình thang trong đề.', 'You treated I as the midpoint of the diagonal. That is not true in this trapezoid.'),
-              o('10 cm', '10 cm', 'AC = 3 + 7, và hai đường chéo của hình thang cân bằng nhau.', 'AC = 3 + 7, and the diagonals of an isosceles trapezoid are equal.', true),
+              o('14 cm', '14 cm', 'Con đã coi I là trung điểm của đường chéo. Điều này không đúng với hình thang trong đề.', 'You treated I as the midpoint of the diagonal. That is not true in this trapezium.'),
+              o('10 cm', '10 cm', 'AC = 3 + 7, và hai đường chéo của hình thang cân bằng nhau.', 'AC = 3 + 7, and the diagonals of an isosceles trapezium are equal.', true),
               o('7 cm', '7 cm', 'IC chỉ là một phần của đường chéo. Con tìm cả AC trước rồi so với BD.', 'IC is only part of a diagonal. Find the whole of AC first, then compare with BD.')
             ],
             'AC = IA + IC = 3 + 7 = 10 (cm). Hình thang cân có hai đường chéo bằng nhau nên BD = AC = 10 cm.',
-            'AC = IA + IC = 3 + 7 = 10 (cm). The diagonals of an isosceles trapezoid are equal, so BD = AC = 10 cm.',
+            'AC = IA + IC = 3 + 7 = 10 (cm). The diagonals of an isosceles trapezium are equal, so BD = AC = 10 cm.',
             figTrapezoid)
         },
         {
@@ -329,13 +329,13 @@
             'Tứ giác lồi ABCD có AB // CD. Thêm điều kiện nào thì ABCD chắc chắn là hình bình hành?',
             'Convex quadrilateral ABCD has AB // CD. Which extra condition makes ABCD certain to be a parallelogram?',
             [
-              o('AD = BC', 'AD = BC', 'Hình thang cân cũng có hai cạnh bên bằng nhau. Con cần một điều kiện mà hình thang cân không có.', 'An isosceles trapezoid also has equal legs. You need a condition that it does not satisfy.'),
-              o('AC = BD', 'AC = BD', 'Hình thang cân cũng có hai đường chéo bằng nhau. Con vẽ thử một hình như thế.', 'An isosceles trapezoid also has equal diagonals. Try drawing one.'),
-              o('Â = B̂', '∠A = ∠B', 'Hai góc này cùng kề đáy AB, hình thang cân cũng có. Con thử với các cặp cạnh đối.', 'Both angles lie on base AB, and an isosceles trapezoid has this too. Think about opposite sides.'),
+              o('AD = BC', 'AD = BC', 'Hình thang cân cũng có hai cạnh bên bằng nhau. Con cần một điều kiện mà hình thang cân không có.', 'An isosceles trapezium also has equal legs. You need a condition that it does not satisfy.'),
+              o('AC = BD', 'AC = BD', 'Hình thang cân cũng có hai đường chéo bằng nhau. Con vẽ thử một hình như thế.', 'An isosceles trapezium also has equal diagonals. Try drawing one.'),
+              o('Â = B̂', '∠A = ∠B', 'Hai góc này cùng kề đáy AB, hình thang cân cũng có. Con thử với các cặp cạnh đối.', 'Both angles lie on base AB, and an isosceles trapezium has this too. Think about opposite sides.'),
               o('AB = CD', 'AB = CD', 'Một cặp cạnh đối vừa song song vừa bằng nhau.', 'One pair of opposite sides is both parallel and equal.', true)
             ],
             'Tứ giác có một cặp cạnh đối song song và bằng nhau là hình bình hành. Ba điều kiện kia đều có ở hình thang cân.',
-            'A quadrilateral with one pair of opposite sides parallel and equal is a parallelogram. An isosceles trapezoid satisfies the other three.')
+            'A quadrilateral with one pair of opposite sides parallel and equal is a parallelogram. An isosceles trapezium satisfies the other three.')
         },
         {
           review: 'm8-rect-rhombus-square',

@@ -110,7 +110,7 @@
     S('m5-div', 'm3-muldiv-100000', 'chia số có năm chữ số cho số có một chữ số', 'dividing a five-digit number by a one-digit number', 'c-zero c-mental p-div-zero p-div-error p-rem p-mental a-eggs a-check a-check-order a-own'),
     S('m5-story', 'm3-muldiv-100000', 'bài toán nhân, chia có hai bước', 'two-step word problems with multiplying and dividing', 'c-story p-choose-sort a-two-step'),
     S('ex-order', 'm3-expressions', 'thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau', 'order of operations: multiply and divide before adding and subtracting', 'c-mixed m3-exp-check-two-kids p-first p-mixed p-error a-shop a-connect m3-exp-apply-bar-snacks p-expr-sort'),
-    S('ex-left', 'm3-expressions', 'biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia', 'expressions with brackets, or with only + − or only × :', 'c-brackets c-left p-left p-brackets p-whatif p-order a-sets a-write a-own'),
+    S('ex-left', 'm3-expressions', 'biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia', 'expressions with brackets, or with only + − or only × ÷', 'c-brackets c-left p-left p-brackets p-whatif p-order a-sets a-write a-own'),
     /* m3-mental-math (Gemini soạn, Claude rà; bài-thiếu đợt 12/2026) */
     S('mm-add-sub', 'm3-mental-math', 'cộng, trừ nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental adding and subtracting of round numbers', 'c-sub p-add p-why a-shop m3-mm-apply-way'),
     S('mm-mul-div', 'm3-mental-math', 'nhân, chia nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental multiplying and dividing of round numbers', 'p-whatif-div p-hundreds a-notebooks a-share p-mental-order'),
@@ -1651,7 +1651,7 @@
     S('m8-pm-area', 'm8-pyramids', 'trung đoạn và diện tích xung quanh hình chóp đều', 'slant height and lateral area of a regular pyramid', 'm8py-chk1 m8py-p1 m8py-p2 m8py-a1'),
     S('m8-pm-volume', 'm8-pyramids', 'thể tích hình chóp đều', 'volume of a regular pyramid', 'm8py-p3 m8py-p4 m8py-a2'),
     S('m8-qu-angles', 'm8-quadrilaterals', 'tổng các góc của tứ giác', 'angle sum of a quadrilateral', 'm8qu-c1 m8qu-p1 m8qu-p3 m8qu-a2'),
-    S('m8-qu-isotrap', 'm8-quadrilaterals', 'tính chất và dấu hiệu hình thang cân', 'isosceles trapezoid properties and tests', 'm8qu-p2 m8qu-p4 m8qu-p5 m8qu-p6 m8qu-a1'),
+    S('m8-qu-isotrap', 'm8-quadrilaterals', 'tính chất và dấu hiệu hình thang cân', 'isosceles trapezium properties and tests', 'm8qu-p2 m8qu-p4 m8qu-p5 m8qu-p6 m8qu-a1'),
     S('m8-pa-props', 'm8-parallelogram', 'tính chất hình bình hành', 'properties of a parallelogram', 'm8pa-c1 m8pa-p1 m8pa-p3 m8pa-p5 m8pa-p6'),
     S('m8-pa-signs', 'm8-parallelogram', 'dấu hiệu nhận biết hình bình hành', 'tests for a parallelogram', 'm8pa-p2 m8pa-p4 m8pa-a1 m8pa-a2'),
     S('m8-rr-rect', 'm8-rect-rhombus-square', 'hình chữ nhật: tính chất và dấu hiệu', 'rectangles: properties and tests', 'm8rr-c1 m8rr-p1 m8rr-p5 m8rr-a1'),
@@ -2316,7 +2316,7 @@
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
-    S('s3-pp-needs', 's3-plant-parts', 'nhu cầu nước, ánh sáng và chất khoáng của cây', 'plants needs for water, light and minerals', 'p-error p-soil p-whatif p-cup s3-pp-whatif-soon'),
+    S('s3-pp-needs', 's3-plant-parts', 'nhu cầu nước, ánh sáng và chất khoáng của cây', 'plants\' needs for water, light and minerals', 'p-error p-soil p-whatif p-cup s3-pp-whatif-soon'),
     S('s3-pp-care', 's3-plant-parts', 'chăm sóc cây trồng và tưới nước vừa đủ', 'caring for plants and watering properly', 'a-balcony a-fert a-dark a-eat a-own'),
     S('s3-dn-spin', 's3-day-night', 'Trái Đất tự quay tạo ngày, đêm và hướng mọc lặn', 'Earth spinning creates day, night and sunrise/sunset', 'c-half c-east p-cause p-order'),
     S('s3-dn-time', 's3-day-night', 'chu kì 24 giờ và so sánh sáng tối hai nửa Trái Đất', '24-hour spin and comparing day/night halves', 'p-error p-whatif p-noon p-sort'),

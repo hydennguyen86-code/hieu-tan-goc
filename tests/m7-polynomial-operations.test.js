@@ -212,7 +212,9 @@ test('figures: the hook square is to scale: (x+1)² minus (x−1)² leaves strip
 test('figures: column layouts put every term under its own power', () => {
   const sub = qOf('p-sub-sign').figure.svg;
   const t = texts(sub);
-  ['x²', '3x', '−2', '−5x', '−4', '2x²', '−2x', '−6'].forEach((s) => assert.ok(t.includes(s), sub.length && s + ' is drawn'));
+  /* Hoa's own rows: the last sign is not flipped, and the right row (−4, −6) is not shown */
+  ['−4', '−6'].forEach((s) => assert.ok(!t.includes(s), s + ' would give the answer'));
+  ['x²', '3x', '−2', '−5x', '4', '2x²', '−2x', '2'].forEach((s) => assert.ok(t.includes(s), sub.length && s + ' is drawn'));
   const gap = blocks[0].items[1].svg;
   const xCol = [...gap.matchAll(/<text[^>]*x="([\d.]+)"[^>]*>x²<\/text>/g)].map((x) => +x[1]);
   const negX2 = [...gap.matchAll(/<text[^>]*x="([\d.]+)"[^>]*>−x²<\/text>/g)].map((x) => +x[1]);

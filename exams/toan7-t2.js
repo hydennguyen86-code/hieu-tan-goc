@@ -108,7 +108,7 @@
         q('m7-root', 'compute', 'x = 2 là nghiệm của đa thức nào?', 'x = 2 is a root of which polynomial?', [
           ok('3x − 6', '3x − 6'),
           o('x + 2', 'x + 2', 'Thay x = 2 được 4, khác 0. Đa thức x + 2 có nghiệm là −2.', 'At x = 2 it is 4, not 0. The root of x + 2 is −2.'),
-          o('6x − 3', '6x − 3', 'Con lấy 6 : 3 = 2. Đa thức 6x − 3 có nghiệm là 3/6 = 1/2, thay x = 2 được 9.', 'You did 6 : 3 = 2. The root of 6x − 3 is 3/6 = 1/2; at x = 2 it is 9.')
+          o('6x − 3', '6x − 3', 'Con lấy 6 : 3 = 2. Đa thức 6x − 3 có nghiệm là 3/6 = 1/2, thay x = 2 được 9.', 'You did 6 ÷ 3 = 2. The root of 6x − 3 is 3/6 = 1/2; at x = 2 it is 9.')
         ], 'Thay x = 2, ta được 3 · 2 − 6 = 0. Vậy 2 là nghiệm của 3x − 6.', '3 · 2 − 6 = 0, so 2 is a root of 3x − 6.'),
         q('m7-no-root', 'explain', 'Đa thức x² + 1 có nghiệm nào?', 'What are the roots of x² + 1?', [
           ok('Không có nghiệm', 'It has no root'),
@@ -171,19 +171,19 @@
       ] },
     { title: { vi: 'Phần 5 · Chia đa thức một biến (Bài 28)', en: 'Part 5 · Dividing polynomials (Lesson 28)' },
       recap: [
-        { vi: 'Với axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ (m ≥ n), con chia hệ số và **trừ** số mũ.', en: 'axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ (m ≥ n): divide the coefficients, **subtract** the powers.' },
+        { vi: 'Với axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ (m ≥ n), con chia hệ số và **trừ** số mũ.', en: 'axᵐ ÷ bxⁿ = (a ÷ b)xᵐ⁻ⁿ (m ≥ n): divide the coefficients, **subtract** the powers.' },
         { vi: 'Chia A cho B được thương Q và dư R thì A = B · Q + R, bậc của R nhỏ hơn bậc của B. R = 0 thì A chia hết cho B.', en: 'Dividing A by B gives quotient Q and remainder R with A = B · Q + R, deg R < deg B. If R = 0, B divides A exactly.' }
       ],
       items: [
-        q('m7-mono-div', 'compute', '12x⁵ : 4x² = ?', '12x⁵ : 4x² = ?', [
+        q('m7-mono-div', 'compute', '12x⁵ : 4x² = ?', '12x⁵ ÷ 4x² = ?', [
           ok('3x³', '3x³'),
           o('3x⁷', '3x⁷', 'Con cộng số mũ. Khi chia thì **trừ** số mũ, được 5 − 2 = 3.', 'You added the powers. When dividing, **subtract**: 5 − 2 = 3.'),
-          o('8x³', '8x³', 'Con trừ hệ số 12 − 4. Hệ số phải chia, được 12 : 4 = 3.', 'You subtracted 12 − 4. Divide: 12 : 4 = 3.')
-        ], '12 : 4 = 3 và x⁵ : x² = x³, nên kết quả là 3x³.', '12 : 4 = 3 and x⁵ : x² = x³: 3x³.'),
-        q('m7-poly-div-mono', 'compute', '(6x⁴ − 9x³ + 3x²) : 3x² = ?', '(6x⁴ − 9x³ + 3x²) : 3x² = ?', [
+          o('8x³', '8x³', 'Con trừ hệ số 12 − 4. Hệ số phải chia, được 12 : 4 = 3.', 'You subtracted 12 − 4. Divide: 12 ÷ 4 = 3.')
+        ], '12 : 4 = 3 và x⁵ : x² = x³, nên kết quả là 3x³.', '12 ÷ 4 = 3 and x⁵ ÷ x² = x³: 3x³.'),
+        q('m7-poly-div-mono', 'compute', '(6x⁴ − 9x³ + 3x²) : 3x² = ?', '(6x⁴ − 9x³ + 3x²) ÷ 3x² = ?', [
           ok('2x² − 3x + 1', '2x² − 3x + 1'),
-          o('2x² − 3x', '2x² − 3x', 'Con bỏ sót hạng tử cuối. 3x² : 3x² = 1, không phải 0.', 'You left out the last term: 3x² : 3x² = 1, not 0.'),
-          o('2x² + 3x + 1', '2x² + 3x + 1', 'Con làm mất dấu trừ. −9x³ : 3x² = −3x.', 'You lost the minus: −9x³ : 3x² = −3x.')
+          o('2x² − 3x', '2x² − 3x', 'Con bỏ sót hạng tử cuối. 3x² : 3x² = 1, không phải 0.', 'You left out the last term: 3x² ÷ 3x² = 1, not 0.'),
+          o('2x² + 3x + 1', '2x² + 3x + 1', 'Con làm mất dấu trừ. −9x³ : 3x² = −3x.', 'You lost the minus: −9x³ ÷ 3x² = −3x.')
         ], 'Chia từng hạng tử cho 3x², ta được 2x² − 3x + 1.', 'Divide each term by 3x²: 2x² − 3x + 1.'),
         q('m7-long-div', 'compute', 'Chia 2x² + 3x − 4 cho x + 2. Thương và dư là gì?', 'Divide 2x² + 3x − 4 by x + 2. What are the quotient and remainder?', [
           ok('2x − 1, dư −2', '2x − 1, r −2'),
@@ -211,7 +211,7 @@
     { id: 'w3', points: 1,
       prompt: { vi: '**Bài 3** (1 điểm). Một hình chữ nhật có diện tích (2x² + 7x + 3) cm² và chiều rộng (x + 3) cm.\na) Tìm biểu thức biểu thị chiều dài.\nb) Tính chiều dài khi x = 4.', en: '**Problem 3** (1 point). A rectangle has area (2x² + 7x + 3) cm² and width (x + 3) cm.\na) Find an expression for its length.\nb) Find the length when x = 4.' },
       solution: { vi: 'a) Chiều dài = diện tích : chiều rộng. Chia 2x² + 7x + 3 cho x + 3:\n• 2x² : x = 2x; 2x · (x + 3) = 2x² + 6x; lấy 2x² + 7x + 3 trừ đi 2x² + 6x, còn x + 3.\n• x : x = 1; 1 · (x + 3) = x + 3; trừ đi được dư 0.\nVậy chiều dài là **2x + 1** (cm).\nThử lại: (x + 3)(2x + 1) = 2x² + x + 6x + 3 = 2x² + 7x + 3. Đúng.\nb) Khi x = 4, chiều dài là 2 · 4 + 1 = **9** (cm).\nTự chấm:\n• Đúng hết: a) ra 2x + 1 và b) ra 9 cm.\n• Đúng một phần: a) đúng nhưng b) sai; hoặc đặt đúng phép chia, làm đúng bước đầu nhưng sai ở bước sau.\n• Chưa đúng: không nhận ra phải chia diện tích cho chiều rộng, hoặc nhân thay vì chia.',
-        en: 'a) Length = area ÷ width. 2x² : x = 2x, 2x(x + 3) = 2x² + 6x, leaving x + 3; x : x = 1, leaving 0. Length = **2x + 1** cm. Check: (x + 3)(2x + 1) = 2x² + 7x + 3.\nb) At x = 4: 2 · 4 + 1 = **9** cm.\nSelf-marking:\n• All right: a) 2x + 1 and b) 9 cm.\n• Partly right: a) right but b) wrong; or the division is set up and the first step is right but a later step is wrong.\n• Not yet right: you did not divide area by width, or multiplied instead.' } }
+        en: 'a) Length = area ÷ width. 2x² ÷ x = 2x, 2x(x + 3) = 2x² + 6x, leaving x + 3; x ÷ x = 1, leaving 0. Length = **2x + 1** cm. Check: (x + 3)(2x + 1) = 2x² + 7x + 3.\nb) At x = 4: 2 · 4 + 1 = **9** cm.\nSelf-marking:\n• All right: a) 2x + 1 and b) 9 cm.\n• Partly right: a) right but b) wrong; or the division is set up and the first step is right but a later step is wrong.\n• Not yet right: you did not divide area by width, or multiplied instead.' } }
   ];
 
   KL.mockExams.register({

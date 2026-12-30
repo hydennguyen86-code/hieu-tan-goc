@@ -506,14 +506,14 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"86\" y=\"24\" width=\"228\" height=\"172\" rx=\"14\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"272\" y=\"72\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">60 000</text><text x=\"120\" y=\"114\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">−</text><text x=\"272\" y=\"114\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">27 345</text><line x1=\"112\" y1=\"130\" x2=\"282\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#2563eb\">?</text></svg>",
    "alt": {
     "vi": "Đặt tính trừ 60 000 − 27 345",
-    "en": "Vertical subtraction 60 000 - 27 345"
+    "en": "Vertical subtraction 60 000 − 27 345"
    }
   },
   "p-sub-error": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"34\" y=\"24\" width=\"272\" height=\"172\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"256\" y=\"70\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">40 200</text><text x=\"88\" y=\"112\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">−</text><text x=\"256\" y=\"112\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">15 860</text><line x1=\"74\" y1=\"128\" x2=\"264\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"256\" y=\"170\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">35 660 ?</text><circle cx=\"350\" cy=\"74\" r=\"22\" fill=\"#ea580c\"/><text x=\"350\" y=\"82\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Bài trừ sai của Hà 40 200 − 15 860 = 35 660",
-    "en": "Ha wrong subtraction 40 200 - 15 860 = 35 660"
+    "en": "Ha wrong subtraction 40 200 − 15 860 = 35 660"
    }
   },
   "p-mental": {
@@ -571,7 +571,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"18\" y=\"34\" width=\"174\" height=\"152\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"105\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">0 − 5 → 5</text><circle cx=\"105\" cy=\"140\" r=\"20\" fill=\"#dc2626\"/><line x1=\"97\" y1=\"132\" x2=\"113\" y2=\"148\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"113\" y1=\"132\" x2=\"97\" y2=\"148\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"208\" y=\"34\" width=\"174\" height=\"152\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"295\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 − 5 = 5</text><circle cx=\"295\" cy=\"140\" r=\"20\" fill=\"#16a34a\"/><polyline points=\"286,140 293,147.6 304.6,133\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
    "alt": {
     "vi": "Không đổi 0 − 5 thành 5 − 0; phải mượn 10 − 5 = 5",
-    "en": "Never swap 0 - 5 to 5 - 0; borrow 10 - 5 = 5"
+    "en": "Never swap 0 − 5 to 5 − 0; borrow 10 − 5 = 5"
    }
   }
  },

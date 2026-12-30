@@ -143,7 +143,7 @@
     ['square', 'Hình vuông', 'Square', 'thử gấp', 'try folding', {}],
     ['rect', 'Hình chữ nhật', 'Rectangle', 'thử gấp', 'try folding', {}],
     ['rhombus', 'Hình thoi', 'Rhombus', 'thử gấp', 'try folding', {}],
-    ['trap', 'Hình thang cân', 'Isosceles trapezoid', 'thử gấp', 'try folding', {}],
+    ['trap', 'Hình thang cân', 'Isosceles trapezium', 'thử gấp', 'try folding', {}],
     ['hex', 'Lục giác đều', 'Regular hexagon', 'thử gấp', 'try folding', {}],
     ['circle', 'Hình tròn', 'Circle', 'vô số trục', 'infinitely many', { lines: [thru(0), thru(45), thru(90), thru(135)] }],
     ['para', 'Hình bình hành', 'Parallelogram', 'không có trục', 'no axis', {}]
@@ -366,7 +366,7 @@
       { vi: 'đường chéo', en: 'diagonal' },
       { vi: 'trung điểm', en: 'midpoint' },
       { vi: 'tam giác đều', en: 'equilateral triangle' },
-      { vi: 'hình thang cân', en: 'isosceles trapezoid' },
+      { vi: 'hình thang cân', en: 'isosceles trapezium' },
       { vi: 'hình bình hành', en: 'parallelogram' },
       { vi: 'hình thoi', en: 'rhombus' }
     ],
@@ -379,7 +379,7 @@
         title: { vi: 'Nhận biết hình có trục đối xứng qua phép gấp hình', en: 'Identifying line symmetry by folding flat shapes' },
         url: 'https://www.youtube.com/watch?v=1ITm9vLtBzo' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Tìm tâm đối xứng bằng cách quay nửa vòng quanh điểm O', en: 'Finding center of symmetry via half-turn rotation' },
+        title: { vi: 'Tìm tâm đối xứng bằng cách quay nửa vòng quanh điểm O', en: 'Finding centre of symmetry via half-turn rotation' },
         url: 'https://www.youtube.com/watch?v=7pxVRzrFgOQ' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Đối xứng trục và đối xứng tâm (tiếng Anh)', 'Line symmetry and point symmetry'),
         url: search('line symmetry and point symmetry for kids') }
@@ -423,10 +423,10 @@
           { type: 'chain', title: q('Gấp thế nào thì gọi là chồng khít?', 'What does “fit exactly” mean when we fold?'), items: [
             { svg: picButterfly, alt: q('Con bướm với đường nét đứt d dọc giữa thân; cánh trái và cánh phải giống nhau như soi gương.', 'A butterfly with a dashed line d down its body; the left and right wings are mirror images.'),
               text: q('Gấp theo đường d giữa thân, cánh trái phủ đúng lên cánh phải. Đường d là trục đối xứng của con bướm.', 'Fold along line d through the body and the left wing covers the right wing exactly. Line d is the butterfly\'s axis of symmetry.') },
-            { svg: picPair, alt: q('Hình thang cân với trục d thẳng đứng. Điểm A và A\', B và B\' nằm hai bên d, nối bằng đoạn vuông góc với d.', 'An isosceles trapezoid with a vertical axis d. Points A and A\', B and B\' lie on either side of d, joined by segments perpendicular to d.'),
+            { svg: picPair, alt: q('Hình thang cân với trục d thẳng đứng. Điểm A và A\', B và B\' nằm hai bên d, nối bằng đoạn vuông góc với d.', 'An isosceles trapezium with a vertical axis d. Points A and A\', B and B\' lie on either side of d, joined by segments perpendicular to d.'),
               text: q('Mỗi điểm A có một điểm A\' ở bên kia d. Hai điểm cách d bằng nhau, như ảnh trong gương.', 'Every point A has a partner A\' on the other side of d, the same distance from d, like a mirror image.') },
-            { svg: picTrapFold, alt: q('Hình thang cân gấp theo đường ngang ở giữa (nét đỏ): đáy nhỏ và đáy lớn lệch nhau, không chồng khít.', 'An isosceles trapezoid folded along its middle horizontal line (red): the short and long bases miss each other and do not fit.'),
-              text: q('Gấp hình thang cân theo đường ngang thì hai đáy lệch nhau. Phải gấp đúng đường làm hai phần chồng khít.', 'Fold an isosceles trapezoid horizontally and its two bases miss each other. The fold must make both halves fit.') },
+            { svg: picTrapFold, alt: q('Hình thang cân gấp theo đường ngang ở giữa (nét đỏ): đáy nhỏ và đáy lớn lệch nhau, không chồng khít.', 'An isosceles trapezium folded along its middle horizontal line (red): the short and long bases miss each other and do not fit.'),
+              text: q('Gấp hình thang cân theo đường ngang thì hai đáy lệch nhau. Phải gấp đúng đường làm hai phần chồng khít.', 'Fold an isosceles trapezium horizontally and its two bases miss each other. The fold must make both halves fit.') },
             { svg: picTriAxes, alt: q('Tam giác đều với ba đường nét đứt màu xanh là 3 trục đối xứng đi qua ba đỉnh và trung điểm cạnh đối diện.', 'An equilateral triangle with three green dashed lines showing its 3 axes of symmetry through each vertex and the opposite midpoint.'),
               text: q('Một hình có thể có nhiều trục. Tam giác đều có 3 trục, mỗi trục nối một đỉnh với trung điểm cạnh đối diện.', 'A shape can have several axes. An equilateral triangle has 3 axes, each joining a vertex to the midpoint of the opposite side.') }
           ] },
@@ -434,7 +434,7 @@
             '**“Any line that splits a shape into two equal halves is an axis of symmetry.”** Wrong. Equal halves are not enough: when you **flip** one half across the line, it must land **exactly on** the other.') },
           { type: 'figure', svg: figGallery,
             alt: q('Tám hình phẳng quen thuộc: tam giác đều có 3 trục, hình tròn có vô số trục, hình bình hành không có trục; còn hình vuông, hình chữ nhật, hình thoi, hình thang cân và lục giác đều để trống để học sinh tự thử gấp đếm trục.',
-              'Eight familiar flat shapes: equilateral triangle with 3 axes, circle with infinitely many axes, parallelogram with no axis; square, rectangle, rhombus, isosceles trapezoid and regular hexagon left unlined for students to test by folding.'),
+              'Eight familiar flat shapes: equilateral triangle with 3 axes, circle with infinitely many axes, parallelogram with no axis; square, rectangle, rhombus, isosceles trapezium and regular hexagon left unlined for students to test by folding.'),
             caption: q('Một hình có thể có nhiều trục hoặc không có trục nào. Hình tròn có vô số trục: mọi đường đi qua tâm.', 'A shape can have many axes or none. A circle has infinitely many: every line through its centre.') },
           { type: 'check', question: { id: 'c-square', type: 'mcq',
             figure: { svg: picWindow, alt: q('Cửa sổ 3 hàng 3 cột, ô chính giữa màu đỏ.', 'A 3 by 3 window with a red middle pane.') },
@@ -497,7 +497,7 @@
             text: q('Gấp theo trục đối xứng, hai nửa chồng khít lên nhau.', 'Fold along an axis of symmetry and the halves fit exactly.') },
           { svg: picCounts, alt: q('Tam giác đều 3 trục, hình tròn vô số trục, hình bình hành không có trục.', 'Equilateral triangle 3 axes, circle infinitely many, parallelogram no axis.'),
             text: q('Tam giác đều 3 trục, hình tròn vô số, hình bình hành 0 trục.', 'Equilateral triangle: 3 axes; circle: infinitely many; parallelogram: none.') },
-          { svg: picTrapFold, alt: q('Hình thang cân gấp theo đường ngang không chồng khít.', 'An isosceles trapezoid folded horizontally does not fit.'),
+          { svg: picTrapFold, alt: q('Hình thang cân gấp theo đường ngang không chồng khít.', 'An isosceles trapezium folded horizontally does not fit.'),
             text: q('Hai nửa bằng nhau mà gấp lại bị lệch thì không phải trục.', 'Equal halves that land askew when folded do not give an axis.') },
           { svg: picParaTurn, alt: q('Hình bình hành quay nửa vòng quanh O chồng khít chính nó.', 'A parallelogram turned half a turn about O fits on itself.'),
             text: q('Quay nửa vòng quanh O mà chồng khít thì O là tâm đối xứng.', 'If a half-turn about O gives an exact fit, O is a centre of symmetry.') },
@@ -524,7 +524,7 @@
             ],
             items: [
               { text: q('Hình trái tim cân đối', 'A balanced heart'), bucket: 'axis', feedback: q('1 trục dọc. Quay nửa vòng thì mũi nhọn chỉ lên trên: không có tâm.', '1 vertical axis. A half-turn makes the point face up: no centre.') },
-              { text: q('Hình thang cân', 'Isosceles trapezoid'), bucket: 'axis', feedback: q('1 trục qua trung điểm hai đáy. Quay nửa vòng thì đáy lớn lên trên: không có tâm.', '1 axis through the midpoints of the two bases. A half-turn puts the long base on top: no centre.') },
+              { text: q('Hình thang cân', 'Isosceles trapezium'), bucket: 'axis', feedback: q('1 trục qua trung điểm hai đáy. Quay nửa vòng thì đáy lớn lên trên: không có tâm.', '1 axis through the midpoints of the two bases. A half-turn puts the long base on top: no centre.') },
               { text: q('Chữ A', 'Letter A'), bucket: 'axis', feedback: q('Một trục dọc. Quay nửa vòng thì chữ A chổng ngược.', 'One vertical axis. A half-turn turns the A upside down.') },
               { text: q('Hình bình hành', 'Parallelogram'), bucket: 'center', feedback: q('Có tâm là giao điểm hai đường chéo, nhưng gấp đường nào cũng thò góc.', 'Its centre is where the diagonals cross, but every fold leaves corners sticking out.') },
               { text: q('Chữ N', 'Letter N'), bucket: 'center', feedback: q('Quay nửa vòng vẫn là chữ N, nhưng gấp thì nét chéo lật sai hướng.', 'A half-turn still gives N, but folding flips the slanted stroke the wrong way.') },

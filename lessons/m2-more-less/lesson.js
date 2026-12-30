@@ -151,7 +151,7 @@
         title: { vi: 'Hoạt hình giải bài toán ít hơn bằng phép trừ', en: 'Animated guide to solving \'fewer than\' problems' },
         url: 'https://www.youtube.com/watch?v=RYq1h2uFcKc' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Cách tóm tắt và trình bày bài toán nhiều hơn, ít hơn', en: 'Modeling and writing solutions for more/fewer tasks' },
+        title: { vi: 'Cách tóm tắt và trình bày bài toán nhiều hơn, ít hơn', en: 'Modelling and writing solutions for more/fewer tasks' },
         url: 'https://www.youtube.com/watch?v=baXf5URvhL4' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Bài toán so sánh bằng sơ đồ thanh (tiếng Anh)', 'Comparison word problems with bar models'), url: searchUrl('comparison word problems bar model grade 2') }
     ],

@@ -451,7 +451,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"62\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"39\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">40 cm</text><rect x=\"18\" y=\"60\" width=\"76\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50 cm</text><rect x=\"18\" y=\"96\" width=\"104\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">70 cm</text></svg>",
       "alt": {
        "vi": "Ba thanh gỗ ghi 40, 50 và 70 cm.",
-       "en": "Three wooden bars labeled 40, 50, and 70 cm."
+       "en": "Three wooden bars labelled 40, 50, and 70 cm."
       },
       "bucket": "b1",
       "feedback": {
@@ -467,7 +467,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"48\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"39\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">30 cm</text><rect x=\"18\" y=\"60\" width=\"62\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">40 cm</text><rect x=\"18\" y=\"96\" width=\"104\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">70 cm</text></svg>",
       "alt": {
        "vi": "Ba thanh gỗ ghi 30, 40 và 70 cm.",
-       "en": "Three wooden bars labeled 30, 40, and 70 cm."
+       "en": "Three wooden bars labelled 30, 40, and 70 cm."
       },
       "bucket": "b2",
       "feedback": {
@@ -483,7 +483,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"36\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"39\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">20 cm</text><rect x=\"18\" y=\"60\" width=\"62\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">35 cm</text><rect x=\"18\" y=\"96\" width=\"104\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">60 cm</text></svg>",
       "alt": {
        "vi": "Ba thanh gỗ ghi 20, 35 và 60 cm.",
-       "en": "Three wooden bars labeled 20, 35, and 60 cm."
+       "en": "Three wooden bars labelled 20, 35, and 60 cm."
       },
       "bucket": "b3",
       "feedback": {
@@ -499,7 +499,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"68\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"39\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50 cm</text><rect x=\"18\" y=\"60\" width=\"68\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50 cm</text><rect x=\"18\" y=\"96\" width=\"104\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">80 cm</text></svg>",
       "alt": {
        "vi": "Ba thanh gỗ ghi 50, 50 và 80 cm.",
-       "en": "Three wooden bars labeled 50, 50, and 80 cm."
+       "en": "Three wooden bars labelled 50, 50, and 80 cm."
       },
       "bucket": "b1",
       "feedback": {
@@ -567,7 +567,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"54\" x2=\"170\" y2=\"54\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"30\" y1=\"44\" x2=\"30\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"3\"/><line x1=\"170\" y1=\"44\" x2=\"170\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">DE = AB</text></svg>",
       "alt": {
        "vi": "Thước dây đo đoạn DE trên bờ ghi DE bằng AB.",
-       "en": "Measuring tape along segment DE on land labeled DE = AB."
+       "en": "Measuring tape along segment DE on land labelled DE = AB."
       }
      }
     ],

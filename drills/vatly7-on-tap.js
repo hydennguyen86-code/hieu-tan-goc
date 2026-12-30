@@ -704,7 +704,7 @@
       "The ray's direction depends on the mirror angles, not the tube length; a longer tube only raises the view."),
     q("p7-tb-cone-de1", "compute", "p7-tb-cone", "p7-truck-blindspot", "Nhìn từ trên xuống (giả sử): ảnh E' của mắt tài xế cách gương 50 cm, gương rộng 25 cm. Vùng nhìn loe đều từ E'. Ở chỗ cách E' 300 cm, vùng nhìn rộng bao nhiêu?", "Top view (assumed): the image E' of the driver's eye is 50 cm from a 25 cm mirror. The view fans out evenly from E'. How wide is it 300 cm from E'?",
       [
-        o("150 cm", "150 cm", "Đúng: 25 : 50 = x : 300 nên x = 150 cm.", "Right: 25 : 50 = x : 300, so x = 150 cm.", true),
+        o("150 cm", "150 cm", "Đúng: 25 : 50 = x : 300 nên x = 150 cm.", "Right: 25 ÷ 50 = x ÷ 300, so x = 150 cm.", true),
         o("25 cm", "25 cm", "Vùng nhìn loe ra theo hai tia, không giữ bằng bề rộng gương.", "The view fans out along the two rays; it does not stay mirror-wide.", false),
         o("125 cm", "125 cm", "Đây là đo 250 cm từ gương; phải đo 300 cm từ E'.", "That measures 250 cm from the mirror; measure 300 cm from E'.", false),
         o("600 cm", "600 cm", "Con nhân 2 lần 300; tỉ số đúng là 25 : 50, tức một nửa.", "You doubled 300; the ratio is 25 : 50, which is one half.", false)],
@@ -773,7 +773,7 @@
         o("18 000 km", "18,000 km", "Con lấy 360 × 500 rồi chia 10; hãy chia 360 cho 4,5 trước.", "You took 360 × 500 then divided by 10; divide 360 by 4.5 first.", false),
         o("80 000 km", "80,000 km", "Con nhân đôi kết quả; mỗi phần ứng với 500 km, không phải 1 000 km.", "You doubled the answer; each part matches 500 km, not 1,000 km.", false)],
       "Góc : 360° = quãng đường : chu vi, nên chu vi = 500 × 360 : 4,5 = 40 000 km.",
-      "Angle : 360° = distance : circumference, so circumference = 500 × 360 ÷ 4.5 = 40,000 km."),
+      "Angle ÷ 360° = distance ÷ circumference, so circumference = 500 × 360 ÷ 4.5 = 40,000 km."),
     q("p7-er-compute-de2", "what-if", "p7-er-compute", "p7-eratosthenes", "Hai bạn đo cùng một cặp thành phố, nhưng bạn thứ hai đọc góc chênh lớn hơn thật một chút. Chu vi tính ra sẽ thế nào?", "Two students measure the same pair of cities, but the second reads the angle difference a little too large. What happens to the circumference they get?",
       [
         o("Lớn hơn thật, vì góc lớn hơn cho nhiều phần hơn", "Larger, because a bigger angle gives more parts", "Góc lớn hơn thì 360° chia ra ít phần hơn, không phải nhiều hơn.", "A bigger angle splits 360° into fewer parts, not more.", false),
@@ -824,7 +824,7 @@
         o("Thanh 2 mới chắc chắn là nam châm", "Bar 2 must be the magnet", "Thanh 2 không tương tác với nam châm nên là vật liệu không có từ tính (như đồng, nhôm), không phải nam châm.", "Bar 2 does not interact, so it is non-magnetic (like copper or aluminium), not a magnet."), // lỗi: hiểu ngược tương tác từ
         o("Không có thanh nào là nam châm", "None of the bars is a magnet", "Hiện tượng đẩy ở thanh 3 chứng tỏ chắc chắn thanh 3 là một nam châm.", "Repulsion of bar 3 proves for sure that bar 3 is a magnet."), // lỗi: bỏ qua hiện tượng đẩy ở thanh 3
         o("Thanh 1 có thể là sắt thường; thanh 3 chắc là nam châm", "Bar 1 may be plain iron; bar 3 is definitely a magnet", "Cả thanh sắt thường lẫn cực S của nam châm đều bị cực N hút; chỉ hiện tượng đẩy (thanh 3) mới khẳng định là nam châm.", "Both plain iron and a South pole are attracted by N; only repulsion (bar 3) proves a magnet.", true),
-        o("Dũng nói đúng vì nam châm chỉ hút nam châm khác", "Dung is right; magnets only attract other magnets", "Nam châm hút được cả các vật bằng sắt, thép, nickel chưa nhiễm từ, không chỉ hút nam châm khác.", "Magnets attract unmagnetized iron, steel, and nickel, not just other magnets.")], // lỗi: quên nam châm hút vật liệu từ như sắt, thép
+        o("Dũng nói đúng vì nam châm chỉ hút nam châm khác", "Dung is right; magnets only attract other magnets", "Nam châm hút được cả các vật bằng sắt, thép, nickel chưa nhiễm từ, không chỉ hút nam châm khác.", "Magnets attract unmagnetised iron, steel, and nickel, not just other magnets.")], // lỗi: quên nam châm hút vật liệu từ như sắt, thép
       "Lực hút có thể xảy ra với sắt thường hoặc cực S của nam châm; chỉ lực đẩy (thanh 3) mới khẳng định chắc chắn là nam châm.",
       "Attraction happens with plain iron or a South pole; only repulsion (bar 3) guarantees a magnet.",
       FIG["p7-magnet-poles-de2"]),
@@ -851,7 +851,7 @@
         o("Rút lõi sắt non ra khỏi cuộn dây", "Pull the soft iron core out of the coil", "Rút lõi sắt non ra làm lực từ của nam châm điện yếu đi rõ rệt, hút được ít kẹp giấy hơn.", "Removing the soft iron core sharply weakens the electromagnet so it lifts fewer clips."), // lỗi: làm giảm mạnh từ trường
         o("Thay lõi sắt non bằng thanh nhựa", "Replace the iron core with a plastic rod", "Nhựa không có từ tính nên không tăng cường từ trường được như lõi sắt non.", "Plastic is non-magnetic and cannot strengthen the magnetic field like soft iron does."), // lỗi: dùng vật liệu không có từ tính
         o("Mắc thêm pin để tăng cường độ dòng điện", "Add another battery to increase electric current", "Tăng cường độ dòng điện chạy qua cuộn dây làm từ trường mạnh lên nên nam châm điện hút được nhiều kẹp giấy hơn.", "Increasing the electric current through the coil strengthens the magnetic field to lift more clips.", true),
-        o("Mở công tắc ngắt mạch điện", "Open the switch to break the circuit", "Mở công tắc làm mất dòng điện nên nam châm điện mất từ tính, kẹp giấy rơi hết.", "Opening the switch cuts the current, demagnetizing the electromagnet so all clips drop.")], // lỗi: làm mất dòng điện
+        o("Mở công tắc ngắt mạch điện", "Open the switch to break the circuit", "Mở công tắc làm mất dòng điện nên nam châm điện mất từ tính, kẹp giấy rơi hết.", "Opening the switch cuts the current, demagnetising the electromagnet so all clips drop.")], // lỗi: làm mất dòng điện
       "Khi giữ nguyên số vòng dây và lõi sắt non, tăng cường độ dòng điện (thêm pin) giúp nam châm điện mạnh hơn.",
       "With turns and soft iron core fixed, adding a battery increases current and strengthens the electromagnet.",
       FIG["p7-em-design-de1"]),
@@ -862,7 +862,7 @@
         o("Thép quá nhẹ nên không nâng được sắt vụn", "Steel is too light to lift scrap", "Vấn đề không nằm ở khối lượng mà ở chỗ thép giữ từ tính lâu, không tắt từ được khi ngắt điện.", "The issue is magnetic retention, not weight: steel cannot turn off its magnetism when power stops."), // lỗi: nhầm khối lượng với tính chất từ
         o("Chọn lõi thép cứng là đúng và bền hơn", "Hard steel is right and more durable", "Cần cẩu nam châm điện cần bật – tắt từ tính tức thì nên bắt buộc phải dùng lõi sắt non.", "Electromagnet cranes require instant on–off magnetism, so a soft iron core is mandatory.")], // lỗi: quên yêu cầu ngắt từ ngay của cần cẩu điện
       "Lõi sắt non mất từ tính ngay khi ngắt dòng điện, còn thép cứng giữ từ lâu nên không thả được sắt vụn.",
-      "Soft iron demagnetizes immediately when switched off, while hard steel stays magnetized and holds the scrap."),
+      "Soft iron demagnetises immediately when switched off, while hard steel stays magnetised and holds the scrap."),
     q("p7-em-poles-de1", "what-if", "p7-em-poles", "p7-electromagnet", "Nhìn hình nam châm điện đang đẩy đầu đỏ (N) của kim nam châm bên phải. Nếu đảo ngược hai cực pin, kim nam châm đổi thế nào?", "Look at the electromagnet with current flowing as shown; the red North tip of the compass on the right is repelled. If the battery terminals are reversed, what happens to the compass?",
       [
         o("Kim nam châm vẫn giữ nguyên hướng cũ", "The compass keeps the same direction", "Đảo hai cực của pin làm đổi chiều dòng điện qua cuộn dây, nên hai cực từ của nam châm điện đảo ngược nhau.", "Reversing the battery reverses current direction, flipping the electromagnet's magnetic poles."), // lỗi: quên đổi chiều dòng điện làm đổi cực từ
@@ -883,12 +883,12 @@
       FIG["p7-em-poles-de2"]),
     q("p7-et-ratio-de1", "compute", "p7-et-ratio", "p7-electromagnet-turns", "Thí nghiệm giả sử: cùng một pin, 20 vòng dây hút 4 ghim, 40 vòng hút 8 ghim. Coi số ghim tỉ lệ thuận với số vòng dây trong khoảng này, quấn 30 vòng thì hút khoảng mấy ghim?", "Assumed experiment: with the same cell, 20 turns hold 4 clips and 40 turns hold 8 clips. Treating clips as proportional to turns in this range, about how many clips do 30 turns hold?",
       [
-        o("Khoảng 6 ghim", "About 6 clips", "Hệ số tỉ lệ là 4 : 20 = 0,2 ghim mỗi vòng, nên 30 vòng cho 0,2 × 30 = 6 ghim.", "The ratio is 4 : 20 = 0.2 clips per turn, so 30 turns give 0.2 × 30 = 6 clips.", true),
+        o("Khoảng 6 ghim", "About 6 clips", "Hệ số tỉ lệ là 4 : 20 = 0,2 ghim mỗi vòng, nên 30 vòng cho 0,2 × 30 = 6 ghim.", "The ratio is 4 ÷ 20 = 0.2 clips per turn, so 30 turns give 0.2 × 30 = 6 clips.", true),
         o("Khoảng 10 ghim", "About 10 clips", "Lấy 30 : 3 là nhầm; phải nhân số vòng với hệ số 0,2.", "Dividing 30 by 3 is a slip; multiply the turns by the ratio 0.2.", false),
         o("Khoảng 5 ghim", "About 5 clips", "Không phải cộng thêm 1 ghim; mỗi 10 vòng thêm 2 ghim.", "It is not one more clip; every 10 turns add 2 clips.", false),
         o("Khoảng 12 ghim", "About 12 clips", "12 ghim là của 60 vòng, không phải 30 vòng.", "12 clips belong to 60 turns, not 30.", false)],
       "Số ghim y tỉ lệ thuận với số vòng x theo hệ số k = 4 : 20 = 0,2, nên y = 0,2 × 30 = 6.",
-      "Clips y are proportional to turns x with k = 4 : 20 = 0.2, so y = 0.2 × 30 = 6."),
+      "Clips y are proportional to turns x with k = 4 ÷ 20 = 0.2, so y = 0.2 × 30 = 6."),
     q("p7-et-ratio-de2", "find-error", "p7-et-ratio", "p7-electromagnet-turns", "Bảng giả sử: 20 vòng hút 4 ghim, 40 vòng hút 8 ghim, 60 vòng hút 12 ghim. Lan nói: “Số vòng tăng thì số ghim tăng, vậy hai đại lượng tỉ lệ nghịch.” Lan sai ở đâu?", "Assumed table: 20 turns hold 4 clips, 40 hold 8, 60 hold 12. Lan says: “More turns give more clips, so the two are inversely proportional.” What is Lan's mistake?",
       [
         o("Tích x × y bằng nhau mới là tỉ lệ nghịch", "Inverse means x × y stays equal", "Ở đây tích thay đổi (80, 320, 720), nên không phải tỉ lệ nghịch.", "Here the product changes (80, 320, 720), so it is not inverse proportion.", false),

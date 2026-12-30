@@ -735,7 +735,7 @@
   ],
   "model": {
    "vi": "Phần trăm khối lượng tính theo khối lượng, không chỉ theo số nguyên tử. Một nguyên tử C nặng 12 amu, gấp 12 lần một nguyên tử H (1 amu). 4 nguyên tử H chỉ nặng 4 amu, nhỏ hơn nhiều so với 12 amu của C. Phân tử nặng 16 amu nên C chiếm 12 : 16 = 75%.",
-   "en": "Mass percentage depends on mass, not atom count alone. One C atom weighs 12 amu, 12 times as much as one H atom (1 amu). 4 H atoms weigh only 4 amu, far less than the 12 amu of C. The molecule weighs 16 amu, so C makes up 12 : 16 = 75%."
+   "en": "Mass percentage depends on mass, not atom count alone. One C atom weighs 12 amu, 12 times as much as one H atom (1 amu). 4 H atoms weigh only 4 amu, far less than the 12 amu of C. The molecule weighs 16 amu, so C makes up 12 ÷ 16 = 75%."
   },
   "explain": {
    "vi": "Phần trăm khối lượng phụ thuộc vào cả số nguyên tử lẫn khối lượng nguyên tử của từng nguyên tố.",

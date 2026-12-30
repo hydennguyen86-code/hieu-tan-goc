@@ -247,8 +247,8 @@
           { type: 'chain', title: q('Cách 1: Bớt phần hơn để tìm số bé', 'Way 1: Take away the extra to find the smaller'), items: [
             { svg: picC1Draw, alt: q('Sơ đồ hai hộp bút: tổng 34 chiếc, hộp xanh hơn hộp cam 6 chiếc.', 'Bar diagram of two pencil boxes: sum 34, blue has 6 more than orange.'),
               text: q('Hai hộp có 34 bút, hộp xanh hơn hộp cam 6 bút.', 'Two boxes hold 34 pens, blue has 6 more than orange.') },
-            { svg: picC1Cut, alt: q('Bớt đi phần hơn 6 chiếc trên thanh hộp xanh, phần còn lại tổng bằng 28.', 'Removing the extra 6 from the blue bar leaves two equal parts totaling 28.'),
-              text: q('Bớt 6 bút phần hơn, hai hộp bằng nhau và còn 28 bút.', 'Take away the extra 6: both boxes match, totaling 28.') },
+            { svg: picC1Cut, alt: q('Bớt đi phần hơn 6 chiếc trên thanh hộp xanh, phần còn lại tổng bằng 28.', 'Removing the extra 6 from the blue bar leaves two equal parts totalling 28.'),
+              text: q('Bớt 6 bút phần hơn, hai hộp bằng nhau và còn 28 bút.', 'Take away the extra 6: both boxes match, totalling 28.') },
             { svg: picC1Half, alt: q('Chia đôi 28 được 14 mỗi hộp: (34 trừ 6) chia 2 bằng 14.', 'Splitting 28 in half gives 14 each: (34 minus 6) divided by 2 equals 14.'),
               text: q('Chia đôi 28 được 14. **Số bé = (Tổng − Hiệu) : 2**.', 'Halve 28 for 14. **Smaller = (Sum − Diff) ÷ 2**.') }
           ] },
