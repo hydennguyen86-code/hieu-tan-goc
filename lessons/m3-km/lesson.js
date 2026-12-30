@@ -255,15 +255,15 @@
             options: [
               choice(q('4 000 m', '4 000 m'), q('Đúng: thêm ba chữ số 0 vào sau số 4.', 'Right: add three zeros after 4.'), true),
               choice(q('400 m', '400 m'), q('400 m thiếu mất một chữ 0, chưa tới nửa km.', '400 m drops one zero, less than half a km.')),
-              choice(q('40 m', '40 m'), q('40 m thiếu hai chữ số 0. 4 km phải là 4 000 m.', '40 m drops two zeros. 4 km is 4 000 m.'))
+              choice(q('40 m', '40 m'), q('40 m thiếu hai chữ số 0. Đổi km ra m phải thêm ba số 0.', '40 m is missing two zeros. Add three zeros when changing km to m.'))
             ],
             explain: q('Đổi km ra m thì thêm ba chữ số 0.', 'Km to m: add three zeros.') }) },
           { type: 'check', question: question('m3-km-check-err-100m', 'mcq', 'find-error', q('An viết vào vở: “1 km = 100 m”. An sai ở đâu?', 'An writes in her notebook: “1 km = 100 m”. What is wrong?'), {
             figure: { svg: picErr100, alt: q('Thẻ ghi câu hỏi 1 km = 100 m bên trên tia số 10 đoạn 100 m dẫn tới mốc 1 km = ? m.', 'Card asking 1 km = 100 m above a 10-step 100 m number line ending at 1 km = ? m.') },
             options: [
               choice(q('Thiếu một chữ số 0: 1 km = 1 000 m', 'Missing a zero: 1 km = 1 000 m'), q('Đúng rồi. 1 km gồm 10 đoạn 100 m, nên 1 km = 1 000 m, không phải 100 m.', 'Right. 1 km is ten 100 m stretches, so 1 km = 1 000 m, not 100 m.'), true),
-              choice(q('Thừa một chữ số 0: 1 km = 10 000 m', 'One zero too many: 1 km = 10 000 m'), q('Chưa đúng. 10 000 m là 10 km. 1 km chỉ có 1 000 m.', 'Not yet. 10 000 m is 10 km. 1 km is only 1 000 m.')),
-              choice(q('An viết đúng, vì 1 km bằng đúng 100 m', 'An is right, 1 km equals 100 m'), q('Chưa đúng. Phải 10 đoạn 100 m mới được 1 km, tức 1 000 m.', 'Not yet. It takes ten 100 m stretches to make 1 km, or 1 000 m.'))
+              choice(q('Thừa một chữ số 0: 1 km = 10 000 m', 'One zero too many: 1 km = 10 000 m'), q('Chưa đúng. 10 000 m là 10 km. Con xem lại 10 đoạn 100 m nhé.', 'Not quite. 10 000 m is 10 km. Count ten 100 m stretches again.')),
+              choice(q('An viết đúng, vì 1 km bằng đúng 100 m', 'An is right, 1 km equals 100 m'), q('Chưa đúng. Phải 10 đoạn 100 m mới được 1 km. Con tính lại xem.', 'Not quite. Ten 100 m stretches make 1 km. Work out how many metres that is.'))
             ],
             explain: q('Nhớ mẹo đổi từ km sang m: thêm ba chữ số 0. Vậy 1 km = 1 000 m.', 'To change km to m, add three zeros. So 1 km = 1 000 m.') }) },
           { type: 'chain', title: q('Còn mi-li-mét thì sao?', 'And the millimetre?'), items: [
@@ -414,8 +414,8 @@
             figure: { svg: picParkLoop, alt: q('Tia số hai bước nhảy 500 m biểu diễn hai vòng chạy công viên tới mốc 1 000 m bằng dấu hỏi km.', 'Number line with two 500 m jumps for two park laps reaching 1 000 m equals ? km.') },
             options: [
               choice(q('1 km', '1 km'), q('Đúng rồi. 2 vòng là 500 + 500 = 1 000 m, mà 1 000 m bằng đúng 1 km.', 'Right. 2 laps is 500 + 500 = 1 000 m, which is exactly 1 km.'), true),
-              choice(q('2 km', '2 km'), q('Chưa đúng. Mỗi vòng chỉ 500 m, tức nửa km. Phải chạy 2 vòng mới đủ 1 km.', 'Not yet. Each lap is 500 m, half a km. Two laps make only 1 km.')),
-              choice(q('10 km', '10 km'), q('Chưa đúng. 1 000 m đổi ra km là bỏ ba chữ số 0, được 1 km, không phải 10 km.', 'Not yet. Changing 1 000 m to km drops three zeros to get 1 km, not 10 km.'))
+              choice(q('2 km', '2 km'), q('Chưa đúng. Mỗi vòng chỉ 500 m, tức nửa km. Con tính lại 2 vòng nhé.', 'Not quite. Each lap is only 500 m, half a km. Work out 2 laps again.')),
+              choice(q('10 km', '10 km'), q('Chưa đúng. Đổi 1 000 m sang km ta bỏ ba chữ số 0, không phải hai chữ số 0.', 'Not quite. To change 1 000 m to km, drop three zeros, not two.'))
             ],
             explain: q('Hai vòng 500 m dài 500 × 2 = 1 000 m. Vì 1 000 m = 1 km nên Minh chạy đúng 1 km.', 'Two laps of 500 m make 500 × 2 = 1 000 m. Since 1 000 m = 1 km, Minh runs 1 km.') }),
 

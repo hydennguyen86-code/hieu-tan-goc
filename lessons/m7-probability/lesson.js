@@ -525,8 +525,8 @@
               alt: q('Hộp chứa 7 tấm thẻ ghi các số từ 1 đến 7 và câu hỏi xác suất rút thẻ số 9 bên dưới.', 'A box containing 7 cards numbered 1 to 7 with a question below asking the probability of drawing card 9.') },
             options: [
               { text: q('0, vì hộp không có thẻ 9', '0, as the box has no card 9'), correct: true, feedback: q('Đúng. Trong hộp chỉ có các số từ 1 đến 7, không có thẻ số 9 nên biến cố này không thể xảy ra, xác suất bằng 0.', 'Right. The box only has numbers 1 to 7 and no card 9, so this event is impossible and has probability 0.') },
-              { text: q('1/7, vì hộp có 7 tấm thẻ', '1/7, as the box has 7 cards'), feedback: q('1/7 là xác suất rút mỗi thẻ CÓ trong hộp (từ 1 đến 7). Thẻ số 9 không nằm trong hộp nên xác suất là 0.', '1/7 is the probability for each card IN the box (1 to 7). Card 9 is not in the box, so its probability is 0.') },
-              { text: q('1/9, vì rút thẻ ghi số 9', '1/9, as card 9 is wanted'), feedback: q('Số 9 là số ghi cần tìm, không phải số thẻ trong hộp. Vì không có thẻ số 9 nào nên xác suất bằng 0.', '9 is the target number, not the count of cards. With no card 9 in the box, the probability is 0.') }
+              { text: q('1/7, vì hộp có 7 tấm thẻ', '1/7, as the box has 7 cards'), feedback: q('1/7 là xác suất rút mỗi thẻ CÓ trong hộp (từ 1 đến 7). Con kiểm tra xem hộp có thẻ số 9 không nhé.', '1/7 is the probability for each card IN the box (1 to 7). Check whether card 9 is even in the box.') },
+              { text: q('1/9, vì rút thẻ ghi số 9', '1/9, as card 9 is wanted'), feedback: q('Số 9 là số ghi cần tìm, không phải số thẻ trong hộp. Hộp không có thẻ số 9 thì đó là biến cố gì?', '9 is the target number, not the count of cards. If card 9 is not in the box, what kind of event is this?') }
             ],
             explain: q('Hộp chỉ chứa thẻ 1, 2, 3, 4, 5, 6, 7. Biến cố “rút được thẻ số 9” là biến cố không thể nên có xác suất bằng 0.', 'The box only holds cards 1 through 7. Drawing card 9 is an impossible event, so its probability is 0.') },
 
@@ -537,7 +537,7 @@
             options: [
               { text: q('Trò A, vì xác suất 1/5 > 1/9', 'Game A, because 1/5 beats 1/9'), correct: true, feedback: q('Đúng. Vòng quay có 5 phần đồng khả năng (1/5), túi bi có 9 khả năng (1/9); vì 1/5 > 1/9 nên trò A dễ trúng hơn.', 'Right. The spinner gives 1/5 and the marble bag gives 1/9; since 1/5 > 1/9, Game A is easier to win.') },
               { text: q('Trò B, vì có 9 bi nhiều hơn 5', 'Game B, as 9 marbles beat 5'), feedback: q('9 là số kết quả đồng khả năng ở mẫu số. Mẫu số càng lớn thì xác suất 1/k càng nhỏ: 1/9 < 1/5.', '9 is the denominator. A larger denominator gives a smaller probability 1/k: 1/9 < 1/5.') },
-              { text: q('Như nhau, vì đều chọn số 1', 'Same, as both pick number 1'), feedback: q('Chọn 1 trong 5 phần dễ trúng hơn chọn 1 trong 9 viên bi, nên 1/5 khác 1/9.', 'Hitting 1 out of 5 equal sectors is more likely than 1 out of 9 marbles, so 1/5 ≠ 1/9.') }
+              { text: q('Như nhau, vì đều chọn số 1', 'Same, as both pick number 1'), feedback: q('Hai trò có tổng số khả năng đồng khả năng khác nhau (5 và 9), nên xác suất trúng không thể bằng nhau.', 'The two games have different numbers of equally likely outcomes (5 and 9), so the chances cannot be equal.') }
             ],
             explain: q('Xác suất trúng trò A là 1/5, trò B là 1/9. Vì 1/5 > 1/9, trò A có khả năng trúng cao hơn.', 'Game A has probability 1/5 and Game B has 1/9. Since 1/5 > 1/9, Game A is more likely to win.') }
         ],

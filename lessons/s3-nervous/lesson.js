@@ -196,8 +196,8 @@
             figure: { svg: picNums, alt: q('Cơ thể bạn nhỏ đánh số 1, 2, 3, chưa ghi tên.', 'A child’s body with the numbers 1, 2, 3 and no names.') },
             options: [
               { text: q('Các dây thần kinh', 'The nerves'), correct: true, feedback: q('Dây thần kinh giống như đường dây dẫn tin đi khắp cơ thể.', 'Right. Nerves are like cables that carry messages all over the body.') },
-              { text: q('Xương cánh tay', 'Arm bones'), feedback: q('Xương nâng đỡ cơ thể, không truyền tin. Các dây thần kinh mới làm nhiệm vụ đưa tin.', 'Bones hold the body up but do not carry messages. The nerves carry the messages.') },
-              { text: q('Dạ dày trong bụng', 'The stomach'), feedback: q('Dạ dày thuộc cơ quan tiêu hoá. Các dây thần kinh mới truyền tin trong cơ thể.', 'The stomach belongs to the digestive system. The nerves carry messages in the body.') }
+              { text: q('Xương cánh tay', 'Arm bones'), feedback: q('Xương nâng đỡ cơ thể, không truyền tin. Con tìm bộ phận dẫn truyền tin nhé.', 'Bones support the body, not carry signals. Look for the part that carries messages.') },
+              { text: q('Dạ dày trong bụng', 'The stomach'), feedback: q('Dạ dày thuộc cơ quan tiêu hoá. Con tìm bộ phận truyền tin của cơ quan thần kinh nhé.', 'The stomach is for digestion. Look for the part of the nervous system that carries signals.') }
             ],
             explain: q('Các dây thần kinh giống như đường dây dẫn tin đi khắp cơ thể.', 'Nerves work like cables carrying messages throughout the body.') } },
           { type: 'figure', svg: picSleepPlay,
@@ -246,8 +246,8 @@
             figure: { svg: picNums, alt: q('Cơ thể đánh số 1, 2, 3 ở đầu, lưng và tay chân.', 'A body numbered 1, 2, 3 at the head, the back and the arms and legs.') },
             options: [
               { text: q('Não, tuỷ sống và dây thần kinh', 'Brain, spinal cord and nerves'), correct: true, feedback: q('Não ở trong hộp sọ, tuỷ sống ở trong cột sống, dây thần kinh toả khắp cơ thể.', 'Right. The brain is in the skull, the spinal cord in the backbone, and the nerves go all over the body.') },
-              { text: q('Tim, phổi và mạch máu', 'Heart, lungs and blood vessels'), feedback: q('Tim và mạch máu thuộc cơ quan tuần hoàn. Cơ quan thần kinh gồm não, tuỷ sống và dây thần kinh.', 'The heart and vessels belong to circulation. The nervous system has the brain, spinal cord and nerves.') },
-              { text: q('Miệng, dạ dày và ruột non', 'Mouth, stomach and small intestine'), feedback: q('Dạ dày và ruột thuộc cơ quan tiêu hoá. Cơ quan thần kinh gồm não, tuỷ sống và dây thần kinh.', 'Those belong to digestion. The nervous system has the brain, spinal cord and nerves.') }
+              { text: q('Tim, phổi và mạch máu', 'Heart, lungs and blood vessels'), feedback: q('Tim và mạch máu thuộc cơ quan tuần hoàn, phổi thuộc cơ quan hô hấp. Con chọn lại nhé.', 'The heart and blood vessels are for circulation, and lungs for breathing. Try again.') },
+              { text: q('Miệng, dạ dày và ruột non', 'Mouth, stomach and small intestine'), feedback: q('Miệng, dạ dày và ruột thuộc cơ quan tiêu hoá. Con chọn lại các bộ phận thần kinh nhé.', 'The mouth, stomach and intestine are for digestion. Pick the nervous system parts.') }
             ],
             explain: q('Cơ quan thần kinh gồm não nằm trong hộp sọ, tuỷ sống trong cột sống và các dây thần kinh.', 'The nervous system is the brain, the spinal cord and the nerves.') },
 
@@ -277,8 +277,8 @@
             prompt: q('Bài Cơ quan tuần hoàn: tim có xương sườn che chở. Bộ phận nào nằm gọn trong hộp sọ và điều khiển mọi suy nghĩ của con?', 'In the circulation lesson, the ribs guard the heart. Which part sits inside your skull and controls your thoughts?'),
             options: [
               { text: q('Bộ não', 'The brain'), correct: true, feedback: q('Não nằm trong hộp sọ, có xương sọ cứng che chở.', 'Right. The brain sits inside the skull, guarded by hard bone.') },
-              { text: q('Tuỷ sống', 'The spinal cord'), feedback: q('Tuỷ sống nằm trong cột sống ở lưng. Bộ não mới nằm trong hộp sọ trên đầu.', 'The spinal cord is inside your backbone. The brain sits inside the skull.') },
-              { text: q('Dây thần kinh', 'The nerves'), feedback: q('Dây thần kinh dẫn truyền tin khắp cơ thể. Bộ não trong hộp sọ mới điều khiển suy nghĩ.', 'Nerves carry messages around the body. The brain inside the skull guides your thoughts.') }
+              { text: q('Tuỷ sống', 'The spinal cord'), feedback: q('Tuỷ sống nằm trong cột sống ở lưng. Con tìm bộ phận nằm trong hộp sọ nhé.', 'The spinal cord is in the backbone. Find the part inside the skull.') },
+              { text: q('Dây thần kinh', 'The nerves'), feedback: q('Dây thần kinh dẫn truyền tin khắp cơ thể. Con tìm bộ phận nằm trong hộp sọ nhé.', 'Nerves carry signals around the body. Find the part inside the skull.') }
             ],
             explain: q('Não nằm trong hộp sọ, có xương sọ cứng che chở và điều khiển mọi suy nghĩ, cử động.', 'The brain sits safely inside the skull and controls thoughts and actions.') },
 

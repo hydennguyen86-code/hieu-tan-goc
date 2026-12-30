@@ -306,12 +306,12 @@
               },
               {
                 text: q('Hùng tính sai phép trừ 18 − 3; đúng là 16 (lần).', 'Hung subtracted wrong; 18 − 3 should be 16 times.'),
-                feedback: q('18 − 3 = 15 không sai phép trừ, mà sai vì hỏi “gấp mấy lần” phải chia 18 : 3.', 'The subtraction is not the issue; “how many times” requires division 18 ÷ 3.'),
+                feedback: q('18 − 3 = 15 không sai trừ. Con xem lại phép tính cho câu hỏi “gấp mấy lần” nhé.', '18 − 3 = 15 is not a subtraction slip. Check which operation answers how many times heavier.'),
                 correct: false
               },
               {
                 text: q('Hùng phải lấy 3 : 18 mới tìm được đúng số lần.', 'Hung should compute 3 ÷ 18 to find the times.'),
-                feedback: q('Muốn biết số lớn gấp mấy lần số bé, ta luôn lấy **số lớn chia cho số bé**: 18 : 3 = 6.', 'Always divide the **larger** number by the **smaller** number: 18 ÷ 3 = 6.'),
+                feedback: q('Muốn biết số lớn gấp mấy lần số bé, con lấy số lớn chia cho số bé nhé.', 'To find how many times larger a number is, divide the larger number by the smaller one.'),
                 correct: false
               }
             ],
@@ -364,12 +364,12 @@
               },
               {
                 text: q('Bằng nhau vì cả hai đều dùng số 3.', 'Equal because both use the number 3.'),
-                feedback: q('12 × 3 = 36 khác hẳn 12 + 3 = 15, chênh nhau tới 21 đơn vị.', '12 × 3 = 36 is very different from 12 + 3 = 15; they differ by 21.'),
+                feedback: q('12 × 3 = 36 khác hẳn 12 + 3 = 15. Con tìm hiệu hai kết quả này nhé.', '12 × 3 = 36 is very different from 12 + 3 = 15. Find the difference between them.'),
                 correct: false
               },
               {
                 text: q('Lớn hơn 3 đơn vị.', 'Greater by 3.'),
-                feedback: q('Con lấy 36 − 15 = 21 đơn vị nhé.', 'Subtract the two results: 36 − 15 = 21.'),
+                feedback: q('Con hãy lấy kết quả gấp 3 lần trừ đi kết quả thêm 3 nhé.', 'Subtract the result of adding 3 from the result of multiplying by 3.'),
                 correct: false
               }
             ],
@@ -392,12 +392,12 @@
               },
               {
                 text: q('15 chiếc, vì 7 + 8 = 15.', '15 pencils, because 7 + 8 = 15.'),
-                feedback: q('7 + 8 = 15 là “nhiều hơn 8 chiếc”, còn “gấp 8 lần” phải lấy 7 × 8 = 56.', '7 + 8 = 15 is “8 more”; “8 times as many” is 7 × 8 = 56.'),
+                feedback: q('7 + 8 = 15 là “nhiều hơn 8 chiếc”. Với “gấp 8 lần”, con hãy dùng phép nhân nhé.', '7 + 8 = 15 means 8 more. For 8 times as many, use multiplication instead.'),
                 correct: false
               },
               {
                 text: q('49 chiếc, vì 7 × 7 = 49.', '49 pencils, because 7 × 7 = 49.'),
-                feedback: q('Đề cho gấp 8 lần (7 × 8 = 56), không phải 7 lần.', 'The shelf has 8 times as many (7 × 8 = 56), not 7 times.'),
+                feedback: q('Đề bài cho gấp 8 lần chứ không phải 7 lần, con tính lại phép nhân nhé.', 'The question says 8 times as many, not 7 times, so recalculate the multiplication.'),
                 correct: false
               }
             ],
@@ -421,12 +421,12 @@
               },
               {
                 text: q('15 lần, vì 20 − 5 = 15.', '15 times, because 20 − 5 = 15.'),
-                feedback: q('15 giây là thời gian dài **hơn** (20 − 5), còn hỏi **gấp mấy lần** phải lấy 20 : 5 = 4 lần.', '15 seconds is how much **longer** (20 − 5); **how many times** is 20 ÷ 5 = 4 times.'),
+                feedback: q('15 giây là thời gian dài hơn (20 − 5). Hỏi gấp mấy lần, con dùng phép chia nhé.', '15 seconds is how much longer (20 − 5). For how many times longer, use division.'),
                 correct: false
               },
               {
                 text: q('5 lần, vì 20 : 4 = 5.', '5 times, because 20 ÷ 4 = 5.'),
-                feedback: q('Con chia 20 cho 5 (số giây An rửa): 20 : 5 = 4 lần.', 'Divide 20 by An’s 5 seconds: 20 ÷ 5 = 4 times.'),
+                feedback: q('Con chia 20 cho 5 (số giây An rửa) chứ không chia cho 4 nhé.', 'Divide 20 by 5 (An\'s washing time), not by 4.'),
                 correct: false
               }
             ],
@@ -449,12 +449,12 @@
               },
               {
                 text: q('32 kg.', '32 kg.'),
-                feedback: q('32 kg mới là số táo ở riêng thùng B; con nhớ cộng thêm 8 kg ở thùng A thành 40 kg.', '32 kg is only Bin B; remember to add Bin A’s 8 kg to get 40 kg.'),
+                feedback: q('32 kg mới là số táo ở riêng thùng B; con nhớ cộng thêm số táo thùng A nữa.', '32 kg is only crate B; remember to add the apples from crate A as well.'),
                 correct: false
               },
               {
                 text: q('20 kg.', '20 kg.'),
-                feedback: q('Con tính 8 + 4 = 12 rồi cộng 8 thành 20. “Gấp 4 lần” phải nhân: 8 × 4 = 32, rồi 8 + 32 = 40 kg.', 'You computed 8 + 4 = 12 then + 8. “4 times” multiplies: 8 × 4 = 32, then 8 + 32 = 40 kg.'),
+                feedback: q('Con lấy 8 + 4 = 12 rồi cộng 8. “Gấp 4 lần” phải nhân, rồi cộng hai thùng.', 'You did 8 + 4 = 12 then added 8 to get 20. Four times means multiply, then add both crates.'),
                 correct: false
               }
             ],

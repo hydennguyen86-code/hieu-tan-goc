@@ -516,7 +516,7 @@
             prompt: q('Hôm nay là Thứ Hai. 10 ngày nữa là thứ mấy?', 'Today is Monday. What day will it be in 10 days?'),
             options: [
               { text: q('Thứ Năm, vì 10 là 1 tuần dư 3 ngày', 'Thursday, because 10 is 1 week and 3 days'), correct: true, feedback: q('Đúng! 10 : 7 = 1 dư 3. Thứ Hai đi thêm 3 ngày là Thứ Năm.', 'Yes! 10 ÷ 7 = 1 remainder 3. Three days after Monday is Thursday.') },
-              { text: q('Thứ Tư, vì đếm cả hôm nay là ngày 1', 'Wednesday, because today counts as day 1'), feedback: q('Hôm nay không tính. Ngày mai mới là 1 ngày nữa. Đếm 3 ngày từ Thứ Hai: Ba, Tư, Năm.', 'Today does not count. Tomorrow is 1 day later. Count 3 days from Monday: Tuesday, Wednesday, Thursday.') },
+              { text: q('Thứ Tư, vì đếm cả hôm nay là ngày 1', 'Wednesday, because today counts as day 1'), feedback: q('Hôm nay không tính. Ngày mai mới là 1 ngày nữa. Con đếm lại 3 ngày từ Thứ Hai nhé.', 'Do not count today. Tomorrow is day 1. Count 3 days forward from Monday again.') },
               { text: q('Thứ Hai, vì một tuần quay về thứ cũ', 'Monday, because a week comes back to the same day'), feedback: q('7 ngày thì quay về Thứ Hai. Nhưng 10 ngày còn dư 3 ngày nữa.', 'After 7 days it is Monday again. But 10 days has 3 days left over.') }
             ],
             explain: q('Muốn biết N ngày nữa là thứ mấy, chia N cho 7 rồi đếm thêm số dư.', 'N days later: divide N by 7, then move on by the remainder.') },
@@ -601,7 +601,7 @@
             options: [
               { text: q('2 giờ 20 phút chiều, vì 14 − 12 = 2', '2:20 p.m., because 14 − 12 = 2'), correct: true, feedback: q('Đúng! Buổi chiều ta cộng 12, nên muốn đổi lại thì trừ 12. Vậy 14 − 12 = 2.', 'Yes! In the afternoon we add 12, so to go back we take away 12: 14 − 12 = 2.') },
               { text: q('4 giờ 20 phút chiều, vì 14 − 10 = 4', '4:20 p.m., because 14 − 10 = 4'), feedback: q('Ta trừ 12, không trừ 10. Một ngày có 24 giờ, là hai lần 12.', 'We take away 12, not 10. A day has 24 hours, which is two times 12.') },
-              { text: q('1 giờ 20 phút chiều, vì 14 − 13 = 1', '1:20 p.m., because 14 − 13 = 1'), feedback: q('13 giờ mới là 1 giờ chiều. 14 hơn 12 là 2, nên 14 giờ là 2 giờ chiều.', '13 is 1 p.m. 14 is 2 more than 12, so it is 2 p.m.') }
+              { text: q('1 giờ 20 phút chiều, vì 14 − 13 = 1', '1:20 p.m., because 14 − 13 = 1'), feedback: q('13 giờ mới là 1 giờ chiều. Con lấy 14 trừ 12 để tìm giờ buổi chiều nhé.', '13:00 is 1 pm. Subtract 12 from 14 to find the afternoon hour.') }
             ],
             explain: q('Giờ lớn hơn 12 thì con trừ 12 để đọc trên đồng hồ kim.', 'For hours above 12: take away 12 to read it on an analogue clock.') },
 
@@ -610,7 +610,7 @@
             options: [
               { text: q('Thứ Hai, vì 28 ngày chia hết cho 7', 'Monday, because 28 divides by 7 evenly'), correct: true, feedback: q('Đúng! 28 : 7 = 4, không dư. Đúng 4 tuần nên quay về Thứ Hai.', 'Yes! 28 ÷ 7 = 4 with nothing left. Exactly 4 weeks, so it is Monday again.') },
               { text: q('Thứ Ba, vì sang tháng thì thêm 1 thứ', 'Tuesday, because a new month adds one'), feedback: q('Sang tháng mới không tự thêm 1 thứ. Đếm ngày: 28 ngày là đủ 4 tuần.', 'A new month does not add a weekday by itself. Count days: 28 days is exactly 4 weeks.') },
-              { text: q('Chủ nhật, vì tháng 2 hết ngày 28', 'Sunday, because the month ends at 28'), feedback: q('Ngày 28 tháng 2 đúng là Chủ nhật. Nhưng ngày 1 tháng 3 là ngày kế tiếp, tức Thứ Hai.', 'February 28 is a Sunday. But March 1 is the next day.') }
+              { text: q('Chủ nhật, vì tháng 2 hết ngày 28', 'Sunday, because the month ends at 28'), feedback: q('Ngày 28 tháng 2 đúng là Chủ nhật. Con tìm thứ của ngày kế tiếp sau Chủ nhật nhé.', '28 February is indeed Sunday. Find the day of the week right after Sunday.') }
             ],
             explain: q('Tháng có 28 ngày là đúng 4 tuần, nên ngày 1 tháng sau cùng thứ với ngày 1 tháng này.', 'A 28-day month is exactly 4 weeks, so the 1st of next month is the same weekday as the 1st of this month.') }
         ],

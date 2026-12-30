@@ -401,7 +401,7 @@
             prompt: q('Hình vuông có cạnh 3 cm. Câu nào đúng?', 'A square has sides of 3 cm. Which sentence is right?'),
             options: [
               { text: q('Chu vi 12 cm, diện tích 9 cm²', 'Perimeter 12 cm, area 9 cm²'), correct: true, feedback: q('Đúng! Chu vi: 4 cạnh 3 cm cộng lại là 12 cm. Diện tích: 3 hàng, mỗi hàng 3 ô, 3 × 3 = 9.', 'Yes! Perimeter: four 3 cm sides add up to 12 cm. Area: 3 rows of 3 squares, 3 × 3 = 9.') },
-              { text: q('Chu vi 12 cm, diện tích 12 cm²', 'Perimeter 12 cm, area 12 cm²'), feedback: q('Chu vi đúng. Nhưng diện tích là 3 hàng, mỗi hàng 3 ô: 3 × 3 = 9, chứ không phải 3 × 4.', 'The perimeter is right. But the area is 3 rows of 3 squares: 3 × 3 = 9, not 3 × 4.') },
+              { text: q('Chu vi 12 cm, diện tích 12 cm²', 'Perimeter 12 cm, area 12 cm²'), feedback: q('Chu vi đúng rồi. Nhưng diện tích có 3 hàng, mỗi hàng 3 ô, con tính lại nhé.', 'The perimeter is right. For the area, there are 3 rows of 3 squares, so recalculate.') },
               { text: q('Chu vi 6 cm, diện tích 9 cm²', 'Perimeter 6 cm, area 9 cm²'), feedback: q('3 + 3 = 6 mới đi hết 2 cạnh. Hình vuông có 4 cạnh, nên chu vi là 3 × 4.', '3 + 3 = 6 covers only 2 sides. A square has 4 sides, so the perimeter is 3 × 4.') }
             ],
             explain: q('Hình vuông có chu vi = cạnh × 4 và diện tích = cạnh × cạnh.', 'Square: perimeter = side × 4, area = side × side.') },
@@ -480,7 +480,7 @@
             figure: { svg: picCardboard, alt: q('Hai tấm bìa đều gồm 12 ô vuông 1 cm²: tấm A kích thước 2×6 cm dài hơn, tấm B kích thước 3×4 cm gọn hơn.', 'Two cardboard sheets of 12 cm² each: Sheet A is 2×6 cm and longer; Sheet B is 3×4 cm and more compact.') },
             options: [
               { text: q('Tấm B, vì chu vi 14 cm nhỏ hơn', 'Sheet B, since its 14 cm border is shorter'), correct: true, feedback: q('Băng dính viền mép tính theo chu vi. Tấm B cần 14 cm, ít hơn tấm A cần 16 cm.', 'Edge tape follows perimeter. Sheet B needs (3 + 4) × 2 = 14 cm, less than Sheet A\'s (2 + 6) × 2 = 16 cm.') },
-              { text: q('Tấm A, vì cạnh rộng 2 cm ngắn hơn', 'Sheet A, since its 2 cm width is shorter'), feedback: q('Tấm A hẹp hơn nhưng cạnh dài tới 6 cm nên cả vòng là 16 cm, tốn băng dính hơn tấm B.', 'Sheet A is narrower, yet its 6 cm length makes the full border 16 cm, needing more tape than Sheet B.') },
+              { text: q('Tấm A, vì cạnh rộng 2 cm ngắn hơn', 'Sheet A, since its 2 cm width is shorter'), feedback: q('Tấm A hẹp nhưng cạnh dài 6 cm nên chu vi 16 cm. Con tính lại chu vi hai tấm.', 'Board A is narrow, but its 6 cm length gives a 16 cm perimeter. Compare both perimeters again.') },
               { text: q('Như nhau, vì cả hai tấm đều 12 cm²', 'The same, since both sheets are 12 cm²'), feedback: q('Cùng diện tích 12 cm² nhưng hình dạng khác nhau nên chu vi khác nhau: 16 cm và 14 cm.', 'Same 12 cm² area does not mean same perimeter; their borders are 16 cm and 14 cm.') }
             ],
             explain: q('Cùng diện tích 12 cm², tấm B (3 cm × 4 cm) gọn hơn nên chu vi chỉ 14 cm, tốn ít băng dính hơn tấm A (16 cm).', 'For the same 12 cm² area, Sheet B (3 cm × 4 cm) is more compact, needing only 14 cm of tape instead of 16 cm.') },

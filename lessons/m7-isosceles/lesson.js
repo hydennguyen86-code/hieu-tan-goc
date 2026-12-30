@@ -306,7 +306,7 @@
       practice: { questions: [
         ask('p-parts', 'explain', '△MNP cân tại P. Phát biểu nào nói đúng tên các yếu tố?', 'Triangle MNP is isosceles at P. Which statement names the parts correctly?', [
           option('MN là cạnh đáy, PM và PN là hai cạnh bên.', 'MN is the base; PM and PN are the legs.', 'Cân tại P nghĩa là hai cạnh đi ra từ P bằng nhau, cạnh còn lại là MN.', 'Isosceles at P means the two sides leaving P are equal, so the odd one out is MN.', true),
-          option('MP là cạnh đáy, PN và NM là hai cạnh bên.', 'MP is the base; PN and NM are the legs.', 'Cạnh đáy là cạnh không chạm đỉnh cân P, tức là MN.', 'The base avoids the apex P, so it is MN, not MP.'),
+          option('MP là cạnh đáy, PN và NM là hai cạnh bên.', 'MP is the base; PN and NM are the legs.', 'Cạnh đáy là cạnh đối diện, không chạm vào đỉnh cân P. Con kiểm tra lại tên ba cạnh nhé.', 'The base is the side opposite apex P, not touching it. Check the names of the three sides again.'),
           option('Ba cạnh đều gọi là cạnh bên vì tam giác cân có hai cạnh bằng nhau.', 'All three sides are called legs since two sides are equal.', 'Tên gọi phân biệt cặp cạnh bằng nhau với cạnh còn lại.', 'The names separate the equal pair from the remaining side.')
         ], 'Đỉnh cân là nơi hai cạnh bằng nhau gặp nhau; cạnh đáy và góc ở đỉnh đặt tên theo đỉnh ấy.', 'The apex is where the equal legs meet; base and apex angle are named from it.',
           pic(figPlainMNP, 'Tam giác MNP, đỉnh P ở trên, M và N ở dưới, chưa có dấu hay số đo nào.', 'Triangle MNP with P on top and M, N at the bottom, no marks or measures.')),

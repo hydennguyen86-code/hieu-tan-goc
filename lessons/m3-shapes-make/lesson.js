@@ -217,9 +217,9 @@
               text: q('Ghép mảnh nhỏ thành hình lớn hơn.', 'Small pieces join into a bigger shape.') }
           ] },
           { type: 'check', question: mcq('c-join', 'compute', 'Ghép 2 hình vuông cạnh 3 cm sát cạnh nhau. Hình chữ nhật mới dài mấy cm?', 'Join two 3 cm squares side by side. How long is the new rectangle?', [
-            opt('3 cm', '3 cm là chiều rộng. Chiều dài gồm hai cạnh ghép nối nhau: 3 + 3 = 6 cm.', '3 cm is the width. The length is two sides end to end: 3 + 3 = 6 cm.'),
+            opt('3 cm', '3 cm là chiều rộng. Chiều dài gồm hai cạnh ghép nối nhau, con cộng lại nhé.', '3 cm is the width. The length is two sides joined together, so add them up.'),
             opt('6 cm', 'Đúng! Hai cạnh 3 cm nối tiếp nhau: 3 + 3 = 6 cm.', 'Yes! Two 3 cm sides end to end: 3 + 3 = 6 cm.', true),
-            opt('9 cm', '3 × 3 là diện tích một hình vuông. Chiều dài mới chỉ là 3 + 3 = 6 cm.', '3 × 3 is the area of one square. The new length is 3 + 3 = 6 cm.')
+            opt('9 cm', '3 × 3 là diện tích một hình vuông. Con chỉ cần cộng hai cạnh nối nhau thôi.', '3 × 3 is the area of one square. You only need to add the two joined sides.')
           ], 'Hai cạnh 3 cm nối tiếp nhau tạo chiều dài 3 + 3 = 6 cm, chiều rộng giữ nguyên 3 cm.', 'Two 3 cm sides end to end give a length of 3 + 3 = 6 cm.') },
           /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0; words and pictures our own) */
           { type: 'figure', id: 'm3-sm-chain-rect-sq', svg: figRectSq,
@@ -247,17 +247,17 @@
       practice: {
         questions: [
           mcq('p-compass', 'compute', 'Con mở compa rộng 5 cm để vẽ đường tròn. Đường kính đường tròn đó dài bao nhiêu?', 'You open a compass to 5 cm to draw a circle. How long is its diameter?', [
-            opt('5 cm', '5 cm là bán kính. Đường kính dài gấp đôi bán kính nên bằng 10 cm.', '5 cm is the radius. The diameter is twice the radius, so 10 cm.'),
+            opt('5 cm', '5 cm là bán kính. Đường kính dài gấp đôi bán kính, con tính lại nhé.', '5 cm is the radius. The diameter is twice the radius, so calculate again.'),
             opt('10 cm', 'Đúng! 5 × 2 = 10 cm.', 'Yes! 5 × 2 = 10 cm.', true),
-            opt('7 cm', 'Đường kính gấp 2 lần bán kính, nên nhân 5 × 2 = 10 cm.', 'Multiply by 2 rather than adding 2: 5 × 2 = 10 cm.'),
-            opt('25 cm', 'Con chỉ cần gấp đôi bán kính: 5 × 2 = 10 cm.', 'Just double the radius: 5 × 2 = 10 cm.')
+            opt('7 cm', 'Đường kính dài gấp 2 lần bán kính, con dùng phép nhân thay vì cộng nhé.', 'The diameter is twice the radius, so use multiplication rather than addition.'),
+            opt('25 cm', 'Con lấy 5 × 5 rồi. Đường kính chỉ dài gấp đôi bán kính, con nhân với 2 nhé.', 'You did 5 × 5. The diameter is only twice the radius, so multiply by 2.')
           ], 'Bán kính bằng độ mở compa là 5 cm, nên đường kính bằng 5 × 2 = 10 cm.', 'The radius is 5 cm, so the diameter is 5 × 2 = 10 cm.'),
 
           mcq('p-error', 'find-error', 'Nam đo AB từ vạch 1 cm đến vạch 7 cm rồi ghi 7 cm. Nam sai ở đâu?', 'Nam puts A at 1 cm and B at 7 cm, then writes AB = 7 cm. What is wrong?', [
             opt(['Quên trừ 1 cm đầu, đúng là 6 cm', 'Forgot to subtract 1 cm; it is 6 cm'], 'Đúng! Vạch cuối trừ vạch đầu: 7 − 1 = 6 cm.', 'Yes! End mark minus start mark: 7 − 1 = 6 cm.', true),
-            opt(['Quên cộng thêm 1 cm thành 8 cm', 'Forgot to add 1 cm to get 8 cm'], 'Đoạn AB nằm từ vạch 1 đến vạch 7, đếm được 6 khoảng 1 cm, tức 7 − 1 = 6 cm.', 'From mark 1 to mark 7 there are 6 spaces, so 7 − 1 = 6 cm.'),
+            opt(['Quên cộng thêm 1 cm thành 8 cm', 'Forgot to add 1 cm to get 8 cm'], 'Đoạn AB từ vạch 1 đến vạch 7 không dài thêm. Con đếm lại số khoảng 1 cm nhé.', 'Segment AB from 1 to 7 does not get longer. Recount the 1 cm intervals.'),
             opt(['Nam đo đúng rồi, dài 7 cm', 'Nam is right: 7 cm'], 'Chỉ đọc ngay vạch cuối khi đầu kia đặt đúng vạch 0.', 'You can read the end mark directly only when the start is at 0.'),
-            opt(['Thước kẻ bị hỏng vạch chia', 'The ruler marks are broken'], 'Thước vẫn chia đều 1 cm, chỉ cần tính 7 − 1 = 6 cm là đúng.', 'The ruler is fine; just work out 7 − 1 = 6 cm.')
+            opt(['Thước kẻ bị hỏng vạch chia', 'The ruler marks are broken'], 'Thước vẫn chia đều từng 1 cm. Con xem lại vạch bắt đầu Nam đặt đoạn thẳng nhé.', 'The ruler is marked evenly in 1 cm steps. Check which mark Nam started from.')
           ], 'Khi đo không bắt đầu từ vạch 0, độ dài bằng vạch cuối trừ vạch đầu: 7 − 1 = 6 cm.', 'When you do not start at 0, subtract the start mark from the end mark: 7 − 1 = 6 cm.',
             { svg: figNam, alt: q('Thước chia vạch 0 đến 9 cm. Đoạn AB màu cam từ vạch 1 đến vạch 7.', 'A ruler marked 0 to 9 cm. Segment AB in orange from mark 1 to mark 7.') }),
 
@@ -283,10 +283,10 @@
           ], 'Đường kính cũ 3 × 2 = 6 cm, mới 5 × 2 = 10 cm. Lấy 10 trừ 6 để tìm phần tăng thêm.', 'Old diameter 6 cm, new 10 cm. Subtract 6 from 10 to find the increase.'),
 
           mcq('p-halves', 'compute', 'Mỗi tam giác vuông bằng nửa một ô vuông. Ghép 4 tam giác như thế được mấy ô vuông?', 'Each right triangle is half a grid square. How many squares do 4 such triangles make?', [
-            opt(['4 ô vuông', '4 squares'], 'Phải 2 tam giác mới ghép đủ 1 ô vuông, nên 4 tam giác chỉ được 2 ô vuông.', 'Two triangles make 1 square, so 4 triangles make only 2 squares.'),
+            opt(['4 ô vuông', '4 squares'], 'Phải 2 tam giác mới ghép đủ 1 ô vuông, con chia 4 tam giác theo từng cặp nhé.', 'It takes 2 triangles to make 1 square, so group the 4 triangles into pairs.'),
             opt(['2 ô vuông', '2 squares'], 'Đúng! Cứ 2 nửa ô ghép thành 1 ô.', 'Yes! Every 2 halves make 1 square.', true),
             opt(['8 ô vuông', '8 squares'], 'Mỗi tam giác nhỏ hơn 1 ô nên số ô vuông phải ít hơn 4.', 'Each triangle is half a square, so the total must be less than 4.'),
-            opt(['1 ô vuông', '1 square'], '2 tam giác đã đủ 1 ô vuông. Có tới 4 tam giác nên ghép được 2 ô vuông.', '2 triangles make 1 square, so 4 triangles make 2 squares.')
+            opt(['1 ô vuông', '1 square'], '2 tam giác đã đủ 1 ô vuông rồi. Với 4 tam giác, con đếm xem ghép được mấy ô.', '2 triangles already make 1 square. With 4 triangles, count how many squares you can make.')
           ], 'Cứ 2 nửa ô ghép thành 1 ô vuông, nên 4 nửa ô ghép thành 4 : 2 = 2 ô vuông.', 'Every 2 half-squares make 1 whole square, so 4 halves make 2 squares.',
             { svg: figTris, alt: q('4 tam giác vuông màu cam rời nhau, mỗi tam giác là nửa ô vuông. Mũi tên chỉ sang một ô vuông có dấu hỏi.', '4 separate orange right triangles, each half a square. An arrow points to a square with a question mark.') })
         ]
@@ -297,9 +297,9 @@
         questions: [
           mcq('a-bowl', 'real-world', 'Miệng chiếc bát hình tròn có đường kính 14 cm. Từ tâm miệng bát ra mép bát dài bao nhiêu?', 'A round bowl rim has a diameter of 14 cm. How far is it from the centre to the rim?', [
             opt('7 cm', 'Đúng! Từ tâm ra mép là bán kính: 14 : 2 = 7 cm.', 'Yes! Centre to rim is the radius: 14 ÷ 2 = 7 cm.', true),
-            opt('28 cm', 'Khoảng cách từ tâm ra mép là bán kính, bằng nửa đường kính: 14 : 2 = 7 cm.', 'Centre to rim is the radius, half the diameter: 14 ÷ 2 = 7 cm.'),
-            opt('14 cm', '14 cm là từ mép này qua tâm sang mép kia. Từ tâm ra mép chỉ là 7 cm.', '14 cm goes right across. Centre to rim is half: 7 cm.'),
-            opt('12 cm', 'Con lấy đường kính chia 2, không trừ 2: 14 : 2 = 7 cm.', 'Divide the diameter by 2, do not subtract 2: 14 ÷ 2 = 7 cm.')
+            opt('28 cm', 'Khoảng cách từ tâm ra mép là bán kính, chỉ bằng nửa đường kính, con chia 2 nhé.', 'The distance from centre to rim is the radius, half the diameter, so divide by 2.'),
+            opt('14 cm', '14 cm là từ mép này qua tâm sang mép kia. Từ tâm ra mép chỉ bằng một nửa.', '14 cm goes from rim to rim through the centre. Centre to rim is only half of that.'),
+            opt('12 cm', 'Con lấy 14 trừ 2 rồi. Để tìm bán kính, con lấy đường kính chia 2 nhé.', 'You subtracted 2 from 14. To find the radius, divide the diameter by 2.')
           ], 'Khoảng cách từ tâm ra mép là bán kính, bằng 14 : 2 = 7 cm.', 'The distance from centre to rim is the radius: 14 ÷ 2 = 7 cm.',
             { svg: figBowl, alt: q('Miệng bát hình tròn nhìn từ trên xuống, đường kính nét đứt ghi 14 cm, chấm tâm O.', 'A round bowl rim seen from above, a dashed diameter labelled 14 cm, centre O.') }),
 
@@ -320,8 +320,8 @@
           /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0; words and pictures our own) */
           mcq('m3-sm-apply-four-sq', 'real-world', 'Ghép 4 tấm bìa vuông cạnh 2 cm thành 2 hàng, mỗi hàng 2 tấm. Hình vuông lớn cạnh mấy cm?', 'You join 4 square cards of side 2 cm into 2 rows of 2. How long is each side of the big square?', [
             opt('4 cm', 'Đúng! Mỗi cạnh gồm 2 tấm bìa ghép sát nhau: 2 + 2 = 4 cm.', 'Right! Each side is 2 cards end to end: 2 + 2 = 4 cm.', true),
-            opt('8 cm', '8 cm là khi xếp cả 4 tấm thành một hàng. Xếp 2 hàng × 2 tấm thì mỗi cạnh là 4 cm.', '2 x 4 = 8 cm is for 4 cards in one long row. In 2 rows of 2, each side is 4 cm.'),
-            opt('2 cm', '2 cm mới là cạnh của 1 tấm bìa nhỏ. Cạnh hình vuông lớn gồm 2 tấm nối nhau: 4 cm.', "2 cm is just 1 small card. The big square's side has 2 cards joined: 4 cm.")
+            opt('8 cm', '8 cm là xếp cả 4 tấm một hàng. Xếp 2 hàng, mỗi hàng 2 tấm thì cạnh mấy cm?', '8 cm is all 4 tiles in one row. In 2 rows of 2, how long is each side?'),
+            opt('2 cm', '2 cm mới là cạnh một tấm nhỏ. Cạnh hình lớn gồm 2 tấm nối nhau, con cộng lại nhé.', "2 cm is one small tile. Each side of the big square has 2 tiles joined, so add them.")
           ], 'Xếp 2 hàng, mỗi hàng 2 tấm bìa cạnh 2 cm thì chiều ngang và chiều dọc đều dài 2 + 2 = 4 cm.', 'Arranged in 2 rows of 2 cards of side 2 cm, both width and height are 2 + 2 = 4 cm.',
             { svg: figFourSq, alt: q('Bốn tấm bìa hình vuông cạnh 2 cm xếp thành 2 hàng, mỗi hàng 2 tấm tạo hình vuông lớn, cạnh dưới ghi ? cm.', 'Four 2 cm square cards arranged in 2 rows of 2 to make a big square, with ? cm under the bottom side.') })
         ],

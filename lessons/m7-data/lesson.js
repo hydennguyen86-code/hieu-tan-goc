@@ -397,7 +397,7 @@
               options: [
                 { text: q('(1) Quạt tròn, (2) Đoạn thẳng', '(1) Pie chart, (2) Line graph'), correct: true, feedback: q('Đúng. Bảng (1) so các phần trong tổng 100% nên dùng quạt tròn; bảng (2) theo ngày trong tuần nên dùng đoạn thẳng.', 'Right. Table (1) compares parts of 100% (pie chart); table (2) tracks daily changes across the week (line graph).') },
                 { text: q('(1) Đoạn thẳng, (2) Quạt tròn', '(1) Line graph, (2) Pie chart'), feedback: q('Con đổi ngược hai loại. Chi tiêu 4 mục không có trục thời gian, còn lượt mượn sách qua các ngày cần trục thời gian.', 'You swapped them. Spending shares have no time axis, while daily book loans need a time axis.') },
-                { text: q('Cả hai đều dùng quạt tròn', 'Both tables use a pie chart'), feedback: q('Quạt tròn không cho thấy xu hướng tăng hay giảm từ thứ Hai đến thứ Sáu. Bảng (2) hợp với biểu đồ đoạn thẳng.', 'A pie chart cannot show rising or falling trends from Monday to Friday. Table (2) needs a line graph.') }
+                { text: q('Cả hai đều dùng quạt tròn', 'Both tables use a pie chart'), feedback: q('Quạt tròn không cho thấy xu hướng tăng hay giảm từ thứ Hai đến thứ Sáu. Con chọn biểu đồ khác cho bảng (2) nhé.', 'A pie chart does not show trends from Monday to Friday. Pick a different chart type for table (2).') }
               ],
               explain: q('Cơ cấu các phần trong 100% dùng biểu đồ quạt tròn; biến thiên theo thời gian (giờ, ngày, tháng) dùng biểu đồ đoạn thẳng.', 'Shares of 100% use a pie chart; changes over time (hours, days, months) use a line graph.'),
               figure: { svg: picPickPair(), alt: q('Hai bảng tóm tắt: bảng (1) ghi tỉ lệ chi tiêu 4 mục tổng 100%, bảng (2) ghi số lượt mượn sách từ thứ Hai đến thứ Sáu.', 'Two summary tables: (1) spending shares totalling 100%, and (2) library book loans from Monday to Friday.') }
@@ -438,7 +438,7 @@
             options: [
               { text: q('Đọc 40% thành 40 bạn; đúng là 16', 'He read 40% as 40 students; it is 16'), correct: true, feedback: q('40% của 40 = 16 bạn. Kiểm tra: 16 + 12 + 8 + 4 = 40.', '40% of 40 = 16. Check: 16 + 12 + 8 + 4 = 40.') },
               { text: q('Không nhầm, quạt to nhất là 40 bạn', 'No mistake: the biggest sector is 40'), feedback: q('Quạt to nhất chiếm 40% hình tròn, không phải 40 người.', 'The biggest sector covers 40% of the circle, not 40 people.') },
-              { text: q('Nhầm, phải là 4 bạn vì 40 : 10', 'Wrong: it is 4, from 40 ÷ 10 = 4'), feedback: q('40 : 10 là 10% của 40, tức nhóm Chạy; bóng đá có 40% nên là 16 bạn.', '40 : 10 is 10% of 40, the running group; football has 40%, so 16.') },
+              { text: q('Nhầm, phải là 4 bạn vì 40 : 10', 'Wrong: it is 4, from 40 ÷ 10 = 4'), feedback: q('40 : 10 là 10% của 40 (nhóm Chạy). Bóng đá chiếm tới 40%, con tính 40% của 40 nhé.', '40 ÷ 10 is 10% of 40 (the Running group). Football is 40%, so work out 40% of 40.') },
               { text: q('Nhầm, phải là 60 bạn vì 100 − 40', 'Wrong: it is 60, from 100 − 40'), feedback: q('100% − 40% = 60% là phần ba môn kia, mà lớp chỉ có 40 bạn.', '100% − 40% = 60% is the other three sports, and the class only has 40 students.') }
             ],
             explain: q('Đọc quạt tròn gồm hai bước: đọc tỉ lệ, rồi nhân tỉ lệ với tổng số.', 'Reading a pie chart takes two steps: read the share, then multiply it by the total.')
@@ -462,7 +462,7 @@
             options: [
               { text: q('Lớp A: 16 bạn, lớp B: 12 bạn', 'Class A: 16 students, class B: 12'), correct: true, feedback: q('Đúng: 40% · 40 = 16 và 60% · 20 = 12.', 'Right: 40% · 40 = 16 and 60% · 20 = 12.') },
               { text: q('Lớp B, vì quạt 60% to hơn', 'Class B, because 60% is bigger'), feedback: q('Quạt to hơn chỉ là tỉ lệ lớn hơn. Lớp B ít bạn hơn nên 60% chỉ là 12 bạn.', 'A bigger sector is only a bigger share. Class B is smaller, so 60% is just 12.') },
-              { text: q('Bằng nhau, vì đều là bóng đá', 'The same, since both are football'), feedback: q('Phải đổi ra số bạn: 16 và 12, không bằng nhau.', 'Turn the shares into counts: 16 and 12, not equal.') }
+              { text: q('Bằng nhau, vì đều là bóng đá', 'The same, since both are football'), feedback: q('Hai lớp có sĩ số khác nhau nên con cần tính số bạn cụ thể của từng lớp rồi mới so sánh.', 'The two classes have different sizes, so find the exact number of students in each class first.') }
             ],
             explain: q('Hai biểu đồ quạt có tổng khác nhau thì không so tỉ lệ được ngay; phải đổi ra số lượng.', 'When two pie charts have different totals, compare counts, not sector sizes.')
           },
@@ -581,7 +581,7 @@
             options: [
               { text: q('35%', '35%'), correct: true, feedback: q('Đúng. Vì 1% ứng với 3,6° nên tỉ lệ phần trăm là 126° : 3,6° = 35% (tương đương 126/360 = 0,35).', 'Right. Since 1% equals 3.6°, the percentage is 126° ÷ 3.6° = 35% (or 126/360 = 0.35).') },
               { text: q('126%', '126%'), feedback: q('126° là số đo góc trên tổng 360°, không thể vượt quá 100%. Phải chia 126 cho 3,6 để đổi ra phần trăm.', '126° is an angle out of 360° and cannot exceed 100%. Divide 126 by 3.6 to get the percentage.') },
-              { text: q('12,6%', '12.6%'), feedback: q('Con chia 126 cho 10 thay vì chia cho 3,6. Cả vòng tròn là 360° nên 1% ứng với 3,6°, cho 126 : 3,6 = 35%.', 'You divided 126 by 10 instead of 3.6. A full circle is 360°, so 1% is 3.6°, giving 126 ÷ 3.6 = 35%.') }
+              { text: q('12,6%', '12.6%'), feedback: q('Con chia 126 cho 10 thay vì chia cho 3,6. Cả vòng tròn là 360° nên 1% ứng với 3,6°, con chia lại nhé.', 'You divided 126 by 10 instead of 3.6. A full circle is 360°, so 1% is 3.6°; divide again.') }
             ],
             explain: q('Tỉ lệ phần trăm = (góc ở tâm : 360°) × 100% = 126 : 3,6 = 35%.', 'Percentage = (centre angle ÷ 360°) × 100% = 126 ÷ 3.6 = 35%.')
           }

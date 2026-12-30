@@ -272,8 +272,8 @@
             prompt: { vi: 'Đường xích đạo nằm ở đâu trên quả địa cầu?', en: 'Where is the equator on a globe?' },
             options: [
               { text: { vi: 'Ở giữa, cách đều hai cực.', en: 'In the middle, halfway between the poles.' }, correct: true, feedback: { vi: 'Đúng. Xích đạo vòng quanh chỗ giữa, chia Trái Đất làm hai nửa bằng nhau.', en: 'Yes. The equator goes around the middle and splits the Earth into two equal halves.' } },
-              { text: { vi: 'Ở trên cùng, chỗ cực Bắc.', en: 'At the very top, at the North Pole.' }, feedback: { vi: 'Trên cùng là cực Bắc, một điểm chứ không phải đường vòng. Xích đạo ở giữa, xa cực Bắc nhất.', en: 'The top is the North Pole, a point, not a line around. The equator is in the middle, as far from the North Pole as can be.' } },
-              { text: { vi: 'Ở dưới cùng, chỗ cực Nam.', en: 'At the very bottom, at the South Pole.' }, feedback: { vi: 'Dưới cùng là cực Nam. Xích đạo nằm giữa hai cực, cách đều cả hai.', en: 'The bottom is the South Pole. The equator lies between the two poles, the same distance from each.' } }
+              { text: { vi: 'Ở trên cùng, chỗ cực Bắc.', en: 'At the very top, at the North Pole.' }, feedback: { vi: 'Trên cùng là cực Bắc, chỉ là một điểm. Con tìm đường vòng quanh Trái Đất nhé.', en: 'The very top is the North Pole, which is just a point. Find the ring around Earth.' } },
+              { text: { vi: 'Ở dưới cùng, chỗ cực Nam.', en: 'At the very bottom, at the South Pole.' }, feedback: { vi: 'Dưới cùng là cực Nam, chỉ là một điểm. Con xem lại vị trí đường xích đạo nhé.', en: 'The very bottom is the South Pole, just a point. Check where the equator is.' } }
             ],
             explain: { vi: 'Xích đạo ở giữa, cách đều cực Bắc và cực Nam.', en: 'The equator is in the middle, halfway between the North and South Poles.' } } },
           { type: 'chain', title: { vi: 'Vì sao gần xích đạo nóng, gần cực lạnh?', en: 'Why is it hot near the equator and cold near the poles?' }, items: [
@@ -300,7 +300,7 @@
           { type: 'check', question: { id: 'c-count', type: 'mcq',
             prompt: { vi: 'Đếm cả hai bán cầu, Trái Đất có tất cả mấy đới khí hậu?', en: 'Counting both hemispheres, how many climate zones does the Earth have in all?' },
             options: [
-              { text: { vi: 'Ba đới: nóng, ôn hoà, lạnh.', en: 'Three: hot, temperate, cold.' }, feedback: { vi: 'Có ba loại đới, nhưng đới ôn hoà và đới lạnh mỗi loại có hai, ở hai bán cầu. Nên tất cả là năm đới.', en: 'There are three kinds, but there are two temperate zones and two cold zones, one in each hemisphere. So there are five zones in all.' } },
+              { text: { vi: 'Ba đới: nóng, ôn hoà, lạnh.', en: 'Three: hot, temperate, cold.' }, feedback: { vi: 'Đó là ba loại đới, nhưng mỗi bán cầu đều có ôn hoà và lạnh. Con đếm lại nhé.', en: 'Those are three types, but both hemispheres have temperate and polar zones. Count again.' } },
               { text: { vi: 'Năm đới, đối xứng qua xích đạo.', en: 'Five, matching across the equator.' }, correct: true, feedback: { vi: 'Đúng. Một đới nóng ở giữa, mỗi bên xích đạo có một đới ôn hoà và một đới lạnh.', en: 'Yes. One hot zone in the middle; on each side of the equator, one temperate zone and one cold zone.' } },
               { text: { vi: 'Hai đới: một nóng, một lạnh.', en: 'Two: one hot, one cold.' }, feedback: { vi: 'Giữa nóng và lạnh còn có đới ôn hoà, không quá nóng, không quá lạnh. Và hai cực đều lạnh.', en: 'Between hot and cold there are temperate zones, not too hot and not too cold. And both poles are cold.' } }
             ],
@@ -379,7 +379,7 @@
             options: [
               { text: { vi: 'Hai cực lạnh vì nắng chiếu xiên.', en: 'The poles are cold because sunlight is slanted.' }, correct: true, feedback: { vi: 'Đúng. Khoảng cách tới Mặt Trời gần như bằng nhau. Nắng chiếu xiên trải rộng ra nên yếu.', en: 'Yes. The distance to the Sun is almost the same. Slanted sunlight spreads out, so it is weak.' } },
               { text: { vi: 'Bi đúng, cực ở xa Mặt Trời nhất.', en: 'Bi is right, the poles are furthest away.' }, feedback: { vi: 'Mặt Trời ở rất xa, nên cực và xích đạo cách Mặt Trời gần như bằng nhau. Khoảng cách không làm cực lạnh.', en: 'The Sun is so far away that the poles and the equator are almost the same distance from it. Distance does not make the poles cold.' } },
-              { text: { vi: 'Hai cực lạnh vì không có nắng.', en: 'The poles are cold because there is no sun.' }, feedback: { vi: 'Hai cực vẫn có nắng, có tháng nắng cả ngày lẫn đêm. Nhưng nắng chiếu xiên nên yếu.', en: 'The poles do get sunshine; some months it shines day and night. But it comes in slanted, so it is weak.' } }
+              { text: { vi: 'Hai cực lạnh vì không có nắng.', en: 'The poles are cold because there is no sun.' }, feedback: { vi: 'Hai cực vẫn có mùa nắng cả ngày. Con xem góc tia nắng chiếu tới cực nhé.', en: 'The poles still have sunny seasons. Check the angle of sunlight at the poles.' } }
             ],
             explain: { vi: 'Gần cực lạnh vì nắng chiếu xiên, không phải vì xa Mặt Trời.', en: 'Near the poles it is cold because sunlight is slanted, not because the Sun is further away.' } },
 

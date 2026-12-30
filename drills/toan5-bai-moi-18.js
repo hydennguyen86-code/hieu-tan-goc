@@ -213,7 +213,7 @@
           {"vi":"Tổng giữ nguyên, tỉ số thành 1 : 1","en":"Same total, the ratio becomes 1:1"},
           [{"vi":"Tổng giữ nguyên, tỉ số vẫn là 2 : 3","en":"Same total, the ratio stays 2:3","loi":{"vi":"Tổng không đổi là đúng. Con đếm lại số bóng mỗi giỏ sau khi chuyển.","en":"The total does stay the same. Count the balls in each basket after the move."}},
             {"vi":"Tổng thêm 4 quả, tỉ số thành 5 : 6","en":"4 more in total, the ratio becomes 5:6","loi":{"vi":"Giỏ A thêm 4 quả thì giỏ B thế nào?","en":"If basket A gets 4 more, what happens to basket B?"}},
-            {"vi":"Tổng giữ nguyên, tỉ số thành 1 : 2","en":"Same total, the ratio becomes 1:2","loi":{"vi":"Con chuyển bóng ngược chiều rồi. Giỏ nào nhận thêm?","en":"You moved the balls the wrong way. Which basket gets more?"}}],
+            {"vi":"Tổng giữ nguyên, tỉ số thành 1 : 2","en":"Same total, the ratio becomes 1:2","loi":{"vi":"Giỏ A thêm 4 quả, giỏ B bớt 4 quả. Con tính lại số bóng mỗi giỏ rồi mới so nhé.","en":"Basket A gains 4 balls and Basket B loses 4. Work out the new count in each basket, then compare."}}],
           {"vi":"Giỏ A có 16 + 4 = 20 quả, giỏ B còn 24 − 4 = 20 quả. Tổng vẫn 40 quả, hai giỏ bằng nhau.","en":"Basket A has 16 + 4 = 20 and basket B has 24 − 4 = 20. The total is still 40 and the baskets are equal."},
           {"loai":"bang","cot":[{"vi":"Giỏ bóng","en":"Basket"},{"vi":"Ban đầu","en":"At start"}],"hang":[[{"vi":"Giỏ A","en":"Basket A"},{"vi":"16 quả","en":"16 balls"}],[{"vi":"Giỏ B","en":"Basket B"},{"vi":"24 quả","en":"24 balls"}]],"alt":{"vi":"Bảng số bóng bàn ban đầu: Giỏ A có 16 quả, Giỏ B có 24 quả","en":"Table of initial ping-pong balls: Basket A has 16 balls, Basket B has 24 balls"}})
       ]

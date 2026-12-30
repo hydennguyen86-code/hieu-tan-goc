@@ -611,7 +611,7 @@
               { text: q('Vẫn lệch hẳn sang phải vì bình đó đặt trước', 'Still bends right because that bottle came first'),
                 feedback: q('Rễ phản ứng với độ ẩm thực tế quanh rễ chứ không nhớ bình nào đặt trước; khi hai bên ẩm bằng nhau, rễ không còn lệch hẳn sang một phía.', 'Roots respond to current soil moisture rather than which bottle arrived first; with equal moisture on both sides, they stop bending to one side.') },
               { text: q('Ngừng mọc vì nước ở hai bên làm rễ rối hướng', 'Stops growing because equal moisture confuses the roots'),
-                feedback: q('Có đủ nước đều hai bên giúp rễ sinh trưởng thuận lợi hơn chứ không ngừng mọc; rễ sẽ mọc thẳng xuống và toả đều để hút nước.', 'Even moisture on both sides supports healthy root growth instead of stopping it; roots simply grow straight down and branch evenly.') }
+                feedback: q('Có đủ nước đều hai bên giúp rễ sinh trưởng thuận lợi chứ không làm rễ ngừng mọc. Con đoán hướng mọc khi độ ẩm cân bằng nhé.', 'Even moisture on both sides helps roots grow well rather than stopping them. Predict the growth direction when moisture is balanced.') }
             ],
             explain: q('Chậu đối chứng có độ ẩm cân bằng hai bên giúp chứng minh rễ chỉ lệch khi nước phân bố không đều.', 'A balanced control pot confirms that roots bend to one side only when soil moisture is uneven.') },
 

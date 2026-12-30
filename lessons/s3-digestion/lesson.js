@@ -227,7 +227,7 @@
           { type: 'check', question: { id: 'c-after-stomach', type: 'mcq', kind: 'explain',
             prompt: q('Miếng cơm ra khỏi dạ dày thì đi tới đâu?', 'Where does the rice go after the stomach?'),
             options: [
-              { text: q('Ruột già', 'Large intestine'), feedback: q('Ruột già ở sau ruột non. Cơm phải qua ruột non trước, nơi chất bổ dưỡng vào máu.', 'The large intestine comes after the small one. The rice goes through the small intestine first, where nutrients enter the blood.') },
+              { text: q('Ruột già', 'Large intestine'), feedback: q('Ruột già nằm ở chặng sau nữa. Con xem cơ quan nào ngay sau dạ dày nhé.', 'The large intestine comes later. Check which organ comes right after the stomach.') },
               { text: q('Ruột non', 'Small intestine'), correct: true, feedback: q('Đúng. Sau dạ dày là ruột non, chặng số 4.', 'Yes. After the stomach comes the small intestine, stop number 4.') },
               { text: q('Hậu môn', 'Anus'), feedback: q('Hậu môn là chặng cuối. Ở giữa còn ruột non và ruột già.', 'The anus is the last stop. The small and large intestines come in between.') }
             ],
@@ -370,9 +370,9 @@
           { id: 'p-length', type: 'mcq', kind: 'explain',
             prompt: q('Kéo thẳng ra, ruột nào dài hơn?', 'Stretched out, which intestine is longer?'),
             options: [
-              { text: q('Ruột già', 'Large intestine'), feedback: q('Ruột già to hơn nên trông có vẻ dài. Kéo thẳng ra, ruột non dài hơn nhiều.', 'The large intestine is wider, so it looks long. Stretched out, the small intestine is much longer.') },
+              { text: q('Ruột già', 'Large intestine'), feedback: q('Ruột già to hơn nên trông dài, nhưng thật ra ngắn hơn. Con chọn lại nhé.', 'The large intestine is wider so it looks long, but it is shorter. Try again.') },
               { text: q('Ruột non', 'Small intestine'), correct: true, feedback: q('Đúng. Ruột non nhỏ nhưng rất dài, phải cuộn nhiều vòng mới vừa bụng.', 'Yes. The small intestine is thin but very long, so it coils up to fit in the belly.') },
-              { text: q('Dài bằng nhau', 'They are the same'), feedback: q('Không bằng nhau. Nhìn hình hai ống kéo thẳng, con thấy ruột non dài hơn nhiều.', 'They are not the same. Look at the two stretched tubes: the small intestine is much longer.') }
+              { text: q('Dài bằng nhau', 'They are the same'), feedback: q('Hai ruột không dài bằng nhau. Con nhìn kĩ hai ống kéo thẳng rồi chọn lại nhé.', 'The two intestines are not equal in length. Look closely at both stretched tubes.') }
             ],
             explain: q('“Non” và “già” không nói về độ dài. Ruột non nhỏ mà dài, ruột già to mà ngắn.', '“Small” and “large” tell the width, not the length. The small one is thin and long; the large one is wide and short.') },
 
@@ -429,8 +429,8 @@
             prompt: q('Bin ngã, xước đầu gối. Vài hôm sau vết xước lành. Cơ thể lấy gì để làm lành?', 'Bin falls and scrapes his knee. A few days later it has healed. What did his body use to heal it?'),
             options: [
               { text: q('Chất bổ dưỡng từ thức ăn', 'Nutrients taken from food'), correct: true, feedback: q('Đúng. Chất bổ dưỡng theo máu tới chỗ xước, giúp làm da mới.', 'Yes. Nutrients travel in the blood to the scrape and help make new skin.') },
-              { text: q('Ánh nắng chiếu vào vết xước', 'Sunlight on the scraped knee'), feedback: q('Nắng không làm ra da mới. Cơ thể dùng chất bổ dưỡng từ thức ăn.', 'Sunlight does not make new skin. The body uses nutrients from food.') },
-              { text: q('Không cần gì, tự lành thôi', 'Nothing, it heals by itself'), feedback: q('Vết xước lành được là nhờ cơ thể dùng chất bổ dưỡng từ thức ăn để làm da mới.', 'A scrape heals because the body uses nutrients from food to make new skin.') }
+              { text: q('Ánh nắng chiếu vào vết xước', 'Sunlight on the scraped knee'), feedback: q('Ánh nắng không tự tạo ra da mới. Con xem cơ thể lấy chất từ đâu nhé.', 'Sunlight does not make new skin. Think about where the body gets nutrients.') },
+              { text: q('Không cần gì, tự lành thôi', 'Nothing, it heals by itself'), feedback: q('Vết xước không tự lành nếu thiếu nguyên liệu. Con xem cơ thể lấy chất từ đâu nhé.', 'A scrape cannot heal without building blocks. Think about where the body gets them.') }
             ],
             explain: q('Thức ăn cho cơ thể chất để lớn và làm lành vết thương.', 'Food gives the body what it needs to grow and to heal.') }
         ],

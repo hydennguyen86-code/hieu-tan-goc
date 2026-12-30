@@ -313,8 +313,8 @@
             prompt: q('Con có 10 tấm trăm. Đổi được mấy khối nghìn?', 'You have 10 hundred flats. How many thousand cubes can you trade them for?'),
             options: [
               { text: q('1 khối', '1 cube'), correct: true, feedback: q('Đúng rồi. 10 trăm là 1 nghìn, như 10 chục là 1 trăm.', 'Yes. 10 hundreds make 1 thousand, just like 10 tens make 1 hundred.') },
-              { text: q('10 khối', '10 cubes'), feedback: q('10 khối nghìn là 10 000, nhiều gấp 10 lần. Mười tấm trăm chỉ đủ 1 khối.', '10 thousand cubes is 10 000, ten times too many. Ten flats make just 1 cube.') },
-              { text: q('100 khối', '100 cubes'), feedback: q('Mỗi khối nghìn đã dùng hết cả 10 tấm trăm, nên chỉ đổi được 1 khối thôi.', 'One thousand cube already uses all 10 flats. So you get just 1 cube.') }
+              { text: q('10 khối', '10 cubes'), feedback: q('10 khối nghìn là 10 000, nhiều gấp 10 lần. Con nhớ 10 trăm đổi được mấy nghìn nhé.', '10 thousand-blocks make 10 000, ten times too many. Remember how many thousands 10 hundreds make.') },
+              { text: q('100 khối', '100 cubes'), feedback: q('Mỗi khối nghìn đã dùng hết cả 10 tấm trăm rồi, con đếm lại xem đổi được mấy khối.', 'One thousand-block already uses all 10 hundred-flats, so recount how many blocks you get.') }
             ],
             explain: q('Mười khối của một hàng đổi được một khối của hàng liền trên.', 'Ten blocks of one place trade for one block of the next place up.') } },
           { type: 'chain', title: q('Xây số 5 327', 'Building 5 327'), items: [
@@ -434,7 +434,7 @@
             options: [
               { text: q('Sai, vì hàng trăm 0 < 1', 'Wrong, because in the hundreds 0 < 1'), correct: true, feedback: q('Đúng. Hàng nghìn bằng nhau, còn hàng trăm 0 < 1 nên 5 099 < 5 100.', 'Right. The thousands are equal. In the hundreds 0 < 1, so 5 099 < 5 100.') },
               { text: q('Nam đúng, vì 9 lớn hơn 1', 'Nam is right: 9 is bigger than 1'), feedback: q('Chữ số 9 ở hàng chục, đơn vị. Con phải so hàng trăm trước.', 'The nines are in the tens and ones. The hundreds must be compared first.') },
-              { text: q('Sai, vì 5 100 nhiều chữ số hơn', 'Wrong, because 5 100 has more digits'), feedback: q('Hai số đều có 4 chữ số. Khác nhau là ở hàng trăm, vì 0 < 1.', 'Both have 4 digits. The real reason is in the hundreds: 0 < 1.') }
+              { text: q('Sai, vì 5 100 nhiều chữ số hơn', 'Wrong, because 5 100 has more digits'), feedback: q('Hai số đều có 4 chữ số. Con hãy so sánh chữ số ở hàng trăm của hai số nhé.', 'Both numbers have 4 digits. Compare the hundreds digits of the two numbers.') }
             ],
             explain: q('Cùng số chữ số thì so từng hàng từ trái sang phải.', 'Same number of digits: compare place by place from the left.') },
 
@@ -468,7 +468,7 @@
             options: [
               { text: q('4 000', '4 000'), correct: true, feedback: q('Đúng. Đơn vị đủ 10 đổi 1 chục, chục đủ 10 đổi 1 trăm, trăm đủ 10 đổi 1 nghìn.', 'Yes. 10 ones make a ten, 10 tens make a hundred, 10 hundreds make a thousand.') },
               { text: q('3 990', '3 990'), feedback: q('Hàng đơn vị thành 0 nhưng quên đổi 10 đơn vị lên hàng chục. Thêm vào thì số không thể nhỏ đi.', 'The ones became 0, but the 10 ones were not traded up. Adding cannot make a number smaller.') },
-              { text: q('10 000', '10 000'), feedback: q('10 000 là 9 999 thêm 1. Còn 3 999 thêm 1 chỉ là 4 000.', '10 000 is 9 999 plus 1. 3 999 plus 1 is only 4 000.') }
+              { text: q('10 000', '10 000'), feedback: q('10 000 là 9 999 thêm 1. Con đếm tiếp một số từ 3 999 nhé.', '10 000 is 1 more than 9 999. Count on one from 3 999.') }
             ],
             explain: q('Hàng nào đủ 10 thì đổi lên hàng trên. Có thể đổi liền mấy lần.', 'Any place that reaches 10 trades up. It can happen several times in a row.') },
 
@@ -495,8 +495,8 @@
             prompt: q('Mẹ đổi 1 tờ 10 000 đồng lấy các tờ 1 000 đồng. Mẹ được mấy tờ?', 'Mum changes one 10 000 dong note into 1 000 dong notes. How many notes does she get?'),
             options: [
               { text: q('10 tờ', '10 notes'), correct: true, feedback: q('Đúng. 10 nghìn là 10 000, nên đổi được 10 tờ 1 000 đồng.', 'Right. 10 thousands is 10 000, so she gets ten 1 000 dong notes.') },
-              { text: q('100 tờ', '100 notes'), feedback: q('100 tờ 1 000 đồng là 100 nghìn đồng, nhiều quá. Mười tờ là đủ.', '100 notes of 1 000 would be 100 thousand dong, far too much. Ten notes are enough.') },
-              { text: q('1 000 tờ', '1 000 notes'), feedback: q('Con đang nhầm số tờ với giá mỗi tờ. Mỗi tờ là 1 000 đồng, cần 10 tờ.', 'That mixes up the number of notes with the value of each. Each is 1 000 dong, so 10 notes.') }
+              { text: q('100 tờ', '100 notes'), feedback: q('100 tờ 1 000 đồng là 100 nghìn đồng, nhiều quá. Con đếm xem mấy nghìn bằng 10 000 nhé.', '100 notes of 1 000 dong make 100 thousand dong, far too much. Count how many thousands make 10 000.') },
+              { text: q('1 000 tờ', '1 000 notes'), feedback: q('Con nhầm số tờ với mệnh giá rồi. Con tính xem mấy tờ 1 000 đồng bằng 10 000 nhé.', 'You mixed up the note count and value. Work out how many 1 000-dong notes make 10 000.') }
             ],
             explain: q('10 nghìn = 10 000. Mười cái 1 000 gộp lại là mười nghìn.', '10 thousands = 10 000. Ten lots of 1 000 make ten thousand.') },
 
@@ -534,7 +534,7 @@
             figure: { svg: picTrees, alt: q('Ba thẻ số ghi 3 480, 3 408 và 3 840 dưới tiêu đề số cây trồng.', 'Three cards showing 3 480, 3 408, and 3 840 under the title Trees planted.') },
             options: [
               { text: q('Trường trồng 3 840 cây', 'The school with 3 840 trees'), correct: true, feedback: q('Đúng rồi. Cả ba số đều có 3 nghìn, nhưng 3 840 có 8 trăm, lớn hơn 4 trăm.', 'Right. All three have 3 thousands, but 3 840 has 8 hundreds, more than 4 hundreds.') },
-              { text: q('Trường trồng 3 480 cây', 'The school with 3 480 trees'), feedback: q('Chưa đúng. 3 480 có 4 trăm, ít hơn 8 trăm của số 3 840.', 'Not yet. 3 480 has 4 hundreds, less than the 8 hundreds in 3 840.') },
+              { text: q('Trường trồng 3 480 cây', 'The school with 3 480 trees'), feedback: q('Chưa đúng. Số 3 480 có 4 trăm, con hãy tìm số có chữ số hàng trăm lớn hơn nhé.', 'Not quite. 3 480 has 4 hundreds, so look for the number with a larger hundreds digit.') },
               { text: q('Trường trồng 3 408 cây', 'The school with 3 408 trees'), feedback: q('Chưa đúng. Con đừng nhìn chữ số cuối. So từ hàng nghìn: 3 408 có 4 trăm, 0 chục, là số bé nhất.', 'Not yet. Do not look at the last digit. Compare from the thousands: 3 408 has 4 hundreds and 0 tens, the smallest.') }
             ],
             explain: q('So từ hàng nghìn sang phải: 3 408 < 3 480 < 3 840.', 'Compare from the thousands left to right: 3 408 < 3 480 < 3 840.') }

@@ -213,7 +213,7 @@
             figure: { svg: picWhatifDigit, alt: q('Phép nhân 21 427 nhân 3 bằng 64 281 ở trên và 22 427 nhân 3 bằng dấu hỏi ở dưới, khoanh chữ số hàng nghìn đổi từ 1 sang 2.', '21 427 times 3 equals 64 281 above 22 427 times 3 equals ?, with the thousands digit circled from 1 to 2.') },
             options: [
               opt(['Tăng 3 000', '3 000 more'], 'Đúng rồi. Thừa số tăng thêm 1 000, nhân với 3 nên tích tăng thêm 1 000 × 3 = 3 000.', 'Right. The factor increases by 1 000, multiplied by 3, so the product increases by 3 000.', true),
-              opt(['Tăng 1 000', '1 000 more'], 'Chưa đúng. Thừa số tăng 1 000 nhưng được lấy 3 lần, nên tích tăng 1 000 × 3 = 3 000.', 'Not yet. The factor grows by 1 000, taken 3 times, so the product grows by 3 000.'),
+              opt(['Tăng 1 000', '1 000 more'], 'Chưa đúng. Thừa số tăng 1 000 và được lấy 3 lần, con hãy nhân thêm 3 nhé.', 'Not quite. The factor increases by 1 000 and is taken 3 times, so multiply by 3.'),
               opt(['Tăng 3', '3 more'], 'Chưa đúng. Chữ số 1 đổi thành 2 ở hàng nghìn, tức tăng 1 000 chứ không phải tăng 1.', 'Not yet. The digit 1 changed to 2 in the thousands place, which adds 1 000, not 1.')
             ],
             explain: q('Đổi 1 nghìn thành 2 nghìn là tăng 1 000. Lấy 3 lần thì tích tăng 1 000 × 3 = 3 000 (thành 67 281).', 'Changing 1 thousand to 2 thousand adds 1 000. Taken 3 times, the product grows by 3 000 (to 67 281).') } },
@@ -253,8 +253,8 @@
             prompt: q('Tính nhẩm: 60 000 : 3 = ?', 'Mental maths: 60 000 ÷ 3 = ?'),
             options: [
               opt('20 000', 'Đúng! 6 chục nghìn : 3 = 2 chục nghìn.', 'Yes! 6 ten thousands ÷ 3 = 2 ten thousands.', true),
-              opt('2 000', 'Con viết thiếu một chữ số 0. 6 chục nghìn chia 3 vẫn là chục nghìn: 20 000.', 'One 0 is missing. 6 ten thousands ÷ 3 is still ten thousands: 20 000.'),
-              opt('59 997', 'Con trừ đi 3. Đề bài chia cho 3: 6 chục nghìn : 3 = 2 chục nghìn.', 'You took away 3. It says ÷ 3: 6 ten thousands ÷ 3 = 2 ten thousands.')
+              opt('2 000', 'Con viết thiếu một chữ số 0. 6 chục nghìn chia 3 vẫn phải là số chục nghìn.', 'You missed a zero. Dividing 6 ten-thousands by 3 still gives ten-thousands.'),
+              opt('59 997', 'Con trừ đi 3 rồi. Đề bài yêu cầu chia 6 chục nghìn cho 3, con tính lại nhé.', 'You subtracted 3. The question asks to divide 6 ten-thousands by 3, so try again.')
             ],
             explain: q('Đếm theo chục nghìn: 6 chục nghìn chia 3 được 2 chục nghìn.', 'Count in ten thousands: 6 ten thousands ÷ 3 = 2 ten thousands.') } },
           { type: 'chain', title: q('Chọn phép tính', 'Picking the operation'), items: [
@@ -316,8 +316,8 @@
             prompt: q('Lan tính 16 238 × 4 = 44 822. Lan sai ở đâu?', 'Lan works out 16 238 × 4 = 44 822. What went wrong?'),
             options: [
               { text: q('Lan quên nhớ sang hàng trái', 'Lan never carried to the left'), correct: true, feedback: q('Đúng! 8 × 4 = 32 thì viết 2, nhớ 3. Lan bỏ mất mọi số nhớ. Tích đúng là 64 952.', 'Yes! 8 × 4 = 32: write 2, carry 3. Lan dropped every carry. The right product is 64 952.') },
-              { text: q('Lan nhân từ trái sang phải', 'Lan multiplied from left to right'), feedback: q('Hướng nhân không làm sai chữ số. Lỗi là tích mỗi hàng được 10 trở lên mà không nhớ.', 'The direction is not the problem. Each place reached 10 or more and nothing was carried.') },
-              { text: q('Lan nhân nhầm số 4 thành 3', 'Lan multiplied by 3, not 4'), feedback: q('Hàng đơn vị 8 × 4 = 32, Lan viết 2 là đúng chữ số. Lỗi là không nhớ 3 sang hàng chục.', 'In the ones 8 × 4 = 32 and Lan wrote 2, right. The 3 was never carried.') }
+              { text: q('Lan nhân từ trái sang phải', 'Lan multiplied from left to right'), feedback: q('Hướng nhân không làm sai chữ số. Con hãy kiểm tra lại các bước nhân có nhớ của Lan.', 'The direction does not change the digits. Check how Lan handled carrying in each column.') },
+              { text: q('Lan nhân nhầm số 4 thành 3', 'Lan multiplied by 3, not 4'), feedback: q('Hàng đơn vị 8 × 4 = 32, viết 2 đúng. Con xem Lan sót gì ở bước sau.', 'In the ones, 8 × 4 = 32, so writing 2 is right. Check what Lan missed next.') }
             ],
             explain: q('Tích mỗi hàng được 10 trở lên thì viết chữ số hàng đơn vị và nhớ số chục sang trái.', 'When a place makes 10 or more, write the ones digit and carry the tens to the left.') },
 
@@ -337,8 +337,8 @@
             prompt: q('Hà tính 42 168 : 6 = 728. Hà sai ở đâu?', 'Ha works out 42 168 ÷ 6 = 728. What went wrong?'),
             options: [
               opt(['Hà quên viết 0 vào thương', 'Ha left a 0 out of the answer'], 'Đúng! Hạ 1, 1 bé hơn 6 nên phải viết 0. Thương đúng là 7 028.', 'Yes! Bring down 1: less than 6, so write 0. The right answer is 7 028.', true),
-              opt(['Hà nhân nhầm khi thử lại', 'Ha made a mistake in the check'], 'Thử lại 728 × 6 = 4 368, khác xa 42 168, nên thương sai thật. Lỗi là thiếu số 0.', 'Checking gives 728 × 6 = 4 368, far from 42 168, so the answer is wrong. A 0 is missing.'),
-              opt(['Hà chia từ phải sang trái', 'Ha divided from right to left'], 'Các chữ số 7, 2, 8 đều đúng thứ tự. Chỉ thiếu một số 0 sau số 7.', 'The digits 7, 2, 8 are in order. Only a 0 after the 7 is missing.')
+              opt(['Hà nhân nhầm khi thử lại', 'Ha made a mistake in the check'], 'Thử lại 728 × 6 = 4 368, sai thật. Con xem lại lượt chia thứ hai nhé.', 'Checking gives 728 × 6 = 4 368, far from 42 168, so the quotient is wrong. Recheck step two.'),
+              opt(['Hà chia từ phải sang trái', 'Ha divided from right to left'], 'Các chữ số 7, 2, 8 đúng thứ tự. Con xem Hà viết đủ chữ số thương chưa.', 'The digits 7, 2, 8 are in the right order. Check whether Ha wrote enough quotient digits.')
             ],
             variants: [
               { prompt: q('Tú tính 27 045 : 9 = 35. Tú sai ở đâu?', 'Tu works out 27 045 ÷ 9 = 35. What went wrong?'),
@@ -357,7 +357,7 @@
             options: [
               opt(['5 864 (dư 3)', '5 864 r 3'], 'Đúng! 5 864 × 4 = 23 456, còn dư 3, và 3 < 4.', 'Yes! 5 864 × 4 = 23 456, 3 left over, and 3 < 4.', true),
               opt(['5 863 (dư 7)', '5 863 r 7'], 'Số dư 7 lớn hơn số chia 4 nên còn chia tiếp được. Số dư phải bé hơn 4.', 'A remainder of 7 is more than 4, so you can still divide. It must be less than 4.'),
-              opt('5 864', 'Con quên số dư. 5 864 × 4 = 23 456, còn thừa 3.', 'You forgot the remainder. 5 864 × 4 = 23 456, so 3 is left.')
+              opt('5 864', 'Con quên phần dư rồi. 5 864 × 4 chưa bằng 23 459, con tìm xem còn thừa mấy nhé.', 'You forgot the remainder. 5 864 × 4 is less than 23 459, so find how much is left.')
             ],
             variants: [
               { prompt: q('31 207 : 5 = ?', '31 207 ÷ 5 = ?'),
@@ -426,7 +426,7 @@
             options: [
               opt(['4 (nhớ 2)', '4 (carry 2)'], 'Đúng! Bắt đầu ở hàng đơn vị: 6 × 4 = 24, viết 4 nhớ 2.', 'Yes! Start at the ones: 6 × 4 = 24, write 4, carry 2.', true),
               opt(['8', '8'], '8 là 2 × 4 ở hàng chục nghìn. Nhân phải bắt đầu từ hàng đơn vị, bên phải.', '8 is 2 × 4 in the ten thousands. Multiplying starts at the ones, on the right.'),
-              opt(['2 (nhớ 4)', '2 (carry 4)'], '24 gồm 2 chục 4 đơn vị, viết 4 nhớ 2 chứ không viết 2 nhớ 4.', '24 is 2 tens and 4 ones: write 4 and carry 2, not write 2 and carry 4.')
+              opt(['2 (nhớ 4)', '2 (carry 4)'], '24 gồm 2 chục và 4 đơn vị. Con viết chữ số hàng đơn vị, nhớ số chục nhé.', '24 has 2 tens and 4 ones. Write the ones digit and carry the tens.')
             ],
             explain: q('Nhân từ phải sang trái, chia từ trái sang phải, như bài đến 10 000.', 'Multiply from right to left, divide from left to right, just as up to 10 000.') },
 
@@ -458,7 +458,7 @@
             prompt: q('Mẹ tính 29 843 : 7 = 4 263 (dư 2). Con thử lại thế nào?', 'Mum works out 29 843 ÷ 7 = 4 263 r 2. How do you check it?'),
             options: [
               opt(['4 263 × 7 + 2', '4 263 × 7 + 2'], 'Đúng! Thương nhân số chia rồi cộng số dư: 4 263 × 7 + 2 = 29 843.', 'Yes! Answer × divisor + remainder: 4 263 × 7 + 2 = 29 843.', true),
-              opt(['4 263 × 7', '4 263 × 7'], 'Còn thiếu số dư. 4 263 × 7 = 29 841, phải cộng thêm 2.', 'The remainder is missing. 4 263 × 7 = 29 841; add the 2.'),
+              opt(['4 263 × 7', '4 263 × 7'], 'Còn thiếu số dư. 4 263 × 7 = 29 841, con cần cộng thêm phần dư nữa.', 'The remainder is missing. 4 263 × 7 = 29 841, so you need to add the remainder too.'),
               opt(['4 263 + 7 + 2', '4 263 + 7 + 2'], 'Phép chia thử lại bằng phép nhân, không phải phép cộng.', 'Check a division with a multiplication, not an addition.')
             ],
             explain: q('Thử lại phép chia có dư: thương × số chia + số dư = số bị chia.', 'To check a division with a remainder: answer × divisor + remainder = the number.') }

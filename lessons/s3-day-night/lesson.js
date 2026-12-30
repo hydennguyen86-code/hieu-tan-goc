@@ -388,7 +388,7 @@
             options: [
               { text: { vi: '8 giờ sáng', en: '8 in the morning' }, correct: true, feedback: { vi: 'Đúng. 8 giờ tối trừ 12 giờ là 8 giờ sáng. Lệch 12 giờ là nửa ngày đêm, nên tối thành sáng.', en: 'Yes. 8 in the evening minus 12 hours is 8 in the morning. A 12-hour gap is half a day: evening becomes morning.' } },
               { text: { vi: '8 giờ tối', en: '8 in the evening' }, feedback: { vi: 'Cùng giờ nghĩa là đồng hồ hai nơi không lệch. Đề cho biết đồng hồ bên bạn chậm 12 giờ.', en: 'The same time would mean the two clocks do not differ. The question says your friend\'s clock is 12 hours behind.' } },
-              { text: { vi: '12 giờ trưa', en: '12 noon' }, feedback: { vi: '12 giờ trưa chỉ cách 8 giờ tối 4 giờ, không phải 12 giờ. Con đếm lại số giờ lệch xem.', en: 'Noon is only 4 hours from 8 in the evening, not 12. Count the gap again.' } }
+              { text: { vi: '12 giờ trưa', en: '12 noon' }, feedback: { vi: 'Từ 12 giờ trưa đến 8 giờ tối chỉ có 8 giờ, không phải 12 giờ. Con đếm lại nhé.', en: 'From 12 noon to 8 pm is only 8 hours, not 12. Count again.' } }
             ],
             explain: { vi: 'Lệch 12 giờ là nửa ngày đêm, nên tối thành sáng. Muốn biết giờ bên bạn, con lấy giờ bên con trừ đi số giờ đồng hồ bạn chậm.', en: 'A 12-hour gap is half a day: evening becomes morning. To find your friend\'s time, subtract the hours their clock is behind.' } },
 

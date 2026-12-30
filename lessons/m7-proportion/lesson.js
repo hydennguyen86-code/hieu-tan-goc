@@ -513,8 +513,8 @@
             prompt: q('Hà viết: “1/2 = 3/6 nên (1 + 3)/(2 + 6) = 1/2 + 3/6 = 1.” Kết quả đúng của (1 + 3)/(2 + 6) là bao nhiêu?', 'Ha writes: “1/2 = 3/6, so (1 + 3)/(2 + 6) = 1/2 + 3/6 = 1.” What does (1 + 3)/(2 + 6) really equal?'),
             options: [
               { text: q('4/8 = 1/2', '4/8 = 1/2'), correct: true, feedback: q('Đúng. Theo dãy tỉ số bằng nhau, (1 + 3)/(2 + 6) bằng chính 1/2.', 'Right. By the equal ratios property, (1 + 3)/(2 + 6) equals 1/2 itself.') },
-              { text: q('2/2 = 1', '2/2 = 1'), feedback: q('Hà đã cộng hai phân số. Còn cộng tử với tử, mẫu với mẫu là việc khác, ra 4/8 = 1/2.', 'Ha added the two fractions. Adding tops and bottoms separately is different: 4/8 = 1/2.') },
-              { text: q('4/12 = 1/3', '4/12 = 1/3'), feedback: q('2 + 6 = 8, không phải 12. Mẫu là 8 nên được 4/8.', '2 + 6 is 8, not 12. The bottom is 8, giving 4/8.') }
+              { text: q('2/2 = 1', '2/2 = 1'), feedback: q('Hà đã cộng hai phân số. Còn cộng tử với tử, mẫu với mẫu là phép khác, con cộng riêng tử và mẫu nhé.', 'Ha added the two fractions. Adding numerators and denominators separately is different; calculate both sums again.') },
+              { text: q('4/12 = 1/3', '4/12 = 1/3'), feedback: q('2 + 6 không bằng 12. Con cộng lại mẫu số rồi rút gọn phân số vừa tìm được nhé.', '2 + 6 is not 12. Recalculate the denominator and simplify the resulting fraction.') }
             ],
             explain: q('(a + c)/(b + d) bằng a/b, không bằng a/b + c/d.', '(a + c)/(b + d) equals a/b, not a/b + c/d.') },
 
@@ -627,8 +627,8 @@
             figure: { svg: picPaint, alt: q('Sơ đồ thanh pha sơn: hàng trên 3 ô sơn xanh dương chưa biết số lít, hàng dưới 5 ô sơn vàng tổng 15 lít.', 'Paint mixing tape diagram: top row has 3 blue parts with unknown litres, bottom row has 5 yellow parts totalling 15 litres.') },
             options: [
               { text: q('9 lít, vì mỗi phần ứng với 3 lít sơn', '9 litres, because each part is 3 litres'), correct: true, feedback: q('5 phần sơn vàng ứng với 15 lít nên mỗi phần là 15 : 5 = 3 lít. Vậy 3 phần sơn xanh dương là 3 · 3 = 9 lít.', '5 parts of yellow make 15 litres, so 1 part is 15 ÷ 5 = 3 litres. Then 3 parts of blue give 3 × 3 = 9 litres.') },
-              { text: q('13 lít, vì 15 hơn 5 là 10 nên cộng vào 3', '13 litres, adding 10 to 3 since 15 − 5 = 10'), feedback: q('Tỉ lệ dùng phép nhân, không cộng chênh lệch. 15 gấp 3 lần 5 nên sơn xanh dương cũng gấp 3 lần 3, thành 9 lít.', 'Ratios scale by multiplying, not adding the difference. Since 15 is 3 times 5, blue paint is 3 times 3, which is 9 litres.') },
-              { text: q('25 lít, vì lấy 15 nhân 5 rồi chia 3', '25 litres, taking 15 times 5 then ÷ 3'), feedback: q('Con đặt ngược tỉ số! Tỉ lệ thức đúng là x/15 = 3/5, nên x = (15 · 3) : 5 = 9 lít, nhỏ hơn 15 lít vàng.', 'The ratio was flipped! The right proportion is x/15 = 3/5, giving x = (15 × 3) ÷ 5 = 9 litres, less than 15 litres of yellow.') }
+              { text: q('13 lít, vì 15 hơn 5 là 10 nên cộng vào 3', '13 litres, adding 10 to 3 since 15 − 5 = 10'), feedback: q('Tỉ lệ dùng phép nhân, không cộng chênh lệch. 15 gấp 3 lần 5 nên sơn xanh dương cũng gấp 3 lần.', 'Proportions use multiplication, not adding differences. 15 is 3 times 5, so multiply the blue paint by 3 as well.') },
+              { text: q('25 lít, vì lấy 15 nhân 5 rồi chia 3', '25 litres, taking 15 times 5 then ÷ 3'), feedback: q('Con đặt ngược tỉ số rồi! Hãy lập tỉ lệ thức x/15 = 3/5 rồi tìm x bằng tích chéo nhé.', 'You inverted the ratio! Set up x/15 = 3/5 and solve for x by cross-multiplying.') }
             ],
             explain: q('Trên sơ đồ thanh, 5 phần vàng = 15 lít → 1 phần = 3 lít → 3 phần xanh dương = 9 lít (kiểm tra: 9/15 = 3/5).', 'On the tape diagram, 5 yellow parts = 15 L → 1 part = 3 L → 3 blue parts = 9 L (check: 9/15 = 3/5).') }
         ],

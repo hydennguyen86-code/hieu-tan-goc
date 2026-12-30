@@ -398,7 +398,7 @@
               },
               {
                 text: q('2 cm.', '2 cm.'),
-                feedback: q('Gấp hai lần chia thành 4 phần bằng nhau (16 : 4 = 4 cm), chưa phải 8 phần.', 'Two folds make 4 equal parts (16 ÷ 4 = 4 cm), not 8 parts.'),
+                feedback: q('Gấp hai lần chia thành 4 phần bằng nhau, chưa phải 8 phần. Con tính 16 : 4 nhé.', 'Folding twice makes 4 equal parts, not 8. Work out 16 ÷ 4.'),
                 correct: false
               }
             ],

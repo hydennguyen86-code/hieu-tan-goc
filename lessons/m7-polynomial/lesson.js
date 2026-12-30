@@ -346,7 +346,7 @@
             options: [
               { text: q('6', '6'), correct: true, feedback: q('Đúng vậy. (−2)² − (−2) = 4 + 2 = 6.', 'Right. (−2)² − (−2) = 4 + 2 = 6.') },
               { text: q('−2', '−2'), feedback: q('Con quên ngoặc nên tính −2² = −4. Phải viết (−2)² = 4.', 'You left out the brackets and got −2² = −4. It must be (−2)² = 4.') },
-              { text: q('2', '2'), feedback: q('Trừ đi −2 là cộng 2, nên 4 − (−2) = 6, không phải 4 − 2.', 'Subtracting −2 means adding 2: 4 − (−2) = 6, not 4 − 2.') }
+              { text: q('2', '2'), feedback: q('Trừ đi −2 chính là cộng thêm 2, không phải lấy 4 − 2. Con tính lại phép cộng này nhé.', 'Subtracting −2 is the same as adding 2, not doing 4 − 2. Recalculate that sum.') }
             ],
             explain: q('Thay số âm vào biến thì luôn đặt số đó trong ngoặc, rồi mới tính luỹ thừa và dấu.', 'When you put in a negative number, always use brackets, then work out powers and signs.') } },
           { type: 'chain', title: q('Đơn thức một biến', 'Monomials in one variable'), items: [
@@ -560,7 +560,7 @@
             options: [
               { text: q('27 nghìn đồng', '27 thousand dong'), correct: true, feedback: q('Đúng. Thay t = 4 vào F(t) = 3t + 15 được F(4) = 3 · 4 + 15 = 12 + 15 = 27 nghìn đồng.', 'Right. Put t = 4 into F(t) = 3t + 15 to get F(4) = 3 · 4 + 15 = 12 + 15 = 27 thousand dong.') },
               { text: q('57 nghìn đồng', '57 thousand dong'), feedback: q('Con cộng 4 + 15 = 19 trước rồi mới nhân 3. Phải tính phép nhân 3 · 4 = 12 trước khi cộng 15.', 'You added 4 + 15 = 19 before multiplying by 3. Multiply 3 · 4 = 12 first, then add 15.') },
-              { text: q('22 nghìn đồng', '22 thousand dong'), feedback: q('Con cộng 3 + 4 + 15 = 22. Số 3 đứng sát t là phép nhân 3 · t, nên phải tính 3 · 4 + 15 = 27.', 'You added 3 + 4 + 15 = 22. Writing 3t means 3 times t, so compute 3 · 4 + 15 = 27.') }
+              { text: q('22 nghìn đồng', '22 thousand dong'), feedback: q('Con cộng 3 + 4 + 15 = 22 rồi. Số 3 đứng sát t là phép nhân 3 · t, con tính lại nhé.', 'You added 3 + 4 + 15 = 22. The 3 next to t means 3 · t, so recalculate.') }
             ],
             explain: q('Thay t = 4 vào đa thức F(t) = 3t + 15: F(4) = 3 · 4 + 15 = 27 (nghìn đồng).', 'Substitute t = 4 into F(t) = 3t + 15: F(4) = 3 · 4 + 15 = 27 (thousand dong).') },
           { id: 'm7-po-apply-print-shirts', type: 'mcq', kind: 'real-world',
@@ -569,7 +569,7 @@
             options: [
               { text: q('Phí cố định cho mỗi đơn', 'A fixed fee per order'), correct: true, feedback: q('Đúng. 30 là hệ số tự do, không đi với x, nên không đổi khi số áo thay đổi. Kể cả T(1) cũng có 30 nghìn này.', 'Right. 30 is the constant term, not multiplied by x, so it stays fixed no matter how many shirts are printed, even for T(1).') },
               { text: q('Giá tiền in cho từng chiếc áo', 'The printing cost of each shirt'), feedback: q('Giá mỗi áo là hệ số của x, tức 40 nghìn đồng. In thêm 1 áo thì tiền tăng 40, không phải 30.', 'The price per shirt is the coefficient of x, 40 thousand dong. Each extra shirt adds 40, not 30.') },
-              { text: q('Tổng số chiếc áo cả lớp đặt in', 'The total number of shirts ordered'), feedback: q('Số áo là biến x. Số 30 đứng riêng, không phụ thuộc x, nên nó là một khoản tiền cố định.', 'The number of shirts is the variable x. The 30 stands alone, independent of x, so it is a fixed fee.') }
+              { text: q('Tổng số chiếc áo cả lớp đặt in', 'The total number of shirts ordered'), feedback: q('Số áo là biến x. Số 30 đứng riêng, không phụ thuộc x, con xem nó ứng với khoản nào nhé.', 'The number of shirts is the variable x. 30 stands alone and does not depend on x; check what charge that represents.') }
             ],
             explain: q('Trong T(x) = 40x + 30, hạng tử 40x thay đổi theo số áo, còn hệ số tự do 30 là khoản trả một lần.', 'In T(x) = 40x + 30, the term 40x changes with the number of shirts, while the constant term 30 is a one-time fixed fee.') }
         ],

@@ -569,7 +569,7 @@
               { text: q('Từ lá, theo mạch rây xuống củ', 'From the leaves, down the phloem'), correct: true,
                 feedback: q('Chính xác. Lá quang hợp tạo chất hữu cơ, mạch rây chở xuống củ để dự trữ.', 'Exactly. The leaves make organic matter in photosynthesis, and the phloem carries it down to the tuber to be stored.') },
               { text: q('Từ lá, theo mạch gỗ xuống củ', 'From the leaves, down the xylem'),
-                feedback: q('Đúng là từ lá, nhưng mạch gỗ chỉ chở nước và chất khoáng đi lên. Đi xuống là mạch rây.', 'It does come from the leaves, but the xylem only carries water and minerals up. Going down is the phloem.') }
+                feedback: q('Đúng là từ lá, nhưng mạch gỗ chỉ chở nước và chất khoáng đi lên. Con xem lại mạch đi xuống nhé.', 'From the leaves is right, but xylem only carries water and minerals upwards. Check which vessels transport downwards.') }
             ],
             explain: q('Mạch gỗ chở nước và chất khoáng đi lên. Mạch rây chở chất hữu cơ từ lá tới nơi dùng hoặc dự trữ.', 'Xylem: water and minerals going up. Phloem: organic matter from the leaves to where it is used or stored.') } },
           { type: 'chain', title: q('Thoát hơi nước có ích gì?', 'What is transpiration good for?'), items: [
@@ -783,9 +783,9 @@
             prompt: q('Mẹ trồng rau cải, rau muống để ăn lá và thân. Nên bón nhiều loại phân nào nhất?', 'Mum grows mustard greens and water spinach to eat their leaves and stems. Which fertiliser should she use most?'),
             options: [
               { text: q('Phân kali, vì chứa nhiều potassium (K)', 'Potash fertiliser, rich in potassium (K)'),
-                feedback: q('Cây cũng cần potassium, nhưng rau ăn lá cần nhiều nhất là nitrogen để tạo protein và diệp lục.', 'Plants need potassium too, but leafy vegetables need nitrogen most, to make proteins and chlorophyll.') },
+                feedback: q('Cây cũng cần potassium, nhưng chất này không phải thành phần chính giúp rau ăn lá xanh tốt.', 'Plants need potassium too, but it is not the main nutrient that promotes leafy green growth.') },
               { text: q('Phân lân, vì chứa nhiều phosphorus (P)', 'Phosphate fertiliser, rich in phosphorus (P)'),
-                feedback: q('Cây cũng cần phosphorus, nhưng muốn lá xanh tốt thì cần nhiều nitrogen nhất.', 'Plants need phosphorus too, but for lush green leaves they need nitrogen most.') },
+                feedback: q('Cây cũng cần phosphorus, nhưng rau ăn lá cần nhiều nhất là nhóm phân giúp tạo diệp lục và thân lá.', 'Plants need phosphorus too, but leafy vegetables mainly need the fertiliser that builds chlorophyll and foliage.') },
               { text: q('Phân đạm, vì chứa nhiều nitrogen (N)', 'Nitrogen fertiliser, rich in nitrogen (N)'), correct: true,
                 feedback: q('Đúng. Nitrogen giúp cây tạo protein và diệp lục nên lá xanh, mau lớn. Thiếu nitrogen thì lá vàng.', 'Right. Nitrogen helps a plant make proteins and chlorophyll, so the leaves are green and grow fast. Without it, leaves turn yellow.') }
             ],

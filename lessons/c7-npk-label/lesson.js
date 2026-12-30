@@ -247,8 +247,8 @@
             prompt: { vi: 'Trên nhãn NPK 15-5-20 (giả sử), K là nguyên tố nào và tỉ số N : K₂O rút gọn là bao nhiêu?', en: 'On an NPK 15-5-20 label (assumed), which element is K, and what is the simplified ratio N : K₂O?' },
             options: [
               { text: { vi: 'Potassium và tỉ số 3 : 4', en: 'Potassium and ratio 3 : 4' }, correct: true, feedback: { vi: 'Chuẩn! K là Potassium (Kali), và 15 : 20 rút gọn cùng chia 5 được 3 : 4.', en: 'Spot on! K is Potassium, and 15 : 20 simplifies by 5 to 3 : 4.' } },
-              { text: { vi: 'Potassium và tỉ số 4 : 3', en: 'Potassium and ratio 4 : 3' }, feedback: { vi: 'Nguyên tố Potassium đúng, nhưng N là 15% đứng trước K₂O 20% nên phải là 3 : 4.', en: 'Potassium is right, but N (15%) comes before K₂O (20%), giving 3 : 4.' } },
-              { text: { vi: 'Phosphorus và tỉ số 3 : 4', en: 'Phosphorus and ratio 3 : 4' }, feedback: { vi: 'Tỉ số 3 : 4 đúng, nhưng Phosphorus kí hiệu là P; K là Potassium.', en: 'Ratio 3 : 4 is right, but Phosphorus is P; K is Potassium.' } },
+              { text: { vi: 'Potassium và tỉ số 4 : 3', en: 'Potassium and ratio 4 : 3' }, feedback: { vi: 'Nguyên tố Potassium đúng, nhưng N là 15% đứng trước K₂O 20%; con viết lại tỉ số đúng thứ tự.', en: 'Potassium is right, but N (15%) comes before K₂O (20%); write the ratio in the right order.' } },
+              { text: { vi: 'Phosphorus và tỉ số 3 : 4', en: 'Phosphorus and ratio 3 : 4' }, feedback: { vi: 'Tỉ số 3 : 4 đúng, nhưng Phosphorus là P; xem lại tên của K.', en: 'The 3 : 4 ratio is right, but Phosphorus is P; check the name for K.' } },
               { text: { vi: 'Phosphorus và tỉ số 4 : 3', en: 'Phosphorus and ratio 4 : 3' }, feedback: { vi: 'Phosphorus kí hiệu là P. Tỉ số N : K₂O phải viết số của N trước.', en: 'Phosphorus has the symbol P. In N : K₂O, the N number comes first.' } }
             ],
             explain: { vi: 'K là kí hiệu của Potassium (Kali); tỉ số N : K₂O = 15 : 20 = 3 : 4.', en: 'K is Potassium; the N : K₂O ratio is 15 : 20 = 3 : 4.' } },

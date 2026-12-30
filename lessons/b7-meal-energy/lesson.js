@@ -206,7 +206,7 @@
               { text: { vi: '54 kcal', en: '54 kcal' }, correct: true, feedback: { vi: 'Đúng! Hệ số của f là 9, nên tăng 6 g béo làm E tăng 9 × 6 = 54 kcal.', en: 'Right! Fat has coefficient 9, so +6 g adds 9 × 6 = 54 kcal.' } },
               { text: { vi: '24 kcal', en: '24 kcal' }, feedback: { vi: '24 kcal là mức tăng của 6 g đạm hoặc bột đường (hệ số 4), không phải chất béo.', en: '24 kcal is for +6 g protein or carbs (factor 4), not fat.' } },
               { text: { vi: '6 kcal', en: '6 kcal' }, feedback: { vi: '6 là số gam tăng thêm; phải nhân với 9 kcal/g.', en: '6 is in grams; multiply by 9 kcal/g.' } },
-              { text: { vi: '15 kcal', en: '15 kcal' }, feedback: { vi: 'Ta nhân 9 × 6 = 54, không cộng 9 + 6.', en: 'Multiply 9 × 6 = 54, do not add 9 + 6.' } }
+              { text: { vi: '15 kcal', en: '15 kcal' }, feedback: { vi: 'Ta phải nhân với hệ số chất béo, không cộng 9 + 6.', en: 'Multiply by the fat coefficient rather than adding 9 + 6.' } }
             ],
             explain: { vi: 'Vì 1 g chất béo cung cấp 9 kcal nên tăng 6 g béo làm năng lượng tăng 9 × 6 = 54 kcal.', en: 'Since fat provides 9 kcal/g, adding 6 g adds 9 × 6 = 54 kcal.' } } },
           { type: 'callout', kind: 'tip', text: {
@@ -257,9 +257,9 @@
             prompt: { vi: 'Nhìn hai khay cơm giả sử trên. Dù Khay 1 nặng 110 g > Khay 2 (105 g), khay nào cho năng lượng cao hơn?', en: 'Look at both assumed trays. Although Tray 1 weighs more (110 g vs 105 g), which gives more energy?' },
             options: [
               { text: { vi: 'Khay 2 (545 kcal > 490 kcal)', en: 'Tray 2 (545 kcal > 490 kcal)' }, correct: true, feedback: { vi: 'Chuẩn! Khay 1: 4(25)+4(75)+9(10) = 490 kcal. Khay 2: 4(15)+4(65)+9(25) = 545 kcal do nhiều chất béo hơn.', en: 'Right! Tray 1 = 490 kcal; Tray 2 = 545 kcal because fat carries 9 kcal/g.' } },
-              { text: { vi: 'Khay 1 (490 kcal > 445 kcal)', en: 'Tray 1 (490 kcal > 445 kcal)' }, feedback: { vi: 'Tính lại Khay 2: 4(15) + 4(65) + 9(25) = 60 + 260 + 225 = 545 kcal, lớn hơn 490.', en: 'Recheck Tray 2: 60 + 260 + 225 = 545 kcal, higher than 490.' } },
+              { text: { vi: 'Khay 1 (490 kcal > 445 kcal)', en: 'Tray 1 (490 kcal > 445 kcal)' }, feedback: { vi: 'Con tính lại Khay 2 với hệ số 9 cho 25 g chất béo rồi so với Khay 1 nhé.', en: 'Recalculate Tray 2 using the factor of 9 for 25 g of fat, then compare with Tray 1.' } },
               { text: { vi: 'Khay 1 vì tổng gam lớn hơn 5 g', en: 'Tray 1 because its mass is 5 g higher' }, feedback: { vi: 'Không so bằng tổng gam vì chất béo có hệ số 9 kcal/g, lớn hơn 4 kcal/g.', en: 'Total grams alone does not decide energy because fat is 9 kcal/g.' } },
-              { text: { vi: 'Hai khay cho năng lượng bằng nhau', en: 'Both trays give equal energy' }, feedback: { vi: 'Khay 1 là 490 kcal, còn Khay 2 là 545 kcal (chênh 55 kcal).', en: 'Tray 1 is 490 kcal while Tray 2 is 545 kcal (55 kcal apart).' } }
+              { text: { vi: 'Hai khay cho năng lượng bằng nhau', en: 'Both trays give equal energy' }, feedback: { vi: 'Con tính năng lượng từng khay theo 4p + 4c + 9f rồi so sánh lại nhé.', en: 'Calculate each tray\'s energy with 4p + 4c + 9f and compare them again.' } }
             ],
             explain: { vi: 'Khay 1: 4(25) + 4(75) + 9(10) = 490 kcal. Khay 2: 4(15) + 4(65) + 9(25) = 545 kcal. Khay 2 cao hơn.', en: 'Tray 1 = 490 kcal; Tray 2 = 545 kcal, so Tray 2 provides more energy.' } },
 

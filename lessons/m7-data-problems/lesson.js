@@ -187,7 +187,7 @@
               options: [
                 { text: q('Tổng chỉ 90%, chưa đủ 100%', 'The total is only 90%, short of 100%'), correct: true, feedback: q('Đúng: 30 + 25 + 20 + 15 = 90%, còn thiếu 10%.', 'Right: 30 + 25 + 20 + 15 = 90%, 10% is missing.') },
                 { text: q('Các phần trăm không bằng nhau', 'The four percentages are not equal'), feedback: q('Các nhóm sở thích có thể có tỉ lệ khác nhau, miễn tổng đúng 100%.', 'Hobby groups can have different shares, as long as they total 100%.') },
-                { text: q('Không có điểm nào vô lí', 'Nothing is wrong with this chart'), feedback: q('Cộng lại ta có 30 + 25 + 20 + 15 = 90%, chưa đủ 100% nên vô lí.', 'Adding gives 30 + 25 + 20 + 15 = 90%, short of 100%, so it is wrong.') }
+                { text: q('Không có điểm nào vô lí', 'Nothing is wrong with this chart'), feedback: q('Con hãy cộng cả bốn phần trăm lại rồi so với tổng chuẩn của một biểu đồ quạt tròn nhé.', 'Add all four percentages together and compare the sum with the full pie chart total.') }
               ],
               explain: q('Toàn bộ hình tròn ứng với 100%. Tổng thiếu (90%) hay thừa (110%) đều cho thấy số liệu bị tính hoặc ghi sai.', 'A full circle represents 100%. A total that is short (90%) or over (110%) means the data were worked out or written down wrongly.')
             }
@@ -252,7 +252,7 @@
               { text: q('Vì 40% của 40 bạn không phải số nguyên', 'Because 40% of 40 is not a whole number'), feedback: q('40% của 40 là 16 bạn, vẫn là số nguyên. Lỗi nằm ở tổng bốn phần trăm.', '40% of 40 is 16, a whole number. The error is the total percentage.') },
               { text: q('Tổng bốn tỉ lệ là 105%, vượt quá 100%', 'The four shares sum to 105%, over 100%'), correct: true, feedback: q('Đúng: 40 + 30 + 25 + 10 = 105%.', 'Right: 40 + 30 + 25 + 10 = 105%.') },
               { text: q('Vì biểu đồ quạt không được có mục "Khác"', 'An "Other" group is not allowed on pies'), feedback: q('Mục "Khác" dùng rất phổ biến để gom các môn ít người chọn.', 'An "Other" category is standard for smaller choices.') },
-              { text: q('Huy nói đúng, biểu đồ này không có lỗi', 'Huy is right; the chart has no error'), feedback: q('40 + 30 + 25 + 10 = 105%, không bằng 100% nên biểu đồ sai.', '40 + 30 + 25 + 10 = 105%, not 100%, so the chart is invalid.') }
+              { text: q('Huy nói đúng, biểu đồ này không có lỗi', 'Huy is right; the chart has no error'), feedback: q('Con cộng lại cả bốn phần trăm xem tổng có đúng bằng 100% của hình tròn không nhé.', 'Add all four percentages again to check whether they equal 100% of the circle.') }
             ],
             explain: q('Tổng tỉ lệ là 40% + 30% + 25% + 10% = 105% ≠ 100%, nên số liệu biểu đồ không hợp lí.', 'The slices sum to 40 + 30 + 25 + 10 = 105% ≠ 100%, making the chart invalid.')
           },
@@ -261,7 +261,7 @@
             prompt: q('Giá vé rạp X 90 nghìn, rạp Y 95 nghìn đồng; trục đứng bắt đầu từ 85 làm cột Y cao gấp đôi cột X. Nếu vẽ trục từ 0, hai cột thế nào?',
               'Cinema X charges 90 thousand dong and cinema Y 95 thousand; the vertical axis starts at 85, making bar Y twice as tall as bar X. If the axis is drawn from 0, what happens to the two bars?'),
             options: [
-              { text: q('Cột Y vẫn cao gấp đôi cột X', 'Bar Y is still twice as tall as bar X'), feedback: q('Khi gốc là 0, chiều cao tỉ lệ đúng với 90 và 95 nên hai cột gần bằng nhau.', 'From 0, the heights match 90 and 95, so the bars look nearly equal.') },
+              { text: q('Cột Y vẫn cao gấp đôi cột X', 'Bar Y is still twice as tall as bar X'), feedback: q('Khi gốc là 0, chiều cao cột tỉ lệ đúng với 90 và 95; 95 chỉ hơn 90 một chút thôi.', 'With the axis starting at 0, the bar heights match 90 and 95; 95 is only slightly above 90.') },
               { text: q('Cột X trở nên cao hơn cột Y', 'Bar X becomes taller than bar Y'), feedback: q('Giá vé không đổi (90 < 95) nên cột Y vẫn nhỉnh hơn cột X một chút.', 'The prices stay 90 < 95, so bar Y is still slightly taller.') },
               { text: q('Hai cột trông gần cao bằng nhau', 'The two bars look nearly the same height'), correct: true, feedback: q('Đúng: 95 chỉ hơn 90 có 5 nghìn đồng.', 'Right: 95 is only 5 thousand dong more than 90.') },
               { text: q('Giá vé của cả hai rạp bị giảm xuống', 'Ticket prices at both cinemas go down'), feedback: q('Giá vé vẫn là 90 và 95 nghìn đồng, chỉ cách vẽ trở nên trung thực hơn.', 'The prices stay 90 and 95 thousand dong; only the drawing becomes honest.') }
@@ -286,9 +286,9 @@
               'Class 7B has 40 students. A pie chart shows 25% take the bus, 50% bike, and the rest walk. How many students walk?'),
             figure: { svg: picBus(), alt: q('Biểu đồ quạt tròn vẽ đúng góc: Xe đạp 50% (180°), Xe buýt 25% (90°), Đi bộ ?% (90°).', 'Pie chart drawn to scale: Bike 50% (180°), Bus 25% (90°), Walk ?% (90°).') },
             options: [
-              { text: q('25 bạn', '25 students'), feedback: q('25% là một phần tư của 40 bạn, tức là 40 × 25% = 10 bạn, không phải 25 bạn.', '25% is one quarter of 40 students, which is 10, not 25.') },
+              { text: q('25 bạn', '25 students'), feedback: q('25% là một phần tư của 40 bạn, không phải 25 bạn. Con tính 40 × 25% nhé.', '25% is a quarter of 40 students, not 25 students. Calculate 40 × 25% instead.') },
               { text: q('10 bạn', '10 students'), correct: true, feedback: q('Đúng: 100% − 75% = 25%, và 40 × 25% = 10.', 'Right: 100% − 75% = 25%, and 25% of 40 is 10.') },
-              { text: q('20 bạn', '20 students'), feedback: q('20 bạn là 50% đi xe đạp. Phần đi bộ chỉ chiếm 100% − 75% = 25%, là 10 bạn.', '20 students is the 50% who bike. Walkers are 25%, which is 10 students.') },
+              { text: q('20 bạn', '20 students'), feedback: q('20 bạn là 50% đi xe đạp. Phần đi bộ chỉ chiếm 25% của 40 bạn, con tính lại nhé.', '20 students is the 50% who cycle. Walking is only 25% of 40 students, so recalculate.') },
               { text: q('15 bạn', '15 students'), feedback: q('Không lấy 40 trừ 25%. Phải tìm tỉ lệ đi bộ là 25% rồi nhân với 40.', 'Do not subtract 25 from 40. Find 25% of 40 to get 10.') }
             ],
             explain: q('Tỉ lệ bạn đi bộ là 100% − 25% − 50% = 25%. Số bạn đi bộ là 40 × 25% = 10 bạn.', 'Walkers make up 100% − 25% − 50% = 25%, so 40 × 0.25 = 10 students.')
@@ -358,7 +358,7 @@
               'Weekly juice sales: Orange 120, Guava 95, Watermelon 150, Apple 40. Which fruit should the shop stock most next week?'),
             options: [
               { text: q('Táo, vì tuần vừa qua bán được ít nhất', 'Apples, since it sold the fewest cups'), feedback: q('Táo chỉ bán 40 ly, ít khách mua nhất nên nhập nhiều dễ bị ế.', 'Apple sold only 40 cups, the lowest, so stocking most risks waste.') },
-              { text: q('Cam, vì loại quả này đứng đầu bảng', 'Oranges, since it is listed first here'), feedback: q('Cam bán 120 ly, vẫn ít hơn Dưa hấu (150 ly).', 'Orange sold 120 cups, fewer than Watermelon\'s 150.') },
+              { text: q('Cam, vì loại quả này đứng đầu bảng', 'Oranges, since it is listed first here'), feedback: q('Cam bán 120 ly, nhưng trong bảng vẫn còn loại nước ép bán được nhiều hơn nữa.', 'Orange sold 120 cups, but another juice in the table sold even more.') },
               { text: q('Dưa hấu, vì bán chạy nhất với 150 ly', 'Watermelon, since it sold best at 150'), correct: true, feedback: q('Đúng: 150 là số lớn nhất trong bảng.', 'Right: 150 is the biggest number in the table.') },
               { text: q('Nhập số lượng cả bốn loại bằng nhau', 'Stock all four fruits in equal amounts'), feedback: q('Sức mua khác nhau rõ rệt (150 so với 40), nên nhập theo số bán sẽ hợp lí hơn.', 'Demand varies sharply (150 vs 40), so stocking by sales data is smarter.') }
             ],

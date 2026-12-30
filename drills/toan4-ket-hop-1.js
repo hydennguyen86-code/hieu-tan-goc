@@ -337,7 +337,7 @@
           {"vi":"135 năm","en":"135 years"},
           [{"vi":"105 năm","en":"105 years","loi":{"vi":"Số này là tuổi của cây đề (số bé); đề bài hỏi số tuổi của cây đa lớn hơn 30 năm.","en":"This is the bodhi tree's age (smaller number); the question asks for the older banyan tree."}},
             {"vi":"270 năm","en":"270 years","loi":{"vi":"Số 270 năm là tổng cộng hiệu (hai lần tuổi cây đa) nhưng chưa chia cho 2.","en":"270 years is sum plus difference (twice the banyan's age) before dividing by 2."}},
-            {"vi":"35 năm","en":"35 years","loi":{"vi":"Cách đổi nhầm 2 thế kỉ thành 20 năm; hãy nhớ lại 1 thế kỉ gồm đúng bao nhiêu năm.","en":"This treats 2 centuries as 20 years; recall how many years make 1 century."}}],
+            {"vi":"35 năm","en":"35 years","loi":{"vi":"Số này ra từ (40 + 30) : 2, tức là con mới tính 40 năm mà quên 2 thế kỉ. Con đổi 2 thế kỉ ra năm rồi cộng vào tổng nhé.","en":"This comes from (40 + 30) ÷ 2: you only used the 40 years and left out the 2 centuries. Change them to years, then add them to the total."}}],
           {"vi":"Đổi 2 thế kỉ 40 năm = 240 năm. Tuổi cây đa là (240 + 30) : 2 = 135 năm (cây đề 105 năm).","en":"Convert 2 centuries 40 years = 240 years. The banyan is (240 + 30) : 2 = 135 years old (bodhi is 105)."}),
         q("m4-ct-span-tt6", "m4-century", 2,
           {"vi":"Ba công trình cổ có số tuổi lần lượt là 1 thế kỉ 20 năm, 1 thế kỉ và 1 thế kỉ 40 năm. Trung bình mỗi công trình có bao nhiêu năm tuổi?","en":"Three historic sites are 1 century 20 years, 1 century, and 1 century 40 years old. What is their average age in years?"},

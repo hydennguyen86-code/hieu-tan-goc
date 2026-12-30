@@ -281,7 +281,7 @@
             options: [
               opt(['An đúng, vì phải nhân trước trừ sau', 'An is right, multiply before subtract'], 'Đúng rồi. Nhân trước: 2 000 nhân 4 là 8 000, rồi lấy 12 000 trừ 8 000 còn 4 000.', 'Right. Multiply first: 2 000 times 4 is 8 000, then 12 000 minus 8 000 leaves 4 000.', true),
               opt(['Bình đúng, vì tính từ trái sang phải', 'Binh is right, work left to right'], 'Chưa đúng. Biểu thức có cả trừ và nhân, nên không trừ trước từ trái sang phải.', 'Not yet. The expression has both subtraction and multiplication, so do not subtract first.'),
-              opt(['Cả hai đều đúng', 'Both are right'], 'Chưa đúng. Một biểu thức chỉ có một giá trị. Phải nhân trước nên chỉ An đúng.', 'Not yet. An expression has only one value. Multiply first, so only An is right.')
+              opt(['Cả hai đều đúng', 'Both are right'], 'Chưa đúng. Một biểu thức chỉ có một giá trị. Con xem ai đã nhân trước nhé.', 'Not quite. An expression has only one value. Check who multiplied first.')
             ],
             explain: q('Có phép trừ và phép nhân thì làm nhân trước: 2 000 nhân 4 là 8 000, sau đó 12 000 trừ 8 000 còn 4 000.', 'With subtraction and multiplication, multiply first: 2 000 times 4 is 8 000, then 12 000 minus 8 000 leaves 4 000.') } },
           { type: 'chain', title: q('Có ngoặc: trong ngoặc trước', 'With brackets: inside first'), items: [

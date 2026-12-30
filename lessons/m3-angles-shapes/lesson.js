@@ -583,8 +583,8 @@ KL.registerLesson({
                 "en": "Two quadrilaterals with no equal sides at all."
               },
               "feedback": {
-                "vi": "Đếm số cạnh sau khi cắt chéo: mỗi mảnh chỉ có 3 cạnh nên là hình tam giác.",
-                "en": "Count the edges after cutting diagonally: each piece has 3 sides, so it is a triangle."
+                "vi": "Đếm số cạnh sau khi cắt chéo: mỗi mảnh chỉ có 3 cạnh, không phải 4 cạnh.",
+                "en": "Count the sides after cutting diagonally: each piece has 3 sides, not 4."
               },
               "correct": false
             }
@@ -790,8 +790,8 @@ KL.registerLesson({
                 "en": "25 cm."
               },
               "feedback": {
-                "vi": "5 × 5 = 25 là số đo diện tích (cm²), còn chu vi là tổng 4 cạnh (5 × 4 = 20 cm).",
-                "en": "5 × 5 = 25 is area (cm²), while perimeter is 4 sides (5 × 4 = 20 cm)."
+                "vi": "5 × 5 = 25 là diện tích (cm²); muốn tìm chu vi con tính tổng 4 cạnh nhé.",
+                "en": "5 × 5 = 25 is the area (cm²); for perimeter, find the total of all 4 sides."
               },
               "correct": false
             }

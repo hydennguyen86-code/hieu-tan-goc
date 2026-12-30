@@ -378,7 +378,7 @@
               },
               {
                 text: q('8 viên, vì 63 : 7 = 8.', '8 candies, because 63 ÷ 7 = 8.'),
-                feedback: q('Thử lại: 8 × 7 = 56, chưa đủ 63 viên. Đúng là 9 × 7 = 63.', 'Check: 8 × 7 = 56, short of 63. Correct is 9 × 7 = 63.'),
+                feedback: q('Thử lại: 8 × 7 = 56, chưa đủ 63 viên. Con nhẩm lại bảng nhân 7 nhé.', 'Check: 8 × 7 = 56, which is less than 63. Recheck the 7 times table.'),
                 correct: false
               },
               {
@@ -407,12 +407,12 @@
               },
               {
                 text: q('45 phút, vì 60 − 25 = 45.', '45 minutes, because 60 − 25 = 45.'),
-                feedback: q('Thử lại: 25 + 45 = 70 phút; khi trừ có nhớ 60 − 25 bằng 35 phút.', 'Check: 25 + 45 = 70; with regrouping, 60 − 25 = 35 minutes.'),
+                feedback: q('Thử lại: 25 + 45 = 70 phút; con đặt tính trừ có nhớ 60 − 25 lại nhé.', 'Check: 25 + 45 = 70 minutes; work out 60 − 25 with borrowing again.'),
                 correct: false
               },
               {
                 text: q('85 phút, vì 60 + 25 = 85.', '85 minutes, because 60 + 25 = 85.'),
-                feedback: q('Tìm số hạng chưa biết ta phải lấy tổng trừ số hạng đã biết: 60 − 25 = 35.', 'To find the missing addend, subtract: 60 − 25 = 35.'),
+                feedback: q('Tìm số hạng chưa biết ta lấy tổng trừ số hạng đã biết: tính 60 − 25 nhé.', 'To find a missing addend, subtract the known part from the total: work out 60 − 25.'),
                 correct: false
               }
             ],

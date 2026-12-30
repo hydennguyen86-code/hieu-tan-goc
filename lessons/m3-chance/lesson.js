@@ -198,7 +198,7 @@
             options: [
               opt('Bỏ hết 2 bi xanh ra', 'Take out both blues', 'Đúng rồi! Hộp chỉ còn bi đỏ, viên nào lấy ra cũng đỏ.', 'Right! Only reds are left, so every pick is red.', true),
               opt('Thêm 3 bi đỏ nữa', 'Add 3 more reds', 'Bi đỏ nhiều hơn nhưng vẫn còn bi xanh, nên vẫn chỉ là có thể.', 'More reds, but the blues are still there: only possible.'),
-              opt('Bỏ 1 bi xanh ra', 'Take out 1 blue', 'Còn 1 bi xanh thì vẫn có thể bốc trúng nó. Phải bỏ hết bi xanh.', 'With 1 blue left you may still pick it. Take out every blue.')
+              opt('Bỏ 1 bi xanh ra', 'Take out 1 blue', 'Còn 1 bi xanh thì vẫn có thể bốc trúng nó. Hộp không được còn bi xanh nào.', 'With 1 blue marble left, you could still pick it. No blue marbles may remain.')
             ],
             explain: q('Muốn chắc chắn thì trong hộp chỉ được có màu đó.', 'For certain, the box may hold only that colour.') } },
           { type: 'figure', svg: picMakeCertain, alt: q('Bên trái là hộp có 3 bi đỏ, 2 bi xanh. Mũi tên chỉ sang hộp bên phải, giờ chỉ còn 3 bi đỏ. Hai bi xanh đã được bỏ ra, nằm ngoài hộp.', 'Left, a box with 3 red and 2 blue. An arrow points to the box on the right, which now has only 3 red. The 2 blue marbles have been taken out and lie outside the box.'),
@@ -214,8 +214,8 @@
             prompt: q('Vòng quay có 4 phần, đều màu xanh. Quay một lần. Kim dừng ở màu xanh là thế nào?', 'All 4 parts of the spinner are blue. Spin once. Landing on blue is…'),
             options: [
               k3(CERT, 'Đúng rồi! Phần nào cũng xanh, kim dừng đâu cũng là màu xanh.', 'Right! Every part is blue, so wherever it stops is blue.', true),
-              k3(POSS, '“Có thể” là lúc được, lúc không. Ở đây lần nào cũng được màu xanh, nên là chắc chắn.', '“Possible” means sometimes. Here it is blue every time: certain.'),
-              k3(IMPO, 'Vòng quay toàn màu xanh thì kim chỉ dừng được ở màu xanh. Đó là chắc chắn.', 'An all-blue spinner can only stop on blue: certain.')
+              k3(POSS, '“Có thể” là lúc được, lúc không. Ở đây vòng quay toàn màu xanh, con chọn lại nhé.', '\'Possible\' means it happens only sometimes. Here the spinner is all blue, so try again.'),
+              k3(IMPO, 'Vòng quay toàn màu xanh thì lần nào kim cũng dừng ở màu xanh. Con chọn lại nhé.', 'The spinner is all blue, so the arrow lands on blue every time. Try again.')
             ],
             explain: q('Không có màu nào khác, nên kim dừng ở màu xanh là chắc chắn.', 'There is no other colour, so landing on blue is certain.') } },
           { type: 'callout', kind: 'model', text: q('**Chắc chắn** là lần nào cũng xảy ra. **Có thể** là lúc xảy ra, lúc không. **Không thể** là không bao giờ xảy ra.',
@@ -250,7 +250,7 @@
             prompt: q('Không nhìn, lấy 1 viên trong hộp. Lấy được bi xanh là thế nào?', 'Without looking, take 1 from the box. Getting blue is…'),
             options: [
               k3(POSS, 'Đúng rồi! Có 1 bi xanh nên có thể lấy được, nhưng cũng có thể ra bi đỏ.', 'Right! There is 1 blue, so you may get it, but you may get red.', true),
-              k3(IMPO, 'Bi xanh chỉ có 1 viên, ít hơn bi đỏ. Nhưng ít không phải là không có, nên vẫn có thể.', 'Only 1 blue, fewer than red. But few is not none: still possible.'),
+              k3(IMPO, 'Bi xanh chỉ có 1 viên, ít hơn bi đỏ. Nhưng ít không phải là không có đâu con.', 'There is only 1 blue marble, fewer than red. Fewer does not mean none.'),
               k3(CERT, 'Hộp còn 3 bi đỏ nên không chắc chắn ra bi xanh.', 'There are 3 reds too, so blue is not certain.')
             ],
             variants: [
@@ -314,7 +314,7 @@
             prompt: q('Úp bốn thẻ xuống, rút 1 thẻ. Rút được thẻ có số bé hơn 10 là thế nào?', 'The cards are turned over. Draw 1. Getting a number less than 10 is…'),
             options: [
               k3(CERT, 'Đúng rồi! Cả bốn số đều bé hơn 10, rút thẻ nào cũng được.', 'Right! All four numbers are less than 10, so any card fits.', true),
-              k3(POSS, 'Thẻ nào cũng bé hơn 10, nên lần nào cũng đúng. Đó là chắc chắn, không chỉ có thể.', 'Every card is less than 10, so it works every time: certain, not just possible.'),
+              k3(POSS, 'Thẻ nào cũng bé hơn 10, nên lần nào rút cũng đúng. Con chọn lại mức nhé.', 'Every card is less than 10, so every draw works. Pick the right level again.'),
               k3(IMPO, 'Con xem lại nhé, các số 2, 5, 8, 9 đều bé hơn 10.', 'Look again: 2, 5, 8 and 9 are all less than 10.')
             ],
             variants: [

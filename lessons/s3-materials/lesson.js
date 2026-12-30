@@ -318,7 +318,7 @@
         { type: 'check', question: question('c-handle', 'explain',
           q('Vì sao cán xoong thường làm bằng nhựa hoặc gỗ?', 'Why is a pot handle usually plastic or wood?'), [
             choice(q('Vì nhựa và gỗ dẫn nhiệt kém, đỡ nóng tay', 'Because plastic and wood block heat well'), q('Nhiệt đi qua chúng chậm, tay con chưa kịp nóng.', 'Heat moves through them slowly, so your hand stays cool.'), true),
-            choice(q('Vì nhựa và gỗ trong suốt, nhìn xuyên qua được', 'Because plastic and wood let all light through'), q('Cán xoong không cần trong suốt. Cái cần là không dẫn nhiệt.', 'A handle does not need to be clear; it needs to block heat.')),
+            choice(q('Vì nhựa và gỗ trong suốt, nhìn xuyên qua được', 'Because plastic and wood let all light through'), q('Cán xoong không cần trong suốt. Cái cần là dẫn nhiệt kém.', 'Pan handles do not need to be clear. They need to conduct heat poorly.')),
             choice(q('Vì nhựa và gỗ nặng tay hơn kim loại', 'Because plastic and wood feel heavier'), q('Ngược lại, chúng nhẹ hơn. Nhẹ không làm cán bớt nóng.', 'They are actually lighter, and lightness does not stop heat.'))
           ], q('Chọn vật liệu vì tính chất của nó hợp với việc đó.', 'A material is chosen because its properties fit the job.')) },
         { type: 'callout', kind: 'warning', text: q('Thử ở nhà: dùng nước ấm, không dùng nước sôi; nhờ người lớn canh bếp. Mảnh kính vỡ thì gọi người lớn, đừng nhặt bằng tay.',
@@ -406,14 +406,14 @@
           question('a-box', 'predict', q('Con đậy nắp một chai nhựa rỗng rồi thả vào xô nước. Chiếc chai sẽ thế nào?', 'You cap an empty plastic bottle and place it in a bucket of water. What happens?'), [
             choice(q('Chai chìm vì vỏ nhựa nặng hơn nước', 'It sinks as plastic is heavier than water'), q('Vỏ chai mỏng, bên trong toàn không khí, nên cả chai nhẹ hơn nước cùng cỡ.', 'The bottle wall is thin and the inside is all air, so the whole bottle is lighter than the same bulk of water.')),
             choice(q('Chai nổi vì bên trong chứa đầy khí', 'It floats as the bottle is full of air'), q('Chai rỗng nhẹ nên nổi; đổ đầy nước thì nó chìm dần.', 'An empty bottle floats; fill it with water and it sinks lower.'), true),
-            choice(q('Chai lơ lửng vì nhựa không dẫn nhiệt', 'It stays mid-water as it blocks heat'), q('Dẫn nhiệt không liên quan tới nổi hay chìm. Chai rỗng đậy kín đầy khí nên nổi.', 'Heat has nothing to do with floating. A sealed empty bottle full of air floats.'))
+            choice(q('Chai lơ lửng vì nhựa không dẫn nhiệt', 'It stays mid-water as it blocks heat'), q('Dẫn nhiệt không liên quan tới nổi hay chìm. Con nghĩ xem chai rỗng nhẹ hơn hay nặng hơn nước.', 'Heat conduction does not affect floating. Think whether the empty bottle is lighter than water.'))
           ], q('Đổi lượng khí bên trong thì kết quả thả nước đổi theo.', 'Change the air inside and the float test changes.')),
           /* Added 12/12/2026 (Tự soạn; TN&XH 3 (CT 2018) không có bài này, nội dung theo Khoa học 4 (Kết nối tri thức), Bài 13; words and pictures our own) */
           Object.assign(question('s3-mt-apply-wipe-table', 'real-world', q('Cốc nước bị đổ ra bàn học. Con nên chọn đồ vật làm bằng vật liệu nào để lau khô?',
             'Water spills on your study desk. Which material should you pick to wipe it dry?'), [
             choice(q('Khăn vải bông vì vải thấm nước tốt', 'Cotton cloth because it absorbs water'), q('Đúng! Vải bông mềm và thấm hút nước tốt nên lau nhanh khô mặt bàn.', 'Right! Cotton cloth is soft and absorbs water well, so it dries the desk quickly.'), true),
             choice(q('Túi ni-lông vì không thấm nước', 'Plastic bag because it blocks water'), q('Ni-lông không thấm nước nên chỉ đẩy vũng nước chạy quanh bàn chứ không hút khô được.', 'Plastic does not absorb water; it only pushes the puddle around instead of drying it.')),
-            choice(q('Tấm nhựa cứng vì rất bền và nhẹ', 'Hard plastic board as it is very sturdy'), q('Nhựa cứng không hút được nước. Muốn lau khô nước đổ cần vật liệu thấm nước như vải bông.', 'Hard plastic cannot soak up water. You need an absorbent material like cotton cloth to dry a spill.'))
+            choice(q('Tấm nhựa cứng vì rất bền và nhẹ', 'Hard plastic board as it is very sturdy'), q('Nhựa cứng không hút được nước. Con chọn vật liệu thấm hút nước tốt hơn nhé.', 'Hard plastic cannot absorb water. Choose a material that absorbs water well.'))
           ], q('Áo mưa cần vật liệu không thấm nước, còn khăn lau bàn lại cần vải bông thấm nước tốt.',
             'Raincoats need waterproof materials, while a wiping cloth needs cotton that absorbs water well.')),
             { figure: { svg: figSpill, alt: q('Chiếc cốc nghiêng làm đổ vũng nước trên mặt bàn học, phía trên có dấu hỏi chọn đồ lau khô.',

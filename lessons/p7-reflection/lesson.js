@@ -358,7 +358,7 @@
             prompt: { vi: 'Một tia sáng chiếu tới gương phẳng sao cho góc tạo bởi tia tới và tia phản xạ là 70°. Góc tới bằng bao nhiêu?', en: 'A light ray hits a plane mirror so the angle between the incident and reflected rays is 70°. What is the angle of incidence?' },
             options: [
               { text: { vi: '35°', en: '35°' }, correct: true, feedback: { vi: 'Góc giữa tia tới và tia phản xạ bằng tổng góc tới và góc phản xạ (hai góc bằng nhau), nên mỗi góc là 70° : 2 = 35°.', en: 'The angle between the two rays equals incidence plus reflection (which are equal), so each angle is 70° / 2 = 35°.' } },
-              { text: { vi: '70°', en: '70°' }, feedback: { vi: '70° là tổng cả góc tới lẫn góc phản xạ. Vì hai góc bằng nhau, góc tới chỉ bằng một nửa là 35°.', en: '70° is the sum of incidence and reflection together. Since both are equal, incidence is half of 70°, or 35°.' } },
+              { text: { vi: '70°', en: '70°' }, feedback: { vi: '70° là tổng cả góc tới lẫn góc phản xạ. Vì hai góc bằng nhau, con chia đôi 70° để tìm góc tới.', en: '70° is the sum of the angles of incidence and reflection. Since they are equal, halve 70° to find the angle of incidence.' } },
               { text: { vi: '55°', en: '55°' }, feedback: { vi: '55° là góc giữa tia tới và mặt gương (90° − 35°), không phải góc tới đo từ pháp tuyến.', en: '55° is the angle with the mirror surface (90° − 35°), not the angle of incidence from the normal.' } }
             ],
             explain: { vi: 'Góc tới bằng góc phản xạ nên góc giữa hai tia gấp đôi góc tới; suy ra góc tới là 70° : 2 = 35°.', en: 'Incidence equals reflection, so the angle between the two rays is twice incidence: 70° / 2 = 35°.' } } },

@@ -358,7 +358,7 @@
               { text: q('Quang năng, vì mầm nào cũng cần ánh sáng mới lớn', 'Light energy, because every plant sprout needs sunlight to grow'),
                 feedback: q('Trong tủ tối không có ánh sáng chiếu vào nên không có quang năng. Mầm khoai tây đang dùng năng lượng dự trữ sẵn trong củ.', 'There is no light inside a dark cupboard, so light energy is absent. The sprout relies on energy already stored inside the tuber.') },
               { text: q('Từ nước trong củ tạo ra năng lượng', 'From water in the tuber, because water creates energy'),
-                feedback: q('Nước giúp hoà tan và vận chuyển chất, không tự tạo năng lượng. Nguồn năng lượng cho mầm lớn là hoá năng tích trong chất hữu cơ của củ.', 'Water dissolves and transports substances but does not create energy. The sprout\'s energy comes from chemical energy in stored organic matter.') }
+                feedback: q('Nước giúp hoà tan và vận chuyển chất, không tự tạo năng lượng. Con xem chất dự trữ sẵn trong củ khoai tây là gì nhé.', 'Water dissolves and transports substances; it does not create energy. Think about what is stored inside the potato tuber.') }
             ],
             explain: q('Không có ánh sáng để quang hợp, mầm khoai tây lấy năng lượng từ hoá năng dự trữ trong các chất hữu cơ của củ.', 'Without light for photosynthesis, potato sprouts draw on chemical energy stored in the tuber\'s organic matter.') }
         ]
@@ -412,7 +412,7 @@
               { text: q('Không khí lạnh làm dạ dày co nhỏ lại nên không chứa được cơm', 'Cold air shrinks the stomach so it cannot hold food'),
                 feedback: q('Nhiệt độ ngoài trời không làm dạ dày co nhỏ lại. Cảm giác mau đói xuất hiện vì cơ thể đã dùng nhiều năng lượng hơn để giữ ấm.', 'Cold air does not shrink your stomach. You feel hungry sooner because your body spent extra energy producing heat.') },
               { text: q('Ngồi yên nên cơ thể không tốn năng lượng, chỉ thèm ăn', 'Sitting still uses no energy at all, so she only feels hungry'),
-                feedback: q('Dù ngồi yên không tạo nhiều cơ năng, cơ thể vẫn phải tiêu tốn hoá năng để tạo nhiệt năng giữ ấm, nên vẫn đói nhanh hơn khi trời lạnh.', 'Even when sitting still, the body spends chemical energy to make heat and stay warm, causing hunger sooner in cold weather.') }
+                feedback: q('Dù ngồi yên không tạo nhiều cơ năng, cơ thể vẫn tốn nhiều năng lượng hơn khi trời lạnh để giữ ấm.', 'Even while sitting still with little mechanical work, your body still uses more energy in cold weather to stay warm.') }
             ],
             explain: q('Nhiệt năng toả ra từ chuyển hoá năng lượng giúp giữ ấm cơ thể; trời càng lạnh, cơ thể càng tốn thêm hoá năng nên mau đói hơn.', 'Heat from energy conversion keeps the body warm; in colder weather, more chemical energy is spent, so hunger arrives sooner.') }
         ],

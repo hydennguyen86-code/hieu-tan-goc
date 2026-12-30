@@ -392,7 +392,7 @@
             figure: { svg: figLongQ, alt: q('Đặt tính 6x² − 7x + 5 chia 2x − 1, thương còn để dấu hỏi.', 'The layout of 6x² − 7x + 5 divided by 2x − 1, the quotient still a question mark.') },
             options: [
               { text: q('3x', '3x'), correct: true, feedback: q('Đúng. 6x² : 2x = 3x. Nhân lại: 3x · 2x = 6x² khử được hạng tử đầu.', 'Right. 6x² : 2x = 3x. Multiplying back, 3x · 2x = 6x² cancels the top term.') },
-              { text: q('3x³', '3x³'), feedback: q('Con cộng số mũ. Khi chia thì trừ: 2 − 1 = 1, nên là 3x.', 'You added exponents. Dividing subtracts: 2 − 1 = 1, so it is 3x.') },
+              { text: q('3x³', '3x³'), feedback: q('Con cộng số mũ rồi. Khi chia luỹ thừa cùng cơ số thì trừ số mũ: 2 − 1 = 1.', 'You added the exponents. When dividing powers with the same base, subtract the exponents: 2 − 1 = 1.') },
               { text: q('4x', '4x'), feedback: q('Con lấy 6 − 2. Hệ số phải chia: 6 : 2 = 3.', 'You did 6 − 2. Coefficients are divided: 6 : 2 = 3.') },
               { text: q('−7x', '−7x'), feedback: q('Luôn bắt đầu từ hạng tử bậc cao nhất, 6x², không lấy hạng tử giữa.', 'Always start from the highest term, 6x², not a middle one.') }
             ],
@@ -571,7 +571,7 @@
               { text: q('x + 2 viên, dư 3 viên', 'x + 2 each, 3 left'), correct: true, feedback: q('Đúng. (x + 1)(x + 2) + 3 = x² + 3x + 5. Với x = 4: 5 · 6 + 3 = 33.', 'Right. (x + 1)(x + 2) + 3 = x² + 3x + 5. At x = 4: 5 · 6 + 3 = 33.') },
               { text: q('x + 4 viên, dư 9 viên', 'x + 4 each, 9 left'), feedback: q('Con cộng thay vì trừ: 3x + x = 4x. Phải là 3x − x = 2x.', 'You added instead of subtracting: 3x + x = 4x. It should be 3x − x = 2x.') },
               { text: q('x + 3 viên, dư 5 viên', 'x + 3 each, 5 left'), feedback: q('Con chia từng hạng tử cho x như chia đơn thức. Chia cho x + 1 phải đặt tính. Với x = 4: 5 · 7 + 5 = 40, không phải 33.', 'You divided each term by x as if by a monomial. Dividing by x + 1 needs long division. At x = 4: 5 · 7 + 5 = 40, not 33.') },
-              { text: q('x + 2 viên, không dư', 'x + 2 each, none left'), feedback: q('Thử lại: (x + 1)(x + 2) = x² + 3x + 2, còn thiếu 3 viên. Đó là phần dư.', 'Check: (x + 1)(x + 2) = x² + 3x + 2, so 3 sweets are missing. That is the remainder.') }
+              { text: q('x + 2 viên, không dư', 'x + 2 each, none left'), feedback: q('Thử lại: (x + 1)(x + 2) = x² + 3x + 2, vẫn chưa đủ x² + 3x + 5 viên nên phép chia còn dư.', 'Checking gives (x + 1)(x + 2) = x² + 3x + 2, which is short of x² + 3x + 5, so there is a remainder.') }
             ],
             explain: q('x² + 3x + 5 = (x + 1)(x + 2) + 3. Dư 3 có bậc 0, nhỏ hơn bậc 1 của x + 1, nên dừng.', 'x² + 3x + 5 = (x + 1)(x + 2) + 3. The remainder 3 has degree 0, below the degree 1 of x + 1, so stop.') },
 
@@ -581,7 +581,7 @@
             options: [
               { text: q('x + 3 (m)', 'x + 3 (m)'), correct: true, feedback: q('Đúng. Đặt tính chia (x² + 8x + 15) : (x + 5) được thương x + 3, dư 0. Thử lại: (x + 5)(x + 3) = x² + 8x + 15.', 'Right. Dividing (x² + 8x + 15) by (x + 5) gives x + 3 with remainder 0. Check: (x + 5)(x + 3) = x² + 8x + 15.') },
               { text: q('x + 5 (m)', 'x + 5 (m)'), feedback: q('Thử lại: (x + 5)(x + 5) = x² + 10x + 25, không khớp x² + 8x + 15.', 'Check: (x + 5)(x + 5) = x² + 10x + 25, which does not match x² + 8x + 15.') },
-              { text: q('x + 10 (m)', 'x + 10 (m)'), feedback: q('Con lấy 15 − 5 = 10 thay vì chia 15 : 5 = 3. Thử lại (x + 5)(x + 10) = x² + 15x + 50.', 'You subtracted 15 − 5 = 10 instead of dividing 15 ÷ 5 = 3. Check: (x + 5)(x + 10) = x² + 15x + 50.') }
+              { text: q('x + 10 (m)', 'x + 10 (m)'), feedback: q('Con lấy 15 − 5 = 10 thay vì chia 15 cho 5. Thử lại (x + 5)(x + 10) = x² + 15x + 50, không khớp.', 'You subtracted 15 − 5 = 10 instead of dividing 15 by 5. Checking gives (x + 5)(x + 10) = x² + 15x + 50.') }
             ],
             explain: q('Chiều rộng = diện tích : chiều dài = (x² + 8x + 15) : (x + 5) = x + 3 (m).', 'Width = area ÷ length = (x² + 8x + 15) ÷ (x + 5) = x + 3 (m).') },
 
@@ -591,7 +591,7 @@
             options: [
               { text: q('Mỗi hàng x + 4 viên, thừa 2 viên', 'x + 4 tiles per row, 2 left over'), correct: true, feedback: q('Đúng. x² + 7x + 14 = (x + 3)(x + 4) + 2; bậc của dư 2 (bậc 0) nhỏ hơn bậc của x + 3 (bậc 1).', 'Right. x² + 7x + 14 = (x + 3)(x + 4) + 2; remainder 2 (degree 0) has smaller degree than x + 3 (degree 1).') },
               { text: q('Mỗi hàng x + 6 viên, không thừa', 'x + 6 tiles per row, none left'), feedback: q('Thử lại: (x + 3)(x + 6) = x² + 9x + 18, nhiều hơn x² + 7x + 14. Thêm 2 viên không đủ xếp thêm 2 viên cho mọi hàng.', 'Check: (x + 3)(x + 6) = x² + 9x + 18, too many. Two extra tiles cannot add 2 to every row.') },
-              { text: q('Mỗi hàng x + 4 viên, thừa 14 viên', 'x + 4 tiles per row, 14 left over'), feedback: q('Số 14 là hệ số tự do, không phải số viên thừa. (x + 3)(x + 4) đã dùng hết x² + 7x + 12, chỉ thừa 14 − 12 = 2 viên.', '14 is the constant term, not the leftover tiles. (x + 3)(x + 4) already uses x² + 7x + 12, leaving only 14 − 12 = 2 tiles.') }
+              { text: q('Mỗi hàng x + 4 viên, thừa 14 viên', 'x + 4 tiles per row, 14 left over'), feedback: q('14 là hệ số tự do, không phải số viên thừa. (x + 3)(x + 4) đã dùng hết x² + 7x + 12, con trừ đi để tìm phần dư.', '14 is the constant term, not the leftover tiles. (x + 3)(x + 4) uses x² + 7x + 12, so subtract to find the remainder.') }
             ],
             explain: q('(x² + 7x + 14) = (x + 3)(x + 4) + 2. Thương vẫn là x + 4, phần dư là 2 viên.', '(x² + 7x + 14) = (x + 3)(x + 4) + 2. The quotient is still x + 4, with a remainder of 2 tiles.') }
         ],

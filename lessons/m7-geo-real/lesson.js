@@ -221,9 +221,9 @@
           ] },
           { type: 'check', question: q('c-roof', 'compute', 'Mái nhà hình tam giác cân ABC tại đỉnh A có góc ở đỉnh ∠A = 100°. Mỗi góc ở đáy bằng bao nhiêu độ?',
             'An isosceles roof triangle ABC with apex A has ∠A = 100°. How large is each base angle?', [
-              o('80°', '80°', '80° là tổng cả hai góc ở đáy. Vì hai góc đáy bằng nhau nên mỗi góc là 80° : 2 = 40°.', '80° is the sum of both base angles. Since they are equal, each is 80° ÷ 2 = 40°.'),
+              o('80°', '80°', '80° là tổng cả hai góc ở đáy. Vì hai góc đáy bằng nhau nên con hãy chia đôi 80° nhé.', '80° is the sum of both base angles. Since they are equal, halve 80°.'),
               o('40°', '40°', 'Đúng. (180° − 100°) : 2 = 40°.', 'Right. (180° − 100°) ÷ 2 = 40°.', true),
-              o('50°', '50°', 'Ta lấy 180° trừ góc ở đỉnh trước rồi mới chia 2: (180° − 100°) : 2 = 40°.', 'Subtract the apex angle from 180° first, then divide by 2: (180° − 100°) ÷ 2 = 40°.')
+              o('50°', '50°', 'Con cần lấy 180° trừ góc ở đỉnh trước rồi mới chia đôi cho hai góc đáy nhé.', 'Subtract the apex angle from 180° first, then divide by 2 for the two base angles.')
             ], 'Tổng hai góc đáy là 180° − 100° = 80°. Vì ∠B = ∠C nên mỗi góc bằng 80° : 2 = 40°.', 'The base angles sum to 180° − 100° = 80°, so each equals 80° ÷ 2 = 40°.') },
           { type: 'chain', title: b('Ngắn nhất và khép kín', 'Shortest and closed'), items: [
             { svg: figPerp, alt: b('Đường thẳng d, điểm A ở trên. AH vuông góc d dài 12 m (xanh lá), đường xiên AM dài 15 m (cam).', 'Line d with A above. AH perpendicular to d is 12 m (green), oblique AM is 15 m (orange).'),
@@ -264,7 +264,7 @@
             'To measure river width AB, you build ΔABC and ΔEDC with ∠B = ∠D = 90°, BC = DC, and vertical angles ∠ACB = ∠ECD. Which congruence case applies?', [
               o('Cạnh – cạnh – cạnh (c–c–c)', 'Side – Side – Side (SSS)', 'Ta mới biết một cặp cạnh BC = DC và hai cặp góc bằng nhau, chưa đo được AB và AC.', 'We only know one pair of sides (BC = DC) and two pairs of angles, not all three sides.'),
               o('Góc – cạnh – góc (g–c–g)', 'Angle – Side – Angle (ASA)', 'Đúng. Cạnh BC = DC xen giữa hai cặp góc bằng nhau.', 'Right. BC = DC lies between two pairs of equal angles.', true),
-              o('Cạnh – góc – cạnh (c–g–c)', 'Side – Angle – Side (SAS)', 'Ta có hai cặp góc kề với cặp cạnh bằng nhau BC = DC, đó là trường hợp g–c–g.', 'Two pairs of angles include the equal sides BC = DC, which is ASA, not SAS.'),
+              o('Cạnh – góc – cạnh (c–g–c)', 'Side – Angle – Side (SAS)', 'Ta có hai cặp góc kề với cặp cạnh bằng nhau BC = DC, không phải một góc xen giữa hai cạnh.', 'We have two pairs of angles adjacent to the equal side BC = DC, not one angle between two sides.'),
               o('Cạnh huyền – cạnh góc vuông', 'Hypotenuse – Leg (HL)', 'Ta chưa đo được cạnh huyền AC qua sông, mà dùng góc nhọn tại C và cạnh góc vuông BC = DC.', 'We have not measured hypotenuse AC across the river; we use angle C and leg BC = DC.')
             ], 'Cạnh BC = DC nằm xen giữa hai cặp góc bằng nhau (∠B = ∠D và ∠ACB = ∠ECD), nên bằng nhau theo g–c–g.', 'Equal sides BC = DC lie between two pairs of equal angles (∠B = ∠D and ∠ACB = ∠ECD), giving ASA.',
             fig(figCase, 'Hai tam giác vuông ABC (vuông tại B) và EDC (vuông tại D) chung đỉnh C, BC = DC, hai góc đối đỉnh tại C được đánh dấu.', 'Right triangles ABC (right angle at B) and EDC (right angle at D) share vertex C, BC = DC, the vertical angles at C are marked.')),
@@ -285,10 +285,10 @@
             fig(figPerpN, 'Đường thẳng d, A ở trên, AH vuông góc d dài 12 m, đường xiên AM dài 15 m, điểm N nằm giữa H và M, nối AN nét đứt.', 'Line d, A above, AH perpendicular to d is 12 m, oblique AM is 15 m, N lies between H and M, AN dashed.')),
           q('p-apex', 'compute', 'Khung kèo mái nhà hình tam giác cân tại đỉnh A có góc ở đáy ∠B = 35°. Góc ở đỉnh ∠A bằng bao nhiêu độ?',
             'An isosceles roof truss with apex A has base angle ∠B = 35°. What is the apex angle ∠A?', [
-              o('145°', '145°', 'Tam giác cân có hai góc đáy cùng bằng 35°, nên em phải trừ cả hai: 180° − 70° = 110°.', 'There are two 35° base angles, so subtract both: 180° − 70° = 110°.'),
+              o('145°', '145°', 'Tam giác cân có hai góc đáy cùng bằng 35°, nên con phải trừ cả hai góc đáy khỏi 180°.', 'An isosceles triangle has two equal base angles of 35°, so subtract both from 180°.'),
               o('110°', '110°', 'Đúng. 180° − 35° − 35° = 110°.', 'Right. 180° − 35° − 35° = 110°.', true),
-              o('70°', '70°', '70° là tổng ∠B + ∠C. Góc ở đỉnh ∠A bằng 180° − 70° = 110°.', '70° is ∠B + ∠C. The apex angle is 180° − 70° = 110°.'),
-              o('35°', '35°', 'Chỉ có hai góc ở đáy bằng nhau (35°), còn góc ở đỉnh là 110°.', 'Only the two base angles equal 35°; the apex angle is 110°.')
+              o('70°', '70°', '70° mới là tổng ∠B + ∠C. Con lấy 180° trừ đi tổng hai góc đáy để tìm góc ở đỉnh ∠A.', '70° is only the sum ∠B + ∠C. Subtract that sum from 180° to find the apex angle ∠A.'),
+              o('35°', '35°', 'Chỉ có hai góc ở đáy bằng nhau (35°). Con tính góc ở đỉnh từ tổng ba góc 180° nhé.', 'Only the two base angles are 35°. Find the apex angle from the 180° triangle sum.')
             ], 'Vì tam giác cân tại A nên ∠C = ∠B = 35°. Vậy ∠A = 180° − 35° − 35° = 110°.', 'Since ∠C = ∠B = 35°, we get ∠A = 180° − 70° = 110°.',
             fig(figRoof35, 'Tam giác cân ABC đỉnh A, AB = AC, góc B ghi 35°, góc A ghi dấu hỏi.', 'Isosceles triangle ABC with apex A, AB = AC, angle B marked 35°, angle A marked with a question mark.')),
           q('p-wrong-stake', 'what-if', 'Nhìn hình đo sông AB (∠B = ∠D = 90°, ∠ACB = ∠ECD). Nếu cắm cọc sai làm DC = 20 m, BC = 18 m thì DE có bằng AB không?',
@@ -325,7 +325,7 @@
             fig(figPipe, 'Đường ống d nằm ngang, nhà M ở trên. MH vuông góc d dài 18 m; hai đường xiên nét đứt MP và MQ hai bên.', 'Water main d runs across, house M above. MH is perpendicular to d, 18 m; two dashed obliques MP and MQ on either side.')),
           q('a-awning', 'real-world', 'Mái hiên hình tam giác cân tại đỉnh A có góc ở đỉnh ∠A = 120°. Góc nghiêng giữa mỗi mái với thanh ngang BC bằng bao nhiêu độ?',
             'An isosceles awning truss with apex A has ∠A = 120°. What angle does each roof slope make with horizontal bar BC?', [
-              o('60°', '60°', '180° − 120° = 60° là tổng cả hai góc đáy. Mỗi góc đáy là 60° : 2 = 30°.', '180° − 120° = 60° is both base angles together. Each is 60° ÷ 2 = 30°.'),
+              o('60°', '60°', '180° − 120° = 60° là tổng cả hai góc đáy. Con chia đôi 60° để tìm mỗi góc đáy nhé.', '180° − 120° = 60° is the sum of both base angles. Halve 60° to find each base angle.'),
               o('30°', '30°', 'Đúng. (180° − 120°) : 2 = 30°.', 'Right. (180° − 120°) ÷ 2 = 30°.', true),
               o('45°', '45°', 'Nếu mỗi góc đáy là 45° thì tổng ba góc là 120° + 45° + 45° = 210°, sai.', '45° base angles would make the sum 120° + 45° + 45° = 210°, which is impossible.'),
               o('120°', '120°', 'Ba góc 120° cộng lại tới 360°, vượt xa 180°.', 'Three 120° angles sum to 360°, far above 180°.')
@@ -333,18 +333,18 @@
             fig(figRoof120, 'Tam giác cân ABC, AB = AC, góc A ghi 120°, góc B ghi dấu hỏi.', 'Isosceles triangle ABC, AB = AC, angle A marked 120°, angle B marked with a question mark.')),
           q('a-pond', 'real-world', 'Nhìn hình đo A, B qua hồ (OA = OC, OB = OD; A, O, C và B, O, D thẳng hàng). Biết CD = 42 m, tính AB.',
             'To measure distance AB across a pond, students pick O and set OA = OC and OB = OD (A, O, C collinear; B, O, D collinear). If CD = 42 m, what is AB?', [
-              o('21 m', '21 m', 'Hai tam giác ΔOAB và ΔOCD bằng nhau theo c–g–c nên AB = CD = 42 m, không chia đôi.', 'Triangles ΔOAB and ΔOCD are congruent (SAS), so AB = CD = 42 m, not half.'),
-              o('84 m', '84 m', 'Hai cạnh tương ứng của hai tam giác bằng nhau thì có độ dài bằng nhau, là 42 m.', 'Matching sides of congruent triangles are equal: 42 m.'),
+              o('21 m', '21 m', 'Hai tam giác ΔOAB và ΔOCD bằng nhau theo c–g–c nên hai cạnh tương ứng bằng nhau, không chia đôi.', 'Triangles OAB and OCD are congruent by SAS, so corresponding sides are equal, not halved.'),
+              o('84 m', '84 m', 'Hai cạnh tương ứng của hai tam giác bằng nhau thì có độ dài bằng nhau, không nhân đôi.', 'Corresponding sides of congruent triangles have equal lengths, not doubled.'),
               o('42 m', '42 m', 'Đúng. ΔOAB = ΔOCD nên AB = CD.', 'Right. ΔOAB ≅ ΔOCD, so AB = CD.', true),
-              o('Không tính được vì thiếu độ dài OA', 'Cannot tell without OA', 'Chỉ cần OA = OC và OB = OD là đủ suy ra ΔOAB = ΔOCD (c–g–c), nên AB = CD = 42 m.', 'Knowing OA = OC and OB = OD is enough for ΔOAB = ΔOCD (SAS), giving AB = CD = 42 m.')
+              o('Không tính được vì thiếu độ dài OA', 'Cannot tell without OA', 'Chỉ cần OA = OC, OB = OD và góc đối đỉnh là đủ suy ra ΔOAB = ΔOCD (c–g–c) để tìm AB rồi.', 'OA = OC, OB = OD and vertically opposite angles are enough for ΔOAB = ΔOCD (SAS) to find AB.')
             ], 'Vì OA = OC, ∠AOB = ∠COD (đối đỉnh), OB = OD nên ΔOAB = ΔOCD (c–g–c), suy ra AB = CD = 42 m.', 'By SAS (OA = OC, vertical angles at O, OB = OD), ΔOAB = ΔOCD, so AB = CD = 42 m.',
             fig(figPondQ, 'Hồ nước giữa A và B. AC và BD cắt nhau tại O, OA = OC, OB = OD. CD = 42 m, AB chưa biết.', 'A pond between A and B. AC and BD cross at O, OA = OC, OB = OD. CD = 42 m, AB unknown.')),
           /* Added 11/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 7 unit 7, CC BY 4.0; words and pictures our own) */
           q('m7-gr-apply-angle45', 'real-world', 'Đo AB từ bờ thẳng tới cọc A trên cồn cát (AB vuông góc bờ): từ B đi dọc bờ tới C sao cho ∠ACB = 45°, đo được BC = 24 m. Tính AB.',
             'To find AB from a straight bank to stake A on a sandbar (AB perpendicular to bank), walk from B to C until ∠ACB = 45°, then measure BC = 24 m. Find AB.', [
               o('24 m', '24 m', 'Đúng! Vì ∠B = 90° và ∠C = 45° nên ∠A = 45° = ∠C. Tam giác ABC cân tại B nên AB = BC = 24 m.', 'Right! With ∠B = 90° and ∠C = 45°, ∠A = 45° = ∠C. Triangle ABC is isosceles at B, so AB = BC = 24 m.', true),
-              o('12 m, vì 45° là nửa góc vuông', '12 m, because 45° is half of 90°', 'Góc chia đôi không làm cạnh chia đôi. Vì ∠A = ∠C = 45° nên tam giác ABC cân tại B, suy ra AB = BC = 24 m.', 'Halving an angle does not halve the side. Since ∠A = ∠C = 45°, triangle ABC is isosceles at B, so AB = BC = 24 m.'),
-              o('Không tính được nếu không ra cồn cát đo', 'Cannot be found without going to the sandbar', 'Nhờ tam giác ABC cân tại B (∠A = ∠C = 45°), ta đo gián tiếp trên bờ BC = 24 m là suy ra ngay AB = 24 m.', 'Because triangle ABC is isosceles at B (∠A = ∠C = 45°), measuring BC = 24 m on the bank gives AB = 24 m indirectly.')
+              o('12 m, vì 45° là nửa góc vuông', '12 m, because 45° is half of 90°', 'Góc chia đôi không làm cạnh chia đôi. Con tính góc A để xem ΔABC thuộc dạng tam giác đặc biệt nào nhé.', 'Halving the angle does not halve the side. Find angle A to see what special triangle ABC is.'),
+              o('Không tính được nếu không ra cồn cát đo', 'Cannot be found without going to the sandbar', 'Ta tính được ∠A = 45° = ∠C nên ΔABC cân tại B; biết BC trên bờ là suy ra ngay AB.', 'We find ∠A = 45° = ∠C so ΔABC is isosceles at B; knowing BC on shore gives AB straight away.')
             ], 'Trong tam giác ABC vuông tại B, ta có ∠A = 180° − 90° − 45° = 45° = ∠C. Vậy ΔABC cân tại B, suy ra AB = BC = 24 m.', 'In right triangle ABC at B, ∠A = 180° - 90° - 45° = 45° = ∠C. Thus ΔABC is isosceles at B, so AB = BC = 24 m.',
             fig(figSandbar, 'Tam giác vuông ABC tại B với B, C nằm trên bờ, A trên cồn cát, BC = 24 m, góc ACB bằng 45°, AB ghi dấu hỏi.', 'Right triangle ABC at B with B and C on the bank, A on a sandbar, BC = 24 m, angle ACB = 45°, and AB marked with a question mark.'))
         ]

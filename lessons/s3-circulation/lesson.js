@@ -145,9 +145,9 @@
         { type: 'callout', kind: 'myth', text: q('“Máu chỉ ở trong tim.” Máu còn đi trong mạch khắp cơ thể, rồi trở về tim.', '“Blood stays in the heart.” Blood also flows through vessels around the body and returns to the heart.') },
         { type: 'check', question: question('c-pump', 'explain',
           q('Bộ phận nào co bóp để đẩy máu đi?', 'Which part squeezes to pump blood?'), [
-            choice(q('Phổi', 'Lungs'), q('Máu qua phổi để lấy ô-xi. Tim bơm máu đi.', 'Blood gets oxygen at the lungs. The heart pumps it.')),
+            choice(q('Phổi', 'Lungs'), q('Phổi giúp máu lấy ô-xi, không bơm máu. Con chọn lại nhé.', 'The lungs help blood take in oxygen, not pump it. Try again.')),
             choice(q('Tim', 'Heart'), q('Tim co bóp, đẩy máu vào mạch.', 'The heart squeezes blood into the vessels.'), true),
-            choice(q('Mạch máu', 'Blood vessels'), q('Mạch là đường máu đi. Tim đẩy máu vào đường đó.', 'Vessels carry the blood. The heart pumps it into them.'))
+            choice(q('Mạch máu', 'Blood vessels'), q('Mạch máu chỉ là đường dẫn máu. Con tìm bộ phận co bóp nhé.', 'Blood vessels are only paths for blood. Find the organ that pumps.'))
           ], q('Tim bơm máu qua mạch máu.', 'The heart pumps blood through the blood vessels.')) },
         { type: 'chain', title: q('Máu đi đâu?', 'Where does blood go?'), items: [cycle, travel, compare] },
         { type: 'callout', kind: 'myth', text: q('“Ngồi yên thì tim ngừng đập.” Không đúng! Lúc nghỉ, tim vẫn đều đặn bơm máu nuôi cơ thể.', '“Sitting still makes the heart stop.” Not true! While you rest, your heart keeps pumping blood to feed your body.') },
@@ -182,7 +182,7 @@
         ], q('Cơ quan tuần hoàn làm việc cả lúc nghỉ.', 'The circulatory system keeps working at rest.')),
         question('p-lung', 'explain', q('Máu đi qua phổi để nhận khí gì?', 'Which gas does blood pick up in the lungs?'), [
           choice(q('Khí các-bô-níc', 'Carbon dioxide'), q('Máu đưa khí các-bô-níc đến phổi để con thở ra.', 'Blood brings carbon dioxide to the lungs for you to breathe out.')),
-          choice(q('Khí ni-tơ', 'Nitrogen'), q('Khí cơ thể cần lấy từ phổi để hoạt động là ô-xi.', 'Oxygen is the gas your body needs from the lungs.')),
+          choice(q('Khí ni-tơ', 'Nitrogen'), q('Cơ thể không lấy ni-tơ ở phổi. Con nhớ lại khí cần để thở nhé.', 'The body does not take nitrogen in the lungs. Recall which gas we need.')),
           choice(q('Khí ô-xi', 'Oxygen'), q('Ô-xi từ không khí trong phổi đi vào máu.', 'Oxygen in the air in your lungs enters the blood.'), true)
         ], q('Máu lấy ô-xi ở phổi, rồi qua tim đến các phần cơ thể.', 'Blood picks up oxygen at the lungs, then goes through the heart to the body.')),
         /* Added 11/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), Bài 20) */

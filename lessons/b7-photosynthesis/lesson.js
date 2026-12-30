@@ -557,9 +557,9 @@
               { text: q('Không xanh tím, vì thiếu diệp lục nên không tạo tinh bột', 'Does not turn blue-black, as lacking chlorophyll means no starch'), correct: true,
                 feedback: q('Quang hợp cần cả ánh sáng và diệp lục. Viền trắng không có diệp lục nên dù được phơi nắng cũng không tạo được tinh bột.', 'Photosynthesis needs both light and chlorophyll. The white edge lacks chlorophyll, so it makes no starch even in sunlight.') },
               { text: q('Xanh tím như phần xanh, vì viền trắng cũng được phơi nắng', 'Turns blue-black like the green centre, as it also gets sunlight'),
-                feedback: q('Có ánh sáng vẫn chưa đủ. Lá cần chất màu xanh diệp lục để hấp thụ ánh sáng; viền trắng thiếu diệp lục nên không tạo tinh bột.', 'Sunlight alone is not enough. Leaves need green chlorophyll to absorb light; the white edge lacks chlorophyll and makes no starch.') },
+                feedback: q('Có ánh sáng vẫn chưa đủ. Con xem phần viền trắng đang thiếu yếu tố nào có ở phần ruột xanh nhé.', 'Sunlight alone is not enough. Check what the white margin lacks compared with the green centre.') },
               { text: q('Không xanh tím, vì phần viền trắng không nhận được nước', 'Does not turn blue-black, because water cannot reach the white edge'),
-                feedback: q('Gân lá vẫn đưa nước tới khắp phiến lá kể cả phần viền. Viền trắng không tạo tinh bột là do không có diệp lục hấp thụ ánh sáng.', 'Leaf veins carry water across the whole blade including the edge. The white edge makes no starch because it lacks chlorophyll.') }
+                feedback: q('Gân lá vẫn đưa nước tới khắp phiến lá kể cả phần viền. Con xem phần viền trắng thiếu gì so với phần xanh nhé.', 'Leaf veins still carry water to the whole blade, including the margin. Check what the white part lacks compared with the green part.') }
             ],
             explain: q('Dự đoán trước khi xem kết quả: thiếu diệp lục, phần viền trắng không hấp thụ được ánh sáng nên không quang hợp tạo tinh bột.', 'Predict before checking: without chlorophyll, the white edge cannot absorb light, so it cannot photosynthesise or make starch.') } },
           { type: 'figure', svg: picVariegatedResult,

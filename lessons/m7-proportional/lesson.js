@@ -535,8 +535,8 @@
             prompt: { vi: 'y tỉ lệ thuận với x theo hệ số 4. Hỏi x tỉ lệ thuận với y theo hệ số nào?', en: 'y is directly proportional to x with constant 4. With which constant is x directly proportional to y?' },
             options: [
               { text: { vi: '1/4', en: '1/4' }, correct: true, feedback: { vi: 'y = 4x thì x = y/4 = (1/4) · y. Đổi vai thì hệ số thành số nghịch đảo.', en: 'y = 4x gives x = y/4 = (1/4) · y. Swapping the roles turns the constant into its reciprocal.' } },
-              { text: { vi: '4', en: '4' }, feedback: { vi: 'Hệ số 4 chỉ giữ nguyên khi đổi vai ở tỉ lệ nghịch. Ở tỉ lệ thuận, x = (1/4) · y.', en: 'The constant stays 4 under a swap only for inverse proportion. For direct, x = (1/4) · y.' } },
-              { text: { vi: '−4', en: '-4' }, feedback: { vi: 'Đổi vai không đổi dấu hệ số. Từ y = 4x chia hai vế cho 4 được x = (1/4) · y.', en: 'Swapping roles does not change the sign. Divide y = 4x by 4 to get x = (1/4) · y.' } }
+              { text: { vi: '4', en: '4' }, feedback: { vi: 'Hệ số 4 chỉ giữ nguyên khi đổi vai ở tỉ lệ nghịch. Ở tỉ lệ thuận, hệ số đổi thành số nghịch đảo.', en: 'The constant 4 only stays the same for inverse proportion. For direct proportion, take the reciprocal.' } },
+              { text: { vi: '−4', en: '-4' }, feedback: { vi: 'Đổi vai không đổi dấu hệ số. Từ y = 4x, con chia cả hai vế cho 4 để tìm hệ số mới nhé.', en: 'Swapping variables does not change the sign. Divide both sides of y = 4x by 4 to find the new constant.' } }
             ],
             explain: { vi: 'Thuận: y = ax thì x = (1/a)y. Nghịch: xy = a thì đổi vai hệ số vẫn là a.', en: 'Direct: y = ax gives x = (1/a)y. Inverse: xy = a, so swapping keeps the constant a.' } }
         ]

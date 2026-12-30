@@ -404,7 +404,7 @@
             options: [
               { text: q('5 000 × 6 = 30 000', '5,000 × 6 = 30,000'), correct: true, feedback: q('Đúng! 6 nhóm bằng nhau, mỗi nhóm 5 000, nên là phép nhân.', 'Yes! Six equal groups of 5,000, so we multiply.') },
               { text: q('5 000 + 6 = 5 006', '5,000 + 6 = 5,006'), feedback: q('6 là số tờ, không phải số tiền. Ta không cộng số tờ với số tiền.', '6 is the number of notes, not money. We do not add notes to money.') },
-              { text: q('5 000 × 6 = 3 000', '5,000 × 6 = 3,000'), feedback: q('Con chọn đúng phép nhân nhưng thiếu số 0. 5 × 6 = 30, nên 5 nghìn × 6 = 30 nghìn, tức là 30 000.', 'Right operation but a zero is missing: 5 × 6 = 30, so 5 thousand × 6 = 30 thousand, that is 30,000.') }
+              { text: q('5 000 × 6 = 3 000', '5,000 × 6 = 3,000'), feedback: q('Con chọn đúng phép nhân nhưng thiếu chữ số 0. Con viết lại 30 nghìn xem có mấy số 0.', 'The multiplication is right, but a zero is missing. Check how to write 30 thousand.') }
             ],
             explain: q('Nhiều tờ cùng loại là các nhóm bằng nhau, nên con dùng phép nhân như ở bài nhân chia.', 'Many notes of one kind are equal groups: use multiplication, as in the multiply-and-divide lesson.') }
         ]
@@ -451,7 +451,7 @@
             options: [
               { text: q('75 000 đồng', '75,000 dong'), correct: true, feedback: q('Đúng rồi. 2 tờ 10 000 là 20 000. Cộng dồn: 50 000 + 20 000 + 5 000 = 75 000 đồng.', 'Right. Two 10,000 notes make 20,000. Total: 50,000 + 20,000 + 5,000 = 75,000 dong.') },
               { text: q('65 000 đồng', '65,000 dong'), feedback: q('Chưa đúng. Con mới tính 1 tờ 10 000 thôi. Trong ví có tới 2 tờ 10 000 là 20 000.', 'Not yet. You counted only one 10,000 note. There are two 10,000 notes, making 20,000.') },
-              { text: q('80 000 đồng', '80,000 dong'), feedback: q('Chưa đúng. 50 000 + 20 000 = 70 000, thêm 5 000 nữa là 75 000, chưa tới 80 000.', 'Not yet. 50,000 + 20,000 = 70,000, plus 5,000 is 75,000, less than 80,000.') }
+              { text: q('80 000 đồng', '80,000 dong'), feedback: q('Chưa đúng. 50 000 + 20 000 = 70 000; con cộng thêm 5 000 nữa nhé.', 'Not quite. 50 000 + 20 000 = 70 000; add 5 000 more.') }
             ],
             explain: q('Đếm từ tờ to xuống tờ nhỏ: 50 000 → 60 000 → 70 000 → 75 000 đồng.', 'Count from the biggest note down: 50,000 → 60,000 → 70,000 → 75,000 dong.') },
 

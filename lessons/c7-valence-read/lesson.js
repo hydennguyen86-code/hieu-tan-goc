@@ -780,7 +780,7 @@
     options: opts([
       ['III', 'III', 'Đúng. Ba nguyên tử Cl góp 3 × 1 = 3 tay, nên một nguyên tử Al cân bằng 3 tay đó và có hoá trị III.', 'Right. Three Cl atoms contribute 3 × 1 = 3 hands, so one Al atom balances those 3 hands with valency III.'],
       ['II', 'II', 'II ứng với 2 Cl như trong MgCl₂. Khi tăng lên 3 Cl thì tổng tay là 3, không còn là 2.', 'II matches 2 Cl as in MgCl₂. With 3 Cl, the total is 3 hands rather than 2.'],
-      ['I', 'I', 'I là chỉ số ngầm định 1 của kim loại, không phải hoá trị. Vì nối với 3 Cl (3 tay), Al có hoá trị III.', 'I is the implied subscript 1 of the metal, not its valency. Paired with 3 Cl (3 hands), Al has valency III.']
+      ['I', 'I', 'I là chỉ số ngầm định 1 của kim loại, không phải hoá trị. Hãy đếm tổng số tay của 3 Cl mà Al nối.', 'I is the implied subscript 1 of the metal, not its valency. Count the total bonds of 3 Cl linked to Al.']
     ]),
     explain: { vi: 'Đổi chỉ số Cl từ 2 lên 3 làm tổng tay phía Cl tăng lên 3 × 1 = 3, nên một nguyên tử Al có hoá trị III.', en: 'Raising Cl\'s subscript from 2 to 3 increases the Cl side to 3 × 1 = 3 hands, so one Al atom has valency III.' } });
   /* the id keeps its old name; the compound is CaF₂ because MgCl₂ with Cl (I) is already shown before this question */
@@ -798,8 +798,8 @@
     figure: { svg: figK2O, alt: { vi: 'Sơ đồ K₂O trên bao phân kali gồm hai thẻ K đánh dấu hỏi cân bằng với một thẻ O hoá trị II có hai tay nối.', en: 'Diagram of K₂O for potash fertiliser showing two K cards marked ? balanced against one 2-hand O(II) card.' } },
     options: opts([
       ['I', 'I', 'Đúng. Một O góp 2 tay (1 × 2 = 2), chia đều cho 2 nguyên tử K nên mỗi K có 1 tay (hoá trị I).', 'Right. One O contributes 2 hands (1 × 2 = 2), shared evenly by 2 K atoms so each K has 1 hand (valency I).'],
-      ['II', 'II', 'II là hoá trị của O (hoặc chép nhầm chỉ số 2 của K). Hai K cùng cân 2 tay của O nên mỗi K chỉ hoá trị I.', 'II is O\'s valency (or copying K\'s subscript 2). Two K atoms share O\'s 2 hands, so each K has valency I.'],
-      ['IV', 'IV', 'Con đang nhân 2 × 2 = 4. Phải chia 2 tay của O cho 2 nguyên tử K: 2 : 2 = 1 (hoá trị I).', 'That multiplies 2 × 2 = 4. Instead divide O\'s 2 hands by 2 K atoms: 2 ÷ 2 = 1 (valency I).']
+      ['II', 'II', 'II là hoá trị của O (hoặc chỉ số 2 của K). Hãy chia đều 2 tay của O cho 2 nguyên tử K.', 'II is the valency of O (or the subscript 2 of K). Share the 2 bonds of O equally between 2 K atoms.'],
+      ['IV', 'IV', 'Con đang nhân 2 × 2 = 4. Hãy chia đều 2 tay của O cho 2 nguyên tử K để tìm hoá trị của K.', 'You multiplied 2 × 2 = 4. Divide the 2 bonds of O by 2 K atoms to find the valency of K.']
     ]),
     explain: { vi: 'Trong K₂O, 1 nguyên tử O hoá trị II góp 2 tay nối; chia đều cho 2 nguyên tử K nên mỗi K có hoá trị I (2 × 1 = 1 × 2).', en: 'In K₂O, one O atom of valency II contributes 2 hands; divided evenly between 2 K atoms, each K has valency I (2 × 1 = 1 × 2).' } });
   KL.registerLesson(lesson);

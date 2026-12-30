@@ -664,7 +664,7 @@
               { text: { vi: 'Cạnh BC', en: 'Side BC' }, correct: true, feedback: { vi: 'Góc tù lớn hơn 90°, hai góc kia cộng lại chưa tới 90°, nên ∠A lớn nhất. Cạnh đối diện ∠A là BC.', en: 'An obtuse angle is over 90° and the other two add to less than 90°, so ∠A is the largest. The side opposite ∠A is BC.' } },
               { text: { vi: 'Cạnh AB', en: 'Side AB' }, feedback: { vi: 'AB đối diện ∠C, mà ∠C nhỏ hơn ∠A. Vậy AB ngắn hơn BC.', en: 'AB faces ∠C, which is smaller than ∠A. So AB is shorter than BC.' } },
               { text: { vi: 'Cạnh AC', en: 'Side AC' }, feedback: { vi: 'AC đối diện ∠B, mà ∠B nhỏ hơn ∠A. Vậy AC ngắn hơn BC.', en: 'AC faces ∠B, which is smaller than ∠A. So AC is shorter than BC.' } },
-              { text: { vi: 'Chưa biết, phải đo', en: 'Cannot tell without measuring' }, feedback: { vi: 'Định lí 2 cho ta so sánh cạnh mà không cần đo: góc lớn nhất là ∠A nên cạnh đối diện BC lớn nhất.', en: 'Theorem 2 compares sides without measuring: ∠A is the largest angle, so its opposite side BC is the longest.' } }
+              { text: { vi: 'Chưa biết, phải đo', en: 'Cannot tell without measuring' }, feedback: { vi: 'Định lí 2 cho phép so sánh cạnh mà không cần đo: con hãy tìm góc lớn nhất rồi xem cạnh đối diện nó.', en: 'Theorem 2 lets you compare sides without measuring: find the largest angle and check the side opposite it.' } }
             ],
             explain: { vi: 'Trong tam giác tù, cạnh đối diện góc tù là cạnh lớn nhất. Trong tam giác vuông, đó là cạnh huyền.', en: 'In an obtuse triangle, the side opposite the obtuse angle is the longest. In a right triangle, it is the hypotenuse.' } },
 
@@ -735,7 +735,7 @@
               { text: { vi: 'Tại H trên xà, với AH ⊥ BC', en: 'At H on BC, with AH ⊥ BC' }, correct: true, feedback: { vi: 'AH là đường vuông góc từ A tới BC, ngắn hơn mọi đường xiên.', en: 'AH is the perpendicular from A to BC, shorter than every oblique segment.' } },
               { text: { vi: 'Tại B, ở đầu xà ngang', en: 'At B, the end of the beam' }, feedback: { vi: 'AB là một đường xiên nên dài hơn AH. Đặt ở đầu xà là cây chống dài nhất.', en: 'AB is oblique, so it is longer than AH. A foot at the end of the beam gives the longest prop.' } },
               { text: { vi: 'Tại M, điểm giữa H và C', en: 'At M, between H and C' }, feedback: { vi: 'M khác H nên AM là đường xiên, dài hơn AH.', en: 'M is not H, so AM is oblique and longer than AH.' } },
-              { text: { vi: 'Chỗ nào trên BC cũng dài như nhau', en: 'Anywhere on BC, all the same' }, feedback: { vi: 'Cây chống đổi độ dài khi chân dời đi: ngắn nhất tại H, dài nhất ở hai đầu B, C.', en: 'The prop changes length as its foot moves: shortest at H, longest at the ends B and C.' } }
+              { text: { vi: 'Chỗ nào trên BC cũng dài như nhau', en: 'Anywhere on BC, all the same' }, feedback: { vi: 'Cây chống đổi độ dài khi chân dời đi; hãy so đường vuông góc và đường xiên.', en: 'The prop changes length as its foot moves; compare the perpendicular segment with slant segments.' } }
             ],
             explain: { vi: 'Đoạn ngắn nhất từ A tới BC là đường vuông góc AH. Vì AB = AC nên H nằm chính giữa BC.', en: 'The shortest segment from A to BC is the perpendicular AH. Because AB = AC, H is the midpoint of BC.' } }
         ],

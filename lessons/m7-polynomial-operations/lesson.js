@@ -552,7 +552,7 @@
             options: [
               { text: q('Cùng bằng 14', 'Both give 14'), correct: true, feedback: q('Đúng: (5 + 2)(5 − 3) = 7 · 2 = 14 và 5² − 5 − 6 = 14. Đây là giá trị của đa thức ở bài trước.', 'Right: 7 · 2 = 14 and 25 − 5 − 6 = 14. These are polynomial values from the last lesson.') },
               { text: q('Bằng 14 và −6', 'Give 14 and −6'), feedback: q('−6 là giá trị của x² − 5x − 6 tại 5, tức kết quả sai. Vậy thay số đã bắt được lỗi.', '−6 is the value of x² − 5x − 6 at 5, a wrong product. Substituting caught the error.') },
-              { text: q('Bằng 7 và 2', 'Give 7 and 2'), feedback: q('7 và 2 là hai THỪA SỐ tại x = 5, chưa nhân. Tích của chúng mới là 14.', '7 and 2 are the two factors at x = 5, not yet multiplied. Their product is 14.') }
+              { text: q('Bằng 7 và 2', 'Give 7 and 2'), feedback: q('7 và 2 mới là hai thừa số tại x = 5, chưa nhân với nhau. Con nhân lại rồi so với vế phải nhé.', '7 and 2 are only the two factors at x = 5, not yet multiplied. Multiply them and compare with the right-hand side.') }
             ],
             explain: q('Giá trị của đa thức là công cụ kiểm tra: hai vế của một đẳng thức phải cho cùng một số.', 'A polynomial value is a checking tool: both sides of an identity must give the same number.') },
 

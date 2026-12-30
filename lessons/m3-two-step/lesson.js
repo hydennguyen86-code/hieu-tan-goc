@@ -318,7 +318,7 @@
             options: [
               {
                 text: q('Minh trừ sai: 16 − 5 phải bằng 12 kg.', 'Minh subtracted wrong: 16 − 5 is 12 kg.'),
-                feedback: q('16 − 5 = 11 là đúng; lỗi của Minh là dừng ở bước 1 mà chưa cộng hai thùng.', '16 − 5 = 11 is right; Minh stopped at Step 1 without adding both bins.'),
+                feedback: q('16 − 5 = 11 là đúng rồi. Con đọc lại đề xem Minh còn thiếu bước nào nữa nhé.', '16 − 5 = 11 is right. Reread the question to see which step Minh left out.'),
                 correct: false
               },
               {
@@ -399,7 +399,7 @@
               },
               {
                 text: q('52 cây.', '52 trees.'),
-                feedback: q('Con lấy 28 − 4 = 24 rồi cộng 28. “Giảm đi 4 lần” phải chia cho 4: 28 : 4 = 7.', 'You did 28 − 4 = 24, then added 28. “4 times fewer” means divide by 4: 28 ÷ 4 = 7.'),
+                feedback: q('Con lấy 28 − 4 = 24 rồi cộng 28. “Giảm đi 4 lần” phải chia cho 4 nhé.', 'You did 28 − 4 = 24 and added 28. “4 times fewer” means dividing by 4.'),
                 correct: false
               }
             ],
@@ -428,7 +428,7 @@
               },
               {
                 text: q('Thiếu, vì chỉ có 32 chai cho 38 bạn.', 'No, there are only 32 bottles for 38 students.'),
-                feedback: q('Con kiểm tra lại phép cộng: 16 + 8 = 24, rồi 16 + 24 = 40 chai.', 'Check your addition: 16 + 8 = 24, then 16 + 24 = 40 bottles.'),
+                feedback: q('Con kiểm tra lại phép cộng hai bước để tìm đúng tổng số chai của cả hai nhóm nhé.', 'Recheck your two-step addition to find the true total number of bottles for both groups.'),
                 correct: false
               }
             ],

@@ -446,7 +446,7 @@
             figure: { svg: picUnitSwap, alt: q('Thìa thuốc ho ghi đơn vị ml có mũi tên đổi sang can dầu ăn lớn ghi dấu hỏi đơn vị.', 'A spoon of medicine marked ml with an arrow switching to a big oil can marked with a question mark.') },
             options: [
               { text: q('lít', 'litre'), correct: true, feedback: q('Đúng rồi. Can dầu ăn chứa nhiều chất lỏng nên dùng lít cho gọn, vì 1 lít = 1 000 ml.', 'Right. A big oil can holds a lot of liquid, so litres keep the number short since 1 litre = 1 000 ml.') },
-              { text: q('kg', 'kilogram'), feedback: q('Chưa đúng. Ki-lô-gam dùng để đo khối lượng nặng nhẹ, còn lượng chất lỏng trong can đo bằng lít.', 'Not yet. Kilograms measure mass, while the amount of liquid in a can is measured in litres.') },
+              { text: q('kg', 'kilogram'), feedback: q('Chưa đúng. Ki-lô-gam dùng đo khối lượng nặng nhẹ, không đo lượng chất lỏng.', 'Not quite. Kilograms measure mass, not the amount of liquid.') },
               { text: q('mm', 'millimetre'), feedback: q('Chưa đúng. Mi-li-mét dùng để đo độ dài rất nhỏ, không dùng để đo lượng chất lỏng trong can.', 'Not yet. Millimetres measure tiny lengths, not the amount of liquid inside a can.') }
             ],
             explain: q('Đổi từ vật chứa rất ít sang vật chứa rất nhiều nước hay dầu, con đổi từ ml sang lít cho gọn.', 'Switching from a tiny amount of liquid to a large can means switching from ml to litres.') },

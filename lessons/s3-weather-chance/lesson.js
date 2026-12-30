@@ -225,7 +225,7 @@
               { text: { vi: 'Không thể', en: 'Impossible' }, correct: true, feedback: { vi: 'Chuẩn! Trong hộp không có thẻ Nắng nên không bao giờ rút được thẻ Nắng.', en: 'Spot on! There is no Sun card in the box, so you can never draw one.' } },
               { text: { vi: 'Có thể', en: 'Possible' }, feedback: { vi: '"Có thể" là có lúc xảy ra. Hộp không có thẻ Nắng nên rút lần nào cũng không ra Nắng.', en: '"Possible" means it sometimes happens. With no Sun card in the box, no draw can give Sun.' } },
               { text: { vi: 'Chắc chắn', en: 'Certain' }, feedback: { vi: 'Chắc chắn là lúc nào cũng xảy ra. Ở hộp này, rút được thẻ Mưa hoặc Mây mới là chắc chắn.', en: 'Certain means it always happens. In this box, drawing the Rain or Cloud card is what is certain.' } },
-              { text: { vi: 'Vừa có thể vừa chắc chắn', en: 'Both possible and certain' }, feedback: { vi: 'Mỗi sự kiện chỉ thuộc đúng một mức; rút được thẻ Nắng từ hộp này là không thể.', en: 'Each event fits one level; drawing the Sun card from this box is impossible.' } }
+              { text: { vi: 'Vừa có thể vừa chắc chắn', en: 'Both possible and certain' }, feedback: { vi: 'Mỗi sự kiện chỉ thuộc đúng một mức thôi. Con xem trong hộp có thẻ Nắng không nhé.', en: 'Each event fits only one level. Check whether the box has a Sun card.' } }
             ],
             explain: { vi: 'Hộp chỉ có thẻ Mưa và Mây: rút được thẻ Nắng là không thể, còn rút được thẻ Mưa hoặc Mây là chắc chắn.', en: 'The box holds only Rain and Cloud: drawing Sun is impossible, and drawing Rain or Cloud is certain.' } } }
         ]
@@ -265,7 +265,7 @@
               { text: { vi: 'Có thể, vì tháng có cả nắng và mưa', en: 'Possible, since both sun and rain occur' }, correct: true, feedback: { vi: 'Đúng! Tháng 9 có ngày nắng nhưng cũng có ngày mưa, ngày mây, nên ngày mai nắng là "có thể".', en: 'Right! September has sunny days but also rainy and cloudy days, so sun tomorrow is "possible".' } },
               { text: { vi: 'Không thể, vì ngày nắng ít nhất bảng', en: 'Impossible, since sun is the rarest' }, feedback: { vi: 'Ít nhất bảng vẫn là có xảy ra; ít khi không phải là "không thể".', en: 'The rarest still happens; rare is not "impossible".' } },
               { text: { vi: 'Chắc chắn, vì tháng nào cũng có nắng', en: 'Certain, since every month has sun' }, feedback: { vi: 'Tháng có nắng chưa đủ để ngày mai chắc chắn nắng; vẫn còn 14 ngày mưa và 10 ngày mây.', en: 'Some sun in the month does not make tomorrow sure to be sunny; there are still 14 rainy and 10 cloudy days.' } },
-              { text: { vi: 'Không xếp được vì chưa hết cả năm', en: 'Cannot sort without a whole year' }, feedback: { vi: 'Chỉ cần biết tháng có cả ngày nắng lẫn ngày không nắng là xếp được vào "có thể".', en: 'Seeing both sunny and non-sunny days in the month is enough to pick "possible".' } }
+              { text: { vi: 'Không xếp được vì chưa hết cả năm', en: 'Cannot sort without a whole year' }, feedback: { vi: 'Chỉ cần biết tháng có cả ngày nắng lẫn ngày không nắng là xếp được mức rồi.', en: 'Knowing the month has both sunny and non-sunny days is enough to classify it.' } }
             ],
             explain: { vi: 'Tháng 9 có cả ngày nắng lẫn ngày mưa, ngày mây, nên ngày mai nắng là "có thể".', en: 'September has sunny days as well as rainy and cloudy days, so sun tomorrow is "possible".' } },
 

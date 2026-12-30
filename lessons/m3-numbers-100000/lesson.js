@@ -256,7 +256,7 @@
             prompt: q('Con có 10 thẻ 10 000. Gộp lại là số nào?', 'You have ten 10 000 cards. What number do they make together?'),
             options: [
               opt('100 000', 'Đúng rồi. 10 chục nghìn là một trăm nghìn, như 10 nghìn là 1 chục nghìn.', 'Yes. 10 ten thousands make one hundred thousand, just like 10 thousands make 1 ten thousand.', true),
-              opt('90 000', 'Con đếm thiếu một thẻ. Mười thẻ 10 000 là 100 000, nhiều hơn 9 thẻ.', 'You counted one card short. Ten cards of 10 000 make 100 000, one more than 9 cards.'),
+              opt('90 000', 'Con đếm thiếu một thẻ rồi. 90 000 chỉ là 9 thẻ 10 000, con thêm 1 thẻ nữa nhé.', 'You missed one card. 90 000 is only 9 cards of 10 000, so add one more card.'),
               opt('10 000', '10 000 chỉ là một thẻ thôi. Mười thẻ như vậy gộp lại lớn gấp 10 lần.', '10 000 is just one card. Ten of them make ten times as much.')
             ],
             explain: q('Mười thẻ của một hàng đổi được một thẻ của hàng liền trên.', 'Ten cards of one place trade for one card of the next place up.') } },
@@ -315,7 +315,7 @@
             prompt: q('Dấu nào điền vào chỗ chấm: 52 618 … 52 681?', 'Which sign goes in the gap: 52 618 … 52 681?'),
             options: [
               opt('<', 'Đúng. Hàng chục nghìn, nghìn, trăm bằng nhau. Hàng chục 1 < 8.', 'Right. Ten thousands, thousands and hundreds match. In the tens, 1 < 8.', true),
-              opt('>', 'Con so hàng đơn vị trước (8 > 1). Phải so từ bên trái, tới hàng chục thì 1 < 8.', 'You compared the ones first (8 > 1). Compare from the left: in the tens, 1 < 8.'),
+              opt('>', 'Con đang so hàng đơn vị trước. Hãy so từ bên trái và xem lại chữ số hàng chục nhé.', 'You compared the ones first. Compare from the left and check the tens digits again.'),
               opt('=', 'Hai số có cùng các chữ số nhưng xếp khác hàng, nên không bằng nhau.', 'Same digits in different places do not make equal numbers.')
             ],
             explain: q('So từ trái sang phải. Hàng đầu tiên khác nhau quyết định số nào lớn hơn.', 'Compare from left to right. The first place that differs decides.') } },
@@ -476,7 +476,7 @@
             prompt: q('Ở bài trước, số lớn nhất có bốn chữ số là 9 999. Số bé nhất có năm chữ số là số nào?', 'Last lesson, the biggest four-digit number was 9 999. What is the smallest five-digit number?'),
             options: [
               opt('10 000', 'Đúng. 9 999 thêm 1 là 10 000, số đầu tiên có năm chữ số.', 'Right. 9 999 plus 1 is 10 000, the first five-digit number.', true),
-              opt('10 001', '10 000 đã có năm chữ số và bé hơn 10 001.', '10 000 already has five digits and is smaller than 10 001.'),
+              opt('10 001', 'Vẫn còn số có năm chữ số bé hơn 10 001. Con thử đếm lùi 1 đơn vị xem nhé.', 'There is still a smaller five-digit number than 10 001. Try counting back by 1.'),
               opt('99 999', '99 999 là số lớn nhất có năm chữ số, không phải bé nhất.', '99 999 is the biggest five-digit number, not the smallest.')
             ],
             variants: [

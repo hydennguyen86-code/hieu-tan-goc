@@ -804,7 +804,7 @@
               { text: q('Trồng dày để cây che nhau, đỡ phải tưới', 'Planting close saves watering by shading'),
                 feedback: q('Mục đích chính không phải đỡ tưới, mà là điều khiển cây cao lên trước, to ra sau.', 'The main aim is not saving water but making the trees grow tall first and wide later.') },
               { text: q('Mọc dày để thân to ra, tỉa thưa để cây cao thêm lên', 'Crowding widens trunks; thinning makes them taller'),
-                feedback: q('Ngược rồi. Thiếu sáng khi mọc dày làm cây vươn cao, còn khi tỉa thưa thì thân mới to ra.', 'That is the wrong way round. Shade from crowding makes trees stretch up; thinning lets the trunks widen.') }
+                feedback: q('Ngược rồi. Khi cây mọc dày bị thiếu sáng thì thân vươn lên để đón ánh sáng, còn khi thưa thì khác.', 'That is backwards. Crowded trees lack light so they stretch upward to reach it, whereas thinning does the opposite.') }
             ],
             explain: q('Con người điều khiển ánh sáng, khoảng cách để cây sinh trưởng theo ý muốn.', 'People control light and spacing to steer how trees grow.') },
 

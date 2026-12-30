@@ -255,7 +255,7 @@
             prompt: { vi: 'Nhìn ống đo mưa nối bài Đo lường (giả sử). Mực nước đang ở vạch bao nhiêu mm và bằng mấy cm?', en: 'Look at the rain gauge (assumed). What is the water level in mm, and how many cm is that?' },
             options: [
               { text: { vi: '20 mm và bằng 2 cm', en: '20 mm, which equals 2 cm' }, correct: true, feedback: { vi: 'Chuẩn! Mực nước ngang vạch 20 mm, và vì 10 mm = 1 cm nên 20 mm = 2 cm.', en: 'Spot on! The water hits 20 mm, and since 10 mm = 1 cm, 20 mm = 2 cm.' } },
-              { text: { vi: '20 mm và bằng 20 cm', en: '20 mm, which equals 20 cm' }, feedback: { vi: 'Đọc 20 mm đúng, nhưng 10 mm mới bằng 1 cm nên 20 mm chỉ là 2 cm.', en: '20 mm is right, but 10 mm = 1 cm so 20 mm is only 2 cm.' } },
+              { text: { vi: '20 mm và bằng 20 cm', en: '20 mm, which equals 20 cm' }, feedback: { vi: 'Đọc 20 mm đúng rồi, nhưng 10 mm mới bằng 1 cm. Con đổi lại sang cm nhé.', en: 'Reading 20 mm is right, but 10 mm equals 1 cm. Convert to cm again.' } },
               { text: { vi: '10 mm và bằng 1 cm', en: '10 mm, which equals 1 cm' }, feedback: { vi: 'Con dóng ngang từ mặt nước sang thước xem trúng vạch nào.', en: 'Trace straight across from the water to the scale and see which tick it meets.' } },
               { text: { vi: '30 mm và bằng 3 cm', en: '30 mm, which equals 3 cm' }, feedback: { vi: 'Vạch 30 mm nằm cao hơn mặt nước.', en: 'The 30 mm tick is above the water.' } }
             ],
@@ -300,7 +300,7 @@
               { text: { vi: '8 mm', en: '8 mm' }, correct: true, feedback: { vi: 'Đúng! Nước cũ 12 mm vẫn còn trong ống, nên mưa riêng Thứ Ba là 20 − 12 = 8 mm.', en: 'Right! Monday’s 12 mm stayed inside, so Tuesday’s rain is 20 − 12 = 8 mm.' } },
               { text: { vi: '20 mm', en: '20 mm' }, feedback: { vi: '20 mm là tổng cả hai ngày gộp lại vì sáng Thứ Hai chưa đổ ống.', en: '20 mm is both days combined because Monday’s water was not emptied.' } },
               { text: { vi: '32 mm', en: '32 mm' }, feedback: { vi: '12 + 20 = 32 là cộng trùng lượng mưa Thứ Hai thêm một lần nữa.', en: '12 + 20 = 32 double-counts Monday’s rain.' } },
-              { text: { vi: '12 mm', en: '12 mm' }, feedback: { vi: '12 mm là mưa của Thứ Hai; mực nước tăng từ 12 lên 20 là thêm 8 mm.', en: '12 mm was Monday’s rain; rising from 12 to 20 adds 8 mm.' } }
+              { text: { vi: '12 mm', en: '12 mm' }, feedback: { vi: '12 mm là mưa của Thứ Hai; con tìm xem mực nước tăng thêm bao nhiêu nhé.', en: '12 mm was Monday\'s rain; work out how much higher the water rose.' } }
             ],
             explain: { vi: 'Phải trừ phần nước cũ còn sót lại: 20 − 12 = 8 mm.', en: 'Subtract the leftover water from Monday: 20 − 12 = 8 mm.' } }
         ]

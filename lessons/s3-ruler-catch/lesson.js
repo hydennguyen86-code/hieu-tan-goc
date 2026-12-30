@@ -250,7 +250,7 @@
               { text: { vi: '113 mm và bộ não gửi lệnh xuống tay', en: '113 mm and the brain orders the hand' }, correct: true, feedback: { vi: 'Chuẩn! 11 cm 3 mm = 113 mm, và bộ não xử lý tin từ mắt để ra lệnh cho tay.', en: 'Spot on! 11 cm 3 mm = 113 mm, and the brain orders the hand.' } },
               { text: { vi: '14 mm và tay tự bóp không cần não', en: '14 mm and hand pinches without brain' }, feedback: { vi: '11 + 3 = 14 là quên đổi cm sang mm, và bộ não luôn cần ra lệnh khi bắt thước.', en: '11 + 3 = 14 skips cm-to-mm conversion, and the brain is needed.' } },
               { text: { vi: '110 mm và đôi mắt trực tiếp bóp thước', en: '110 mm and the eyes pinch the ruler' }, feedback: { vi: '110 mm thiếu 3 mm lẻ, và mắt chỉ nhìn thấy chứ không bóp tay.', en: '110 mm misses 3 mm, and eyes only see.' } },
-              { text: { vi: '131 mm và tim gửi lệnh xuống ngón tay', en: '131 mm and the heart orders fingers' }, feedback: { vi: '11 cm 3 mm là 113 mm (không phải 131 mm), và bộ não mới điều khiển phản ứng.', en: '11 cm 3 mm is 113 mm, and the brain controls reactions.' } }
+              { text: { vi: '131 mm và tim gửi lệnh xuống ngón tay', en: '131 mm and the heart orders fingers' }, feedback: { vi: 'Con viết ngược chữ số hàng chục và hàng đơn vị, và tim không điều khiển phản ứng.', en: 'You swapped the tens and units digits, and the heart does not control reactions.' } }
             ],
             explain: { vi: '11 cm 3 mm = 113 mm; bộ não nhận tin từ mắt và phát lệnh xuống cơ tay.', en: '11 cm 3 mm = 113 mm; the brain receives eye signals and orders the hand.' } },
 

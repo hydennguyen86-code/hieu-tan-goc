@@ -199,8 +199,8 @@
             prompt: { vi: 'Bốn bạn đo khoảng cách mắt–vở (giả sử). Cô muốn nhắc bạn có mắt gần vở nhất. Đó là bạn nào?', en: 'Four friends measure eye-to-book distance (assumed). The teacher will remind the one whose eyes are closest to the book. Who is it?' },
             options: [
               { text: { vi: 'An: 14 cm', en: 'An: 14 cm' }, correct: true, feedback: { vi: 'Đúng! 14 cm nhỏ nhất nên mắt An gần vở nhất.', en: 'Right! 14 cm is smallest, so An\u2019s eyes are closest.' } },
-              { text: { vi: 'Bình: 19 cm', en: 'Binh: 19 cm' }, feedback: { vi: '19 cm lớn hơn 14 cm, nên mắt Bình xa vở hơn mắt An.', en: '19 cm is more than 14 cm, so Binh\u2019s eyes are farther than An\u2019s.' } },
-              { text: { vi: 'Chi: 26 cm', en: 'Chi: 26 cm' }, feedback: { vi: '26 cm lớn hơn 14 cm; số càng lớn thì mắt càng xa vở.', en: '26 cm is more than 14 cm; a bigger number means farther from the book.' } },
+              { text: { vi: 'Bình: 19 cm', en: 'Binh: 19 cm' }, feedback: { vi: '19 cm chưa phải số đo nhỏ nhất. Con so lại cả bốn bạn nhé.', en: '19 cm is not the smallest distance. Compare all four pupils again.' } },
+              { text: { vi: 'Chi: 26 cm', en: 'Chi: 26 cm' }, feedback: { vi: '26 cm chưa phải số nhỏ nhất; số càng lớn thì mắt càng xa vở.', en: '26 cm is not the smallest number; a larger number means further from the book.' } },
               { text: { vi: 'Dũng: 29 cm', en: 'Dung: 29 cm' }, feedback: { vi: '29 cm là số lớn nhất, nên mắt Dũng xa vở nhất chứ không phải gần nhất.', en: '29 cm is the biggest, so Dung\u2019s eyes are the farthest, not the closest.' } }
             ],
             explain: { vi: '14 cm bé hơn 19 cm, 26 cm và 29 cm, nên mắt An gần vở nhất. Số đo này chỉ cho biết khoảng cách, chưa cho biết lưng thẳng hay cong.', en: '14 cm is less than 19 cm, 26 cm and 29 cm, so An\u2019s eyes are closest. The number only tells distance; it does not show posture.' } } },
