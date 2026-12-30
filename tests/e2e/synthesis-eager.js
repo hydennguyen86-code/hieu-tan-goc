@@ -1,9 +1,14 @@
 'use strict';
 // B4 regression test: verifies eager mode (?load=eager & localStorage kl-load=eager)
-// renders all 308 synthesis diagrams (0 load-error, 0 duplicates), and lazy mode
+// renders all synthesis diagrams (0 load-error, 0 duplicates), and lazy mode
 // supports cold load, direct open, reload, and grade switching on file://.
 const assert = require('node:assert/strict');
 const L = require('./lib');
+const source = { KL: {} };
+require('node:vm').runInNewContext(require('node:fs').readFileSync(
+  require.resolve('../../js/synthesis-content.js'), 'utf8'), {window: source});
+const maps = source.KL.synthesisContent;
+assert.ok(maps.length >= 314, 'published catalog must not shrink silently');
 
 (async () => {
   const { browser, page, errors } = await L.open({ viewport: 'phone' });
@@ -15,8 +20,8 @@ const L = require('./lib');
       idx: KL.synthesisIndexData.length,
       loaded: KL.synthesisContent.length
     }));
-    assert.equal(cold.idx, 308);
-    assert.equal(cold.loaded, 0, 'cold lazy boot should not preload 3MB synthesis-content.js');
+    assert.equal(cold.idx, maps.length);
+    assert.equal(cold.loaded, 0, 'cold lazy boot should not preload synthesis-content.js');
 
     // Direct open grade 7 -> reload -> switch to grade 3
     await L.pickProfile(page, 'p7');
@@ -28,9 +33,9 @@ const L = require('./lib');
     await page.evaluate(() => { KL.store.setActive('p3'); location.hash = '#/map/subject/m3-money/s09'; });
     await page.waitForSelector('[data-summary-map="s09"]');
     const afterSwitch = await page.evaluate(() => KL.synthesisContent.length);
-    assert.equal(afterSwitch, 106 + 70, 'switching g7 -> g3 should load only g7 (106) + g3 (70)');
+    assert.equal(afterSwitch, maps.filter(m => [7, 3].includes(m.grade)).length, 'load only grades 7 and 3');
 
-    // 2. Eager mode via ?load=eager: all 308 diagrams must render as syn-frame, 0 load-error, 0 duplicates
+    // 2. Eager mode via ?load=eager: all diagrams must render as syn-frame, 0 load-error, 0 duplicates
     await page.goto('file://' + L.ROOT + '/index.html?load=eager');
     await page.waitForSelector('html[data-ready="1"]');
     const eagerRes = await page.evaluate(async () => {
@@ -72,12 +77,12 @@ const L = require('./lib');
       loaded: KL.synthesisContent.length,
       s09Ok: KL.synthesis('s09').matches('[data-summary-map="s09"]')
     }));
-    assert.equal(lsEager.loaded, 308);
+    assert.equal(lsEager.loaded, maps.length);
     assert.equal(lsEager.s09Ok, true);
     await page.evaluate(() => { localStorage.removeItem('kl-load'); });
 
     assert.deepEqual(errors, []);
-    console.log('synthesis-eager: lazy + ?load=eager (308/308) + kl-load=eager + grade switch OK');
+    console.log('synthesis-eager: lazy + ?load=eager + kl-load=eager + grade switch OK');
   } finally {
     await browser.close();
   }

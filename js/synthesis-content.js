@@ -48928,5 +48928,533 @@ window.KL.synthesisContent = [
     "source": "Thầy Ơi, Tại Sao?",
     "verified": "2026-12-16"
   }
+},
+{
+  "id": "s3001",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-displacement-velocity",
+  "title": {
+    "vi": "Robot lau sàn đi 7 m, sao chỉ cách chỗ cũ 5 m?",
+    "en": "How can a robot travel 7 m but end up only 5 m away?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "gold",
+        "label": {
+          "vi": "Đi 4 m sang phải rồi 3 m lên trên",
+          "en": "Move 4 m right then 3 m up"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Nối điểm đầu với điểm cuối",
+          "en": "Join start to finish"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "green",
+        "label": {
+          "vi": "Vectơ dịch chuyển có tọa độ (4, 3)",
+          "en": "Displacement vector (4, 3)"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường xanh là hành trình. Mũi tên cam là tổng hai vectơ dịch chuyển.",
+        "en": "Green traces the route. Orange gives the vector sum."
+      }
+    ],
+    [
+      {
+        "vi": "Chọn chiều dương sang phải và lên trên. Độ dài vectơ là √(4² + 3²) = 5 m.",
+        "en": "Take right and up as positive. The magnitude is √(4² + 3²) = 5 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đồng hồ đo quãng đường cộng cả hai chặng. Độ dịch chuyển chỉ phụ thuộc hai đầu mút.",
+    "en": "The odometer adds both legs. Displacement depends only on the endpoints."
+  },
+  "check": {
+    "question": {
+      "vi": "Robot đi thẳng từ đích về nơi xuất phát. Quãng đường và độ dịch chuyển cả chuyến là gì?",
+      "en": "The robot returns straight to its start. What are the total distance and net displacement?"
+    },
+    "choices": [
+      {
+        "vi": "12 m và vectơ không",
+        "en": "12 m and the zero vector"
+      },
+      {
+        "vi": "10 m và vectơ không",
+        "en": "10 m and the zero vector"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lượt đi dài 7 m, đường tắt về dài 5 m. Điểm cuối trùng điểm đầu.",
+      "en": "The outward path is 7 m and the shortcut back is 5 m. The endpoints coincide."
+    }
+  },
+  "apply": {
+    "vi": "Đổi thứ tự hai chặng đi. Vẽ hai hành trình và so sánh vectơ tổng.",
+    "en": "Reverse the two outward legs. Draw both routes and compare their vector sums."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 54H79V6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 54L79 6M68 8L79 6L76 17\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3002",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-work",
+  "title": {
+    "vi": "Kéo va li 3 m, lực nào thực sự sinh công?",
+    "en": "Which part of a pull does work over 3 m?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "gold",
+        "label": {
+          "vi": "Kéo 20 N chếch lên 60°",
+          "en": "Pull with 20 N at 60° above horizontal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-dot-product",
+        "tone": "blue",
+        "label": {
+          "vi": "Thành phần ngang là 10 N",
+          "en": "Horizontal component is 10 N"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Công của lực kéo là 30 J",
+          "en": "The pull does 30 J of work"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chiếu vectơ lực lên hướng chuyển động ngang. Ta có 20 × cos 60° = 10 N.",
+        "en": "Project the force onto horizontal motion. 20 × cos 60° = 10 N."
+      }
+    ],
+    [
+      {
+        "vi": "Tích vô hướng của lực và độ dịch chuyển cho 10 × 3 = 30 J.",
+        "en": "The force-displacement dot product gives 10 × 3 = 30 J."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là công của lực kéo. Phải cộng công của các lực khác mới biết độ biến thiên động năng.",
+    "en": "This is work by the pull. Add work from all other forces to find the kinetic energy change."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu va li đi thẳng đều và chỉ ma sát sinh công ngoài lực kéo thì công ma sát là bao nhiêu?",
+      "en": "At steady speed in a straight line, only friction and the pull do work. What is the work of friction?"
+    },
+    "choices": [
+      {
+        "vi": "0 J",
+        "en": "0 J"
+      },
+      {
+        "vi": "−30 J",
+        "en": "−30 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Động năng không đổi nên tổng công bằng 0. Ma sát bù đúng 30 J của lực kéo.",
+      "en": "Kinetic energy is constant, so net work is zero. Friction cancels the 30 J from the pull."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại lực kéo nằm ngang. Tính công mới nếu vẫn kéo 20 N trên 3 m.",
+    "en": "Draw a horizontal pull. Recalculate the work for 20 N over 3 m."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 48H91M18 48V30H38V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 30L53 4.02M45 9L53 4.02L54 14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 30H53V5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3003",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-bat",
+  "title": {
+    "vi": "Dơi nghe tiếng vọng sau 10 mili giây. Con mồi cách bao xa?",
+    "en": "A bat hears an echo after 10 milliseconds. How far away is the prey?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-bat",
+        "tone": "gold",
+        "label": {
+          "vi": "Dơi phát xung siêu âm",
+          "en": "A bat emits ultrasound"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Sóng đi rồi phản xạ trở lại",
+          "en": "The pulse travels out and back"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng cách một chiều là 1,7 m",
+          "en": "One-way distance is 1.7 m"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Coi dơi và con mồi đứng yên trong thời gian đo. Âm truyền với tốc độ giả định 340 m mỗi giây.",
+        "en": "Treat both animals as stationary during the measurement. Assume sound travels at 340 metres per second."
+      }
+    ],
+    [
+      {
+        "vi": "Trong 0,010 giây, âm đi 3,4 m cho cả hai chiều. Chia đôi để tìm khoảng cách.",
+        "en": "In 0.010 seconds the round trip covers 3.4 m. Halve it for the range."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mũi tên biểu diễn hai chiều truyền của cùng một xung.",
+    "en": "The arrows show both legs of one pulse journey."
+  },
+  "check": {
+    "question": {
+      "vi": "Tiếng vọng về sau 6 mili giây trong cùng điều kiện. Mục tiêu cách bao xa?",
+      "en": "Under the same conditions the echo returns after 6 milliseconds. What is the range?"
+    },
+    "choices": [
+      {
+        "vi": "2,04 m",
+        "en": "2.04 m"
+      },
+      {
+        "vi": "1,02 m",
+        "en": "1.02 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhân 340 với 0,006 rồi chia đôi. 2,04 m là cả lượt đi lẫn về.",
+      "en": "Multiply 340 by 0.006 and halve it. The 2.04 m covers both legs."
+    }
+  },
+  "apply": {
+    "vi": "Giải thích vì sao lúc dơi nghe tiếng vọng sớm hơn thì mục tiêu ở gần hơn nếu tốc độ âm không đổi.",
+    "en": "Explain why an earlier echo means a closer target at constant sound speed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30L18 16L28 29L38 16L48 30L28 43Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 19H88L81 13M88 41H48L55 35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M92 7V53\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3004",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-electric-power",
+  "title": {
+    "vi": "Vì sao giảm nửa dòng điện lại giảm ba phần tư hao phí?",
+    "en": "Why does halving current cut line losses by three quarters?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng công suất truyền đi",
+          "en": "Same power at the sending end"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-resistance",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng điện trở đường dây",
+          "en": "Same line resistance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Hao phí còn một phần tư",
+          "en": "Loss falls to a quarter"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Theo mô hình P = UI, tăng điện áp gấp đôi làm cường độ dòng điện giảm một nửa.",
+        "en": "In the P = UI model, doubling voltage halves current."
+      }
+    ],
+    [
+      {
+        "vi": "Công suất tỏa nhiệt bằng I²R. Bình phương một nửa được một phần tư.",
+        "en": "Heating power is I²R. Squaring one half gives one quarter."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số chấm mỗi hàng biểu diễn cường độ dòng điện tương đối. Đây là mô hình tính toán giản lược.",
+    "en": "Dots per row represent relative current in a simplified model."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu dòng điện giảm còn một phần ba và R không đổi, hao phí 90 W còn bao nhiêu?",
+      "en": "At one third the current and unchanged resistance, what becomes of a 90 W loss?"
+    },
+    "choices": [
+      {
+        "vi": "10 W",
+        "en": "10 W"
+      },
+      {
+        "vi": "30 W",
+        "en": "30 W"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tỉ số công suất hao phí là một phần chín. Lấy 90 chia 9.",
+      "en": "The loss ratio is one ninth. Divide 90 by 9."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng cho dòng điện 1 A, 2 A và 3 A qua điện trở 2 Ω.",
+    "en": "Tabulate losses at 1 A, 2 A and 3 A through 2 Ω."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H90M8 44H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"33\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"51\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"33\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"51\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3005",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-bikepump",
+  "title": {
+    "vi": "Không hơ lửa, vì sao khí trong bơm vẫn nóng lên?",
+    "en": "Why can air in a pump heat up without a flame?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-bikepump",
+        "tone": "gold",
+        "label": {
+          "vi": "Pít-tông nén nhanh một lượng khí",
+          "en": "A piston rapidly compresses trapped gas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "blue",
+        "label": {
+          "vi": "Khí nhận công từ bên ngoài",
+          "en": "Work is done on the gas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-internal",
+        "tone": "green",
+        "label": {
+          "vi": "Nội năng của khí tăng",
+          "en": "Gas internal energy rises"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lực của pít-tông lên khí cùng hướng với chuyển động của pít-tông.",
+        "en": "The piston pushes on the gas in the direction it moves."
+      }
+    ],
+    [
+      {
+        "vi": "Khi khí chưa kịp trao đổi nhiệt đáng kể, công nhận được làm tăng nội năng.",
+        "en": "With negligible heat transfer, work done on the gas increases its internal energy."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xét khí trước khi van mở. Với khí lí tưởng, nội năng tăng tương ứng với nhiệt độ tăng.",
+    "en": "Consider the gas before the valve opens. For an ideal gas a rise in internal energy means a temperature rise."
+  },
+  "check": {
+    "question": {
+      "vi": "Khí nhận công 12 J và tỏa ra 5 J nhiệt. Nội năng thay đổi thế nào?",
+      "en": "The gas receives 12 J of work and loses 5 J as heat. How does internal energy change?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng 17 J",
+        "en": "Increases by 17 J"
+      },
+      {
+        "vi": "Tăng 7 J",
+        "en": "Increases by 7 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Theo quy ước năng lượng đi vào mang dấu dương, ta có 12 + (−5) = 7 J.",
+      "en": "Count energy entering as positive. Then 12 + (−5) = 7 J."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai mũi tên năng lượng vào và ra cho tình huống trên.",
+    "en": "Draw arrows for energy entering and leaving the gas."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10V50H90V10M10 30H90M50 8V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 8V22L33 16M39 22L45 16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3006",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-heat-capacity",
+  "title": {
+    "vi": "Đun gấp đôi lượng nước có cần gấp đôi thời gian?",
+    "en": "Does twice the water need twice the heating time?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-heat-capacity",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng mức tăng nhiệt độ",
+          "en": "Same temperature rise"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng công suất hữu ích",
+          "en": "Same useful power"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian tỉ lệ với khối lượng",
+          "en": "Time scales with mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Theo Q = mcΔT, cùng chất và cùng độ tăng nhiệt độ thì gấp đôi khối lượng cần gấp đôi nhiệt lượng.",
+        "en": "By Q = mcΔT, doubling mass doubles heat needed for the same material and temperature rise."
+      }
+    ],
+    [
+      {
+        "vi": "Thời gian bằng nhiệt lượng chia cho công suất hữu ích. Hai vạch xanh biểu diễn gấp đôi lượng nước.",
+        "en": "Time equals heat divided by useful power. Two blue bars indicate twice the water."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử nước chưa sôi và bỏ qua nhiệt lượng làm nóng bình.",
+    "en": "Assume no boiling and neglect energy absorbed by the container."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu khối lượng và công suất hữu ích đều gấp đôi thì 3 phút trở thành bao lâu?",
+      "en": "If mass and useful power both double, what happens to a 3 minute heating time?"
+    },
+    "choices": [
+      {
+        "vi": "Vẫn 3 phút",
+        "en": "Still 3 minutes"
+      },
+      {
+        "vi": "6 phút",
+        "en": "6 minutes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả tử số và mẫu số của t = Q : P đều gấp đôi nên thương không đổi.",
+      "en": "Both numerator and denominator double in t = Q ÷ P, leaving the result unchanged."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bảng thời gian cho một, hai và ba phần nước ở cùng công suất.",
+    "en": "Make a time table for one, two and three portions at constant power."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12V51H42V12M58 12V51H90V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 42H37M63 42H85M63 32H85\" fill=\"none\" stroke=\"#075985\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 7H35M65 7H83\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
