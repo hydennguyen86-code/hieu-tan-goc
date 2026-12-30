@@ -327,10 +327,10 @@
           pic(figLan, 'Tam giác ABC vuông tại A, góc B ghi 30°, góc C ghi dấu hỏi.', 'Right triangle ABC at A, with angle B marked 30° and a question mark at C.')),
         ask('p-half', 'what-if', 'Nếu hai góc nhọn của một tam giác vuông bằng nhau thì mỗi góc bằng bao nhiêu?', 'What if the two acute angles of a right triangle are equal? How big is each one?', [
           option('45°', '45°', 'Hai góc bằng nhau chia đều 90°.', 'Two equal angles share 90° equally.', true),
-          option('135°', '135°', 'Lấy (180° + 90°) : 2 là cộng góc vuông thay vì trừ đi. Góc nhọn phải nhỏ hơn 90°.', '(180° + 90°) : 2 adds the right angle instead of taking it away. An acute angle must be under 90°.'),
+          option('135°', '135°', 'Lấy (180° + 90°) : 2 là cộng góc vuông thay vì trừ đi. Góc nhọn phải nhỏ hơn 90°.', '(180° + 90°) ÷ 2 adds the right angle instead of taking it away. An acute angle must be under 90°.'),
           option('90°', '90°', 'Thêm hai góc 90° nữa thì tổng ba góc là 270°.', 'Two more 90° angles would make the total 270°.'),
           option('30°', '30°', '30° + 30° = 60°, còn thiếu 30° mới đủ 90°.', '30° + 30° = 60°, still 30° short of 90°.')
-        ], 'Hai góc nhọn cộng lại 90°. Bằng nhau thì mỗi góc là 90° : 2 = 45°.', 'The acute angles total 90°. If equal, each is 90° : 2 = 45°.',
+        ], 'Hai góc nhọn cộng lại 90°. Bằng nhau thì mỗi góc là 90° : 2 = 45°.', 'The acute angles total 90°. If equal, each is 90° ÷ 2 = 45°.',
           pic(figHalf, 'Tam giác vuông tại A có hai cạnh góc vuông bằng nhau, hai góc nhọn B và C ghi dấu hỏi.', 'Right triangle at A with equal legs and question marks at the acute angles B and C.'))
       ] },
       /* 6 ---------------------------------------------------------------- */

@@ -658,7 +658,7 @@
   "kind": "connect",
   "prompt": {
    "vi": "Độ cao quả bóng sau t giây là h(t) = 20t − 5t² (m). Mai thấy h(4) = 0 và nói 4 là nghiệm của h(t). Mai đúng không? Nghiệm t = 4 có ý nghĩa gì ngoài đời?",
-   "en": "A ball's height after t seconds is h(t) = 20t - 5t^2 (m). Mai sees h(4) = 0 and calls 4 a root of h(t). Is Mai right, and what does t = 4 mean in real life?"
+   "en": "A ball's height after t seconds is h(t) = 20t − 5t² (m). Mai sees h(4) = 0 and calls 4 a root of h(t). Is Mai right, and what does t = 4 mean in real life?"
   },
   "points": [
    {

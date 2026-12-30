@@ -345,7 +345,7 @@
           option('140°', '140°', '140° là tổng của cả hai góc B và C. Con còn phải chia đôi.', '140° is angles B and C together. You still need to halve it.'),
           option('40°', '40°', 'Đề cho ∠B = ∠C, không cho chúng bằng ∠A.', 'We know ∠B = ∠C, not that they equal ∠A.'),
           option('50°', '50°', '90° − 40° chỉ dùng cho tam giác vuông. Ở đây tổng ba góc là 180°.', '90° − 40° belongs to right triangles. Here the three angles total 180°.')
-        ], '∠B + ∠C = 180° − 40° = 140°, nên ∠B = ∠C = 140° : 2 = 70°.', '∠B + ∠C = 180° − 40° = 140°, so ∠B = ∠C = 140° : 2 = 70°.',
+        ], '∠B + ∠C = 180° − 40° = 140°, nên ∠B = ∠C = 140° : 2 = 70°.', '∠B + ∠C = 180° − 40° = 140°, so ∠B = ∠C = 140° ÷ 2 = 70°.',
           pic(figEqualBase, 'Tam giác ABC, góc A ghi 40°, hai góc B và C ghi dấu hỏi.', 'Triangle ABC with angle A marked 40° and question marks at B and C.')),
         ask('p-two-obtuse', 'what-if', 'Nếu cả ∠B và ∠C của một tam giác đều là góc tù, ví dụ 100°, thì sao?', 'What if angles B and C of a triangle were both obtuse, say 100° each?', [
           option('Không có tam giác nào như vậy.', 'No triangle can have both angles.', '100° + 100° = 200°, đã vượt 180° trước khi tính tới ∠A.', '100° + 100° = 200°, already over 180° before counting ∠A.', true),

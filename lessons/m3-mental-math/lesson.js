@@ -459,7 +459,7 @@
     "kind": "explain",
     "prompt": {
      "vi": "Xếp mỗi phép tính nhẩm vào đúng nhóm kết quả của nó.",
-     "en": "Sort each mental-math expression into its matching result group."
+     "en": "Sort each mental-maths expression into its matching result group."
     },
     "explain": {
      "vi": "Đọc tên hàng (nghìn hay chục nghìn) khi nhẩm giúp con không bao giờ viết thừa hay thiếu chữ số 0.",
@@ -517,7 +517,7 @@
      {
       "text": {
        "vi": "16 000 : 2",
-       "en": "16 000 : 2"
+       "en": "16 000 ÷ 2"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"36\" width=\"176\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">16 000 : 2</text></svg>",
       "alt": {
@@ -568,7 +568,7 @@
      {
       "text": {
        "vi": "12 000 : 4",
-       "en": "12 000 : 4"
+       "en": "12 000 ÷ 4"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">12 000 : 4</text></svg>",
       "alt": {
@@ -590,7 +590,7 @@
      {
       "text": {
        "vi": "60 000 : 3",
-       "en": "60 000 : 3"
+       "en": "60 000 ÷ 3"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">60 000 : 3</text></svg>",
       "alt": {

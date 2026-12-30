@@ -699,7 +699,7 @@
      {
       "text": {
        "vi": "10 : (2 + 3)",
-       "en": "10 : (2 + 3)"
+       "en": "10 ÷ (2 + 3)"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 : (2 + 3)</text></svg>",
       "alt": {

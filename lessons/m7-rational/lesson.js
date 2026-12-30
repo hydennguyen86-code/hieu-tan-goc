@@ -636,7 +636,7 @@
           { id: 'p-div', type: 'mcq', kind: 'predict',
             prompt: { vi: 'Con chia một số dương cho 2/3 (một số nhỏ hơn 1). Không cần tính, con đoán xem kết quả lớn hơn, nhỏ hơn hay bằng số ban đầu?', en: 'You divide a positive number by 2/3 (a number below 1). Without computing, predict the result against the starting number.' },
             options: [
-              { text: { vi: 'Lớn hơn, vì số chia nằm giữa 0 và 1', en: 'Larger: the divisor is between 0 and 1' }, correct: true, feedback: { vi: 'Chia cho 2/3 là nhân với 3/2 > 1, nên kết quả tăng. Ví dụ 3/4 : 2/3 = 9/8 > 3/4.', en: 'Dividing by 2/3 is multiplying by 3/2 > 1, so the result grows. E.g. 3/4 : 2/3 = 9/8 > 3/4.' } },
+              { text: { vi: 'Lớn hơn, vì số chia nằm giữa 0 và 1', en: 'Larger: the divisor is between 0 and 1' }, correct: true, feedback: { vi: 'Chia cho 2/3 là nhân với 3/2 > 1, nên kết quả tăng. Ví dụ 3/4 : 2/3 = 9/8 > 3/4.', en: 'Dividing by 2/3 is multiplying by 3/2 > 1, so the result grows. E.g. 3/4 ÷ 2/3 = 9/8 > 3/4.' } },
               { text: { vi: 'Nhỏ hơn, vì phép chia luôn làm giảm', en: 'Smaller, because division always shrinks' }, feedback: { vi: 'Chia cho số lớn hơn 1 mới làm kết quả nhỏ đi. Chia cho 2/3 lại là nhân với 3/2 (> 1), con xét lại nhé.', en: 'Dividing by a number above 1 makes it smaller. Dividing by 2/3 means multiplying by 3/2 (> 1); think again.' } },
               { text: { vi: 'Bằng đúng số ban đầu, không thay đổi', en: 'Equal, same as the starting number' }, feedback: { vi: 'Số dương chỉ giữ nguyên khi chia cho 1. Chia cho 2/3 chính là nhân với 3/2 (> 1).', en: 'A positive number stays unchanged only when divided by 1. Dividing by 2/3 means multiplying by 3/2 (> 1).' } }
             ],

@@ -72,8 +72,8 @@
           ok('x = 1', 'x = 1'),
           o('x = 0,16', 'x = 0.16', 'Con nhân chéo sai cặp (x · 5 = 0,4 · 2). Đúng là x · 2 = 0,4 · 5.', 'Wrong cross pair. It is x · 2 = 0.4 · 5.'),
           o('x = 4', 'x = 4', 'Con nhân cả ba số 0,4 · 5 · 2. Đáng lẽ con phải chia cho 2.', 'You multiplied all three numbers. Divide by 2 instead.'),
-          o('x = 6,25', 'x = 6.25', 'Con lấy 5 : (0,4 · 2). x nằm cùng tỉ số với 0,4, nên x = 0,4 · 5 : 2.', 'You did 5 : (0.4 · 2). x = 0.4 · 5 : 2.')
-        ], 'x · 2 = 0,4 · 5 = 2, nên x = 1. Thử lại, ta thấy 1 : 0,4 = 2,5 = 5 : 2.', 'x · 2 = 2, so x = 1. Check: 1 ÷ 0.4 = 2.5 = 5 : 2.'),
+          o('x = 6,25', 'x = 6.25', 'Con lấy 5 : (0,4 · 2). x nằm cùng tỉ số với 0,4, nên x = 0,4 · 5 : 2.', 'You did 5 ÷ (0.4 · 2). x = 0.4 · 5 ÷ 2.')
+        ], 'x · 2 = 0,4 · 5 = 2, nên x = 1. Thử lại, ta thấy 1 : 0,4 = 2,5 = 5 : 2.', 'x · 2 = 2, so x = 1. Check: 1 ÷ 0.4 = 2.5 = 5 ÷ 2.'),
         q('m7-lemonade', 'real-world', 'Pha nước chanh theo tỉ lệ 2 thìa đường cho 5 cốc nước. Với 15 cốc nước cần mấy thìa đường?', 'Lemonade uses 2 spoons of sugar for 5 cups of water. How many spoons for 15 cups?', [
           ok('6 thìa', '6 spoons'),
           o('12 thìa', '12 spoons', 'Con cộng thêm 10 như số cốc (2 + 10). Tỉ lệ giữ nguyên khi **nhân** cùng một số.', 'You added 10 like the cups. A ratio stays the same when you **multiply**.'),
@@ -135,7 +135,7 @@
           o('0,4', '0.4', 'Con tính ngược thành x/y, là hệ số của x đối với y. Hệ số của y đối với x là y/x.', 'That is x/y, the constant of x with respect to y.'),
           o('40', '40', 'Con nhân x · y. Hệ số tỉ lệ thuận là thương y : x.', 'You multiplied. For direct proportion, divide y by x.'),
           o('6', '6', 'Con lấy hiệu y − x. Tỉ lệ thuận dùng thương, không dùng hiệu.', 'You subtracted. Direct proportion uses a quotient.')
-        ], 'k = y : x = 10 : 4 = 2,5. Kiểm tra lại, ta có y = 2,5 · 4 = 10.', 'k = 10 : 4 = 2.5.'),
+        ], 'k = y : x = 10 : 4 = 2,5. Kiểm tra lại, ta có y = 2,5 · 4 = 10.', 'k = 10 ÷ 4 = 2.5.'),
         q('m7-table', 'compute', 'x và y là hai đại lượng tỉ lệ thuận, có bảng giá trị như hình. Số ở ô dấu hỏi là bao nhiêu?', 'x and y are directly proportional, as in the table. What number goes in the "?" box?', [
           ok('−15', '−15'),
           o('15', '15', 'Con làm mất dấu trừ. k = −6 : 2 = −3 là số âm.', 'You lost the minus sign: k = −3.'),

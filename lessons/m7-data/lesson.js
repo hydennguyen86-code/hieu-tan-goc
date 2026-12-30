@@ -275,7 +275,7 @@
         ],
         answer: 1,
         reveal: q('Sơn nhầm. 40% là 40 phần trăm của cả lớp, tức 40 · 40 : 100 = 16 bạn.\nBốn quạt 40% + 30% + 20% + 10% = 100%, ứng với 16 + 12 + 8 + 4 = 40 phiếu. Đọc biểu đồ quạt là đổi tỉ lệ thành số bạn.',
-          'Son is wrong. 40% is 40 out of every 100, so 40 · 40 : 100 = 16 students.\nThe four sectors 40% + 30% + 20% + 10% = 100%, matching 16 + 12 + 8 + 4 = 40 votes. Reading a pie chart means turning shares back into counts.')
+          'Son is wrong. 40% is 40 out of every 100, so 40 · 40 ÷ 100 = 16 students.\nThe four sectors 40% + 30% + 20% + 10% = 100%, matching 16 + 12 + 8 + 4 = 40 votes. Reading a pie chart means turning shares back into counts.')
       },
 
       explore: {
@@ -334,7 +334,7 @@
               { svg: picBars(), alt: q('Biểu đồ cột của bảng kiểm đếm: Bóng đá 16, Bơi 12, Cờ vua 8, Chạy 4.', 'Bar chart of the tally: football 16, swimming 12, chess 8, running 4.'),
                 text: q('Kiểm đếm xong: 16 + 12 + 8 + 4 = 40 phiếu.', 'Tallied: 16 + 12 + 8 + 4 = 40 votes.') },
               { svg: picPie(), alt: q('Biểu đồ quạt tròn bốn môn: Bóng đá 40%, Bơi 30%, Cờ vua 20%, Chạy 10%.', 'Pie chart of four sports: football 40%, swimming 30%, chess 20%, running 10%.'),
-                text: q('16 : 40 = 40%. Bốn tỉ lệ cộng lại đúng 100%.', '16 : 40 = 40%. The four shares add up to exactly 100%.') },
+                text: q('16 : 40 = 40%. Bốn tỉ lệ cộng lại đúng 100%.', '16 ÷ 40 = 40%. The four shares add up to exactly 100%.') },
               { svg: picAngle(), alt: q('Hình tròn bốn quạt minh hoạ và bốn dòng: 55% × 3,6° = 198°, 20% × 3,6° = 72°, 15% × 3,6° = 54°, 10% × 3,6° = 36°.', 'A four-sector example circle and four lines: 55% × 3.6° = 198°, 20% × 3.6° = 72°, 15% × 3.6° = 54°, 10% × 3.6° = 36°.'),
                 text: q('Ví dụ khác (55%, 20%, 15%, 10%): góc ở tâm = tỉ lệ × 3,6°, vì 360° ứng với 100%.', 'Another example (55%, 20%, 15%, 10%): centre angle = share × 3.6°, since 360° is 100%.') }
             ]
@@ -451,7 +451,7 @@
             commonErrors: [
               { value: 30, feedback: q('30 là tỉ lệ phần trăm. Mỗi 1% ứng với 3,6°, nên phải nhân 3,6.', '30 is the percentage. Each 1% is 3.6°, so multiply by 3.6.') },
               { value: 43.2, feedback: q('Con nhân số bạn (12) với 3,6. Phải nhân tỉ lệ: 30 × 3,6.', 'You multiplied the count (12) by 3.6. Multiply the share: 30 × 3.6.') },
-              { value: 120, feedback: q('Con lấy 360 : 3. Nhưng 30% không phải một phần ba; 30 × 3,6 = 108.', 'You took 360 : 3, but 30% is not one third; 30 × 3.6 = 108.') }
+              { value: 120, feedback: q('Con lấy 360 : 3. Nhưng 30% không phải một phần ba; 30 × 3,6 = 108.', 'You took 360 ÷ 3, but 30% is not one third; 30 × 3.6 = 108.') }
             ],
             wrongFeedback: q('Cả hình tròn 360° ứng với 100%, nên 1% ứng với 3,6°.', 'The full 360° circle is 100%, so 1% is 3.6°.'),
             explain: q('30 × 3,6° = 108°. Kiểm tra: 144° + 108° + 72° + 36° = 360°.', '30 × 3.6° = 108°. Check: 144° + 108° + 72° + 36° = 360°.')
@@ -472,11 +472,11 @@
             prompt: q('Khảo sát ngẫu nhiên cho thấy 30% học sinh khối 7 thích bơi. Khối 7 có 300 bạn. Dự đoán khoảng bao nhiêu bạn thích bơi?', 'A random survey shows 30% of grade 7 like swimming. Grade 7 has 300 students. About how many like swimming?'),
             answer: 90, tolerance: 0.01, unit: q('bạn', 'students'),
             commonErrors: [
-              { value: 30, feedback: q('30 là tỉ lệ phần trăm. Lấy 300 · 30 : 100.', '30 is the percentage. Work out 300 · 30 : 100.') },
+              { value: 30, feedback: q('30 là tỉ lệ phần trăm. Lấy 300 · 30 : 100.', '30 is the percentage. Work out 300 · 30 ÷ 100.') },
               { value: 210, feedback: q('210 là phần 70% còn lại, tức những bạn không thích bơi.', '210 is the other 70%, the students who do not like swimming.') },
               { value: 10, feedback: q('Con lấy 300 : 30. Phải nhân: 300 · 30 : 100 = 90.', 'You did 300 ÷ 30. Multiply instead: 300 · 30 ÷ 100 = 90.') }
             ],
-            wrongFeedback: q('Số bạn ≈ tổng số · tỉ lệ = 300 · 30 : 100.', 'Count ≈ total · share = 300 · 30 : 100.'),
+            wrongFeedback: q('Số bạn ≈ tổng số · tỉ lệ = 300 · 30 : 100.', 'Count ≈ total · share = 300 · 30 ÷ 100.'),
             explain: q('300 · 30 : 100 = 90 bạn. Đây chỉ là con số ước lượng, không chắc chắn đúng 90.', '300 · 30 ÷ 100 = 90 students. It is only an estimate, not exactly 90 for sure.')
           },
           {
@@ -487,7 +487,7 @@
             commonErrors: [
               { value: 140, feedback: q('Con cộng 120 + 20. "Nhiều hơn bao nhiêu" là trừ: 120 − 20 = 100.', 'You added 120 + 20. "How many more" means subtract: 120 − 20 = 100.') },
               { value: 20, feedback: q('20 mm là lượng mưa tháng 3, không phải chênh lệch.', '20 mm is month 3’s rain, not the gap.') },
-              { value: 6, feedback: q('6 là số LẦN (120 : 20); câu hỏi hỏi nhiều hơn bao nhiêu mm.', '6 is how many TIMES (120 : 20); the question asks how many mm more.') }
+              { value: 6, feedback: q('6 là số LẦN (120 : 20); câu hỏi hỏi nhiều hơn bao nhiêu mm.', '6 is how many TIMES (120 ÷ 20); the question asks how many mm more.') }
             ],
             wrongFeedback: q('Đọc hai giá trị trên biểu đồ rồi trừ: tháng 6 là 120 mm, tháng 3 là 20 mm.', 'Read both values off the graph and subtract: month 6 is 120 mm, month 3 is 20 mm.'),
             explain: q('120 − 20 = 100 mm.', '120 − 20 = 100 mm.')

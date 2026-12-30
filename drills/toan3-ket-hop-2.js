@@ -253,7 +253,7 @@
             {"vi":"Bạn Chi","en":"Chi","loi":{"vi":"Cách này nhân 48 với 4 thay vì chia để tìm 1 thùng. Con hãy xem 3 thùng cam phải nhẹ hơn hay nặng hơn 4 thùng.","en":"This multiplies 48 by 4 instead of dividing to find 1 box. Should 3 boxes weigh less or more than 4 boxes?"}},
             {"vi":"Bạn Dũng","en":"Dung","loi":{"vi":"Cách này thêm dấu ngoặc làm đổi thứ tự tính nên kết quả bé hơn cả 1 thùng. Con hãy tính khối lượng 1 thùng trước.","en":"Adding brackets changes the order and gives less than 1 box. Find the weight of 1 box first."}}],
           {"vi":"Tìm 1 thùng rồi nhân 3: 48 : 4 × 3. Biểu thức chỉ có chia và nhân nên tính từ trái sang phải: 48 : 4 = 12, 12 × 3 = 36 kg. Vậy Bạn An đúng.","en":"Find 1 box then multiply by 3: 48 ÷ 4 × 3. Going left to right gives 12 × 3 = 36 kg. So An is right."},
-          {"loai":"bang","cot":[{"vi":"Bạn","en":"Friend"},{"vi":"Cách tính (kg)","en":"Work (kg)"}],"hang":[["An","48 : 4 × 3 = 36"],["Bình","48 : 4 × 3 = 4"],["Chi","48 × 4 : 3 = 64"],["Dũng","48 : (4 × 3) = 4"]],"alt":{"vi":"Bảng 4 cách tính (kg): An 48:4×3=36; Bình 48:4×3=4; Chi 48×4:3=64; Dũng 48:(4×3)=4.","en":"Table of 4 methods (kg): An 48:4×3=36; Binh 48:4×3=4; Chi 48×4:3=64; Dung 48:(4×3)=4."}})
+          {"loai":"bang","cot":[{"vi":"Bạn","en":"Friend"},{"vi":"Cách tính (kg)","en":"Work (kg)"}],"hang":[["An","48 : 4 × 3 = 36"],["Bình","48 : 4 × 3 = 4"],["Chi","48 × 4 : 3 = 64"],["Dũng","48 : (4 × 3) = 4"]],"alt":{"vi":"Bảng 4 cách tính (kg): An 48:4×3=36; Bình 48:4×3=4; Chi 48×4:3=64; Dũng 48:(4×3)=4.","en":"Table of 4 methods (kg): An 48÷4×3=36; Binh 48÷4×3=4; Chi 48×4÷3=64; Dung 48÷(4×3)=4."}})
       ]
     },
     {

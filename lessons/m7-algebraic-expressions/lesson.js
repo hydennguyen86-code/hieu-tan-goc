@@ -189,7 +189,7 @@
       { vi: 'biến', en: 'variable', note: q('chữ đứng thay cho một số chưa biết hoặc thay đổi được', 'a letter standing for a number that is unknown or can change') },
       { vi: 'bình phương, lập phương', en: 'square, cube', note: q('y² = y · y; y³ = y · y · y', 'y² = y · y; y³ = y · y · y') },
       { vi: 'tổng, hiệu, tích, thương', en: 'sum, difference, product, quotient', note: q('kết quả của cộng, trừ, nhân, chia', 'the results of adding, subtracting, multiplying, dividing') },
-      { vi: 'nửa tổng', en: 'half the sum', note: q('(a + b) : 2, tổng phải trong ngoặc', '(a + b) : 2, with the sum in brackets') },
+      { vi: 'nửa tổng', en: 'half the sum', note: q('(a + b) : 2, tổng phải trong ngoặc', '(a + b) ÷ 2, with the sum in brackets') },
       { vi: 'chu vi', en: 'perimeter', note: q('độ dài một vòng quanh hình', 'the length all the way round a shape') }
     ],
 
@@ -263,7 +263,7 @@
             { svg: picCubeTest, alt: q('Với x = 2, y = 2: x + y³ = 2 + 8 = 10, còn (x + y)³ = 64.', 'At x = 2, y = 2: x + y³ = 2 + 8 = 10, but (x + y)³ = 64.'),
               text: q('Đặt ngoặc sai là ra biểu thức khác: thử x = 2, y = 2 được 10 và 64.', 'Misplaced brackets give a different expression: at x = 2, y = 2 you get 10 and 64.') },
             { svg: picHalf, alt: q('Nửa tổng của a và b: (a + b) : 2 đúng, a + b : 2 sai. Với a = 4, b = 6: 5 và 7.', 'Half the sum of a and b: (a + b) ÷ 2 right, a + b ÷ 2 wrong. At a = 4, b = 6: 5 and 7.'),
-              text: q('“Nửa tổng” là chia cả tổng, nên tổng phải nằm trong ngoặc: (a + b) : 2.', '“Half the sum” halves the whole sum, so the sum needs brackets: (a + b) : 2.') }
+              text: q('“Nửa tổng” là chia cả tổng, nên tổng phải nằm trong ngoặc: (a + b) : 2.', '“Half the sum” halves the whole sum, so the sum needs brackets: (a + b) ÷ 2.') }
           ] },
           { type: 'check', question: { id: 'c-words', type: 'mcq',
             prompt: q('Biểu thức nào biểu thị “hiệu của a và bình phương của b”?', 'Which expression means “the difference of a and the square of b”?'),
@@ -320,7 +320,7 @@
           { id: 'p-half', type: 'mcq', kind: 'find-error',
             prompt: q('Lan viết “nửa hiệu của m và n” là m − n : 2. Lan sai ở đâu?', 'Lan writes “half the difference of m and n” as m − n ÷ 2. Where is her mistake?'),
             options: [
-              { text: q('Thiếu ngoặc: phải là (m − n) : 2', 'Missing brackets: it should be (m − n) : 2'), correct: true, feedback: q('Đúng. Không có ngoặc thì chỉ n bị chia 2. Thử m = 10, n = 4: (10 − 4) : 2 = 3, còn 10 − 4 : 2 = 8.', 'Right. Without brackets only n is halved. Try m = 10, n = 4: (10 − 4) ÷ 2 = 3, but 10 − 4 ÷ 2 = 8.') },
+              { text: q('Thiếu ngoặc: phải là (m − n) : 2', 'Missing brackets: it should be (m − n) ÷ 2'), correct: true, feedback: q('Đúng. Không có ngoặc thì chỉ n bị chia 2. Thử m = 10, n = 4: (10 − 4) : 2 = 3, còn 10 − 4 : 2 = 8.', 'Right. Without brackets only n is halved. Try m = 10, n = 4: (10 − 4) ÷ 2 = 3, but 10 − 4 ÷ 2 = 8.') },
               { text: q('Phải nhân đôi hiệu thành 2(m − n)', 'She must double the difference: 2(m − n)'), feedback: q('2(m − n) là gấp đôi hiệu. Nửa hiệu thì phải chia 2.', '2(m − n) doubles the difference. Half the difference divides by 2.') },
               { text: q('Lan viết đúng vì chia làm sau trừ', 'Lan is right: division comes after subtraction'), feedback: q('Chia làm trước trừ, nên m − n : 2 = m − (n : 2). Đó không phải nửa hiệu.', 'Division comes before subtraction, so m − n ÷ 2 = m − (n ÷ 2). That is not half the difference.') }
             ],

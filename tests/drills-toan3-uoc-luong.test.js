@@ -65,8 +65,8 @@ const chi = (id, dung) => byId[id].options.forEach((o) => assert.equal(!!dung(o.
 const mot = (id, dat) => { const r = D(id).hang.map((x) => x.map((c) => c.vi || c)).filter(dat); assert.equal(r.length, 1, id); assert.ok(right(byId[id]).text.vi.endsWith(r[0][0]), id + ' ' + r[0][0]); };
 /** Khoảng "Từ a đến b": chỉ khoảng của đáp án chứa giá trị v. */
 const khoang = (id, v) => byId[id].options.forEach((o) => { const x = nums(o.text.vi), y = nums(o.text.en); assert.deepEqual(x, y, id); const [a, b] = x.length === 2 ? x : [0, x[0]]; assert.equal(a <= v && v <= b, !!o.correct, id + ' ' + o.text.vi); });
-/** Tính một biểu thức viết trong phương án (× : − và ngoặc). */
-const tinh = (s) => { const e = (s.match(/[(\d][\d ()+−×:]*[\d)]/) || [''])[0].replace(/ /g, '').replace(/×/g, '*').replace(/:/g, '/').replace(/−/g, '-'); assert.match(e, /^[\d()+\-*/]+$/, s); return Function('return ' + e)(); };
+/** Tính một biểu thức viết trong phương án (× : ÷ − và ngoặc). */
+const tinh = (s) => { const e = (s.match(/[(\d][\d ()+−×÷:]*[\d)]/) || [''])[0].replace(/ /g, '').replace(/×/g, '*').replace(/[:÷]/g, '/').replace(/−/g, '-'); assert.match(e, /^[\d()+\-*/]+$/, s); return Function('return ' + e)(); };
 /** Chỉ biểu thức của đáp án có giá trị v. */
 const bt = (id, v) => byId[id].options.forEach((o) => ['vi', 'en'].forEach((g) => assert.equal(Math.abs(tinh(o.text[g]) - v) < 1e-9, !!o.correct, id + ' ' + o.text[g])));
 const tron = (x, h) => Math.floor(x / h + 0.5) * h;

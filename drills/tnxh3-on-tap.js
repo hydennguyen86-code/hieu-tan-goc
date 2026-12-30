@@ -417,7 +417,7 @@
         o("s3-dn-apply-de1", "A", "Điểm 3", "Point 3", "Điểm 3 nằm trong phần tối không nhận ánh đèn nên đang là ban đêm.", "Point 3 is in the dark side, so it is nighttime there."), // lỗi: chọn điểm trong bóng tối
         o("s3-dn-apply-de1", "B", "Điểm 1", "Point 1", "Chuẩn rồi! Điểm 1 nhận thẳng ánh sáng đèn pin nên đang là ban ngày.", "Right! Point 1 receives direct light, so it is daytime there.", true),
         o("s3-dn-apply-de1", "C", "Điểm 2", "Point 2", "Điểm 2 ở mặt sau khuất ánh đèn nên đang là ban đêm.", "Point 2 is on the shaded back side, so it is night.")  // lỗi: chọn mặt khuất ánh sáng
-      ], "Trong mô hình, đèn pin đóng vai Mặt Trời; vùng sáng (điểm 1) là ban ngày.", "The torch models the sun; the lit point A is in daytime."),
+      ], "Trong mô hình, đèn pin đóng vai Mặt Trời; vùng sáng (điểm 1) là ban ngày.", "The torch models the Sun; the lit Point 1 is in daytime."),
       q("s3-dn-apply-de2", "connect", "s3-dn-apply", "s3-day-night", "Việt Nam đang tối đi ngủ. Nửa kia Trái Đất đang làm gì?", "It is bedtime in Vietnam. What is a friend across Earth doing?", [
         o("s3-dn-apply-de2", "A", "Cũng ngủ ban đêm", "Sleeping at night", "Nửa kia Trái Đất đang hướng về Mặt Trời nên là ban ngày, không phải ban đêm.", "The opposite side faces the sun, so it is daytime there."), // lỗi: tưởng mọi nơi trên Trái Đất cùng giờ
         o("s3-dn-apply-de2", "B", "Ngắm sao giữa khuya", "Watching midnight stars", "Bên nửa sáng đang có nắng ban ngày nên không thể ngắm sao đêm.", "The lit side has daytime sun, not midnight stars."), // lỗi: nhầm nửa sáng thành đêm

@@ -175,12 +175,12 @@
         { vi: 'Chia A cho B được thương Q và dư R thì A = B · Q + R, bậc của R nhỏ hơn bậc của B. R = 0 thì A chia hết cho B.', en: 'Dividing A by B gives quotient Q and remainder R with A = B · Q + R, deg R < deg B. If R = 0, B divides A exactly.' }
       ],
       items: [
-        q('m7-mono-div', 'compute', '12x⁵ : 4x² = ?', '12x⁵ : 4x² = ?', [
+        q('m7-mono-div', 'compute', '12x⁵ : 4x² = ?', '12x⁵ ÷ 4x² = ?', [
           ok('3x³', '3x³'),
           o('3x⁷', '3x⁷', 'Con cộng số mũ. Khi chia thì **trừ** số mũ, được 5 − 2 = 3.', 'You added the powers. When dividing, **subtract**: 5 − 2 = 3.'),
           o('8x³', '8x³', 'Con trừ hệ số 12 − 4. Hệ số phải chia, được 12 : 4 = 3.', 'You subtracted 12 − 4. Divide: 12 ÷ 4 = 3.')
         ], '12 : 4 = 3 và x⁵ : x² = x³, nên kết quả là 3x³.', '12 ÷ 4 = 3 and x⁵ ÷ x² = x³: 3x³.'),
-        q('m7-poly-div-mono', 'compute', '(6x⁴ − 9x³ + 3x²) : 3x² = ?', '(6x⁴ − 9x³ + 3x²) : 3x² = ?', [
+        q('m7-poly-div-mono', 'compute', '(6x⁴ − 9x³ + 3x²) : 3x² = ?', '(6x⁴ − 9x³ + 3x²) ÷ 3x² = ?', [
           ok('2x² − 3x + 1', '2x² − 3x + 1'),
           o('2x² − 3x', '2x² − 3x', 'Con bỏ sót hạng tử cuối. 3x² : 3x² = 1, không phải 0.', 'You left out the last term: 3x² ÷ 3x² = 1, not 0.'),
           o('2x² + 3x + 1', '2x² + 3x + 1', 'Con làm mất dấu trừ. −9x³ : 3x² = −3x.', 'You lost the minus: −9x³ ÷ 3x² = −3x.')

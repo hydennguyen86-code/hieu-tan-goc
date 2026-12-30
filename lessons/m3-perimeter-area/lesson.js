@@ -649,7 +649,7 @@
   "kind": "connect",
   "prompt": {
    "vi": "Vườn A (5 m × 1 m) và B (3 m × 3 m) cùng chu vi 12 m. Vườn nào trồng nhiều rau hơn? Vì sao?",
-   "en": "Garden A (5 m x 1 m) and Garden B (3 m x 3 m) both have a 12 m fence. Which grows more vegetables? Why?"
+   "en": "Garden A (5 m × 1 m) and Garden B (3 m × 3 m) both have a 12 m fence. Which grows more vegetables? Why?"
   },
   "points": [
    {

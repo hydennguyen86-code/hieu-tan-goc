@@ -432,7 +432,7 @@
     "kind": "explain",
     "prompt": {
      "vi": "Xếp mỗi việc vẽ hoặc đo vào đúng dụng cụ học tập cần dùng.",
-     "en": "Sort each drawing or measuring task into the right math tool."
+     "en": "Sort each drawing or measuring task into the right maths tool."
     },
     "explain": {
      "vi": "Thước thẳng để đo và kẻ thẳng, ê ke để kiểm tra và vẽ góc vuông, compa để vẽ đường tròn.",
