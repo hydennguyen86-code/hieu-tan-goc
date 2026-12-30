@@ -428,7 +428,7 @@
       q('moment lực', 'moment of a force')
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'S1 E-Learning', verified: '2026-12-29', title: q('Cân đòn ngày trước', 'An old steelyard in Vietnam (Vietnamese)'), url: 'https://www.youtube.com/watch?v=U1LWiZyVsIQ' },
+      { kind: 'video', lang: 'vi', source: 'Minh Kha Property', verified: '2026-12-30', title: q('Xem một cây cân đòn ngày trước', 'A look at an old Vietnamese steelyard (Vietnamese)'), url: 'https://www.youtube.com/watch?v=NoUuNYmboCg' },
       { kind: 'video', lang: 'en', source: 'Every Tool', verified: '2026-12-29', title: q('Phục hồi một cây cân đòn cũ (tiếng Anh)', 'Restoring an old steelyard'), url: 'https://www.youtube.com/watch?v=9eZM2wEpGqw' }
     ],
     steps: {
