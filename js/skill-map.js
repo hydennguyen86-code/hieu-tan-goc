@@ -1334,6 +1334,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-td-why', 'b8-mudskipper', 'vì sao cá thòi lòi thở được trên bùn mà vẫn phải giữ da ẩm và trữ không khí trong hang', 'why mudskippers can breathe on mud yet must keep moist skin and store air in burrows', 'b8td-c1 b8td-p1 b8td-p2 b8td-p3 b8td-a1'),
+    S('b8-td-act', 'b8-mudskipper', 'tính số chuyến ngậm khí, đọc bảng bốn hang và chọn cách giữ bãi bùn cho cá', 'counting trips to carry air, reading a four-burrow table and choosing how to keep mudflats', 'b8td-c2 b8td-p4 b8td-p5 b8td-p6 b8td-a2 b8td-a3'),
     S('b8-cq-why', 'b8-crocodile', 'vì sao nhiệt độ ổ trứng quyết định con non là đực hay cái, và điều đó ảnh hưởng gì tới cả đàn', 'why nest temperature decides whether hatchlings are male or female and what that means for the population', 'b8cq-c1 b8cq-p1 b8cq-p2 b8cq-p3 b8cq-a1'),
     S('b8-cq-act', 'b8-crocodile', 'tính số con sống tới lớn, đọc bảng các ổ trứng và chọn cách giữ nơi làm tổ, cách xử sự khi gặp cá sấu', 'working out survivors, reading nest tables and choosing how to protect nesting places and behave near crocodiles', 'b8cq-c2 b8cq-p4 b8cq-p5 b8cq-p6 b8cq-a2 b8cq-a3'),
     S('b8-fr-why', 'b8-floating-rice', 'vì sao cây ngập nước thiếu khí và lúa nổi thoát ra bằng cách vươn thân rỗng', 'why flooded plants lack air and floating rice escapes by growing hollow stems', 'b8fr-c1 b8fr-p1 b8fr-p2 b8fr-p3 b8fr-a1'),
