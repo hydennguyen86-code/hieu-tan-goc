@@ -1369,6 +1369,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-sk-why', 'p8-suction-hook', 'vì sao không khí bên ngoài ép được móc hút vào tường và vì sao hở một chút là rơi', 'why outside air presses a suction hook onto a wall and why a small leak makes it fall', 'p8sk-c1 p8sk-p1 p8sk-p2 p8sk-p3 p8sk-a1'),
+    S('p8-sk-act', 'p8-suction-hook', 'tính lực ép từ độ chênh áp suất và diện tích, đọc bảng thử móc và chọn chỗ dán an toàn', 'working out pressing force from pressure difference and area, reading hook tests and choosing a safe spot', 'p8sk-c2 p8sk-p4 p8sk-p5 p8sk-p6 p8sk-a2 p8sk-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
