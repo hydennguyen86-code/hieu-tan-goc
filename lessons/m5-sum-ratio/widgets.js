@@ -68,14 +68,14 @@
     var segW = Math.min(58, Math.floor(276 / maxP));
     var x0 = 104;
 
-    svg.appendChild(KL.svg.biText(52, 54, { vi: 'Luống A', en: 'Bed A' }, { size: 17, weight: 800, fill: '#15803d' }));
+    svg.appendChild(KL.svg.biText(52, 54, { vi: 'Luống A', en: 'Bed A' }, { size: 19, weight: 800, fill: '#15803d' }));
     for (var i = 0; i < partsA; i++) {
       var sx = x0 + i * segW;
       svg.appendChild(el('rect', { x: sx, y: 30, width: segW - 2, height: 48, rx: 6, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2 }, []));
       drawSeedsInSeg(svg, sx, 30, segW - 2, 48, rounds, '#15803d');
     }
 
-    svg.appendChild(KL.svg.biText(52, 124, { vi: 'Luống B', en: 'Bed B' }, { size: 17, weight: 800, fill: '#b45309' }));
+    svg.appendChild(KL.svg.biText(52, 124, { vi: 'Luống B', en: 'Bed B' }, { size: 19, weight: 800, fill: '#b45309' }));
     for (var j = 0; j < partsB; j++) {
       var bx = x0 + j * segW;
       svg.appendChild(el('rect', { x: bx, y: 100, width: segW - 2, height: 48, rx: 6, fill: '#fef3c7', stroke: '#b45309', 'stroke-width': 2 }, []));
@@ -96,7 +96,7 @@
       statusObj = { vi: 'Đã rải ' + dealt + ' hạt · Thiếu ' + (-diff) + ' hạt', en: 'Dealt ' + dealt + ' · Short by ' + (-diff) };
       col = '#dc2626';
     }
-    svg.appendChild(KL.svg.biText(200, 186, statusObj, { size: 17, weight: 800, fill: col }));
+    svg.appendChild(KL.svg.biText(200, 186, statusObj, { size: 19, weight: 800, fill: col }));
   }
 
   function barsWidget(container, ctx) {
@@ -278,7 +278,7 @@
       var countA = state.predRevealed ? 4 : 2;
       var countB = state.predRevealed ? 6 : 4;
 
-      svg.appendChild(KL.svg.biText(56, 56, { vi: 'Luống A', en: 'Bed A' }, { size: 17, weight: 800, fill: '#15803d' }));
+      svg.appendChild(KL.svg.biText(56, 56, { vi: 'Luống A', en: 'Bed A' }, { size: 19, weight: 800, fill: '#15803d' }));
       svg.appendChild(el('rect', { x: 112, y: 34, width: countA * 38, height: 42, rx: 8, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2.5 }, []));
       for (var i = 0; i < countA; i++) {
         svg.appendChild(el('g', { 'class': 'obj-seed' }, [
@@ -286,7 +286,7 @@
         ]));
       }
 
-      svg.appendChild(KL.svg.biText(56, 120, { vi: 'Luống B', en: 'Bed B' }, { size: 17, weight: 800, fill: '#b45309' }));
+      svg.appendChild(KL.svg.biText(56, 120, { vi: 'Luống B', en: 'Bed B' }, { size: 19, weight: 800, fill: '#b45309' }));
       svg.appendChild(el('rect', { x: 112, y: 98, width: countB * 38, height: 42, rx: 8, fill: '#fef3c7', stroke: '#b45309', 'stroke-width': 2.5 }, []));
       for (var j = 0; j < countB; j++) {
         svg.appendChild(el('g', { 'class': 'obj-seed' }, [
@@ -299,9 +299,9 @@
         svg.appendChild(KL.svg.biText(200, 174, {
           vi: '4 : 6 rút gọn thành ' + simp.a + ' : ' + simp.b + '',
           en: '4 : 6 simplifies to ' + simp.a + ' : ' + simp.b + ''
-        }, { size: 17, weight: 800, fill: '#1d4ed8' }));
+        }, { size: 19, weight: 800, fill: '#1d4ed8' }));
       } else {
-        svg.appendChild(KL.svg.biText(200, 174, { vi: 'Mỗi luống thêm 2 hạt thì sao?', en: 'What if each bed gets 2 more?' }, { size: 17, weight: 800, fill: '#64748b' }));
+        svg.appendChild(KL.svg.biText(200, 174, { vi: 'Mỗi luống thêm 2 hạt thì sao?', en: 'What if each bed gets 2 more?' }, { size: 19, weight: 800, fill: '#64748b' }));
       }
       box.appendChild(svg);
 
