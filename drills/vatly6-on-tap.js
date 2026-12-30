@@ -809,7 +809,7 @@
           [
             o('2 400 giây', '2 400 seconds', 'Cách này nhân với 2. Con nghĩ xem mỗi giây lấy bớt 2 J thì phải nhân hay chia.', 'This multiplies by 2. If 2 J are taken each second, should you multiply or divide?'),
             o('60 giây', '60 seconds', 'Cách này coi 1 kJ bằng 100 J. Con nhớ lại 1 kJ bằng bao nhiêu jun.', 'This takes 1 kJ as 100 J. How many joules are in 1 kJ?'),
-            o('600 giây', '600 seconds', '1 200 : 2 = 600 (giây).', '1 200 : 2 = 600 (seconds).', true),
+            o('600 giây', '600 seconds', '1 200 : 2 = 600 (giây).', '1 200 ÷ 2 = 600 (seconds).', true),
             o('0,6 giây', '0.6 seconds', 'Cách này chia kilôjun cho jun. Con đổi hai số ra cùng một đơn vị trước.', 'This divides kilojoules by joules. Change both to the same unit first.')
           ],
           '1,2 kJ = 1 200 J. Mỗi giây đèn lấy 2 J nên pin dùng được 1 200 : 2 = 600 (giây), tức là 10 phút.',

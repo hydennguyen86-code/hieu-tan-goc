@@ -314,7 +314,7 @@
       'E = 4 × 6 + 4 × 22 + 9 × 5 = 24 + 88 + 45 = 157 kcal.', 'E = 4 × 6 + 4 × 22 + 9 × 5 = 24 + 88 + 45 = 157 kcal.', figLabel()),
     q('b7-me-expr', 2, 'find-error', 'b7-meal-energy',
       'Một bữa sáng giả sử có E = 395 kcal, p = 15 g, c = 50 g. Bảo tìm chất béo: “9f = 395 − 15 − 50 = 330, vậy f = 330 : 9.” Bảo sai ở đâu?',
-      'An assumed breakfast has E = 395 kcal, p = 15 g, c = 50 g. Bao finds the fat: “9f = 395 − 15 − 50 = 330, so f = 330 : 9.” Where is the mistake?',
+      'An assumed breakfast has E = 395 kcal, p = 15 g, c = 50 g. Bao finds the fat: “9f = 395 − 15 − 50 = 330, so f = 330 ÷ 9.” Where is the mistake?',
       [o('Bảo phải chia cho 4, vì mỗi gam béo cho 4 kcal', 'Bao should divide by 4, as fat gives 4 kcal per gram', 'Hệ số 4 là của đạm và bột đường. Bước chia của Bảo ổn, con xem lại bước trừ.', 'The factor 4 belongs to protein and carbs. The dividing step is fine; check the subtracting step.'),
        o('Bảo phải cộng 15 và 50 vào 395 rồi mới chia', 'Bao should add 15 and 50 to 395 before dividing', 'E đã gồm cả đạm và bột đường rồi, nên không cộng thêm. Xem 15 và 50 đang có đơn vị gì.', 'E already includes protein and carbs, so nothing is added. Check the units of 15 and 50.'),
        o('Bảo lấy kcal trừ gam, chưa nhân p và c với 4', 'Bao took grams from kcal without multiplying by 4', 'Đúng! Phải đổi đạm và bột đường ra kcal rồi mới trừ.', 'Right! Protein and carbs must be turned into kcal before subtracting.', true),
