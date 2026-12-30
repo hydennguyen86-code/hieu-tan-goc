@@ -608,7 +608,7 @@
             explain: q('Lấy hình lớn trừ hình nhỏ: (x + 2)(x + 2) − x² = 4x + 4. Đây là nhân rồi trừ đa thức.', 'Big square minus small: (x + 2)(x + 2) − x² = 4x + 4. That is multiplying, then subtracting.') },
 
           { id: 'a-age', type: 'mcq', kind: 'real-world',
-            prompt: q('Em gái làm bài toán đoán tuổi và đọc kết quả 52. Anh Pi nói ngay một số tuổi. Số nào?', 'Your sister does the age trick and says the result is 52. Your brother names an age at once. Which one?'),
+            prompt: q('Trò đoán tuổi: lấy bình phương của (tuổi + 1) trừ bình phương của (tuổi − 1). Em gái đọc kết quả 52. Anh Pi nói ngay một số tuổi. Số nào?', 'Age trick: take the square of (age + 1) minus the square of (age − 1). Your sister says the result is 52. Your brother names an age at once. Which one?'),
             options: [
               { text: q('13 tuổi', '13'), correct: true, feedback: q('Đúng. Hiệu luôn bằng 4x, nên x = 52 : 4 = 13. Thử lại: 14² − 12² = 196 − 144 = 52.', 'Right. The difference is always 4x, so x = 52 ÷ 4 = 13. Check: 196 − 144 = 52.') },
               { text: q('26 tuổi', '26'), feedback: q('Con chia 2. Kiểm tra: 27² − 25² = 729 − 625 = 104, không phải 52.', 'You divided by 2. Check: 729 − 625 = 104, not 52.') },

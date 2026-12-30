@@ -188,7 +188,7 @@
         o('Một con sông lớn', 'A big river', 'Xích đạo là đường tưởng tượng, không có thật trên mặt đất như sông.', 'The equator is imaginary; it is not on the ground like a river.')
       ], 'Xích đạo chia Trái Đất thành bán cầu Bắc và bán cầu Nam.', 'The equator divides the Earth into the Northern and Southern Hemispheres.',
         fig(figEquator, 'Quả địa cầu, phía trên ghi cực Bắc. Ở giữa có đường nét đứt màu đỏ vòng ngang, mũi tên đỏ có dấu hỏi chỉ vào đường đó.', 'A globe with the North Pole marked at the top. A dashed red line goes round the middle; a red arrow with a question mark points at it.')),
-      q('n3-zones', 'compute', 'Quả địa cầu trong hình tô màu các đới khí hậu. Trái Đất có mấy đới khí hậu?', 'The globe is coloured by climate zones. How many climate zones does the Earth have?', [
+      q('n3-zones', 'compute', 'Trên quả địa cầu, mỗi dải màu là một đới khí hậu. Có tất cả mấy đới?', 'On the globe, each coloured band is one climate zone. How many zones are there in all?', [
         o('5 đới', '5 zones', 'Đúng rồi. 1 đới nóng, 2 đới ôn hoà, 2 đới lạnh.', 'Right. 1 hot zone, 2 temperate zones, 2 cold zones.', true),
         o('3 đới', '3 zones', 'Con mới đếm 3 loại là nóng, ôn hoà, lạnh. Đới ôn hoà và đới lạnh mỗi loại có 2.', 'You counted 3 kinds. There are 2 temperate and 2 cold zones.'),
         o('4 đới', '4 zones', 'Con quên đới nóng ở giữa, quanh xích đạo. Đếm lại từng dải màu từ trên xuống.', 'You missed the hot zone round the middle. Count each band from the top.')

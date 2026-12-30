@@ -538,14 +538,14 @@ test('m8-factoring: các câu còn lại được tính lại từ chính lời 
   // c-tich: vế phải là tích, vế trái không phải tích, hai vế bằng nhau
   const tich = Q('c-tich').options.map((o) => { const [l, r] = o.text.vi.split(' = '); assert.ok(sameExpr(l, r), o.text.vi); return !isProduct(l) && isProduct(r) && r.includes('('); });
   sameList(tich, [true, false, false, false]);
-  // c-group: hai ngoặc còn lại trùng nhau ngay, không ngược dấu
+  // c-group: hai ngoặc còn lại trùng nhau ngay; lựa chọn 3 sai dấu nên không bằng đề
   const G = Q('c-group'), P = '2x² + 10x − 3x − 15';
   assert.ok(G.prompt.vi.includes(P) && G.prompt.en.includes(P));
   const term = (t) => { const x = /^(−?)(\d*)(x?)(²?)$/.exec(t.trim()); return T((x[1] ? -1 : 1) * +(x[2] || 1), x[3] ? { x: x[4] ? 2 : 1 } : {}); };
-  const pairs = G.options.map((o) => { assert.ok(sameExpr(o.text.vi, P), o.text.vi); return [...o.text.vi.matchAll(/\(([^()]*)\)/g)].map((m) => m[1].replace(/ − /g, ' + −').split(' + ').map(term)); });
+  const pairs = G.options.map((o, i) => { assert.equal(sameExpr(o.text.vi, P), i !== 2, o.text.vi); return [...o.text.vi.matchAll(/\(([^()]*)\)/g)].map((m) => m[1].replace(/ − /g, ' + −').split(' + ').map(term)); });
   const direct = pairs.map((p) => p.every((x) => x.length === 2) && (() => { const g = M.groupPair(p[0].concat(p[1]), [[0, 1], [2, 3]]); return g.ok && !g.flipped; })());
   sameList(direct, [true, false, false, false]);
-  const flip = M.groupPair(pairs[2][0].concat(pairs[2][1]), [[0, 1], [2, 3]]); assert.equal(flip.ok && flip.flipped, true, 'lựa chọn 3 phải ra tích nhưng cần đổi dấu');
+  assert.ok(sameExpr('(2x² + 10x) − (3x + 15)', P) && G.options[2].feedback.vi.includes('−(3x + 15)'), 'lời nhận xét lựa chọn 3 phải nêu cách viết đúng');
   assert.equal(M.isTrivial(M.commonFactor(pairs[1][0])), true, 'cặp 2x² − 15 không có nhân tử chung');
   // p-forget: chỉ số 18 sai, thay bằng 3 thì đúng
   const F1 = Q('p-forget').prompt.vi.match(/viết (.*?) = (.*?)\. /);

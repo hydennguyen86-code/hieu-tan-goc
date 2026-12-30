@@ -406,8 +406,7 @@
             prompt: q('Cát lẫn trong nước muối. Con xếp các bước để lấy riêng cát và muối.', 'Sand is mixed into salt water. Put the steps in order to get the sand and the salt back.'),
             items: [
               { text: q('Đổ hỗn hợp qua giấy lọc', 'Pour the mixture through filter paper') },
-              { text: q('Cát nằm lại trên giấy lọc', 'The sand stays on the paper') },
-              { text: q('Hứng nước muối chảy xuống cốc', 'Catch the salt water in a glass') },
+              { text: q('Cát nằm lại trên giấy, nước muối chảy xuống cốc', 'The sand stays on the paper; the salt water runs into a glass') },
               { text: q('Đổ nước muối ra khay, phơi nắng', 'Pour the salt water onto a tray in the sun') },
               { text: q('Nước bay hơi hết, còn lại muối', 'The water evaporates; the salt is left') }
             ],

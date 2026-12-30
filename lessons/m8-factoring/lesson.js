@@ -611,7 +611,7 @@
           } },
           { type: 'check', question: {
             id: 'c-group', type: 'mcq', skills: ['reason'],
-            prompt: { vi: 'Nhóm cách nào để phân tích 2x² + 10x − 3x − 15 mà không phải đổi dấu ngoặc nào?', en: 'Which pairing factors 2x² + 10x − 3x − 15 without flipping the sign of any bracket?' },
+            prompt: { vi: 'Cách nhóm nào vừa đúng dấu, vừa giúp phân tích 2x² + 10x − 3x − 15 thành tích?', en: 'Which grouping keeps every sign right and helps factor 2x² + 10x − 3x − 15 into a product?' },
             options: [
               { text: { vi: '(2x² − 3x) + (10x − 15)', en: '(2x² − 3x) + (10x − 15)' }, correct: true,
                 feedback: { vi: 'Hai cặp cho x(2x − 3) + 5(2x − 3) = (2x − 3)(x + 5), hai ngoặc trùng nhau ngay.', en: 'The pairs give x(2x − 3) + 5(2x − 3) = (2x − 3)(x + 5); the brackets match at once.' } },
@@ -625,8 +625,8 @@
                   ]
                 },
                 feedback: { vi: 'Cặp đầu không có nhân tử chung nên không tạo ra ngoặc trùng với cặp sau.', en: 'The first pair shares no factor, so it cannot match the second pair.' } },
-              { text: { vi: '(2x² + 10x) + (−3x − 15)', en: '(2x² + 10x) + (−3x − 15)' },
-                feedback: { vi: 'Cặp đầu cho 2x(x + 5), cặp sau cho 3(−x − 5). Muốn trùng ngoặc thì phải đổi dấu.', en: 'The first pair gives 2x(x + 5), the second 3(−x − 5). To match them you must flip a sign.' } },
+              { text: { vi: '(2x² + 10x) − (3x − 15)', en: '(2x² + 10x) − (3x − 15)' },
+                feedback: { vi: 'Bỏ ngoặc sau ra −3x + 15, sai dấu của 15. Có dấu trừ đứng trước thì phải viết −(3x + 15).', en: 'Opening the second bracket gives −3x + 15, so 15 has the wrong sign. With a minus in front, write −(3x + 15).' } },
               { text: { vi: '(2x² + 10x − 3x) + (−15)', en: '(2x² + 10x − 3x) + (−15)' },
                 feedback: { vi: 'Rút x ở ba hạng tử đầu thì −15 vẫn đứng ngoài, kết quả chưa phải là tích.', en: 'Taking x out of the first three terms leaves −15 outside, so it is not a product.' } }
             ],

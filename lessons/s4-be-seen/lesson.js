@@ -357,8 +357,8 @@
             explain: q('Xe đạp đi đêm cần cả đèn trước và đèn sau.', 'A bike at night needs both a front and a rear light.') },
 
           { id: 's4sn-a2', type: 'mcq', kind: 'real-world',
-            prompt: q('Đường làng tối, An mặc áo trắng, Bình mặc áo đen. Giả sử xe cần 45 m để dừng. Tài xế khó nhận ra ai kịp lúc?',
-              'On a dark lane An wears white, Binh black. Suppose a car needs 45 m to stop. Whom can the driver hardly notice in time?'),
+            prompt: q('Đường làng tối, An mặc áo trắng, Bình mặc áo đen. Giả sử xe cần 45 m để dừng. Dùng số đo tầm nhìn trong bài: tài xế khó nhận ra ai kịp lúc?',
+              'On a dark lane An wears white, Binh black. Suppose a car needs 45 m to stop. Using the distances in this lesson, whom can the driver hardly notice in time?'),
             options: [
               { text: q('Cả bạn An và bạn Bình', 'Both An and Binh'),
                 feedback: q('Áo trắng thấy từ khoảng 60 m, còn hơn 45 m. Con xem lại áo đen.', 'White is seen from about 60 m, more than 45 m. Check black again.') },

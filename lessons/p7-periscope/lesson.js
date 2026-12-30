@@ -325,9 +325,9 @@
           { id: 'p7ps-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Hai gương song song cùng nghiêng 49 độ; tia ngang tới gương trên, xuống gương dưới rồi ra ngang; hai góc giữa các tia ghi dấu hỏi.', en: 'Two parallel mirrors tilted 49 degrees; a level ray meets the top one, goes to the bottom one and leaves level; the two angles between the rays show question marks.' }
+              alt: { vi: 'Hai gương song song cùng nghiêng 49 độ so với phương ngang; tia ngang tới gương trên, xuống gương dưới rồi ra ngang; hai góc giữa các tia ghi dấu hỏi.', en: 'Two parallel mirrors tilted 49 degrees from the horizontal; a level ray meets the top one, goes to the bottom one and leaves level; the two angles between the rays show question marks.' }
             },
-            prompt: { vi: 'Hai gương song song cùng nghiêng 49° (giả sử). Khi gương nghiêng 45°, góc giữa hai tia là 90°. Mỗi góc ?° trong hình bằng bao nhiêu?', en: 'Two parallel mirrors both tilt 49° (assumed). When the tilt is 45°, the angle between the rays is 90°. What is each ?° angle in the diagram?' },
+            prompt: { vi: 'Hai gương song song cùng nghiêng 49° so với phương ngang (giả sử). Khi gương nghiêng 45°, góc giữa hai tia là 90°. Mỗi góc ?° trong hình bằng bao nhiêu?', en: 'Two parallel mirrors both tilt 49° from the horizontal (assumed). When the tilt is 45°, the angle between the rays is 90°. What is each ?° angle in the diagram?' },
             options: [
               { text: { vi: '82°', en: '82°' }, correct: true, feedback: { vi: 'Chuẩn! Gương tăng 4° nên góc trong giảm 2 × 4° = 8°, còn 90° − 8° = 82° ở cả hai gương song song.', en: 'Right! Increasing mirror tilt by 4° reduces the interior angle by 8°, giving 90° − 8° = 82° at both parallel mirrors.' } },
               { text: { vi: '86°', en: '86°' }, feedback: { vi: 'Con mới trừ độ tăng của gương. Gương xoay thì tia phản xạ đổi hướng nhiều hơn hay ít hơn gương?', en: 'You only took away the change in the mirror. Does the reflected ray turn more or less than the mirror?' } },

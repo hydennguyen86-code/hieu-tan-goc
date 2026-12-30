@@ -298,7 +298,7 @@
               text: { vi: 'Một đới nóng, hai đới ôn hoà, hai đới lạnh: năm đới.', en: 'One hot zone, two temperate zones, and two cold zones: five zones in all.' } }
           ] },
           { type: 'check', question: { id: 'c-count', type: 'mcq',
-            prompt: { vi: 'Trên Trái Đất có mấy đới khí hậu?', en: 'How many climate zones are there on the Earth?' },
+            prompt: { vi: 'Đếm cả hai bán cầu, Trái Đất có tất cả mấy đới khí hậu?', en: 'Counting both hemispheres, how many climate zones does the Earth have in all?' },
             options: [
               { text: { vi: 'Ba đới: nóng, ôn hoà, lạnh.', en: 'Three: hot, temperate, cold.' }, feedback: { vi: 'Có ba loại đới, nhưng đới ôn hoà và đới lạnh mỗi loại có hai, ở hai bán cầu. Nên tất cả là năm đới.', en: 'There are three kinds, but there are two temperate zones and two cold zones, one in each hemisphere. So there are five zones in all.' } },
               { text: { vi: 'Năm đới, đối xứng qua xích đạo.', en: 'Five, matching across the equator.' }, correct: true, feedback: { vi: 'Đúng. Một đới nóng ở giữa, mỗi bên xích đạo có một đới ôn hoà và một đới lạnh.', en: 'Yes. One hot zone in the middle; on each side of the equator, one temperate zone and one cold zone.' } },
@@ -365,7 +365,7 @@
             explain: { vi: 'Lạnh, ôn hoà, nóng, ôn hoà, lạnh — hai nửa giống nhau như soi gương.', en: 'Cold, temperate, hot, temperate, cold: the two halves match like a mirror.' } },
 
           { id: 'p-count', type: 'numeric', kind: 'explain',
-            prompt: { vi: 'Trái Đất có tất cả bao nhiêu đới khí hậu?', en: 'How many climate zones does the Earth have in all?' },
+            prompt: { vi: 'Đếm cả đới ở hai bán cầu, Trái Đất có tất cả bao nhiêu đới khí hậu?', en: 'Counting the zones in both hemispheres, how many climate zones does the Earth have in all?' },
             answer: 5, unit: { vi: 'đới', en: 'zones' },
             commonErrors: [
               { value: 3, feedback: { vi: 'Con mới đếm 3 loại là nóng, ôn hoà, lạnh. Nhưng đới ôn hoà có 2 đới, đới lạnh cũng có 2 đới.', en: 'You counted 3 kinds: hot, temperate, cold. But there are 2 temperate zones and 2 cold zones.' } },

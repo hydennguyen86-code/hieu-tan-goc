@@ -459,10 +459,10 @@
             explain: { vi: 'Với vật rắn khô, ma sát gần như không phụ thuộc diện tích tiếp xúc nhưng tăng theo lực ép: hai viên gạch ép gấp đôi nên cần khoảng 16 N.', en: 'For dry solid objects friction hardly depends on contact area but grows with the pressing force: two bricks press twice as hard, so about 16 N is needed.' } },
 
           { id: 'p-number', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Một hộp nằm trên sàn. Khi kéo 3 N, hộp đứng yên. Khi kéo 5 N, hộp vẫn đứng yên. Khi kéo 6,5 N, hộp bắt đầu trượt. Khi con đang kéo 5 N, lực ma sát tác dụng lên hộp là bao nhiêu niutơn?', en: 'A box sits on the floor. Pull with 3 N: it stays. Pull with 5 N: it still stays. Pull with 6.5 N: it starts sliding. While you pull with 5 N, how many newtons of friction act on the box?' },
+            prompt: { vi: 'Một hộp nằm trên sàn. Khi kéo 3 N, hộp đứng yên. Khi kéo 5 N, hộp vẫn đứng yên. Khi kéo 6 N, hộp bắt đầu trượt. Khi con đang kéo 5 N, lực ma sát tác dụng lên hộp là bao nhiêu niutơn?', en: 'A box sits on the floor. Pull with 3 N: it stays. Pull with 5 N: it still stays. Pull with 6 N: it starts sliding. While you pull with 5 N, how many newtons of friction act on the box?' },
             answer: 5, tolerance: 0, unit: { vi: 'N', en: 'N' },
             commonErrors: [
-              { value: 6.5, feedback: { vi: '6,5 N là mức lớn nhất mà ma sát nghỉ đạt được. Khi con mới kéo 5 N, nó chưa cần lớn tới mức đó.', en: '6.5 N is the largest value static friction can reach. While you pull with only 5 N it does not need to be that big.' } },
+              { value: 6, feedback: { vi: '6 N là mức lớn nhất mà ma sát nghỉ đạt được. Khi con mới kéo 5 N, nó chưa cần lớn tới mức đó.', en: '6 N is the largest value static friction can reach. While you pull with only 5 N it does not need to be that big.' } },
               { value: 0, feedback: { vi: 'Nếu ma sát bằng 0 thì lực kéo 5 N đã làm hộp chuyển động rồi.', en: 'If friction were zero, the 5 N pull would already have moved the box.' } },
               { value: 3, feedback: { vi: '3 N là ma sát lúc con kéo 3 N. Giờ con kéo 5 N, ma sát nghỉ đã tự lớn lên theo.', en: '3 N was the friction when you pulled with 3 N. Now you pull with 5 N and static friction has grown to match.' } }
             ],

@@ -843,8 +843,8 @@
      },
      {
       "text": {
-       "vi": "Dựng đường trung trực cạnh AB",
-       "en": "Draw perpendicular bisector of AB"
+       "vi": "Dựng đường trung trực d1 của cạnh AB",
+       "en": "Draw d1, perpendicular bisector of AB"
       },
       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"200,42 88,188 312,188\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"94.8\" y1=\"77.3\" x2=\"251.1\" y2=\"197.2\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><polyline points=\"135.5,126.1 146.6,134.6 155.1,123.5\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"144.0\" cy=\"115.0\" r=\"4.5\" fill=\"#1e293b\"/><text x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"68\" y=\"196\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"332\" y=\"196\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"84.8\" y=\"71.3\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">d₁</text></svg>",
       "alt": {
@@ -854,8 +854,8 @@
      },
      {
       "text": {
-       "vi": "Dựng đường trung trực cạnh BC",
-       "en": "Draw perpendicular bisector of BC"
+       "vi": "Dựng đường trung trực cạnh BC, cắt d1 tại O",
+       "en": "Draw perpendicular bisector of BC, meeting d1 at O"
       },
       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"200,42 88,188 312,188\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"94.8\" y1=\"77.3\" x2=\"251.1\" y2=\"197.2\" stroke=\"#64748b\" stroke-width=\"2.2\"/><line x1=\"200\" y1=\"22\" x2=\"200\" y2=\"206\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M216,188 L216,172 L200,172\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"200.0\" cy=\"158.0\" r=\"5.5\" fill=\"#1e293b\"/><text x=\"180\" y=\"34\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"68\" y=\"196\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"332\" y=\"196\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"218.0\" y=\"162.0\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"216\" y=\"42\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">d₂</text><text x=\"84.8\" y=\"71.3\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">d₁</text></svg>",
       "alt": {
