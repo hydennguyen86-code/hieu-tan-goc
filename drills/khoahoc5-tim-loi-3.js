@@ -280,7 +280,7 @@
             {"vi":"Trứng, nhộng, vịt lớn","en":"Egg, pupa, adult duck","loi":{"vi":"Vịt có lúc nào nằm yên trong vỏ kén để đổi hình không?","en":"Does a duck ever lie still in a case and change shape?"}},
             {"vi":"Trứng, ấu trùng, vịt con, vịt lớn","en":"Egg, larva, duckling, adult duck","loi":{"vi":"Con vừa chui ra khỏi vỏ trứng vịt trông thế nào?","en":"What does the animal that hatches from a duck egg look like?"}}],
           {"vi":"Vịt con nở ra đã giống vịt lớn, chỉ nhỏ hơn và có lông tơ. Vì thế vòng đời vịt không có ấu trùng và nhộng như kiến.","en":"A duckling already looks like a duck, only smaller and fluffy. So a duck has no larva or pupa as an ant does."},
-          {"loai":"day","o":[{"vi":"Trứng","en":"Egg"},{"vi":"Ấu trùng","en":"Larva"},{"vi":"Nhộng","en":"Pupa"},{"vi":"Kiến lớn","en":"Adult ant"}],"alt":{"vi":"Dãy 3 bước: Trứng; Ấu trùng; Nhộng; Kiến lớn.","en":"Three steps: Egg; Larva; Pupa; Adult ant."}}),
+          {"loai":"day","o":[{"vi":"Trứng","en":"Egg"},{"vi":"Ấu trùng","en":"Larva"},{"vi":"Nhộng","en":"Pupa"},{"vi":"Kiến lớn","en":"Adult ant"}],"alt":{"vi":"Dãy 4 bước: Trứng; Ấu trùng; Nhộng; Kiến lớn.","en":"Four steps: Egg; Larva; Pupa; Adult ant."}}),
         q("s5-lc-use-tt5", "s5-life-cycles", 0,
           {"vi":"Quỳnh thấy một con bướm rất nhỏ rồi nghĩ như sơ đồ. Quỳnh làm đúng hết chưa, hay sai ở đâu?","en":"Quynh sees a very small butterfly and thinks as the chart shows. Is it all correct, or where does Quynh go wrong?"},
           {"vi":"Sai bước 1, vì bướm có cánh là đã trưởng thành","en":"Wrong at step 1, because a winged butterfly is already an adult"},

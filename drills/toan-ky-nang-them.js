@@ -254,7 +254,7 @@
   FIG['data-line-g2'] = lineChart(['T2', 'T3', 'T4', 'T5', 'T6'], [200, 180, 240, 210, 300], 150, 300, 50,
     'Biểu đồ lượt khách: T2 200, T3 180, T4 240, T5 210, T6 300.', 'Visitors chart: Mon 200, Tue 180, Wed 240, Thu 210, Fri 300.');
   FIG['data-line-g3'] = lineChart(['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4'], [120, 150, 150, 190], 100, 200, 25,
-    'Biểu đồ số sách mượn: tuần 1 120, tuần 2 150, tuần 3 150, tuần 4 190.', 'Books borrowed chart: week 1 is 120, week 2 is 150, week 3 is 150, week 4 is 190.');
+    'Biểu đồ số sách mượn: tuần 1: 120, tuần 2: 150, tuần 3: 150, tuần 4: 190.', 'Books borrowed chart: week 1 is 120, week 2 is 150, week 3 is 150, week 4 is 190.');
   FIG['data-line-g4'] = lineChart(['Tháng 9', 'Tháng 10', 'Tháng 11'], [40, 45, 65], 30, 70, 10,
     'Biểu đồ doanh thu (triệu đồng): tháng 9 40, tháng 10 45, tháng 11 65.', 'Sales chart (million dong): September 40, October 45, November 65.');
   FIG['pop-check-g3'] = svg(420, 240, rect(40, 30, 260, 150, '(x + 5) m', '(x + 1) m', { fill: '#bbf7d0' }), 'Vườn hình chữ nhật dài (x + 5) m, rộng (x + 1) m.', 'A rectangular garden (x + 5) m long and (x + 1) m wide.');

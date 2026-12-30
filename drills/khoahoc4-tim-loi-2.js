@@ -381,7 +381,7 @@
             {"vi":"Như cũ, vì cá quả không ăn rong","en":"No change, as they do not eat weed","loi":{"vi":"Cá quả ăn cá nhỏ. Cá nhỏ sống nhờ thứ gì?","en":"Snakeheads eat small fish. What do small fish live on?"}},
             {"vi":"Nhiều lên, vì hồ thoáng hơn","en":"They increase, with more open water","loi":{"vi":"Hồ thoáng hơn, nhưng thức ăn của cá quả còn nhiều không?","en":"There is more open water, but is there still plenty to eat?"}}],
           {"vi":"Hết rong thì cá nhỏ thiếu thức ăn và ít đi, cá quả thiếu mồi nên ít đi theo. Con vật không ăn cây vẫn cần tới cây.","en":"Without weed, small fish lack food and drop, so snakeheads lack food and drop too. Animals that never eat plants still depend on them."},
-          {"loai":"day","o":[{"vi":"Rong","en":"Waterweed"},{"vi":"Cá nhỏ","en":"Small fish"},{"vi":"Cá quả","en":"Snakehead"},{"vi":"Bồ nông","en":"Pelican"}],"alt":{"vi":"Dãy 3 bước: Rong; Cá nhỏ; Cá quả; Bồ nông.","en":"Three steps: Waterweed; Small fish; Snakehead; Pelican."}})
+          {"loai":"day","o":[{"vi":"Rong","en":"Waterweed"},{"vi":"Cá nhỏ","en":"Small fish"},{"vi":"Cá quả","en":"Snakehead"},{"vi":"Bồ nông","en":"Pelican"}],"alt":{"vi":"Dãy 4 bước: Rong; Cá nhỏ; Cá quả; Bồ nông.","en":"Four steps: Waterweed; Small fish; Snakehead; Pelican."}})
       ]
     }
   ];
