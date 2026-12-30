@@ -435,7 +435,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><circle cx=\"116\" cy=\"96\" r=\"66\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2.5\"/><circle cx=\"92\" cy=\"74\" r=\"10\" fill=\"#2563eb\"/><circle cx=\"136\" cy=\"72\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"114\" cy=\"100\" r=\"10\" fill=\"#059669\"/><circle cx=\"88\" cy=\"118\" r=\"10\" fill=\"#7c3aed\"/><circle cx=\"142\" cy=\"118\" r=\"10\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"116\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Cần đại diện</text><text class=\"en\" x=\"116\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Representative</text></g><circle cx=\"296\" cy=\"96\" r=\"50\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><circle cx=\"280\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"312\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"296\" cy=\"112\" r=\"10\" fill=\"#ea580c\"/><line x1=\"258\" y1=\"58\" x2=\"334\" y2=\"134\" stroke=\"#dc2626\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Mẫu lệch</text><text class=\"en\" x=\"296\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Biased sample</text></g></svg>",
    "alt": {
     "vi": "Vòng tròn toàn trường nhiều màu so với vòng tròn mẫu lệch chỉ một màu bị gạch chéo.",
-    "en": "Multicolored school population circle beside a biased single-colour sample crossed out."
+    "en": "Multicoloured school population circle beside a biased single-colour sample crossed out."
    }
   }
  },
@@ -487,7 +487,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M68,70 L68,26 A44,44 0 0 1 96.3,103.7 Z\" fill=\"#3b82f6\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M68,70 L96.3,103.7 A44,44 0 0 1 24.7,77.6 Z\" fill=\"#475569\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M68,70 L24.7,77.6 A44,44 0 0 1 68,26 Z\" fill=\"#fb923c\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"152\" y=\"78\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">108%</text></svg>",
       "alt": {
        "vi": "Hình tròn biểu đồ quạt ghi tổng 108 phần trăm.",
-       "en": "Pie chart circle labeled with a total of 108 percent."
+       "en": "Pie chart circle labelled with a total of 108 percent."
       },
       "bucket": "b1",
       "feedback": {

@@ -722,7 +722,7 @@
   "kind": "find-error",
   "prompt": {
    "vi": "Muốn biết môn thể thao yêu thích của cả khối 7, An chỉ phỏng vấn 15 bạn trong đội bóng rổ rồi kết luận cả khối thích bóng rổ nhất. An sai ở đâu? Con nên làm lại thế nào?",
-   "en": "To find grade 7's favorite sport, An surveys only 15 basketball team players and concludes basketball is #1. Where is An wrong, and how should An fix it?"
+   "en": "To find grade 7's favourite sport, An surveys only 15 basketball team players and concludes basketball is #1. Where is An wrong, and how should An fix it?"
   },
   "points": [
    {

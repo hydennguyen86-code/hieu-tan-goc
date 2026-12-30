@@ -430,7 +430,7 @@
         [
           o("km", "km", "Ki-lô-mét dùng đo quãng đường giữa các nơi, quá lớn so với hạt gạo.", "Kilometres measure long roads, far too big for a grain of rice."), // lỗi: chọn đơn vị đo quãng đường dài
           o("m", "m", "Mét dùng đo chiều cao phòng học hay sân, quá lớn với bề dày đồng xu.", "Metres measure rooms or yards, too big for a coin thickness."), // lỗi: chọn đơn vị đo vật cao
-          o("dm", "dm", "Đề-xi-mét dài bằng một gang tay ngắn, lớn hơn nhiều so với hạt gạo.", "A decimeter is about a hand width, much bigger than a grain of rice."), // lỗi: chọn đơn vị lớn hơn cm
+          o("dm", "dm", "Đề-xi-mét dài bằng một gang tay ngắn, lớn hơn nhiều so với hạt gạo.", "A decimetre is about a hand width, much bigger than a grain of rice."), // lỗi: chọn đơn vị lớn hơn cm
           o("mm", "mm", "Mi-li-mét dùng đo các vật rất nhỏ như bề dày đồng xu hay hạt gạo.", "Millimetres measure tiny lengths like a coin thickness or rice grain.", true)
         ], "Vật rất nhỏ như bề dày đồng xu hoặc hạt gạo đo bằng mi-li-mét (mm).",
         "Very small lengths like coin thickness or rice grains use millimetres (mm).", FIG["km-unit-de1"]),

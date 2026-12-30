@@ -539,7 +539,7 @@
             explain: { vi: '(−2)⁶ : (−2)² = (−2)⁴ = 64 : 4 = 16. Mỗi khi giảm số mũ đi 2, giá trị chia cho bình phương của cơ số.', en: '(−2)⁶ : (−2)² = (−2)⁴ = 64 : 4 = 16. Each time the exponent drops by 2, divide by the square of the base.' } },
 
           { id: 'p-val', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Tính giá trị của (−0,5)³. Trả lời bằng số thập phân.', en: 'Compute (−0,5)³. Answer with a decimal.' },
+            prompt: { vi: 'Tính giá trị của (−0,5)³. Trả lời bằng số thập phân.', en: 'Compute (−0.5)³. Answer with a decimal.' },
             answer: -0.125, tolerance: 0.0001,
             commonErrors: [
               { value: 0.125, feedback: { vi: 'Độ lớn đúng (0,5·0,5·0,5 = 0,125) nhưng con quên dấu. Số mũ 3 là lẻ nên kết quả âm.', en: 'The size is right (0.5 × 0.5 × 0.5 = 0.125) but you dropped the sign. Exponent 3 is odd, so it is negative.' } },

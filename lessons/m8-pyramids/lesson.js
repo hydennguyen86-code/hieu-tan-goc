@@ -135,7 +135,7 @@
     208
   );
 
-  /* 6. Summary: square pyramid with height h (to the center of the base) and slant height d (to the midpoint of a base edge). */
+  /* 6. Summary: square pyramid with height h (to the centre of the base) and slant height d (to the midpoint of a base edge). */
   var picSummary = card(
     '<polygon points="102,150 242,150 284,116 144,116" fill="#dbeafe" stroke="none"/>' +
     '<line x1="102" y1="150" x2="144" y2="116" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>' +
@@ -345,13 +345,13 @@
                 kind: 'explain',
                 prompt: {
                   vi: 'Trên hình, O là tâm đáy, M là trung điểm BC. Đoạn nào là trung đoạn dùng để tính diện tích xung quanh?',
-                  en: 'In the figure, O is the center of the base and M is the midpoint of BC. Which segment is the slant height used for the lateral area?'
+                  en: 'In the figure, O is the centre of the base and M is the midpoint of BC. Which segment is the slant height used for the lateral area?'
                 },
                 figure: {
                   svg: picCheckParts,
                   alt: {
                     vi: 'Hình chóp tứ giác đều đánh dấu ba đoạn từ đỉnh S: SO (xanh lá đứt) vuông góc đáy, SM (cam) tới trung điểm BC, và cạnh bên SC (xanh dương).',
-                    en: 'Square pyramid marking three segments from apex S: green dashed SO to base center, orange SM to midpoint of BC, and blue lateral edge SC.'
+                    en: 'Square pyramid marking three segments from apex S: green dashed SO to base centre, orange SM to midpoint of BC, and blue lateral edge SC.'
                   }
                 },
                 explain: {
@@ -440,7 +440,7 @@
               },
               {
                 text: { vi: '√73 cm', en: '√73 cm' },
-                feedback: { vi: '√73 = √(3² + 8²) dùng cả cạnh đáy 8 cm. Từ tâm đáy đến trung điểm một cạnh đáy chỉ dài nửa cạnh đáy.', en: '√73 = √(3² + 8²) uses the full 8 cm edge. From the center of the base to the midpoint of a base edge is only half an edge.' }
+                feedback: { vi: '√73 = √(3² + 8²) dùng cả cạnh đáy 8 cm. Từ tâm đáy đến trung điểm một cạnh đáy chỉ dài nửa cạnh đáy.', en: '√73 = √(3² + 8²) uses the full 8 cm edge. From the centre of the base to the midpoint of a base edge is only half an edge.' }
               }
             ]
           },
@@ -456,7 +456,7 @@
               svg: picHeightSlant,
               alt: {
                 vi: 'Hình chóp tứ giác đều có cạnh đáy 16 cm, chiều cao 6 cm vẽ nét đứt từ đỉnh tới tâm đáy, trung đoạn 10 cm vẽ từ đỉnh tới trung điểm một cạnh đáy',
-                en: 'Square pyramid with base edge 16 cm, height 6 cm dashed from the apex to the center of the base, and slant height 10 cm from the apex to the midpoint of a base edge'
+                en: 'Square pyramid with base edge 16 cm, height 6 cm dashed from the apex to the centre of the base, and slant height 10 cm from the apex to the midpoint of a base edge'
               }
             },
             explain: {
@@ -555,7 +555,7 @@
               svg: picTent,
               alt: {
                 vi: 'Chiếc lều hình chóp tứ giác đều có cạnh đáy 3 m, chiều cao 2 m từ đỉnh tới tâm nền, trung đoạn 2,5 m từ đỉnh tới giữa mép trước',
-                en: 'Square-pyramid tent with base edge 3 m, height 2 m from the top to the center of the floor, and slant height 2.5 m from the top to the middle of the front edge'
+                en: 'Square-pyramid tent with base edge 3 m, height 2 m from the top to the centre of the floor, and slant height 2.5 m from the top to the middle of the front edge'
               }
             },
             explain: {

@@ -776,7 +776,7 @@
       "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"260\" height=\"150\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"68\" y=\"20\" width=\"124\" height=\"84\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"130\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">S = 50 m²</text><text x=\"130\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">a = √50</text></svg>",
       "alt": {
        "vi": "Hình vuông ghi diện tích S = 50 m² và cạnh a = √50.",
-       "en": "Square labeled area S = 50 m² and side a = sqrt(50)."
+       "en": "Square labelled area S = 50 m² and side a = sqrt(50)."
       }
      },
      {

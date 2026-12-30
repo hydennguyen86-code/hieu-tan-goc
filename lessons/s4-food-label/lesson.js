@@ -333,7 +333,7 @@
             items: [
               { text: b('Bó rau xanh tươi, không dập nát, mua ở quầy sạch', 'Crisp green vegetables from a clean stall'), bucket: 'ok', feedback: b('Rau tươi, sạch, không héo úa hay mùi lạ là dấu hiệu an toàn.', 'Fresh, crisp vegetables with no spoilage signs are safe choices.') },
               { text: b('Gói bánh quy bị rách mép, kiến bò vào bên trong', 'Biscuit pack with a torn seam and ants inside'), bucket: 'no', feedback: b('Bao bì đã rách hở khiến bụi bẩn và côn trùng lọt vào, không nên ăn.', 'A torn pack lets dirt and insects inside, so do not eat it.') },
-              { text: b('Miếng thịt đổi màu xám, sờ vào thấy nhớt dính tay', 'Greyish meat that feels slimy to the touch'), bucket: 'no', feedback: b('Đổi màu và có nhớt là dấu hiệu thịt đã hỏng, báo người lớn bỏ đi.', 'Discoloration and slime show spoilage; tell an adult to discard it.') },
+              { text: b('Miếng thịt đổi màu xám, sờ vào thấy nhớt dính tay', 'Greyish meat that feels slimy to the touch'), bucket: 'no', feedback: b('Đổi màu và có nhớt là dấu hiệu thịt đã hỏng, báo người lớn bỏ đi.', 'Discolouration and slime show spoilage; tell an adult to discard it.') },
               { text: b('Lọ mứt nắp kín chặt, còn hạn và để nơi khô ráo', 'Tightly sealed jam jar, in date in a dry spot'), bucket: 'ok', feedback: b('Đủ dấu hiệu an toàn: còn hạn, nắp kín chặt và bảo quản đúng.', 'Meets safety checks: in date, sealed tight and stored right.') }
             ],
             explain: b('Thực phẩm an toàn cần nguyên vẹn, tươi sạch, đúng điều kiện bảo quản và rõ nguồn gốc.', 'Safe food is intact, fresh, properly stored and from a reliable source.')

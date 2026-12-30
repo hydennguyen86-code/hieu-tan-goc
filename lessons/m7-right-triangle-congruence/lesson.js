@@ -253,7 +253,7 @@
           { type: 'figure', svg: figFailHyp,
             alt: q('Hai tam giác vuông cùng cạnh huyền 5 cm: hình trái cao, hình phải bè.', 'Two right triangles sharing a 5 cm hypotenuse: one tall, one flat.'),
             caption: q('Cùng cạnh huyền mà hai cạnh góc vuông khác hẳn nhau.', 'Same hypotenuse, completely different legs.') },
-          { type: 'callout', kind: 'myth', text: q('**Chỉ cần cạnh huyền bằng nhau.** Hai tam giác ở hình trên cùng có cạnh huyền 5 cm nhưng cặp cạnh góc vuông là 4 cm; 3 cm và 4,5 cm; 2,1 cm. Chúng không chồng khít.', '**Matching hypotenuses are enough.** The two triangles above share a 5 cm hypotenuse, yet their legs are 4 cm; 3 cm versus 4.5 cm; 2.1 cm. They cannot fit.') },
+          { type: 'callout', kind: 'myth', text: q('**Chỉ cần cạnh huyền bằng nhau.** Hai tam giác ở hình trên cùng có cạnh huyền 5 cm nhưng cặp cạnh góc vuông là 4 cm; 3 cm và 4,5 cm; khoảng 2,2 cm. Chúng không chồng khít.', '**Matching hypotenuses are enough.** The two triangles above share a 5 cm hypotenuse, yet their legs are 4 cm; 3 cm versus 4.5 cm; about 2.2 cm. They cannot fit.') },
           { type: 'check', question: ask('c-hg', 'explain', '△ABC vuông tại A và △DEF vuông tại D có BC = EF, góc B = góc E. Vì sao hai tam giác bằng nhau?', 'Triangles ABC and DEF are right-angled at A and D, with BC = EF and angle B = E. Why are they congruent?', [
             option('Cạnh huyền BC = EF và góc B = góc E.', 'Hypotenuse BC = EF and angle B = E.', 'Đúng trường hợp cạnh huyền – góc nhọn.', 'This is exactly the hypotenuse–acute angle case.', true),
             option('Cả hai tam giác đều có góc vuông.', 'Both triangles have a right angle.', 'Góc vuông tam giác nào cũng có, tự nó không làm hai tam giác bằng nhau.', 'Every right triangle has one; on its own it proves nothing.'),
@@ -475,7 +475,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,114 28,24.4 156,114\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M28,100 L42,100 L42,114\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M128,114 A28,28 0 0 1 133.1,97.9\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"130\" y=\"50\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"82\" y=\"107\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">35°</text></svg>",
       "alt": {
        "vi": "Tam giác vuông ghi cạnh huyền 5 cm và góc nhọn 35 độ.",
-       "en": "Right triangle labeled hypotenuse 5 cm and acute angle 35 degrees."
+       "en": "Right triangle labelled hypotenuse 5 cm and acute angle 35 degrees."
       },
       "bucket": "b1",
       "feedback": {
@@ -491,7 +491,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"36,112 36,30 145.3,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M46,112 L46,102 L36,102\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"140\" y=\"56\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">10 cm</text><text x=\"18\" y=\"81\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">6</text></svg>",
       "alt": {
        "vi": "Tam giác vuông ghi cạnh huyền 10 cm và một cạnh góc vuông 6 cm.",
-       "en": "Right triangle labeled hypotenuse 10 cm and one leg 6 cm."
+       "en": "Right triangle labelled hypotenuse 10 cm and one leg 6 cm."
       },
       "bucket": "b2",
       "feedback": {
@@ -507,7 +507,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,100 44,22 148,100\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M54,100 L54,90 L44,90\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"25\" y=\"71\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"96\" y=\"131\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">4 cm</text></svg>",
       "alt": {
        "vi": "Tam giác vuông ghi hai cạnh góc vuông dài 3 cm và 4 cm.",
-       "en": "Right triangle labeled with two legs 3 cm and 4 cm."
+       "en": "Right triangle labelled with two legs 3 cm and 4 cm."
       },
       "bucket": "b3",
       "feedback": {

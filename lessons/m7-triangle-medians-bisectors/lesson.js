@@ -398,7 +398,7 @@
             { svg: picTwoMed, alt: { vi: 'Một tam giác tù khác: hai trung tuyến BN, CP cắt nhau tại G đỏ; trung tuyến thứ ba AM vẽ nét đứt cũng đi qua G.', en: 'A different, obtuse triangle: medians BN and CP cross at the red point G; the third median AM, dashed, also passes through G.' },
               text: { vi: 'Định lí 1 đúng với **mọi** tam giác, kể cả tam giác tù. Nên chỉ cần vẽ hai trung tuyến là tìm được G.', en: 'Theorem 1 holds for **every** triangle, obtuse ones too. So two medians are enough to find G.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"G là trung điểm của đường trung tuyến."** Sai. G gần đỉnh hơn gần trung điểm: GA = 2·GM, không phải GA = GM. Trên hình 3, G nằm ở vạch chia thứ hai tính từ A.', en: '**"G is the midpoint of the median."** False. G is closer to the corner than to the midpoint: GA = 2 GM, not GA = GM. Look at the second third-mark from A.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"G là trung điểm của đường trung tuyến."** Sai. G gần trung điểm hơn gần đỉnh: GA = 2·GM, không phải GA = GM. Trên hình 3, G nằm ở vạch chia thứ hai tính từ A.', en: '**"G is the midpoint of the median."** False. G is closer to the midpoint than to the corner: GA = 2 GM, not GA = GM. Look at the second third-mark from A.' } },
           { type: 'check', question: { id: 'c-mid', type: 'mcq',
             prompt: { vi: 'Tam giác ABC có trung tuyến AM và trọng tâm G. Phát biểu nào đúng?', en: 'AM is a median of triangle ABC and G is its centroid. Which statement is true?' },
             options: [

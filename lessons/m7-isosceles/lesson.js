@@ -453,7 +453,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"34,114 100,24 166,114\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"66\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50°</text><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">80°</text></svg>",
       "alt": {
        "vi": "Tam giác ghi hai góc 50 độ và 80 độ.",
-       "en": "Triangle labeled with two angles 50 degrees and 80 degrees."
+       "en": "Triangle labelled with two angles 50 degrees and 80 degrees."
       },
       "bucket": "b1",
       "feedback": {
@@ -485,7 +485,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,112 131.5,25.2 172,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"72\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">40°</text><text x=\"138\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">65°</text></svg>",
       "alt": {
        "vi": "Tam giác ghi hai góc 40 độ và 65 độ.",
-       "en": "Triangle labeled with two angles 40 degrees and 65 degrees."
+       "en": "Triangle labelled with two angles 40 degrees and 65 degrees."
       },
       "bucket": "b3",
       "feedback": {
@@ -501,7 +501,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"46,112 100,22 154,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"50\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"150\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">6 cm</text></svg>",
       "alt": {
        "vi": "Tam giác có cả ba cạnh đều dài 6 cm.",
-       "en": "Triangle with all three sides labeled 6 cm."
+       "en": "Triangle with all three sides labelled 6 cm."
       },
       "bucket": "b2",
       "feedback": {

@@ -506,7 +506,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,38 L46,96 L94,96 L100,38 Z\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M43,54 L46,95 L94,95 L97,54 Z\" fill=\"#bae6fd\"/><rect x=\"56\" y=\"46\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"50\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"128\" y=\"24\" width=\"12\" height=\"58\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"131\" y=\"74\" width=\"6\" height=\"8\" rx=\"3\" fill=\"#dc2626\"/><circle cx=\"134\" cy=\"86\" r=\"10\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">0 °C</text></svg>",
       "alt": {
        "vi": "Cốc nước đá đang tan với nhãn 0 °C.",
-       "en": "Cup of melting ice labeled 0 °C."
+       "en": "Cup of melting ice labelled 0 °C."
       }
      },
      {
@@ -517,7 +517,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,38 L46,96 L94,96 L100,38 Z\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M43,54 L46,95 L94,95 L97,54 Z\" fill=\"#bae6fd\"/><rect x=\"128\" y=\"24\" width=\"12\" height=\"58\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"131\" y=\"60\" width=\"6\" height=\"22\" rx=\"3\" fill=\"#dc2626\"/><circle cx=\"134\" cy=\"86\" r=\"10\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">25 °C</text></svg>",
       "alt": {
        "vi": "Cốc nước lọc mát ở nhiệt độ phòng 25 °C.",
-       "en": "Glass of cool room-temperature water labeled 25 °C."
+       "en": "Glass of cool room-temperature water labelled 25 °C."
       }
      },
      {
@@ -539,7 +539,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,38 L46,96 L94,96 L100,38 Z\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M43,54 L46,95 L94,95 L97,54 Z\" fill=\"#bae6fd\"/><path d=\"M62,34 Q58,26 64,18 M70,32 Q66,24 72,16 M78,34 Q74,26 80,18\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"128\" y=\"24\" width=\"12\" height=\"58\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"131\" y=\"28\" width=\"6\" height=\"54\" rx=\"3\" fill=\"#dc2626\"/><circle cx=\"134\" cy=\"86\" r=\"10\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">100 °C</text></svg>",
       "alt": {
        "vi": "Ấm nước đang sôi sủi bọt 100 °C.",
-       "en": "Boiling kettle with bubbles labeled 100 °C."
+       "en": "Boiling kettle with bubbles labelled 100 °C."
       }
      }
     ],

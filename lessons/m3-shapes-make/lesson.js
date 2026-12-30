@@ -475,7 +475,7 @@
       "bucket": "b3",
       "feedback": {
        "vi": "Muốn vẽ đường tròn đều quanh tâm O, con dùng compa.",
-       "en": "Use a compass to draw an even circle around center O."
+       "en": "Use a compass to draw an even circle around centre O."
       }
      },
      {

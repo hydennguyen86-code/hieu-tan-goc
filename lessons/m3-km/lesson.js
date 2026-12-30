@@ -576,7 +576,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"172\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">8 mm</text></svg>",
       "alt": {
        "vi": "Hạt gạo nhỏ ghi 8 mm",
-       "en": "Tiny rice grain labeled 8 mm"
+       "en": "Tiny rice grain labelled 8 mm"
       }
      },
      {
@@ -587,7 +587,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"172\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">500 m</text></svg>",
       "alt": {
        "vi": "Đoạn đường ngắn ghi 500 m",
-       "en": "Short road labeled 500 m"
+       "en": "Short road labelled 500 m"
       }
      },
      {
@@ -609,7 +609,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"172\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">2 km</text></svg>",
       "alt": {
        "vi": "Cột mốc đường ghi 2 km",
-       "en": "Milestone labeled 2 km"
+       "en": "Milestone labelled 2 km"
       }
      }
     ],

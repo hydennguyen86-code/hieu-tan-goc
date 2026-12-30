@@ -569,7 +569,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"34,36 74,36 86,44 74,52 34,52\" fill=\"#475569\"/><rect x=\"26\" y=\"36\" width=\"8\" height=\"16\" rx=\"2\" fill=\"#fde68a\"/><text x=\"140\" y=\"50\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">+ 5 000</text><rect x=\"20\" y=\"76\" width=\"160\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"103\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">8 000x + 5 000</text></svg>",
       "alt": {
        "vi": "Cây bút kèm nhãn cộng 5 000 ghép vào 8 000x.",
-       "en": "Pen labeled plus 5,000 added to 8,000x."
+       "en": "Pen labelled plus 5,000 added to 8,000x."
       }
      },
      {

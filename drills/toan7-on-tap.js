@@ -788,7 +788,7 @@
         o("Thời gian đi từ nhà đến trường (phút)", "Travel time from home to school (minutes)", "Thời gian tính bằng phút là dữ liệu số.", "Travel time in minutes is numerical data.")], // lỗi: nhầm thời gian với dữ liệu chữ
       "Tên phương tiện đi học là dữ liệu không phải số (dữ liệu định tính); ba mục kia đều là số liệu.",
       "Mode of transport is categorical (non-numerical); the other three are numbers."),
-    q("data-kind-de2", "find-error", "data-kind", "m7-data", "Muốn biết môn thể thao học sinh toàn trường thích nhất, An chỉ phát phiếu cho 30 bạn ở câu lạc bộ Bóng đá. Mẫu khảo sát của An sai ở đâu?", "To find the whole school's favorite sport, An surveys only 30 students in the Football Club. What is wrong with the sample?",
+    q("data-kind-de2", "find-error", "data-kind", "m7-data", "Muốn biết môn thể thao học sinh toàn trường thích nhất, An chỉ phát phiếu cho 30 bạn ở câu lạc bộ Bóng đá. Mẫu khảo sát của An sai ở đâu?", "To find the whole school's favourite sport, An surveys only 30 students in the Football Club. What is wrong with the sample?",
       [
         o("Số bạn được hỏi phải đúng 100 bạn", "Must ask exactly 100 students", "Vấn đề chính là chọn toàn thành viên câu lạc bộ Bóng đá nên bị lệch, không đại diện.", "The main flaw is surveying only Football Club members, causing bias."), // lỗi: tưởng chỉ thiếu số lượng
         o("Phải hỏi thêm thầy cô giáo", "Must ask teachers too", "Đối tượng khảo sát là học sinh toàn trường, không phải giáo viên.", "The target group is the students, not teachers."), // lỗi: sai đối tượng khảo sát
