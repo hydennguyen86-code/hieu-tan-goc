@@ -57,7 +57,7 @@ test('all Grade 8 Biology lessons have 100% question-to-skill coverage and separ
   const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith('b8-'));
   assert.ok(lessons.length >= 10, `expected at least 10 Grade 8 Biology lessons, got ${lessons.length}`);
   // 3 kỹ năng mỗi bài, trừ các bài liên môn có 2 kỹ năng: b8-blood-donation (L378-LM6), b8-herd-immunity (L89-LM8).
-  const twoSkill = ['b8-blood-donation', 'b8-herd-immunity', 'b8-rice-shrimp', 'b8-swiftlet', 'b8-crane', 'b8-dugong', 'b8-termite', 'b8-floating-rice', 'b8-ragworm', 'b8-azolla', 'b8-pearl-oyster', 'b8-crab-molt', 'b8-night-light', 'b8-rice-pests', 'b8-climate-change', 'b8-invasive', 'b8-lake-bloom', 'b8-mangrove', 'b8-wildlife', 'b8-crocodile', 'b8-peat-forest', 'b8-bee-nest', 'b8-compost-worm', 'b8-weaver-ant', 'b8-mudskipper', 'b8-straw-mushroom', 'b8-barnacle'];
+  const twoSkill = ['b8-blood-donation', 'b8-herd-immunity', 'b8-rice-shrimp', 'b8-swiftlet', 'b8-crane', 'b8-dugong', 'b8-termite', 'b8-floating-rice', 'b8-ragworm', 'b8-azolla', 'b8-pearl-oyster', 'b8-crab-molt', 'b8-night-light', 'b8-rice-pests', 'b8-climate-change', 'b8-invasive', 'b8-lake-bloom', 'b8-mangrove', 'b8-wildlife', 'b8-crocodile', 'b8-peat-forest', 'b8-bee-nest', 'b8-compost-worm', 'b8-weaver-ant', 'b8-mudskipper', 'b8-straw-mushroom', 'b8-barnacle', 'b8-casuarina', 'b8-mistletoe', 'b8-leaf-crab', 'b8-weaver-bird'];
   const expectedSkills = lessons.length * 3 - twoSkill.filter((id) => lessons.includes(id)).length;
   assert.equal(skills.length, expectedSkills, `expected ${expectedSkills} sinhhoc8 skills across ${lessons.length} lessons`);
 
