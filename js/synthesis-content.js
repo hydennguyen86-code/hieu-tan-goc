@@ -61336,5 +61336,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M74 12H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 30H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M50 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 48H26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M26 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3142",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-periodic-table",
+  "title": {
+    "vi": "Thẻ nguyên tố nào bị mất tên?",
+    "en": "Which element card lost its name?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-periodic-table",
+        "tone": "gold",
+        "label": {
+          "vi": "Bốn thẻ Na, Mg, K, Ca",
+          "en": "Four cards Na, Mg, K, Ca"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Giao của một hàng và một cột",
+          "en": "Intersection of a row and a column"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-orbitals",
+        "tone": "green",
+        "label": {
+          "vi": "Ba lớp electron, lớp ngoài có một electron",
+          "en": "Three shells with one outer electron"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xếp Na và Mg ở hàng trên, K và Ca ở hàng dưới. Cột trái gồm Na và K.",
+        "en": "Put Na and Mg on top, K and Ca below. The left column contains Na and K."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng xanh là chu kì 3. Cột cam là nhóm IA. Chỉ một thẻ thỏa cả hai dấu hiệu.",
+        "en": "The teal row is period 3. The orange column is group IA. Only one card fits both clues."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các dấu hiệu này dùng cho nguyên tử trung hòa ở trạng thái cơ bản trong bốn thẻ.",
+    "en": "These clues apply to the four neutral atoms in their ground states."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu giữ hàng trên nhưng đổi sang hai electron ngoài cùng thì chọn thẻ nào?",
+      "en": "Which top card has two outer electrons instead?"
+    },
+    "choices": [
+      {
+        "vi": "Ca",
+        "en": "Ca"
+      },
+      {
+        "vi": "Mg",
+        "en": "Mg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mg và Ca cùng nhóm IIA nhưng Ca ở chu kì 4.",
+      "en": "Both are in group IIA, but Ca is in period 4."
+    }
+  },
+  "apply": {
+    "vi": "Viết hai manh mối về electron để bạn tìm đúng thẻ K.",
+    "en": "Write two electron clues that uniquely identify K."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 6H88V54H12ZM50 6V54M12 30H88\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 18H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 11V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"31\" cy=\"18\" r=\"6\" fill=\"#075985\"/></svg>"
+  }
+},
+{
+  "id": "s3143",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-unsaturated",
+  "title": {
+    "vi": "Bộ mô hình cần bao nhiêu chốt gắn H?",
+    "en": "How many H pegs does the model need?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-unsaturated",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai C nối đơn, đôi hoặc ba",
+          "en": "Two carbons with a single, double or triple bond"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm H để viết công thức",
+          "en": "Count H to write the formula"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Số H cộng hai lần bậc liên kết bằng 8",
+          "en": "H count plus twice the bond order equals 8"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai viên cam là C. Mỗi thanh xanh chiếm một vị trí trên mỗi C. Hình chỉ vẽ khung carbon.",
+        "en": "Orange balls are carbons. Each teal rod occupies one slot on each carbon. Only the carbon skeleton is shown."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi C có bốn vị trí. Với k thanh nối hai C, số chốt H cần gắn là 8 − 2k.",
+        "en": "Each carbon has four slots. With k rods between them, the number of H pegs needed is 8 − 2k."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đổi từ nối đơn sang nối đôi làm mất hai chỗ gắn H, mỗi đầu một chỗ.",
+    "en": "Changing a single bond to a double bond removes two H slots, one at each end."
+  },
+  "check": {
+    "question": {
+      "vi": "Mô hình có đúng bốn chốt H và không còn chỗ trống. Cần mấy thanh giữa hai C?",
+      "en": "Four H pegs fill all remaining slots. How many rods connect the carbons?"
+    },
+    "choices": [
+      {
+        "vi": "2 thanh",
+        "en": "2 rods"
+      },
+      {
+        "vi": "3 thanh",
+        "en": "3 rods"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "4 + 2k = 8 nên k = 2. Công thức là C₂H₄.",
+      "en": "4 + 2k = 8 gives k = 2. The formula is C₂H₄."
+    }
+  },
+  "apply": {
+    "vi": "Có 8 chốt H. Hãy chọn hai khung khác nhau trong hình để dùng hết số chốt đó và viết hai công thức.",
+    "en": "Choose two different frames that use exactly eight H pegs together and write both formulas."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M32 9H68\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 27H68\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 33H68\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 45H68\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 50H68\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 55H68\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"9\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"50\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"9\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"50\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3144",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-sucrose",
+  "title": {
+    "vi": "Giải mã hỗn hợp hai loại đường",
+    "en": "Decode a two-sugar mixture"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-sucrose",
+        "tone": "gold",
+        "label": {
+          "vi": "Saccharose và maltose",
+          "en": "Sucrose and maltose"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-linear-systems",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai ẩn là số mol từng loại",
+          "en": "Two unknown amounts in moles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-glucose",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm riêng glucose và fructose",
+          "en": "Count glucose and fructose separately"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thủy phân hoàn toàn x mol saccharose và y mol maltose cho x mol fructose và x + 2y mol glucose.",
+        "en": "Complete hydrolysis of x mol sucrose and y mol maltose yields x mol fructose and x + 2y mol glucose."
+      }
+    ],
+    [
+      {
+        "vi": "Hình dùng màu xanh cho glucose và cam cho fructose. Hai cặp khác màu và một cặp cùng màu cho bốn chấm xanh và hai chấm cam.",
+        "en": "Teal represents glucose and orange fructose. Two mixed pairs and one teal pair yield four teal and two orange dots."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử ban đầu chỉ có hai đường này và không có phản ứng phụ.",
+    "en": "Assume only these two sugars initially and no side reactions."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu khác cho 7 mmol glucose và 3 mmol fructose. Có bao nhiêu maltose ban đầu?",
+      "en": "Another sample yields 7 mmol glucose and 3 mmol fructose. How much maltose was present?"
+    },
+    "choices": [
+      {
+        "vi": "2 mmol",
+        "en": "2 mmol"
+      },
+      {
+        "vi": "4 mmol",
+        "en": "4 mmol"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Saccharose đã góp 3 mmol glucose. Còn 4 mmol glucose do 2 mmol maltose tạo ra.",
+      "en": "Sucrose supplied 3 mmol glucose. The remaining 4 mmol came from 2 mmol maltose."
+    }
+  },
+  "apply": {
+    "vi": "Một báo cáo ghi lượng fructose lớn hơn lượng glucose theo mol. Giải thích vì sao cần kiểm tra lại giả thiết hoặc số đo.",
+    "en": "A report shows more moles of fructose than glucose. Explain why the assumptions or measurements need checking."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 15h12\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><path d=\"M44 15h12\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><path d=\"M76 15h12\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><path d=\"M50 23V35M45 30L50 35L55 30\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"29\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
