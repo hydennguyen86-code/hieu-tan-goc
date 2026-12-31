@@ -81928,5 +81928,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M56 16H88V44H56ZM56 16L88 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3376",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-microbes",
+  "title": {
+    "vi": "Hai đoạn nằm ngang có cùng ý nghĩa không?",
+    "en": "Do two flat stretches mean the same thing?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-microbes",
+        "tone": "gold",
+        "label": {
+          "vi": "Đường cong bốn pha",
+          "en": "Four growth phases"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc theo thứ tự",
+          "en": "Read in sequence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Phần thời gian nằm ngang",
+          "en": "Fraction of time flat"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên tranh minh hoạ số vi sinh vật sống, đoạn đầu gần như ngang khi quần thể thích nghi. Đoạn ngang sau khi tăng biểu diễn pha cân bằng.",
+        "en": "On a sketch of living microbe counts the early flat stretch shows adjustment. The flat stretch after the rise represents the stationary phase."
+      }
+    ],
+    [
+      {
+        "vi": "Trục ngang gồm bốn khoảng thời gian bằng nhau. Đường đi ngang, lên, ngang rồi xuống.",
+        "en": "The time axis has four equal intervals. The line goes flat, up, flat and down."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đoạn ngang mô tả tổng số ổn định. Nó không cho biết từng cá thể có thay đổi hay không.",
+    "en": "A flat segment indicates a stable total. It does not tell us what happens to each individual."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai đoạn ngang chiếm bao nhiêu thời gian trên tranh?",
+      "en": "What share of the time shown is flat?"
+    },
+    "choices": [
+      {
+        "vi": "Hai phần năm",
+        "en": "Two fifths"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Năm mốc tạo bốn khoảng. Hai trong bốn khoảng nằm ngang.",
+      "en": "Five markers form four intervals. Two of the four are flat."
+    }
+  },
+  "apply": {
+    "vi": "Một thư viện có 30 người lúc đầu và cuối giờ. Vẽ hai tình huống ra vào khác nhau có cùng số cuối giờ.",
+    "en": "A library has 30 people at both ends of an hour. Draw two different arrival and departure patterns with that final count."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46H30L50 14H70L90 38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"46\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"46\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3377",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-cataract",
+  "title": {
+    "vi": "Vì sao một đốm đèn có thể trông loang rộng?",
+    "en": "Why can a point of light look spread out?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-cataract",
+        "tone": "gold",
+        "label": {
+          "vi": "Thuỷ tinh thể",
+          "en": "Lens of the eye"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-lenses",
+        "tone": "blue",
+        "label": {
+          "vi": "Hội tụ và tán xạ",
+          "en": "Focus and scattering"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Độ rộng vệt sáng",
+          "en": "Spot width"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi các protein trong thuỷ tinh thể kết tụ, ánh sáng có thể bị tán xạ theo nhiều hướng.",
+        "en": "When proteins in the eye lens clump, light can scatter in different directions."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình quang học, ba tia trên gặp nhau tại màn. Ba tia dưới đến ba vị trí khác nhau trên màn xanh.",
+        "en": "In this optical model the upper rays meet at the screen. The lower rays reach three different positions on the teal screen."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ đếm vị trí tia tới màn. Hình không thể hiện độ sáng từng tia.",
+    "en": "Count only where rays reach the screen. The sketch does not show ray brightness."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhóm dưới có thêm bao nhiêu vị trí nhận tia so với nhóm trên?",
+      "en": "How many more landing positions are there below than above?"
+    },
+    "choices": [
+      {
+        "vi": "2 vị trí",
+        "en": "2 positions"
+      },
+      {
+        "vi": "3 vị trí",
+        "en": "3 positions"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba tia cùng tới một điểm ở trên. Bên dưới có ba điểm nên chênh lệch là hai.",
+      "en": "Three rays reach one point above. Three points below give a difference of two."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai đốm đèn gần nhau. Khi mỗi đốm loang rộng, điều gì khiến ta khó phân biệt chúng?",
+    "en": "Draw two nearby lights. When each spreads out, what makes them hard to distinguish?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 7Q22 16 9 25Q1 16 9 7ZM9 35Q22 44 9 53Q1 44 9 35Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 10L86 16L16 22M16 16H86M16 38L86 31M16 44H86M16 50L86 56\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 6V57\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3378",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-twins",
+  "title": {
+    "vi": "Hai cặp sinh đôi, có mấy điểm khởi đầu?",
+    "en": "Two pairs of twins, how many starting points?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-twins",
+        "tone": "gold",
+        "label": {
+          "vi": "Hợp tử",
+          "en": "Zygotes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-dna-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguồn DNA",
+          "en": "DNA origins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc sơ đồ nhánh",
+          "en": "Read branching diagrams"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sinh đôi cùng trứng bắt đầu từ một hợp tử nên hai bé có DNA gần như giống nhau. Sinh đôi khác trứng bắt đầu từ hai hợp tử.",
+        "en": "Identical twins start from one zygote and have nearly identical DNA. Fraternal twins start from two zygotes."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi chấm cam là một hợp tử. Lần theo đường từ từng chấm xanh đại diện một em bé về phía trên.",
+        "en": "Each orange dot is a zygote. Trace each teal dot representing a child upwards."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai bên là hai gia đình riêng. Đây là sơ đồ nguồn gốc, không phải hình mô tả gương mặt.",
+    "en": "The panels show different families. The diagram tracks origins, not facial features."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai cặp trong hình bắt đầu từ tổng cộng mấy hợp tử?",
+      "en": "How many zygotes in total gave rise to the two pairs?"
+    },
+    "choices": [
+      {
+        "vi": "3 hợp tử",
+        "en": "3 zygotes"
+      },
+      {
+        "vi": "4 hợp tử",
+        "en": "4 zygotes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai nhánh trái gặp cùng một gốc. Hai đường phải đi về hai gốc riêng.",
+      "en": "The left branches share one origin. The right paths lead to two separate origins."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ sơ đồ cho hai cặp cùng trứng và một cặp khác trứng. Đếm riêng số hợp tử và số em bé.",
+    "en": "Draw two identical pairs and one fraternal pair. Count the zygotes and children separately."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M23 12V25L10 46M23 25L36 46M62 12V46M88 12V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"12\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"12\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"12\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
