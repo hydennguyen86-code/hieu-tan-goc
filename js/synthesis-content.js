@@ -62128,5 +62128,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14h12v29h-12Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 14h12v29h-12Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 14h12v29h-12Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 14h12v29h-12Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 14h12v29h-12Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 50H89\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3151",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-methods",
+  "title": {
+    "vi": "Tưới nhiều hơn có giúp cây cao hơn?",
+    "en": "Does extra water help plants grow taller?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "gold",
+        "label": {
+          "vi": "Chỉ đổi lượng nước",
+          "en": "Vary only water volume"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-water-nutrients",
+        "tone": "blue",
+        "label": {
+          "vi": "So mức tăng chiều cao",
+          "en": "Compare height gains"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Lấy trung bình từng nhóm",
+          "en": "Find each group mean"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chia ngẫu nhiên sáu cây cùng giống và cỡ vào hai nhóm. Giữ đất, ánh sáng và thời gian như nhau. Nhóm cam nhận gấp đôi nước mỗi lần tưới.",
+        "en": "Randomly split six similar plants of one variety into two groups. Match soil, light and duration. Orange gets twice the water per watering."
+      }
+    ],
+    [
+      {
+        "vi": "Trong hai tuần, nhóm xanh cao thêm 5, 6, 7 cm và nhóm cam thêm 7, 8, 9 cm. Mỗi cột là một cây.",
+        "en": "Over two weeks teal plants gained 5, 6, 7 cm and orange plants gained 7, 8, 9 cm. Each bar represents one plant."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba cây mỗi nhóm là mẫu nhỏ. Cần lặp lại trước khi kết luận cho cả giống cây.",
+    "en": "Three plants per group is a small sample. Repeat before generalising to the variety."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung bình một cây nhóm cam cao thêm nhiều hơn nhóm xanh bao nhiêu?",
+      "en": "How much greater was mean growth in orange than teal?"
+    },
+    "choices": [
+      {
+        "vi": "2 cm",
+        "en": "2 cm"
+      },
+      {
+        "vi": "6 cm",
+        "en": "6 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai tổng là 24 và 18 cm. Chia mỗi tổng cho 3 được 8 và 6 cm.",
+      "en": "Totals are 24 and 18 cm. Dividing each by three gives 8 and 6 cm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu nhóm cam còn được đặt sát cửa sổ hơn, hãy nêu một cách sửa thiết kế và giải thích.",
+    "en": "If orange also sat closer to the window, suggest a design change and explain why."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 51v-20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 51v-24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 51v-28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 51v-28\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 51v-32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M85 51v-36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3152",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-autumn",
+  "title": {
+    "vi": "Lá vàng tăng có nghĩa cây tạo thêm sắc tố vàng?",
+    "en": "Do more yellow leaves prove more yellow pigment was made?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-autumn",
+        "tone": "gold",
+        "label": {
+          "vi": "Theo dõi mười lá qua ba tuần",
+          "en": "Track ten leaves over three weeks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Diệp lục giảm, màu vàng lộ ra",
+          "en": "Chlorophyll declines and yellow shows"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính tỉ lệ lá đã vàng",
+          "en": "Measure the fraction of yellow leaves"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Diệp lục hấp thụ ánh sáng cho quang hợp. Khi diệp lục phân hủy, sắc tố vàng có sẵn dễ nhìn thấy hơn.",
+        "en": "Chlorophyll absorbs light for photosynthesis. As it breaks down, existing yellow pigments become more visible."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng là một lần quan sát cùng mười lá còn trên cành. Từ trên xuống có 2, 5 rồi 8 lá vàng.",
+        "en": "Each row shows the same ten attached leaves at one observation. From top to bottom 2, 5 then 8 are yellow."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đếm lá theo màu chưa đo được lượng sắc tố bên trong lá.",
+    "en": "Counting leaves by colour does not measure their pigment content."
+  },
+  "check": {
+    "question": {
+      "vi": "Tỉ lệ lá vàng tăng bao nhiêu điểm phần trăm từ lần đầu đến lần cuối?",
+      "en": "How many percentage points did the yellow share gain from first to last?"
+    },
+    "choices": [
+      {
+        "vi": "80 điểm",
+        "en": "80 points"
+      },
+      {
+        "vi": "60 điểm",
+        "en": "60 points"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ 20% lên 80%, chênh lệch là 60 điểm phần trăm.",
+      "en": "The share rose from 20% to 80%, a gain of 60 percentage points."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai lá vàng rụng ngay sau lần cuối, tính lại tỉ lệ lá vàng trong số lá còn trên cành.",
+    "en": "If two yellow leaves fall just after the last count, recalculate the yellow fraction among attached leaves."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"22\" cy=\"12\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"30\" cy=\"12\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"12\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"12\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"12\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"12\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"12\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"12\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"12\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"29\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"22\" cy=\"29\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"30\" cy=\"29\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"38\" cy=\"29\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"46\" cy=\"29\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"54\" cy=\"29\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"29\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"29\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"29\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"29\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"46\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"22\" cy=\"46\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"30\" cy=\"46\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"38\" cy=\"46\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"46\" cy=\"46\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"54\" cy=\"46\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"62\" cy=\"46\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"70\" cy=\"46\" r=\"3.4\" fill=\"#ca8a04\"/><circle cx=\"78\" cy=\"46\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"46\" r=\"3.4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3153",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-cicada",
+  "title": {
+    "vi": "Lịch khảo sát ba năm một lần có bỏ sót ve?",
+    "en": "Can a three-year survey miss cicadas?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-cicada",
+        "tone": "gold",
+        "label": {
+          "vi": "Ve xuất hiện mỗi 17 năm",
+          "en": "Cicadas emerge every 17 years"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-gcd-lcm",
+        "tone": "blue",
+        "label": {
+          "vi": "Tìm bội chung của 17 và 3",
+          "en": "Find a common multiple of 17 and 3"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Phân biệt vắng mặt và bỏ lỡ",
+          "en": "Distinguish absence from missed detection"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Năm 0, đoàn khảo sát gặp ve. Hàng xanh đánh dấu các đợt ve ở năm 0, 17, 34, 51. Chấm cam là lịch khảo sát mỗi ba năm.",
+        "en": "At year zero observers see cicadas. Teal marks emergences at years 0, 17, 34 and 51. Orange marks surveys every three years."
+      }
+    ],
+    [
+      {
+        "vi": "Lịch chỉ trùng lại ở năm 51 vì 17 và 3 nguyên tố cùng nhau. Hai đợt ở giữa bị bỏ lỡ.",
+        "en": "The schedules coincide again at year 51 because 17 and 3 are coprime. Both intermediate emergences are missed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình giả sử chu kì đều và khảo sát đúng mùa ve trưởng thành.",
+    "en": "The model assumes regular cycles and surveys in the adult emergence season."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chỉ xem sổ khảo sát từ năm 1 đến 50, có thể kết luận ve đã biến mất không?",
+      "en": "Can survey records from years 1 to 50 alone prove the cicadas disappeared?"
+    },
+    "choices": [
+      {
+        "vi": "Có, vì không ghi nhận con nào",
+        "en": "Yes, because none were recorded"
+      },
+      {
+        "vi": "Chưa đủ bằng chứng",
+        "en": "Insufficient evidence"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Năm 17 và 34 đều không chia hết cho 3 nên đoàn không đến đúng năm.",
+      "en": "Neither 17 nor 34 is divisible by 3, so observers missed both years."
+    }
+  },
+  "apply": {
+    "vi": "Chọn hai năm khảo sát bổ sung trước năm 51 rồi giải thích vì sao chúng hữu ích hơn hai năm bất kì.",
+    "en": "Choose two extra survey years before year 51 and explain why they beat two arbitrary years."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 14H92M8 43H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"92\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"8.0\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"12.941176470588236\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"17.88235294117647\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"22.823529411764707\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"27.764705882352942\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"32.705882352941174\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"37.64705882352941\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"42.588235294117645\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"47.529411764705884\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"52.470588235294116\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"57.411764705882355\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"62.35294117647059\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"67.29411764705883\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"72.23529411764706\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"77.17647058823529\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"82.11764705882354\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"87.05882352941177\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"92.0\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><path d=\"M8 20V37M92 20V37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
