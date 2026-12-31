@@ -1598,6 +1598,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-bg-why', 'c8-biogas', 'vì sao chất thải chuồng heo ủ trong hầm kín lại sinh ra khí cháy được', 'why pig waste in a sealed tank gives gas that burns', 'c8bg-c1 c8bg-p1 c8bg-p2 c8bg-p3 c8bg-a1'),
+    S('c8-bg-act', 'c8-biogas', 'tính lượng methane một nhà nuôi heo có mỗi ngày, đọc bảng bốn kiểu hầm và chọn kiểu hợp', 'working out the methane a farm makes in a day, reading a table of four tanks and choosing one', 'c8bg-c2 c8bg-p4 c8bg-p5 c8bg-p6 c8bg-a2 c8bg-a3'),
     S('c8-tl-why', 'c8-compost-heat', 'vì sao đống rơm trộn phân bò tự nóng lên mà chẳng ai nhóm lửa', 'why a compost heap steams on a cold morning with no fire under it', 'c8tl-c1 c8tl-p1 c8tl-p2 c8tl-p3 c8tl-a1'),
     S('c8-tl-act', 'c8-compost-heat', 'tính số mét khối không khí đống ủ cần, đọc bảng bốn đống ủ và chọn đống hợp', 'working out how much air a heap needs, reading a table of four heaps and choosing one', 'c8tl-c2 c8tl-p4 c8tl-p5 c8tl-p6 c8tl-a2 c8tl-a3'),
     S('c8-ho-why', 'c8-oxygen-sachet', 'vì sao một gói bột sắt nhỏ xíu lại giữ cho bánh trong túi kín lâu mốc', 'why a small packet of iron powder keeps a sealed cake from going mouldy', 'c8ho-c1 c8ho-p1 c8ho-p2 c8ho-p3 c8ho-a1'),
