@@ -44,6 +44,7 @@
     "b8-blood-donation": {"w":"sha256:49ebe90240369ce4f88a42b1ce569424bfa84baab7836f34b2f49a2e4c2ca534","l":"sha256:c00441fbbeebe8db1ddabbcc235f101ac467280a05a91f282fd8bbbc4fea1a81"},
     "b8-body-overview": {"w":"sha256:bbc2a8f872de5dbb46e3d94df3eccdcb8301e6fcc59e39c39fe5e28c71a99a5a","l":"sha256:7cea43f63b3fc98e72d1e4470c02feeda988a92c4ab70a360e9c793a77d2dae7"},
     "b8-breathing": {"w":"sha256:2d41178defd8e6b24d29a43855d06727181f91d055194e1bf60ae99f48815058","l":"sha256:9117237bd09412462ed46bb128bfaab95de064ac7a7809faf694b06cb502fba5"},
+    "b8-cattle-egret": {"w":"sha256:cd37881cd90984456fe471a7bb392dd3ed8b915c877182c9e66bfb44f6bdffca","l":"sha256:411f9e9fe5ee7aa1155a52e56e4a8dc7c6cb4050478a57c14a6978449df05285"},
     "b8-circulation": {"w":"sha256:e72f3949cbcbfdc19e9f32a8b5f58cc2858d847afba337cfbeec66b9542785af","l":"sha256:eba34ca7d27390857ac65a6da1ce5a8d9cb90352e04d39e8bdba70eae17d9368"},
     "b8-digestion": {"w":"sha256:0bc95efb4efa2eebfa385411cba83c10f384994407b2bafff53097855f59dabf","l":"sha256:4f98c42f8d7637c68c93f02bf79bdf4d2c994ec61d8bc5710bb2d9a67807e13a"},
     "b8-ecological-factors": {"w":"sha256:9a45212df76e33013be6d6d9974c5b58ee506b70ae7dbdb1116a22710a821221","l":"sha256:981eae218f046c37e81efe656cb7fc6b1c5ad61c34f2af1e9f2b7165d2f12b73"},
