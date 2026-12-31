@@ -67936,5 +67936,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5H90M10 54H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 40L50 16L82 40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"5\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"5\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"54\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"54\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3217",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-yoyo",
+  "title": {
+    "vi": "Yo-yo hụt cùng số centimet có hụt cùng tỉ lệ không?",
+    "en": "Does the same height loss mean the same percentage loss?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-yoyo",
+        "tone": "gold",
+        "label": {
+          "vi": "Đo ba đỉnh liên tiếp",
+          "en": "Measure three successive peaks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Thế năng theo độ cao",
+          "en": "Potential energy follows height"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi mẫu số sau mỗi lượt",
+          "en": "Update the denominator each time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong đoạn phim quay chậm, tâm yo-yo lần lượt lên cao 100, 80 và 60 cm so với cùng một mốc. Mỗi chấm là một đỉnh.",
+        "en": "In slow motion the centre reaches 100, 80 and 60 cm above one reference level. Each dot marks a peak."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng khối lượng và gia tốc trọng trường, thế năng trọng trường tính từ mốc này tỉ lệ với độ cao. Hai lần đều hụt 20 cm.",
+        "en": "For fixed mass and gravity, gravitational potential energy relative to this level scales with height. Each drop is 20 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ đo độ cao chưa cho biết yo-yo còn quay nhanh thế nào.",
+    "en": "Height alone cannot reveal how fast the yo-yo is still spinning."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ đỉnh thứ hai tới đỉnh thứ ba, độ cao giảm bao nhiêu phần trăm?",
+      "en": "What percentage of the second peak height is lost by the third?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mức giảm 20 cm được chia cho 80 cm ở đỉnh thứ hai.",
+      "en": "Divide the 20 cm loss by the second height of 80 cm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu từ đỉnh thứ ba độ cao lại giảm 25%, hãy tính và vẽ đỉnh thứ tư.",
+    "en": "If the third height drops by another 25%, calculate and draw peak four."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 53H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 52V7\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"7\" r=\"4\" fill=\"#c2410c\"/><path d=\"M50 52V16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><path d=\"M82 52V25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"25\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3218",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-chameleon",
+  "title": {
+    "vi": "Sáu tinh thể tạo mấy khoảng cách?",
+    "en": "How many gaps do six crystals make?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-chameleon",
+        "tone": "gold",
+        "label": {
+          "vi": "Màu cấu trúc trên da",
+          "en": "Structural colour in skin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Khoảng cách ảnh hưởng ánh sáng phản xạ",
+          "en": "Spacing affects reflected light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đo từ tâm đầu đến tâm cuối",
+          "en": "Measure first to last centre"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi khoảng cách giữa tinh thể thay đổi, các sóng ánh sáng phản xạ có thể tăng cường nhau ở bước sóng khác.",
+        "en": "Changing crystal spacing can favour reinforcement of reflected light at a different wavelength."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hàng mô hình có sáu tâm cách đều. Trên bản in, từ tâm đầu đến tâm cuối là 30 mm ở hàng trên và 40 mm ở hàng dưới.",
+        "en": "Each model row has six evenly spaced centres. The first to last span on paper is 30 mm above and 40 mm below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu chấm phân biệt hai hàng. Các số đo trên bản in không phải kích thước thật của tinh thể.",
+    "en": "Dot colours distinguish rows. Printed lengths are not actual crystal sizes."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở hàng dưới, hai tâm kề nhau cách nhau bao nhiêu trên giấy?",
+      "en": "What is the printed spacing of adjacent centres below?"
+    },
+    "choices": [
+      {
+        "vi": "10 mm",
+        "en": "10 mm"
+      },
+      {
+        "vi": "8 mm",
+        "en": "8 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu tâm tạo năm khoảng nên lấy 40 chia 5.",
+      "en": "Six centres give five intervals, so divide 40 by five."
+    }
+  },
+  "apply": {
+    "vi": "Giữ khoảng cách hàng trên, thêm hai tâm vào cuối hàng. Tính chiều dài từ tâm đầu tới tâm cuối mới.",
+    "en": "Keep the upper spacing and add two centres at the end. Find the new first-to-last span."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3219",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-neodymium",
+  "title": {
+    "vi": "Cùng sáu miền từ, vì sao tổng khác nhau?",
+    "en": "Why do six domains give different totals?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-neodymium",
+        "tone": "gold",
+        "label": {
+          "vi": "Miền từ trong vật liệu",
+          "en": "Magnetic domains in a material"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng các vectơ cùng phương",
+          "en": "Add collinear vectors"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Quy ước phải dương, trái âm",
+          "en": "Right is positive and left negative"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi mũi tên mô phỏng một miền có mômen từ cùng độ lớn. Tinh thể trong nam châm neodymium giúp duy trì hướng từ hóa.",
+        "en": "Each arrow models a domain with equal magnetic moment magnitude. Crystals in a neodymium magnet help maintain magnetisation."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy mỗi mũi tên sang phải là +1, sang trái là −1. Hàng trên có ba cặp triệt tiêu. Hàng dưới có năm mũi sang phải và một sang trái.",
+        "en": "Count each right arrow as +1 and each left arrow as −1. Three pairs cancel above. Below, five point right and one left."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tổng này mô tả mômen từ theo một trục, không trực tiếp đo lực hút.",
+    "en": "This sum models magnetic moment along one axis, not pull force."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu đảo mũi tên trái duy nhất ở hàng dưới, tổng tăng bao nhiêu?",
+      "en": "How much does the lower total increase if its only left arrow reverses?"
+    },
+    "choices": [
+      {
+        "vi": "1 đơn vị",
+        "en": "1 unit"
+      },
+      {
+        "vi": "2 đơn vị",
+        "en": "2 units"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng đổi từ 5 − 1 = 4 thành 6 vì −1 được thay bằng +1.",
+      "en": "The total moves from 5 − 1 = 4 to 6 as −1 becomes +1."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ sáu mũi tên có tổng −2 rồi tìm số mũi ít nhất cần đảo để tổng bằng 0.",
+    "en": "Draw six arrows totalling −2 and find the fewest reversals needed for zero."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 15h10l-4 -4M15 15l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 15h10l-4 -4M31 15l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 15h10l-4 -4M47 15l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M63 15h-10l4 -4M53 15l4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 15h-10l4 -4M69 15l4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M95 15h-10l4 -4M85 15l4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 45h10l-4 -4M15 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 45h10l-4 -4M31 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 45h10l-4 -4M47 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M53 45h10l-4 -4M63 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 45h10l-4 -4M79 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M95 45h-10l4 -4M85 45l4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
