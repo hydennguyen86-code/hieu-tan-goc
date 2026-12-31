@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-bx-why', 'p8-cake-thread', 'vì sao sợi chỉ mềm lại cắt được đòn bánh tét gọn gàng', 'why a soft thread slices a sticky rice cake neatly', 'p8bx-c1 p8bx-p1 p8bx-p2 p8bx-p3 p8bx-a1'),
+    S('p8-bx-act', 'p8-cake-thread', 'tính áp suất dưới sợi chỉ, đọc bảng bốn loại chỉ và chọn loại hợp', 'working out the pressure under a thread, reading a table of four threads and choosing one', 'p8bx-c2 p8bx-p4 p8bx-p5 p8bx-p6 p8bx-a2 p8bx-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
