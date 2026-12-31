@@ -70840,5 +70840,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 50V26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 50V18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 50V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 50V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3250",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-respiration",
+  "title": {
+    "vi": "Carbon trong đường đi đâu khi tế bào hô hấp?",
+    "en": "Where does sugar carbon go during respiration?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-respiration",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân giải hoàn toàn glucose",
+          "en": "Complete glucose breakdown"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-reactions",
+        "tone": "blue",
+        "label": {
+          "vi": "Bảo toàn nguyên tử carbon",
+          "en": "Conserve carbon atoms"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm phân tử CO₂",
+          "en": "Count carbon dioxide molecules"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hàng trên là sáu nguyên tử carbon trong một phân tử glucose. Khi glucose bị oxi hóa hoàn toàn, toàn bộ carbon ấy đi vào CO₂.",
+        "en": "The top row shows six carbon atoms in one glucose molecule. Complete oxidation transfers all that carbon to CO₂."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi phân tử CO₂ chứa một carbon. Hàng dưới có sáu chấm, mỗi chấm là carbon của một phân tử CO₂ riêng.",
+        "en": "Each CO₂ molecule contains one carbon. Each of the six lower dots is the carbon of a separate CO₂ molecule."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ theo dõi carbon. Hydrogen và oxygen được lược bỏ.",
+    "en": "Only carbon is tracked. Hydrogen and oxygen are omitted."
+  },
+  "check": {
+    "question": {
+      "vi": "Ba phân tử glucose bị oxi hóa hoàn toàn tạo bao nhiêu phân tử CO₂?",
+      "en": "How many CO₂ molecules result from complete oxidation of three glucose molecules?"
+    },
+    "choices": [
+      {
+        "vi": "6",
+        "en": "6"
+      },
+      {
+        "vi": "18",
+        "en": "18"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi glucose góp sáu carbon nên ba phân tử góp 18 carbon.",
+      "en": "Each glucose contributes six carbons, so three contribute eighteen."
+    }
+  },
+  "apply": {
+    "vi": "Nếu 24 phân tử CO₂ đều do glucose bị oxi hóa hoàn toàn, vẽ số nhóm sáu chấm tương ứng.",
+    "en": "If 24 CO₂ molecules all came from complete glucose oxidation, draw the corresponding groups of six dots."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><path d=\"M50 21V36L45 31M50 36L55 31\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3251",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-snakeskin",
+  "title": {
+    "vi": "Bốn bộ da cũ cho biết mấy khoảng lột da?",
+    "en": "How many shedding intervals do four old skins reveal?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-snakeskin",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp sừng được thay mới",
+          "en": "The outer layer is replaced"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Ghi ngày lột da",
+          "en": "Log shedding dates"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Tính trung bình khoảng cách ngày",
+          "en": "Average the gaps in days"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Rắn tạo lớp mới dưới lớp sừng cũ rồi trườn ra. Trong nhật ký giả định, mỗi chấm ghi một lần quan sát cùng con rắn lột da.",
+        "en": "A snake forms a new layer beneath the old one and slips out. Each dot in the sample log marks one observed shed by the same snake."
+      }
+    ],
+    [
+      {
+        "vi": "Tính từ ngày đầu quan sát, các mốc là ngày 0, 24, 52 và 84. Khoảng cách trên trục tỉ lệ với số ngày.",
+        "en": "The records are on days 0, 24, 52 and 84. Horizontal spacing is proportional to elapsed days."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử không bỏ sót lần nào. Đây không phải lịch cố định cho mọi con rắn.",
+    "en": "Assume no missed sheds. This is not a fixed timetable for all snakes."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung bình hai lần liên tiếp cách nhau bao lâu?",
+      "en": "What is the mean time between consecutive sheds?"
+    },
+    "choices": [
+      {
+        "vi": "28 ngày",
+        "en": "28 days"
+      },
+      {
+        "vi": "21 ngày",
+        "en": "21 days"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba khoảng dài 24, 28 và 32 ngày nên trung bình là 84 chia 3.",
+      "en": "The three gaps are 24, 28 and 32 days. Their mean is 84 divided by three."
+    }
+  },
+  "apply": {
+    "vi": "Nếu quên ghi ngày 52, hãy tính trung bình từ các mốc còn lại và giải thích vì sao kết quả dễ gây hiểu nhầm.",
+    "en": "Omit day 52, calculate the mean from remaining records and explain why it may mislead."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 35H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"35\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"35\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"35\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"92\" cy=\"35\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3252",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-human-ecology",
+  "title": {
+    "vi": "Sân trường đổi mặt lát thì nước mưa đi đâu?",
+    "en": "Where does rain go after schoolyard resurfacing?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-human-ecology",
+        "tone": "gold",
+        "label": {
+          "vi": "Con người thay đổi môi trường",
+          "en": "People reshape the environment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm diện tích cho nước thấm",
+          "en": "Count permeable area"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính tỉ lệ bề mặt",
+          "en": "Find the surface share"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sân trường được chia thành 20 ô bằng nhau, mỗi ô 4 m². Xanh là đất trồng cây cho nước thấm, xám là nền lát kín.",
+        "en": "A schoolyard has twenty equal squares of 4 m² each. Teal is permeable planted soil and grey is sealed paving."
+      }
+    ],
+    [
+      {
+        "vi": "Trước cải tạo bên trái có 4 ô đất. Sau cải tạo bên phải có 12 ô. Diện tích đất tăng từ 16 lên 48 m².",
+        "en": "Before renovation four squares are soil on the left. Afterwards twelve are soil on the right. Soil area rises from 16 to 48 m²."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Diện tích thấm tăng có thể giảm dòng chảy mặt. Cần đo thêm lượng mưa và khả năng thấm của đất để biết mức giảm.",
+    "en": "More permeable area may reduce runoff. Rainfall and soil infiltration measurements are needed to quantify it."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau cải tạo, đất trồng cây chiếm bao nhiêu phần trăm sân?",
+      "en": "What share of the renovated yard is planted soil?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "40%",
+        "en": "40%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "12 trong 20 ô là 60%. Tám ô còn lát kín chiếm 40%.",
+      "en": "Twelve of twenty squares give 60%. The remaining eight paved squares cover 40%."
+    }
+  },
+  "apply": {
+    "vi": "Muốn đất chiếm 75% sân, cần đổi thêm bao nhiêu ô lát? Tô các ô đó và tính diện tích đổi thêm.",
+    "en": "To reach 75% soil, how many more paved squares must change? Shade them and find the extra area."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 14h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 22h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 30h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 38h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 14h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 22h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 30h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 38h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 14h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 22h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 30h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 38h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 14h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 22h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 30h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 38h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
