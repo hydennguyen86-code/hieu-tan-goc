@@ -58168,5 +58168,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 30H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 48H58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3106",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-weight-tension",
+  "title": {
+    "vi": "Kéo vật đi lên có luôn cần lực căng lớn hơn trọng lượng?",
+    "en": "Does a rising load always need tension greater than its weight?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-weight-tension",
+        "tone": "gold",
+        "label": {
+          "vi": "Vật 2 kg treo bằng một dây",
+          "en": "A 2 kg load on one cord"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-newton-laws",
+        "tone": "blue",
+        "label": {
+          "vi": "Trọng lượng hướng xuống 20 N",
+          "en": "Weight acts downward with 20 N"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Lực căng phụ thuộc gia tốc",
+          "en": "Tension depends on acceleration"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lấy g bằng 10 m mỗi giây bình phương. Khi gia tốc hướng lên là 2 m mỗi giây bình phương, hợp lực hướng lên là 4 N.",
+        "en": "Use gravity of 10 metres per second squared. An upward acceleration of 2 metres per second squared requires 4 N net upward force."
+      }
+    ],
+    [
+      {
+        "vi": "Mũi tên xanh dài hơn mũi tên cam. Từ T − 20 = 4 suy ra lực căng T = 24 N.",
+        "en": "The green arrow is longer than orange. From T − 20 = 4 the tension is 24 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình chỉ xét lực căng và trọng lực. Chiều vận tốc chưa đủ để suy ra chiều gia tốc.",
+    "en": "Only tension and weight act here. Velocity direction alone does not determine acceleration direction."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi vật vẫn đi lên nhưng tốc độ không đổi trên đường thẳng, lực căng bằng bao nhiêu?",
+      "en": "The load continues straight up at constant speed. What is the tension?"
+    },
+    "choices": [
+      {
+        "vi": "24 N",
+        "en": "24 N"
+      },
+      {
+        "vi": "20 N",
+        "en": "20 N"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Gia tốc bằng 0 nên hai lực cân bằng. Vật vẫn có thể chuyển động.",
+      "en": "Acceleration is zero, so the forces balance even though the load moves."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai vectơ lực khi vật đang đi lên chậm dần với gia tốc hướng xuống 2 m mỗi giây bình phương.",
+    "en": "Draw both forces as the rising load slows with downward acceleration of 2 metres per second squared."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"32\" r=\"5\" fill=\"#0f766e\"/><path d=\"M50 27V3L45 8M50 3L55 8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 37V57L45 52M50 57L55 52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3107",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-cinema",
+  "title": {
+    "vi": "Hai ảnh lệch nhau bao nhiêu điểm ảnh?",
+    "en": "How many pixels apart are the two views?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-cinema",
+        "tone": "gold",
+        "label": {
+          "vi": "Ảnh cho mắt trái ở vị trí +5",
+          "en": "Left-eye view at +5"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-polarised",
+        "tone": "blue",
+        "label": {
+          "vi": "Ảnh cho mắt phải ở vị trí −5",
+          "en": "Right-eye view at −5"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integers",
+        "tone": "green",
+        "label": {
+          "vi": "Độ lệch ngang là 10 điểm ảnh",
+          "en": "Horizontal separation is 10 pixels"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai hàng tách ra để dễ đọc. Mỗi chấm là ảnh của cùng một điểm. Vạch đứng đánh dấu tọa độ 0.",
+        "en": "Rows are separated for clarity. Each dot shows the same scene point. The vertical line marks coordinate zero."
+      }
+    ],
+    [
+      {
+        "vi": "Kính phân cực phù hợp tách hai ảnh cho hai mắt. Khoảng cách ngang bằng giá trị tuyệt đối của 5 − (−5).",
+        "en": "Matching polarising glasses separate the views. Horizontal separation is the absolute value of 5 − (−5)."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ lệch giữa hai ảnh là một dấu hiệu để não cảm nhận chiều sâu.",
+    "en": "The difference between the views provides a depth cue."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cả hai ảnh cùng dịch sang phải 3 điểm ảnh, độ lệch còn bao nhiêu?",
+      "en": "Both views shift right by 3 pixels. What is their separation now?"
+    },
+    "choices": [
+      {
+        "vi": "10 điểm ảnh",
+        "en": "10 pixels"
+      },
+      {
+        "vi": "13 điểm ảnh",
+        "en": "13 pixels"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai tọa độ mới là +8 và −2. Hiệu vẫn là 10.",
+      "en": "The new coordinates are +8 and −2. Their difference is still 10."
+    }
+  },
+  "apply": {
+    "vi": "Đổi chỗ hai chấm rồi so dấu của hiệu và độ lớn của nó.",
+    "en": "Swap the dots and compare the sign and magnitude of the difference."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 45H90M50 5V55\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"45\" r=\"5\" fill=\"#c2410c\"/><path d=\"M40 30H60M45 26L40 30L45 34M55 26L60 30L55 34\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3108",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-pickup",
+  "title": {
+    "vi": "Từ thông lớn nhất có cho điện áp lớn nhất không?",
+    "en": "Does peak magnetic flux give peak voltage?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-pickup",
+        "tone": "gold",
+        "label": {
+          "vi": "Dây thép rung gần cuộn thu",
+          "en": "Steel string vibrates near a pickup"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ thông qua cuộn dây biến thiên",
+          "en": "Flux through the coil varies"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "green",
+        "label": {
+          "vi": "Độ dốc quyết định điện áp cảm ứng",
+          "en": "Slope determines induced voltage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nét xanh phác từ thông theo thời gian trong một phần dao động. Dây thép rung làm thay đổi từ trường qua cuộn thu.",
+        "en": "Green sketches flux against time over part of a vibration. The moving steel string changes the field through the coil."
+      }
+    ],
+    [
+      {
+        "vi": "Nét cam ở đỉnh nằm ngang. Ngay lúc đó tốc độ biến thiên từ thông bằng 0 nên suất điện động cảm ứng bằng 0.",
+        "en": "At the peak the orange tangent is horizontal. The flux change rate and induced emf are both zero at that instant."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình xét cuộn dây cố định và tín hiệu trước khi khuếch đại.",
+    "en": "The model considers a fixed coil and the signal before amplification."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong hai chấm, nơi nào có độ lớn suất điện động cảm ứng cao hơn?",
+      "en": "Which marked point has the greater induced emf magnitude?"
+    },
+    "choices": [
+      {
+        "vi": "Chấm trên sườn đi lên",
+        "en": "The point on the rising slope"
+      },
+      {
+        "vi": "Chấm ở đỉnh",
+        "en": "The point at the peak"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ở sườn đi lên, từ thông đang thay đổi nên độ lớn độ dốc khác 0.",
+      "en": "On the rising slope flux is changing, so the slope magnitude is nonzero."
+    }
+  },
+  "apply": {
+    "vi": "Đánh dấu một điểm trên sườn đi xuống có độ dốc cùng độ lớn với chấm bên trái.",
+    "en": "Mark a point on the falling side with the same slope magnitude as the left dot."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H94M10 50V5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50Q50 -30 90 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 10H65M14 40.8L34 12.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"29.6\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
