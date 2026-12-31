@@ -49720,5 +49720,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 9V51H42V9M58 9V51H94V9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 11H42M58 31H94\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"23\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"40\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"23\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"40\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"33\" cy=\"23\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"33\" cy=\"40\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"37\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"45\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"37\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"45\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"37\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"45\" r=\"2.5\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3010",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-rate",
+  "title": {
+    "vi": "Khí vẫn sinh ra, vì sao phản ứng lại chậm đi?",
+    "en": "How can gas keep forming while a reaction slows down?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-rate",
+        "tone": "gold",
+        "label": {
+          "vi": "Đo lượng khí tích lũy",
+          "en": "Measure accumulated gas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "blue",
+        "label": {
+          "vi": "So độ dốc hai đoạn",
+          "en": "Compare the two slopes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đoạn sau chỉ nhanh bằng một phần ba",
+          "en": "The later rate is one third of the first"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, thể tích khí ở giây 0, 10 và 20 lần lượt là 0, 30 và 40 mL.",
+        "en": "In this model the gas volumes at 0, 10 and 20 seconds are 0, 30 and 40 mL."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng 10 giây, đoạn xanh tăng 30 mL còn đoạn cam tăng 10 mL. Tốc độ tạo khí trung bình giảm từ 3 xuống 1 mL mỗi giây.",
+        "en": "In equal ten-second intervals green gains 30 mL and orange gains 10 mL. Average gas production drops from 3 to 1 mL per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử thu hết khí ở cùng nhiệt độ và áp suất. Độ cao cho biết tổng đã thu, độ dốc cho biết mức tăng theo thời gian.",
+    "en": "Assume complete collection at fixed temperature and pressure. Height shows the amount collected, slope shows its rate of change."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu tới giây 25 thu được tổng cộng 45 mL, tốc độ trung bình trong 5 giây cuối thế nào so với đoạn cam?",
+      "en": "At 25 seconds the total reaches 45 mL. How does the last five-second average compare with orange?"
+    },
+    "choices": [
+      {
+        "vi": "Bằng một nửa",
+        "en": "Half as fast"
+      },
+      {
+        "vi": "Bằng nhau",
+        "en": "The same"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thêm 5 mL trong 5 giây vẫn là 1 mL mỗi giây. Cần so cả khoảng thời gian.",
+      "en": "An extra 5 mL in 5 seconds still gives 1 mL per second. The interval matters."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ tiếp đồ thị nếu từ giây 25 tới giây 35 không thu thêm khí.",
+    "en": "Extend the plot if no more gas is collected from 25 to 35 seconds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94M50 46V54M90 46V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L50 20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 20L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3011",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-quartz",
+  "title": {
+    "vi": "Vì sao đồng hồ lại chọn 32 768 nhịp mỗi giây?",
+    "en": "Why use 32,768 cycles per second in a watch?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-quartz",
+        "tone": "gold",
+        "label": {
+          "vi": "Tinh thể dao động ở 32 768 Hz",
+          "en": "Crystal oscillation at 32,768 Hz"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "blue",
+        "label": {
+          "vi": "32 768 bằng 2 mũ 15",
+          "en": "32,768 is two to the fifteenth power"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "green",
+        "label": {
+          "vi": "Mười lăm lần chia đôi còn 1 Hz",
+          "en": "Fifteen halvings leave 1 Hz"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi tầng điện tử chia đôi tần số tín hiệu. Ba hàng minh họa 4, 2 và 1 chu kì trong cùng thời gian.",
+        "en": "Each electronic stage halves the signal frequency. The rows show 4, 2 and 1 cycles over equal times."
+      }
+    ],
+    [
+      {
+        "vi": "Sau 15 tầng, tín hiệu đầu ra lặp lại mỗi giây một lần.",
+        "en": "After 15 stages the output signal repeats once a second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mạch chia tần số tín hiệu, còn tinh thể vẫn rung ở tần số ban đầu.",
+    "en": "The circuit divides the signal frequency. The crystal keeps its original vibration frequency."
+  },
+  "check": {
+    "question": {
+      "vi": "Dừng sau 14 tầng thì chu kì tín hiệu ra là bao lâu?",
+      "en": "What is the output period after only 14 stages?"
+    },
+    "choices": [
+      {
+        "vi": "0,5 giây",
+        "en": "0.5 seconds"
+      },
+      {
+        "vi": "2 giây",
+        "en": "2 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn 2 chu kì mỗi giây nên mỗi chu kì kéo dài nửa giây.",
+      "en": "Two cycles per second mean half a second per cycle."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một tầng sau đầu ra 1 Hz và tìm thời gian giữa hai nhịp.",
+    "en": "Draw another stage after the 1 Hz output and find the interval between beats."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 18H20V8H30V18H40V8H50V18H60V8H70V18H80V8H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 35H30V25H50V35H70V25H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 52H50V42H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3012",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-popecology",
+  "title": {
+    "vi": "Đàn tuần lộc tăng 25% rồi giảm 25% có về như cũ?",
+    "en": "Does a herd return to its original size after a 25% rise and a 25% fall?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-popecology",
+        "tone": "gold",
+        "label": {
+          "vi": "Đầu kì có 80 con",
+          "en": "Start with 80 animals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Tăng 20 con rồi giảm 25 con",
+          "en": "Gain 20 then lose 25"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Ba lần đếm là 80, 100 và 75",
+          "en": "Counts are 80, 100 and 75"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dữ liệu giả định. Lần tăng lấy 80 làm gốc. Lần giảm lấy 100 làm gốc.",
+        "en": "These are model counts. The rise uses 80 as its base. The fall uses 100."
+      }
+    ],
+    [
+      {
+        "vi": "Hai cột ngoài chênh nhau 5 con. Cùng tỉ lệ nhưng số lượng thay đổi khác nhau.",
+        "en": "The outer bars differ by five animals. Equal rates act on different counts."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba lần đếm chưa cho biết phần giảm là do di cư hay tử vong.",
+    "en": "The counts alone cannot distinguish emigration from deaths."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu từ 100 con muốn trở lại 80 con thì cần giảm bao nhiêu phần trăm?",
+      "en": "What percentage decrease would take 100 animals back to 80?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bớt 20 con trên tổng 100 con, nên tỉ lệ giảm là 20%.",
+      "en": "Losing 20 out of 100 gives a 20% decline."
+    }
+  },
+  "apply": {
+    "vi": "Đề xuất hai cách khác nhau để đàn giảm 25 con khi tính cả sinh, tử và di cư.",
+    "en": "Give two combinations of births, deaths and migration that reduce the herd by 25."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 50V18H30V50Z M42 50V10H58V50Z M70 50V20H86V50Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
