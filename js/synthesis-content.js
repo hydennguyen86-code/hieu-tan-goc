@@ -87208,5 +87208,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"24\" cy=\"15\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"45\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"15\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"45\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"41\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"59\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"53\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"61\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3436",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-aed",
+  "title": {
+    "vi": "Sáu đèn sáng có nghĩa là cùng sáng không?",
+    "en": "Do six flashes mean six lights flashed together?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-aed",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhịp co của tim",
+          "en": "Heart contractions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-ecg",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu điện",
+          "en": "Electrical signals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc từng khung hình",
+          "en": "Read frames"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hoạt động bơm máu cần sự phối hợp của cơ tim. Bài về máy AED cho thấy vì sao cần chú ý đến cách tín hiệu điện được tổ chức.",
+        "en": "Pumping blood requires coordinated heart muscle activity. The AED lesson highlights why the pattern of electrical signals matters."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng là một khung phim của cùng sáu đèn sân khấu. Cam là sáng, xanh là tắt. Đọc từ trên xuống.",
+        "en": "Each row is a frame of the same six stage lights. Orange means on and teal means off. Read downwards."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là trò chơi đồng bộ, không phải điện tâm đồ hay chỉ dẫn sử dụng thiết bị.",
+    "en": "This is a timing game, not an ECG or device instructions."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhiều nhất có bao nhiêu đèn cùng sáng trong một khung?",
+      "en": "What is the most lights on in any one frame?"
+    },
+    "choices": [
+      {
+        "vi": "6 đèn",
+        "en": "6 lights"
+      },
+      {
+        "vi": "2 đèn",
+        "en": "2 lights"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi hàng chỉ có hai chấm cam. Sáu là tổng số lần sáng qua ba hàng.",
+      "en": "Each row contains just two orange dots. Six is the total number of flashes across three frames."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại ba hàng với cùng sáu lần sáng nhưng dồn hết vào hàng giữa. Đại lượng nào thay đổi?",
+    "en": "Redraw three rows with all six flashes in the middle frame. Which quantity changes?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"12\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"57\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"12\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"48\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"48\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3437",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-heatstroke",
+  "title": {
+    "vi": "Cùng sinh nhiệt, sao một mô hình nóng dần?",
+    "en": "Why does only one model warm up with equal heat production?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-heatstroke",
+        "tone": "gold",
+        "label": {
+          "vi": "Điều hoà thân nhiệt",
+          "en": "Temperature regulation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi nhiệt",
+          "en": "Heat transfer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối năng lượng",
+          "en": "Energy balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cơ thể sinh nhiệt khi vận động và có thể mất nhiệt khi mồ hôi bay hơi. Nếu nhiệt tích lại, thân nhiệt có thể tăng.",
+        "en": "Activity produces heat and evaporating sweat can remove heat. Retained heat can raise body temperature."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mô hình cùng nhận 10 đơn vị nhiệt màu cam trong một phút. Thanh xanh chỉ nhiệt thoát đi, lần lượt là 10 và 7 đơn vị.",
+        "en": "Two models each gain 10 orange heat units in one minute. Teal bars show losses of 10 and 7 units respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét các dòng năng lượng trong hình. Đơn vị nhiệt không phải độ C.",
+    "en": "Consider only the energy flows shown. Heat units are not degrees Celsius."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong một phút, mô hình dưới tích lại bao nhiêu đơn vị nhiệt?",
+      "en": "How many heat units does the lower model retain in one minute?"
+    },
+    "choices": [
+      {
+        "vi": "3 đơn vị",
+        "en": "3 units"
+      },
+      {
+        "vi": "7 đơn vị",
+        "en": "7 units"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhận 10 và mất 7 nên còn 3. Mô hình trên có hai thanh bằng nhau nên không tích thêm nhiệt.",
+      "en": "Ten in and seven out leaves three. Equal bars above mean no net gain."
+    }
+  },
+  "apply": {
+    "vi": "Nếu các dòng giữ nguyên trong bốn phút, vẽ tổng nhiệt tích lại của mỗi mô hình. Có thể đọc ngay số độ tăng không?",
+    "en": "If flows stay constant for four minutes, plot the retained heat in each model. Can you read the temperature rise directly?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 37H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 22H90M10 47H66\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3438",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-synthesis",
+  "title": {
+    "vi": "Một túi thẻ đổi màu qua hai thế hệ",
+    "en": "A bag of tokens across two generations"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-synthesis",
+        "tone": "gold",
+        "label": {
+          "vi": "Tiến hoá nhỏ",
+          "en": "Microevolution"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-evolution",
+        "tone": "blue",
+        "label": {
+          "vi": "Tần số alen",
+          "en": "Allele frequency"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần trăm và điểm phần trăm",
+          "en": "Percent and percentage points"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một cách theo dõi tiến hoá nhỏ là so tần số của cùng một alen ở các thế hệ khác nhau trong quần thể.",
+        "en": "One way to track microevolution is to compare the frequency of the same allele across generations of a population."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi chấm là một bản sao gene trong trò chơi. Hàng đầu có ba thẻ cam trong chín thẻ, hàng sau có sáu trong chín.",
+        "en": "Each dot is a gene copy in the game. The first row has three orange tokens out of nine and the next has six out of nine."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu biểu diễn hai alen. Hai hàng chưa cho biết nguyên nhân thay đổi.",
+    "en": "Colours represent two alleles. The two rows alone do not explain the change."
+  },
+  "check": {
+    "question": {
+      "vi": "Tần số alen cam ở hàng sau gấp mấy lần hàng đầu?",
+      "en": "How many times the first orange frequency is the second?"
+    },
+    "choices": [
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      },
+      {
+        "vi": "3 lần",
+        "en": "Three times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ một phần ba lên hai phần ba là tăng gấp đôi. Ba là số thẻ cam thêm vào.",
+      "en": "One third to two thirds is a doubling. Three is the extra orange count."
+    }
+  },
+  "apply": {
+    "vi": "Đổi mỗi hàng thành 90 thẻ mà giữ nguyên tỉ lệ. Tính số thẻ cam và mức tăng theo điểm phần trăm.",
+    "en": "Expand each row to 90 tokens at the same proportions. Find orange counts and the increase in percentage points."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
