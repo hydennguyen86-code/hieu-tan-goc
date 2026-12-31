@@ -79024,5 +79024,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 9h70.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 23h84.0\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 37h7.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 51h7.0\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3343",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-hydrohalic",
+  "title": {
+    "vi": "Thêm một electron có đổi tên nguyên tố?",
+    "en": "Does adding one electron change the element?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-hydrohalic",
+        "tone": "gold",
+        "label": {
+          "vi": "Ba ion halide",
+          "en": "Three halide ions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-periodic-table",
+        "tone": "blue",
+        "label": {
+          "vi": "Tra số proton",
+          "en": "Look up proton counts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Tính điện tích bằng hiệu",
+          "en": "Find charge by subtraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Từ trên xuống là F⁻, Cl⁻ và Br⁻. Các hạt nhân có lần lượt 9, 17 và 35 proton. Nhận electron không làm đổi số proton.",
+        "en": "From top to bottom F⁻, Cl⁻ and Br⁻ have 9, 17 and 35 protons. Gaining electrons leaves proton counts unchanged."
+      }
+    ],
+    [
+      {
+        "vi": "Chiều dài từ đầu thanh tới tâm chấm cam biểu diễn tổng số electron, lần lượt 10, 18 và 36. Mỗi ion có nhiều hơn số proton một electron.",
+        "en": "Distance from the bar start to the orange centre represents 10, 18 and 36 electrons respectively. Each ion has one more electron than protons."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài thanh không biểu diễn kích thước ion.",
+    "en": "Bar length does not represent ionic size."
+  },
+  "check": {
+    "question": {
+      "vi": "Ion có 18 electron và điện tích −1 theo đơn vị điện tích nguyên tố có bao nhiêu proton?",
+      "en": "An ion with 18 electrons has charge −1 in elementary charge units. How many protons does it have?"
+    },
+    "choices": [
+      {
+        "vi": "17",
+        "en": "17"
+      },
+      {
+        "vi": "19",
+        "en": "19"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Số proton trừ 18 bằng −1 nên số proton là 17.",
+      "en": "Protons minus 18 equals −1, giving 17 protons."
+    }
+  },
+  "apply": {
+    "vi": "Tra bảng tuần hoàn để thêm thẻ I⁻. Tính số electron và so với Br⁻.",
+    "en": "Use the periodic table to add I⁻. Count its electrons and compare with Br⁻."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10h20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><path d=\"M10 29h36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"29\" r=\"3\" fill=\"#c2410c\"/><path d=\"M10 48h72\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3344",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-enamel",
+  "title": {
+    "vi": "Khoáng trở lại có bù hết lượng đã mất?",
+    "en": "Does regained mineral replace all previous losses?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-enamel",
+        "tone": "gold",
+        "label": {
+          "vi": "Men răng trao đổi khoáng",
+          "en": "Enamel exchanges minerals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Ghi phần mất và phần bù",
+          "en": "Record losses and gains"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng biến đổi qua ba giai đoạn",
+          "en": "Sum changes over three stages"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, khoáng có thể rời bề mặt men hoặc tích lại. Cam bên trái là lượng mất, xanh bên phải là lượng tích lại.",
+        "en": "In the model minerals can leave or return to the enamel surface. Orange on the left shows loss and teal on the right shows gain."
+      }
+    ],
+    [
+      {
+        "vi": "Ba hàng theo thời gian ghi các cặp mất và bù là 8 và 2, 2 và 5, 1 và 3 đơn vị. Biến đổi từng hàng bằng phần bù trừ phần mất.",
+        "en": "The three successive loss and gain pairs are 8 and 2, 2 and 5, then 1 and 3 units. Each change equals gain minus loss."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu giả định để học cách đọc cân bằng, không dùng để đánh giá tình trạng răng.",
+    "en": "These fictional values teach balance calculations and cannot assess dental health."
+  },
+  "check": {
+    "question": {
+      "vi": "Kết thúc ba giai đoạn, lượng khoáng so với ban đầu thế nào?",
+      "en": "After three stages how does the mineral amount compare with the start?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng 5 đơn vị",
+        "en": "Up five units"
+      },
+      {
+        "vi": "Giảm 1 đơn vị",
+        "en": "Down one unit"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba thay đổi là −6, +3 và +2. Tổng là −1.",
+      "en": "The changes are −6, +3 and +2, totalling −1."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một hàng có lượng mất là 2. Cần bù bao nhiêu để trở lại đúng mức ban đầu?",
+    "en": "Add a row with a loss of two. What gain would restore the starting level?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 4V56\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 12h-32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 12h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30h-8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30h20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 48h-4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 48h12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3345",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-water",
+  "title": {
+    "vi": "Nước trong hơn có nghĩa mọi chất đều đã bị loại?",
+    "en": "Does clearer water mean everything has been removed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-water",
+        "tone": "gold",
+        "label": {
+          "vi": "Hạt lơ lửng trong nước",
+          "en": "Suspended particles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-separation",
+        "tone": "blue",
+        "label": {
+          "vi": "Tách hạt theo từng bước",
+          "en": "Separate particles in stages"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính theo số hạt đầu mỗi bước",
+          "en": "Use each stage’s starting count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên bảng mô phỏng, mỗi chấm xanh là một hạt lơ lửng còn lại. Xám là chỗ trống. Bảng không hiển thị chất hòa tan.",
+        "en": "On this model board each teal dot is a remaining suspended particle. Grey marks an empty spot. Dissolved substances are not shown."
+      }
+    ],
+    [
+      {
+        "vi": "Ban đầu có 10 hạt. Sau bước lắng còn 4 và sau bước lọc còn 2. Riêng bộ lọc nhận vào 4 hạt.",
+        "en": "Ten particles start the process. Four remain after settling and two after filtration. The filter itself receives four particles."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vẻ trong của nước không cho biết nước có an toàn để uống hay không.",
+    "en": "Clarity alone cannot establish drinking water safety."
+  },
+  "check": {
+    "question": {
+      "vi": "Riêng bước lọc loại được bao nhiêu phần trăm số hạt đi vào bước đó?",
+      "en": "What percentage of particles entering filtration did that step remove?"
+    },
+    "choices": [
+      {
+        "vi": "80%",
+        "en": "80%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lọc loại 2 trong 4 hạt. Mức 80% là kết quả cả hai bước so với ban đầu.",
+      "en": "Filtration removes two of four. The 80% figure covers both stages relative to the start."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại với 30 hạt ban đầu và cùng tỉ lệ loại ở từng bước. Ghi số hạt còn sau mỗi bước.",
+    "en": "Redraw with 30 initial particles and unchanged removal fractions. Label the remaining counts after each stage."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"54\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"38\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"46\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"54\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"78\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/></svg>"
+  }
 }
 ];
