@@ -89670,7 +89670,7 @@ window.KL.synthesisContent = [
     "en": "If 1 cm is mistakenly added to every teal reading, how do the mean and range change?"
   },
   "art": {
-    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M50 10V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/></svg>"
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M50 10V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"20\" r=\"1.8\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"1.8\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"20\" r=\"1.8\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"40\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"40\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"40\" r=\"1.8\" fill=\"#c2410c\"/></svg>"
   }
 },
 {
