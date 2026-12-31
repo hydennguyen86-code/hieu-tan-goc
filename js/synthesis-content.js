@@ -51832,5 +51832,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H42L54 27M45 27H54V18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 45H42L54 33M45 33H54V42\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 30H92M84 22L92 30L84 38\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3034",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-pressure",
+  "title": {
+    "vi": "Hạ cảm biến sâu gấp đôi, số đo nào tăng gấp đôi?",
+    "en": "Which pressure reading doubles at twice the depth?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-pressure",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm biến ở độ sâu 1 m và 2 m",
+          "en": "Sensors at depths of 1 m and 2 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "blue",
+        "label": {
+          "vi": "Áp suất do nước tỉ lệ với độ sâu",
+          "en": "Water pressure contribution scales with depth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "green",
+        "label": {
+          "vi": "Áp suất tuyệt đối còn có phần khí quyển",
+          "en": "Absolute pressure also includes atmospheric pressure"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước đứng yên có khối lượng riêng 1 000 kg mỗi mét khối. Lấy g gần bằng 10 m mỗi giây bình phương.",
+        "en": "Use still water of density 1,000 kilograms per cubic metre and approximate gravity as 10 metres per second squared."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi mét sâu thêm làm áp suất tăng 10 kPa. Với áp suất mặt nước 100 kPa, hai giá trị tuyệt đối là 110 và 120 kPa.",
+        "en": "Each extra metre adds 10 kPa. With 100 kPa at the surface, absolute readings are 110 and 120 kPa."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ phần tăng so với mặt nước mới tăng từ 10 lên 20 kPa.",
+    "en": "Only the excess over surface pressure doubles from 10 to 20 kPa."
+  },
+  "check": {
+    "question": {
+      "vi": "Cảm biến đo áp suất tuyệt đối 130 kPa trong bể này ở độ sâu nào?",
+      "en": "Where would a sensor in this tank read 130 kPa absolute?"
+    },
+    "choices": [
+      {
+        "vi": "13 m",
+        "en": "13 m"
+      },
+      {
+        "vi": "3 m",
+        "en": "3 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trừ 100 kPa trước. Phần 30 kPa còn lại ứng với 3 m nước.",
+      "en": "Subtract 100 kPa first. The remaining 30 kPa corresponds to 3 m of water."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đồ thị áp suất tuyệt đối theo độ sâu và đánh dấu giao điểm với trục đứng.",
+    "en": "Plot absolute pressure against depth and mark the vertical intercept."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H92V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H90V50H10Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"24\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><path d=\"M27 12V24M72 12V36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3035",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-doppler",
+  "title": {
+    "vi": "Vì sao tiếng còi đổi cao độ dù nguồn phát giữ nguyên nhịp?",
+    "en": "Why does a steady horn seem to change pitch?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-doppler",
+        "tone": "gold",
+        "label": {
+          "vi": "Nguồn màu cam chuyển động sang phải",
+          "en": "Orange source moves right"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Các mặt sóng phía trước gần nhau hơn",
+          "en": "Wavefronts crowd together ahead"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tai đứng yên nhận nhiều đỉnh hơn mỗi giây",
+          "en": "A stationary ear ahead receives more crests per second"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chu kì nguồn tiến 3 đơn vị, còn mặt sóng lan 9 đơn vị trong không khí đứng yên.",
+        "en": "Each cycle the source moves 3 units and sound travels 9 units in still air."
+      }
+    ],
+    [
+      {
+        "vi": "Trên đường chuyển động, khoảng cách hai đỉnh phía trước là 9 − 3 = 6. Phía sau là 9 + 3 = 12.",
+        "en": "Along the motion axis, front spacing is 9 − 3 = 6. Rear spacing is 9 + 3 = 12."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là mô hình giả định. Tốc độ truyền âm trong không khí như nhau ở cả hai phía.",
+    "en": "This is a model. Sound travels at the same speed through the air on both sides."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai người đứng yên trên trục chuyển động, một trước một sau. Ai nghe tần số gấp đôi người kia?",
+      "en": "Two stationary listeners are on the motion axis, one ahead and one behind. Who hears twice the frequency?"
+    },
+    "choices": [
+      {
+        "vi": "Người phía trước",
+        "en": "The listener ahead"
+      },
+      {
+        "vi": "Người phía sau",
+        "en": "The listener behind"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Khi tốc độ sóng như nhau, khoảng cách đỉnh bằng một nửa cho tần số gấp đôi.",
+      "en": "At equal wave speed, half the crest spacing gives twice the frequency."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại ba mặt sóng nếu nguồn đứng yên trong cả ba chu kì.",
+    "en": "Redraw the three wavefronts for a source stationary throughout."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"57\" cy=\"30\" r=\"9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><circle cx=\"54\" cy=\"30\" r=\"18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><circle cx=\"51\" cy=\"30\" r=\"27\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><path d=\"M65 30H88M82 24L88 30L82 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3036",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-karat",
+  "title": {
+    "vi": "Thêm kim loại khác vào vàng 18K thì số K thay đổi thế nào?",
+    "en": "How does adding another metal change 18K gold?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-karat",
+        "tone": "gold",
+        "label": {
+          "vi": "18 trong 24 phần khối lượng là vàng",
+          "en": "18 of 24 mass parts are gold"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Vàng chiếm 75% khối lượng",
+          "en": "Gold makes up 75% by mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Thêm kim loại khác làm giảm tỉ lệ vàng",
+          "en": "Adding another metal lowers the gold fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chấm là một phần khối lượng bằng nhau. Lấy 18 chia 24 được 0,75.",
+        "en": "Dots represent equal masses. Dividing 18 by 24 gives 0.75."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu 8 g chứa 6 g vàng. Nếu thêm 4 g bạc không chứa vàng, khối lượng vàng vẫn là 6 g.",
+        "en": "An 8 g sample contains 6 g of gold. Adding 4 g of silver with no gold leaves 6 g of gold."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử không hao hụt. Số chấm biểu diễn khối lượng chứ không đếm nguyên tử.",
+    "en": "Assume no material is lost. Dots represent mass rather than atom counts."
+  },
+  "check": {
+    "question": {
+      "vi": "Hỗn hợp 12 g mới tương ứng bao nhiêu K theo tỉ lệ khối lượng?",
+      "en": "What karat value corresponds to the new 12 g mixture by mass?"
+    },
+    "choices": [
+      {
+        "vi": "12K",
+        "en": "12K"
+      },
+      {
+        "vi": "18K",
+        "en": "18K"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Gọi số K là x. Tỉ số x : 24 bằng 6 : 12 nên x = 12.",
+      "en": "Let x be the karat value. The ratio x to 24 equals 6 to 12, so x = 12."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ 24 chấm cho hỗn hợp mới rồi tô phần vàng.",
+    "en": "Draw 24 dots for the new mixture and colour the gold fraction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"25\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"35\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"45\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"55\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"65\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"75\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"85\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"15\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"25\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"35\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"45\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"55\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"65\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"75\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"85\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"15\" cy=\"45\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"25\" cy=\"45\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"35\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"45\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"55\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"65\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"75\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"85\" cy=\"45\" r=\"4\" fill=\"#64748b\"/></svg>"
+  }
 }
 ];
