@@ -81400,5 +81400,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 43H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3370",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cell-tech",
+  "title": {
+    "vi": "Cùng cây mẹ, sao hai khay cây cao khác nhau?",
+    "en": "One parent plant, two different tray heights?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cell-tech",
+        "tone": "gold",
+        "label": {
+          "vi": "Cây con cùng nguồn",
+          "en": "Clonal plants"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-plant-needs",
+        "tone": "blue",
+        "label": {
+          "vi": "Điều kiện sống",
+          "en": "Growing conditions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh hai khay",
+          "en": "Compare trays"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cây con từ cùng một mẫu mô thường có vật chất di truyền rất giống nhau. Ánh sáng và nước vẫn ảnh hưởng đến sinh trưởng.",
+        "en": "Plants from one tissue sample are usually genetically very similar. Light and water still affect growth."
+      }
+    ],
+    [
+      {
+        "vi": "Hồ sơ vườn ghi chiều cao ba cây khay trái là 10, 12, 11 cm và khay phải là 6, 8, 7 cm.",
+        "en": "A nursery log lists heights of 10, 12 and 11 cm on the left and 6, 8 and 7 cm on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm trên là nguồn chung. Các vạch dưới biểu diễn chiều cao, cùng tỉ lệ.",
+    "en": "The upper dot marks the common source. Lower bars show heights on one scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Cây thấp nhất bên trái cao hơn cây cao nhất bên phải bao nhiêu?",
+      "en": "How much taller is the shortest left plant than the tallest right plant?"
+    },
+    "choices": [
+      {
+        "vi": "6 cm",
+        "en": "6 cm"
+      },
+      {
+        "vi": "2 cm",
+        "en": "2 cm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "So 10 cm với 8 cm. Hiệu 6 cm là khi so hai cực trị ngược lại.",
+      "en": "Compare 10 cm with 8 cm. The opposite extremes differ by 6 cm."
+    }
+  },
+  "apply": {
+    "vi": "Hai khay ở hai cửa sổ khác nhau. Vì sao cần biết thêm lượng nước trước khi quy chênh lệch cho ánh sáng?",
+    "en": "The trays sit by different windows. Why check watering records before attributing the difference to light?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 10V17H22V25M50 17H78V25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"8\" r=\"5\" fill=\"#0f766e\"/><path d=\"M12 51v-20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 51v-24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 51v-22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 51v-12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 51v-16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 51v-14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3371",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-ecg",
+  "title": {
+    "vi": "Kéo giãn bản ghi có làm tim đập chậm đi?",
+    "en": "Does stretching a recording slow the heart?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-ecg",
+        "tone": "gold",
+        "label": {
+          "vi": "Tín hiệu điện tim",
+          "en": "Heart electrical signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "blue",
+        "label": {
+          "vi": "Thước thời gian",
+          "en": "Time scale"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi ô thành giây",
+          "en": "Convert spaces to seconds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Điện tâm đồ ghi biến đổi điện thế theo thời gian. Ta chọn hai đỉnh R liên tiếp trên hình giản lược.",
+        "en": "An ECG plots voltage changes over time. We mark two successive R peaks on this simplified trace."
+      }
+    ],
+    [
+      {
+        "vi": "Hai đỉnh cao cách nhau bốn khoảng lưới. Mỗi khoảng ứng với 0,2 giây trong bản minh hoạ.",
+        "en": "The two tall peaks are four grid spaces apart. Each space represents 0.2 seconds in this example."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc theo chiều ngang. Chiều cao đỉnh không biểu diễn thời gian.",
+    "en": "Read horizontally. Peak height does not represent duration."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng thời gian giữa hai đỉnh là bao lâu?",
+      "en": "How much time separates the peaks?"
+    },
+    "choices": [
+      {
+        "vi": "0,8 giây",
+        "en": "0.8 seconds"
+      },
+      {
+        "vi": "1 giây",
+        "en": "1 second"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Năm đường dọc tính cả hai đầu tạo bốn khoảng. Bốn lần 0,2 là 0,8.",
+      "en": "Five grid lines including both ends form four spaces. Four times 0.2 is 0.8."
+    }
+  },
+  "apply": {
+    "vi": "Phần mềm vẽ lại cùng đoạn thành tám khoảng. Mỗi khoảng mới phải ghi bao nhiêu giây?",
+    "en": "The software redraws the same segment across eight spaces. How many seconds should each now represent?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 6V54\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 34H14L17 37L20 10L23 43L26 34Q32 24 38 34H54L57 37L60 10L63 43L66 34Q72 24 78 34H95\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3372",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-shrimp",
+  "title": {
+    "vi": "Vỏ tôm đổi màu có thêm sắc tố mới không?",
+    "en": "Does a colour change require new pigment?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-shrimp",
+        "tone": "gold",
+        "label": {
+          "vi": "Sắc tố vỏ tôm",
+          "en": "Shell pigment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Hình dạng protein",
+          "en": "Protein shape"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Theo dõi cùng một nhóm",
+          "en": "Track the same group"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sắc tố astaxanthin có sẵn trong vỏ. Khi gắn với protein, nó có thể cho màu khác màu đỏ cam quen thuộc.",
+        "en": "Astaxanthin is already in the shell. Bound to protein it can show a colour different from its familiar orange-red."
+      }
+    ],
+    [
+      {
+        "vi": "Nhiệt làm thay đổi cấu trúc protein và sự gắn kết với sắc tố. Hình theo dõi ba dấu sắc tố trước và sau.",
+        "en": "Heat alters protein structure and pigment binding. The drawing tracks three pigment markers before and after."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu cam dùng để nhận diện sắc tố ở cả hai hình, không mô phỏng màu vỏ thật.",
+    "en": "Orange identifies pigment in both panels rather than showing actual shell colour."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong mô hình, số dấu sắc tố tăng bao nhiêu?",
+      "en": "How many pigment markers are added in the model?"
+    },
+    "choices": [
+      {
+        "vi": "Không tăng",
+        "en": "None"
+      },
+      {
+        "vi": "Thêm ba dấu",
+        "en": "Three more"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai bên đều có ba dấu. Điều thay đổi là cách protein giữ sắc tố.",
+      "en": "Both sides have three markers. What changes is how protein binds the pigment."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại bằng ba ngôi sao cùng màu và một sợi dây. Chỉ thay vị trí dây để biểu diễn sự thay đổi liên kết.",
+    "en": "Redraw with three identical stars and a string. Move only the string to show the binding change."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 30Q7 5 27 12T39 44Q16 54 7 30Z\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 19Q65 5 74 18T94 17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"26\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"23\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"61\" cy=\"34\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"89\" cy=\"32\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
