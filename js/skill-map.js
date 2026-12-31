@@ -1496,6 +1496,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-dt-why', 'b8-mole-cricket', 'vì sao một con dế nhỏ đào được đường hầm dài dưới luống rau chỉ trong một đêm', 'how a mole cricket tunnels under a vegetable bed with its shovel-like front legs', 'b8dt-c1 b8dt-p1 b8dt-p2 b8dt-p3 b8dt-a1'),
+    S('b8-dt-act', 'b8-mole-cricket', 'tính số cây cải con bị bật gốc sau vài đêm, đọc bảng bốn mảnh đất và đoán mảnh nào dễ có dế trũi', 'working out how many seedlings the tunnels uproot in a few nights, reading a table of four plots and choosing one', 'b8dt-c2 b8dt-p4 b8dt-p5 b8dt-p6 b8dt-a2 b8dt-a3'),
     S('b8-nh-why', 'b8-water-mimosa', 'vì sao thân rau nhút có lớp xốp trắng bọc quanh như mặc áo phao', 'what the white spongy float around a water mimosa stem does for the plant', 'b8nh-c1 b8nh-p1 b8nh-p2 b8nh-p3 b8nh-a1'),
     S('b8-nh-act', 'b8-water-mimosa', 'tính số rau cắt được qua nhiều lứa, đọc bảng bốn mương nước và chọn chỗ thả rau', 'working out the harvest over several cuttings, reading a table of four ponds and choosing one', 'b8nh-c2 b8nh-p4 b8nh-p5 b8nh-p6 b8nh-a2 b8nh-a3'),
     S('b8-tc-why', 'b8-quail-egg', 'vì sao trứng cút có đốm mà mỗi trứng một kiểu', 'why quail eggs are speckled', 'b8tc-c1 b8tc-p1 b8tc-p2 b8tc-p3 b8tc-a1'),
