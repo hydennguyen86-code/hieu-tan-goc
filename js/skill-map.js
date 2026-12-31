@@ -1365,6 +1365,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-cz-why', 'p8-chick-lamp', 'vì sao bóng đèn không chạm vào mà gà con vẫn ấm, và vì sao cách gà đứng cho biết ấm hay lạnh', 'why chicks crowd under a lamp or scatter from it, though the lamp never touches them', 'p8cz-c1 p8cz-p1 p8cz-p2 p8cz-p3 p8cz-a1'),
+    S('p8-cz-act', 'p8-chick-lamp', 'tính độ cao treo đèn sau vài tuần, đọc bảng bốn cách bày thùng úm và chọn cách hợp', 'working out how high the lamp should hang after some weeks, reading a table of four brooder set-ups and choosing one', 'p8cz-c2 p8cz-p4 p8cz-p5 p8cz-p6 p8cz-a2 p8cz-a3'),
     S('p8-tx-rule', 'p8-thermal-expansion', 'chất rắn, lỏng, khí nở ra khi nóng, co lại khi lạnh', 'solids, liquids and gases expand when heated', 'p8tx-chk1 p8tx-p1 p8tx-p4'),
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
