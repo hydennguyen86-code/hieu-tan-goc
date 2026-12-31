@@ -76384,5 +76384,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"22\" cy=\"12\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"30\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"38\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"46\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"54\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"62\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"70\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"78\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"86\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"14\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"22\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"30\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"38\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"46\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"54\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"62\" cy=\"30\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"70\" cy=\"30\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"78\" cy=\"30\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"86\" cy=\"30\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"14\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"22\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"30\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"38\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"46\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"54\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"62\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"70\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"78\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"86\" cy=\"48\" r=\"3.3\" fill=\"#fde68a\"/></svg>"
   }
+},
+{
+  "id": "s3313",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-tornado",
+  "title": {
+    "vi": "Vòng xoáy hẹp lại, thời gian một vòng đổi ra sao?",
+    "en": "How does a tighter vortex change the time per turn?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-tornado",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình luồng khí xoáy",
+          "en": "Model a rotating air current"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Quãng đường trong một vòng",
+          "en": "Distance in one turn"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Chia chu vi cho tốc độ",
+          "en": "Divide circumference by speed"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên phim mô phỏng nhìn từ trên, một chấm đánh dấu khí chuyển từ quỹ đạo bán kính 20 m sang 10 m. Tốc độ tiếp tuyến giả định tăng gấp đôi.",
+        "en": "In a top-view animation an air marker moves from a 20 m radius orbit to a 10 m one. Assume tangential speed doubles."
+      }
+    ],
+    [
+      {
+        "vi": "Chu vi giảm một nửa. Vì tốc độ tăng gấp đôi, thời gian một vòng chỉ bằng một phần tư lúc đầu.",
+        "en": "Circumference halves. Since speed doubles, one turn takes a quarter of the original time."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai vòng tròn chỉ là mô hình. Không thể suy ra tốc độ gió thật từ bề rộng vòi xoáy.",
+    "en": "These circles are a model. Funnel width alone cannot give actual wind speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Vòng lớn mất 12 giây. Vòng nhỏ mất bao lâu?",
+      "en": "The large turn takes 12 seconds. How long does the small turn take?"
+    },
+    "choices": [
+      {
+        "vi": "3 giây",
+        "en": "3 seconds"
+      },
+      {
+        "vi": "6 giây",
+        "en": "6 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "12 chia 2 do đường ngắn hơn rồi chia 2 lần nữa do tốc độ tăng.",
+      "en": "Halve twelve for the shorter path and halve again for the higher speed."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tốc độ không đổi khi bán kính giảm một nửa, hãy tính lại thời gian và so với 3 giây.",
+    "en": "If speed stays constant as radius halves, recalculate the time and compare it with three seconds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"28\" cy=\"30\" r=\"22\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"30\" r=\"20\" fill=\"#ffffff\"/><circle cx=\"77\" cy=\"30\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"77\" cy=\"30\" r=\"9\" fill=\"#ffffff\"/><path d=\"M28 30H49M77 30H87.5\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3314",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-taste",
+  "title": {
+    "vi": "Nhận ra vị ngọt có đồng nghĩa nhận ra mùi quả?",
+    "en": "Does recognising sweetness mean recognising a fruit aroma?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-taste",
+        "tone": "gold",
+        "label": {
+          "vi": "Vị và mùi là hai tín hiệu",
+          "en": "Taste and smell are separate cues"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-dognose",
+        "tone": "blue",
+        "label": {
+          "vi": "Thụ thể mùi nhận tín hiệu",
+          "en": "Scent receptors detect odours"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm giao hai nhóm đúng",
+          "en": "Intersect two sets of correct answers"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi đoán trái cây, hàng trên ghi nhận biết đúng vị ngọt, hàng dưới ghi gọi đúng mùi quả. Xanh là đúng, xám là sai.",
+        "en": "In a fruit guessing game the top row scores sweetness recognition and the bottom scores fruit aroma identification. Teal is correct and grey incorrect."
+      }
+    ],
+    [
+      {
+        "vi": "Bảy cột là bảy lượt. Não kết hợp tín hiệu từ lưỡi và mũi nhưng người chơi có thể chỉ trả lời đúng một phần.",
+        "en": "Seven columns show seven rounds. The brain combines tongue and nose signals, yet a player can get just one part right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ tính một lượt đúng cả hai khi hai chấm cùng cột đều xanh.",
+    "en": "Count both answers correct only when both dots in one column are teal."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu lượt đúng cả hai?",
+      "en": "How many rounds have both answers correct?"
+    },
+    "choices": [
+      {
+        "vi": "4 lượt",
+        "en": "4 rounds"
+      },
+      {
+        "vi": "3 lượt",
+        "en": "3 rounds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cột 2, 4 và 6 có hai chấm xanh. Cột 3 chỉ đúng mùi.",
+      "en": "Columns 2, 4 and 6 have two teal dots. Column 3 has only aroma correct."
+    }
+  },
+  "apply": {
+    "vi": "Liệt kê các lượt chỉ đúng vị ngọt rồi tính số lượt đúng ít nhất một phần.",
+    "en": "List rounds with only sweetness correct and count rounds with at least one correct answer."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"50\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"43\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"26\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"43\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"74\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"43\" r=\"4\" fill=\"#cbd5e1\"/></svg>"
+  }
+},
+{
+  "id": "s3315",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-popcandy",
+  "title": {
+    "vi": "Nửa nào của bản ghi có nhiều tiếng tách hơn?",
+    "en": "Which half of the recording has more pops?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-popcandy",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí thoát khỏi lớp đường",
+          "en": "Gas escapes the sugar shell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Micro ghi xung âm",
+          "en": "A microphone records sound pulses"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm sự kiện theo thời gian",
+          "en": "Count events over time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường tan làm CO₂ bị giữ trong kẹo thoát ra. Không khí dao động và micro ghi được các tiếng tách.",
+        "en": "Dissolving sugar releases trapped CO₂. The air vibrates and a microphone picks up pops."
+      }
+    ],
+    [
+      {
+        "vi": "Bản ghi mô phỏng dài 4 giây. Vạch cam chia đôi thời gian. Mỗi đỉnh xanh là một tiếng đã tách riêng.",
+        "en": "The model recording lasts four seconds. Orange splits time equally. Each teal peak represents one separated pop."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đỉnh cao nhất không cho biết nửa nào có nhiều tiếng nhất. Trong âm thật, nhiều tiếng có thể chồng nhau.",
+    "en": "The tallest peak does not indicate which half has more pops. Real pops may overlap."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong hai giây đầu có trung bình mấy tiếng mỗi giây?",
+      "en": "What is the mean number of pops per second in the first two seconds?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "2",
+        "en": "2"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn đỉnh bên trái chia cho hai giây cho hai tiếng mỗi giây.",
+      "en": "Four peaks on the left divided by two seconds gives two pops per second."
+    }
+  },
+  "apply": {
+    "vi": "Tính số tiếng trung bình mỗi giây trong toàn bản ghi và so với nửa sau.",
+    "en": "Calculate the mean pops per second for the full recording and compare with the second half."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 40H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 40l3 -18l3 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 40l3 -28l3 28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 40l3 -13l3 13\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 40l3 -22l3 22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M63 40l3 -30l3 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 40l3 -16l3 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 7V52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
