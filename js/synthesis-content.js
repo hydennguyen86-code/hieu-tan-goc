@@ -61864,5 +61864,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 31H95\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"20\" r=\"11\" fill=\"#0f766e\"/><path d=\"M52 31Q72 19 92 31Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"37\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"55\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"41\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"91\" cy=\"41\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"10\" cy=\"51\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"51\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"51\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"37\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"46\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"55\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"64\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"73\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"82\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"91\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/></svg>"
   }
+},
+{
+  "id": "s3148",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-vector-scalar",
+  "title": {
+    "vi": "Phông sân khấu dừng ở đâu sau hai lệnh?",
+    "en": "Where does the backdrop stop after two cues?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-vector-scalar",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhân vectơ với −2",
+          "en": "Multiply a vector by −2"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "blue",
+        "label": {
+          "vi": "Đảo chiều chuyển động",
+          "en": "Reverse the motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng hai độ dịch chuyển",
+          "en": "Add the displacements"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lệnh đầu kéo phông lên 40 cm theo vectơ u. Lệnh sau dịch phông theo −2u, tức xuống 80 cm.",
+        "en": "Cue one raises the backdrop 40 cm by vector u. Cue two moves it by −2u, or 80 cm down."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mũi tên xanh biểu diễn từng lệnh. Mũi tên cam biểu diễn tổng u + (−2u) = −u.",
+        "en": "The teal arrows show the two cues. The orange arrow shows their sum u + (−2u) = −u."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các mũi tên được đặt cạnh nhau để so chiều dài. Phông đi tổng cộng 120 cm.",
+    "en": "The arrows sit side by side for comparison. Total travel is 120 cm."
+  },
+  "check": {
+    "question": {
+      "vi": "Phông dừng ở đâu so với lúc đầu?",
+      "en": "Where is the backdrop relative to its start?"
+    },
+    "choices": [
+      {
+        "vi": "Thấp hơn 120 cm",
+        "en": "120 cm lower"
+      },
+      {
+        "vi": "Thấp hơn 40 cm",
+        "en": "40 cm lower"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đoạn đi xuống bù hết 40 cm đi lên rồi còn thêm 40 cm.",
+      "en": "The descent cancels the 40 cm rise and continues another 40 cm."
+    }
+  },
+  "apply": {
+    "vi": "Giữ lệnh đầu. Chọn hệ số cho lệnh sau để phông dừng cao hơn ban đầu 10 cm.",
+    "en": "Keep cue one. Choose a multiplier for cue two to end 10 cm above the start."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M25 42V26L20 31M25 26L30 31M55 15V47L50 42M55 47L60 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 26V42L77 37M82 42L87 37\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3149",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-biofuel",
+  "title": {
+    "vi": "Cùng một lít có mang cùng năng lượng?",
+    "en": "Does one litre always carry the same energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-biofuel",
+        "tone": "gold",
+        "label": {
+          "vi": "So sánh hai nhiên liệu",
+          "en": "Compare two fuels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Năng lượng trên mỗi lít",
+          "en": "Energy per litre"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Thể tích cần cho cùng năng lượng",
+          "en": "Volume for the same energy"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một đội xe so sánh dầu diesel A và biodiesel B. Giả sử mỗi lít lần lượt cung cấp 36 MJ và 32,4 MJ khi cháy hoàn toàn.",
+        "en": "A fleet compares diesel A and biodiesel B. Suppose complete combustion releases 36 MJ and 32.4 MJ per litre respectively."
+      }
+    ],
+    [
+      {
+        "vi": "Hai thanh xanh từ trên xuống ứng với A và B. Đoạn cam là phần chênh 3,6 MJ. Với từng loại, năng lượng tỉ lệ thuận với thể tích.",
+        "en": "Teal bars show A then B. Orange marks the 3.6 MJ difference. For each fuel, energy scales with volume."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu giả định. Muốn dự đoán quãng đường còn phải biết hiệu suất động cơ và điều kiện chạy.",
+    "en": "These are illustrative values. Range also depends on engine efficiency and driving conditions."
+  },
+  "check": {
+    "question": {
+      "vi": "Cần bao nhiêu lít B để có năng lượng bằng 9 lít A?",
+      "en": "How much B matches the energy of 9 litres of A?"
+    },
+    "choices": [
+      {
+        "vi": "10 lít",
+        "en": "10 litres"
+      },
+      {
+        "vi": "9,9 lít",
+        "en": "9.9 litres"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "9 × 36 = 324 MJ. Mỗi lít B cho 32,4 MJ nên cần 10 lít.",
+      "en": "9 × 36 = 324 MJ. At 32.4 MJ per litre, B requires 10 litres."
+    }
+  },
+  "apply": {
+    "vi": "Nếu A giá 20 000 đồng một lít, B phải có giá bao nhiêu mỗi lít để cùng chi phí cho 324 MJ?",
+    "en": "If A costs 20,000 dong per litre, what price per litre of B gives equal cost for 324 MJ?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 31H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48H18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3150",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-hardwater",
+  "title": {
+    "vi": "Pha nước cho bể thủy sinh mẫu",
+    "en": "Blending water for a model aquarium"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-hardwater",
+        "tone": "gold",
+        "label": {
+          "vi": "Ion calcium và magnesium",
+          "en": "Calcium and magnesium ions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-mixtures",
+        "tone": "blue",
+        "label": {
+          "vi": "Pha loãng bằng nước cất",
+          "en": "Dilute with distilled water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Tính thể tích nước nguồn",
+          "en": "Find the source water volume"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước nguồn có độ cứng 150 mg mỗi lít tính theo CaCO₃. Coi độ cứng nước cất bằng 0.",
+        "en": "Source water hardness is 150 mg per litre as CaCO₃. Assume zero hardness for distilled water."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi ô là một lít. Hai ô đậm là nước nguồn, ba ô nhạt là nước cất. Pha x lít nước nguồn thành 5 lít thì độ cứng là 150x chia 5.",
+        "en": "Each block is one litre. Two dark blocks show source water and three light ones distilled water. Diluting x litres of source water to 5 litres gives hardness 150x divided by 5."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử thể tích cộng được và không tạo kết tủa. Đây là bài tính mẫu, mỗi loài cần điều kiện nước riêng.",
+    "en": "Assume additive volumes and no precipitation. This is a model calculation. Species have different water requirements."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ cứng của hỗn hợp trong hình là bao nhiêu, tính theo CaCO₃?",
+      "en": "What is the pictured mixture’s hardness as CaCO₃?"
+    },
+    "choices": [
+      {
+        "vi": "60 mg mỗi lít",
+        "en": "60 mg per litre"
+      },
+      {
+        "vi": "90 mg mỗi lít",
+        "en": "90 mg per litre"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai lít nước nguồn đóng góp lượng tương đương 300 mg CaCO₃, phân bố trong 5 lít.",
+      "en": "Two litres of source water contribute 300 mg of CaCO₃ equivalent spread across five litres."
+    }
+  },
+  "apply": {
+    "vi": "Muốn pha 5 lít có độ cứng 75 mg mỗi lít, cần bao nhiêu lít mỗi loại?",
+    "en": "How much of each water would make five litres at 75 mg per litre?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14h12v29h-12Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 14h12v29h-12Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 14h12v29h-12Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 14h12v29h-12Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 14h12v29h-12Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 50H89\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
