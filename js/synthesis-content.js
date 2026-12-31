@@ -51568,5 +51568,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 51V11\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M40 51V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M62 51V41\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M84 51V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3031",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-circular",
+  "title": {
+    "vi": "Ngồi cùng mâm quay, ai đi xa hơn?",
+    "en": "Who travels farther on the same rotating platform?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai ghế cách tâm 1 m và 2 m",
+          "en": "Seats are 1 m and 2 m from the centre"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-arc-length",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng quay nửa vòng trong 5 giây",
+          "en": "Both turn halfway in 5 seconds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Quãng đường tỉ lệ với bán kính",
+          "en": "Distance scales with radius"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai chấm cam quay cùng góc. Nửa đường tròn dài π lần bán kính.",
+        "en": "The orange dots sweep equal angles. A semicircle has length π times its radius."
+      }
+    ],
+    [
+      {
+        "vi": "Ghế trong đi π m, ghế ngoài đi 2π m. Cùng thời gian nên tốc độ trung bình của ghế ngoài gấp đôi.",
+        "en": "The inner seat travels π m and the outer 2π m. In equal time the outer seat averages twice the speed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai ghế có cùng tốc độ góc khi gắn trên một mâm cứng.",
+    "en": "Both seats have the same angular speed on a rigid platform."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi ghế ngoài vừa đi hết một vòng thì ghế trong đi được mấy vòng?",
+      "en": "When the outer seat finishes one turn, how many turns has the inner seat made?"
+    },
+    "choices": [
+      {
+        "vi": "Một vòng",
+        "en": "One turn"
+      },
+      {
+        "vi": "Nửa vòng",
+        "en": "Half a turn"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ghế trong đi quãng đường bằng nửa nhưng vòng tròn của nó cũng chỉ dài bằng nửa.",
+      "en": "The inner seat travels half as far around a circle half as long."
+    }
+  },
+  "apply": {
+    "vi": "Tính quãng đường mỗi ghế sau ba vòng.",
+    "en": "Find the distance each seat travels in three turns."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"12\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"30\" r=\"24\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M50 30H74\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"62\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3032",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-oscillation",
+  "title": {
+    "vi": "Năm lần chạm biên phải có phải năm chu kì?",
+    "en": "Do five visits to the rightmost point span five periods?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "gold",
+        "label": {
+          "vi": "Ghi hình vật gắn lò xo",
+          "en": "Film a mass on a spring"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-flag-gaps",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi vạch là một lần tới biên phải",
+          "en": "Each mark is a rightmost arrival"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Năm mốc tạo bốn khoảng",
+          "en": "Five marks make four intervals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bắt đầu bấm giờ đúng lúc vật tới biên phải lần đầu. Mỗi lần trở lại biên này kết thúc một chu kì.",
+        "en": "Start timing at the first rightmost arrival. Each return to that point completes a cycle."
+      }
+    ],
+    [
+      {
+        "vi": "Từ mốc đầu đến mốc thứ năm mất 6 giây. Chu kì là 6 : 4 = 1,5 giây.",
+        "en": "Six seconds separate the first and fifth marks. The period is 6 ÷ 4 = 1.5 seconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ đếm cùng một biên của dao động điều hòa.",
+    "en": "Count the same extreme of the harmonic motion every time."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ biên phải đến biên trái ngay sau đó mất bao lâu?",
+      "en": "How long from the right extreme to the next left extreme?"
+    },
+    "choices": [
+      {
+        "vi": "1,5 giây",
+        "en": "1.5 seconds"
+      },
+      {
+        "vi": "0,75 giây",
+        "en": "0.75 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai biên đối diện cách nhau nửa chu kì.",
+      "en": "Opposite extremes are half a period apart."
+    }
+  },
+  "apply": {
+    "vi": "Chèn các mốc biên trái vào hình rồi đếm số khoảng mới.",
+    "en": "Insert leftmost arrivals and count the new intervals."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 19V41\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 19V41\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 19V41\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 19V41\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 19V41\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3033",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-heatpump",
+  "title": {
+    "vi": "Vì sao dàn nóng thải nhiều năng lượng hơn điện máy lạnh tiêu thụ?",
+    "en": "Why can an outdoor unit release more energy than the electricity it uses?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-heatpump",
+        "tone": "gold",
+        "label": {
+          "vi": "Lấy 900 J nhiệt từ phòng",
+          "en": "Remove 900 J of heat from the room"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhận thêm 300 J điện năng",
+          "en": "Use another 300 J of electrical energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Thải ra ngoài 1 200 J",
+          "en": "Release 1,200 J outdoors"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mũi tên xanh lá chỉ nhiệt lấy từ phòng. Mũi tên cam chỉ điện năng cấp cho máy.",
+        "en": "Green shows heat taken from the room. Orange shows electrical input."
+      }
+    ],
+    [
+      {
+        "vi": "Sau một chu trình, năng lượng trong máy trở về mức cũ. Tổng năng lượng đi ra bằng 900 + 300 J.",
+        "en": "After one cycle the machine returns to its initial energy. Output equals 900 + 300 J."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên thể hiện hướng truyền. Xét máy chỉ trao đổi năng lượng theo ba đường này.",
+    "en": "Arrows indicate direction. Assume only these three energy transfers."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong một chu trình khác, máy thải 1 500 J và nhận 400 J điện năng. Phòng mất bao nhiêu nhiệt?",
+      "en": "In another cycle the unit releases 1,500 J using 400 J of electricity. How much heat leaves the room?"
+    },
+    "choices": [
+      {
+        "vi": "1 900 J",
+        "en": "1,900 J"
+      },
+      {
+        "vi": "1 100 J",
+        "en": "1,100 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Gọi nhiệt lấy từ phòng là x. Từ x + 400 = 1 500 suy ra x = 1 100 J.",
+      "en": "Let x be heat removed. From x + 400 = 1,500 we get x = 1,100 J."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cả hai dàn đều trong một phòng kín cách nhiệt, tính năng lượng phòng nhận thêm ở chu trình đầu.",
+    "en": "If both units are in one insulated room, find the net energy gained by the room in the first cycle."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H42L54 27M45 27H54V18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 45H42L54 33M45 33H54V42\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 30H92M84 22L92 30L84 38\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
