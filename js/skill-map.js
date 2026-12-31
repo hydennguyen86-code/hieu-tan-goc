@@ -1388,6 +1388,8 @@
     S('c8-st-yield', 'c8-stoichiometry', 'hiệu suất phản ứng', 'reaction yield', 'c8st-chk1 c8st-p3 c8st-a1 c8st-a2 c8st-a3'),
     S('c8-rr-factors', 'c8-reaction-rate', 'các yếu tố ảnh hưởng tốc độ phản ứng', 'factors affecting reaction rate', 'c8rr-p1 c8rr-p2 c8rr-p3 c8rr-a1 c8rr-a3'),
     S('c8-rr-catalyst', 'c8-reaction-rate', 'chất xúc tác', 'catalysts', 'c8rr-chk1 c8rr-p4 c8rr-a2'),
+    S('c8-ob-why', 'c8-forge-bellows', 'vì sao người thợ rèn cứ phải kéo bễ thổi gió vào đống than', 'why the blacksmith keeps pumping air into the charcoal', 'c8ob-c1 c8ob-p1 c8ob-p2 c8ob-p3 c8ob-a1'),
+    S('c8-ob-act', 'c8-forge-bellows', 'tính khối lượng oxygen cần cho than cháy, đọc bảng bốn lò và chọn lò hợp', 'working out how much oxygen the charcoal needs, reading a table of four forges and choosing one', 'c8ob-c2 c8ob-p4 c8ob-p5 c8ob-p6 c8ob-a2 c8ob-a3'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
