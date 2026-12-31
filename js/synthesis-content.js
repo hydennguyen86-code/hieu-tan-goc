@@ -57376,5 +57376,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90M10 21H90M10 37H90M10 49H90M30 37V49M70 37V49\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3097",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-caliper",
+  "title": {
+    "vi": "Vạch trùng cho biết phần lẻ thế nào?",
+    "en": "How does a matching mark reveal the fractional part?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-caliper",
+        "tone": "gold",
+        "label": {
+          "vi": "Vạch đầu thước chính là 12 mm",
+          "en": "Main scale starts here at 12 mm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-decimals",
+        "tone": "blue",
+        "label": {
+          "vi": "Mười khoảng du xích dài 9 mm",
+          "en": "Ten vernier intervals span 9 mm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-uncertainty",
+        "tone": "green",
+        "label": {
+          "vi": "Vạch số 4 thẳng hàng",
+          "en": "Mark number 4 aligns"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hàng trên cách nhau 1 mm, hàng dưới cách nhau 0,9 mm. Đánh số hàng dưới từ 0 ở trái.",
+        "en": "Upper marks are 1 mm apart and lower marks 0.9 mm apart. Number the lower marks from zero at left."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi khoảng bù được 0,1 mm. Hai vạch cam trùng sau bốn khoảng nên số đo là 12 + 0,4 = 12,4 mm.",
+        "en": "Each interval closes 0.1 mm of the gap. The orange marks align after four intervals, giving 12 + 0.4 = 12.4 mm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử thước đã chỉnh đúng điểm không. Hình phóng to một đoạn thước.",
+    "en": "Assume correct zero adjustment. The drawing enlarges part of the scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Vạch 0 vẫn nằm giữa 12 và 13 mm nhưng vạch số 7 trùng. Đọc được bao nhiêu?",
+      "en": "Zero stays between 12 and 13 mm but mark 7 aligns. What is the reading?"
+    },
+    "choices": [
+      {
+        "vi": "12,7 mm",
+        "en": "12.7 mm"
+      },
+      {
+        "vi": "12,07 mm",
+        "en": "12.07 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bảy khoảng chênh nhau tổng cộng 7 × 0,1 = 0,7 mm.",
+      "en": "Seven intervals give a total difference of 7 × 0.1 = 0.7 mm."
+    }
+  },
+  "apply": {
+    "vi": "Tính số đo khi vạch số 2 trùng và vạch 0 vừa qua 15 mm.",
+    "en": "Find the reading when mark 2 aligns and zero is just past 15 mm."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H88M11.2 47H83.2\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 10V26M11.2 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 10V26M18.4 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 10V26M25.6 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 10V26M32.8 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 10V26M40.0 47V31\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 10V26M47.2 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 10V26M54.400000000000006 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 10V26M61.599999999999994 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 10V26M68.8 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 10V26M76.0 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 10V26M83.2 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3098",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-windchime",
+  "title": {
+    "vi": "Cùng một ống chuông, treo ở đâu thì ngân lâu hơn?",
+    "en": "Where does the same chime ring longer?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-windchime",
+        "tone": "gold",
+        "label": {
+          "vi": "So hai vị trí treo",
+          "en": "Compare two suspension points"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo tới cùng một ngưỡng âm",
+          "en": "Time the decay to the same sound level"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "So trung bình ba lượt",
+          "en": "Compare three-trial means"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dữ liệu mô phỏng với cùng cách gõ. Treo gần nút dao động được 6, 8, 7 giây. Treo xa nút được 3, 4, 2 giây.",
+        "en": "Simulated data use the same strike. Near a vibration node the times are 6, 8, 7 seconds. Away from it they are 3, 4, 2 seconds."
+      }
+    ],
+    [
+      {
+        "vi": "Nhóm xanh trung bình 7 giây, nhóm cam 3 giây. Gần nút, dây treo ít cản chuyển động của ống hơn.",
+        "en": "Green averages 7 seconds and orange 3. Near a node the support interferes less with the vibration."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thời gian ngân không cho biết nốt nào cao hơn.",
+    "en": "Ringing duration does not tell us which pitch is higher."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong mẫu này thời gian ngân trung bình chênh nhau bao nhiêu?",
+      "en": "How far apart are the mean durations in this sample?"
+    },
+    "choices": [
+      {
+        "vi": "6 giây",
+        "en": "6 seconds"
+      },
+      {
+        "vi": "4 giây",
+        "en": "4 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy 7 − 3 = 4. Lấy 8 − 2 chỉ cho khoảng cách giữa hai cực trị.",
+      "en": "Subtract 3 from 7 to get 4. Subtracting 2 from 8 only compares extremes."
+    }
+  },
+  "apply": {
+    "vi": "Đề xuất cách giữ khoảng cách từ ống đến micro như nhau trong cả hai nhóm.",
+    "en": "Suggest how to keep the microphone distance equal for both groups."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 51H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 50V20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M26 50V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M38 50V15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M62 50V35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M74 50V30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M86 50V40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s3099",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-popcorn",
+  "title": {
+    "vi": "Mẻ bắp nào có tỉ lệ nổ cao hơn?",
+    "en": "Which batch has the higher popping rate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-popcorn",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai mẻ, mỗi mẻ 20 hạt",
+          "en": "Two batches of 20 kernels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-frequency",
+        "tone": "blue",
+        "label": {
+          "vi": "Chấm xanh là hạt đã nổ",
+          "en": "Green dots are popped kernels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So tần số tương đối",
+          "en": "Compare relative frequencies"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong dữ liệu giả định, hai hàng trên là mẻ A có 18 hạt nổ. Hai hàng dưới là mẻ B có 15 hạt nổ.",
+        "en": "In the model the top two rows show batch A with 18 popped kernels. The bottom two show B with 15."
+      }
+    ],
+    [
+      {
+        "vi": "Mẻ A đạt 90%, mẻ B đạt 75%. Vỏ giữ được hơi nước giúp áp suất tăng, nhưng số đếm chưa cho biết nguyên nhân của từng hạt không nổ.",
+        "en": "A reaches 90% and B reaches 75%. A shell retaining steam allows pressure to build, but counts alone cannot explain each unpopped kernel."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là kết quả hai mẫu, không phải xác suất cố định cho mọi mẻ.",
+    "en": "These are two sample outcomes, not fixed probabilities for all batches."
+  },
+  "check": {
+    "question": {
+      "vi": "Gộp hai mẻ thì bao nhiêu phần trăm hạt đã nổ?",
+      "en": "What percentage popped across both batches?"
+    },
+    "choices": [
+      {
+        "vi": "85%",
+        "en": "85%"
+      },
+      {
+        "vi": "82,5%",
+        "en": "82.5%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có 33 hạt đã nổ trong 40 hạt. Lấy 33 chia 40 được 0,825.",
+      "en": "Of 40 kernels, 33 popped. Dividing 33 by 40 gives 0.825."
+    }
+  },
+  "apply": {
+    "vi": "Đổi một chấm cam thành xanh rồi tính lại tỉ lệ chung.",
+    "en": "Change one orange dot to green and recalculate the combined rate."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
