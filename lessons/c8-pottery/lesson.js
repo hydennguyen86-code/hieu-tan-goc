@@ -546,7 +546,7 @@
               { text: q('Tăng lửa tới mức nung gốm rồi để nguội dần', 'Raise heat to firing temperature, then cool slowly') }
             ],
             wrongFeedback: q('Con xem từng cặp bước: bước trước đã tạo ra trạng thái mà bước sau cần chưa?', 'Check each pair of steps: has the earlier step created what the next step requires?'),
-            hint: q('Khi đất chưa dẻo có nặn được không, và khi bình còn ướt có nên tăng lửa lớn ngay không?', 'Can you shape clay before kneading it, and should you raise high heat before dampness leaves?'),
+            hint: q('Ở mỗi bước, đất đang mềm, đang khô dần hay đã thành gốm?', 'At each step, is the clay soft, drying out, or already pottery?'),
             explain: q('Phải nhào đất với nước cho dẻo rồi mới nặn thành bình. Nặn xong cần hong khô tới lõi, đốt lửa nhỏ đuổi hết ẩm sót rồi mới tăng tới nhiệt độ nung và để nguội dần.',
               'Clay is kneaded with water before shaping. The shaped vase is shade-dried to the core, warmed gently to remove leftover damp, then raised to firing heat and cooled slowly.')
           },

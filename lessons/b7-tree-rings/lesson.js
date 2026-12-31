@@ -222,7 +222,7 @@
         prompt: q('Các vòng gỗ đồng tâm trên mặt cắt thân cây gỗ cho biết điều gì?', 'What do concentric wood rings on a trunk cross-section tell us?'),
         options: [
           { text: q('Số cành chính đã mọc quanh thân cây trong suốt đời sống.', 'The count of main branches grown around the trunk over time.') },
-          { text: q('Số lần người trồng cắt tỉa cành hay bón phân cho gốc cây.', 'How many times growers pruned branches or fertilized the base.') },
+          { text: q('Số lần người trồng cắt tỉa cành hay bón phân cho gốc cây.', 'How many times growers pruned branches or fertilised the base.') },
           { text: q('Các chu kì sinh trưởng theo mùa và lượng nước mưa từng năm.', 'Seasonal growth cycles and yearly rainfall conditions of the tree.') }
         ],
         answer: 2,
@@ -277,10 +277,10 @@
               options: [
                 { text: q('Dải sáng tạo vào ban ngày có nắng, còn dải sẫm tạo vào ban đêm tối.', 'Light wood grows in daytime sun, while dark wood grows at night.'), feedback: q('Sự đổi màu diễn ra theo chu kì mùa kéo dài nhiều tháng, không phải theo chu kì ngày và đêm.', 'The color shift follows multi-month seasons, not daily light and dark cycles.') },
                 { text: q('Dải sẫm là đất bùn rễ hút lên thân, còn dải sáng là phần gỗ sạch.', 'Dark bands are soil mud drawn up by roots, while light wood is clean.'), feedback: q('Rễ chỉ hút nước và muối khoáng hòa tan, không hút đất bùn tạo vệt màu trong thân gỗ.', 'Roots absorb water and dissolved minerals, not mud streaks inside the trunk.') },
-                { text: q('Mùa thuận lợi tế bào gỗ to và sáng; mùa khô lạnh tế bào nhỏ, sẫm.', 'In favorable seasons cells grow large and light; in dry cold, small, dark.'), correct: true, feedback: q('Chính xác! Mùa mưa ấm cây sinh trưởng nhanh tạo dải gỗ sớm sáng màu; mùa khô lạnh sinh trưởng chậm tạo dải gỗ muộn đặc và sẫm màu.', 'Correct! Fast growth in wet warm seasons builds wide, light cells; slow growth in dry or cold seasons builds dense, dark cells.') },
+                { text: q('Mùa thuận lợi tế bào gỗ to và sáng; mùa khô lạnh tế bào nhỏ, sẫm.', 'In favourable seasons cells grow large and light; in dry cold, small, dark.'), correct: true, feedback: q('Chính xác! Mùa mưa ấm cây sinh trưởng nhanh tạo dải gỗ sớm sáng màu; mùa khô lạnh sinh trưởng chậm tạo dải gỗ muộn đặc và sẫm màu.', 'Correct! Fast growth in wet warm seasons builds wide, light cells; slow growth in dry or cold seasons builds dense, dark cells.') },
                 { text: q('Mỗi dải sáng và mỗi dải sẫm là hai năm sinh trưởng tách rời nhau.', 'Each light band and each dark band count as two separate years.'), feedback: q('Một cặp dải sáng + dải sẫm hợp lại mới tính là một vòng gỗ của một năm sinh trưởng.', 'One light band paired with one dark band together form a single annual growth ring.') }
               ],
-              explain: q('Trong một năm, mùa thuận lợi tạo dải gỗ sáng (tế bào to, vách mỏng), còn mùa bất lợi tạo dải gỗ sẫm (tế bào nhỏ, vách dày).', 'Within a year, favorable seasons build a light band of large cells, while stressful seasons build a dark band of small cells.')
+              explain: q('Trong một năm, mùa thuận lợi tạo dải gỗ sáng (tế bào to, vách mỏng), còn mùa bất lợi tạo dải gỗ sẫm (tế bào nhỏ, vách dày).', 'Within a year, favourable seasons build a light band of large cells, while stressful seasons build a dark band of small cells.')
             }
           }
         ]
@@ -460,8 +460,8 @@
               'Two pine stumps from the same forest both show 3 consecutive narrow rings located 10 rings inward from the bark. What does this match suggest?'
             ),
             options: [
-              { text: q('Cả hai cây bị cùng loài sâu ăn lá cắn đúng một bên cành 10 năm.', 'Both trees were chewed on one side by the same pest for 10 years.'), feedback: q('Ba vòng hẹp đồng bộ quanh cả thân ở nhiều cây là dấu hiệu thời tiết chung của cả khu rừng.', 'Three synchronized narrow rings across multiple trees point to shared forest-wide weather.') },
-              { text: q('Khu rừng từng gặp đợt hạn hán ~3 năm vào khoảng 10 năm trước đó.', 'The forest likely faced a ~3-year drought about 10 years earlier.'), correct: true, feedback: q('Tuyệt vời! Chuỗi vòng hẹp khớp vị trí từ vỏ ở nhiều cây cùng rừng là bằng chứng mạnh của một đợt khí hậu khắc nghiệt chung.', 'Great! Synchronized narrow rings at the same count from the bark across trees point to a shared climate stress.') },
+              { text: q('Cả hai cây bị cùng loài sâu ăn lá cắn đúng một bên cành 10 năm.', 'Both trees were chewed on one side by the same pest for 10 years.'), feedback: q('Ba vòng hẹp đồng bộ quanh cả thân ở nhiều cây là dấu hiệu thời tiết chung của cả khu rừng.', 'Three synchronised narrow rings across multiple trees point to shared forest-wide weather.') },
+              { text: q('Khu rừng từng gặp đợt hạn hán ~3 năm vào khoảng 10 năm trước đó.', 'The forest likely faced a ~3-year drought about 10 years earlier.'), correct: true, feedback: q('Tuyệt vời! Chuỗi vòng hẹp khớp vị trí từ vỏ ở nhiều cây cùng rừng là bằng chứng mạnh của một đợt khí hậu khắc nghiệt chung.', 'Great! Synchronised narrow rings at the same count from the bark across trees point to a shared climate stress.') },
               { text: q('Hai cây thông chắc chắn nảy mầm cùng ngày và có số tuổi bằng nhau.', 'Both pines definitely sprouted on the same day with equal ages.'), feedback: q('Hai cây khác tuổi vẫn cùng ghi lại một đợt hạn hán ở cùng khoảng cách tính từ vỏ ngoài.', 'Trees of different total ages still record the same drought at the same ring count from the bark.') },
               { text: q('Vòng hẹp chỉ do hai cây đứng gần nhau nên không liên quan thời tiết.', 'Narrow rings came solely from crowding and have no climate link.'), feedback: q('Cạnh tranh ánh sáng diễn ra kéo dài chứ không tạo đúng 3 vòng hẹp đồng loạt rồi rộng lại như nhau.', 'Crowding persists over many years rather than causing an identical 3-year dip and recovery.') }
             ],

@@ -498,7 +498,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"34\" width=\"290\" height=\"148\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"171\" y=\"90\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">12 : 3 = 3 : 12 ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"171\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đổi chỗ được không?</text><text class=\"en\" x=\"171\" y=\"164\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">Swap ok?</text></g><circle cx=\"354\" cy=\"108\" r=\"24\" fill=\"#ea580c\"/><text x=\"354\" y=\"117\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
    "alt": {
     "vi": "Lời Mai nói 12 : 3 = 3 : 12 kèm dấu hỏi",
-    "en": "Mai claiming 12 : 3 = 3 : 12 with question mark"
+    "en": "Mai claiming 12 ÷ 3 = 3 ÷ 12 with question mark"
    }
   },
   "p-whatif": {
@@ -519,7 +519,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"22\" y=\"36\" width=\"84\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"47\" cy=\"62\" r=\"7\"/><circle cx=\"64\" cy=\"62\" r=\"7\"/><circle cx=\"81\" cy=\"62\" r=\"7\"/><circle cx=\"56\" cy=\"79\" r=\"7\"/><circle cx=\"72\" cy=\"79\" r=\"7\"/></g><rect x=\"118\" y=\"36\" width=\"84\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"143\" cy=\"62\" r=\"7\"/><circle cx=\"160\" cy=\"62\" r=\"7\"/><circle cx=\"177\" cy=\"62\" r=\"7\"/><circle cx=\"152\" cy=\"79\" r=\"7\"/><circle cx=\"168\" cy=\"79\" r=\"7\"/></g><rect x=\"214\" y=\"36\" width=\"84\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"239\" cy=\"62\" r=\"7\"/><circle cx=\"256\" cy=\"62\" r=\"7\"/><circle cx=\"273\" cy=\"62\" r=\"7\"/><circle cx=\"248\" cy=\"79\" r=\"7\"/><circle cx=\"264\" cy=\"79\" r=\"7\"/></g><g fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"334\" cy=\"74\" r=\"8\"/><circle cx=\"354\" cy=\"74\" r=\"8\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"170\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">17 : 5 = ? (dư 2)</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"21\" fill=\"#2563eb\">17 ÷ 5 = ? remainder 2</text></g></svg>",
    "alt": {
     "vi": "17 ngôi sao xếp 3 nhóm 5 và 2 lẻ hỏi 17 : 5",
-    "en": "17 dots in 3 groups of 5 plus 2 extra asking 17 : 5"
+    "en": "17 stars in 3 groups of 5 plus 2 extra asking 17 ÷ 5"
    }
   },
   "p-inverse": {
@@ -546,7 +546,7 @@
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">6 × 4 = 24</text></svg>",
     "alt": {
      "vi": "Thẻ phép nhân 6 × 4 = 24",
-     "en": "Card 6 x 4 = 24"
+     "en": "Card 6 × 4 = 24"
     }
    },
    {
@@ -560,7 +560,7 @@
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">6 × 6 = 36</text></svg>",
     "alt": {
      "vi": "Thẻ phép nhân 6 × 6 = 36",
-     "en": "Card 6 x 6 = 36"
+     "en": "Card 6 × 6 = 36"
     }
    }
   ]
@@ -570,7 +570,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><g fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"64\" cy=\"52\" r=\"9\"/><circle cx=\"85\" cy=\"52\" r=\"9\"/><circle cx=\"107\" cy=\"52\" r=\"9\"/><circle cx=\"128\" cy=\"52\" r=\"9\"/><circle cx=\"64\" cy=\"74\" r=\"9\"/><circle cx=\"85\" cy=\"74\" r=\"9\"/><circle cx=\"107\" cy=\"74\" r=\"9\"/><circle cx=\"128\" cy=\"74\" r=\"9\"/><circle cx=\"64\" cy=\"95\" r=\"9\"/><circle cx=\"85\" cy=\"95\" r=\"9\"/><circle cx=\"107\" cy=\"95\" r=\"9\"/><circle cx=\"128\" cy=\"95\" r=\"9\"/></g><text x=\"96\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 × 4 = 12</text><line x1=\"168\" y1=\"92\" x2=\"222\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"230,92 222,95.6 222,88.4\" fill=\"#ea580c\"/><g fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"282\" cy=\"42\" r=\"9\"/><circle cx=\"304\" cy=\"42\" r=\"9\"/><circle cx=\"326\" cy=\"42\" r=\"9\"/><circle cx=\"282\" cy=\"64\" r=\"9\"/><circle cx=\"304\" cy=\"64\" r=\"9\"/><circle cx=\"326\" cy=\"64\" r=\"9\"/><circle cx=\"282\" cy=\"85\" r=\"9\"/><circle cx=\"304\" cy=\"85\" r=\"9\"/><circle cx=\"326\" cy=\"85\" r=\"9\"/><circle cx=\"282\" cy=\"107\" r=\"9\"/><circle cx=\"304\" cy=\"107\" r=\"9\"/><circle cx=\"326\" cy=\"107\" r=\"9\"/></g><text x=\"304\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4 × 3 = 12</text></svg>",
    "alt": {
     "vi": "Hai mảng chấm 3×4 và 4×3 đều bằng 12",
-    "en": "Two dot arrays 3x4 and 4x3 both equal 12"
+    "en": "Two dot arrays 3×4 and 4×3 both equal 12"
    }
   },
   "two-div": {

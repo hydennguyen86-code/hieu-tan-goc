@@ -218,7 +218,7 @@
         title: { vi: 'Tìm ƯCLN và ứng dụng rút gọn về phân số tối giản', en: 'Finding GCD and simplifying fractions to lowest terms' },
         url: 'https://www.youtube.com/watch?v=K67bkhE93I4' },
       { kind: 'search', lang: 'en', source: 'YouTube',
-        title: q('ƯCLN và BCNN bằng thừa số nguyên tố (tiếng Anh)', 'GCD and LCM with prime factorization (English)'),
+        title: q('ƯCLN và BCNN bằng thừa số nguyên tố (tiếng Anh)', 'GCD and LCM with prime factorisation (English)'),
         url: search('greatest common factor least common multiple prime factorization') }
     ],
 

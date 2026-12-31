@@ -162,7 +162,7 @@
           'Cấu tạo của một nam châm điện đơn giản gồm các bộ phận chính nào?',
           'What are the main parts of a simple electromagnet?',
           [
-            o('Ống dây dẫn, lõi sắt non và nguồn điện', 'A wire coil, soft iron core, and cell', 'Dòng điện qua ống dây làm lõi sắt non nhiễm từ mạnh.', 'Current in the coil magnetizes the soft iron core strongly.', true),
+            o('Ống dây dẫn, lõi sắt non và nguồn điện', 'A wire coil, soft iron core, and cell', 'Dòng điện qua ống dây làm lõi sắt non nhiễm từ mạnh.', 'Current in the coil magnetises the soft iron core strongly.', true),
             o('Ống nhựa rỗng và hai thanh đồng thẳng', 'A hollow plastic tube and copper rods', 'Thiếu nguồn điện và lõi sắt non nên không tạo được từ trường mạnh.', 'Without current and a soft iron core, it cannot work as an electromagnet.'),
             o('Pin khô và một thanh thuỷ tinh trong', 'A dry cell and a clear glass rod', 'Thuỷ tinh không dẫn điện và không có tính chất từ con nhé.', 'Glass neither conducts electricity nor has magnetic properties.'),
             o('Nam châm vĩnh cửu và bóng đèn dây tóc', 'A permanent magnet and a small bulb', 'Nam châm điện tạo từ trường bằng dòng điện, không dùng nam châm vĩnh cửu.', 'Electromagnets use electric current, not a permanent magnet.')
@@ -205,7 +205,7 @@
       title: b('Phần 2 · Trao đổi chất và quang hợp ở thực vật', 'Part 2 · Metabolism and photosynthesis in plants'),
       recap: [
         b('Quang hợp chuyển quang năng thành hoá năng, biến nước và CO₂ thành glucose và khí O₂.', 'Photosynthesis turns light into chemical energy, converting water and CO₂ into glucose and O₂.'),
-        b('Ánh sáng, nước, khí CO₂ và nhiệt độ đều ảnh hưởng đến hiệu quả quang hợp của cây xanh.', 'Light, water, CO₂, and temperature all affect how efficiently plants photosynthesize.')
+        b('Ánh sáng, nước, khí CO₂ và nhiệt độ đều ảnh hưởng đến hiệu quả quang hợp của cây xanh.', 'Light, water, CO₂, and temperature all affect how efficiently plants photosynthesise.')
       ],
       items: [
         q('k7g2-7', 'explain', 'b7-metabolism',
@@ -213,7 +213,7 @@
           'During a morning run, your body warms up, sweats, and breathes faster. Which process does this show?',
           [
             o('Trao đổi chất và chuyển hoá năng lượng', 'Metabolism and energy conversion', 'Vận động cần nhiều năng lượng nên cơ thể tăng trao đổi khí và thải nhiệt.', 'Exercise demands more energy, increasing gas exchange and heat release.', true),
-            o('Quá trình quang hợp diễn ra trên da', 'Photosynthesis occurring in the skin', 'Động vật và người không có lục lạp nên không thực hiện quang hợp.', 'Humans and animals lack chloroplasts and cannot photosynthesize.'),
+            o('Quá trình quang hợp diễn ra trên da', 'Photosynthesis occurring in the skin', 'Động vật và người không có lục lạp nên không thực hiện quang hợp.', 'Humans and animals lack chloroplasts and cannot photosynthesise.'),
             o('Cơ thể tạm ngừng toàn bộ trao đổi chất', 'The body pauses all metabolism', 'Ngược lại, khi chạy bộ trao đổi chất diễn ra mạnh mẽ hơn lúc nghỉ.', 'On the contrary, metabolism speeds up during running.'),
             o('Chỉ là sự tăng nhiệt độ của không khí', 'Merely a rise in air temperature', 'Nhịp thở tăng và mồ hôi ra là phản ứng bên trong cơ thể khi tiêu thụ năng lượng.', 'Faster breathing and sweating come from internal energy use.')
           ],
@@ -279,14 +279,14 @@
             o('Cây xương rồng không cần quang hợp', 'Cacti do not need photosynthesis', 'Xương rồng vẫn là thực vật tự dưỡng, cần quang hợp để tạo chất hữu cơ nuôi cây.', 'Cacti are autotrophic plants and still need photosynthesis to make food.')
           ],
           'Ở thực vật có lá biến đổi thành gai như xương rồng, thân xanh chứa lục lạp thực hiện chức năng quang hợp.',
-          'In plants whose leaves became spines like cacti, the green chloroplast-rich stem photosynthesizes.'
+          'In plants whose leaves became spines like cacti, the green chloroplast-rich stem photosynthesises.'
         ),
         q('k7g2-13', 'real-world', 'b7-photosynthesis',
           'Vào trưa hè nắng gắt ở miền Trung, người trồng rau thường căng lưới đen che bớt nắng cho luống cải. Việc này dựa trên cơ sở nào?',
           'On hot summer noons in Central Vietnam, farmers shade vegetable beds with black mesh. Why?',
           [
             o('Nắng quá gắt làm nóng lá, giảm quang hợp', 'Harsh sun overheats leaves, cuts photosynthesis', 'Che bớt nắng gắt giữ nhiệt độ và ánh sáng ở mức thuận lợi cho rau.', 'Shading prevents leaf overheating and keeps light at an optimal level.', true),
-            o('Cây cải chỉ quang hợp trong bóng tối hoàn toàn', 'Vegetables only photosynthesize in total darkness', 'Quang hợp cần ánh sáng; lưới đen chỉ giảm bớt cường độ nắng gắt chứ không che tối hẳn.', 'Photosynthesis needs light; shade mesh only softens harsh sunlight.'),
+            o('Cây cải chỉ quang hợp trong bóng tối hoàn toàn', 'Vegetables only photosynthesise in total darkness', 'Quang hợp cần ánh sáng; lưới đen chỉ giảm bớt cường độ nắng gắt chứ không che tối hẳn.', 'Photosynthesis needs light; shade mesh only softens harsh sunlight.'),
             o('Lưới đen tự tạo thêm khí CO₂ cho luống rau', 'Black mesh generates extra CO₂ for the crop', 'Lưới đen không sinh ra khí CO₂, nó chỉ điều chỉnh cường độ ánh sáng.', 'Mesh does not generate CO₂; it simply moderates light intensity.'),
             o('Che lưới giúp nhiệt độ mặt lá tăng cao hơn', 'Shading makes leaf temperature rise higher', 'Che lưới giúp giảm nhiệt độ trên mặt lá chứ không làm tăng lên.', 'Shading lowers leaf temperature rather than raising it.')
           ],
@@ -362,7 +362,7 @@
             o('Giảm nước để hạ cường độ hô hấp của hạt', 'Lower moisture to slow seed respiration', 'Ít nước làm hô hấp hạt giảm mạnh, giữ được chất dinh dưỡng và tránh mốc.', 'Low moisture slows respiration, preserving nutrients and preventing mold.', true),
             o('Giúp hạt lúa hô hấp mạnh và nhanh nảy mầm', 'Help paddy respire faster and sprout', 'Khi bảo quản trong kho ta cần hạn chế hô hấp và không để hạt nảy mầm.', 'In storage we want to suppress respiration and prevent sprouting.'),
             o('Tăng lượng khí oxygen thấm vào trong hạt', 'Increase oxygen entering inside grains', 'Phơi khô làm giảm nước trong hạt, không nhằm tăng oxygen.', 'Drying removes moisture rather than increasing oxygen.'),
-            o('Giúp hạt lúa quang hợp tốt trong kho tối', 'Help paddy photosynthesize in dark rooms', 'Hạt lúa khô trong kho tối không thực hiện quang hợp con nhé.', 'Stored dry grains in the dark do not photosynthesize.')
+            o('Giúp hạt lúa quang hợp tốt trong kho tối', 'Help paddy photosynthesise in dark rooms', 'Hạt lúa khô trong kho tối không thực hiện quang hợp con nhé.', 'Stored dry grains in the dark do not photosynthesise.')
           ],
           'Nước là môi trường cho phản ứng hô hấp; phơi khô làm giảm nước trong hạt nên giảm cường độ hô hấp.',
           'Water is the medium for respiration; drying lowers moisture and slows cellular respiration.'
@@ -385,7 +385,7 @@
           [
             o('Ức chế hô hấp, giảm hao hụt giúp quả tươi lâu', 'Inhibit respiration so fruit stays fresh', 'Nhiệt độ thấp kết hợp nồng độ CO₂ 3%–5% ức chế hô hấp rất hiệu quả.', 'Low temperature plus 3%–5% CO₂ strongly suppresses respiration.', true),
             o('Kích thích quả hô hấp mạnh để nhanh chín đều', 'Boost respiration for rapid even ripening', 'Hô hấp mạnh làm quả mau hỏng và mất chất ngọt, trái ngược mục đích bảo quản.', 'Strong respiration spoils fruit faster and uses up sugars.'),
-            o('Giúp quả tiếp tục quang hợp trong kho tối', 'Help fruit photosynthesize in dark rooms', 'Trong kho tối không có ánh sáng nên không diễn ra quang hợp.', 'Without light in a dark cold room, photosynthesis cannot occur.'),
+            o('Giúp quả tiếp tục quang hợp trong kho tối', 'Help fruit photosynthesise in dark rooms', 'Trong kho tối không có ánh sáng nên không diễn ra quang hợp.', 'Without light in a dark cold room, photosynthesis cannot occur.'),
             o('Tăng lượng nước trong quả để quả nặng cân hơn', 'Increase water inside fruit to add weight', 'Kho lạnh khí quyển điều chỉnh không bơm nước vào quả, mà kìm hãm hô hấp.', 'Controlled-atmosphere cold rooms suppress respiration rather than adding water.')
           ],
           'Hạ nhiệt độ và tăng nồng độ CO₂ lên 3%–5% đều gây ức chế hô hấp tế bào, giúp nông sản giữ chất lượng lâu dài.',

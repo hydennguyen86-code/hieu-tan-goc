@@ -347,7 +347,7 @@
           ] },
           { type: 'figure', svg: coilFig, alt: bi('Ống dây quấn quanh lõi sắt non, có hai cực S bên trái và N bên phải và đường sức từ đi ra từ N về S; bên dưới là thanh nam châm S, N có cùng dạng.', 'A coil on a soft iron core with S on the left and N on the right and field lines running from N to S; below is a bar magnet with the same S and N.'), caption: bi('Ống dây có dòng điện cư xử như thanh nam châm.', 'A live coil behaves like a bar magnet.') },
           { type: 'callout', kind: 'model', text: bi('**Bàn thử là mô hình minh hoạ.** Độ mạnh = hệ số lõi × số vòng × số pin. Số kẹp = phần nguyên của (độ mạnh : 20), tối đa 12. Đây là quy ước để so sánh, không phải số đo thật.',
-            '**The bench is an illustrative model.** Strength = core factor x turns x cells. Clips = the whole part of (strength / 20), at most 12. These are conventions for comparing, not real measurements.') },
+            '**The bench is an illustrative model.** Strength = core factor × turns × cells. Clips = the whole part of (strength / 20), at most 12. These are conventions for comparing, not real measurements.') },
           { type: 'callout', kind: 'model', text: bi('**Giả định của bàn thử:** dòng tăng theo số pin, gần như không đổi khi thêm vài chục vòng. Thực tế dây dài cản dòng hơn chút, nên thêm vòng mạnh lên ít hơn. La bàn nằm ngay dưới dây thẳng nên kim lệch rõ.',
             '**Bench assumptions:** the current rises with the cells and stays almost the same when a few tens of turns are added. Really, longer wire resists a bit more, so extra turns help less. The compass sits right under the straight wire, so it turns clearly.') },
           { type: 'callout', kind: 'myth', text: bi('**"Lõi nào cũng làm nam châm điện mạnh lên."** Không. Chỉ vật liệu từ như sắt non mới bị từ hoá mạnh. Lõi gỗ, nhựa hay không lõi gần như không giúp: ở bàn thử, lõi gỗ và không lõi hút ít kẹp như nhau.',
@@ -506,14 +506,14 @@
             'A live coil behaves exactly like the bar magnet you studied: beyond N the lines point away, and the compass follows them.'),
           { id: 'p-double', type: 'numeric', kind: 'compute',
             prompt: bi('Ở bàn thử (dòng điện tăng theo số pin, lõi sắt non), con tăng gấp đôi số vòng dây và gấp đôi số pin. Độ mạnh của nam châm điện tăng gấp mấy lần?', 'In the bench (current rises with cells, soft iron core) you double the turns and double the cells. By what factor does the strength grow?'),
-            hint: bi('Độ mạnh = hệ số lõi × số vòng × số pin.', 'Strength = core factor x turns x cells.'),
+            hint: bi('Độ mạnh = hệ số lõi × số vòng × số pin.', 'Strength = core factor × turns × cells.'),
             answer: 4, tolerance: 0, unit: bi('lần', 'times'),
             commonErrors: [
               { value: 2, feedback: bi('Con mới tính một trong hai yếu tố. Số vòng gấp đôi và số pin gấp đôi nhân với nhau.', 'You counted only one of the two factors. Doubling the turns and doubling the cells multiply.') },
-              { value: 3, feedback: bi('Hai mức tăng nhân với nhau chứ không cộng, nên là 2 × 2.', 'The two increases multiply; they do not add and subtract: 2 x 2.') }
+              { value: 3, feedback: bi('Hai mức tăng nhân với nhau chứ không cộng, nên là 2 × 2.', 'The two increases multiply; they do not add and subtract: 2 × 2.') }
             ],
-            wrongFeedback: bi('Con so độ mạnh mới với độ mạnh cũ: (2 × số vòng) × (2 × số pin) so với số vòng × số pin.', 'Write new strength over old: (2 x turns) x (2 x cells) against turns x cells.'),
-            explain: bi('Độ mạnh tỉ lệ với số vòng và với số pin, nên gấp đôi cả hai thì gấp 2 × 2 = 4 lần (theo quy ước của bàn thử; thực tế mức tăng nhỏ hơn).', 'Strength is proportional to turns and to cells, so doubling both gives 2 x 2 = 4 times (by the bench convention; in reality the gain is smaller).') },
+            wrongFeedback: bi('Con so độ mạnh mới với độ mạnh cũ: (2 × số vòng) × (2 × số pin) so với số vòng × số pin.', 'Write new strength over old: (2 x turns) × (2 x cells) against turns x cells.'),
+            explain: bi('Độ mạnh tỉ lệ với số vòng và với số pin, nên gấp đôi cả hai thì gấp 2 × 2 = 4 lần (theo quy ước của bàn thử; thực tế mức tăng nhỏ hơn).', 'Strength is proportional to turns and to cells, so doubling both gives 2 × 2 = 4 times (by the bench convention; in reality the gain is smaller).') },
           { id: 'p-core-class', type: 'classify', kind: 'real-world',
             prompt: bi('Con cần một lõi cho nam châm điện phải "tắt" được. Vật nào phù hợp làm lõi?', 'You need a core for an electromagnet that must switch off. Which objects suit as a core?'),
             buckets: [ { id: 'good', label: bi('Phù hợp làm lõi', 'Suits as a core') }, { id: 'bad', label: bi('Không phù hợp', 'Does not suit') } ],

@@ -497,7 +497,7 @@
               { value: 152, feedback: { vi: 'Con đã nhân đôi. Chia đôi một góc thì mỗi phần nhỏ hơn góc ban đầu, không lớn hơn.', en: 'You doubled it. Cutting an angle in half makes each part smaller than the original, not bigger.' } }
             ],
             wrongFeedback: { vi: 'Phân giác chia góc làm hai góc bằng nhau, nên xOt = góc xOy chia 2.', en: 'The bisector splits the angle into two equal angles, so xOt = angle xOy divided by 2.' },
-            explain: { vi: 'xOt = 76° : 2 = 38°, và tOy cũng 38°. Hai góc cắt vát ghép lại vừa khít 38° + 38° = 76°.', en: 'xOt = 76° : 2 = 38°, and tOy is also 38°. The two mitred cuts fit together as 38° + 38° = 76°.' } },
+            explain: { vi: 'xOt = 76° : 2 = 38°, và tOy cũng 38°. Hai góc cắt vát ghép lại vừa khít 38° + 38° = 76°.', en: 'xOt = 76° ÷ 2 = 38°, and tOy is also 38°. The two mitred cuts fit together as 38° + 38° = 76°.' } },
 
           { id: 'p-multi', type: 'multi', kind: 'explain',
             prompt: { vi: 'Hai đường thẳng AC và BD cắt nhau tại O, biết AOB = 70°. Chọn **tất cả** khẳng định đúng.', en: 'Lines AC and BD cross at O and AOB = 70°. Choose **all** the true statements.' },
@@ -533,7 +533,7 @@
               { text: { vi: '15°', en: '15°' }, feedback: { vi: '15° là một nửa của góc AOB. Hàng đèn lại nằm trên tia phân giác của góc BOC bên cạnh.', en: '15° is half of AOB. The lights run along the bisector of angle BOC next to it.' } },
               { text: { vi: '60°', en: '60°' }, feedback: { vi: 'Con lấy 90° trừ 30°. Nhưng vỉa hè AC là đường thẳng (180°). Con tìm góc BOC trước rồi chia đôi.', en: 'You did 90° − 30°. But sidewalk AC is a straight line (180°). Find angle BOC first, then halve it.' } }
             ],
-            explain: { vi: 'Kết hợp hai bước: trước hết tìm góc kề bù BOC = 180° − 30° = 150°, sau đó lấy phân giác 150° : 2 = 75°.', en: 'Two steps: first find linear pair BOC = 180° − 30° = 150°, then bisect it: 150° : 2 = 75°.' } },
+            explain: { vi: 'Kết hợp hai bước: trước hết tìm góc kề bù BOC = 180° − 30° = 150°, sau đó lấy phân giác 150° : 2 = 75°.', en: 'Two steps: first find linear pair BOC = 180° − 30° = 150°, then bisect it: 150° ÷ 2 = 75°.' } },
 
           { id: 'a-measure', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Lan chứng minh hai góc đối đỉnh AOB và COD bằng nhau nhờ góc BOC. Huy muốn dùng góc DOA thay cho góc BOC. Cách của Huy có được không?', en: 'Lan proves that vertical angles AOB and COD are equal by using angle BOC. Huy wants to use angle DOA instead of BOC. Does Huy’s way work?' },

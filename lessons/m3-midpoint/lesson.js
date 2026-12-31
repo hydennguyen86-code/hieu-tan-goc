@@ -170,7 +170,7 @@
 
   KL.registerLesson({
     id: 'm3-midpoint',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q(
       'Cứ nằm giữa hai đầu đoạn thẳng thì có phải là trung điểm không? Con hãy đo và gấp giấy thử nhé!',

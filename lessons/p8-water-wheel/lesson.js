@@ -675,8 +675,8 @@
               { text: q('Lên gần đỉnh bánh, miệng ống nghiêng hẳn để đổ nước vào máng', 'Near the wheel top, the tube tilts to pour water into the trough') },
               { text: q('Ống đã cạn nước, chúc miệng đi xuống theo nửa vành kia về lại suối', 'Now empty, the tube rides down the far side back toward the stream') }
             ],
-            wrongFeedback: q('Con theo chân một ống từ lúc chìm dưới đáy, đi lên cao rồi đổ nước và quay trở xuống.', 'Trace one tube from dipping at the bottom, climbing high, pouring out and riding back down.'),
-            hint: q('Ống chưa lên tới gần đỉnh bánh thì đã đổ nước vào máng trên cao được chưa?', 'Before the tube climbs near the top, can it pour into the high trough yet?'),
+            wrongFeedback: q('Con vẽ một vòng tròn, rồi đưa ngón tay đi theo một ống trọn một vòng.', 'Draw a circle, then trace one tube with your finger for a full turn.'),
+            hint: q('Ở mỗi bước, ống đang ở chỗ nào trên vòng quay, có nước hay không?', 'At each step, where is the tube on the wheel, and does it hold water?'),
             explain: q('Mỗi vòng quay của một ống tre gồm bốn bước nối tiếp: chìm xuống suối múc đầy, đi lên theo vành, tới gần đỉnh nghiêng miệng đổ nước vào máng, rồi rỗng nước quay xuống suối để múc tiếp.',
               'Each turn of a bamboo tube follows four steps: dipping to fill, riding up the rim, tipping near the top into the trough, then descending empty to the stream to scoop again.')
           },

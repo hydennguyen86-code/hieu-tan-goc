@@ -298,6 +298,15 @@
     L(200, 226, '3 < √10 < 4', PURPLE, 30) +
     T(200, 262, 'so bình phương, đừng đoán', 'compare squares, do not guess', { size: 22, weight: 700, fill: MUTED }), 294);
 
+  /* review card: the same picture for √20 */
+  var cardBracket20 = pic(
+    L(200, 66, '√20 = ?', INK, 32) +
+    box(60, 92, 130, 56, '#f0fdf4', GREEN) + L(125, 126, '4² = 16', GREEN, 26) +
+    box(210, 92, 130, 56, '#f0fdf4', GREEN) + L(275, 126, '5² = 25', GREEN, 26) +
+    L(200, 190, '16 < 20 < 25', BLUE, 28) +
+    L(200, 226, '4 < √20 < 5', PURPLE, 30) +
+    T(200, 262, 'so bình phương, đừng đoán', 'compare squares, do not guess', { size: 22, weight: 700, fill: MUTED }), 294);
+
   var keyRound = pic(
     L(200, 64, '2,35 → 2,4', ORANGE, 32) +
     T(115, 118, 'chữ số sau', 'next digit', { size: 22, weight: 800, fill: MUTED }) + L(115, 186, '5', RED, 36) +
@@ -465,9 +474,9 @@
           { type: 'chain', title: { vi: 'Số thực lấp đầy trục số', en: 'The reals fill the line' }, items: [
             { svg: picSets, alt: { vi: 'Bốn hình lồng nhau: ℕ trong ℤ trong ℚ trong ℝ, cùng hình 𝕀 nằm trong ℝ nhưng rời ℚ.', en: 'Four nested shapes: N inside Z inside Q inside R, plus the shape I inside R but separate from Q.' },
               text: { vi: 'ℚ và 𝕀 rời nhau; gộp lại thành tập số thực ℝ.', en: 'Q and I are disjoint; together they make the real set R.' } },
-            { svg: picLineFull, alt: { vi: 'Trục số từ −2 đến 4 với các điểm −√3, 0,(3), √2 và π đặt đúng vị trí.', en: 'A number line from -2 to 4 with the points -√3, 0.(3), √2 and pi placed exactly.' },
+            { svg: picLineFull, alt: { vi: 'Trục số từ −2 đến 4 với các điểm −√3, 0,(3), √2 và π đặt đúng vị trí.', en: 'A number line from −2 to 4 with the points -√3, 0.(3), √2 and pi placed exactly.' },
               text: { vi: 'Mỗi số thực là một điểm, mỗi điểm là một số thực: trục không còn chỗ trống.', en: 'Each real is a point and each point is a real: the line has no gaps left.' } },
-            { svg: picAbs, alt: { vi: 'Trục số từ −3 đến 3, đoạn cam từ điểm −2,5 đến gốc 0 và điểm 2,5 đối diện.', en: 'A line from -3 to 3 with an orange band from -2.5 to the origin and the opposite point 2.5.' },
+            { svg: picAbs, alt: { vi: 'Trục số từ −3 đến 3, đoạn cam từ điểm −2,5 đến gốc 0 và điểm 2,5 đối diện.', en: 'A line from −3 to 3 with an orange band from −2.5 to the origin and the opposite point 2.5.' },
               text: { vi: '|a| là khoảng cách tới 0 nên |a| không bao giờ âm.', en: '|a| is a distance to 0, so |a| is never negative.' } }
           ] },
           { type: 'callout', kind: 'myth', text: {
@@ -679,7 +688,7 @@
             back: { vi: 'Bằng nhau. 1 : 3 lặp chữ số 3 vô hạn lần mà không để lại dư nào khác, nên 0,(3) = 1/3 đúng. Tương tự 0,(9) = 1.', en: 'They are equal. 1 ÷ 3 repeats the digit 3 for ever and leaves no other remainder, so 0.(3) = 1/3 exactly. Likewise 0.(9) = 1.' } },
           { id: 'est', front: { vi: 'Không bấm máy, hãy nói √20 nằm giữa hai số tự nhiên nào và vì sao.', en: 'Without a calculator, say which two natural numbers bracket √20 and why.' },
             back: { vi: '4 và 5, vì 4² = 16 < 20 < 25 = 5² và a < b thì √a < √b.', en: '4 and 5, because 4² = 16 < 20 < 25 = 5² and a < b implies √a < √b.' },
-            figure: { svg: keyBracket, alt: { vi: 'Hai thẻ 4² = 16 và 5² = 25 vây số 20.', en: 'Two cards 4² = 16 and 5² = 25 bracketing 20.' } } },
+            figure: { svg: cardBracket20, alt: { vi: 'Hai thẻ 4² = 16 và 5² = 25 vây số 20.', en: 'Two cards 4² = 16 and 5² = 25 bracketing 20.' } } },
           { id: 'round-rule', front: { vi: 'Làm tròn đến hàng phần trăm thì nhìn chữ số nào? Độ chính xác là bao nhiêu?', en: 'When rounding to hundredths, which digit do you read? What is the accuracy?' },
             back: { vi: 'Nhìn chữ số ngay bên phải, tức hàng phần nghìn. Từ 5 trở lên thì tăng chữ số phần trăm thêm 1. Độ chính xác là 0,005.', en: 'Read the digit immediately to the right, the thousandths. If it is 5 or more, raise the hundredths digit by 1. The accuracy is 0.005.' } },
           { id: 'myth-infinite', front: { vi: 'Câu sau đúng hay sai? "Mọi số thập phân vô hạn đều là số vô tỉ."', en: 'True or false: "Every infinite decimal is irrational."' },
@@ -776,7 +785,7 @@
       "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"260\" height=\"150\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"68\" y=\"20\" width=\"124\" height=\"84\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"130\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">S = 50 m²</text><text x=\"130\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">a = √50</text></svg>",
       "alt": {
        "vi": "Hình vuông ghi diện tích S = 50 m² và cạnh a = √50.",
-       "en": "Square labeled area S = 50 m² and side a = sqrt(50)."
+       "en": "Square labelled area S = 50 m² and side a = sqrt(50)."
       }
      },
      {

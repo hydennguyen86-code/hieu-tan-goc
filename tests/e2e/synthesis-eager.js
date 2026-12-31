@@ -1,12 +1,17 @@
 'use strict';
 // B4 regression test: verifies eager mode (?load=eager & localStorage kl-load=eager)
-// renders all 308 synthesis diagrams (0 load-error, 0 duplicates), and lazy mode
+// renders all synthesis diagrams (0 load-error, 0 duplicates), and lazy mode
 // supports cold load, direct open, reload, and grade switching on file://.
 const assert = require('node:assert/strict');
 const L = require('./lib');
+const source = { KL: {} };
+require('node:vm').runInNewContext(require('node:fs').readFileSync(
+  require.resolve('../../js/synthesis-content.js'), 'utf8'), {window: source});
+const maps = source.KL.synthesisContent;
+assert.ok(maps.length >= 968, 'published catalog must not shrink silently');
 
 (async () => {
-  const { browser, page, errors } = await L.open({ viewport: 'phone' });
+  let { browser, page, errors } = await L.open({ viewport: 'phone' });
   try {
     page.setDefaultTimeout(10000);
 
@@ -15,8 +20,8 @@ const L = require('./lib');
       idx: KL.synthesisIndexData.length,
       loaded: KL.synthesisContent.length
     }));
-    assert.equal(cold.idx, 308);
-    assert.equal(cold.loaded, 0, 'cold lazy boot should not preload 3MB synthesis-content.js');
+    assert.equal(cold.idx, maps.length);
+    assert.equal(cold.loaded, 0, 'cold lazy boot should not preload synthesis-content.js');
 
     // Direct open grade 7 -> reload -> switch to grade 3
     await L.pickProfile(page, 'p7');
@@ -28,9 +33,9 @@ const L = require('./lib');
     await page.evaluate(() => { KL.store.setActive('p3'); location.hash = '#/map/subject/m3-money/s09'; });
     await page.waitForSelector('[data-summary-map="s09"]');
     const afterSwitch = await page.evaluate(() => KL.synthesisContent.length);
-    assert.equal(afterSwitch, 106 + 70, 'switching g7 -> g3 should load only g7 (106) + g3 (70)');
+    assert.equal(afterSwitch, maps.filter(m => [7, 3].includes(m.grade)).length, 'load only grades 7 and 3');
 
-    // 2. Eager mode via ?load=eager: all 308 diagrams must render as syn-frame, 0 load-error, 0 duplicates
+    // 2. Eager mode via ?load=eager: all diagrams must render as syn-frame, 0 load-error, 0 duplicates
     await page.goto('file://' + L.ROOT + '/index.html?load=eager');
     await page.waitForSelector('html[data-ready="1"]');
     const eagerRes = await page.evaluate(async () => {
@@ -63,21 +68,29 @@ const L = require('./lib');
     assert.equal(eagerRes.finalErrors, 0, 'zero load-error cards in ?load=eager');
     assert.equal(eagerRes.contentLen, eagerRes.uniqueIds, 'no duplicate entries in KL.synthesisContent');
 
-    // 3. Eager mode via localStorage kl-load='eager' (without URL param) + reload
-    await page.evaluate(() => { KL.store.setActive('p7'); localStorage.setItem('kl-load', 'eager'); });
-    await page.goto('file://' + L.ROOT + '/index.html#/map/cross/7/s73');
+    assert.deepEqual(errors, []);
+
+    // 3. Eager mode via localStorage kl-load='eager' (without URL param) + reload.
+    // Fresh browser: part 2 draws every diagram on one page, which slows the next page load in that tab
+    // (measured 2026-12-31: 4-6 s in the same tab, about 2 s in a new one). Normal use never draws them all.
+    await browser.close();
+    ({ browser, page, errors } = await L.open({ viewport: 'phone' }));
+    page.setDefaultTimeout(10000);
+    await L.pickProfile(page, 'p7');
+    await page.evaluate(() => { localStorage.setItem('kl-load', 'eager'); location.hash = '#/map/cross/7/s73'; });
+    await page.reload();
     await page.waitForSelector('html[data-ready="1"]');
     await page.waitForSelector('[data-summary-map="s73"]');
     const lsEager = await page.evaluate(() => ({
       loaded: KL.synthesisContent.length,
       s09Ok: KL.synthesis('s09').matches('[data-summary-map="s09"]')
     }));
-    assert.equal(lsEager.loaded, 308);
+    assert.equal(lsEager.loaded, maps.length);
     assert.equal(lsEager.s09Ok, true);
     await page.evaluate(() => { localStorage.removeItem('kl-load'); });
 
     assert.deepEqual(errors, []);
-    console.log('synthesis-eager: lazy + ?load=eager (308/308) + kl-load=eager + grade switch OK');
+    console.log('synthesis-eager: lazy + ?load=eager + kl-load=eager + grade switch OK');
   } finally {
     await browser.close();
   }

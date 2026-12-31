@@ -86,12 +86,12 @@
     s += T(297, 280, 'Xếp được thứ tự', 'Can be ordered', { size: 19 }) + T(297, 326, 'Tốt, Khá, Đạt', 'Good, Fair, Pass', { size: 19, fill: MUTED });
     return card(s, 364);
   }
-  function picKinds() {
+  function picKinds(ask) {
     var rows = [
       { t: q('32; 35; 34 (kg)', '32; 35; 34 (kg)'), k: q('Là số', 'Numbers'), c: BLUE },
       { t: q('Huế, Đà Lạt', 'Hue, Da Lat'), k: q('Không là số', 'Not numbers'), c: ORANGE },
       { t: q('Tốt, Khá, Đạt', 'Good, Fair, Pass'), k: q('Có thứ tự', 'Ordered'), c: PURPLE },
-      { t: q('Buýt 01; 02; 12', 'Bus 01; 02; 12'), k: q('Là tên tuyến', 'Route names'), c: RED }
+      { t: q('Buýt 01; 02; 12', 'Bus 01; 02; 12'), k: ask ? q('?', '?') : q('Là tên tuyến', 'Route names'), c: RED }
     ];
     var s = T(200, 30, 'Bốn dãy dữ liệu', 'Four data lists', { size: 22 });
     rows.forEach(function (r, i) {
@@ -104,14 +104,16 @@
     return card(s, 330);
   }
   /* --- Bài 17: representative data --- */
-  function picSample() {
+  function picSample(ask) {
+    /* ask: the same two groups for a question, without the verdict and without red or green */
+    var A = ask ? PURPLE : RED, B = ask ? BLUE : GREEN;
     var s = T(200, 30, 'Ý kiến cả trường: nên hỏi ai?', 'School survey: whom to ask?', { size: 21 });
-    s += '<rect x="14" y="62" width="182" height="112" rx="14" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>';
-    s += dots(105, 96, 3, 6, 44, 14, RED);
-    s += '<rect x="204" y="62" width="182" height="112" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>';
+    s += '<rect x="14" y="62" width="182" height="112" rx="14" fill="' + (ask ? '#f8fafc' : '#fee2e2') + '" stroke="' + A + '" stroke-width="3"/>';
+    s += dots(105, 96, 3, 6, 44, 14, A);
+    s += '<rect x="204" y="62" width="182" height="112" rx="14" fill="' + (ask ? '#f8fafc' : '#dcfce7') + '" stroke="' + B + '" stroke-width="3"/>';
     s += dots(295, 88, 4, 12, 36, 11, function (i) { return ['#2563eb', '#16a34a', '#ea580c', '#7c3aed'][i % 4]; });
-    s += T(105, 204, '6 bạn nam tổ 1', '6 boys from team 1', { size: 20, fill: RED }) + T(295, 204, 'chọn ngẫu nhiên', 'random picks', { size: 20, fill: GREEN });
-    s += T(105, 258, 'chưa đại diện', 'not representative', { size: 20, fill: RED }) + T(295, 258, 'từ mọi lớp', 'from every class', { size: 20, fill: GREEN });
+    s += T(105, 204, '6 bạn nam tổ 1', '6 boys from team 1', { size: 20, fill: A }) + T(295, 204, 'chọn ngẫu nhiên', 'random picks', { size: 20, fill: B });
+    s += (ask ? '' : T(105, 258, 'chưa đại diện', 'not representative', { size: 20, fill: RED })) + T(295, 258, 'từ mọi lớp', 'from every class', { size: 20, fill: B });
     return card(s, 296);
   }
   function picClub() {
@@ -124,7 +126,7 @@
     return card(s + T(200, 282, 'CLB cờ vua dĩ nhiên chọn cờ vua', 'A chess club will of course pick chess', { size: 20, fill: RED }), 316);
   }
 
-  /* --- hook card: 40% of 40 is 16, not 40 --- */
+  /* --- hook card: 40% of a class of 40; the child works out how many --- */
   function picHook() {
     var s = '', cx = 86, cy = 128, r = 62;
     sportSlices.forEach(function (x, i) {
@@ -133,8 +135,7 @@
     var m = M.pol(cx, cy, r * 0.6, (sportSlices[0].from + sportSlices[0].to) / 2);
     s += T(m.x, m.y + 8, '40%', '40%', { size: 22, fill: '#ffffff' });
     s += T(270, 54, 'Lớp có 40 bạn', 'The class has 40', { size: 22 });
-    s += T(270, 112, '40% của 40 = 16', '40% of 40 = 16', { size: 22, fill: BLUE });
-    s += T(270, 166, 'không phải 40 bạn', 'not 40 students', { size: 22, fill: RED });
+    s += T(270, 138, '40% là mấy bạn?', '40% is how many?', { size: 22, fill: BLUE });
     return card(s + T(200, 222, 'Mỗi hình quạt là một tỉ lệ', 'Each sector is a share', { size: 20, fill: MUTED }), 252);
   }
   /* --- two classes of different size: a bigger sector is not always more students --- */
@@ -264,7 +265,7 @@
       hook: {
         scenario: q('Cô hỏi 40 bạn lớp 7A thích môn thể thao nào. Kết quả vẽ thành biểu đồ hình quạt tròn, quạt xanh dương ghi 40%. Bạn Sơn bảo: "Vậy là 40 bạn thích bóng đá à?"',
           'The teacher asked 40 students of class 7A about their favourite sport. The result is a pie chart, and the blue sector says 40%. Son says: "So 40 students like football?"'),
-        figure: { svg: picHook(), alt: q('Biểu đồ quạt tròn chia 4 phần, phần lớn nhất ghi 40%; bên cạnh ghi: lớp có 40 bạn, 40% của 40 = 16, không phải 40 bạn.', 'A pie chart in 4 parts, the biggest labelled 40%; beside it: the class has 40, 40% of 40 = 16, not 40 students.') },
+        figure: { svg: picHook(), alt: q('Biểu đồ quạt tròn chia 4 phần, phần lớn nhất ghi 40%; bên cạnh ghi: lớp có 40 bạn, 40% là mấy bạn?', 'A pie chart in 4 parts, the biggest labelled 40%; beside it: the class has 40, 40% is how many?') },
         text: q('40% nghĩa là gì với lớp 40 bạn?', 'What does 40% mean for a class of 40?'),
         prompt: q('Có bao nhiêu bạn chọn bóng đá?', 'How many students picked football?'),
         options: [
@@ -274,7 +275,7 @@
         ],
         answer: 1,
         reveal: q('Sơn nhầm. 40% là 40 phần trăm của cả lớp, tức 40 · 40 : 100 = 16 bạn.\nBốn quạt 40% + 30% + 20% + 10% = 100%, ứng với 16 + 12 + 8 + 4 = 40 phiếu. Đọc biểu đồ quạt là đổi tỉ lệ thành số bạn.',
-          'Son is wrong. 40% is 40 out of every 100, so 40 · 40 : 100 = 16 students.\nThe four sectors 40% + 30% + 20% + 10% = 100%, matching 16 + 12 + 8 + 4 = 40 votes. Reading a pie chart means turning shares back into counts.')
+          'Son is wrong. 40% is 40 out of every 100, so 40 · 40 ÷ 100 = 16 students.\nThe four sectors 40% + 30% + 20% + 10% = 100%, matching 16 + 12 + 8 + 4 = 40 votes. Reading a pie chart means turning shares back into counts.')
       },
 
       explore: {
@@ -310,7 +311,7 @@
                 { text: q('Là số, vì xếp được 01 < 02 < 12', 'Numerical, because 01 < 02 < 12'), feedback: q('Xếp thứ tự được chưa làm nó thành số liệu; Tốt, Khá, Đạt cũng xếp được.', 'Being orderable does not make it numerical; Good, Fair, Pass can be ordered too.') }
               ],
               explain: q('Dữ liệu là số khi đó là số đo hay số đếm. Số tuyến buýt chỉ là tên gọi.', 'Data is numerical when it is a measurement or a count. A bus route number is only a name.'),
-              figure: { svg: picKinds(), alt: q('Bốn dãy dữ liệu và loại của chúng.', 'Four data lists and their kinds.') }
+              figure: { svg: picKinds(true), alt: q('Bốn dãy dữ liệu. Ba dãy đầu đã ghi loại, dãy số tuyến buýt có dấu hỏi.', 'Four data lists. The first three show their kinds; the bus routes have a question mark.') }
             }
           },
           {
@@ -333,7 +334,7 @@
               { svg: picBars(), alt: q('Biểu đồ cột của bảng kiểm đếm: Bóng đá 16, Bơi 12, Cờ vua 8, Chạy 4.', 'Bar chart of the tally: football 16, swimming 12, chess 8, running 4.'),
                 text: q('Kiểm đếm xong: 16 + 12 + 8 + 4 = 40 phiếu.', 'Tallied: 16 + 12 + 8 + 4 = 40 votes.') },
               { svg: picPie(), alt: q('Biểu đồ quạt tròn bốn môn: Bóng đá 40%, Bơi 30%, Cờ vua 20%, Chạy 10%.', 'Pie chart of four sports: football 40%, swimming 30%, chess 20%, running 10%.'),
-                text: q('16 : 40 = 40%. Bốn tỉ lệ cộng lại đúng 100%.', '16 : 40 = 40%. The four shares add up to exactly 100%.') },
+                text: q('16 : 40 = 40%. Bốn tỉ lệ cộng lại đúng 100%.', '16 ÷ 40 = 40%. The four shares add up to exactly 100%.') },
               { svg: picAngle(), alt: q('Hình tròn bốn quạt minh hoạ và bốn dòng: 55% × 3,6° = 198°, 20% × 3,6° = 72°, 15% × 3,6° = 54°, 10% × 3,6° = 36°.', 'A four-sector example circle and four lines: 55% × 3.6° = 198°, 20% × 3.6° = 72°, 15% × 3.6° = 54°, 10% × 3.6° = 36°.'),
                 text: q('Ví dụ khác (55%, 20%, 15%, 10%): góc ở tâm = tỉ lệ × 3,6°, vì 360° ứng với 100%.', 'Another example (55%, 20%, 15%, 10%): centre angle = share × 3.6°, since 360° is 100%.') }
             ]
@@ -450,7 +451,7 @@
             commonErrors: [
               { value: 30, feedback: q('30 là tỉ lệ phần trăm. Mỗi 1% ứng với 3,6°, nên phải nhân 3,6.', '30 is the percentage. Each 1% is 3.6°, so multiply by 3.6.') },
               { value: 43.2, feedback: q('Con nhân số bạn (12) với 3,6. Phải nhân tỉ lệ: 30 × 3,6.', 'You multiplied the count (12) by 3.6. Multiply the share: 30 × 3.6.') },
-              { value: 120, feedback: q('Con lấy 360 : 3. Nhưng 30% không phải một phần ba; 30 × 3,6 = 108.', 'You took 360 : 3, but 30% is not one third; 30 × 3.6 = 108.') }
+              { value: 120, feedback: q('Con lấy 360 : 3. Nhưng 30% không phải một phần ba; 30 × 3,6 = 108.', 'You took 360 ÷ 3, but 30% is not one third; 30 × 3.6 = 108.') }
             ],
             wrongFeedback: q('Cả hình tròn 360° ứng với 100%, nên 1% ứng với 3,6°.', 'The full 360° circle is 100%, so 1% is 3.6°.'),
             explain: q('30 × 3,6° = 108°. Kiểm tra: 144° + 108° + 72° + 36° = 360°.', '30 × 3.6° = 108°. Check: 144° + 108° + 72° + 36° = 360°.')
@@ -471,12 +472,12 @@
             prompt: q('Khảo sát ngẫu nhiên cho thấy 30% học sinh khối 7 thích bơi. Khối 7 có 300 bạn. Dự đoán khoảng bao nhiêu bạn thích bơi?', 'A random survey shows 30% of grade 7 like swimming. Grade 7 has 300 students. About how many like swimming?'),
             answer: 90, tolerance: 0.01, unit: q('bạn', 'students'),
             commonErrors: [
-              { value: 30, feedback: q('30 là tỉ lệ phần trăm. Lấy 300 · 30 : 100.', '30 is the percentage. Work out 300 · 30 : 100.') },
+              { value: 30, feedback: q('30 là tỉ lệ phần trăm. Lấy 300 · 30 : 100.', '30 is the percentage. Work out 300 · 30 ÷ 100.') },
               { value: 210, feedback: q('210 là phần 70% còn lại, tức những bạn không thích bơi.', '210 is the other 70%, the students who do not like swimming.') },
-              { value: 10, feedback: q('Con lấy 300 : 30. Phải nhân: 300 · 30 : 100 = 90.', 'You did 300 : 30. Multiply instead: 300 · 30 : 100 = 90.') }
+              { value: 10, feedback: q('Con lấy 300 : 30. Phải nhân: 300 · 30 : 100 = 90.', 'You did 300 ÷ 30. Multiply instead: 300 · 30 ÷ 100 = 90.') }
             ],
-            wrongFeedback: q('Số bạn ≈ tổng số · tỉ lệ = 300 · 30 : 100.', 'Count ≈ total · share = 300 · 30 : 100.'),
-            explain: q('300 · 30 : 100 = 90 bạn. Đây chỉ là con số ước lượng, không chắc chắn đúng 90.', '300 · 30 : 100 = 90 students. It is only an estimate, not exactly 90 for sure.')
+            wrongFeedback: q('Số bạn ≈ tổng số · tỉ lệ = 300 · 30 : 100.', 'Count ≈ total · share = 300 · 30 ÷ 100.'),
+            explain: q('300 · 30 : 100 = 90 bạn. Đây chỉ là con số ước lượng, không chắc chắn đúng 90.', '300 · 30 ÷ 100 = 90 students. It is only an estimate, not exactly 90 for sure.')
           },
           {
             id: 'rain-gap', type: 'numeric', kind: 'compute',
@@ -486,7 +487,7 @@
             commonErrors: [
               { value: 140, feedback: q('Con cộng 120 + 20. "Nhiều hơn bao nhiêu" là trừ: 120 − 20 = 100.', 'You added 120 + 20. "How many more" means subtract: 120 − 20 = 100.') },
               { value: 20, feedback: q('20 mm là lượng mưa tháng 3, không phải chênh lệch.', '20 mm is month 3’s rain, not the gap.') },
-              { value: 6, feedback: q('6 là số LẦN (120 : 20); câu hỏi hỏi nhiều hơn bao nhiêu mm.', '6 is how many TIMES (120 : 20); the question asks how many mm more.') }
+              { value: 6, feedback: q('6 là số LẦN (120 : 20); câu hỏi hỏi nhiều hơn bao nhiêu mm.', '6 is how many TIMES (120 ÷ 20); the question asks how many mm more.') }
             ],
             wrongFeedback: q('Đọc hai giá trị trên biểu đồ rồi trừ: tháng 6 là 120 mm, tháng 3 là 20 mm.', 'Read both values off the graph and subtract: month 6 is 120 mm, month 3 is 20 mm.'),
             explain: q('120 − 20 = 100 mm.', '120 − 20 = 100 mm.')
@@ -556,17 +557,17 @@
             prompt: q('Trong 20 người, 9 người chọn phở. Góc ở tâm của hình quạt Phở là bao nhiêu độ?', 'Of 20 people, 9 chose pho. What is the centre angle of the pho sector, in degrees?'),
             answer: 162, tolerance: 0.01, unit: q('độ', 'degrees'),
             commonErrors: [
-              { value: 45, feedback: q('45 là tỉ lệ phần trăm (9 : 20 = 45%). Còn phải nhân 3,6.', '45 is the percentage (9 : 20 = 45%). Now multiply by 3.6.') },
+              { value: 45, feedback: q('45 là tỉ lệ phần trăm (9 : 20 = 45%). Còn phải nhân 3,6.', '45 is the percentage (9 ÷ 20 = 45%). Now multiply by 3.6.') },
               { value: 32.4, feedback: q('Con nhân số người (9) với 3,6. Phải nhân tỉ lệ: 45 × 3,6.', 'You multiplied the count (9) by 3.6. Multiply the share: 45 × 3.6.') },
               { value: 9, feedback: q('9 là số người. Đổi ra tỉ lệ 45% rồi nhân 3,6.', '9 is the count. Turn it into 45%, then multiply by 3.6.') }
             ],
-            wrongFeedback: q('Bước 1: 9 : 20 = 45%. Bước 2: 45 × 3,6°.', 'Step 1: 9 : 20 = 45%. Step 2: 45 × 3.6°.'),
-            explain: q('9 : 20 = 45%, rồi 45 × 3,6° = 162°.', '9 : 20 = 45%, then 45 × 3.6° = 162°.')
+            wrongFeedback: q('Bước 1: 9 : 20 = 45%. Bước 2: 45 × 3,6°.', 'Step 1: 9 ÷ 20 = 45%. Step 2: 45 × 3.6°.'),
+            explain: q('9 : 20 = 45%, rồi 45 × 3,6° = 162°.', '9 ÷ 20 = 45%, then 45 × 3.6° = 162°.')
           },
           {
             id: 'representative', type: 'mcq', kind: 'real-world',
             prompt: q('Trường muốn biết học sinh thích môn thể thao nào. Cách hỏi nào cho dữ liệu có tính đại diện?', 'The school wants to know which sports its students like. Which survey gives representative data?'),
-            figure: { svg: picSample(), alt: q('Trái: 6 bạn nam tổ 1, chưa đại diện. Phải: 12 bạn chọn ngẫu nhiên từ mọi lớp.', 'Left: 6 boys from team 1, not representative. Right: 12 students picked at random from every class.') },
+            figure: { svg: picSample(true), alt: q('Trái: 6 bạn nam tổ 1. Phải: 12 bạn chọn ngẫu nhiên từ mọi lớp.', 'Left: 6 boys from team 1. Right: 12 students picked at random from every class.') },
             options: [
               { text: q('Chọn ngẫu nhiên vài bạn ở mỗi lớp', 'Pick a few random students per class'), correct: true, feedback: q('Đúng: lớp nào cũng có người được hỏi, nên kết quả nói được cho cả trường.', 'Right: every class is asked, so the result speaks for the whole school.') },
               { text: q('Hỏi riêng 6 bạn nam của tổ 1 lớp 7A', 'Ask just the 6 boys in team 1 of 7A'), feedback: q('Chỉ có nam, chỉ một tổ: chưa đại diện cho cả trường.', 'Only boys from one team: not representative of the school.') },
@@ -722,7 +723,7 @@
   "kind": "find-error",
   "prompt": {
    "vi": "Muốn biết môn thể thao yêu thích của cả khối 7, An chỉ phỏng vấn 15 bạn trong đội bóng rổ rồi kết luận cả khối thích bóng rổ nhất. An sai ở đâu? Con nên làm lại thế nào?",
-   "en": "To find grade 7's favorite sport, An surveys only 15 basketball team players and concludes basketball is #1. Where is An wrong, and how should An fix it?"
+   "en": "To find grade 7's favourite sport, An surveys only 15 basketball team players and concludes basketball is #1. Where is An wrong, and how should An fix it?"
   },
   "points": [
    {

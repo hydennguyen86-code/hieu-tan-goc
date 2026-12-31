@@ -569,13 +569,13 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"92\" y=\"50\" width=\"76\" height=\"24\" rx=\"10\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"154\" y1=\"62\" x2=\"36\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"4\" stroke-dasharray=\"6,4\"/><polygon points=\"26,62 38,55 38,69\" fill=\"#64748b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tín hiệu truyền đi</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Signal travels</text></g></svg>",
       "alt": {
        "vi": "Mũi tên tín hiệu chạy dọc cánh tay về trung ương.",
-       "en": "Signal arrow racing along the arm toward the nervous center."
+       "en": "Signal arrow racing along the arm toward the nervous centre."
       }
      },
      {
       "text": {
        "vi": "Trung ương ra lệnh",
-       "en": "Center gives order"
+       "en": "Centre gives order"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M74,44 C66,26 84,14 100,18 C116,14 134,26 126,44 C130,54 116,62 100,56 C84,62 70,54 74,44 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2\"/><rect x=\"93\" y=\"56\" width=\"14\" height=\"42\" rx=\"5\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"93\" y1=\"66\" x2=\"107\" y2=\"66\" stroke=\"#b45309\" stroke-width=\"1.5\"/><line x1=\"93\" y1=\"76\" x2=\"107\" y2=\"76\" stroke=\"#b45309\" stroke-width=\"1.5\"/><line x1=\"93\" y1=\"86\" x2=\"107\" y2=\"86\" stroke=\"#b45309\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Não và tuỷ sống</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Brain, spinal cord</text></g></svg>",
       "alt": {

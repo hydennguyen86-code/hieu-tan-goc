@@ -210,7 +210,7 @@
       questions: [
     q("c7-atom-parts-de1", "find-error", "c7-atom-parts", "c7-atom", "Nhìn mô hình nguyên tử fluorine (9 proton, 10 neutron, 9 electron). Minh nói nguyên tử mang điện dương vì hạt nhân có 19 hạt. Minh sai ở đâu?", "Look at the fluorine atom model (9 protons, 10 neutrons, 9 electrons). Minh says the atom is positive because the nucleus has 19 particles. What is wrong?",
       [
-        o("Hạt nhân chỉ có 9 hạt nên mang điện âm", "Nucleus has only 9 particles so it is negative", "Hạt nhân có 9 proton mang điện dương và 10 neutron không mang điện, tổng 19 hạt.", "The nucleus has 9 positive protons and 10 neutral neutrons, totaling 19 particles."), // lỗi: bỏ qua neutron và nhầm dấu proton
+        o("Hạt nhân chỉ có 9 hạt nên mang điện âm", "Nucleus has only 9 particles so it is negative", "Hạt nhân có 9 proton mang điện dương và 10 neutron không mang điện, tổng 19 hạt.", "The nucleus has 9 positive protons and 10 neutral neutrons, totalling 19 particles."), // lỗi: bỏ qua neutron và nhầm dấu proton
         o("Neutron không mang điện, 9p cân bằng 9e", "Neutrons have no charge; 9p balance 9e", "Điện tích dương của 9 proton cân bằng điện tích âm của 9 electron nên nguyên tử trung hoà điện.", "Nine positive protons balance nine negative electrons, so the atom is electrically neutral.", true),
         o("Electron mang điện dương nên nguyên tử dương", "Electrons are positive so the atom is positive", "Electron mang điện tích âm, còn proton trong hạt nhân mới mang điện tích dương.", "Electrons carry negative charge; protons in the nucleus carry positive charge."), // lỗi: nhầm dấu điện tích của electron
         o("Minh nói đúng vì số hạt nhân lớn hơn 9", "Minh is right since 19 exceeds 9", "Neutron không mang điện nên không làm tăng điện tích dương của hạt nhân.", "Neutrons carry no charge, so they do not add positive charge to the nucleus.")], // lỗi: cộng cả neutron vào điện tích hạt nhân
@@ -227,7 +227,7 @@
     q("c7-atom-mass-de1", "find-error", "c7-atom-mass", "c7-atom", "Nhìn mô hình nguyên tử boron (5 proton, 6 neutron, 5 electron). Lan tính khối lượng nguyên tử bằng 5 + 6 + 5 = 16 amu. Lan sai ở đâu?", "Look at the boron atom model (5 protons, 6 neutrons, 5 electrons). Lan calculates its atomic mass as 5 + 6 + 5 = 16 amu. What is wrong?",
       [
         o("Cộng thêm 5 electron rất nhẹ", "Added 5 very light electrons", "Khối lượng electron không đáng kể so với proton và neutron, nên khối lượng nguyên tử boron khoảng 5 + 6 = 11 amu.", "Electron mass is negligible compared to protons and neutrons, so boron's mass is about 5 + 6 = 11 amu.", true),
-        o("Phải cộng thêm 6 neutron nữa thành 22 amu", "Must add 6 more neutrons to get 22 amu", "Hạt nhân chỉ có 5 proton và 6 neutron, mỗi hạt nặng khoảng 1 amu nên tổng là 11 amu.", "The nucleus has 5 protons and 6 neutrons at ~1 amu each, totaling 11 amu."), // lỗi: nhân đôi số neutron
+        o("Phải cộng thêm 6 neutron nữa thành 22 amu", "Must add 6 more neutrons to get 22 amu", "Hạt nhân chỉ có 5 proton và 6 neutron, mỗi hạt nặng khoảng 1 amu nên tổng là 11 amu.", "The nucleus has 5 protons and 6 neutrons at ~1 amu each, totalling 11 amu."), // lỗi: nhân đôi số neutron
         o("Quên trừ 5 electron nên phải bằng 6 amu", "Forgot to subtract 5 electrons to get 6 amu", "Khối lượng nguyên tử tập trung ở hạt nhân (proton + neutron = 11 amu), không trừ electron.", "Atomic mass equals protons plus neutrons (11 amu); never subtract electrons."), // lỗi: trừ electron khỏi khối lượng hạt nhân
         o("Lan tính đúng rồi", "Lan calculated right", "Electron nhẹ hơn proton gần 2 000 lần nên không tính 1 amu mỗi electron.", "Electrons are nearly 2,000 times lighter than protons, not 1 amu each.")], // lỗi: tưởng mỗi electron nặng 1 amu
       "Khối lượng nguyên tử hầu như tập trung ở hạt nhân: 5 + 6 = 11 amu (bỏ qua khối lượng electron).",
@@ -245,7 +245,7 @@
         o("Mọi kí hiệu hoá học chỉ được có một chữ cái", "Every chemical symbol must have one letter", "Kí hiệu hoá học có thể gồm một hoặc hai chữ cái như Cl, Ca, Na, Fe.", "Chemical symbols can have one or two letters, such as Cl, Ca, Na, and Fe."), // lỗi: tưởng không có kí hiệu hai chữ cái
         o("Phải viết in hoa tất cả các chữ cái", "All letters must be uppercase", "Với kí hiệu hai chữ cái, chỉ chữ đầu viết hoa, chữ thứ hai bắt buộc viết thường.", "In two-letter symbols, only the first letter is capital and the second is lowercase."), // lỗi: hiểu ngược quy tắc chữ hoa, chữ thường
         o("Chữ đầu viết hoa, chữ thứ hai viết thường", "First letter capital, second letter lowercase", "Kí hiệu đúng của chlorine là Cl và calcium là Ca, không viết CL hay ca.", "Correct symbols are Cl for chlorine and Ca for calcium, never CL or ca.", true),
-        o("Nam viết đúng cả hai kí hiệu", "Nam wrote both symbols right", "Viết sai chữ hoa hay chữ thường có thể gây nhầm sang hợp chất hoặc sai quy ước quốc tế.", "Wrong capitalization breaks international IUPAC notation and causes confusion.")], // lỗi: không phân biệt chữ hoa và chữ thường
+        o("Nam viết đúng cả hai kí hiệu", "Nam wrote both symbols right", "Viết sai chữ hoa hay chữ thường có thể gây nhầm sang hợp chất hoặc sai quy ước quốc tế.", "Wrong capitalisation breaks international IUPAC notation and causes confusion.")], // lỗi: không phân biệt chữ hoa và chữ thường
       "Quy ước kí hiệu hai chữ cái: chữ cái đầu in hoa, chữ cái thứ hai viết thường (Cl, Ca).",
       "Two-letter symbols use an uppercase first letter and lowercase second letter (Cl, Ca)."),
     q("c7-element-id-de2", "explain", "c7-element-id", "c7-elements", "Nhìn mô hình hai nguyên tử X (7 proton, 7 neutron) và Y (7 proton, 8 neutron). Hai nguyên tử X và Y có thuộc cùng một nguyên tố hoá học không?", "Look at atoms X (7 protons, 7 neutrons) and Y (7 protons, 8 neutrons). Do atoms X and Y belong to the same chemical element?",
@@ -402,7 +402,7 @@
         o("8 cặp electron dùng chung", "8 shared electron pairs", "Có 8 electron tham gia dùng chung, tức là 8 : 2 = 4 cặp electron dùng chung.", "There are 8 shared electrons, which equals 8 ÷ 2 = 4 shared pairs."), // lỗi: nhầm số electron (8e) với số cặp
         o("2 cặp electron dùng chung", "2 shared electron pairs", "H₂O mới có 2 cặp electron dùng chung; CH₄ có 4 nguyên tử H liên kết với C nên có 4 cặp.", "H₂O has 2 shared pairs, whereas CH₄ has 4 H atoms bonded to C, giving 4 pairs.")], // lỗi: nhầm với phân tử H₂O
       "Trong phân tử CH₄, nguyên tử C góp chung với mỗi nguyên tử H một cặp electron, tổng là 4 cặp.",
-      "In CH₄, carbon shares 1 electron pair with each of the 4 H atoms, totaling 4 pairs."),
+      "In CH₄, carbon shares 1 electron pair with each of the 4 H atoms, totalling 4 pairs."),
     q("c7-bond-share-de2", "find-error", "c7-bond-share", "c7-bonds", "Nhìn mô hình phân tử O₂: mỗi nguyên tử O có 6 electron lớp ngoài. Mai nói hai nguyên tử O chỉ góp chung 1 cặp electron. Mai sai ở đâu?", "Look at the oxygen (O₂) model: each O atom has 6 outer electrons. Mai says they only share 1 electron pair. What is wrong?",
       [
         o("Hai nguyên tử O tạo liên kết ion", "Two O atoms form an ionic bond", "Hai nguyên tử O giống hệt nhau đều là phi kim nên không cho – nhận mà dùng chung electron.", "Two identical nonmetal O atoms share electrons rather than transferring them."), // lỗi: nhầm liên kết giữa hai phi kim giống nhau
@@ -463,7 +463,7 @@
         o("66,7%", "66.7%", "Phải tính theo khối lượng (32 : 44 ≈ 72,7%), không chia theo số nguyên tử 2 : 3 vì O nặng hơn C.", "Use mass (32 ÷ 44 ≈ 72.7%), not atom count (2 ÷ 3), because O is heavier than C.")], // lỗi: chia theo số nguyên tử (2 : 3)
       "Khối lượng phân tử CO₂ = 12 + 16 × 2 = 44 amu. %O = (32 : 44) × 100% ≈ 72,7%.",
       "Molecular mass of CO₂ = 44 amu; %O = (32 ÷ 44) × 100% ≈ 72.7%."),
-    q("c7-mass-percent-de2", "real-world", "c7-mass-percent", "c7-valence", "Phân đạm ammonium nitrate có công thức NH₄NO₃ (N = 14, H = 1, O = 16 amu). Phần trăm khối lượng của nguyên tố nitrogen trong phân này là bao nhiêu?", "Ammonium nitrate fertilizer has formula NH₄NO₃ (N = 14, H = 1, O = 16 amu). What is the mass percentage of nitrogen in it?",
+    q("c7-mass-percent-de2", "real-world", "c7-mass-percent", "c7-valence", "Phân đạm ammonium nitrate có công thức NH₄NO₃ (N = 14, H = 1, O = 16 amu). Phần trăm khối lượng của nguyên tố nitrogen trong phân này là bao nhiêu?", "Ammonium nitrate fertiliser has formula NH₄NO₃ (N = 14, H = 1, O = 16 amu). What is the mass percentage of nitrogen in it?",
       [
         o("17,5%", "17.5%", "Công thức NH₄NO₃ có tới 2 nguyên tử N (tổng 28 amu), nên %N = (28 : 80) × 100% = 35,0%.", "NH₄NO₃ contains 2 nitrogen atoms (28 amu total), so %N = (28 ÷ 80) × 100% = 35.0%."), // lỗi: chỉ tính 1 nguyên tử N thay vì 2
         o("60,0%", "60.0%", "60,0% là phần trăm của oxygen (48 : 80); còn nitrogen là 28 : 80 = 35,0%.", "60.0% is oxygen's share (48 ÷ 80); nitrogen is 28 ÷ 80 = 35.0%."), // lỗi: tính phần trăm của oxygen (48 : 80)
@@ -511,7 +511,7 @@
         o("Cả ba công thức K₂O, ZnO, AlO₃ đều đúng", "All three formulas are correct", "Kiểm tra AlO₃: III × 1 = 3 ≠ II × 3 = 6, nên AlO₃ sai và phải sửa thành Al₂O₃.", "Check AlO₃: III × 1 = 3 ≠ II × 3 = 6, so it must be corrected to Al₂O₃.")], // lỗi: không kiểm tra tích hoá trị × chỉ số
       "K₂O và ZnO thoả quy tắc hoá trị; AlO₃ sai (3 ≠ 6), công thức đúng là Al₂O₃.",
       "K₂O and ZnO obey the valence rule; AlO₃ fails (3 ≠ 6) and corrects to Al₂O₃."),
-    q("c7-formula-check-error-de2", "real-world", "c7-formula-check-error", "c7-formula-check", "Trên nhãn một lọ nước vôi trong ở phòng thí nghiệm ghi nhầm công thức là CaOH (biết Ca hoá trị II, nhóm OH hoá trị I). Cần sửa lại thành gì?", "A lab limewater bottle is mislabeled CaOH (Ca has valence II, OH group has valence I). How should it be corrected?",
+    q("c7-formula-check-error-de2", "real-world", "c7-formula-check-error", "c7-formula-check", "Trên nhãn một lọ nước vôi trong ở phòng thí nghiệm ghi nhầm công thức là CaOH (biết Ca hoá trị II, nhóm OH hoá trị I). Cần sửa lại thành gì?", "A lab limewater bottle is mislabelled CaOH (Ca has valence II, OH group has valence I). How should it be corrected?",
       [
         o("Ca(OH)₂", "Ca(OH)₂", "Cần 2 nhóm (OH) hoá trị I để cân bằng 1 nguyên tử Ca hoá trị II, đặt ngoặc quanh OH thành Ca(OH)₂.", "Two (OH) groups (valence I) balance one Ca (valence II), using parentheses: Ca(OH)₂.", true),
         o("CaOH₂", "CaOH₂", "Thiếu ngoặc đơn thành CaOH₂ nghĩa là chỉ có 2 nguyên tử H và 1 nguyên tử O; phải viết Ca(OH)₂.", "Without parentheses, CaOH₂ implies 2 H and 1 O instead of two OH groups; write Ca(OH)₂."), // lỗi: quên dấu ngoặc đơn quanh nhóm OH

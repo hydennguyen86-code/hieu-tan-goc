@@ -1,5 +1,5 @@
 /* Thi thử học kỳ 2 trong app thật (file://). Hai hồ sơ GIẢ (lớp 3 và lớp 7) được tạo qua form; không dùng dữ liệu thật.
- *  1. Trang môn học: đề cả 5 tháng đều đã có và bị khóa khi chưa tới tháng (hôm nay là 12/2026), không còn tháng "đang soạn".
+ *  1. Trang môn học: đề cả 5 tháng đều đã có và bị khóa khi chưa tới tháng (đồng hồ của app dời về 31/12/2026), không còn tháng "đang soạn".
  *  2. "Đi tới" 15/1/2027 (đồng hồ của app được dời, thời gian vẫn chạy): đề mở, bé bấm Bắt đầu, làm hết đề
  *     (cố ý sai 2 câu), nộp, thấy điểm thang 10; câu sai vào "Lỗi hay sai"; Huy chương Vàng tăng.
  *  3. Lớp 7: một đề làm quá 45 phút -> kết quả ghi "quá giờ"; tự chấm phần tự luận làm điểm thay đổi.
@@ -20,6 +20,7 @@ const path = require('path');
 function shotPath(name) { return path.join(L.shotsDir('mock-exams'), name + '.png'); }
 function check(cond, msg) { if (!cond) throw new Error(msg); }
 const JAN15 = new Date('2027-01-15T08:00:00').getTime();
+const DEC31 = new Date('2026-12-31T08:00:00').getTime();   // before any test opens: the locked rows must not depend on the real date
 
 /** Move the app clock to `at` (ms) while keeping real seconds ticking; then redraw the current route. */
 async function travel(page, at) {
@@ -117,6 +118,8 @@ async function takeExam(page, viewport, examId, opts) {
       await newLearner(page, 'Be Thu Lop ' + grade, grade);
       await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + course);
       await page.waitForSelector('[data-view="mock-list"]');
+      await travel(page, DEC31);
+      await page.waitForSelector('[data-mock-month="1"][data-mock-status="locked"]');
       check(await page.locator('[data-mock-month][data-mock-status="locked"]').count() === 5 && await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, course + ': five locked months and the locked end-of-year row');
       check(/Mở từ ngày 1\/3\/2027/.test(await page.locator('[data-mock-final="mid"][data-mock-status="locked"]').innerText()), course + ': the mid-semester row opens on 1/3/2027');
       check(await page.locator('.mock-row-planned').count() === 0, course + ': every month has its test written');
@@ -148,6 +151,8 @@ async function takeExam(page, viewport, examId, opts) {
       const home = page.url().replace(/#.*$/, '') + '#/subject/' + course;
       await page.goto(home);
       await page.waitForSelector('[data-view="mock-list"][data-course="' + course + '"]');
+      await travel(page, DEC31);
+      await page.waitForSelector('[data-mock-month="1"][data-mock-status="locked"]');
       check(await page.locator('.mock-row').count() === 7 && await page.locator('.mock-row[data-mock-status="locked"]').count() === 7, course + ': five monthly rows and two review rows, all locked');
       check(await page.locator('.mock-row-planned').count() === 0, course + ': every month has its test written');
       check(await page.locator('[data-view="semester-entry"][data-exam="science' + grade + '"]').count() === 1, course + ': the semester-1 review hangs on the exam page');
@@ -181,6 +186,8 @@ async function takeExam(page, viewport, examId, opts) {
       const [course, firstExam] = kid.exams[0];
       await page.click('[data-course="' + course + '"] [data-act="open-course"]');
       await page.waitForSelector('[data-view="mock-list"]');
+      await travel(page, DEC31);
+      await page.waitForSelector('[data-mock-month="1"][data-mock-status="locked"]');
       check(await page.locator('[data-mock-month="1"][data-mock-status="locked"]').count() === 1, 'January is locked in December');
       check(/Mở từ ngày 1\/1\/2027/.test(await page.locator('[data-mock-month="1"]').innerText()), 'locked row tells the opening date');
       check(await page.locator('.mock-row-planned').count() === 0, 'every month has its test written');

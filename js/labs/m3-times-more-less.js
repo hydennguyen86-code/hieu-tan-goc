@@ -178,7 +178,7 @@
         ],
         correct: 0,
         proof: B('Mai có 6 × 2 = 12 bông hoa. Lan có 6 + 2 = 8 bông hoa. Mai có nhiều hơn Lan 12 − 8 = 4 bông hoa.',
-          'Mai has 6 × 2 = 12 flowers. Lan has 6 + 2 = 8 flowers. Mai has 12 - 8 = 4 more flowers than Lan.')
+          'Mai has 6 × 2 = 12 flowers. Lan has 6 + 2 = 8 flowers. Mai has 12 − 8 = 4 more flowers than Lan.')
       },
       {
         id: 'xp-tm-counter',
@@ -195,7 +195,7 @@
         ],
         correct: 0,
         proof: B('Với số 5: gấp lên 2 lần được 5 × 2 = 10. Thêm 2 được 5 + 2 = 7. Vì 10 khác 7 nên câu nói «lúc nào cũng bằng nhau» của Hùng là sai.',
-          'For 5: multiplying by 2 gives 5 × 2 = 10. Adding 2 gives 5 + 2 = 7. Since 10 != 7, Hung\'s claim is false.')
+          'For 5: multiplying by 2 gives 5 × 2 = 10. Adding 2 gives 5 + 2 = 7. Since 10 ≠ 7, Hung\'s claim is false.')
       },
       {
         id: 'xp-tm-reduce',
@@ -205,7 +205,7 @@
           { text: B('6 m', '6 m') },
           { text: B('20 m', '20 m'),
             hint: B('24 − 4 là «bớt đi 4 m». Còn đề bài nói «giảm đi 4 lần» thì dùng phép chia hay phép trừ?',
-              '24 - 4 means "4 m shorter". When a problem says "reduced by a factor of 4", do you divide or subtract?') },
+              '24 − 4 means "4 m shorter". When a problem says "reduced by a factor of 4", do you divide or subtract?') },
           { text: B('96 m', '96 m'),
             hint: B('Độ dài được giảm đi nên kết quả phải ngắn hơn 24 m, không thể nhân lên thành 96 m.',
               'The length is reduced, so the answer must be shorter than 24 m, not multiplied to 96 m.') },

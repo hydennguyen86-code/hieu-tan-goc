@@ -27,8 +27,9 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's1-family-home', course: 'tnxh1', grade: 1 }, { id: 's1-school', course: 'tnxh1', grade: 1 },
   { id: 's1-healthy-body', course: 'tnxh1', grade: 1 }, { id: 's1-community', course: 'tnxh1', grade: 1 },
   { id: 's1-weather', course: 'tnxh1', grade: 1 }, { id: 's1-body-parts', course: 'tnxh1', grade: 1 },
+  { id: 's1-senses-care', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
-  { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
+  { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-make-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
   { id: 'm1-length-cm', course: 'toan1', grade: 1 }, { id: 'm1-position', course: 'toan1', grade: 1 },
   { id: 'm1-solids', course: 'toan1', grade: 1 }, { id: 'm1-word-problems', course: 'toan1', grade: 1 },
@@ -44,6 +45,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's2-family-work', course: 'tnxh2', grade: 2 }, { id: 's2-traffic-signs', course: 'tnxh2', grade: 2 },
   { id: 's2-urinary', course: 'tnxh2', grade: 2 }, { id: 's2-shopping', course: 'tnxh2', grade: 2 },
   { id: 'm2-points-lines', course: 'toan2', grade: 2 }, { id: 'm2-times-parts', course: 'toan2', grade: 2 },
+  { id: 'm2-estimate-tens', course: 'toan2', grade: 2 }, { id: 'm2-left-to-right', course: 'toan2', grade: 2 },
   { id: 'm2-number-line', course: 'toan2', grade: 2 }, { id: 'm2-sum-parts', course: 'toan2', grade: 2 },
   { id: 's2-home-safety', course: 'tnxh2', grade: 2 }, { id: 's2-school-events', course: 'tnxh2', grade: 2 },
   { id: 's2-habitat-care', course: 'tnxh2', grade: 2 }, { id: 's2-transport', course: 'tnxh2', grade: 2 }];
@@ -515,6 +517,24 @@ async function explore(page, id) {
     await tap(page, '[data-role="check-predict"]');   // no guess yet
     await tap(page, '[data-role="guess-more"]');
     await tap(page, '[data-role="check-predict"]');
+  } else if (id === 'm2-estimate-tens') {
+    await listen(page);
+    const board = '[data-role="jar-board"]';
+    await tap(page, '[data-role="guess-20"]');          // no guide group yet
+    assert.equal(await page.getAttribute(board, 'data-guess'), '');
+    for (const k of ['btn-circle', 'guess-20', 'btn-count', 'basket-1', 'btn-circle', 'guess-40', 'btn-count']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-counted'), '1');
+    for (const k of ['tab-predict', 'pred-left', 'pred-count']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-pred-revealed'), '1');
+  } else if (id === 'm2-left-to-right') {
+    await listen(page);
+    const board = '[data-role="bus-board"]';
+    await tap(page, '[data-role="expr-1"]');          // signs the wrong way round
+    assert.equal(await page.getAttribute(board, 'data-expr-ok'), '0');
+    for (const k of ['expr-0', 'btn-stop1', 'btn-stop2', 'ans-0']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-ans'), '17');
+    for (const k of ['tab-predict', 'pred-lan', 'pred-run']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-pred-revealed'), '1');
   } else if (id === 'm2-points-lines') {
     await listen(page);
     const board = '[data-role="pl-board"]';
@@ -737,6 +757,24 @@ async function explore(page, id) {
     await tap(page, '[data-role="tab-predict"]');
     await tap(page, '[data-role="guess-messy"]');
     await tap(page, '[data-role="pred-check"]');
+  } else if (id === 'm1-make-shapes') {
+    await listen(page);
+    const board = '[data-role="puzzle-svg"]';
+    await tap(page, '[data-role="slot-s2"]');        // piece 1 is facing the wrong way for space 2
+    assert.equal(await page.getAttribute(board, 'data-placed'), '0');
+    for (const k of ['slot-s1', 'btn-rotate', 'slot-s2']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-placed'), '2');
+    for (const k of ['board-boat', 'tab-predict', 'guess-no', 'pred-check']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute('[data-role="pred-svg"]', 'data-revealed'), '1');
+  } else if (id === 's1-senses-care') {
+    await listen(page);
+    const room = '[data-role="room-svg"]';
+    await tap(page, '[data-role="choice-close"]');
+    assert.equal(await page.getAttribute(room, 'data-fixed'), '0');
+    for (const k of ['choice-lamp', 'scene-sound', 'choice-lower', 'scene-hot', 'choice-cool', 'scene-sun', 'choice-hat']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(room, 'data-solved'), '4');
+    for (const k of ['tab-predict', 'guess-louder', 'pred-check']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute('[data-role="pred-svg"]', 'data-revealed'), '1');
   } else if (id === 's1-weather') {
     await listen(page);
     const board = '[data-role="weather-svg"]';

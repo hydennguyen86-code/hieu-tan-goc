@@ -31,7 +31,7 @@ const numeric = (id, answer, errors) => {
 };
 
 test('khung: 3 bộ, 12 kĩ năng, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
-  const skills = plain(KL.today.SKILLS).filter((s) => /^(toan1|tnxh1)$/.test(s.course) && !/^(m1-(nh|sh|ah|cw|lc|ps|so|wp)|s1-(pa|rs|fh|sc|hb|cm|we|bp))-/.test(s.id));
+  const skills = plain(KL.today.SKILLS).filter((s) => /^(toan1|tnxh1)$/.test(s.course) && !/^(m1-(nh|sh|ah|cw|lc|ps|so|wp|ms)|s1-(pa|rs|fh|sc|hb|cm|we|bp|se))-/.test(s.id));
   assert.equal(SETS.length, 3); assert.equal(QS.length, 24); assert.equal(new Set(QS.map((q) => q.id)).size, 24); assert.equal(skills.length, 12);
   assert.deepEqual(SETS.flatMap((s) => s.levels.map((l) => l.key)).sort(), skills.map((s) => s.id).sort());
   SETS.forEach((s) => s.levels.forEach((l) => {
@@ -160,7 +160,7 @@ test('Tự nhiên và Xã hội 1: hình khớp lời, đáp án khớp điều 
   const near = (a, b, msg, e) => assert.ok(Math.abs(a - b) < (e || 0.3), msg + ': ' + a + ' ≠ ' + b);
 
   test('lớp 2, khung: 3 bộ, 12 kĩ năng, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
-    const skills = plain(KL.today.SKILLS).filter((s) => /^(toan2|tnxh2)$/.test(s.course) && !/^(m2-(tm|nk|ck|le|ls|pg|ch|at|mo|nl|sp|pt|tp)|s2-(fl|bm|br|fw|ts|ur|sh|hs|ev|hc|tr))-/.test(s.id));
+    const skills = plain(KL.today.SKILLS).filter((s) => /^(toan2|tnxh2)$/.test(s.course) && !/^(m2-(tm|nk|ck|le|ls|pg|ch|at|mo|nl|sp|pt|tp|et|lr)|s2-(fl|bm|br|fw|ts|ur|sh|hs|ev|hc|tr))-/.test(s.id));
     assert.equal(SETS.length, 3); assert.equal(QS.length, 24); assert.equal(new Set(QS.map((q) => q.id)).size, 24); assert.equal(skills.length, 12);
     assert.deepEqual(SETS.flatMap((s) => s.levels.map((l) => l.key)).sort(), skills.map((s) => s.id).sort());
     SETS.forEach((s) => s.levels.forEach((l) => {

@@ -136,7 +136,7 @@
           'Hung says: "After switching off an electromagnet, its soft iron core keeps holding paperclips forever." Where is Hung wrong?',
           [
             o('Ngắt dòng điện thì nam châm điện mất từ tính, thả kẹp giấy ra', 'Cutting current turns off its magnetism, releasing the clips', 'Từ trường nam châm điện chỉ tồn tại khi có dòng điện chạy trong ống dây.', 'An electromagnet’s magnetic field exists only while electric current flows.', true),
-            o('Lõi sắt non không bao giờ bị nhiễm từ kể cả khi có điện', 'Soft iron never becomes magnetized even with current', 'Khi có dòng điện, lõi sắt non bị nhiễm từ mạnh và làm tăng từ trường ống dây.', 'When current flows, soft iron magnetizes strongly and boosts the field.'),
+            o('Lõi sắt non không bao giờ bị nhiễm từ kể cả khi có điện', 'Soft iron never becomes magnetised even with current', 'Khi có dòng điện, lõi sắt non bị nhiễm từ mạnh và làm tăng từ trường ống dây.', 'When current flows, soft iron magnetises strongly and boosts the field.'),
             o('Nam châm điện chỉ hút được đồng và nhôm, không hút kẹp giấy sắt', 'Electromagnets attract copper and aluminium, not steel clips', 'Nam châm hút vật liệu từ như sắt, thép; không hút đồng hay nhôm.', 'Magnets attract iron and steel, not copper or aluminium.'),
             o('Phải tăng thêm số pin thì kẹp giấy mới rơi xuống được', 'You must add more batteries to make the clips fall', 'Tăng nguồn điện làm nam châm hút mạnh hơn, không làm rơi kẹp giấy.', 'Adding batteries strengthens the magnet instead of dropping the clips.')
           ],
@@ -166,7 +166,7 @@
           'The human body turns chemical energy in food into heat and motion during activity. Which process is this?',
           [
             o('Chuyển hoá năng lượng', 'Energy transformation', 'Chuyển hoá năng lượng là sự biến đổi năng lượng từ dạng này sang dạng khác.', 'Energy transformation changes energy from one form into another.', true),
-            o('Quang hợp ở tế bào cơ', 'Photosynthesis in muscle cells', 'Động vật không có diệp lục nên không thực hiện quang hợp.', 'Animals lack chlorophyll and cannot photosynthesize.'),
+            o('Quang hợp ở tế bào cơ', 'Photosynthesis in muscle cells', 'Động vật không có diệp lục nên không thực hiện quang hợp.', 'Animals lack chlorophyll and cannot photosynthesise.'),
             o('Thoát hơi nước qua lá', 'Transpiration through leaves', 'Thoát hơi nước là quá trình ở thực vật, không phải chuyển hoá thức ăn ở người.', 'Transpiration happens in plants, not food energy use in humans.'),
             o('Sinh sản sinh dưỡng', 'Vegetative reproduction', 'Sinh sản sinh dưỡng là tạo cây mới từ rễ, thân, lá.', 'Vegetative reproduction forms new plants from roots, stems, or leaves.')
           ],
@@ -211,7 +211,7 @@
           'After heavy rain packs garden soil tightly, a farmer loosens soil around vegetable roots. Why?',
           [
             o('Tăng lượng khí oxygen trong đất giúp rễ hô hấp tốt', 'Adds oxygen in the soil so roots respire well', 'Đất tơi xốp chứa nhiều không khí (oxygen) để tế bào rễ hô hấp tạo năng lượng.', 'Loose soil holds more oxygen for root cellular respiration.', true),
-            o('Giúp rễ cây nhận ánh sáng để tự quang hợp dưới đất', 'Helps roots get sunlight to photosynthesize underground', 'Rễ không có diệp lục và nằm dưới đất nên không quang hợp.', 'Roots lack chlorophyll and do not photosynthesize underground.'),
+            o('Giúp rễ cây nhận ánh sáng để tự quang hợp dưới đất', 'Helps roots get sunlight to photosynthesise underground', 'Rễ không có diệp lục và nằm dưới đất nên không quang hợp.', 'Roots lack chlorophyll and do not photosynthesise underground.'),
             o('Làm bay hơi hết toàn bộ nước trong đất quanh gốc', 'Evaporates all the water from the soil', 'Cây vẫn cần nước để sống; xới đất nhằm làm thoáng khí cho rễ hô hấp.', 'Plants still need water; loosening soil improves air supply for roots.'),
             o('Ngăn rễ cây hút chất khoáng hoà tan từ đất', 'Stops roots from absorbing dissolved minerals', 'Rễ hô hấp tốt còn giúp hấp thụ nước và chất khoáng hiệu quả hơn.', 'Healthy root respiration actually supports mineral uptake.')
           ],
@@ -219,10 +219,10 @@
           'Loosening soil raises oxygen levels around roots, supporting cellular respiration.'),
         q('hk7-10', 'find-error', 'b7-respiration',
           'Bạn Lan nói: "Ban đêm trời tối, cây không quang hợp nên cũng ngừng hô hấp để giữ năng lượng." Lan sai ở đâu?',
-          'Lan says: "At night plants stop photosynthesizing, so they stop respiring to save energy." Where is Lan wrong?',
+          'Lan says: "At night plants stop photosynthesising, so they stop respiring to save energy." Where is Lan wrong?',
           [
             o('Hô hấp tế bào diễn ra liên tục cả ngày lẫn đêm', 'Cellular respiration runs continuously day and night', 'Tế bào sống luôn cần năng lượng ATP nên cây hô hấp suốt ngày đêm.', 'Living cells always need ATP energy, so plants respire day and night.', true),
-            o('Ban đêm cây vẫn quang hợp mạnh hơn ban ngày', 'Plants photosynthesize faster at night than in daytime', 'Quang hợp cần ánh sáng nên không diễn ra trong bóng tối.', 'Photosynthesis requires light and stops in darkness.'),
+            o('Ban đêm cây vẫn quang hợp mạnh hơn ban ngày', 'Plants photosynthesise faster at night than in daytime', 'Quang hợp cần ánh sáng nên không diễn ra trong bóng tối.', 'Photosynthesis requires light and stops in darkness.'),
             o('Cây xanh không bao giờ thực hiện hô hấp tế bào', 'Green plants never carry out cellular respiration', 'Mọi sinh vật sống, kể cả thực vật, đều hô hấp tế bào.', 'All living organisms, including plants, perform cellular respiration.'),
             o('Ban đêm cây chỉ hấp thụ khí carbon dioxide qua lá', 'At night plants only take in carbon dioxide through leaves', 'Ban đêm cây hô hấp nên lấy O₂ và thải CO₂.', 'At night respiring plants take in O₂ and release CO₂.')
           ],
@@ -275,7 +275,7 @@
           'When transplanting seedlings to a new spot, gardeners trim off some leaves. Why?',
           [
             o('Giảm thoát hơi nước qua lá để cây đỡ héo', 'Reduce leaf transpiration so the seedling wilts less', 'Rễ mới bứng chưa hút đủ nước nên tỉa bớt lá giúp cây giữ nước.', 'Newly moved roots absorb less water, so fewer leaves prevent wilting.', true),
-            o('Làm cho cây không cần quang hợp nữa', 'So the plant never needs to photosynthesize', 'Cây vẫn cần giữ lại một số lá để quang hợp sau khi bén rễ.', 'The seedling still keeps some leaves to photosynthesize once settled.'),
+            o('Làm cho cây không cần quang hợp nữa', 'So the plant never needs to photosynthesise', 'Cây vẫn cần giữ lại một số lá để quang hợp sau khi bén rễ.', 'The seedling still keeps some leaves to photosynthesise once settled.'),
             o('Tăng tốc độ hút nước của rễ ngay lập tức', 'Immediately speed up root water absorption', 'Tỉa lá giảm mất nước, không làm rễ mọc dài ngay lập tức.', 'Trimming leaves cuts water loss rather than instantly growing roots.'),
             o('Giúp thân cây chuyển sang sinh sản bằng hạt', 'Make the stem switch to seed reproduction', 'Tỉa lá giúp cây con sống sót, không liên quan đến tạo hạt.', 'Leaf trimming helps survival, not seed formation.')
           ],
@@ -288,7 +288,7 @@
             o('Rối loạn trao đổi chất, vận chuyển chất và điều hoà thân nhiệt', 'Disrupts metabolism, transport, and body temperature control', 'Nước chiếm phần lớn cơ thể, làm dung môi, vận chuyển chất và điều hoà nhiệt.', 'Water is vital for metabolism, transport, and regulating body temperature.', true),
             o('Làm xương lập tức biến thành chất lỏng', 'Causes bones to immediately turn liquid', 'Mất nước không làm tan xương mà làm rối loạn trao đổi chất và tuần hoàn.', 'Dehydration disrupts metabolism and blood circulation, not liquefying bones.'),
             o('Làm phổi ngừng lấy khí nitrogen từ không khí', 'Stops the lungs from using nitrogen gas', 'Cơ thể hô hấp lấy khí oxygen, không dùng khí nitrogen để hô hấp.', 'Lungs take in oxygen for respiration, not nitrogen.'),
-            o('Làm da người có thể tự quang hợp thay cho ăn uống', 'Makes human skin photosynthesize instead of eating', 'Cơ thể người không có diệp lục và không thể quang hợp.', 'Human skin lacks chlorophyll and cannot photosynthesize.')
+            o('Làm da người có thể tự quang hợp thay cho ăn uống', 'Makes human skin photosynthesise instead of eating', 'Cơ thể người không có diệp lục và không thể quang hợp.', 'Human skin lacks chlorophyll and cannot photosynthesise.')
           ],
           'Nước là thành phần chủ yếu của tế bào, là dung môi, giúp vận chuyển chất và điều hoà thân nhiệt.',
           'Water is the main part of cells, acting as a solvent, transport medium, and temperature regulator.')
@@ -329,7 +329,7 @@
             o('Phát triển', 'Development', 'Phát triển gồm sinh trưởng, phân hoá tế bào và hình thành cơ quan, hình thái mới.', 'Development includes growth, cell differentiation, and forming new body structures.', true),
             o('Chỉ là sinh trưởng đơn thuần', 'Growth alone', 'Sinh trưởng chỉ là tăng kích thước, khối lượng; ở đây còn thay đổi hẳn hình thái.', 'Growth is just getting bigger; here the body form transforms completely.'),
             o('Sinh sản vô tính bằng phân mảnh', 'Asexual reproduction by fragmentation', 'Ếch sinh sản hữu tính; vòng đời này mô tả sự phát triển của một cá thể.', 'Frogs reproduce sexually; this diagram shows one individual developing.'),
-            o('Quang hợp chuyển hoá năng lượng', 'Photosynthesis', 'Ếch là động vật dị dưỡng, không thực hiện quang hợp.', 'Frogs are animals and do not photosynthesize.')
+            o('Quang hợp chuyển hoá năng lượng', 'Photosynthesis', 'Ếch là động vật dị dưỡng, không thực hiện quang hợp.', 'Frogs are animals and do not photosynthesise.')
           ],
           'Phát triển bao gồm sinh trưởng, phân hoá tế bào và phát sinh hình thái cơ quan và cơ thể.',
           'Development combines growth, cell differentiation, and new body morphology.',
@@ -344,7 +344,7 @@
             o('Độ dài ngày và đêm trong năm', 'Day and night length', 'Bón phân không làm thay đổi thời gian chiếu sáng của Mặt Trời.', 'Fertilizing does not change daylight duration.')
           ],
           'Chất dinh dưỡng là nhân tố chủ yếu ảnh hưởng sinh trưởng và phát triển; bón phân hợp lí giúp tăng năng suất.',
-          'Nutrients strongly affect growth and development; balanced fertilizing raises crop yields.')
+          'Nutrients strongly affect growth and development; balanced fertilising raises crop yields.')
       ]
     },
     {
@@ -438,7 +438,7 @@
       },
       solution: {
         vi: '• a) Quang hợp: nguyên liệu là nước và CO₂ (nhờ ánh sáng, diệp lục), sản phẩm là chất hữu cơ (glucose) và O₂ (0,25 điểm).\n• Hô hấp tế bào: nguyên liệu là chất hữu cơ (glucose) và O₂, sản phẩm là CO₂, nước và năng lượng ATP (0,25 điểm).\n• b) Ban đêm không có ánh sáng nên cây ngừng quang hợp nhưng vẫn hô hấp tế bào liên tục (0,25 điểm), hút O₂ và thải CO₂ làm phòng kín dễ thiếu khí O₂, gây ngột ngạt cho người ngủ (0,25 điểm).',
-        en: '• a) Photosynthesis uses water and CO₂ (with light and chlorophyll) to produce glucose and O₂ (0.25 pts).\n• Cellular respiration uses glucose and O₂ to produce CO₂, water, and ATP energy (0.25 pts).\n• b) At night with no light, plants stop photosynthesizing yet keep respiring (0.25 pts), taking in O₂ and releasing CO₂, which can reduce oxygen in a closed room (0.25 pts).'
+        en: '• a) Photosynthesis uses water and CO₂ (with light and chlorophyll) to produce glucose and O₂ (0.25 pts).\n• Cellular respiration uses glucose and O₂ to produce CO₂, water, and ATP energy (0.25 pts).\n• b) At night with no light, plants stop photosynthesising yet keep respiring (0.25 pts), taking in O₂ and releasing CO₂, which can reduce oxygen in a closed room (0.25 pts).'
       }
     },
     {
@@ -451,7 +451,7 @@
       },
       solution: {
         vi: '• a) Đỉnh thân có mô phân sinh đỉnh giúp cây mọc vươn dài lên trên (0,25 điểm). Bấm ngọn giúp hạn chế mọc quá cao, kích thích cây phát triển nhiều chồi bên để tăng số cành, hoa và quả (0,25 điểm).\n• b) Nêu đúng hai biện pháp thực tế (mỗi biện pháp 0,25 điểm), ví dụ: thắp đèn ban đêm điều chỉnh ánh sáng giúp thanh long ra hoa trái vụ; che nylon giữ ấm cho mạ non mùa rét (nhiệt độ); tưới nước, bón phân hợp lí hoặc thụ phấn nhân tạo tăng đậu quả.',
-        en: '• a) The shoot tip holds apical meristem that lengthens the stem (0.25 pts). Pinching the tip limits excess height and stimulates side branches for more flowers and fruit (0.25 pts).\n• b) Two valid practices (0.25 pts each), e.g. night lighting for off-season dragon fruit flowering (light), plastic covers warming rice seedlings in cold weather (temperature), balanced watering/fertilizing, or hand pollination.'
+        en: '• a) The shoot tip holds apical meristem that lengthens the stem (0.25 pts). Pinching the tip limits excess height and stimulates side branches for more flowers and fruit (0.25 pts).\n• b) Two valid practices (0.25 pts each), e.g. night lighting for off-season dragon fruit flowering (light), plastic covers warming rice seedlings in cold weather (temperature), balanced watering/fertilising, or hand pollination.'
       }
     }
   ];

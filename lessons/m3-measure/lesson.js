@@ -669,7 +669,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"72\" y=\"54\" width=\"256\" height=\"32\" rx=\"5\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><text x=\"200\" y=\"77\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">9 − 1 = 8 cm</text><rect x=\"26\" y=\"94\" width=\"348\" height=\"54\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"40\" y1=\"94\" x2=\"40\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"40\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">0</text><line x1=\"72\" y1=\"94\" x2=\"72\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"72\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1</text><line x1=\"104\" y1=\"94\" x2=\"104\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"104\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2</text><line x1=\"136\" y1=\"94\" x2=\"136\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"136\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><line x1=\"168\" y1=\"94\" x2=\"168\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"168\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4</text><line x1=\"200\" y1=\"94\" x2=\"200\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"200\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5</text><line x1=\"232\" y1=\"94\" x2=\"232\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"232\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6</text><line x1=\"264\" y1=\"94\" x2=\"264\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"264\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7</text><line x1=\"296\" y1=\"94\" x2=\"296\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"296\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">8</text><line x1=\"328\" y1=\"94\" x2=\"328\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"328\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">9</text><line x1=\"360\" y1=\"94\" x2=\"360\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"360\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đặt từ vạch 1 đến 9 → dài 8 cm</text><text class=\"en\" x=\"200\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">From 1 to 9 → 8 cm long</text></g></svg>",
    "alt": {
     "vi": "Thanh gỗ đặt từ 1 cm đến 9 cm: 9 − 1 = 8 cm",
-    "en": "Wood block from 1 cm to 9 cm: 9 - 1 = 8 cm"
+    "en": "Wood block from 1 cm to 9 cm: 9 − 1 = 8 cm"
    }
   }
  },
@@ -688,16 +688,16 @@
    },
    {
     "vi": "Còn lại 1 000 − 300 = 700 g đường.",
-    "en": "Remaining sugar is 1 000 - 300 = 700 g."
+    "en": "Remaining sugar is 1 000 − 300 = 700 g."
    },
    {
     "vi": "Không trừ 1 cho 300 vì hai số khác đơn vị đo.",
-    "en": "You cannot do 1 - 300 because the units are different."
+    "en": "You cannot do 1 − 300 because the units are different."
    }
   ],
   "model": {
    "vi": "Con đổi 1 kg = 1 000 g. Sau đó tính 1 000 − 300 = 700 g. Không trừ 1 cho 300 vì khác đơn vị.",
-   "en": "First change 1 kg to 1 000 g, then do 1 000 - 300 = 700 g. We cannot subtract 300 from 1 because kg and g are different units."
+   "en": "First change 1 kg to 1 000 g, then do 1 000 − 300 = 700 g. We cannot subtract 300 from 1 because kg and g are different units."
   },
   "explain": {
    "vi": "Chỉ cộng hoặc trừ các số đo khi chúng đã được đổi về cùng một đơn vị đo.",

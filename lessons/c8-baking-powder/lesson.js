@@ -401,8 +401,8 @@
       q('lỗ khí', 'crumb pores')
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'Dược Sĩ Nguyễn Thị Thùy Trang', verified: '2026-12-29', title: q('Phân biệt baking soda và bột nở', 'Baking soda and baking powder compared (Vietnamese)'), url: 'https://www.youtube.com/watch?v=a60AVhS5VVE' },
-      { kind: 'video', lang: 'en', source: 'Curious Kids Every Day', verified: '2026-12-29', title: q('Vì sao bánh phồng trong lò? (tiếng Anh)', 'Why do cakes rise in the oven?'), url: 'https://www.youtube.com/watch?v=gQvCjbprlTM' }
+      { kind: 'video', lang: 'vi', source: 'Học Làm Bánh Út Thiện', verified: '2026-12-30', title: q('Phân biệt muối nở và bột nở khi làm bánh', 'Baking soda and baking powder compared (Vietnamese)'), url: 'https://www.youtube.com/watch?v=hwtp4BNyruo' },
+      { kind: 'video', lang: 'en', source: 'SciShow', verified: '2026-12-30', title: q('Vì sao bột nở và muối nở không giống nhau? (tiếng Anh)', 'Why Baking Powder and Baking Soda are NOT the Same'), url: 'https://www.youtube.com/watch?v=GXRouroc_ZY' }
     ],
     steps: {
       hook: {

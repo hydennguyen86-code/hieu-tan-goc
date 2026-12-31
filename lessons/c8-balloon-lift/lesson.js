@@ -532,8 +532,8 @@
               { text: q('Trừ khối lượng vỏ bóng và dây buộc', 'Subtract the mass of the shell and string') },
               { text: q('So với khối lượng món quà rồi kết luận', 'Compare with the gift’s mass and decide') }
             ],
-            wrongFeedback: q('Con xem đã biết khối lượng phần khí nâng được chưa trước khi trừ vỏ bóng và so với món quà?', 'Do you know how much the gas lifts before subtracting the shell and comparing with the gift?'),
-            hint: q('Chưa biết trong bóng có bao nhiêu mol khí thì đã tính được sức nâng của phần khí chưa?', 'Without knowing how many moles of gas are inside, can you find the gas lift yet?'),
+            wrongFeedback: q('Ở mỗi bước, con hỏi: muốn tính số này thì cần biết sẵn số nào?', 'At each step, ask: which number must I already know to work this one out?'),
+            hint: q('Đề cho con biết sẵn điều gì về quả bóng?', 'What are you already told about the balloon?'),
             explain: q('Đổi thể tích ra số mol trước, rồi tính sức nâng phần khí và trừ vỏ, dây. Cuối cùng mới so phần còn lại với khối lượng món quà.',
               'Turn volume into moles first, compute the gas lift, and subtract the shell and string. Only then compare what remains with the gift’s mass.')
           },

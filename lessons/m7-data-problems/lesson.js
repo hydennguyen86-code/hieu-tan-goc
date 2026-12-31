@@ -487,7 +487,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M68,70 L68,26 A44,44 0 0 1 96.3,103.7 Z\" fill=\"#3b82f6\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M68,70 L96.3,103.7 A44,44 0 0 1 24.7,77.6 Z\" fill=\"#475569\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M68,70 L24.7,77.6 A44,44 0 0 1 68,26 Z\" fill=\"#fb923c\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"152\" y=\"78\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">108%</text></svg>",
       "alt": {
        "vi": "Hình tròn biểu đồ quạt ghi tổng 108 phần trăm.",
-       "en": "Pie chart circle labeled with a total of 108 percent."
+       "en": "Pie chart circle labelled with a total of 108 percent."
       },
       "bucket": "b1",
       "feedback": {

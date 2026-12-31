@@ -290,7 +290,7 @@
         o('100 N', '100 N', 'Số này ứng với 4 ô. Con đếm khoảng ô từ gốc tới đầu nhọn, không đếm vạch.', 'This matches 4 squares. Count the spaces from the tail to the tip, not the lines.') // lỗi: đếm vạch, 4 × 25
       ], 'Độ lớn = số ô × số niutơn của mỗi ô: 3 × 25 = 75 (N). Lực này có phương nằm ngang, chiều từ phải sang trái.', 'Size = number of squares × newtons per square: 3 × 25 = 75 (N). This force is horizontal and points from right to left.', figSled),
       q('q19', 'find-error', 'p6-spring', 3, 'Kiều vẽ hai lực tác dụng lên cái hộp: 40 N sang trái và 60 N sang phải. Kiều cần sửa gì cho đúng tỉ xích trong hình?', 'Kieu draws two forces on a box: 40 N to the left and 60 N to the right. What must Kieu correct to match the scale shown?', [
-        o('Vẽ mũi tên 60 N ngắn đi 1 ô', 'Make the 60 N arrow 1 square shorter', '60 : 20 = 3 (ô), mà hình đang vẽ 4 ô.', '60 : 20 = 3 squares, but the drawing has 4.'),
+        o('Vẽ mũi tên 60 N ngắn đi 1 ô', 'Make the 60 N arrow 1 square shorter', '60 : 20 = 3 (ô), mà hình đang vẽ 4 ô.', '60 ÷ 20 = 3 squares, but the drawing has 4.'),
         o('Vẽ mũi tên 60 N dài thêm 1 ô', 'Make the 60 N arrow 1 square longer', 'Con tính 60 N cần mấy ô, rồi so với số ô đang có.', 'Work out how many squares 60 N needs, then compare with the drawing.'), // lỗi: sửa ngược
         o('Vẽ mũi tên 40 N dài thêm 1 ô', 'Make the 40 N arrow 1 square longer', '40 N cần mấy ô? Con đếm lại mũi tên bên trái.', 'How many squares does 40 N need? Count the left arrow again.'), // lỗi: sửa mũi tên đúng
         o('Vẽ hai mũi tên dài bằng nhau', 'Make both arrows the same length', 'Hai lực có độ lớn khác nhau thì hai mũi tên có dài bằng nhau được không?', 'If the forces have different sizes, can the arrows be equally long?') // lỗi: độ dài không theo độ lớn
@@ -312,7 +312,7 @@
         o('120 g', '120 g', 'Số này coi mỗi 1 cm ứng với một viên bi. Năm viên làm dãn mấy xăng-ti-mét?', 'This treats 1 cm as one marble. How many centimetres do five marbles make?'), // lỗi: 6 × 20
         o('6 g', '6 g', 'Đây là số xăng-ti-mét. Con tìm xem 1 cm ứng với bao nhiêu gam.', 'This is the number of centimetres. Find how many grams 1 cm stands for.'), // lỗi: đọc cm thành g
         o('96 g', '96 g', 'Số này lấy 100 trừ 4. Lò xo dãn bớt 4 cm thì khối lượng bớt 4 g hay nhiều hơn?', 'This takes 4 from 100. If it stretches 4 cm less, is the mass 4 g less or more than that?') // lỗi: 100 − (10 − 6)
-      ], 'Khối lượng bi là 5 × 20 = 100 (g). Mỗi 1 cm ứng với 100 : 10 = 10 (g), nên chùm chìa khoá là 6 × 10 = 60 (g).', 'The marbles have a mass of 5 × 20 = 100 (g). Each 1 cm stands for 100 : 10 = 10 (g), so the keys are 6 × 10 = 60 (g).')
+      ], 'Khối lượng bi là 5 × 20 = 100 (g). Mỗi 1 cm ứng với 100 : 10 = 10 (g), nên chùm chìa khoá là 6 × 10 = 60 (g).', 'The marbles have a mass of 5 × 20 = 100 (g). Each 1 cm stands for 100 ÷ 10 = 10 (g), so the keys are 6 × 10 = 60 (g).')
     ] }
   ];
 

@@ -248,7 +248,7 @@
           { svg: figHook.svg, alt: figHook.alt, text: b('Kể ngay; không bao giờ là lỗi con.', 'Tell right away; it is never your fault.') }
         ],
         links: [
-          { lesson: 's3-harmful', note: b('Bài Phòng tránh chất có hại: luyện nói "Không" rõ ràng để tự bảo vệ. Bài này dùng kỹ năng đó để bảo vệ cơ thể và an toàn trên mạng.', 'Harmful substances: practice saying a firm "No". This lesson extends that skill to body and online safety.') },
+          { lesson: 's3-harmful', note: b('Bài Phòng tránh chất có hại: luyện nói "Không" rõ ràng để tự bảo vệ. Bài này dùng kỹ năng đó để bảo vệ cơ thể và an toàn trên mạng.', 'Harmful substances: practise saying a firm "No". This lesson extends that skill to body and online safety.') },
           { lesson: 's3-community-action', note: b('Bài Hành động vì cộng đồng: biết tìm sự giúp đỡ từ người lớn có trách nhiệm. Bài này giúp con lập bàn tay tin cậy và nhớ số hỗ trợ.', 'Community action: know where to get safe help. Here you build your trusted-adult hand and support hotline.') }
         ]
       },

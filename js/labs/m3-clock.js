@@ -259,7 +259,7 @@
         ],
         correct: 0,
         proof: B('6 giờ 50 + 10 phút = 7 giờ; còn 25 − 10 = 15 phút nữa nên xe tới trạm lúc 7 giờ 15.',
-          '6:50 + 10 min = 7:00; 25 - 10 = 15 min left, so the bus arrives at 7:15.')
+          '6:50 + 10 min = 7:00; 25 − 10 = 15 min left, so the bus arrives at 7:15.')
       },
       {
         id: 'xp-ck-face',
