@@ -1381,6 +1381,8 @@
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
+    S('c8-tm-why', 'c8-turmeric-stain', 'vì sao vết nghệ vàng gặp nước xà phòng thì đỏ, gặp giấm lại vàng, và chất chỉ thị này không cho biết điều gì', 'why a yellow turmeric stain turns red in soapy water and yellow again in vinegar, and what this indicator cannot tell', 'c8tm-c1 c8tm-p1 c8tm-p2 c8tm-p3 c8tm-a1'),
+    S('c8-tm-act', 'c8-turmeric-stain', 'tính cách pha dung dịch thử, đọc bảng bốn loại giấy thử và chọn đúng loại, đúng cách giặt an toàn', 'working out how to mix a test solution, reading a table of four test papers and choosing the right one and the safe way to clean', 'c8tm-c2 c8tm-p4 c8tm-p5 c8tm-p6 c8tm-a2 c8tm-a3'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
