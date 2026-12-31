@@ -58432,5 +58432,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H94M10 50V5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50Q50 -30 90 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 10H65M14 40.8L34 12.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"29.6\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3109",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-linear-inequality",
+  "title": {
+    "vi": "Hai thiết bị dùng chung pin được bao lâu?",
+    "en": "How long can two devices share one battery?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-linear-inequality",
+        "tone": "gold",
+        "label": {
+          "vi": "Pin cung cấp 40 Wh",
+          "en": "Battery supplies 40 Wh"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Đèn 5 W và quạt 10 W",
+          "en": "A 5 W lamp and a 10 W fan"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "5x + 10y ≤ 40",
+          "en": "5x + 10y ≤ 40"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gọi x là số giờ dùng đèn trên trục ngang, y là số giờ dùng quạt trên trục đứng. Mỗi đơn vị dài bằng một giờ trên cả hai trục.",
+        "en": "Let x be lamp hours horizontally and y fan hours vertically. Both axes use the same scale in hours."
+      }
+    ],
+    [
+      {
+        "vi": "Miền xanh gồm các cặp thời gian không âm dùng tối đa 40 Wh. Điểm cam (4, 2) dùng hết pin, điểm xanh (2, 1) dùng một nửa.",
+        "en": "The shaded region contains nonnegative pairs using at most 40 Wh. Orange (4, 2) uses all of it and green (2, 1) uses half."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình bỏ qua hao phí và coi công suất mỗi thiết bị không đổi.",
+    "en": "Ignore losses and assume constant power for each device."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cả đèn và quạt cùng chạy 3 giờ thì có đủ năng lượng không?",
+      "en": "Can both devices run for three hours each?"
+    },
+    "choices": [
+      {
+        "vi": "Không, thiếu 5 Wh",
+        "en": "No, short by 5 Wh"
+      },
+      {
+        "vi": "Có, còn 5 Wh",
+        "en": "Yes, 5 Wh left"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai thiết bị cùng dùng 15 W. Trong 3 giờ cần 45 Wh, vượt mức 40 Wh.",
+      "en": "Together they draw 15 W. Three hours require 45 Wh, exceeding 40 Wh."
+    }
+  },
+  "apply": {
+    "vi": "Tìm giao điểm của đường x = y với cạnh nghiêng rồi đổi thời gian ra phút.",
+    "en": "Find where x = y meets the sloping edge and convert that time to minutes."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50V10L90 50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3110",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-equilibrium",
+  "title": {
+    "vi": "Hai chiều phản ứng cân bằng có nghĩa là mọi hạt đều đứng yên?",
+    "en": "Does equilibrium mean all particles stop moving?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-equilibrium",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản ứng thuận nghịch trong hệ kín",
+          "en": "Reversible reaction in a closed system"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-rate",
+        "tone": "blue",
+        "label": {
+          "vi": "So tốc độ thuận và nghịch",
+          "en": "Compare forward and reverse rates"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Hai tốc độ bằng nhau và khác 0",
+          "en": "Equal nonzero rates"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang chỉ thời gian, trục đứng chỉ tốc độ phản ứng. Ở mô hình này chiều thuận ban đầu nhanh hơn chiều nghịch.",
+        "en": "Time runs horizontally and rate vertically. In this model the forward reaction starts faster than the reverse."
+      }
+    ],
+    [
+      {
+        "vi": "Khi hai đường trùng nhau, mỗi chiều vẫn chuyển hóa chất. Lượng tạo thành được bù bằng lượng tiêu thụ.",
+        "en": "Where the traces coincide, both reactions continue. Production balances consumption."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ở cân bằng động, nồng độ ổn định theo thời gian nhưng không nhất thiết bằng nhau.",
+    "en": "At dynamic equilibrium concentrations remain steady but need not be equal."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong mô hình A ⇌ B, mỗi giây trung bình 6 hạt A thành B và 6 hạt B thành A. Sau 10 giây số hạt B thay đổi trung bình bao nhiêu?",
+      "en": "In A ⇌ B an average of 6 particles convert each way per second. What is the mean net change in B after 10 seconds?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng 60 hạt",
+        "en": "Up by 60 particles"
+      },
+      {
+        "vi": "0 hạt",
+        "en": "0 particles"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chiều thuận tạo 60 hạt B và chiều nghịch tiêu thụ 60 hạt B. Hiệu bằng 0.",
+      "en": "The forward direction produces 60 B particles and the reverse consumes 60. The difference is zero."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai mũi tên bằng nhau nối hai nhóm lần lượt có 20 và 30 hạt để minh họa cân bằng động.",
+    "en": "Draw equal arrows between groups of 20 and 30 particles to illustrate dynamic equilibrium."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H92M8 6V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 10Q25 28 60 28H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 46Q25 28 60 28H92\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3111",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-cottoncandy",
+  "title": {
+    "vi": "Ép xẹp kẹo bông, lượng đường có tăng không?",
+    "en": "Does compressing cotton candy add sugar?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-cottoncandy",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng 16 phần đường trong hai hình",
+          "en": "Same 16 sugar portions in both pictures"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Thể tích cả khối giảm một nửa",
+          "en": "Bulk volume halves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng riêng biểu kiến tăng gấp đôi",
+          "en": "Bulk density doubles"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai khối có cùng chiều sâu. Mỗi chấm cam biểu diễn một phần đường bằng nhau. Khi ép, khoảng trống giữa các sợi giảm.",
+        "en": "Both blocks have equal depth. Each dot represents an equal sugar portion. Compression reduces air gaps between strands."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu 20 g chiếm 400 cm³ có khối lượng riêng biểu kiến 0,05 g trên mỗi cm³. Khi còn 200 cm³, giá trị tăng lên 0,10 g trên mỗi cm³.",
+        "en": "A 20 g sample occupying 400 cm³ has a bulk density of 0.05 g per cm³. At 200 cm³ it becomes 0.10 g per cm³."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tính cả khoảng trống trong thể tích khối kẹo và bỏ qua khối lượng không khí.",
+    "en": "Include the air gaps in bulk volume and neglect the mass of air."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu ép tiếp còn 100 cm³ mà không mất đường, khối lượng mẫu là bao nhiêu?",
+      "en": "If compressed to 100 cm³ without losing sugar, what is the sample mass?"
+    },
+    "choices": [
+      {
+        "vi": "40 g",
+        "en": "40 g"
+      },
+      {
+        "vi": "20 g",
+        "en": "20 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thể tích thay đổi còn lượng đường giữ nguyên. Mật độ tăng không làm xuất hiện thêm đường.",
+      "en": "Volume changes while sugar mass stays fixed. Higher density creates no extra sugar."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại 16 chấm trong khung có chiều cao bằng một phần tư khung đầu.",
+    "en": "Redraw the 16 dots in a frame a quarter as tall as the original."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 6H45V46H5ZM58 26H98V46H58Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"11\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"11\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"11\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"11\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"21\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"33.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"21\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"33.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"21\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"33.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"21\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"33.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"31\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"38.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"31\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"38.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"31\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"38.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"31\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"38.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"41\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"43.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"41\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"43.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"41\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"43.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"41\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"43.5\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
