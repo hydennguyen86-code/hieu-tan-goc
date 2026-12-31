@@ -75064,5 +75064,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"22\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"30\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"38\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"46\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"54\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"62\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"70\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"78\" cy=\"15\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"86\" cy=\"15\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"14\" cy=\"44\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"22\" cy=\"44\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"30\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"38\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"46\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"54\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"62\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"70\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"78\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"86\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/></svg>"
   }
+},
+{
+  "id": "s3298",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-coriolis",
+  "title": {
+    "vi": "Gió đi về bắc lệch về phía nào?",
+    "en": "Which way does northbound air deflect?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-coriolis",
+        "tone": "gold",
+        "label": {
+          "vi": "Lệch do Trái Đất quay",
+          "en": "Deflection on a rotating Earth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vectors",
+        "tone": "blue",
+        "label": {
+          "vi": "Đặt mình theo chiều chuyển động",
+          "en": "Face the direction of motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "green",
+        "label": {
+          "vi": "So hai đường đối xứng",
+          "en": "Compare mirror paths"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai bản đồ cục bộ được chồng lên nhau, bắc ở trên và đông bên phải. Cả hai khối khí ban đầu đi về bắc, ở hai bán cầu khác nhau.",
+        "en": "Two local maps are overlaid with north up and east right. Both air parcels initially head north in opposite hemispheres."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình chỉ minh họa hướng lệch Coriolis, đường xanh ở bán cầu Bắc lệch phải và đường cam ở bán cầu Nam lệch trái.",
+        "en": "Isolating the direction of Coriolis deflection, teal bends right in the Northern Hemisphere and orange bends left in the Southern Hemisphere."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai đường được vẽ đối xứng để so hướng, không dự báo quãng đường thật.",
+    "en": "The mirror paths compare directions and do not predict actual distances."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu gió ban đầu đi về nam ở bán cầu Bắc, bên phải hướng đi là phía nào?",
+      "en": "For air initially heading south in the Northern Hemisphere, which way is right of travel?"
+    },
+    "choices": [
+      {
+        "vi": "Đông",
+        "en": "East"
+      },
+      {
+        "vi": "Tây",
+        "en": "West"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khi quay mặt về nam, tay phải chỉ về tây.",
+      "en": "Facing south, your right hand points west."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai mũi tên cùng xuất phát về phía đông. Ghi hướng lệch ban đầu ở mỗi bán cầu.",
+    "en": "Draw two arrows initially pointing east. Label the initial deflection in each hemisphere."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V55M8 30H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 47Q50 23 78 10L69 9M78 10L74 19\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 47Q50 23 22 10L31 9M22 10L26 19\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3299",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-carsick",
+  "title": {
+    "vi": "Trang sách đứng yên hay đang đi cùng xe?",
+    "en": "Is a book still or moving with the bus?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-carsick",
+        "tone": "gold",
+        "label": {
+          "vi": "Mắt nhìn vật trong xe",
+          "en": "Eyes track an object inside"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "blue",
+        "label": {
+          "vi": "Chọn vật làm mốc",
+          "en": "Choose a reference object"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Trừ hai độ dịch chuyển",
+          "en": "Subtract displacements"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi xe tăng tốc, tai trong cảm nhận gia tốc dù trang sách vẫn đứng yên so với mắt. Hai nguồn tín hiệu có thể không khớp.",
+        "en": "As a bus accelerates, the inner ear senses acceleration while a page stays still relative to the eyes. These cues may disagree."
+      }
+    ],
+    [
+      {
+        "vi": "So với đường, đầu người đọc màu xanh và sách màu cam cùng dịch sang phải 8 m. Chấm dưới là cột mốc đứng yên.",
+        "en": "Relative to the road, the reader’s head in teal and book in orange both move 8 m right. The bottom dot is a fixed roadside marker."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sơ đồ chỉ so vị trí đầu và cuối, không biểu diễn tốc độ tức thời.",
+    "en": "The diagram compares endpoints, not instantaneous speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Lấy chiều phải là dương, cột mốc dịch chuyển bao nhiêu so với người đọc?",
+      "en": "With right positive, how far does the marker shift relative to the reader?"
+    },
+    "choices": [
+      {
+        "vi": "−8 m",
+        "en": "−8 m"
+      },
+      {
+        "vi": "0 m",
+        "en": "0 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mốc không dịch chuyển so với đường, còn người đọc đi 8 m. Hiệu là 0 − 8.",
+      "en": "The marker moves zero relative to the road and the reader moves eight metres. Subtract 0 − 8."
+    }
+  },
+  "apply": {
+    "vi": "Nếu sách dịch 8,2 m so với đường còn đầu người đọc dịch 8 m, tính độ dịch chuyển của sách so với đầu.",
+    "en": "If the book moves 8.2 m and the head 8 m relative to the road, find the book’s displacement relative to the head."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 14H88L81 8M8 30H88L81 24M8 48H88\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"8\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"8\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3300",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-ferrofluid",
+  "title": {
+    "vi": "Đo bước gai trên ảnh chất lỏng từ",
+    "en": "Measuring spike spacing in a ferrofluid photo"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-ferrofluid",
+        "tone": "gold",
+        "label": {
+          "vi": "Hạt từ trong chất lỏng",
+          "en": "Magnetic particles in liquid"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-magnetic-field",
+        "tone": "blue",
+        "label": {
+          "vi": "Bề mặt nhô lên trong từ trường",
+          "en": "Peaks in a magnetic field"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Dùng vạch chuẩn trên ảnh",
+          "en": "Use an image scale bar"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong từ trường đủ mạnh, bề mặt chất lỏng từ có thể tạo các gai. Mỗi gai chứa nhiều hạt nhỏ, không phải một hạt riêng.",
+        "en": "A strong enough magnetic field can produce surface peaks. Each contains many tiny particles rather than a single grain."
+      }
+    ],
+    [
+      {
+        "vi": "Ảnh mô hình có năm đỉnh cách đều. Vạch cam ứng với 6 mm và dài bằng khoảng cách từ đỉnh thứ nhất tới đỉnh thứ ba.",
+        "en": "Five model peaks are evenly spaced. Orange represents 6 mm and spans the first to third peak positions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đo khoảng ngang giữa đỉnh, không đo dọc sườn gai.",
+    "en": "Measure horizontally between peaks rather than along their sides."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng cách từ đỉnh đầu đến đỉnh cuối là bao nhiêu?",
+      "en": "How far is the last peak from the first?"
+    },
+    "choices": [
+      {
+        "vi": "12 mm",
+        "en": "12 mm"
+      },
+      {
+        "vi": "15 mm",
+        "en": "15 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai khoảng bằng 6 mm nên một khoảng dài 3 mm. Năm đỉnh tạo bốn khoảng.",
+      "en": "Two gaps span 6 mm so each is 3 mm. Five peaks make four gaps."
+    }
+  },
+  "apply": {
+    "vi": "Nếu có bảy đỉnh cùng khoảng cách, hãy tính chiều dài từ đỉnh đầu tới đỉnh cuối và biểu diễn bằng số vạch chuẩn.",
+    "en": "For seven equally spaced peaks at the same pitch, find the span and express it in scale bars."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 45L14 15L23 45L32 15L41 45L50 15L59 45L68 15L77 45L86 15L94 45Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 53H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
