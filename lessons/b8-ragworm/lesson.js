@@ -584,7 +584,7 @@
               { text: q('Ngoài chỗ nước mặn hơn, chúng phóng trứng và tinh trùng gặp nhau trong nước rồi chết', 'In saltier water, they release eggs and sperm to fertilize in water, then die') }
             ],
             wrongFeedback: q('Với mỗi chặng, con tự hỏi chặng nào phải diễn ra ngay trước đó thì chặng này mới tới được?', 'For each stage, ask which event must finish right before this one can happen.'),
-            hint: q('Bài bắt đầu từ ấu trùng vào ruộng, lớn trong bùn gần một năm, rồi mới tới mùa tách thân nổi lên ra sông.', 'Start with larvae entering the field and growing in mud nearly a year before segments detach and head riverward.'),
+            hint: q('Ở mỗi chặng, con rươi đang ở đâu: ngoài sông, trong ruộng hay trong hang bùn?', 'At each stage, where is the ragworm: in the river, in the field or in its mud burrow?'),
             explain: q('Vòng đời diễn ra lần lượt: ấu trùng theo triều vào bùn lớn gần một năm, tới mùa sinh sản phần thân trước tách nổi lên, theo nước rút ra chỗ mặn hơn phóng trứng và tinh trùng thụ tinh ngoài rồi chết.',
               'The cycle runs in order: larvae ride tides into mud and grow nearly a year, mature front segments detach and rise, ride the ebb to saltier water, and release eggs and sperm to fertilize before dying.')
           },

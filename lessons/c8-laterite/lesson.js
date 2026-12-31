@@ -612,7 +612,7 @@
               { text: q('Đặt viên đã cứng lên tường, trét mạch đất trộn trấu', 'Lay hardened blocks on the wall with clay-and-husk mortar') }
             ],
             wrongFeedback: q('Con kiểm từng cặp bước: việc đứng trước đã tạo điều kiện cho việc ngay sau chưa?', 'Check each pair of stages: does the earlier step make the next step possible?'),
-            hint: q('Chưa gạt lớp đất mặt thì có đánh rãnh được không, và khi viên đá còn mềm đã đặt lên tường được chưa?', 'Can you cut grooves before clearing topsoil, or lay blocks on a wall before they harden?'),
+            hint: q('Ở mỗi việc, viên đá đang nằm ở đâu, còn mềm hay đã cứng?', 'At each step, where is the stone, and is it still soft or already hard?'),
             explain: q('Phải gạt lớp đất mặt cho lộ vỉa rồi mới đánh rãnh quanh viên còn mềm và bẩy rời ra. Sau đó đem xếp ra bãi hở cho cứng dần, cuối cùng mới đặt lên tường và trét mạch đất trộn trấu.',
               'First strip topsoil to expose the layer, cut grooves while soft, and pry blocks loose. Then cure them in an open yard before laying hardened blocks with clay-and-husk mortar.')
           },

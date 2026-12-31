@@ -744,8 +744,8 @@
               { text: q('Không khí mát tràn vào qua cửa bếp', 'Cool outside air pushes in through the stove opening') },
               { text: q('Khói thoát đều ra đầu ống trên mái', 'Smoke rises steadily out the top of the roof chimney') }
             ],
-            wrongFeedback: q('Con lần theo nguyên nhân và kết quả: lửa làm đổi điều gì trước, điều đó đổi áp suất ở chân ống ra sao rồi mới đẩy được dòng khí?', 'Trace cause and effect: what does the fire change first, how does that alter base pressure, and what finally pushes smoke up?'),
-            hint: q('Chưa có độ chênh áp suất ở chân ống thì không khí mát ngoài trời có tràn vào cửa bếp chưa?', 'Before a pressure difference forms at the base, can cool outside air push into the stove?'),
+            wrongFeedback: q('Con tìm việc không cần việc nào khác gây ra, rồi lần tiếp từ đó.', 'Find the event that no other event on the list causes, then continue from there.'),
+            hint: q('Với mỗi việc, con hỏi: điều gì vừa đổi để việc này xảy ra?', 'For each event, ask: what has just changed to make it happen?'),
             explain: q('Lửa làm khí trong ống nóng nở ra, nhẹ hơn nên áp suất ở chân ống nhỏ hơn bên ngoài. Không khí mát ngoài trời tràn vào cửa bếp và đẩy khói thoát đều lên mái.',
               'The fire heats and expands gas inside so base pressure drops below outside air. Cool outside air pushes in through the stove opening and drives smoke steadily up out the roof top.')
           },

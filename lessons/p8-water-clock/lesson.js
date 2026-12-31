@@ -605,8 +605,8 @@
               { text: q('Lòng chén ngập đầy nước, trọng lượng vượt lực đẩy làm chén chìm hẳn xuống đáy', 'The bowl fills with water, weight beats buoyant force, and it sinks to the bottom') },
               { text: q('Lính canh nghe tiếng chìm, gõ kẻng báo giờ và vớt chén đổ cạn nước', 'The guard notes the sunken bowl, strikes the gong and lifts the bowl to empty it') }
             ],
-            wrongFeedback: q('Con theo dõi chiếc chén từ lúc còn rỗng trên mặt nước cho tới khi ngập đầy, chìm xuống đáy và báo giờ.', 'Follow the bowl from floating empty on the surface until it fills, sinks to the bottom and marks the hour.'),
-            hint: q('Chén chưa chìm xuống đáy thì lính canh đã gõ kẻng và vớt chén lên chưa?', 'Would the guard strike the gong and lift the bowl before it has sunk to the bottom?'),
+            wrongFeedback: q('Con so lượng nước trong chén ở từng bước, xem thứ tự của con có hợp lí không.', 'Compare the water in the bowl at each step and check whether your order makes sense.'),
+            hint: q('Ở mỗi bước, trong chén đang có bao nhiêu nước?', 'At each step, how much water is in the bowl?'),
             explain: q('Chén rỗng nổi nhờ lực đẩy Archimedes. Nước chui qua lỗ làm chén nặng và chìm thấp dần tới khi đầy và chìm hẳn xuống đáy, lúc đó lính gõ kẻng báo giờ rồi vớt chén thả lại.',
               'The empty bowl floats by buoyant force. Water seeps in, making it heavier and deeper until it fills and sinks to the bottom; the guard then strikes the gong and resets it.')
           },

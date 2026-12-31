@@ -24,6 +24,9 @@
  * - Ngôi sao / VnExpress (29/09/2021),
  *   https://ngoisao.vnexpress.net/co-gai-sai-gon-danh-nua-thang-lam-mach-nha-4363927.html [trích]:
  *   ủ 13–15 tiếng, nhiệt độ ủ khoảng 60 °C; mầm khô xay nhỏ.
+ * - IRRI, The Morphology and Varietal Characteristics of the Rice Plant (1965),
+ *   http://books.irri.org/9711040085_content.pdf [trích]: tinh bột gạo nếp gần như toàn amylopectin,
+ *   gặp iodine loãng hoá nâu đỏ; gạo tẻ có amylose nên hoá xanh đậm.
  * - Sở Giáo dục Hồng Kông, bài thực hành 12,
  *   https://cd1.edb.hkedcity.net/cd/science/biology/resources/l&t2/practical/Practical-12.pdf [trích]:
  *   hạt đang nảy mầm có nhiều amylase; amylase cắt tinh bột, sản phẩm chủ yếu là maltose; tinh bột
@@ -320,16 +323,16 @@
     rect(74, 10, 166, 56, '#e0f2fe', SURF, 2, 8) + lab(157, 33, 'Màu iodine', 'Iodine', BLUE) +
     rect(246, 10, 144, 56, '#e0f2fe', SURF, 2, 8) + lab(318, 33, 'Vị nếm', 'Taste', BLUE) +
     rect(10, 72, 58, 56, '#ffffff', SLATE, 2, 8, ' class="sample-row"') + same(39, 108, '1', INK, 22) +
-    rect(74, 72, 166, 56, '#dbeafe', SLATE, 2, 8) + lab(157, 95, 'Xanh đen', 'Blue-black', INDIGO) +
+    rect(74, 72, 166, 56, '#fecaca', SLATE, 2, 8) + lab(157, 95, 'Nâu đỏ', 'Reddish', '#7f1d1d') +
     rect(246, 72, 144, 56, '#ffffff', SLATE, 2, 8) + lab(318, 95, 'Hơi ngọt', 'Mild sweet', INK) +
     rect(10, 134, 58, 56, '#ffffff', SLATE, 2, 8, ' class="sample-row"') + same(39, 170, '2', INK, 22) +
-    rect(74, 134, 166, 56, '#dbeafe', SLATE, 2, 8) + lab(157, 157, 'Xanh đen', 'Blue-black', INDIGO) +
+    rect(74, 134, 166, 56, '#fecaca', SLATE, 2, 8) + lab(157, 157, 'Nâu đỏ', 'Reddish', '#7f1d1d') +
     rect(246, 134, 144, 56, '#ffffff', SLATE, 2, 8) + lab(318, 157, 'Nhạt', 'Plain', INK) +
     rect(10, 196, 58, 56, '#ffffff', SLATE, 2, 8, ' class="sample-row"') + same(39, 232, '3', INK, 22) +
-    rect(74, 196, 166, 56, '#fef9c3', SLATE, 2, 8) + lab(157, 219, 'Không xanh', 'Not blue', AMBER) +
+    rect(74, 196, 166, 56, '#fef9c3', SLATE, 2, 8) + lab(157, 219, 'Vàng nhạt', 'Pale yellow', AMBER) +
     rect(246, 196, 144, 56, '#ffffff', SLATE, 2, 8) + lab(318, 219, 'Ngọt rõ', 'Sweet', INK) +
     rect(10, 258, 58, 56, '#ffffff', SLATE, 2, 8, ' class="sample-row"') + same(39, 294, '4', INK, 22) +
-    rect(74, 258, 166, 56, '#fef9c3', SLATE, 2, 8) + lab(157, 281, 'Không xanh', 'Not blue', AMBER) +
+    rect(74, 258, 166, 56, '#fef9c3', SLATE, 2, 8) + lab(157, 281, 'Vàng nhạt', 'Pale yellow', AMBER) +
     rect(246, 258, 144, 56, '#ffffff', SLATE, 2, 8) + lab(318, 281, 'Nhạt', 'Plain', INK) +
     lab(200, 344, 'ép mẫu nào ngay?', 'press which sample?', RED),
     384
@@ -615,21 +618,21 @@
               'Rice grains must sprout before drying and crushing. Next, mix crushed sprouts with sticky rice and water to rest warm, press out the sweet liquid, and simmer gently until thick.')
           },
           mc('c8mc-p6', 'real-world',
-            q('Bảng người lớn thử bốn mẫu nồi ủ (giả sử): màu khi nhỏ iodine (xanh đen là còn tinh bột) và vị nếm ở phần chưa nhỏ iodine. Nên đem mẫu nào ép lấy nước ngay?',
-              'The table shows adult checks on four made-up samples from resting pots: colour with iodine (blue-black means starch remains) and taste of the iodine-free part. Which sample is ready to press for liquid now?'),
+            q('Bảng người lớn thử bốn mẫu nồi ủ (giả sử): màu khi nhỏ iodine (nâu đỏ là còn tinh bột nếp) và vị nếm ở phần chưa nhỏ iodine. Nên đem mẫu nào ép lấy nước ngay?',
+              'The table shows adult checks on four made-up samples from resting pots: colour with iodine (reddish-brown means starch remains) and taste of the iodine-free part. Which sample is ready to press for liquid now?'),
             [
-              [q('Mẫu 1 vì đã hơi ngọt dù màu iodine vẫn xanh đen', 'Sample 1 because it tastes mildly sweet despite blue-black iodine'),
-                q('Màu xanh đen cho biết vẫn còn nhiều tinh bột chưa bị cắt thành đường. Đem ép lúc này sẽ uổng phần tinh bột đó.', 'Blue-black shows plenty of starch is still uncut. Pressing now would waste that remaining starch.')],
-              [q('Mẫu 2 vì màu iodine xanh đen rõ và nước còn nhạt', 'Sample 2 because iodine turns deep blue-black and liquid is plain'),
-                q('Vừa còn xanh đen vừa còn nhạt nghĩa là tinh bột hầu như chưa chuyển thành đường ngọt.', 'Being both blue-black and plain means the starch has barely turned into sweet sugar yet.')],
-              [q('Mẫu 3 vì không còn xanh đen và nước đã ngọt rõ', 'Sample 3 because it is no longer blue-black and tastes sweet'),
-                q('Hết màu xanh đen kèm vị ngọt rõ chứng tỏ tinh bột đã chuyển thành đường maltose, đem ép được.', 'No blue-black colour plus a clear sweet taste shows starch turned into maltose and is ready to press.'), true],
-              [q('Mẫu 4 vì nhỏ iodine không thấy màu xanh đen', 'Sample 4 because iodine no longer turns blue-black at all'),
-                q('Mẫu 4 không còn xanh đen nhưng lại nhạt, chứng tỏ trong đó không có đường mà chỉ như nước lã.', 'Sample 4 is not blue-black yet tastes plain, meaning it holds no sugar—more like plain water.')]
+              [q('Mẫu 1 vì đã hơi ngọt dù màu iodine vẫn nâu đỏ', 'Sample 1 because it tastes mildly sweet despite reddish-brown iodine'),
+                q('Màu nâu đỏ cho biết vẫn còn nhiều tinh bột chưa bị cắt thành đường. Đem ép lúc này sẽ uổng phần tinh bột đó.', 'Reddish-brown shows plenty of starch is still uncut. Pressing now would waste that remaining starch.')],
+              [q('Mẫu 2 vì màu iodine nâu đỏ rõ và nước còn nhạt', 'Sample 2 because iodine turns deep reddish-brown and liquid is plain'),
+                q('Vừa còn nâu đỏ vừa còn nhạt nghĩa là tinh bột hầu như chưa chuyển thành đường ngọt.', 'Being both reddish-brown and plain means the starch has barely turned into sweet sugar yet.')],
+              [q('Mẫu 3 vì không còn nâu đỏ và nước đã ngọt rõ', 'Sample 3 because it is no longer reddish-brown and tastes sweet'),
+                q('Hết màu nâu đỏ kèm vị ngọt rõ chứng tỏ tinh bột đã chuyển thành đường maltose, đem ép được.', 'No reddish-brown colour plus a clear sweet taste shows starch turned into maltose and is ready to press.'), true],
+              [q('Mẫu 4 vì nhỏ iodine không thấy màu nâu đỏ', 'Sample 4 because iodine no longer turns reddish-brown at all'),
+                q('Mẫu 4 không còn nâu đỏ nhưng lại nhạt, chứng tỏ trong đó không có đường mà chỉ như nước lã.', 'Sample 4 is not reddish-brown yet tastes plain, meaning it holds no sugar—more like plain water.')]
             ],
-            q('Mẫu đạt để ép phải thoả cả hai dấu hiệu: không còn hoá xanh đen với iodine (tinh bột đã cắt gần hết) và nếm thấy ngọt rõ (có đường maltose). Mẫu 4 chỉ như nước lã nên không dùng được; mẫu đã nhỏ iodine phải bỏ đi.',
-              'A ready batch meets both signs: no blue-black with iodine (almost no starch left) and a clear sweet taste (maltose formed). Sample 4 acts like plain water; always discard iodine-tested samples.'),
-            { svg: figP6, alt: q('Bảng bốn mẫu: mẫu 1 xanh đen và hơi ngọt; mẫu 2 xanh đen và nhạt; mẫu 3 không xanh đen và ngọt rõ; mẫu 4 không xanh đen và nhạt.', 'Table of four samples: sample 1 blue-black and mildly sweet; sample 2 blue-black and plain; sample 3 not blue-black and sweet; sample 4 not blue-black and plain.') })
+            q('Mẫu đạt để ép phải thoả cả hai dấu hiệu: không còn hoá nâu đỏ với iodine (tinh bột đã cắt gần hết) và nếm thấy ngọt rõ (có đường maltose). Mẫu 4 chỉ như nước lã nên không dùng được; mẫu đã nhỏ iodine phải bỏ đi. Tinh bột gạo tẻ thì hoá xanh đen.',
+              'A ready batch meets both signs: no reddish-brown with iodine (almost no starch left) and a clear sweet taste (maltose formed). Sample 4 acts like plain water; always discard iodine-tested samples. Ordinary rice starch turns blue-black instead.'),
+            { svg: figP6, alt: q('Bảng bốn mẫu: mẫu 1 nâu đỏ và hơi ngọt; mẫu 2 nâu đỏ và nhạt; mẫu 3 không nâu đỏ và ngọt rõ; mẫu 4 không nâu đỏ và nhạt.', 'Table of four samples: sample 1 reddish-brown and mildly sweet; sample 2 reddish-brown and plain; sample 3 not reddish-brown and sweet; sample 4 not reddish-brown and plain.') })
         ]
       },
       apply: {
@@ -665,8 +668,8 @@
               [q('Đổi đồng thời cả nhiệt độ ủ, lượng mầm giã và lượng nước cho nhanh', 'Change temperature and sprout weight together to test faster'),
                 q('Đổi liền lúc nhiều thứ thì khi có nồi ngọt nhanh hơn, con không tách riêng được vai trò của nhiệt độ.', 'Changing several things at once means you cannot tell whether temperature caused the faster result.')]
             ],
-            q('Phép thử công bằng chỉ thay đổi đúng một yếu tố đang kiểm tra là nhiệt độ ủ. Khi các nồi có cùng xôi, cùng lượng mầm giã, cùng nước và cùng giờ lấy mẫu thử iodine, nồi nào hết màu xanh đen sớm nhất là ủ nhanh nhất.',
-              'A fair test changes only the factor being checked: resting temperature. With identical rice, crushed sprouts, water, and iodine check time, the pot that loses its blue-black colour soonest reacted fastest.'),
+            q('Phép thử công bằng chỉ thay đổi đúng một yếu tố đang kiểm tra là nhiệt độ ủ. Khi các nồi có cùng xôi, cùng lượng mầm giã, cùng nước và cùng giờ lấy mẫu thử iodine, nồi nào hết màu nâu đỏ sớm nhất là ủ nhanh nhất.',
+              'A fair test changes only the factor being checked: resting temperature. With identical rice, crushed sprouts, water, and iodine check time, the pot that loses its reddish-brown colour soonest reacted fastest.'),
             { svg: figA2, alt: q('Ba khung giống nhau vẽ ba nồi xôi đặt cạnh ba nhiệt kế chỉ các mức khác nhau, bên dưới hỏi thử nhiệt độ sao cho đúng.', 'Three matching frames showing identical rice pots beside three thermometers at different levels, asking how to test temperature fairly.') }),
           {
             id: 'c8mc-a3', type: 'open', kind: 'explain',
