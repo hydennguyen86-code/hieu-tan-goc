@@ -56584,5 +56584,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 6v10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 6v10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 6v10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 25v10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 25v10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 25v10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3088",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-drone",
+  "title": {
+    "vi": "Bốn cánh cùng nâng, mỗi cánh gánh bao nhiêu?",
+    "en": "How much lift does each of four rotors supply?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-drone",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình đứng yên trong không khí",
+          "en": "A hovering model"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Trọng lượng 12 N hướng xuống",
+          "en": "Weight of 12 N acts downward"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Bốn lực nâng bằng nhau",
+          "en": "Four equal upward forces"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét riêng chuyển động thẳng đứng. Gọi lực nâng của một cánh là F. Bốn cánh cho tổng 4F.",
+        "en": "Consider vertical motion alone. If one rotor supplies force F, four supply 4F."
+      }
+    ],
+    [
+      {
+        "vi": "Khi đứng yên, tổng lực theo phương đứng bằng 0. Giải 4F − 12 = 0 được F = 3 N.",
+        "en": "While hovering, vertical forces sum to zero. Solving 4F − 12 = 0 gives F = 3 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ hướng lực, không theo tỉ lệ. Mô hình bỏ qua gió.",
+    "en": "Arrows show directions only and are not to scale. The model ignores wind."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cả bốn lực nâng cùng tăng lên 3,5 N thì hợp lực theo phương đứng là bao nhiêu?",
+      "en": "If each lift force increases to 3.5 N, what is the net vertical force?"
+    },
+    "choices": [
+      {
+        "vi": "14 N hướng lên",
+        "en": "14 N upward"
+      },
+      {
+        "vi": "2 N hướng lên",
+        "en": "2 N upward"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng lực nâng là 14 N. Trừ trọng lượng 12 N còn 2 N hướng lên.",
+      "en": "Total lift is 14 N. Subtracting the 12 N weight leaves 2 N upward."
+    }
+  },
+  "apply": {
+    "vi": "Tìm lực nâng mỗi cánh khi mô hình đứng yên và tổng trọng lượng là 16 N.",
+    "en": "Find the lift per rotor for a hovering model of total weight 16 N."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 31H88M50 31V55M46 50L50 55L54 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 30v-12l-4 4m4 -4l4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 30v-12l-4 4m4 -4l4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 30v-12l-4 4m4 -4l4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 30v-12l-4 4m4 -4l4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3089",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-tsunami",
+  "title": {
+    "vi": "Độ sâu giảm bốn lần, sóng dài chậm đi mấy lần?",
+    "en": "How does a fourfold drop in depth affect long-wave speed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-tsunami",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai vùng nước sâu 40 m và 10 m",
+          "en": "Water depths of 40 m and 10 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-square-roots",
+        "tone": "blue",
+        "label": {
+          "vi": "Vận tốc truyền có độ lớn gần bằng √(gh)",
+          "en": "Wave speed is approximately √(gh)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ giảm còn một nửa",
+          "en": "Speed falls to half"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vạch xanh là mặt nước, đường cam là đáy. Mô hình áp dụng khi bước sóng rất lớn so với độ sâu h.",
+        "en": "Green shows the surface and orange the bed. The model applies when wavelength greatly exceeds depth h."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy g xấp xỉ 10 m mỗi giây bình phương. Căn của 400 là 20, căn của 100 là 10. Đơn vị tốc độ là mét mỗi giây.",
+        "en": "Use gravity of about 10 metres per second squared. The square roots of 400 and 100 give speeds of 20 and 10 metres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là mô hình lí tưởng hóa cho sóng dài, không dùng để dự báo thời điểm sóng đến bờ.",
+    "en": "This ideal long-wave model is not a coastal arrival forecast."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chu kì không đổi, bước sóng ở vùng sâu 10 m bằng bao nhiêu so với vùng sâu 40 m?",
+      "en": "At constant period, what is the wavelength at 10 m depth relative to that at 40 m?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "Half"
+      },
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bước sóng bằng tốc độ nhân chu kì. Tốc độ giảm một nửa nên bước sóng cũng vậy.",
+      "en": "Wavelength equals speed times period. Halving speed halves wavelength here."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai đoạn biểu diễn quãng đường sóng đi trong cùng một chu kì ở hai vùng.",
+    "en": "Draw segments showing travel in one period at each depth."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 10H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 50H43L64 20H94\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 10V50M80 10V20\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3090",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-states",
+  "title": {
+    "vi": "Nước bay hơi trong bình kín, các phân tử đi đâu?",
+    "en": "Where do molecules go as water evaporates in a sealed vessel?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-states",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng sáu phân tử minh họa",
+          "en": "The same six model molecules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Ban đầu ở gần nhau",
+          "en": "Initially close together"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Sau đó phân bố khắp bình",
+          "en": "Then spread throughout the vessel"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai hình là hai trạng thái giả định của cùng lượng nước, trước và sau khi hóa hơi hoàn toàn. Mỗi chấm là một phân tử.",
+        "en": "The drawings show the same water before and after complete vaporisation. Each dot represents a molecule."
+      }
+    ],
+    [
+      {
+        "vi": "Khi chuyển sang thể khí, khoảng cách điển hình giữa các phân tử lớn hơn. Bình kín giữ nguyên số phân tử nước nếu không có phản ứng.",
+        "en": "Typical molecular spacing increases in the gas phase. Without reactions a sealed vessel preserves the number of water molecules."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các chấm chỉ minh họa vị trí tại một thời điểm, không biểu diễn quỹ đạo hay kích thước thật.",
+    "en": "Dots show positions at one moment, not paths or actual sizes."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu hai trong sáu phân tử hơi ngưng tụ thì còn bao nhiêu phân tử nước tính cả hai thể?",
+      "en": "If two of six vapour molecules condense, how many water molecules remain across both phases?"
+    },
+    "choices": [
+      {
+        "vi": "Sáu",
+        "en": "Six"
+      },
+      {
+        "vi": "Bốn",
+        "en": "Four"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn phân tử ở thể khí và hai ở thể lỏng vẫn thuộc cùng tập sáu phân tử nước.",
+      "en": "Four gas molecules and two liquid molecules still belong to the same set of six water molecules."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hình thứ ba với ba phân tử ở mỗi thể.",
+    "en": "Draw a third picture with three molecules in each phase."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 6V52H44V6ZM56 6V52H94V6Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"34\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"34\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"34\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"63\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"29\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"42\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"77\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
