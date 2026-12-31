@@ -65032,5 +65032,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 32H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 40H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 28H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3184",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-hess",
+  "title": {
+    "vi": "Hai lộ trình sản xuất có cùng hóa đơn điện không?",
+    "en": "Do two production routes have the same electricity bill?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-hess",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng trạng thái đầu và cuối",
+          "en": "Same initial and final states"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng biến thiên có dấu",
+          "en": "Add signed changes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Phân biệt ΔH với điện tiêu thụ",
+          "en": "Distinguish enthalpy change from electricity use"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đọc hình từ trái qua phải, mức cao hơn có enthalpy lớn hơn. Với cùng một lượng sản phẩm, đường cam tăng 15 kJ rồi giảm 45 kJ.",
+        "en": "Read left to right. Higher levels mean greater enthalpy. For a fixed output the orange route rises 15 kJ then falls 45 kJ."
+      }
+    ],
+    [
+      {
+        "vi": "Đường xanh đi thẳng giữa hai trạng thái nên ΔH cũng là 15 − 45 = −30 kJ. Định luật Hess không tính điện chạy máy.",
+        "en": "The teal route connects the same states, so its change is also 15 − 45 = −30 kJ. Hess’s law does not calculate electricity used by equipment."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai quy trình có thể khác về thời gian chạy máy và khả năng thu hồi nhiệt.",
+    "en": "Processes may differ in machine time and heat recovery."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu đi ngược đường xanh, ΔH bằng bao nhiêu?",
+      "en": "What is the enthalpy change for the reverse teal route?"
+    },
+    "choices": [
+      {
+        "vi": "−30 kJ",
+        "en": "−30 kJ"
+      },
+      {
+        "vi": "+30 kJ",
+        "en": "+30 kJ"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đổi chỗ đầu và cuối làm đổi dấu hiệu giữa hai mức enthalpy.",
+      "en": "Swapping the endpoints reverses the sign of the enthalpy difference."
+    }
+  },
+  "apply": {
+    "vi": "Hai máy dùng 2 kWh và 3 kWh cho cùng sản lượng. Giải thích vì sao điều này vẫn phù hợp với định luật Hess.",
+    "en": "Two machines use 2 and 3 kWh for equal output. Explain why this is consistent with Hess’s law."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 23H28M41 8H61M72 53H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 23L41 8M61 8L72 53\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 23L72 53\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3185",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-tea",
+  "title": {
+    "vi": "Làm sao tách ảnh hưởng của cách chế biến khỏi giống trà?",
+    "en": "How can we separate processing effects from tea variety?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-tea",
+        "tone": "gold",
+        "label": {
+          "vi": "Enzyme và màu lá",
+          "en": "Enzymes and leaf colour"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Chia đôi từng mẻ lá",
+          "en": "Split each leaf batch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So từng cặp cùng nguồn",
+          "en": "Compare matched pairs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Làm nóng sớm có thể giảm hoạt tính enzyme xúc tác oxi hóa catechin. Mỗi mẻ được chia đôi, chỉ thay đổi thời điểm làm nóng.",
+        "en": "Early heating can reduce activity of enzymes that catalyse catechin oxidation. Split each batch and vary only heating time."
+      }
+    ],
+    [
+      {
+        "vi": "Ba cặp điểm độ nâu giả định là 2 và 5, 4 và 7, 3 và 6. Xanh là làm nóng sớm, cam là làm nóng muộn. Điểm cao hơn nghĩa là nâu hơn.",
+        "en": "Three illustrative browning score pairs are 2 and 5, 4 and 7, 3 and 6. Teal is early heating and orange is late. Higher means browner."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Điểm màu chưa cho biết hương vị hay hàm lượng chính xác của một chất.",
+    "en": "Colour scores do not establish flavour or exact chemical content."
+  },
+  "check": {
+    "question": {
+      "vi": "So trong cùng mẻ, nhóm muộn cao hơn bao nhiêu điểm mỗi lần?",
+      "en": "Within each batch, how many points higher is the late group each time?"
+    },
+    "choices": [
+      {
+        "vi": "3 điểm",
+        "en": "3 points"
+      },
+      {
+        "vi": "5 điểm",
+        "en": "5 points"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "5 − 2, 7 − 4 và 6 − 3 đều bằng 3. Lấy 7 − 2 là ghép nhầm mẻ.",
+      "en": "5 − 2, 7 − 4 and 6 − 3 all equal 3. Subtracting 2 from 7 mixes batches."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ có ảnh lá trà của hai giống khác nhau, hãy nêu hai dữ kiện cần thêm để đánh giá tác động của thời điểm làm nóng.",
+    "en": "For photos of two different varieties, name two more facts needed to assess heating time effects."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 51V43\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 51V31\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 51V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 51V23\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 51V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 51V27\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3186",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-silk",
+  "title": {
+    "vi": "Hai sợi tơ cùng dài thêm có giãn như nhau?",
+    "en": "Do equal extensions mean equal strain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-silk",
+        "tone": "gold",
+        "label": {
+          "vi": "Cấu trúc protein của tơ",
+          "en": "Silk protein structure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Tính phần tăng so với ban đầu",
+          "en": "Measure change relative to original length"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So tỉ số thay vì số đo tuyệt đối",
+          "en": "Compare ratios rather than absolute changes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong tơ nhện, các đoạn kém trật tự có thể duỗi ra khi bị kéo. Trên hình, phần xanh là chiều dài ban đầu và cam là phần tăng.",
+        "en": "Less ordered regions in spider silk can extend under tension. Teal shows initial length and orange the extension."
+      }
+    ],
+    [
+      {
+        "vi": "Sợi trên dài từ 4 lên 5 cm. Sợi dưới dài từ 8 lên 9 cm. Cả hai tăng 1 cm nhưng mẫu số khi tính độ giãn tương đối khác nhau.",
+        "en": "The upper fibre grows from 4 to 5 cm and the lower from 8 to 9 cm. Both gain 1 cm but their relative extensions use different denominators."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chưa biết lực kéo và tiết diện nên chưa thể so độ bền hai sợi.",
+    "en": "Without force and cross section we cannot compare the fibres’ strengths."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ giãn tương đối của sợi trên gấp mấy lần sợi dưới?",
+      "en": "How many times the lower strain is the upper strain?"
+    },
+    "choices": [
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      },
+      {
+        "vi": "1 lần",
+        "en": "Equal"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Sợi trên giãn 25%, sợi dưới giãn 12,5%. Tỉ số bằng 2.",
+      "en": "The upper strain is 25% and the lower is 12.5%. Their ratio is two."
+    }
+  },
+  "apply": {
+    "vi": "Để sợi dài 8 cm cũng giãn 25%, chiều dài sau khi kéo phải là bao nhiêu? Vẽ lại đoạn cam.",
+    "en": "For the 8 cm fibre to reach 25% strain, what final length is needed? Redraw the orange segment."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H42M10 36H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 8H50M74 36H82\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 17H50M10 45H82\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
