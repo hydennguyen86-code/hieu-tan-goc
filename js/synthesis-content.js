@@ -68200,5 +68200,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 15h10l-4 -4M15 15l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 15h10l-4 -4M31 15l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 15h10l-4 -4M47 15l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M63 15h-10l4 -4M53 15l4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 15h-10l4 -4M69 15l4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M95 15h-10l4 -4M85 15l4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 45h10l-4 -4M15 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 45h10l-4 -4M31 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 45h10l-4 -4M47 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M53 45h10l-4 -4M63 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 45h10l-4 -4M79 45l-4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M95 45h-10l4 -4M85 45l4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3220",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-climate",
+  "title": {
+    "vi": "Điện mặt trời dư có đủ cho buổi tối?",
+    "en": "Will surplus solar power cover the evening?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-climate",
+        "tone": "gold",
+        "label": {
+          "vi": "Nguồn điện thay đổi theo giờ",
+          "en": "Generation varies with time"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-energy-sources",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuyển điện từ trưa sang tối",
+          "en": "Shift energy from noon to evening"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính phần lấy lại từ pin",
+          "en": "Calculate recovered energy"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trường phát được 40 kWh vào ban ngày. Thanh giữa chia thành 25 kWh dùng ngay màu xanh và 15 kWh đưa vào hệ lưu trữ màu cam.",
+        "en": "The school generates 40 kWh in daylight. The middle bar splits into 25 kWh used immediately in teal and 15 kWh sent to storage in orange."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử hệ lưu trữ trả lại 80% điện năng đã nạp. Thanh dưới biểu diễn lượng lấy lại vào buổi tối.",
+        "en": "Assume storage returns 80% of its input energy. The lower bar shows evening output."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình giả định pin đủ chỗ và không có nguồn điện mặt trời vào buổi tối.",
+    "en": "Assume sufficient storage capacity and no evening solar production."
+  },
+  "check": {
+    "question": {
+      "vi": "Buổi tối cần 14 kWh. Trường còn thiếu bao nhiêu?",
+      "en": "Evening demand is 14 kWh. What is the shortfall?"
+    },
+    "choices": [
+      {
+        "vi": "0 kWh",
+        "en": "0 kWh"
+      },
+      {
+        "vi": "2 kWh",
+        "en": "2 kWh"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Pin trả 15 × 0,8 = 12 kWh, thiếu 2 kWh so với nhu cầu.",
+      "en": "Storage returns 15 × 0.8 = 12 kWh, leaving a 2 kWh shortfall."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chuyển 5 kWh nhu cầu từ tối sang trưa, tính lại phần dư ban ngày và phần thiếu buổi tối.",
+    "en": "Move 5 kWh of demand from evening to noon. Recalculate daytime surplus and evening shortfall."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 31H60\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 31H90M10 49H34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3221",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-camel",
+  "title": {
+    "vi": "Khi nào lạc đà trả nhiệt ra môi trường?",
+    "en": "When does a camel release stored heat?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-camel",
+        "tone": "gold",
+        "label": {
+          "vi": "Thân nhiệt có thể dao động",
+          "en": "Body temperature can vary"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Tích nhiệt rồi tỏa nhiệt",
+          "en": "Store then release heat"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc mức thay đổi theo giờ",
+          "en": "Read changes over time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi thiếu nước, lạc đà có thể để thân nhiệt tăng vào ban ngày, giảm nhu cầu làm mát bằng bay hơi. Ban đêm mát hơn giúp nó tỏa nhiệt.",
+        "en": "With limited water a camel can let body temperature rise by day, reducing evaporative cooling needs. Cooler nights help it shed heat."
+      }
+    ],
+    [
+      {
+        "vi": "Bốn điểm mô phỏng lúc 6, 12, 18 và 24 giờ lần lượt là 35, 37, 39 và 36 °C. Các mốc cách đều sáu giờ.",
+        "en": "Model readings at 06:00, noon, 18:00 and midnight are 35, 37, 39 and 36 °C. Points are six hours apart."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nhiệt độ giảm cho biết cơ thể mất nhiệt ròng trong mô hình. Chưa thể tính lượng nước tiết kiệm chỉ từ đồ thị.",
+    "en": "Cooling indicates net heat loss in the model. The graph alone cannot quantify water savings."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ 18 giờ đến nửa đêm, thân nhiệt giảm trung bình bao nhiêu mỗi giờ?",
+      "en": "From 18:00 to midnight, what is the average drop per hour?"
+    },
+    "choices": [
+      {
+        "vi": "0,5 °C",
+        "en": "0.5 °C"
+      },
+      {
+        "vi": "3 °C",
+        "en": "3 °C"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mức giảm 3 °C trải trên 6 giờ nên trung bình mỗi giờ giảm 0,5 °C.",
+      "en": "A 3 °C drop over six hours averages 0.5 °C per hour."
+    }
+  },
+  "apply": {
+    "vi": "Thêm điểm 35 °C lúc 6 giờ sáng hôm sau. So hai tốc độ giảm trung bình trước và sau nửa đêm.",
+    "en": "Add a 35 °C point at 06:00 next morning. Compare mean cooling rates before and after midnight."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 51H93M9 51V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 43L36 27L60 11L84 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"36\" cy=\"27\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"11\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"84\" cy=\"35\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3222",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-geyser",
+  "title": {
+    "vi": "Bốn lần phun cho biết mấy khoảng chờ?",
+    "en": "How many waits do four eruptions give?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-geyser",
+        "tone": "gold",
+        "label": {
+          "vi": "Nước nóng chịu áp suất",
+          "en": "Hot water under pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-clock",
+        "tone": "blue",
+        "label": {
+          "vi": "Đặt giờ phun lên trục thời gian",
+          "en": "Plot eruption times"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Tính trung bình các khoảng chờ",
+          "en": "Average the waiting intervals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Áp suất ở sâu có thể giữ nước nóng ở thể lỏng. Khi áp suất giảm, hơi hình thành và giãn nở, đẩy nước lên.",
+        "en": "Pressure at depth can keep hot water liquid. As pressure falls, steam forms and expands, pushing water up."
+      }
+    ],
+    [
+      {
+        "vi": "Camera ghi bốn lần bắt đầu phun lúc 9 giờ, 9 giờ 10, 9 giờ 24 và 9 giờ 42. Khoảng cách ngang biểu diễn thời gian.",
+        "en": "A camera records starts at 09:00, 09:10, 09:24 and 09:42. Horizontal distance represents elapsed time."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khoảng chờ trung bình không đảm bảo giờ phun kế tiếp vì điều kiện dưới đất có thể thay đổi.",
+    "en": "The mean wait cannot guarantee the next eruption time because underground conditions can change."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung bình hai lần bắt đầu phun liên tiếp cách nhau bao lâu?",
+      "en": "What is the mean interval between consecutive starts?"
+    },
+    "choices": [
+      {
+        "vi": "14 phút",
+        "en": "14 minutes"
+      },
+      {
+        "vi": "10,5 phút",
+        "en": "10.5 minutes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có ba khoảng 10, 14 và 18 phút. Chia 42 phút cho 3 được 14 phút.",
+      "en": "The three gaps are 10, 14 and 18 minutes. Dividing 42 by three gives 14 minutes."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lần thứ năm bắt đầu lúc 10 giờ, tính lại trung bình và nêu vì sao kết quả thay đổi.",
+    "en": "If the fifth starts at 10:00, recalculate the mean and explain why it changes."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 40H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 40V17l-4 5M8 17l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"10\" r=\"2\" fill=\"#c2410c\"/><path d=\"M28 40V17l-4 5M28 17l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"10\" r=\"2\" fill=\"#c2410c\"/><path d=\"M56 40V17l-4 5M56 17l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"56\" cy=\"10\" r=\"2\" fill=\"#c2410c\"/><path d=\"M92 40V17l-4 5M92 17l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"92\" cy=\"10\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
