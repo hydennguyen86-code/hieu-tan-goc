@@ -55000,5 +55000,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 43H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M30 43H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3070",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-projectile",
+  "title": {
+    "vi": "Bóng lăn khỏi mép bàn nhanh hơn có ở trên không lâu hơn?",
+    "en": "Does a ball rolling faster off a table stay airborne longer?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-projectile",
+        "tone": "gold",
+        "label": {
+          "vi": "Mặt bàn cao 0,8 m",
+          "en": "Table height 0.8 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-free-fall",
+        "tone": "blue",
+        "label": {
+          "vi": "Vận tốc ban đầu theo phương đứng bằng 0",
+          "en": "Initial vertical velocity is zero"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-parabola",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian rơi là 0,4 giây",
+          "en": "Fall time is 0.4 seconds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bỏ qua lực cản và lấy g bằng 10 m mỗi giây bình phương. Độ rơi sau t giây là 5t² mét.",
+        "en": "Ignore drag and use gravity of 10 metres per second squared. The drop after t seconds is 5t² metres."
+      }
+    ],
+    [
+      {
+        "vi": "Giải 5t² = 0,8 lấy nghiệm dương. Với tốc độ ngang 4 m mỗi giây, bóng đi ngang 1,6 m trong thời gian ấy.",
+        "en": "Take the positive solution of 5t² = 0.8. At 4 metres per second horizontally, the ball covers 1.6 m in that time."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các chấm cách nhau 0,1 giây. Độ rơi tăng dần, khoảng ngang giữa hai chấm liên tiếp bằng nhau.",
+    "en": "Dots are 0.1 seconds apart. Vertical drops grow while horizontal gaps stay equal."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng độ cao, tăng tốc độ ngang lên 6 m mỗi giây. Tầm xa mới là bao nhiêu?",
+      "en": "At the same height increase horizontal speed to 6 metres per second. What is the new range?"
+    },
+    "choices": [
+      {
+        "vi": "1,6 m",
+        "en": "1.6 m"
+      },
+      {
+        "vi": "2,4 m",
+        "en": "2.4 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thời gian vẫn là 0,4 giây. Tầm xa bằng 6 × 0,4 = 2,4 m.",
+      "en": "Flight time remains 0.4 seconds. Range is 6 × 0.4 = 2.4 m."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm quỹ đạo khi tốc độ ngang chỉ còn một nửa ban đầu.",
+    "en": "Add the path for half the original horizontal speed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H94M10 10V50\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10Q50 10 90 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"10.0\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"12.5\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"20.0\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"32.5\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"50.0\" r=\"2.5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3071",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-gravity-field",
+  "title": {
+    "vi": "Cao thêm một bán kính, lực hút còn một nửa hay một phần tư?",
+    "en": "One radius above the surface, is gravity halved or quartered?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-gravity-field",
+        "tone": "gold",
+        "label": {
+          "vi": "Hành tinh hình cầu bán kính R",
+          "en": "Spherical planet of radius R"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ cao h tính từ bề mặt",
+          "en": "Altitude h starts at the surface"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng cách đến tâm là R + h",
+          "en": "Distance from centre is R + h"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đoạn trắng là bán kính. Điểm đầu tiên bên ngoài hành tinh có độ cao R nên cách tâm 2R.",
+        "en": "White marks the radius. The first point beyond the surface is at altitude R and distance 2R from the centre."
+      }
+    ],
+    [
+      {
+        "vi": "Với hành tinh có khối lượng phân bố đối xứng cầu, lực hút lên cùng vật giảm theo bình phương khoảng cách tới tâm. Ở 2R lực còn một phần tư.",
+        "en": "For a spherically symmetric mass the pull on the same object follows the inverse square of centre distance. At 2R it is one quarter."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua ảnh hưởng của các thiên thể khác.",
+    "en": "Ignore other celestial bodies."
+  },
+  "check": {
+    "question": {
+      "vi": "Điểm ngoài cùng cách tâm 4R. Lực hút bằng bao nhiêu so với ngay trên bề mặt?",
+      "en": "The outermost point is 4R from the centre. What fraction of surface pull remains?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần mười sáu",
+        "en": "One sixteenth"
+      },
+      {
+        "vi": "Một phần chín",
+        "en": "One ninth"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ cao là 3R nhưng khoảng cách trong công thức là 4R. Bình phương 4 được 16.",
+      "en": "Altitude is 3R but the formula uses 4R. Squaring 4 gives 16."
+    }
+  },
+  "apply": {
+    "vi": "Đánh dấu vị trí có lực hút bằng một phần chín lực ở bề mặt.",
+    "en": "Mark where the pull is one ninth of its surface value."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"30\" r=\"16\" fill=\"#0f766e\"/><path d=\"M20 30H36\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 30H84\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"30\" r=\"3\" fill=\"#0f172a\"/><circle cx=\"36\" cy=\"30\" r=\"3\" fill=\"#0f172a\"/><circle cx=\"52\" cy=\"30\" r=\"3\" fill=\"#0f172a\"/><circle cx=\"84\" cy=\"30\" r=\"3\" fill=\"#0f172a\"/></svg>"
+  }
+},
+{
+  "id": "s3072",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-magnetic-field",
+  "title": {
+    "vi": "Kim la bàn có chỉ thẳng vào dây dẫn không?",
+    "en": "Does a compass point straight at a wire?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-magnetic-field",
+        "tone": "gold",
+        "label": {
+          "vi": "Dòng điện hướng ra khỏi trang giấy",
+          "en": "Current points out of the page"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-magnet",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường sức là các đường tròn đồng tâm",
+          "en": "Field lines are concentric circles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "green",
+        "label": {
+          "vi": "Kim nằm theo tiếp tuyến",
+          "en": "Needle aligns with the tangent"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhìn dọc theo dây thẳng dài. Quy tắc nắm tay phải cho chiều từ trường ngược chiều kim đồng hồ trên hình.",
+        "en": "Look along a long straight wire. The right-hand grip rule gives a counterclockwise field in this view."
+      }
+    ],
+    [
+      {
+        "vi": "Tiếp tuyến vuông góc với bán kính. Ở bên phải dây, đầu bắc của kim chỉ lên. Ở phía trên dây, đầu bắc chỉ sang trái.",
+        "en": "The tangent is perpendicular to the radius. The north tip points up on the right and left at the top."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình chỉ xét từ trường của dây. Mũi tên cam chỉ hướng tại trung điểm mỗi đoạn tiếp tuyến.",
+    "en": "The model considers only the wire’s field. Orange arrows show direction at the midpoint of each tangent segment."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu đảo chiều dòng điện, đầu bắc của kim bên phải dây chỉ đâu?",
+      "en": "Reverse the current. Where does the north tip on the right point?"
+    },
+    "choices": [
+      {
+        "vi": "Xuống dưới",
+        "en": "Downward"
+      },
+      {
+        "vi": "Vào tâm",
+        "en": "Towards the centre"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ trường đảo chiều nhưng vẫn tiếp tuyến với đường tròn.",
+      "en": "The field reverses but stays tangent to the circle."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hướng ban đầu của kim tại điểm dưới cùng và điểm ngoài cùng bên trái.",
+    "en": "Draw the original needle directions at the bottom and leftmost points."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"13\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"30\" r=\"23\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><path d=\"M73 43V17L68 23M73 17L78 23M63 7H37L43 2M37 7L43 12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
