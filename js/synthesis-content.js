@@ -87472,5 +87472,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3439",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-food-safety",
+  "title": {
+    "vi": "Cùng tên trên hộp, có cùng lô hàng không?",
+    "en": "Same product name, same batch?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-food-safety",
+        "tone": "gold",
+        "label": {
+          "vi": "Truy xuất thực phẩm",
+          "en": "Food traceability"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-food-label",
+        "tone": "blue",
+        "label": {
+          "vi": "Mã lô trên nhãn",
+          "en": "Batch code"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc sơ đồ phân phối",
+          "en": "Read a distribution map"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi cần kiểm tra một lô thực phẩm, tên sản phẩm chưa đủ để tìm đúng các hộp liên quan. Mã lô giúp phân biệt các đợt sản xuất.",
+        "en": "A product name alone cannot identify every pack from a particular batch. Batch codes distinguish production runs."
+      }
+    ],
+    [
+      {
+        "vi": "Hai chấm trên là lô cam và lô xanh. Bốn chấm dưới là các kiện hàng. Cửa hàng A nhận kiện đầu, B nhận hai kiện giữa, C nhận kiện cuối.",
+        "en": "The upper dots are orange and teal batches. Below are four cases. Shop A receives the first, B the middle two and C the last."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu chỉ nguồn hàng, không cho biết thực phẩm an toàn hay không.",
+    "en": "Colour identifies origin, not whether food is safe."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu cửa hàng nhận ít nhất một kiện từ lô cam?",
+      "en": "How many shops received at least one orange case?"
+    },
+    "choices": [
+      {
+        "vi": "Hai cửa hàng",
+        "en": "Two shops"
+      },
+      {
+        "vi": "Ba cửa hàng",
+        "en": "Three shops"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lần theo nhánh cam tới kiện thứ nhất và thứ hai. Chúng thuộc A và B.",
+      "en": "Trace orange to the first and second cases. They went to A and B."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một kiện xanh cho A. Đếm lại số cửa hàng có hàng từ cả hai lô.",
+    "en": "Add a teal case for A. Recount shops with cases from both batches."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M24 10V22H10V46M24 22H42V46M76 10V22H58V46M76 22H90V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"10\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"10\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3440",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-binding",
+  "title": {
+    "vi": "Hai phía cùng đi lên trên một đồ thị",
+    "en": "Climbing the same graph from opposite sides"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-binding",
+        "tone": "gold",
+        "label": {
+          "vi": "Liên kết hạt nhân",
+          "en": "Nuclear binding"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Năng lượng trên mỗi hạt",
+          "en": "Energy per nucleon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hai trục",
+          "en": "Read both axes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Năng lượng liên kết riêng là năng lượng liên kết chia cho số nucleon. Giá trị lớn hơn biểu thị liên kết trung bình chặt hơn.",
+        "en": "Binding energy per nucleon is total binding energy divided by nucleon count. Larger values indicate stronger average binding."
+      }
+    ],
+    [
+      {
+        "vi": "Trục ngang là số nucleon, trục đứng là năng lượng liên kết riêng. Đường minh hoạ có vùng cao ở giữa. Cả hai mũi tên cam đều hướng lên.",
+        "en": "The horizontal axis is nucleon count and the vertical axis is binding energy per nucleon. The sketch peaks in the middle. Both orange arrows point upwards."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường chỉ nêu xu hướng chung, không dùng để đọc số liệu từng hạt nhân.",
+    "en": "The curve shows a broad trend, not numerical data for individual nuclei."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi đi theo mũi tên bên phải, đại lượng nào giảm?",
+      "en": "Which quantity decreases along the right arrow?"
+    },
+    "choices": [
+      {
+        "vi": "Năng lượng liên kết riêng",
+        "en": "Binding energy per nucleon"
+      },
+      {
+        "vi": "Số nucleon",
+        "en": "Nucleon count"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mũi tên đi sang trái và lên cao. Hoành độ giảm trong khi tung độ tăng.",
+      "en": "The arrow goes left and up. Its horizontal coordinate falls as its vertical coordinate rises."
+    }
+  },
+  "apply": {
+    "vi": "Hai nhóm có tổng điểm 40 và 60 với 5 và 10 thành viên. So điểm trung bình để giải thích vì sao phải đọc chữ “riêng”.",
+    "en": "Two groups score 40 and 60 with 5 and 10 members. Compare their averages to explain why “per nucleon” matters."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44Q26 10 48 10Q72 10 90 22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 32L32 18M24 18H32V26M86 28L69 18M69 26V18H77\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3441",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-sparkplug",
+  "title": {
+    "vi": "Hai đường cùng hạ một mức, đường nào dốc hơn?",
+    "en": "Same drop, different slopes"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-sparkplug",
+        "tone": "gold",
+        "label": {
+          "vi": "Cuộn dây đánh lửa",
+          "en": "Ignition coil"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "blue",
+        "label": {
+          "vi": "Cảm ứng điện từ",
+          "en": "Electromagnetic induction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ biến thiên",
+          "en": "Rate of change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong cuộn dây, từ thông thay đổi gây ra suất điện động cảm ứng. Với cùng số vòng, độ lớn trung bình phụ thuộc tốc độ thay đổi từ thông.",
+        "en": "Changing magnetic flux induces an electromotive force in a coil. For the same turn count its average magnitude depends on the rate of flux change."
+      }
+    ],
+    [
+      {
+        "vi": "Trên màn hình mô phỏng, hai đường từ chấm chung cùng giảm 6 đơn vị từ thông. Đường cam mất 2 ô thời gian, đường xanh mất 6 ô.",
+        "en": "From the shared dot both traces drop by six flux units. Orange takes two time divisions and teal takes six."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là đồ thị từ thông theo thời gian, không phải hình tia lửa.",
+    "en": "The plot shows flux against time, not a picture of a spark."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ lớn tốc độ giảm của đường cam gấp mấy lần đường xanh?",
+      "en": "How many times as steep is the orange drop as the teal one?"
+    },
+    "choices": [
+      {
+        "vi": "Bằng nhau",
+        "en": "Equal"
+      },
+      {
+        "vi": "3 lần",
+        "en": "Three times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi ô thời gian đường cam giảm 3 đơn vị, đường xanh giảm 1. Cùng độ giảm chưa chắc cùng tốc độ.",
+      "en": "Orange drops three units per division and teal one. Equal drops need not have equal rates."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một đường giảm cùng mức trong 4 ô thời gian. Độ dốc của nó nằm giữa hai đường nào?",
+    "en": "Sketch the same drop over four time divisions. Which two slopes bracket its steepness?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V52H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 12H28L88 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 12L48 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
