@@ -76912,5 +76912,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 37H70V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H22V23H10ZM10 37H22V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3319",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bungee",
+  "title": {
+    "vi": "Lúc hai lực bằng nhau, vật đã dừng chưa?",
+    "en": "Does equal force mean the object has stopped?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bungee",
+        "tone": "gold",
+        "label": {
+          "vi": "Vật nặng gắn dây đàn hồi",
+          "en": "A mass on an elastic cord"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "So lực kéo và trọng lực",
+          "en": "Compare tension and weight"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc giao điểm trên đồ thị",
+          "en": "Read the graph intersection"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng lần đi xuống đầu tiên, trục ngang là quãng đường đã rơi. Đường cam là trọng lực 10 N. Lực dây màu xanh tăng từ 0 tới 20 N sau khi dây căng.",
+        "en": "During the first simulated descent the horizontal axis shows distance fallen. Orange is a constant 10 N weight. Teal tension rises from zero to 20 N once the cord is taut."
+      }
+    ],
+    [
+      {
+        "vi": "Trước giao điểm, vật tăng tốc xuống dưới. Sau giao điểm, lực dây lớn hơn trọng lực nên vật đang đi xuống chậm dần.",
+        "en": "Before the crossing the object speeds up downward. Beyond it the stronger tension slows the descending object."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua lực cản không khí. Trục đứng đo lực, không đo tốc độ.",
+    "en": "Ignore air resistance. The vertical axis measures force, not speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Ngay tại giao điểm, tốc độ trong lần đi xuống này thế nào?",
+      "en": "At the crossing, what is the speed on this descent?"
+    },
+    "choices": [
+      {
+        "vi": "Đạt cực đại",
+        "en": "At its maximum"
+      },
+      {
+        "vi": "Bằng 0",
+        "en": "Zero"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hợp lực bằng 0 tại lúc chuyển từ nhanh dần sang chậm dần, còn vật vẫn chuyển động.",
+      "en": "The net force vanishes as speeding up changes to slowing down while motion continues."
+    }
+  },
+  "apply": {
+    "vi": "Khi lực dây đạt 15 N, vẽ hai vectơ lực và xác định hướng hợp lực.",
+    "en": "When tension reaches 15 N, draw the two force vectors and determine the net force direction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 50H93M9 50V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50H30L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3320",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-nerve",
+  "title": {
+    "vi": "Vì sao cộng thời gian trên hai dây thần kinh vẫn còn thiếu?",
+    "en": "Why do two nerve travel times fall short?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "gold",
+        "label": {
+          "vi": "Đường truyền phản xạ",
+          "en": "Reflex pathway"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Đổi quãng đường thành thời gian",
+          "en": "Convert distance into time"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm phần thời gian còn lại",
+          "en": "Find the remaining delay"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình tín hiệu đi từ thụ thể về tủy sống rồi từ tủy tới cơ. Hai đoạn xanh dài 0,6 m và 0,8 m trên cơ thể giả định, cùng tốc độ 40 m mỗi giây.",
+        "en": "A model signal travels from a receptor to the spinal cord and then to a muscle. Model paths of 0.6 m and 0.8 m both conduct at 40 metres per second."
+      }
+    ],
+    [
+      {
+        "vi": "Trên thanh thời gian, hai đoạn xanh ứng với 15 và 20 mili giây. Đoạn cam là thời gian chuyển tiếp ở tủy. Cả thanh dài 40 mili giây.",
+        "en": "On the timeline teal marks 15 and 20 milliseconds. Orange represents spinal relay time. The full bar spans 40 milliseconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu giả định dừng ở lúc tín hiệu tới cơ, chưa tính thời gian co cơ.",
+    "en": "These example times end at signal arrival, before muscle contraction."
+  },
+  "check": {
+    "question": {
+      "vi": "Đoạn cam dài bao nhiêu mili giây?",
+      "en": "How many milliseconds does orange represent?"
+    },
+    "choices": [
+      {
+        "vi": "10",
+        "en": "10"
+      },
+      {
+        "vi": "5",
+        "en": "5"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "40 − 15 − 20 = 5 mili giây.",
+      "en": "40 − 15 − 20 = 5 milliseconds."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đường về tủy dài thêm 0,2 m với cùng tốc độ, tính thời gian mới của cả đường truyền.",
+    "en": "If the incoming path grows by 0.2 m at unchanged speed, calculate the new total delay."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H40V30H10ZM50 16H90V30H50Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 16H50V30H40Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42H90M10 38V46M90 38V46\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3321",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-epoxy",
+  "title": {
+    "vi": "Ba mạch rời thành một mạng nhờ đâu?",
+    "en": "What joins three separate chains into one network?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-epoxy",
+        "tone": "gold",
+        "label": {
+          "vi": "Keo đóng rắn khi tạo liên kết chéo",
+          "en": "Crosslinks help glue harden"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-biomolecules",
+        "tone": "blue",
+        "label": {
+          "vi": "So với hình ảnh chuỗi phân tử",
+          "en": "Compare molecular chain models"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm nhóm còn nối liền",
+          "en": "Count connected groups"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sơ đồ keo epoxy, ba nét xanh bên trái là ba đoạn mạch riêng. Bên phải có thêm các cầu nối cam hạn chế chuyển động tương đối.",
+        "en": "The epoxy model starts with three separate teal chain segments on the left. Orange bridges on the right restrict relative movement."
+      }
+    ],
+    [
+      {
+        "vi": "Hai cầu nối mạch trên với mạch giữa. Chỉ một cầu nối mạch giữa với mạch dưới. Lần theo các nét có thể đi từ trên xuống dưới.",
+        "en": "Two bridges join the top and middle chains. One joins the middle and bottom chains. A connected path now runs from top to bottom."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình chỉ biểu diễn sự kết nối. Ba cầu trong hình không đủ để tính độ bền của keo.",
+    "en": "The sketch shows connectivity only. Three bridges cannot determine real adhesive strength."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu bỏ một trong hai cầu trên, còn mấy nhóm mạch liên thông?",
+      "en": "Remove one of the upper two bridges. How many connected groups remain?"
+    },
+    "choices": [
+      {
+        "vi": "Hai nhóm",
+        "en": "Two groups"
+      },
+      {
+        "vi": "Một nhóm",
+        "en": "One group"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Vẫn còn một cầu trên và một cầu dưới nên cả ba mạch vẫn nối nhau.",
+      "en": "One upper and one lower bridge remain, keeping all three chains connected."
+    }
+  },
+  "apply": {
+    "vi": "Quay lại hình ban đầu. Đánh dấu cầu duy nhất mà bỏ đi sẽ tách riêng mạch dưới.",
+    "en": "Return to the original figure. Mark the one bridge whose removal isolates the bottom chain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 13H39M6 30H39M6 47H39M58 13H94M58 30H94M58 47H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 13V30M87 13V30M75 30V47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
