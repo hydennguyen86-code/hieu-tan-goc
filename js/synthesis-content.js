@@ -86944,5 +86944,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 15H18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 26H54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 33H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44H86\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 51H82\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3433",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-preservative",
+  "title": {
+    "vi": "Cùng tên trên nhãn, cùng dạng trong dung dịch không?",
+    "en": "Same label, same form in solution?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-preservative",
+        "tone": "gold",
+        "label": {
+          "vi": "Benzoic acid",
+          "en": "Benzoic acid"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-acids-bases",
+        "tone": "blue",
+        "label": {
+          "vi": "Môi trường acid",
+          "en": "Acidic conditions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So hai tỉ lệ",
+          "en": "Compare proportions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Benzoic acid có thể ở dạng không mang điện hoặc chuyển thành ion benzoate. Trong môi trường acid hơn, tỉ lệ dạng không mang điện thường cao hơn.",
+        "en": "Benzoic acid can be uncharged or form benzoate ions. A more acidic environment generally favours the uncharged form."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hàng thẻ đều có chín chấm. Xanh chỉ dạng không mang điện và cam chỉ ion. Hàng trên có tám chấm xanh, hàng dưới có hai.",
+        "en": "Both rows contain nine counters. Teal means uncharged and orange means ionic. The upper row has eight teal counters and the lower two."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thẻ mô phỏng không cho biết liều dùng hay độ an toàn của thực phẩm.",
+    "en": "These model cards do not specify doses or food safety."
+  },
+  "check": {
+    "question": {
+      "vi": "Tỉ lệ chấm xanh hàng trên gấp mấy lần hàng dưới?",
+      "en": "How many times as large is the upper teal fraction as the lower one?"
+    },
+    "choices": [
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      },
+      {
+        "vi": "6 lần",
+        "en": "6 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai hàng có cùng mẫu số nên so 8 với 2. Hiệu sáu chấm khác với tỉ số bốn lần.",
+      "en": "The denominators match so compare 8 with 2. A difference of six dots is distinct from a ratio of four."
+    }
+  },
+  "apply": {
+    "vi": "Nhân đôi mọi chấm ở hàng dưới. Có thể tiếp tục so riêng số chấm xanh để tìm tỉ số hai tỉ lệ không? Vì sao?",
+    "en": "Double every counter in the lower row. Can raw teal counts still give the ratio of proportions? Why?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3434",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-electrolysis",
+  "title": {
+    "vi": "Hai lượt máy khác công suất có tốn điện như nhau?",
+    "en": "Can different power levels use equal energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-electrolysis",
+        "tone": "gold",
+        "label": {
+          "vi": "Điện phân",
+          "en": "Electrolysis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Công suất điện",
+          "en": "Electric power"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian hoạt động",
+          "en": "Operating time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Điện phân dùng điện năng để thúc đẩy phản ứng hoá học. Khi công suất không đổi, điện năng bằng công suất nhân thời gian.",
+        "en": "Electrolysis uses electrical energy to drive a chemical reaction. At constant power, energy equals power times time."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hình chữ nhật chung gốc. Chiều cao là công suất, chiều rộng là thời gian. Xanh là 40 W trong 30 phút, cam là 20 W trong 60 phút.",
+        "en": "Two rectangles share an origin. Height represents power and width represents time. Teal is 40 W for 30 minutes and orange is 20 W for 60 minutes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Diện tích biểu diễn điện năng đầu vào. Hình không dự đoán lượng sản phẩm.",
+    "en": "Area represents electrical input energy. The diagram does not predict product amounts."
+  },
+  "check": {
+    "question": {
+      "vi": "Lượt nào tiêu thụ nhiều điện năng hơn?",
+      "en": "Which run uses more electrical energy?"
+    },
+    "choices": [
+      {
+        "vi": "Lượt xanh dùng gấp đôi",
+        "en": "Teal uses twice as much"
+      },
+      {
+        "vi": "Hai lượt bằng nhau",
+        "en": "Both are equal"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nửa giờ nhân 40 W và một giờ nhân 20 W đều cho 20 Wh.",
+      "en": "Half an hour at 40 W and one hour at 20 W both give 20 Wh."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hình thứ ba cho 10 W trong hai giờ. Cần mở rộng trục nào để giữ nguyên tỉ lệ?",
+    "en": "Draw a third rectangle for 10 W over two hours. Which axis must extend to preserve the scale?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V52H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 52V12H40V52Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 52H70V32H10Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3435",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-mechanism",
+  "title": {
+    "vi": "Cùng hai chấm, khác cách chia",
+    "en": "Two dots, two ways to share"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-mechanism",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân cắt liên kết",
+          "en": "Bond cleavage"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Cặp electron",
+          "en": "Electron pair"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm theo từng phía",
+          "en": "Count by side"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi liên kết cộng hoá trị bị cắt, mỗi bên có thể nhận một electron hoặc một bên nhận cả cặp.",
+        "en": "When a covalent bond breaks each side may take one electron or one side may take both."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng là một cách chia hai chấm cam của liên kết. Hàng trên chia đều. Hàng dưới cả hai chấm ở bên phải.",
+        "en": "Each row shows a distribution of the two orange bonding electrons. The upper row splits them evenly. Both dots go right below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ đếm electron của liên kết đang xét. Hai hàng là hai khả năng, không phải hai bước liên tiếp.",
+    "en": "Count only the selected bonding electrons. Rows show alternatives, not successive steps."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở hàng dưới, bên phải nhận nhiều hơn bên trái mấy electron của liên kết?",
+      "en": "In the lower row how many more bonding electrons does the right side receive?"
+    },
+    "choices": [
+      {
+        "vi": "1 electron",
+        "en": "1 electron"
+      },
+      {
+        "vi": "2 electron",
+        "en": "2 electrons"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bên phải nhận hai, bên trái không nhận electron nào của cặp. Hiệu là hai.",
+      "en": "The right receives two and the left receives none of this pair. The difference is two."
+    }
+  },
+  "apply": {
+    "vi": "Đổi chỗ hai chấm hàng dưới sang bên trái. Tổng số chấm và kiểu phân cắt có thay đổi không?",
+    "en": "Move both lower dots to the left. Do the total and the cleavage type change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"24\" cy=\"15\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"45\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"15\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"45\" r=\"11\" fill=\"#0f766e\"/><circle cx=\"41\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"59\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"53\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"61\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
