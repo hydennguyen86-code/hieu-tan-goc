@@ -73480,5 +73480,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 51H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 50V15\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 50V20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 50V35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 50V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3280",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-glass",
+  "title": {
+    "vi": "Kính đang bị nén có thể chịu thêm lực kéo thế nào?",
+    "en": "What happens when tension acts on compressed glass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-glass",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp ngoài chịu nén",
+          "en": "Compressed outer layers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Gán dấu cho ứng suất",
+          "en": "Assign signs to stress"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm mốc hết nén",
+          "en": "Find the zero crossing"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mặt cắt mô hình kính cường lực có hai lớp ngoài màu xanh chịu nén và lõi cam chịu kéo. Đường đứng giữa là mốc ứng suất 0.",
+        "en": "A model stress profile for tempered glass shows compressed teal surfaces and an orange core in tension. The vertical line marks zero stress."
+      }
+    ],
+    [
+      {
+        "vi": "Trong bài tính tại một điểm trên bề mặt, ứng suất ban đầu là −30 MPa. Nếu tác động ngoài làm tăng thêm x MPa thì kết quả là −30 + x.",
+        "en": "At one surface point initial stress is −30 MPa. If an external load adds x MPa the result is −30 + x."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là phép cộng ứng suất tại một điểm, không phải dự báo tải trọng làm vỡ kính.",
+    "en": "This adds stresses at one point and cannot predict a breaking load."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cộng thêm 20 MPa, điểm đó còn chịu nén hay đã chịu kéo?",
+      "en": "After adding 20 MPa, is that point compressed or in tension?"
+    },
+    "choices": [
+      {
+        "vi": "Đã chịu kéo",
+        "en": "In tension"
+      },
+      {
+        "vi": "Còn chịu nén",
+        "en": "Still compressed"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "−30 + 20 = −10 MPa. Dấu âm biểu thị nén theo quy ước.",
+      "en": "−30 + 20 = −10 MPa. Negative denotes compression here."
+    }
+  },
+  "apply": {
+    "vi": "Tìm x để ứng suất bằng 0 rồi tính ứng suất khi x tăng thêm 5 MPa từ mốc đó.",
+    "en": "Find x for zero stress and calculate the stress after increasing x by another 5 MPa."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V55\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 8H50V19H20ZM20 41H50V52H20Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 19H80V41H50Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3281",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-nox",
+  "title": {
+    "vi": "Xe sạch hơn mỗi kilômét thì cả tuyến có giảm khí thải?",
+    "en": "Do cleaner vehicles per kilometre cut route emissions?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-nox",
+        "tone": "gold",
+        "label": {
+          "vi": "Oxide nitrogen từ giao thông",
+          "en": "Traffic nitrogen oxides"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhân lượng thải với quãng đường",
+          "en": "Multiply emissions by distance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So tổng theo ngày",
+          "en": "Compare daily totals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "NOₓ từ giao thông có thể tham gia tạo acid trong khí quyển. Bảng mô phỏng tính khối lượng phát thải, không đo nồng độ trong không khí.",
+        "en": "Traffic NOₓ can contribute to acid formation in air. The model tracks emitted mass, not airborne concentration."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh đầu ứng với 100 km ở mức 0,4 g mỗi km. Thanh giữa là 100 km ở mức mới 0,3 g mỗi km. Thanh cam là mức mới khi chạy 120 km.",
+        "en": "Top shows 100 km at 0.4 g per km. Middle shows 100 km at the new 0.3 g per km. Orange uses the new rate over 120 km."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều dài thanh biểu diễn tổng khối lượng. Quãng đường dài hơn làm giảm bớt lợi ích của mức thải mới.",
+    "en": "Bar length represents total mass. Longer travel offsets part of the lower rate’s benefit."
+  },
+  "check": {
+    "question": {
+      "vi": "So thanh cam với thanh đầu, tổng lượng thải giảm bao nhiêu phần trăm?",
+      "en": "How much lower is the orange total than the top total?"
+    },
+    "choices": [
+      {
+        "vi": "10%",
+        "en": "10%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ 40 g xuống 36 g là giảm 4 g trên 40 g. Mức giảm 25% chỉ tính theo từng km.",
+      "en": "From 40 to 36 g saves 4 out of 40 g. The 25% drop applies per kilometre only."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chạy 150 km ở mức mới, tổng lượng thải có còn dưới 40 g không? Giải thích.",
+    "en": "Would 150 km at the new rate still emit under 40 g? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 27H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 45H82\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3282",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-titanium",
+  "title": {
+    "vi": "Đọc độ dày màng bảo vệ trên ảnh phóng đại",
+    "en": "Reading a protective film on an enlarged image"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-titanium",
+        "tone": "gold",
+        "label": {
+          "vi": "Màng oxide trên titan",
+          "en": "Oxide on titanium"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "blue",
+        "label": {
+          "vi": "Dùng thanh chuẩn",
+          "en": "Use a scale bar"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi chiều dài theo tỉ số",
+          "en": "Convert lengths by ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Titan tiếp xúc với oxygen tạo màng oxide mỏng giúp hạn chế ăn mòn. Trong lát cắt minh họa, cam là màng và xanh là phần kim loại được vẽ.",
+        "en": "Titanium forms a thin protective oxide in contact with oxygen. In the illustrative section orange is the film and teal is part of the metal."
+      }
+    ],
+    [
+      {
+        "vi": "Trên bản in, thanh chuẩn dài 30 mm biểu diễn 20 nm. Màng cam dày 6 mm trên giấy. Cả hai chiều dùng cùng độ phóng đại.",
+        "en": "On paper a 30 mm scale bar represents 20 nm. The orange film measures 6 mm on paper. Both axes use the same magnification."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình giả định chỉ minh họa cách đọc thước, không ấn định độ dày mọi màng oxide.",
+    "en": "The example teaches scale reading and does not set a universal film thickness."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ dày thật theo thước chuẩn là bao nhiêu?",
+      "en": "What thickness does the scale imply?"
+    },
+    "choices": [
+      {
+        "vi": "4 nm",
+        "en": "4 nm"
+      },
+      {
+        "vi": "6 nm",
+        "en": "6 nm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "6 mm bằng một phần năm thanh chuẩn nên màng dày một phần năm của 20 nm.",
+      "en": "Six millimetres is one fifth of the bar, so the film is one fifth of 20 nm thick."
+    }
+  },
+  "apply": {
+    "vi": "Nếu in ảnh nhỏ đi một nửa, ghi chiều dài thanh chuẩn và độ dày màng trên giấy rồi kiểm tra kết quả theo nm.",
+    "en": "Print at half size. Label the new bar and film measurements on paper and recheck the nanometre result."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 17H92V51H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 11H92V17H8Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 42H45\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
