@@ -1376,6 +1376,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-mr-why', 'c8-salt-crackle', 'vì sao muối hột nổ lách tách khi rang mà muối tinh thì gần như im', 'why coarse sea salt crackles in a hot pot and whether it turns into something new', 'c8mr-c1 c8mr-p1 c8mr-p2 c8mr-p3 c8mr-a1'),
+    S('c8-mr-act', 'c8-salt-crackle', 'tính khối lượng muối còn lại sau khi rang, đọc bảng bốn loại muối và chọn loại hợp', 'working out the mass left after heating wet salt, reading a table of four salts and choosing one', 'c8mr-c2 c8mr-p4 c8mr-p5 c8mr-p6 c8mr-a2 c8mr-a3'),
     S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
     S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
