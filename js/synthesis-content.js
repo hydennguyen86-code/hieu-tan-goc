@@ -76120,5 +76120,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 8h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 8h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 8h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 36h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 36h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 36h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 36h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3310",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-siphon",
+  "title": {
+    "vi": "Đo độ chênh của xi phông từ đâu?",
+    "en": "Where do we measure a siphon’s driving head?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-siphon",
+        "tone": "gold",
+        "label": {
+          "vi": "Ống đầy nước qua thành bể",
+          "en": "Water-filled tube over a tank"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-fluid-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đầu mốc cùng áp suất khí quyển",
+          "en": "Two reference points at atmospheric pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Trừ độ cao cùng mốc",
+          "en": "Subtract heights from one datum"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bể hở có mặt nước cao 50 cm so với sàn. Miệng ra tự do cao 20 cm. Đỉnh ống cao 80 cm. Coi dòng nước trong ống liên tục.",
+        "en": "An open tank has its water surface 50 cm above the floor. The free outlet is at 20 cm and the crest at 80 cm. Assume continuous flow in the tube."
+      }
+    ],
+    [
+      {
+        "vi": "Hai vạch ngang bên phải đánh dấu mặt nước và miệng ra. Độ chênh giữa hai mức này tạo động lực cho dòng chảy.",
+        "en": "The two right-hand marks show the water surface and outlet. Their elevation difference drives the flow."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đỉnh ống ảnh hưởng áp suất bên trong nhưng không phải mốc trên để tính độ chênh này.",
+    "en": "The crest affects internal pressure but is not the upper reference for this head."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ chênh tạo dòng ban đầu là bao nhiêu?",
+      "en": "What is the initial driving head?"
+    },
+    "choices": [
+      {
+        "vi": "60 cm",
+        "en": "60 cm"
+      },
+      {
+        "vi": "30 cm",
+        "en": "30 cm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "50 − 20 = 30 cm. Hiệu 80 − 20 lấy nhầm đỉnh ống.",
+      "en": "50 − 20 = 30 cm. Using 80 − 20 incorrectly starts at the crest."
+    }
+  },
+  "apply": {
+    "vi": "Khi mặt nước hạ xuống 40 cm và đầu hút vẫn ngập, hãy vẽ lại hai vạch và tính độ chênh mới.",
+    "en": "With the inlet still submerged and surface at 40 cm, redraw the marks and find the new head."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 14V48H45V14M5 55H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 25H43V46H9Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 38V7H74V43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 25H91M78 43H91\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3311",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-horseshoecrab",
+  "title": {
+    "vi": "Tra bảng tuần hoàn để phân biệt hai kim loại trong máu",
+    "en": "Identifying two metals in oxygen carriers"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-horseshoecrab",
+        "tone": "gold",
+        "label": {
+          "vi": "Protein vận chuyển oxygen",
+          "en": "Oxygen transport proteins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-periodic-table",
+        "tone": "blue",
+        "label": {
+          "vi": "Số hiệu nguyên tử",
+          "en": "Atomic number"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "So số proton",
+          "en": "Compare proton counts"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hemocyanin của sam dùng đồng để gắn oxygen. Hemoglobin của người dùng sắt. Màu của protein còn phụ thuộc môi trường hóa học quanh kim loại.",
+        "en": "Horseshoe crab hemocyanin uses copper to bind oxygen. Human haemoglobin uses iron. Protein colour also depends on the metal’s chemical surroundings."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh trên biểu diễn 26 proton của một hạt nhân Fe. Thanh dưới biểu diễn 29 proton của một hạt nhân Cu. Đoạn cam là phần chênh lệch.",
+        "en": "The upper bar represents 26 protons in one Fe nucleus. The lower shows 29 in one Cu nucleus. Orange marks the difference."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều dài thanh không biểu diễn lượng kim loại trong máu.",
+    "en": "Bar lengths do not measure the amount of metal in blood."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai hạt nhân trên chênh nhau bao nhiêu proton?",
+      "en": "How many protons separate these nuclei?"
+    },
+    "choices": [
+      {
+        "vi": "3",
+        "en": "3"
+      },
+      {
+        "vi": "55",
+        "en": "55"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy 29 trừ 26. Cộng lại sẽ cho tổng số proton của hai hạt nhân.",
+      "en": "Subtract 26 from 29. Adding gives the combined proton count of both nuclei."
+    }
+  },
+  "apply": {
+    "vi": "Dùng bảng tuần hoàn tìm hai nguyên tố có số hiệu nằm giữa Fe và Cu. Xếp bốn thẻ theo số proton tăng dần.",
+    "en": "Find the two elements with atomic numbers between Fe and Cu. Sort all four cards by increasing proton count."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 13H87M9 39H96\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 52H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3312",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-indigo",
+  "title": {
+    "vi": "Màu xanh trở lại trên sợi vải như thế nào?",
+    "en": "How does blue return to indigo cloth?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-indigo",
+        "tone": "gold",
+        "label": {
+          "vi": "Dạng tan thấm vào sợi",
+          "en": "Soluble form enters fibres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-redox",
+        "tone": "blue",
+        "label": {
+          "vi": "Oxygen oxi hóa dạng khử",
+          "en": "Oxygen oxidises the reduced form"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm vùng đã chuyển xanh",
+          "en": "Count blue regions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong quá trình nhuộm chàm, dạng khử tan có thể thấm vào sợi. Khi bị oxygen oxi hóa, chàm xanh ít tan hình thành trở lại.",
+        "en": "During indigo dyeing the soluble reduced form enters fibres. Oxidation by oxygen restores poorly soluble blue indigo."
+      }
+    ],
+    [
+      {
+        "vi": "Ba hàng là ba ảnh mô phỏng cách đều thời gian của cùng mười vùng vải. Số vùng đạt ngưỡng xanh lần lượt là 2, 6 và 9.",
+        "en": "Rows show the same ten cloth regions at equal time intervals. Counts reaching the blue threshold are 2, 6 and 9."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đếm vùng vượt ngưỡng màu không trực tiếp cho biết lượng chất đã phản ứng.",
+    "en": "Counting regions above a colour threshold does not directly measure the amount reacted."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng nào có nhiều vùng mới chuyển xanh hơn?",
+      "en": "Which interval adds more blue regions?"
+    },
+    "choices": [
+      {
+        "vi": "Ảnh 1 đến 2",
+        "en": "Images 1 to 2"
+      },
+      {
+        "vi": "Ảnh 2 đến 3",
+        "en": "Images 2 to 3"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lần đầu tăng 4 vùng. Lần sau tăng 3 vùng dù ảnh cuối có nhiều vùng xanh nhất.",
+      "en": "The first gain is four and the second three, although the final image has the most blue regions."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chụp lại bằng máy ảnh khác, cần giữ những điều kiện nào để so màu công bằng? Nêu hai điều kiện.",
+    "en": "If using another camera, name two conditions to keep consistent for a fair colour comparison."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"22\" cy=\"12\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"30\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"38\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"46\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"54\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"62\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"70\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"78\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"86\" cy=\"12\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"14\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"22\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"30\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"38\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"46\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"54\" cy=\"30\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"62\" cy=\"30\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"70\" cy=\"30\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"78\" cy=\"30\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"86\" cy=\"30\" r=\"3.3\" fill=\"#fde68a\"/><circle cx=\"14\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"22\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"30\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"38\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"46\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"54\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"62\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"70\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"78\" cy=\"48\" r=\"3.3\" fill=\"#3730a3\"/><circle cx=\"86\" cy=\"48\" r=\"3.3\" fill=\"#fde68a\"/></svg>"
+  }
 }
 ];
