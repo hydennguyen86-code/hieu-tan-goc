@@ -68992,5 +68992,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H50V17H10ZM10 31H90V47H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 39H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3229",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-organelles",
+  "title": {
+    "vi": "Kiện hàng trong tế bào đã đi bao xa?",
+    "en": "How far did the cell cargo travel?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-organelles",
+        "tone": "gold",
+        "label": {
+          "vi": "Protein động cơ chở túi màng",
+          "en": "Motor proteins transport vesicles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo đường đi trên vi ống",
+          "en": "Measure travel along microtubules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "green",
+        "label": {
+          "vi": "Phân biệt đường đi với độ dịch chuyển",
+          "en": "Separate path length from displacement"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong hoạt hình, một túi màng đi 4 µm theo ray ngang rồi chuyển sang ray dọc đi thêm 3 µm. Hai ray vuông góc.",
+        "en": "In an animation a vesicle travels 4 µm horizontally then switches tracks and moves 3 µm vertically. The tracks are perpendicular."
+      }
+    ],
+    [
+      {
+        "vi": "Đường xanh dài 7 µm. Đường cam nối hai đầu chỉ dài 5 µm theo định lí Pythagore.",
+        "en": "The teal path measures 7 µm. The orange line between endpoints is only 5 µm by the Pythagorean theorem."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tốc độ trung bình dùng toàn bộ đường túi đã đi, kể cả khi đổi hướng.",
+    "en": "Average speed uses the full distance travelled even when direction changes."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu hết 5 giây, tốc độ trung bình là bao nhiêu?",
+      "en": "What is the average speed over five seconds?"
+    },
+    "choices": [
+      {
+        "vi": "1,4 µm mỗi giây",
+        "en": "1.4 µm per second"
+      },
+      {
+        "vi": "1 µm mỗi giây",
+        "en": "1 µm per second"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy 7 µm chia 5 giây. Dùng 5 µm chỉ cho độ lớn vận tốc trung bình.",
+      "en": "Divide 7 µm by five seconds. Using 5 µm gives the magnitude of average velocity instead."
+    }
+  },
+  "apply": {
+    "vi": "Thêm hành trình quay về đúng đường cũ. Tính tổng quãng đường và độ dịch chuyển cuối cùng.",
+    "en": "Add a return along the same tracks. Find total distance and final displacement."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 46H58V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L58 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"10\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3230",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-plant-response",
+  "title": {
+    "vi": "Đo cây nghiêng từ đường nào?",
+    "en": "Which line measures a shoot’s tilt?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-plant-response",
+        "tone": "gold",
+        "label": {
+          "vi": "Chồi hướng về phía sáng",
+          "en": "A shoot bends towards light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "Chọn đường thẳng đứng làm mốc",
+          "en": "Use a vertical reference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Giữ máy ảnh cố định",
+          "en": "Keep the camera fixed"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai nét biểu diễn hướng chồi ở hai thời điểm khi đèn ở bên phải. Phía ít sáng có thể kéo dài nhanh hơn làm chồi cong về phía sáng.",
+        "en": "Two lines show shoot orientation at two times with light on the right. Faster elongation on the shaded side can bend the shoot towards light."
+      }
+    ],
+    [
+      {
+        "vi": "Đo từ phương đứng, nét xanh nghiêng 30° và nét cam nghiêng 60°. Đo từ phương ngang bên phải thì hai số đảo chỗ.",
+        "en": "From vertical the teal line tilts 30° and orange 60°. From the rightward horizontal the readings reverse."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai nét chỉ hướng, không đo sự tăng chiều dài của chồi.",
+    "en": "The lines show direction, not shoot growth in length."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ xanh sang cam, góc nghiêng so với phương đứng tăng bao nhiêu?",
+      "en": "How much does tilt from vertical increase from teal to orange?"
+    },
+    "choices": [
+      {
+        "vi": "60°",
+        "en": "60°"
+      },
+      {
+        "vi": "30°",
+        "en": "30°"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Góc sau trừ góc trước bằng 60° − 30° = 30°.",
+      "en": "Subtract the initial angle from the final one to get 60° − 30° = 30°."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ảnh thứ hai bị xoay, hãy chọn một vật chuẩn trong khung để căn lại trước khi đo.",
+    "en": "If the second photo was rotated, choose a reference object in the frame to realign it before measuring."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M30 51V7M10 51H86\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 51L50 16.36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 51L64.64 31\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"85\" cy=\"15\" r=\"7\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3231",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-ostrich",
+  "title": {
+    "vi": "Hai loài chim không bay có nhất thiết là họ hàng gần nhất?",
+    "en": "Are two flightless birds necessarily closest relatives?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-ostrich",
+        "tone": "gold",
+        "label": {
+          "vi": "Mất khả năng bay",
+          "en": "Loss of flight"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-tree",
+        "tone": "blue",
+        "label": {
+          "vi": "Tìm điểm phân nhánh chung",
+          "en": "Find the shared branch point"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "So hai cách gom nhóm",
+          "en": "Compare two groupings"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cây giả định gồm bốn loài A, B, C, D từ trên xuống. Cam là không bay, xanh là bay được. Đây là mô hình để xét sự mất khả năng bay ở nhiều dòng chim.",
+        "en": "A hypothetical tree shows A, B, C, D from top to bottom. Orange means flightless and teal means flying. The model explores loss of flight in separate lineages."
+      }
+    ],
+    [
+      {
+        "vi": "Theo khả năng bay, A cùng nhóm với C. Theo tổ tiên chung gần nhất, A cùng nhánh với B.",
+        "en": "By flight ability A groups with C. By most recent common ancestry A pairs with B."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một đặc điểm giống nhau chưa đủ để dựng cây họ hàng.",
+    "en": "One shared trait alone cannot establish a family tree."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu tổ tiên gốc biết bay và không loài nào lấy lại khả năng bay đã mất, cần ít nhất mấy lần mất khả năng bay?",
+      "en": "If the root could fly and flight never returned after loss, what is the minimum number of losses?"
+    },
+    "choices": [
+      {
+        "vi": "Một lần",
+        "en": "Once"
+      },
+      {
+        "vi": "Hai lần",
+        "en": "Twice"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mất một lần ở tổ tiên chung của A và C sẽ khiến cả B và D không bay được, trái với hình.",
+      "en": "A single loss at the shared ancestor of A and C would also make B and D flightless, contradicting the diagram."
+    }
+  },
+  "apply": {
+    "vi": "Đổi B thành chim không bay. Đánh dấu hai nhánh có thể mất khả năng bay để giải thích hình mới.",
+    "en": "Change B to flightless. Mark two branches where flight could have been lost to explain the new pattern."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H23V15H45V6H87M45 15V23H87M23 30V45H45V37H87M45 45V54H87\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"87\" cy=\"6\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"23\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"37\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"54\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
