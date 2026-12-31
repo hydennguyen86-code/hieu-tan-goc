@@ -82984,5 +82984,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H32L40 25H90M10 48H39L42 34L45 54L48 40L51 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 7V55\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3388",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-virus-uses",
+  "title": {
+    "vi": "Bốn thẻ có hình có đại diện cho cả triển lãm?",
+    "en": "Do four illustrated cards represent the whole exhibit?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-virus-uses",
+        "tone": "gold",
+        "label": {
+          "vi": "Ứng dụng của virus",
+          "en": "Virus applications"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc bảng thẻ",
+          "en": "Read a card display"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ minh hoạ",
+          "en": "Illustrated share"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Virus có tính đặc hiệu với tế bào chủ. Triển lãm giới thiệu ứng dụng trong y học và nông nghiệp qua hai hàng thẻ.",
+        "en": "Viruses have host cell specificity. An exhibit presents medical and agricultural applications in two rows of cards."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng có ba thẻ. Chấm cam đánh dấu thẻ có hình minh hoạ. Các thẻ còn lại chỉ có chữ.",
+        "en": "Each row has three cards. An orange dot marks an illustrated card. Other cards contain only text."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số thẻ phản ánh cách trưng bày, không đo hiệu quả của ứng dụng.",
+    "en": "Card counts describe the display, not how effective an application is."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần nào trong cả sáu thẻ có hình?",
+      "en": "What fraction of all six cards have pictures?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      },
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi hàng có hai chấm cam. Bốn trong sáu thẻ tương ứng hai phần ba.",
+      "en": "Each row has two orange dots. Four of six cards is two thirds."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một thẻ chỉ có chữ vào mỗi hàng. Tính lại tỉ lệ có hình rồi giải thích vì sao nó giảm.",
+    "en": "Add one text-only card to each row. Recalculate the illustrated share and explain the drop."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M11 7h18v18h-18Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 35h18v18h-18Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 7h18v18h-18Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 35h18v18h-18Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 7h18v18h-18Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 35h18v18h-18Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3389",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-wrinkle",
+  "title": {
+    "vi": "Dải giấy ngắn đi hay chỉ gấp nếp?",
+    "en": "Did the paper shorten or just fold?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-wrinkle",
+        "tone": "gold",
+        "label": {
+          "vi": "Đầu ngón tay nhăn",
+          "en": "Wrinkled fingertips"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Thay đổi bên dưới da",
+          "en": "Changes beneath skin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Chiều dài và khoảng cách",
+          "en": "Length and span"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi đầu ngón tay ngâm nước, co mạch có thể làm giảm thể tích mô bên dưới và da hình thành nếp.",
+        "en": "When fingertips soak in water, vessel constriction can reduce tissue volume underneath and skin can wrinkle."
+      }
+    ],
+    [
+      {
+        "vi": "Dải giấy dài 80 mm được gấp thành tám đoạn nghiêng dài 10 mm. Mỗi đoạn chỉ chiếm 8 mm theo chiều ngang.",
+        "en": "An 80 mm strip folds into eight sloping segments of 10 mm each. Each spans only 8 mm horizontally."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giấy chỉ minh hoạ hình học của nếp gấp. Đường mảnh đánh dấu khoảng cách giữa hai đầu.",
+    "en": "Paper models only fold geometry. The thin line marks the span between the ends."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi gấp, hai đầu cách nhau bao nhiêu?",
+      "en": "How far apart are the ends after folding?"
+    },
+    "choices": [
+      {
+        "vi": "64 mm",
+        "en": "64 mm"
+      },
+      {
+        "vi": "80 mm",
+        "en": "80 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tám lần 8 mm bằng 64 mm. Đo men theo nếp vẫn được 80 mm.",
+      "en": "Eight times 8 mm gives 64 mm. Measuring along the folds still gives 80 mm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu khoảng ngang mỗi đoạn giảm còn 6 mm, tính khoảng cách mới và cho biết chiều dài giấy có đổi không.",
+    "en": "If each horizontal span falls to 6 mm, find the new overall span. Does the paper length change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 44L26 38L34 44L42 38L50 44L58 38L66 44L74 38L82 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 51H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3390",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-telomere",
+  "title": {
+    "vi": "Hai đầu dây đánh dấu bị mòn bao nhiêu?",
+    "en": "How much is lost from both ends of a marked cord?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-telomere",
+        "tone": "gold",
+        "label": {
+          "vi": "Đầu mút nhiễm sắc thể",
+          "en": "Telomeres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-cell-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Các lần phân chia",
+          "en": "Cell divisions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng hai phần thay đổi",
+          "en": "Add both changes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở nhiều tế bào cơ thể, đoạn DNA bảo vệ hai đầu nhiễm sắc thể có thể ngắn dần qua các lần phân chia.",
+        "en": "In many body cells protective DNA at chromosome ends can shorten over successive divisions."
+      }
+    ],
+    [
+      {
+        "vi": "Ba ảnh dây mô hình từ trên xuống có phần giữa dài 8 cm. Mỗi đầu cam dài lần lượt 4, 3 rồi 2 cm.",
+        "en": "From top to bottom three cord models have an 8 cm centre. Each orange end measures 4, then 3, then 2 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài giả định giúp tập đo. Mức thay đổi thực tế không cố định và không cho biết chính xác tuổi một người.",
+    "en": "These example lengths are for measurement. Real changes vary and cannot tell a precise age."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ ảnh đầu đến ảnh cuối, tổng chiều dài giảm bao nhiêu?",
+      "en": "How much total length is lost from first to last?"
+    },
+    "choices": [
+      {
+        "vi": "4 cm",
+        "en": "4 cm"
+      },
+      {
+        "vi": "2 cm",
+        "en": "2 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi đầu mất 2 cm. Cả hai đầu mất 4 cm, phần giữa giữ nguyên.",
+      "en": "Each end loses 2 cm. Both together lose 4 cm while the centre stays unchanged."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một dây có hai đầu dài 1 và 3 cm. So tổng chiều dài với ảnh cuối. Tổng có cho biết từng đầu dài bao nhiêu không?",
+    "en": "Draw a cord with ends of 1 and 3 cm. Compare its length with the last image. Can the total reveal each end length?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M30 12H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H27M73 12H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 30H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 30H27M73 30H85\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 48H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 48H27M73 48H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
