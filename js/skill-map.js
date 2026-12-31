@@ -1374,6 +1374,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-eu-why', 'b8-bullfrog-rain', 'vì sao ễnh ương im re cả mùa khô mà mưa lớn xong lại kêu dậy cả xóm', 'why chubby frogs call so loudly right after heavy rain', 'b8eu-c1 b8eu-p1 b8eu-p2 b8eu-p3 b8eu-a1'),
+    S('b8-eu-act', 'b8-bullfrog-rain', 'tính số ễnh ương con nở được từ một ổ trứng, đọc bảng bốn vũng nước và chọn vũng hợp', 'working out how many young frogs one clutch gives, reading a table of four pools and choosing one', 'b8eu-c2 b8eu-p4 b8eu-p5 b8eu-p6 b8eu-a2 b8eu-a3'),
     S('b8-lx-why', 'b8-bark-lichen', 'vì sao những mảng địa y trên thân cây cho ta biết không khí quanh đó ra sao', 'why the patches on tree bark can tell us about the air', 'b8lx-c1 b8lx-p1 b8lx-p2 b8lx-p3 b8lx-a1'),
     S('b8-lx-act', 'b8-bark-lichen', 'tính tuổi một mảng địa y, đọc bảng bốn chỗ và chọn chỗ theo dõi', 'working out the age of a lichen patch, reading a table of four sites and choosing one', 'b8lx-c2 b8lx-p4 b8lx-p5 b8lx-p6 b8lx-a2 b8lx-a3'),
     S('b8-cb-why', 'b8-climbing-perch', 'vì sao cá rô đồng bò được trên đất ướt mà chưa chết ngạt', 'why a climbing perch can leave its pond and stay alive on wet ground', 'b8cb-c1 b8cb-p1 b8cb-p2 b8cb-p3 b8cb-a1'),
