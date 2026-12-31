@@ -1388,6 +1388,8 @@
     S('c8-st-yield', 'c8-stoichiometry', 'hiệu suất phản ứng', 'reaction yield', 'c8st-chk1 c8st-p3 c8st-a1 c8st-a2 c8st-a3'),
     S('c8-rr-factors', 'c8-reaction-rate', 'các yếu tố ảnh hưởng tốc độ phản ứng', 'factors affecting reaction rate', 'c8rr-p1 c8rr-p2 c8rr-p3 c8rr-a1 c8rr-a3'),
     S('c8-rr-catalyst', 'c8-reaction-rate', 'chất xúc tác', 'catalysts', 'c8rr-chk1 c8rr-p4 c8rr-a2'),
+    S('c8-bb-why', 'c8-banana-blossom', 'vì sao rau quả cắt ra chỉ thâm ở chỗ tế bào bị rách và gặp không khí, và nước chanh làm phản ứng ấy chậm lại thế nào', 'why cut fruit turns brown only where cells are torn and air can reach, and how lemon juice slows that reaction', 'c8bb-c1 c8bb-p1 c8bb-p2 c8bb-p3 c8bb-a1'),
+    S('c8-bb-act', 'c8-banana-blossom', 'tính lượng nước cốt chanh cần pha, đọc bảng bốn cách ngâm và chọn cách giữ lát cắt trắng', 'working out how much lemon juice a bowl needs, reading a table of four ways to soak and choosing how to keep slices pale', 'c8bb-c2 c8bb-p4 c8bb-p5 c8bb-p6 c8bb-a2 c8bb-a3'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
