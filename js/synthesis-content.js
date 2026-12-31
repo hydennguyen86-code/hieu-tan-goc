@@ -74008,5 +74008,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"15\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"15\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"15\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"15\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"44\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"44\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"44\" r=\"3.4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3286",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-meiosis",
+  "title": {
+    "vi": "Hai cặp nhiễm sắc thể tạo mấy kiểu thẻ?",
+    "en": "How many cards can two chromosome pairs make?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-meiosis",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi cặp góp một chiếc",
+          "en": "One chromosome from each pair"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai lựa chọn độc lập",
+          "en": "Two independent choices"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm tổ hợp có thể có",
+          "en": "Count possible combinations"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình có một cặp dài và một cặp ngắn. Hai màu phân biệt nguồn gốc trong từng cặp. Giả sử phân li độc lập và bỏ qua trao đổi chéo.",
+        "en": "The model has a long pair and a short pair. Colours distinguish origins within each pair. Assume independent assortment without crossing over."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi thẻ lấy một chiếc dài và một chiếc ngắn. Có 2 × 2 = 4 kiểu qua nhiều lần giảm phân.",
+        "en": "Each card takes one long and one short chromosome. Two times two gives four possible types across many meioses."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn thẻ là các khả năng, không nhất thiết là bốn sản phẩm của một lần giảm phân.",
+    "en": "Cards represent possibilities, not necessarily the four products of one meiosis."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu bốn kiểu đồng khả năng, xác suất thẻ có hai màu khác nhau là bao nhiêu?",
+      "en": "If all four types are equally likely, what is the chance of two different colours?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thẻ thứ hai và thứ ba có hai màu, tức hai trong bốn kiểu.",
+      "en": "Cards two and three have different colours, giving two of four types."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một cặp nữa cũng phân li độc lập. Vẽ hai cách mở rộng mỗi thẻ rồi đếm tổng số kiểu.",
+    "en": "Add another independently assorting pair. Draw both extensions of each card and count the resulting types."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M4 8h18v44h-18Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 15v30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 23v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 8h18v44h-18Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 15v30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 23v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 8h18v44h-18Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 15v30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M67 23v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 8h18v44h-18Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 15v30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M92 23v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3287",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-seahorse",
+  "title": {
+    "vi": "Ai tạo trứng và ai mang phôi cá ngựa?",
+    "en": "Who makes the eggs and who carries seahorse embryos?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-seahorse",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân biệt vai trò sinh sản",
+          "en": "Distinguish reproductive roles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-animal-repro",
+        "tone": "blue",
+        "label": {
+          "vi": "Xác định giới theo giao tử",
+          "en": "Identify sex by gamete type"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hai hàng nhiệm vụ",
+          "en": "Read two rows of roles"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cột trái là cá cái, cột phải là cá đực. Hàng trên ghi vai trò tạo trứng, hàng dưới ghi vai trò mang phôi trong túi.",
+        "en": "Left represents the female and right the male. The upper row records egg production and the lower row records carrying embryos in a pouch."
+      }
+    ],
+    [
+      {
+        "vi": "Chấm cam đánh dấu cá cái tạo trứng. Chấm xanh cho biết cá đực giữ phôi trong túi sau khi nhận trứng.",
+        "en": "Orange marks egg production by the female. Teal marks the male carrying embryos in his pouch after receiving eggs."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm đánh dấu một vai trò, không biểu diễn số con non.",
+    "en": "Dots indicate roles rather than numbers of young."
+  },
+  "check": {
+    "question": {
+      "vi": "Thêm hàng tạo tinh trùng thì đặt chấm ở cột nào?",
+      "en": "Which column gets a dot for sperm production?"
+    },
+    "choices": [
+      {
+        "vi": "Cột phải",
+        "en": "Right column"
+      },
+      {
+        "vi": "Cột trái",
+        "en": "Left column"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cá đực tạo tinh trùng dù cũng đảm nhiệm việc mang phôi.",
+      "en": "The male produces sperm even though he also carries embryos."
+    }
+  },
+  "apply": {
+    "vi": "Dùng bảng để giải thích cho bạn vì sao nhìn riêng túi mang phôi không đủ để kết luận con vật tạo trứng.",
+    "en": "Use the table to explain why seeing a brood pouch alone cannot identify the egg producer."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 30H93M50 6V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"16\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"7\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3288",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-evidence",
+  "title": {
+    "vi": "Bảo tàng ghép họ hàng từ các dấu hiệu nào?",
+    "en": "How does a museum compare clues to kinship?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-evidence",
+        "tone": "gold",
+        "label": {
+          "vi": "So đặc điểm tương ứng",
+          "en": "Compare corresponding traits"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-tree",
+        "tone": "blue",
+        "label": {
+          "vi": "Đề xuất nhánh gần nhau",
+          "en": "Propose a close pair"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm tập đặc điểm chung",
+          "en": "Find shared features"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba hàng là ba mẫu A, B, C. Bảy cột là bảy đặc điểm giả định. Xanh nghĩa là có, xám nghĩa là không có.",
+        "en": "Rows represent specimens A, B and C. Columns represent seven hypothetical traits. Teal means present and grey absent."
+      }
+    ],
+    [
+      {
+        "vi": "A có các dấu hiệu 1, 2, 3, 6. B có thêm dấu hiệu 7. C có 1, 4, 5, 7. A và B là cặp đáng kiểm tra thêm.",
+        "en": "A has traits 1, 2, 3 and 6. B also has 7. C has 1, 4, 5 and 7. A and B are a pair worth investigating."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đếm điểm giống nhau chỉ gợi giả thuyết. Cần phân biệt đặc điểm tổ tiên với đặc điểm mới và đối chiếu nguồn khác.",
+    "en": "Similarity counts suggest a hypothesis. Distinguish ancestral from derived traits and check other evidence."
+  },
+  "check": {
+    "question": {
+      "vi": "Dấu hiệu nào có ở cả ba mẫu?",
+      "en": "Which trait occurs in all three specimens?"
+    },
+    "choices": [
+      {
+        "vi": "Dấu hiệu 1",
+        "en": "Trait 1"
+      },
+      {
+        "vi": "Dấu hiệu 7",
+        "en": "Trait 7"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chỉ cột đầu có ba chấm xanh. Mẫu A thiếu dấu hiệu 7.",
+      "en": "Only the first column has three teal dots. A lacks trait 7."
+    }
+  },
+  "apply": {
+    "vi": "Liệt kê các dấu hiệu chỉ A và B cùng có mà C thiếu. Nêu thêm một nguồn bằng chứng để kiểm tra quan hệ này.",
+    "en": "List traits shared by A and B but absent in C. Name another source of evidence to test the relationship."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"12\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"74\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"12\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"30\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"74\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"48\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"38\" cy=\"48\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"50\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"48\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
