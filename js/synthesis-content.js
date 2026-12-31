@@ -88528,5 +88528,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H50\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H58M10 44H42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3451",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-flush",
+  "title": {
+    "vi": "Tại sao thẻ dồn lại ở khay giữa?",
+    "en": "Why do cards pile up in the middle tray?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-flush",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất trung gian",
+          "en": "Intermediate substance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai bước nối tiếp",
+          "en": "Two successive steps"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối số thẻ",
+          "en": "Card balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong quá trình chuyển hoá ethanol, ethanal là chất trung gian. Nếu được tạo ra nhanh hơn bị chuyển hoá tiếp, nó có thể tích lại.",
+        "en": "Ethanal is an intermediate in ethanol metabolism. It can accumulate when formed faster than it is processed further."
+      }
+    ],
+    [
+      {
+        "vi": "Trong trò chơi trên giấy, khay trống nhận năm thẻ từ bên trái rồi chuyển hai thẻ sang phải. Ba chấm cam là phần còn lại.",
+        "en": "In a paper game an empty tray receives five cards from the left and passes two to the right. Three orange dots show what remains."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thẻ chỉ mô phỏng lượng vào và ra. Không suy ra mức tiêu thụ an toàn từ hình.",
+    "en": "Cards model input and output only. The picture cannot establish a safe consumption level."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu lượt sau cũng nhận năm và chuyển hai, cuối lượt khay có bao nhiêu thẻ?",
+      "en": "If five arrive and two leave again, how many cards remain after the second round?"
+    },
+    "choices": [
+      {
+        "vi": "6 thẻ",
+        "en": "6 cards"
+      },
+      {
+        "vi": "3 thẻ",
+        "en": "3 cards"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đã có ba thẻ từ lượt đầu. Lượt sau thêm ba nên tổng là sáu.",
+      "en": "Three remain from round one. Three more bring the total to six."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lượt ba khi không nhận thêm thẻ và chuyển đi hai. Vì sao khay chưa trống ngay?",
+    "en": "Draw round three with no arrivals and two departures. Why is the tray not empty yet?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H29L23 24M29 30L23 36M71 30H94L88 24M94 30L88 36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 12V48H65V12\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"41\" cy=\"38\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"38\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"59\" cy=\"38\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3452",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-genetech",
+  "title": {
+    "vi": "Nhãn nói về sản phẩm hay cách tạo ra nó?",
+    "en": "Does a label describe a product or its origin?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-genetech",
+        "tone": "gold",
+        "label": {
+          "vi": "Công nghệ gene",
+          "en": "Gene technology"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Protein và nguồn gốc",
+          "en": "Proteins and origins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc bằng chứng",
+          "en": "Read the evidence"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một số protein được sản xuất nhờ công nghệ gene. Chỉ biết tên protein chưa đủ để xác định cách sản xuất.",
+        "en": "Some proteins are made using gene technology. A protein name alone does not establish how it was produced."
+      }
+    ],
+    [
+      {
+        "vi": "Trên ba thẻ triển lãm, chấm xanh cho biết thẻ ghi tên protein. Chấm cam cho biết thẻ ghi rõ có dùng công nghệ gene.",
+        "en": "On three exhibit cards teal means a protein is named. Orange means the card explicitly mentions production using gene technology."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Không có chấm cam nghĩa là thiếu thông tin về phương pháp, không đồng nghĩa với việc loại trừ phương pháp đó.",
+    "en": "No orange dot means the method is unspecified, not ruled out."
+  },
+  "check": {
+    "question": {
+      "vi": "Thẻ nào cung cấp đủ cả tên protein và phương pháp?",
+      "en": "Which card gives both a protein name and a method?"
+    },
+    "choices": [
+      {
+        "vi": "Thẻ trái",
+        "en": "Left card"
+      },
+      {
+        "vi": "Thẻ giữa",
+        "en": "Middle card"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chỉ thẻ giữa có cả hai màu. Thẻ trái chỉ cho biết tên protein.",
+      "en": "Only the middle card has both colours. The left card only names a protein."
+    }
+  },
+  "apply": {
+    "vi": "Viết một câu hỏi về thông tin còn thiếu cho mỗi thẻ ngoài cùng. Phân biệt chưa biết với biết là không.",
+    "en": "Write a question about missing information for each outer card. Distinguish unknown from known to be absent."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 8h22v44h-22Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 8h22v44h-22Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 8h22v44h-22Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"40\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"40\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3453",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-energy",
+  "title": {
+    "vi": "Xích đu xuống thấp, năng lượng đi đâu?",
+    "en": "Where does energy go as a swing descends?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "gold",
+        "label": {
+          "vi": "Động năng và thế năng",
+          "en": "Kinetic and potential energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Bảo toàn cơ năng",
+          "en": "Mechanical energy conservation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc thanh ghép",
+          "en": "Read stacked bars"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xích đu thả từ nghỉ chuyển dần thế năng thành động năng khi đi xuống. Mô hình bỏ qua ma sát và lực cản.",
+        "en": "A swing released from rest converts potential energy into kinetic energy on descent. The model ignores friction and drag."
+      }
+    ],
+    [
+      {
+        "vi": "Ba thanh từ trên xuống là lúc thả, một điểm đang đi xuống và đáy. Mỗi thanh dài 80 J. Xanh chỉ thế năng, cam chỉ động năng.",
+        "en": "The bars show release, a point on the descent and the bottom. Each represents 80 J. Teal is potential energy and orange is kinetic energy."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chọn mốc thế năng ở đáy. Thanh giữa còn 60 J thế năng.",
+    "en": "Set zero potential energy at the bottom. The middle bar retains 60 J of potential energy."
+  },
+  "check": {
+    "question": {
+      "vi": "Động năng chiếm bao nhiêu phần trăm cơ năng ở thanh giữa?",
+      "en": "What percentage of the middle bar is kinetic energy?"
+    },
+    "choices": [
+      {
+        "vi": "75%",
+        "en": "75%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Động năng là 80 trừ 60 bằng 20 J. Hai mươi trong tám mươi là một phần tư.",
+      "en": "Kinetic energy is 80 minus 60 or 20 J. Twenty out of eighty is one quarter."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thanh lúc xích đu đi lên qua cùng độ cao. Màu nào đổi độ dài? Hướng chuyển động có đổi không?",
+    "en": "Draw the bar as the swing rises through the same height. Which colour changes length? Does the direction change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H88M8 30H88M8 48H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 30H88M8 48H88\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
