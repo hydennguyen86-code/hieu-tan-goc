@@ -51304,5 +51304,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M8 30H48M8 50H28\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3028",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-inequality-system",
+  "title": {
+    "vi": "Hai máy in có thể chạy bao lâu với một bộ pin?",
+    "en": "How long can two printers run on one battery pack?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-inequality-system",
+        "tone": "gold",
+        "label": {
+          "vi": "Máy A dùng 10 W, máy B dùng 5 W",
+          "en": "Printer A uses 10 W and B uses 5 W"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Pin cấp được 40 Wh",
+          "en": "Battery supplies 40 Wh"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "green",
+        "label": {
+          "vi": "Mỗi máy chạy tối đa 4 giờ",
+          "en": "Each printer runs for at most 4 hours"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gọi x và y là số giờ chạy của A và B. Với công suất không đổi, cần 10x + 5y ≤ 40.",
+        "en": "Let x and y be hours for A and B. At constant power we need 10x + 5y ≤ 40."
+      }
+    ],
+    [
+      {
+        "vi": "Trục ngang là x, trục đứng là y. Miền xanh gồm các cặp không âm thỏa cả giới hạn pin và thời gian.",
+        "en": "Horizontal x and vertical y give the green region of nonnegative pairs meeting both time and battery limits."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai máy có thể chạy đồng thời. Bỏ qua điện năng lúc chờ và tổn hao.",
+    "en": "The printers can run together. Ignore standby energy and losses."
+  },
+  "check": {
+    "question": {
+      "vi": "Máy A chạy 3 giờ. Máy B còn chạy được tối đa bao lâu?",
+      "en": "A runs for 3 hours. How long can B run at most?"
+    },
+    "choices": [
+      {
+        "vi": "4 giờ",
+        "en": "4 hours"
+      },
+      {
+        "vi": "2 giờ",
+        "en": "2 hours"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Máy A dùng 30 Wh. Còn 10 Wh, đủ chạy máy B ở 5 W trong 2 giờ.",
+      "en": "A uses 30 Wh. The remaining 10 Wh powers B at 5 W for 2 hours."
+    }
+  },
+  "apply": {
+    "vi": "Tìm hai lịch khác nhau dùng hết pin và đánh dấu trên cạnh nghiêng.",
+    "en": "Find two schedules using all the energy and mark them on the sloping edge."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 4V52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 52V12H42L74 52Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 12L74 52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3029",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-separation",
+  "title": {
+    "vi": "Vệt màu nào đi xa hơn so với dung môi?",
+    "en": "Which spot travels farther relative to the solvent?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-separation",
+        "tone": "gold",
+        "label": {
+          "vi": "Vạch dưới là nơi xuất phát",
+          "en": "Lower line marks the start"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "blue",
+        "label": {
+          "vi": "Dung môi đi 8 cm",
+          "en": "Solvent front travels 8 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So quãng đường bằng tỉ số",
+          "en": "Compare distances using ratios"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên bản sắc kí, tâm vệt cam đi 4 cm và tâm vệt tím đi 6 cm tính từ cùng vạch gốc.",
+        "en": "On the chromatogram the orange centre travels 4 cm and the purple centre 6 cm from the same baseline."
+      }
+    ],
+    [
+      {
+        "vi": "Chia từng quãng đường cho 8 cm. Vệt cam đi được 50%, vệt tím đi được 75% quãng đường của dung môi.",
+        "en": "Divide each distance by 8 cm. Orange travels 50% and purple 75% of the solvent distance."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ so sánh trực tiếp khi điều kiện sắc kí tương ứng. Trùng tỉ số chưa đủ để khẳng định cùng chất.",
+    "en": "Compare only under matching conditions. Equal ratios alone cannot prove chemical identity."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở bản khác, vệt đi 6 cm trong khi dung môi đi 12 cm. Tỉ số bằng vệt nào trên hình?",
+      "en": "On another sheet a spot travels 6 cm and the solvent travels 12 cm. Which spot has the same ratio?"
+    },
+    "choices": [
+      {
+        "vi": "Vệt cam",
+        "en": "Orange"
+      },
+      {
+        "vi": "Vệt tím",
+        "en": "Purple"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "6 : 12 = 0,5. Dù đi xa bằng vệt tím, vệt mới chỉ đi được nửa quãng đường dung môi.",
+      "en": "6 ÷ 12 = 0.5. Despite matching the purple distance, the new spot travels only half the solvent distance."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bản có dung môi đi 10 cm và hai tỉ số như hình.",
+    "en": "Draw a sheet with a 10 cm solvent distance and the two original ratios."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 50H85M15 10H85\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 50V30M65 50V20\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"20\" r=\"4\" fill=\"#7c3aed\"/></svg>"
+  }
+},
+{
+  "id": "s3030",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-radioactivity",
+  "title": {
+    "vi": "Qua ba chu kì bán rã, có chắc còn đúng một phần tám?",
+    "en": "After three half-lives, must exactly one eighth remain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-radioactivity",
+        "tone": "gold",
+        "label": {
+          "vi": "Bắt đầu với 80 hạt nhân mẹ",
+          "en": "Start with 80 parent nuclei"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-powers",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi chu kì còn lại trung bình một nửa",
+          "en": "On average half survive each half-life"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "green",
+        "label": {
+          "vi": "Số dự kiến là 80, 40, 20 rồi 10",
+          "en": "Expected counts are 80, 40, 20 then 10"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, mỗi hạt nhân mẹ có xác suất một nửa chưa phân rã sau một chu kì bán rã.",
+        "en": "In the model each parent nucleus has a one-half chance of surviving one half-life."
+      }
+    ],
+    [
+      {
+        "vi": "Sau ba chu kì, xác suất còn lại là một nửa lũy thừa ba. Nhân với 80 được giá trị kì vọng 10.",
+        "en": "After three half-lives the survival probability is one half cubed. Multiply by 80 for an expected count of 10."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các cột biểu diễn giá trị kì vọng. Một lần mô phỏng có thể cho kết quả khác.",
+    "en": "Bars show expected counts. One simulation may give a different result."
+  },
+  "check": {
+    "question": {
+      "vi": "Một lượt mô phỏng còn 12 hạt nhân mẹ sau ba chu kì. Chỉ vậy có đủ bác bỏ mô hình không?",
+      "en": "A simulation leaves 12 parent nuclei after three half-lives. Is that alone enough to reject the model?"
+    },
+    "choices": [
+      {
+        "vi": "Chưa đủ",
+        "en": "No"
+      },
+      {
+        "vi": "Đủ, vì phải còn đúng 10",
+        "en": "Yes, exactly 10 must remain"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Kì vọng mô tả trung bình của nhiều lượt. Một lượt có thể dao động quanh con số đó.",
+      "en": "Expectation describes the average across many runs. Individual counts can vary around it."
+    }
+  },
+  "apply": {
+    "vi": "Dùng 16 đồng xu. Mỗi vòng tung các đồng còn lại, bỏ mặt ngửa và ghi số đồng còn sau ba vòng.",
+    "en": "Start with 16 coins. Each round toss the remaining coins, discard heads and record the count after three rounds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 51V11\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M40 51V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M62 51V41\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M84 51V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
