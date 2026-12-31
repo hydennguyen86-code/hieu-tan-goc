@@ -77704,5 +77704,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M17 30V10M17 30l-11 14M17 30l11 14\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"17\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"6\" cy=\"44\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"28\" cy=\"44\" r=\"4\" fill=\"#94a3b8\"/><path d=\"M50 30V10M50 30l-11 14M50 30l11 14\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"39\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"61\" cy=\"44\" r=\"4\" fill=\"#94a3b8\"/><path d=\"M83 30V10M83 30l-11 14M83 30l11 14\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"83\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"94\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3328",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-iodate",
+  "title": {
+    "vi": "Túi muối nhỏ có cùng hàm lượng iodine không?",
+    "en": "Does a smaller salt bag have the same iodine concentration?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-iodate",
+        "tone": "gold",
+        "label": {
+          "vi": "Iodine trong muối iodate",
+          "en": "Iodine in iodate salt"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "blue",
+        "label": {
+          "vi": "Đổi gam sang kilôgam",
+          "en": "Convert grams to kilograms"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Tính lượng theo khối lượng túi",
+          "en": "Scale by bag mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhãn mô phỏng ghi 24 mg iodine trên mỗi kg muối, ở dạng iodate. Số này chỉ phần iodine chứ không tính toàn bộ khối lượng hợp chất.",
+        "en": "A model label lists 24 mg of iodine per kilogram of salt, supplied as iodate. This counts iodine only, not the entire compound."
+      }
+    ],
+    [
+      {
+        "vi": "Túi trên 1 kg, túi dưới 500 g lấy từ cùng mẻ trộn đều. Mỗi chấm cam biểu diễn 3 mg iodine.",
+        "en": "The upper bag holds 1 kg and the lower 500 g from the same uniform batch. Each orange dot represents 3 mg of iodine."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai túi có cùng hàm lượng trên mỗi kg nhưng tổng lượng khác nhau.",
+    "en": "Both bags have the same amount per kilogram but different totals."
+  },
+  "check": {
+    "question": {
+      "vi": "Túi dưới có bao nhiêu iodine?",
+      "en": "How much iodine does the lower bag contain?"
+    },
+    "choices": [
+      {
+        "vi": "24 mg",
+        "en": "24 mg"
+      },
+      {
+        "vi": "12 mg",
+        "en": "12 mg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "500 g bằng nửa kg, ứng với bốn chấm, mỗi chấm 3 mg.",
+      "en": "500 g is half a kilogram, matching four dots of 3 mg each."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ túi 750 g theo cùng thang. Tính số chấm cam và tổng lượng iodine.",
+    "en": "Draw a 750 g bag on the same scale. Find the dot count and total iodine."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V23H10ZM10 37H50V51H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"55\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3329",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-titration",
+  "title": {
+    "vi": "Đọc vạch cuối hay lấy hiệu hai vạch?",
+    "en": "Read the final mark or subtract the two readings?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-titration",
+        "tone": "gold",
+        "label": {
+          "vi": "Chuẩn độ giấm trên màn hình",
+          "en": "Virtual vinegar titration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ thể tích suy ra số mol",
+          "en": "From volume to amount"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Dùng tỉ lệ phản ứng một đối một",
+          "en": "Use one-to-one stoichiometry"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thang burette giả lập tăng từ 0 mL ở trên tới 12 mL ở dưới. Hai vạch cam là số đọc 2 mL ban đầu và 10 mL tại điểm tương đương.",
+        "en": "The virtual burette scale increases from 0 mL at the top to 12 mL below. Orange marks show 2 mL initially and 10 mL at equivalence."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi mL dung dịch chuẩn chứa 0,10 mmol NaOH. Một mmol NaOH phản ứng vừa đủ với một mmol acetic acid trong mô hình.",
+        "en": "Each mL of standard solution contains 0.10 mmol NaOH. One mmol NaOH reacts with one mmol acetic acid in this model."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử acetic acid là acid duy nhất trong mẫu.",
+    "en": "Assume acetic acid is the only acid in the sample."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu ban đầu chứa bao nhiêu acetic acid?",
+      "en": "How much acetic acid was in the original sample?"
+    },
+    "choices": [
+      {
+        "vi": "0,80 mmol",
+        "en": "0.80 mmol"
+      },
+      {
+        "vi": "1,00 mmol",
+        "en": "1.00 mmol"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thể tích đã dùng là 10 − 2 = 8 mL. Nhân 8 với 0,10 được 0,80 mmol.",
+      "en": "The delivered volume is 10 − 2 = 8 mL. Multiply by 0.10 to get 0.80 mmol."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên mẫu và dung dịch chuẩn nhưng bắt đầu ở 3 mL. Đánh dấu vạch cuối mới.",
+    "en": "Keep the sample and standard unchanged but start at 3 mL. Mark the new final reading."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M32 6V54M68 6V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 6h9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 10h5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 14h5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 18h9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 22h5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 26h5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 30h9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 34h5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 38h5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 42h9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 46h5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 50h5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 54h9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M49 14H67M49 46H67\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 18V42L52 38M56 42L60 38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3330",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-solder",
+  "title": {
+    "vi": "Vì sao đồ thị nhiệt độ có đoạn nằm ngang?",
+    "en": "Why does the temperature graph flatten?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-solder",
+        "tone": "gold",
+        "label": {
+          "vi": "Hợp kim nóng chảy ở nhiệt độ xác định",
+          "en": "Alloy melting at a fixed temperature"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-thermal-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Năng lượng cho chuyển thể",
+          "en": "Energy for a phase change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc khoảng thời gian trên đồ thị",
+          "en": "Read duration from a graph"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô phỏng chọn hợp kim hàn có thành phần eutectic, nóng chảy ở một nhiệt độ xác định tại áp suất cố định. Trục ngang là thời gian, trục đứng là nhiệt độ.",
+        "en": "The model uses a eutectic solder melting at one temperature under fixed pressure. Time runs horizontally and temperature vertically."
+      }
+    ],
+    [
+      {
+        "vi": "Hai chấm cam ở giây 3 và giây 7. Trong khoảng này mẫu vẫn nhận năng lượng để chuyển từ rắn sang lỏng dù nhiệt độ không tăng.",
+        "en": "Orange dots mark seconds 3 and 7. Between them the sample still absorbs energy to melt although temperature stays constant."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nhiều hợp kim khác nóng chảy trong một khoảng nhiệt độ nên không nhất thiết có đoạn ngang như vậy.",
+    "en": "Many other alloys melt over a temperature range and may lack this plateau."
+  },
+  "check": {
+    "question": {
+      "vi": "Đoạn nóng chảy kéo dài bao lâu?",
+      "en": "How long does melting last?"
+    },
+    "choices": [
+      {
+        "vi": "4 giây",
+        "en": "4 seconds"
+      },
+      {
+        "vi": "7 giây",
+        "en": "7 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy mốc kết thúc trừ mốc bắt đầu, 7 − 3 = 4 giây.",
+      "en": "Subtract the start from the end, 7 − 3 = 4 seconds."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mẫu nhận đều 5 J mỗi giây, tính năng lượng nhận riêng trong đoạn ngang.",
+    "en": "At a steady input of 5 J each second, calculate the energy absorbed during the plateau alone."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 52H94M8 52V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L34 28H66L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"28\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"28\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
