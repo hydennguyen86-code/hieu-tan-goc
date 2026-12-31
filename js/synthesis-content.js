@@ -52096,5 +52096,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"25\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"35\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"45\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"55\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"65\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"75\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"85\" cy=\"15\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"15\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"25\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"35\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"45\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"55\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"65\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"75\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"85\" cy=\"30\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"15\" cy=\"45\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"25\" cy=\"45\" r=\"4\" fill=\"#ca8a04\"/><circle cx=\"35\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"45\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"55\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"65\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"75\" cy=\"45\" r=\"4\" fill=\"#64748b\"/><circle cx=\"85\" cy=\"45\" r=\"4\" fill=\"#64748b\"/></svg>"
   }
+},
+{
+  "id": "s3037",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-uncertainty",
+  "title": {
+    "vi": "Cân ba lần gần giống nhau đã đáng tin chưa?",
+    "en": "Do three similar readings make a scale accurate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-uncertainty",
+        "tone": "gold",
+        "label": {
+          "vi": "Quả chuẩn nặng 100 g",
+          "en": "A 100 g reference mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "blue",
+        "label": {
+          "vi": "Cân báo 103, 104 và 105 g",
+          "en": "Readings of 103, 104 and 105 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Trung bình cao hơn chuẩn 4 g",
+          "en": "Mean is 4 g above reference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vạch xanh chỉ giá trị chuẩn. Ba chấm cam là các lần cân trên cùng trục, mỗi khoảng giữa hai chấm là 1 g.",
+        "en": "Green marks the reference. Orange dots are readings on the same axis, spaced 1 g apart."
+      }
+    ],
+    [
+      {
+        "vi": "Tổng 312 g chia 3 được 104 g. Các số gần nhau nhưng đều cao hơn chuẩn.",
+        "en": "Dividing 312 g by three gives 104 g. All readings are close together yet above the reference."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Kiểm tra điểm không và thử thêm quả chuẩn khác trước khi kết luận cân luôn lệch 4 g.",
+    "en": "Check zero and another reference before assuming a constant 4 g bias."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cân lặp lại đúng ba số trên thêm một lượt, trung bình sáu lần là bao nhiêu?",
+      "en": "If the same three readings repeat once, what is the six-reading mean?"
+    },
+    "choices": [
+      {
+        "vi": "104 g",
+        "en": "104 g"
+      },
+      {
+        "vi": "102 g",
+        "en": "102 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả tổng và số lần đo đều gấp đôi nên trung bình giữ nguyên.",
+      "en": "Both sum and count double, leaving the mean unchanged."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ba chấm có cùng độ phân tán nhưng trung bình đúng 100 g.",
+    "en": "Draw three equally spaced dots with the same spread and a mean of 100 g."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M30 13V47\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3038",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-interference",
+  "title": {
+    "vi": "Hai sóng đều mạnh mà một điểm vẫn đứng yên?",
+    "en": "Can two strong waves leave a point still?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-interference",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai dao động tại cùng một điểm",
+          "en": "Two oscillations at one point"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Li độ mang dấu trái nhau",
+          "en": "Opposite signed displacements"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integers",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng li độ luôn bằng 0",
+          "en": "Total displacement stays zero"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang là thời gian. Hai dao động điều hòa cùng tần số, cùng biên độ và ngược pha.",
+        "en": "Time runs horizontally. The two harmonic oscillations have equal frequency and amplitude but opposite phases."
+      }
+    ],
+    [
+      {
+        "vi": "Khi đường xanh đạt +3 mm, đường cam đạt −3 mm. Ở mọi thời điểm hai giá trị đều đối nhau.",
+        "en": "When green reaches +3 mm, orange reaches −3 mm. Their values are opposites at every instant."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Điều kiện triệt tiêu hoàn toàn phải duy trì suốt thời gian quan sát.",
+    "en": "Complete cancellation must persist throughout the observation."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu tại một thời điểm hai li độ là +3 mm và −2 mm, tổng là bao nhiêu?",
+      "en": "At one instant the displacements are +3 mm and −2 mm. What is their sum?"
+    },
+    "choices": [
+      {
+        "vi": "+5 mm",
+        "en": "+5 mm"
+      },
+      {
+        "vi": "+1 mm",
+        "en": "+1 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cộng li độ có dấu, ta được 3 + (−2) = 1.",
+      "en": "Add signed displacements to get 3 + (−2) = 1."
+    }
+  },
+  "apply": {
+    "vi": "Phác đường tổng nếu hai dao động trên cùng pha và đều có biên độ 3 mm.",
+    "en": "Sketch the sum for two in-phase oscillations of amplitude 3 mm each."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30Q20 0 30 30T50 30T70 30T90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30Q20 60 30 30T50 30T70 30T90 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3039",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-charles",
+  "title": {
+    "vi": "Khí nóng hơn đẩy pít-tông lên bao xa?",
+    "en": "How far does warmer gas lift a piston?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-charles",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng lượng khí dưới pít-tông",
+          "en": "Fixed amount of gas beneath a piston"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt độ tăng từ 300 K lên 360 K",
+          "en": "Temperature rises from 300 K to 360 K"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Cột khí cao từ 10 cm lên 12 cm",
+          "en": "Gas column grows from 10 cm to 12 cm"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình khí lí tưởng có áp suất không đổi. Thể tích tăng theo tỉ số 360 : 300 = 1,2.",
+        "en": "At constant pressure an ideal gas expands by a factor of 360 ÷ 300 = 1.2."
+      }
+    ],
+    [
+      {
+        "vi": "Ống thẳng có tiết diện không đổi nên chiều cao cột khí cũng nhân với 1,2.",
+        "en": "The cylinder has constant cross section, so the gas height also scales by 1.2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hình biểu diễn cùng một ống ở hai thời điểm. Pít-tông dịch lên 2 cm.",
+    "en": "The pictures show the same cylinder at two times. The piston rises 2 cm."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ trạng thái đầu, nếu nhiệt độ giảm còn 270 K thì cột khí cao bao nhiêu ở cùng áp suất?",
+      "en": "From the initial state, what height corresponds to 270 K at the same pressure?"
+    },
+    "choices": [
+      {
+        "vi": "7 cm",
+        "en": "7 cm"
+      },
+      {
+        "vi": "9 cm",
+        "en": "9 cm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "270 K bằng 90% của 300 K nên cột khí cao bằng 90% của 10 cm.",
+      "en": "270 K is 90% of 300 K, so the height is 90% of 10 cm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ vị trí pít-tông khi nhiệt độ là 330 K.",
+    "en": "Draw the piston position at 330 K."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5V50H40V5M60 5V50H90V5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H40M60 14H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"29\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"41\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"29\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"41\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"29\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"41\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"29\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"41\" r=\"2.5\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
