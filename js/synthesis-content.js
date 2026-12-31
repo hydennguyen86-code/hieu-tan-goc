@@ -89320,5 +89320,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 14V52H88V14M8 14L92 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 42H86V50H14Z\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 38V21L26 26M30 21L34 26M65 20V36L61 31M65 36L69 31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"65\" cy=\"14\" r=\"3\" fill=\"#0369a1\"/><circle cx=\"77\" cy=\"12\" r=\"3\" fill=\"#0369a1\"/></svg>"
   }
+},
+{
+  "id": "s3460",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-position-graph",
+  "title": {
+    "vi": "Tàu điện dừng ở ga, đồng hồ có dừng theo?",
+    "en": "Does the clock stop when the train stops?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-position-graph",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồ thị vị trí",
+          "en": "Position graph"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Tốc độ cả chuyến",
+          "en": "Trip average speed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian dừng",
+          "en": "Station time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang là thời gian, trục đứng là vị trí trên tuyến thẳng. Tàu đi 2 km trong 3 phút, dừng 2 phút rồi đi thêm 2 km trong 3 phút.",
+        "en": "Time runs across and position along a straight line runs upwards. The train covers 2 km in 3 minutes, stops for 2 minutes and covers another 2 km in 3 minutes."
+      }
+    ],
+    [
+      {
+        "vi": "Đoạn cam nằm ngang vì vị trí không đổi. Hành khách vẫn tính hai phút ấy vào thời gian đi từ ga đầu đến ga cuối.",
+        "en": "The orange segment is flat because position stays fixed. Passengers still count those two minutes in the trip."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đồ thị đơn giản hoá các giai đoạn tăng và giảm tốc.",
+    "en": "The graph simplifies acceleration and braking."
+  },
+  "check": {
+    "question": {
+      "vi": "Tốc độ trung bình cả chuyến là bao nhiêu?",
+      "en": "What is the average speed for the entire trip?"
+    },
+    "choices": [
+      {
+        "vi": "40 km mỗi giờ",
+        "en": "40 km per hour"
+      },
+      {
+        "vi": "30 km mỗi giờ",
+        "en": "30 km per hour"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tàu đi 4 km trong 8 phút. Nhân 4 với 60 rồi chia 8 được 30. Kết quả 40 đã bỏ thời gian dừng.",
+      "en": "The train travels 4 km in 8 minutes. Multiply 4 by 60 and divide by 8 to get 30. A result of 40 excludes the stop."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tàu dừng thêm hai phút, kéo dài đoạn cam rồi tính lại tốc độ trung bình cả chuyến.",
+    "en": "Extend the orange segment by two minutes and recalculate the trip average."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L40 30H60L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 30H60\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3461",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-doppler",
+  "title": {
+    "vi": "Hai micro nghe cùng một còi tàu có đếm bằng nhau?",
+    "en": "Do two microphones count the same train whistle cycles?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-doppler",
+        "tone": "gold",
+        "label": {
+          "vi": "Hiệu ứng Doppler",
+          "en": "Doppler effect"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Chu kì âm",
+          "en": "Sound cycles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ số tần số",
+          "en": "Frequency ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tàu chạy thẳng, còi giữ nguyên tần số. Một micro ở phía trước tàu, một ở phía sau. Sóng tới phía trước dồn hơn.",
+        "en": "A train moves straight with a steady whistle. One microphone is ahead and another behind. Wavefronts bunch up ahead."
+      }
+    ],
+    [
+      {
+        "vi": "Hai bản ghi dài bằng nhau. Mỗi khoảng giữa hai vạch là một chu kì. Hàng xanh có 10 chu kì, hàng cam có 8.",
+        "en": "The recordings span equal times. Each gap between ticks is one cycle. Teal shows 10 cycles and orange shows 8."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là số liệu mô phỏng. Độ cao vạch không biểu diễn độ to.",
+    "en": "These counts are simulated. Tick height does not show loudness."
+  },
+  "check": {
+    "question": {
+      "vi": "Micro phía trước ghi tần số gấp mấy lần micro phía sau?",
+      "en": "How many times the rear frequency does the front microphone record?"
+    },
+    "choices": [
+      {
+        "vi": "1,25 lần",
+        "en": "1.25 times"
+      },
+      {
+        "vi": "0,8 lần",
+        "en": "0.8 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Phía trước nhận nhiều chu kì hơn trong cùng thời gian. Lấy 10 chia 8 được 1,25.",
+      "en": "The front receives more cycles in the same interval. Ten divided by eight is 1.25."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mỗi bản ghi dài 0,02 giây, tính hai tần số theo hertz. Vì sao cần đếm khoảng thay vì đếm vạch?",
+    "en": "If each recording lasts 0.02 seconds, find both frequencies in hertz. Why count gaps instead of ticks?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 20H92M8 45H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 13v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 38v14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3462",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-eddybrake",
+  "title": {
+    "vi": "Vì sao tàu đã dừng vẫn cần phanh giữ?",
+    "en": "Why does a stopped train still need a holding brake?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-eddybrake",
+        "tone": "gold",
+        "label": {
+          "vi": "Phanh dòng điện xoáy",
+          "en": "Eddy current braking"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "blue",
+        "label": {
+          "vi": "Biến thiên từ thông",
+          "en": "Changing magnetic flux"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Chiều lực cản",
+          "en": "Direction of drag"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, tấm dẫn điện trên xe đi qua vùng từ trường cố định. Từ thông thay đổi gây dòng điện xoáy trong tấm.",
+        "en": "In the model a conducting plate on the train crosses a fixed magnetic field region. Changing flux induces eddy currents in the plate."
+      }
+    ],
+    [
+      {
+        "vi": "Mũi tên xanh chỉ chuyển động sang phải. Lực hãm màu cam hướng trái. Khi xe đứng yên trong từ trường không đổi, dòng cảm ứng ban đầu tắt dần.",
+        "en": "Teal shows motion to the right. Orange braking force points left. At rest in a steady field the initial induced currents die away."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mũi tên chỉ hướng của hai đại lượng khác nhau. Không so độ lớn theo chiều dài.",
+    "en": "Arrows indicate directions of different quantities. Their lengths cannot be compared."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi xe đứng yên đủ lâu trên dốc, phanh dòng điện xoáy này có tự giữ xe không?",
+      "en": "After a long stop on a slope can this eddy current brake alone hold the train?"
+    },
+    "choices": [
+      {
+        "vi": "Không",
+        "en": "No"
+      },
+      {
+        "vi": "Có, vì nam châm vẫn ở đó",
+        "en": "Yes, the magnet is still there"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Không còn biến thiên từ thông do chuyển động nên không còn lực hãm kiểu này để cân bằng lực kéo xuống dốc.",
+      "en": "Motion no longer changes the flux, so this braking force cannot balance the downhill pull."
+    }
+  },
+  "apply": {
+    "vi": "Nếu xe bắt đầu trôi sang trái, vẽ lại hai mũi tên. Mũi tên nào đổi hướng?",
+    "en": "If the train starts rolling left, redraw both arrows. Which ones reverse?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 48H91M24 29H76V42H24Z\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><path d=\"M50 10H88L82 5M88 10L82 15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 21H12L18 16M12 21L18 26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
