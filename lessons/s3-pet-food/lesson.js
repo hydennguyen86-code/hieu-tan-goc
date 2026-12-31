@@ -244,7 +244,7 @@
               { text: { vi: '640 g', en: '640 g' }, correct: true, feedback: { vi: 'Chuẩn! 1 kg = 1 000 g; 3 ngày ăn 120 × 3 = 360 g; còn 1 000 − 360 = 640 g.', en: 'Right! 1000 − (120 × 3) = 1000 − 360 = 640 g.' } },
               { text: { vi: '360 g', en: '360 g' }, feedback: { vi: '360 g là lượng thỏ đã ăn trong 3 ngày, chưa trừ khỏi 1 000 g.', en: '360 g is what was eaten in 3 days, not what remains.' } },
               { text: { vi: '880 g', en: '880 g' }, feedback: { vi: 'Thỏ ăn 3 ngày (360 g), không phải 1 ngày (120 g).', en: 'Subtract 3 days (360 g), not 1 day (120 g).' } },
-              { text: { vi: '740 g', en: '740 g' }, feedback: { vi: 'Khi trừ 1 000 − 360 phải mượn 1 trăm, nên chỉ còn 6 trăm: được 640 g.', en: 'In 1000 − 360 you borrow 1 hundred, leaving 6 hundreds: 640 g.' } }
+              { text: { vi: '740 g', en: '740 g' }, feedback: { vi: 'Hàng chục không đủ trừ nên phải mượn 1 trăm, hàng trăm bớt đi 1. Con đặt tính lại nhé.', en: 'The tens are not enough, so borrow 1 hundred and take 1 off the hundreds. Set it out again.' } }
             ],
             explain: { vi: 'Đổi 1 kg = 1 000 g; 3 ngày ăn 120 × 3 = 360 g; còn lại 1 000 − 360 = 640 g.', en: '1 kg = 1000 g; 3 days = 360 g; remaining = 1000 − 360 = 640 g.' } },
 

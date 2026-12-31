@@ -424,8 +424,8 @@
             figure: { svg: picTwoGardens, alt: q('Hai mảnh vườn vẽ cùng cỡ khung: vườn nhà Mai ghi 2 ha và vườn nhà Nam ghi 15 000 m², ở giữa có dấu hỏi so sánh.', "Two equal-sized garden boxes labelled Mai's garden (2 ha) and Nam's garden (15 000 m²) with a comparison question mark between them.") },
             options: [
               { text: q('Vườn nhà Mai, vì 2 ha = 20 000 m²', 'Mai\'s, since 2 ha = 20 000 m²'), correct: true, feedback: q('Đúng! Đổi 2 ha = 20 000 m², lớn hơn 15 000 m², nên vườn nhà Mai rộng hơn.', "Right! Converting gives 2 ha = 20 000 m², which is greater than 15 000 m², so Mai's garden is larger.") },
-              { text: q('Vườn nhà Nam, vì 15 000 lớn hơn 2', 'Nam\'s, since 15 000 is more than 2'), feedback: q('Không so trực tiếp 2 với 15 000 vì khác đơn vị. Phải đổi 2 ha = 20 000 m² trước.', 'You cannot compare 2 and 15 000 directly with different units. Convert 2 ha = 20 000 m² first.') },
-              { text: q('Không so được, vì khác đơn vị đo', 'Cannot tell, as the units differ'), feedback: q('Ta đổi được về cùng đơn vị m²: 2 ha = 20 000 m², từ đó so ngay với 15 000 m².', 'We can convert to the same unit m²: 2 ha = 20 000 m², then compare directly with 15 000 m².') }
+              { text: q('Vườn nhà Nam, vì 15 000 lớn hơn 2', 'Nam\'s, since 15 000 is more than 2'), feedback: q('Không so trực tiếp 2 với 15 000 vì khác đơn vị. Con đổi 2 ha ra m² trước rồi so lại nhé.', 'Do not compare 2 and 15 000 directly because the units differ. Convert 2 ha to m² first, then compare.') },
+              { text: q('Không so được, vì khác đơn vị đo', 'Cannot tell, as the units differ'), feedback: q('Ta đổi được hai diện tích về cùng đơn vị m² rồi so sánh. Con đổi 2 ha ra m² xem nhé.', 'You can convert both areas to m² and compare them. Try converting 2 ha into m².') }
             ],
             explain: q('Đổi 2 ha = 20 000 m². Vì 20 000 m² > 15 000 m² nên vườn nhà Mai rộng hơn.', "Convert 2 ha = 20 000 m². Since 20 000 m² > 15 000 m², Mai's garden is larger.") }
         ],

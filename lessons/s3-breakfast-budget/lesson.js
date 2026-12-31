@@ -205,9 +205,9 @@
             prompt: { vi: 'An mua hết 24 000 đồng và đưa 30 000 đồng. Tiền thừa là mấy đồng?', en: 'An spends 24,000 VND and pays 30,000 VND. How much change should An get?' },
             options: [
               { text: { vi: '6 000 đồng', en: '6,000 dong' }, correct: true, feedback: { vi: 'Đúng! 30 000 − 24 000 = 6 000 đồng.', en: 'Right! 30,000 − 24,000 = 6,000 dong.' } },
-              { text: { vi: '16 000 đồng', en: '16,000 dong' }, feedback: { vi: 'Đặt tính có nhớ cẩn thận: 30 − 24 = 6 (nghìn đồng).', en: 'Check borrowing: 30,000 − 24,000 = 6,000.' } },
+              { text: { vi: '16 000 đồng', en: '16,000 dong' }, feedback: { vi: 'Đặt tính trừ có nhớ cẩn thận nhé. Con tính lại 30 − 24 xem.', en: 'Be careful when borrowing in subtraction. Work out 30 − 24 again.' } },
               { text: { vi: '54 000 đồng', en: '54,000 dong' }, feedback: { vi: 'Tìm tiền thừa phải trừ, không cộng 30 000 + 24 000.', en: 'Subtract to find change; do not add.' } },
-              { text: { vi: '4 000 đồng', en: '4,000 dong' }, feedback: { vi: 'Thử lại: 24 000 + 6 000 = 30 000 đồng mới khớp.', en: 'Check back: 24,000 + 6,000 = 30,000.' } }
+              { text: { vi: '4 000 đồng', en: '4,000 dong' }, feedback: { vi: 'Thử lại: 24 000 + 4 000 chỉ bằng 28 000 đồng. Con tính lại nhé.', en: 'Check: 24 000 + 4 000 is only 28 000 dong. Work it out again.' } }
             ],
             explain: { vi: '30 000 − 24 000 = 6 000 đồng.', en: '30,000 − 24,000 = 6,000 dong.' } } }
         ]
@@ -264,7 +264,7 @@
             prompt: { vi: 'Nam mua Xôi (12 000 đ) và Sữa (8 000 đ), đưa tờ 20 000 đ và 10 000 đ, rồi bảo: "Tớ mua hết 20 000 đ nên không có tiền thừa." Nam sai ở đâu?', en: 'Nam buys rice (12k) and milk (8k), hands over a 20k and a 10k bill, and says "20k total, so no change." What is the mistake?' },
             options: [
               { text: { vi: 'Quên tính tờ 10 000 đ đã đưa', en: 'Forgot the extra 10,000 VND bill' }, correct: true, feedback: { vi: 'Chính xác! Nam đưa tất cả 30 000 đ mà mua 20 000 đ, nên được trả lại 10 000 đ.', en: 'Exact! Nam paid 30,000 VND for 20,000 VND, so change is 10,000 VND.' } },
-              { text: { vi: 'Cộng sai phép tính 12 000 + 8 000', en: 'Added 12,000 + 8,000 incorrectly' }, feedback: { vi: '12 000 + 8 000 = 20 000 đúng rồi; Nam quên tính tờ 10 000 đ mình đã đưa.', en: '12k + 8k = 20k is right; Nam forgot the extra 10k paid.' } },
+              { text: { vi: 'Cộng sai phép tính 12 000 + 8 000', en: 'Added 12,000 + 8,000 incorrectly' }, feedback: { vi: '12 000 + 8 000 = 20 000 đúng rồi. Con xem lại tổng tiền Nam đưa nhé.', en: '12 000 + 8 000 = 20 000 is right. Check the total amount Nam handed over.' } },
               { text: { vi: 'Phải đưa thêm cho cô 10 000 đ nữa', en: 'Must pay 10,000 VND more to seller' }, feedback: { vi: 'Nam đã đưa 30 000 đ (> 20 000 đ) nên phải nhận lại tiền thừa.', en: 'Nam already paid 30,000 VND (> 20,000 VND).' } },
               { text: { vi: 'Cô bán hàng được giữ tiền dư', en: 'The seller may keep the extra' }, feedback: { vi: 'Khi đưa tiền nhiều hơn tổng mua, người mua nhận lại tiền thừa.', en: 'When you pay more than the total, you get change back.' } }
             ],
@@ -283,9 +283,9 @@
             prompt: { vi: 'Nếu căng tin tăng giá Sữa tươi từ 8 000 đ lên 11 000 đ, con có 30 000 đ muốn mua đủ chất (Xôi 12 000 đ + Sữa 11 000 đ + Chuối 5 000 đ) thì có đủ tiền không?', en: 'If milk rises from 8,000 VND to 11,000 VND, is 30,000 VND enough for Rice (12k) + Milk (11k) + Banana (5k)?' },
             options: [
               { text: { vi: 'Đủ, tổng 28 000 đ, dư 2 000 đ', en: 'Yes, total 28k with 2k left' }, correct: true, feedback: { vi: 'Chuẩn! 12 000 + 11 000 + 5 000 = 28 000 đ, vẫn dư 2 000 đ.', en: 'Right! 12k + 11k + 5k = 28,000 VND, leaving 2,000 VND.' } },
-              { text: { vi: 'Không đủ vì vượt quá 30 000 đồng', en: 'No, it goes over 30,000 dong' }, feedback: { vi: 'Thử cộng lại: 12 + 11 + 5 = 28 (nghìn đồng), nhỏ hơn 30 nghìn đồng.', en: 'Add again: 12 + 11 + 5 = 28k < 30k.' } },
-              { text: { vi: 'Vừa hết 30 000 đ, không dư', en: 'Exactly 30k, nothing left over' }, feedback: { vi: 'Tổng là 28 000 đ nên vẫn còn thừa 2 000 đ.', en: 'Total is 28,000 VND, so 2,000 VND stays left.' } },
-              { text: { vi: 'Phải bỏ chuối đi mới đủ tiền mua', en: 'Must drop banana to afford it' }, feedback: { vi: 'Giữ cả chuối vẫn chỉ hết 28 000 đ, đủ 3 nhóm chất.', en: 'Keeping the banana still costs only 28,000 VND.' } }
+              { text: { vi: 'Không đủ vì vượt quá 30 000 đồng', en: 'No, it goes over 30,000 dong' }, feedback: { vi: 'Con cộng lại 12 + 11 + 5 rồi so với 30 nghìn đồng nhé.', en: 'Add 12 + 11 + 5 again, then compare it with 30 thousand dong.' } },
+              { text: { vi: 'Vừa hết 30 000 đ, không dư', en: 'Exactly 30k, nothing left over' }, feedback: { vi: 'Con cộng lại 12 + 11 + 5 xem có tới 30 nghìn đồng không nhé.', en: 'Add 12 + 11 + 5 again to see if it reaches 30 000 dong.' } },
+              { text: { vi: 'Phải bỏ chuối đi mới đủ tiền mua', en: 'Must drop banana to afford it' }, feedback: { vi: 'Con cộng cả ba món xem đã vượt 30 000 đ chưa nhé.', en: 'Add all three items to see if they go over 30 000 dong.' } }
             ],
             explain: { vi: '12 000 + 11 000 + 5 000 = 28 000 đ, không quá 30 000 đ nên còn thừa 2 000 đ.', en: '12k + 11k + 5k = 28k, within 30k and leaving 2,000 VND change.' } }
         ]

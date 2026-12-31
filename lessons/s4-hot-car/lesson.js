@@ -299,7 +299,7 @@
               { text: q('Mốc 30 phút', 'The 30 min mark'),
                 feedback: q('Mốc 30 phút xe nóng nhất, nhưng xe đã vượt 37 °C từ trước. Con cộng thử hàng đầu của bảng.', 'At 30 min the car is hottest, but it passed 37 °C earlier. Try adding the first row.') }
             ],
-            explain: q('28 + 11 = 39 °C, nên chỉ 10 phút trong xe đã nóng hơn thân nhiệt. Dừng ngắn cũng phải xuống xe.', '28 + 11 = 39 °C, so in just 10 min the car is hotter than your body. Get out even for a short stop.') },
+            explain: q('28 + 11 = 39 °C, nên chỉ 10 phút trong xe đã nóng hơn thân nhiệt. Dừng ngắn cũng phải xuống xe.', '28 + 11 = 39 °C, so in just 10 minutes the car is hotter than body temperature. Always get out even for a short stop.') },
 
           { id: 's4hc-p2', type: 'order', kind: 'explain',
             prompt: q('Nếu chẳng may bị kẹt một mình trên ô tô đã tắt máy, con xếp các việc cần làm theo thứ tự hợp lí.',
@@ -369,7 +369,7 @@
               { text: q('Kim loại truyền nhiệt vào tay nhanh hơn', 'Metal passes heat to your hand faster'), correct: true,
                 feedback: q('Chính xác! Kim loại dẫn nhiệt tốt hơn vải nên truyền nhiệt sang tay con nhanh hơn nhiều.', 'Spot on! Metal conducts heat far faster than cloth, heating your skin quickly.') },
               { text: q('Khoá kim loại luôn hứng nhiều nắng hơn', 'The metal buckle always gets more sun'),
-                feedback: q('Dù cùng nằm trong một khoang xe nóng như nhau, kim loại vẫn làm tay thấy rát hơn vì dẫn nhiệt sang tay nhanh hơn vải.', 'Even at the same cabin temperature, metal feels hotter because it transfers heat into your hand faster than cloth.') },
+                feedback: q('Cả khoá và ghế đều ở cùng một khoang xe nóng như nhau. Con nhớ lại khả năng dẫn nhiệt của kim loại và vải.', 'Both the buckle and the seat are in the same hot car. Remember how well metal and fabric conduct heat.') },
               { text: q('Vải ghế không nóng lên khi đỗ nắng', 'Cloth seats never warm up in the sun'),
                 feedback: q('Ghế vải vẫn nóng lên trong xe đỗ nắng, nhưng vải dẫn nhiệt kém hơn kim loại nên truyền nhiệt sang tay chậm hơn.', 'Cloth seats do heat up in a sunny car, yet cloth conducts heat slower than metal so it warms your hand less fast.') }
             ],

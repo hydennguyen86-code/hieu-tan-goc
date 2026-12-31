@@ -303,7 +303,7 @@
               { text: q('19 nhãn vở', '19 labels'),
                 feedback: q('19 gần bằng một nửa của 39. Nhưng 1/2 ở đây là một nửa của cái gì?', '19 is about half of 39. But the 1/2 here is half of what?') },
               { text: q('26 nhãn vở', '26 labels'),
-                feedback: q('39 − 26 = 13, vậy 26 là hộp nào? Con đọc lại đề hỏi hộp nào.', '39 − 26 = 13, so which box has 26? Read again which box is asked for.') }
+                feedback: q('26 nhãn vở là số nhãn của hộp nào? Con đọc lại xem đề hỏi hộp lớn hay hộp nhỏ.', 'Which box has 26 stickers? Re-read the question to see which box it asks for.') }
             ],
             explain: q('Hộp nhỏ 1 phần, hộp lớn 2 phần → tổng 1 + 2 = 3 phần → hộp nhỏ có 39 : 3 = 13 nhãn vở.', 'Small is 1 part, large is 2 parts → 1 + 2 = 3 parts → small box has 39 ÷ 3 = 13 labels.')
           } },

@@ -252,8 +252,8 @@
             prompt: { vi: 'Nhìn hai đồng hồ nối bài Ngày đêm và Xem đồng hồ (giả sử). Ban ngày hôm đó dài bao nhiêu và Mặt Trời mọc ở phía nào?', en: 'Look at the linked clocks (assumed). How long is daylight and where does the Sun rise?' },
             options: [
               { text: { vi: '12 giờ 30 phút, mọc phía đông', en: '12 h 30 min, rises east' }, correct: true, feedback: { vi: 'Đúng! 5:40 → 17:40 là 12 giờ, thêm 30 phút thành 12 giờ 30 phút; Mặt Trời mọc phía đông.', en: 'Right! 5:40 → 17:40 is 12 h plus 30 min = 12 h 30 min; Sun rises in the east.' } },
-              { text: { vi: '13 giờ 30 phút, mọc phía tây', en: '13 h 30 min, rises west' }, feedback: { vi: '18:10 − 5:40 phải mượn 1 giờ nên còn 12 giờ 30 phút, và Mặt Trời mọc phía đông.', en: '18:10 − 5:40 borrows 1 hour to give 12 h 30 min, and Sun rises east.' } },
-              { text: { vi: '12 giờ 40 phút, mọc phía bắc', en: '12 h 40 min, rises north' }, feedback: { vi: 'Từ 17:40 đến 18:10 là 30 phút, và Mặt Trời mọc ở phía đông.', en: '17:40 to 18:10 is 30 min, and the Sun rises in the east.' } },
+              { text: { vi: '13 giờ 30 phút, mọc phía tây', en: '13 h 30 min, rises west' }, feedback: { vi: 'Khi trừ 18:10 − 5:40 cần mượn 1 giờ, và xem lại hướng Mặt Trời mọc nhé.', en: 'Borrow 1 hour when subtracting 18:10 − 5:40, and recheck where the Sun rises.' } },
+              { text: { vi: '12 giờ 40 phút, mọc phía bắc', en: '12 h 40 min, rises north' }, feedback: { vi: 'Con đếm lại số phút từ 17:40 đến 18:10 và xem lại hướng Mặt Trời mọc nhé.', en: 'Recount the minutes from 17:40 to 18:10 and check where the Sun rises.' } },
               { text: { vi: '13 giờ 50 phút, mọc phía nam', en: '13 h 50 min, rises south' }, feedback: { vi: 'Con quên mượn 1 giờ khi trừ phút và nhầm hướng mọc (phía đông).', en: 'You forgot to borrow 1 hour and missed the east sunrise direction.' } }
             ],
             explain: { vi: '5:40 → 17:40 là 12 giờ, thêm 30 phút tới 18:10 là 12 giờ 30 phút; Mặt Trời mọc phía đông.', en: '5:40 → 17:40 is 12 h, plus 30 min = 12 h 30 min; the Sun rises in the east.' } },
@@ -292,9 +292,9 @@
             prompt: { vi: 'Nếu một ngày mùa đông có 11 giờ ban ngày, thì ban đêm trong ngày 24 giờ đó dài bao nhiêu giờ?', en: 'If a winter day has 11 hours of daylight, how many hours of night are in that 24-hour day?' },
             options: [
               { text: { vi: '13 giờ, vì một ngày đêm có 24 giờ', en: '13 hours, since a full day is 24 hours' }, correct: true, feedback: { vi: 'Đúng! 24 − 11 = 13 giờ ban đêm.', en: 'Right! 24 − 11 = 13 hours of night.' } },
-              { text: { vi: '11 giờ, vì ngày và đêm luôn bằng nhau', en: '11 hours, since day and night match' }, feedback: { vi: '11 + 11 mới là 22 giờ; một ngày đêm đủ 24 giờ nên đêm phải là 13 giờ.', en: '11 + 11 is only 22 hours; a full day is 24 hours so night is 13 hours.' } },
+              { text: { vi: '11 giờ, vì ngày và đêm luôn bằng nhau', en: '11 hours, since day and night match' }, feedback: { vi: '11 + 11 mới là 22 giờ, chưa đủ 24 giờ. Con tính 24 − 11 nhé.', en: '11 + 11 is only 22 hours, not 24. Work out 24 − 11.' } },
               { text: { vi: '12 giờ, vì đêm lúc nào cũng 12 giờ', en: '12 hours, since night is always 12 hours' }, feedback: { vi: '11 + 12 = 23 giờ, chưa đủ 24 giờ của một vòng Trái Đất tự quay.', en: '11 + 12 = 23 hours, short of a 24-hour spin.' } },
-              { text: { vi: '1 giờ, vì lấy 12 trừ 11 còn 1 giờ', en: '1 hour, subtracting 11 from 12 hours' }, feedback: { vi: 'Phải lấy tổng cả ngày đêm là 24 giờ trừ 11 giờ, được 13 giờ.', en: 'Subtract 11 from the full 24 hours to get 13 hours.' } }
+              { text: { vi: '1 giờ, vì lấy 12 trừ 11 còn 1 giờ', en: '1 hour, subtracting 11 from 12 hours' }, feedback: { vi: 'Một ngày đêm có 24 giờ chứ không phải 12 giờ. Con tính 24 − 11 nhé.', en: 'A full day and night has 24 hours, not 12. Work out 24 − 11.' } }
             ],
             explain: { vi: 'Một ngày đêm dài 24 giờ nên ban đêm dài 24 − 11 = 13 giờ.', en: 'A full day is 24 hours, so night is 24 − 11 = 13 hours.' } }
         ]

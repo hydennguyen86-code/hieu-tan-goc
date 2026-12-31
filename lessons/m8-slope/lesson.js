@@ -440,7 +440,7 @@
                     { text: q('Giá trị y đầu tiên trong bảng', 'The first y value in the table') }
                   ]
                 } },
-              { text: q('6', '6'), feedback: q('6 là khoảng từ 4 đến 10, trải qua 2 bước nên a = 6 : 2 = 3.', '6 spans 4 to 10 over 2 steps, so a = 6 : 2 = 3.') },
+              { text: q('6', '6'), feedback: q('6 là khoảng từ 4 đến 10 nhưng trải qua 2 bước x; con chia 6 cho số bước x nhé.', '6 is the rise from 4 to 10 over 2 steps of x; divide 6 by the number of steps.') },
               { text: q('10', '10'), feedback: q('10 là giá trị y ở cột cuối, không phải độ dốc.', '10 is the last y value in the table, not the steepness.') }
             ],
             variants: [

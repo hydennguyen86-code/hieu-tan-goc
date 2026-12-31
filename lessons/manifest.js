@@ -2245,7 +2245,7 @@ KL.defineManifest({
       ref: { vi: 'Khoa học tự nhiên 8 · Bài 1', en: 'Natural Science 8 · Lesson 1' },
       prerequisites: [], related: ['c8-reactions', 'p8-circuits'] },
     { id: 'm8-quadrilaterals', grade: 8, subject: 'math', owner: 'Gemini-SGK',
-      title: { vi: 'Tứ giác. Hình thang cân', en: 'Quadrilaterals and isosceles trapezoids' },
+      title: { vi: 'Tứ giác. Hình thang cân', en: 'Quadrilaterals and isosceles trapeziums' },
       ref: { vi: 'Toán 8 · Chương III Bài 10–11', en: 'Maths 8 · Chapter III Lessons 10–11' },
       prerequisites: [], related: ['m7-congruent-triangles', 'm7-isosceles'] },
     { id: 'm8-parallelogram', grade: 8, subject: 'math', owner: 'Gemini-SGK',

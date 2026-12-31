@@ -820,11 +820,11 @@
               },
               {
                 text: { vi: '80x − 70 = 0', en: '80x − 70 = 0' },
-                feedback: { vi: 'Con cộng 45x với 35x. Chuyển 35x sang vế kia thì đổi dấu: 45x − 35x = 10x.', en: 'You added 45x and 35x. Moving 35x across changes its sign: 45x − 35x = 10x.' }
+                feedback: { vi: 'Con cộng 45x với 35x rồi. Chuyển 35x sang vế kia thì phải đổi dấu trước khi thu gọn.', en: 'You added 45x and 35x. Change the sign of 35x when moving it to the other side before simplifying.' }
               },
               {
                 text: { vi: '10x + 70 = 0', en: '10x + 70 = 0' },
-                feedback: { vi: 'Dấu của 70 bị ngược: chuyển sang vế có 45x thì nó thành −70.', en: 'The sign of 70 is wrong: moved to the side with 45x it becomes −70.' }
+                feedback: { vi: 'Dấu của 70 bị ngược: khi chuyển +70 sang vế có 45x thì phải đổi dấu.', en: 'The sign of 70 is reversed: change its sign when moving +70 to the side with 45x.' }
               }
             ]
           },

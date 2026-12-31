@@ -232,7 +232,7 @@
             right(q('Đi theo lối cầu thang bộ', 'Take the stairs down'), q('Cầu thang bộ luôn an toàn hơn khi có cháy vì không sợ kẹt điện.', 'Stairs are safer in a fire because they do not get stuck if power fails.')),
             wrong(q('Đi thang máy cho nhanh', 'Take the lift'), q('Khi cháy dễ mất điện làm kẹt thang máy và khói tràn vào hố thang.', 'Fires can cut power, trap the lift and fill the shaft with smoke.')),
             wrong(q('Trốn trong tủ chờ người tìm', 'Hide in a closet and wait'), q('Trốn trong tủ làm người cứu hộ khó tìm thấy con và dễ ngạt khói.', 'Hiding in a closet makes you hard to find and puts you in danger from smoke.'))
-          ], q('Luôn đi cầu thang bộ theo biển chỉ dẫn thoát hiểm, không bao giờ đi thang máy.', 'Always follow exit signs down the stairs and never use the lift.'), stairsVsLift) }
+          ], q('Luôn đi cầu thang bộ theo biển chỉ dẫn thoát hiểm, không bao giờ đi thang máy.', 'Always follow exit signs down the stairs and never use the lift.'), stairsOrLiftAsk) }
       ] },
       summary: {
         links: [

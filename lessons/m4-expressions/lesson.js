@@ -349,7 +349,7 @@
             options: [
               { text: q('11', '11'), correct: true, feedback: q('Đúng lắm. Thay số vào từng chữ rồi cộng: 2 + 5 + 4 = 11.', 'Yes! Put in each number and add: 2 + 5 + 4 = 11.') },
               { text: q('7', '7'), feedback: q('7 là 2 + 5, con quên cộng thêm c = 4. Chữ nào trong biểu thức cũng phải thay số.', '7 is 2 + 5: you forgot to add c = 4. Every letter must get its number.') },
-              { text: q('254', '254'), feedback: q('254 là viết ba số liền nhau. Giữa các số có dấu + nên phải cộng: 2 + 5 + 4 = 11.', '254 is the three numbers side by side. There are + signs between them, so add: 2 + 5 + 4 = 11.') },
+              { text: q('254', '254'), feedback: q('254 là viết ba số liền nhau. Giữa các số có dấu + nên con phải cộng ba số đó lại nhé.', '254 just writes the three digits side by side. There are + signs between them, so add the three numbers.') },
               { text: q('40', '40'), feedback: q('40 là 2 × 5 × 4. Biểu thức chỉ có dấu cộng, không có dấu nhân.', '40 is 2 × 5 × 4. The expression has only plus signs, no times signs.') }
             ],
             explain: q('Thay từng chữ bằng số đã cho, giữ nguyên các dấu rồi tính.', 'Put in each letter’s number, keep the signs, then work it out.') },
@@ -367,7 +367,7 @@
             prompt: q('Với a = 3, Huy viết 5 × a = 53. Theo con, 5 × a bằng bao nhiêu?', 'With a = 3, Huy writes 5 × a = 53. What do you think 5 × a is?'),
             options: [
               { text: q('15', '15'), correct: true, feedback: q('Chuẩn rồi. Thay a bằng 3 và giữ dấu ×: 5 × 3 = 15.', 'Right! Put 3 in for a and keep the × sign: 5 × 3 = 15.') },
-              { text: q('53', '53'), feedback: q('53 là viết số 5 cạnh số 3. Khi thay chữ bằng số, con phải giữ nguyên dấu ×: 5 × 3 = 15.', '53 puts 5 next to 3. The letter changes to a number but the × sign stays: 5 × 3 = 15.') },
+              { text: q('53', '53'), feedback: q('53 là viết số 5 cạnh số 3. Khi thay chữ bằng số, con giữ nguyên dấu × rồi tính 5 × 3 nhé.', '53 just writes 5 next to 3. When substituting for a letter, keep the × sign and work out 5 × 3.') },
               { text: q('8', '8'), feedback: q('8 là 5 + 3. Dấu trong biểu thức là dấu nhân, nên con phải nhân.', '8 is 5 + 3. The sign in the expression is ×, so you must multiply.') }
             ],
             explain: q('Khi thay chữ bằng số, con giữ nguyên các dấu phép tính.', 'When a letter becomes a number, the signs stay the same.') },
@@ -425,7 +425,7 @@
             options: [
               { text: q('19', '19'), correct: true, feedback: q('Đúng! Que đầu chỉ đếm một lần, nên nhân trước rồi cộng: 1 + 6 × 3 = 1 + 18 = 19.', 'Right! The first stick is counted only once. Multiply first, then add: 1 + 6 × 3 = 1 + 18 = 19.') },
               { text: q('21', '21'), feedback: q('21 là (1 + 6) × 3, tức con đã cộng trước. Không có ngoặc phải nhân 6 × 3 trước.', '21 is (1 + 6) × 3, adding first. Without brackets, multiply 6 × 3 first.') },
-              { text: q('20', '20'), feedback: q('20 là lấy 10 × 2. Gấp đôi số hình vuông không làm gấp đôi que đầu tiên, nên chỉ cần 19 que.', '20 is 10 × 2. Doubling the squares does not double the first stick, so you only need 19.') }
+              { text: q('20', '20'), feedback: q('20 là lấy 10 × 2. Gấp đôi số hình vuông không làm gấp đôi que đầu tiên, con tính lại 1 + 6 × 3 nhé.', '20 comes from 10 × 2. Doubling the squares does not double the first matchstick, so recalculate 1 + 6 × 3.') }
             ],
             explain: q('Thay n = 6 vào 1 + n × 3: nhân trước được 6 × 3 = 18, rồi cộng 1 được 19.', 'Put n = 6 into 1 + n × 3: multiply first to get 18, then add 1 to get 19.') }
         ]

@@ -382,8 +382,8 @@
           q('a-pick', 'real-world', 'Món nào được nhiều bạn chọn nhất?',
             'Which dish did the most children choose?', [
               o('Phở', 'Pho', 'Phở có nhóm gạch chéo và 2 vạch lẻ: 7 phiếu, nhiều nhất.', 'Pho has a crossed group and 2 marks: 7 votes, the most.', true),
-              o('Cơm tấm', 'Broken rice', 'Cơm tấm có 5 phiếu. Phở có nhiều hơn.', 'Broken rice has 5 votes. Pho has more.'),
-              o('Hủ tiếu', 'Hu tieu noodles', 'Hủ tiếu cũng chỉ có 5 phiếu. Hãy so lại với Phở.', 'Hu tieu has only 5 votes too. Compare again with Pho.')
+              o('Cơm tấm', 'Broken rice', 'Cơm tấm có 5 phiếu, chưa phải nhiều nhất bảng.', 'Broken rice has 5 votes, not the most in the table.'),
+              o('Hủ tiếu', 'Hu tieu noodles', 'Hủ tiếu cũng chỉ có 5 phiếu. Con so lại cả bốn món nhé.', 'Hu tieu also has only 5 votes. Compare all four dishes again.')
             ], 'Phở có 7 phiếu, nhiều hơn mọi món khác.', 'Pho has 7 votes, more than any other dish.'),
           Object.assign(q('m3-dt-whatif-new-row', 'what-if', 'Bảng cũ: Phở 7, Cơm tấm 5, Bún riêu 3, Hủ tiếu 5. Thêm Xôi: 8 phiếu. Món nào nhiều nhất?',
             'Old poll: Pho 7, Broken rice 5, Crab noodle soup 3, Hu tieu noodles 5. Add Sticky rice: 8 votes. Which wins now?', [

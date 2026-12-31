@@ -286,7 +286,7 @@
         [
           o("Thương 3, dư 8", "Quotient 3, remainder 8", "Số dư 8 lớn hơn 5 nên vẫn chia thêm được một nhóm 5 nữa.", "Remainder 8 is larger than 5, so one more group of 5 fits."), // lỗi: số dư lớn hơn số chia
           o("Thương 5, dư 2", "Quotient 5, remainder 2", "5 × 5 = 25, lớn hơn 23 nên thương không thể là 5.", "5 × 5 = 25 exceeds 23, so the quotient cannot be 5."), // lỗi: nhẩm quá số bị chia
-          o("Thương 4, dư 2", "Quotient 4, remainder 2", "5 × 4 = 20, mà 23 − 20 = 3, không phải 2.", "5 × 4 = 20, and 23 − 20 = 3, not 2."), // lỗi: trừ nhầm số dư
+          o("Thương 4, dư 2", "Quotient 4, remainder 2", "5 × 4 = 20 thì đúng. Con tính lại 23 − 20 để tìm số dư.", "5 × 4 = 20 is right. Work out 23 − 20 again to find the remainder."), // lỗi: trừ nhầm số dư
           o("Thương 4, dư 3", "Quotient 4, remainder 3", "5 × 4 = 20, còn thừa 23 − 20 = 3, bé hơn 5.", "5 × 4 = 20, leaving 23 − 20 = 3, less than 5.", true)
         ], "23 : 5 = 4 (dư 3) vì 5 × 4 + 3 = 23 và 3 < 5.",
         "23 ÷ 5 = 4 remainder 3 because 5 × 4 + 3 = 23 and 3 < 5.", FIG["md-rem-de1"]),
@@ -313,7 +313,7 @@
         [
           o("Mỗi bạn được 4 viên, hết dư", "Each friend gets 4, none left", "Chưa đúng. Muốn mỗi bạn thêm 1 viên phải có đủ 6 viên dư; ở đây mới có 3 viên dư.", "Not yet. For each friend to get 1 more marble you need 6 leftovers; here there are only 3."),
           o("Mỗi bạn vẫn 3 viên, dư 3", "Still 3 each, with 3 left", "Đúng rồi. 21 : 6 = 3 (dư 3). Số dư tăng từ 2 lên 3 vì 3 vẫn bé hơn 6.", "Right. 21 ÷ 6 = 3 r 3. The remainder grows from 2 to 3 because 3 is still less than 6.", true),
-          o("Mỗi bạn 3 viên, vẫn dư 2", "3 each, still 2 left", "Chưa đúng. Có thêm 1 viên bi mà không chia đều được cho 6 bạn, nên số bi dư tăng lên 3.", "Not yet. The extra marble cannot be shared equally among 6 friends, so the remainder rises to 3."),
+          o("Mỗi bạn 3 viên, vẫn dư 2", "3 each, still 2 left", "Chưa đúng. Viên bi mới không đủ chia cho 6 bạn, vậy nó nằm lại ở đâu?", "Not yet. One extra marble is not enough to share among 6 friends, so where does it stay?"),
           o("Mỗi bạn 4 viên, dư 3", "4 each, 3 left", "Chưa đúng. 4 × 6 = 24, nhiều hơn 21 viên bi đang có.", "Not yet. 4 × 6 = 24, more than the 21 marbles we have.")
         ], "21 : 6 = 3 (dư 3). Vì 3 viên dư vẫn chưa đủ chia đều cho 6 bạn nên mỗi bạn vẫn 3 viên.",
         "21 ÷ 6 = 3 r 3. Because 3 leftovers are not enough for 6 friends, each still gets 3 marbles.", FIG["m3-md-drill-whatif-marbles"]),
@@ -341,7 +341,7 @@
           o("1/5 chiếc bánh", "1/5 of the cake", "Bánh chia thành 5 phần bằng nhau và con ăn 1 phần, tức là 1/5.", "The cake has 5 equal pieces and you ate 1, which is 1/5.", true),
           o("1/4 chiếc bánh", "1/4 of the cake", "4 là số miếng còn lại. Phải đếm tổng cả 5 miếng bằng nhau.", "4 is what stays left. Count all 5 equal pieces in the whole."), // lỗi: đếm số miếng còn lại
           o("1/6 chiếc bánh", "1/6 of the cake", "Mẹ chỉ cắt thành 5 miếng đều nhau chứ không phải 6 miếng.", "Mum cut only 5 equal pieces, not 6."), // lỗi: đếm thừa 1 phần
-          o("Không gọi được tên phần", "Cannot name the fraction", "Vì 5 miếng đều nhau nên mỗi miếng gọi đúng là 1/5 chiếc bánh.", "Since all 5 pieces are equal, each piece is 1/5 of the cake.") // lỗi: nghĩ 5 miếng không gọi được
+          o("Không gọi được tên phần", "Cannot name the fraction", "5 miếng đều nhau nên gọi được tên. Con đếm xem có mấy phần bằng nhau, con ăn mấy phần.", "The 5 pieces are equal, so each one has a name. Count the equal parts, then the parts eaten.") // lỗi: nghĩ 5 miếng không gọi được
         ], "Chia thành 5 phần bằng nhau, lấy 1 phần thì được 1/5 chiếc bánh.",
         "Splitting into 5 equal parts and taking 1 gives 1/5 of the cake."),
       /* fr-compare-de1 · nhận biết */
@@ -376,7 +376,7 @@
         [
           o("5 bông hoa", "5 flowers", "Muốn tìm 1/4 của 20, ta chia 20 cho 4: 20 : 4 = 5 bông.", "To find 1/4 of 20, divide by 4: 20 ÷ 4 = 5 flowers.", true),
           o("16 bông hoa", "16 flowers", "Tìm 1/4 không phải trừ đi 4 mà là chia đều thành 4 phần.", "Finding 1/4 means dividing by 4, not subtracting 4."), // lỗi: lấy 20 − 4
-          o("4 bông hoa", "4 flowers", "4 là số phần cần chia, còn mỗi phần có 20 : 4 = 5 bông.", "4 is the number of parts; each part has 20 ÷ 4 = 5 flowers."), // lỗi: chép mẫu số 4
+          o("4 bông hoa", "4 flowers", "4 là số phần cần chia, không phải số bông của một phần. Con tính 20 : 4.", "4 is the number of parts, not the flowers in one part. Work out 20 ÷ 4."), // lỗi: chép mẫu số 4
           o("24 bông hoa", "24 flowers", "1/4 của 20 phải bé hơn 20, không thể cộng thêm 4.", "1/4 of 20 must be less than 20, not 20 plus 4.") // lỗi: lấy 20 + 4
         ], "Muốn tìm 1/4 của 20, ta lấy 20 : 4 = 5 bông hoa.",
         "To find 1/4 of 20, calculate 20 ÷ 4 = 5 flowers.", FIG["fr-of-de1"]),
@@ -392,9 +392,9 @@
       /* fr-of-de3 · vận dụng */
       q("fr-of-de3", "real-world", "fr-of", "m3-fractions", "Rổ có 24 quả quýt. Mẹ biếu bà 1/6 số quýt đó. Mẹ đã biếu bà mấy quả?", "A basket holds 24 tangerines. Mum gives Grandma 1/6 of them. How many tangerines does Grandma get?",
         [
-          o("6 quả", "6 tangerines", "6 là số phần chia đều, còn mỗi phần là 24 : 6 = 4 quả.", "6 is the number of parts; each part is 24 ÷ 6 = 4 tangerines."), // lỗi: lấy luôn số 6
+          o("6 quả", "6 tangerines", "6 là số phần chia đều, không phải số quả của một phần. Con tính 24 : 6.", "6 is the number of parts, not the tangerines in one part. Work out 24 ÷ 6."), // lỗi: lấy luôn số 6
           o("18 quả", "18 tangerines", "18 là 24 trừ 6. Tìm 1/6 phải lấy 24 chia cho 6.", "18 is 24 minus 6. Finding 1/6 needs 24 divided by 6."), // lỗi: lấy 24 − 6
-          o("3 quả", "3 tangerines", "6 × 3 = 18 chưa bằng 24; thử lại 6 × 4 = 24 nhé.", "6 × 3 = 18 is less than 24; check 6 × 4 = 24."), // lỗi: nhầm bảng chia 6
+          o("3 quả", "3 tangerines", "6 × 3 = 18 chưa bằng 24. Con đọc tiếp bảng nhân 6 cho tới 24.", "6 × 3 = 18 is less than 24. Keep going in the 6 times table until you reach 24."), // lỗi: nhầm bảng chia 6
           o("4 quả", "4 tangerines", "1/6 của 24 là 24 : 6 = 4 quả quýt.", "1/6 of 24 is 24 ÷ 6 = 4 tangerines.", true)
         ], "Mẹ biếu bà số quả quýt là 24 : 6 = 4 quả.",
         "Grandma gets 24 ÷ 6 = 4 tangerines."),
@@ -419,7 +419,7 @@
       /* km-convert-de3 · vận dụng */
       q("km-convert-de3", "real-world", "km-convert", "m3-km", "Nhà An cách trường 1 km. An đã đi 600 m. An còn phải đi mấy mét nữa?", "An's school is 1 km from home. An has walked 600 m. How many metres are left?",
         [
-          o("40 m", "40 m", "1 km = 1 000 m, lấy 1 000 − 600 = 400 m, không phải 40 m.", "1 km = 1,000 m, and 1,000 − 600 = 400 m, not 40 m."), // lỗi: nhầm 1 km = 100 m hoặc trừ thiếu số 0
+          o("40 m", "40 m", "1 km = 1 000 m. Con lấy 1 000 − 600 rồi kiểm tra lại số chữ số 0.", "1 km = 1,000 m. Work out 1,000 − 600 and check the number of zeros."), // lỗi: nhầm 1 km = 100 m hoặc trừ thiếu số 0
           o("1 600 m", "1,600 m", "Hỏi quãng đường còn lại nên phải trừ, không cộng thêm 600 m.", "Subtract the distance walked instead of adding 600 m."), // lỗi: cộng thay vì trừ
           o("400 m", "400 m", "Đổi 1 km = 1 000 m, rồi lấy 1 000 − 600 = 400 m.", "Convert 1 km = 1,000 m, then 1,000 − 600 = 400 m.", true),
           o("599 m", "599 m", "Phải đổi 1 km ra 1 000 m trước khi trừ, không lấy 600 − 1.", "Convert 1 km to 1,000 m first; do not do 600 − 1.") // lỗi: lấy 600 − 1 chưa đổi đơn vị
@@ -430,7 +430,7 @@
         [
           o("km", "km", "Ki-lô-mét dùng đo quãng đường giữa các nơi, quá lớn so với hạt gạo.", "Kilometres measure long roads, far too big for a grain of rice."), // lỗi: chọn đơn vị đo quãng đường dài
           o("m", "m", "Mét dùng đo chiều cao phòng học hay sân, quá lớn với bề dày đồng xu.", "Metres measure rooms or yards, too big for a coin thickness."), // lỗi: chọn đơn vị đo vật cao
-          o("dm", "dm", "Đề-xi-mét dài bằng một gang tay ngắn, lớn hơn nhiều so với hạt gạo.", "A decimeter is about a hand width, much bigger than a grain of rice."), // lỗi: chọn đơn vị lớn hơn cm
+          o("dm", "dm", "Đề-xi-mét dài bằng một gang tay ngắn, lớn hơn nhiều so với hạt gạo.", "A decimetre is about a hand width, much bigger than a grain of rice."), // lỗi: chọn đơn vị lớn hơn cm
           o("mm", "mm", "Mi-li-mét dùng đo các vật rất nhỏ như bề dày đồng xu hay hạt gạo.", "Millimetres measure tiny lengths like a coin thickness or rice grain.", true)
         ], "Vật rất nhỏ như bề dày đồng xu hoặc hạt gạo đo bằng mi-li-mét (mm).",
         "Very small lengths like coin thickness or rice grains use millimetres (mm).", FIG["km-unit-de1"]),

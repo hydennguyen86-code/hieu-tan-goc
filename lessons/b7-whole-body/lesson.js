@@ -394,7 +394,7 @@
               { text: q('Máu', 'Blood'), correct: true,
                 feedback: q('Đúng. Máu chảy từ phổi tới cơ rồi ngược lại, nên nó nối được các cơ quan với nhau.', 'Right. Blood flows from the lungs to the muscles and back, so it joins the organs together.') },
               { text: q('Não', 'The brain'),
-                feedback: q('Não điều khiển cơ co, nhưng không chở oxygen; thứ chở oxygen là máu.', 'The brain controls the muscles contracting, but it carries no oxygen; the blood does.') },
+                feedback: q('Não điều khiển cơ co nhưng không trực tiếp vận chuyển khí đi khắp cơ thể.', 'The brain controls muscle contraction, but it does not transport gases around the body.') },
               { text: q('Xương chân', 'The leg bones'),
                 feedback: q('Xương chỉ đỡ cơ thể. Muốn biết chất đi đâu, con nhìn mạch máu đang chạy cạnh xương.', 'Bones only hold the body up. To see where matter goes, look at the blood vessels running beside them.') }
             ],
@@ -557,7 +557,7 @@
               { text: q('Tế bào sớm chết, vì thiếu chất và oxygen', 'It soon dies, short of nutrients and oxygen'), correct: true,
                 feedback: q('Đúng. Cấp tế bào là cơ sở của cấp cơ thể, nhưng tế bào cũng cần cơ thể lấy chất, oxygen từ môi trường đưa tới và điều khiển nó.', 'Right. Cells are the base of the body, yet a cell also needs the body to bring it matter and oxygen from the environment and to steer it.') },
               { text: q('Tế bào sống mãi, vì tự làm được mọi việc', 'It lives on forever, doing every job alone'),
-                feedback: q('Tế bào có hoạt động sống riêng, nhưng chất dinh dưỡng và oxygen phải do cơ thể đưa tới. Mất nguồn đó, tế bào sớm chết.', 'A cell has its own life activities, but its nutrients and oxygen are brought by the body. Without that supply it soon dies.') },
+                feedback: q('Tế bào có hoạt động sống riêng nhưng không tự lấy được chất dinh dưỡng và oxygen ngoài môi trường như cả cơ thể.', 'A cell has its own life processes, but it cannot obtain nutrients and oxygen from the environment on its own like the whole body.') },
               { text: q('Tế bào chuyển sang quang hợp để tự nuôi mình', 'It switches to photosynthesis to feed itself'),
                 feedback: q('Tế bào gan không quang hợp; nó cần chất dinh dưỡng và oxygen do cơ thể đưa tới.', 'A liver cell does not photosynthesise; it needs the nutrients and oxygen the body brings.') }
             ],
@@ -572,9 +572,9 @@
               { text: q('Sống thêm một thời gian, vì vẫn được cấp chất và oxygen', 'Survives for a while longer, because it still receives nutrients and oxygen'), correct: true,
                 feedback: q('Đúng. Tế bào có hoạt động sống riêng, chỉ sớm chết khi mất tiếp tế; nếu được cấp đủ chất dinh dưỡng và oxygen trong môi trường ấm, nó sống thêm được một thời gian.', 'Right. A cell has its own life activities and dies quickly when cut off from supplies; given warm nutrients and oxygen, it survives for a while longer.') },
               { text: q('Vẫn chết ngay, vì tế bào chỉ sống được khi ở trong cơ thể', 'Still dies right away, because a cell can only live inside the body'),
-                feedback: q('Tế bào không chết ngay chỉ vì rời cơ thể, mà vì mất tiếp tế; khi dung dịch đủ chất dinh dưỡng và oxygen, tế bào vẫn sống thêm được một thời gian.', 'A cell dies from losing its supply line, not merely leaving the body; in a warm nutrient-and-oxygen solution it stays alive for a while.') },
+                feedback: q('Tế bào không chết ngay chỉ vì rời cơ thể, mà vì bị mất nguồn tiếp tế. Ở đây dung dịch đã có đủ dưỡng chất và oxygen.', 'A cell does not die immediately just from leaving the body, but from losing its supply. Here the solution provides nutrients and oxygen.') },
               { text: q('Lớn dần thành một lá gan mới, vì có đủ chất dinh dưỡng', 'Gradually grows into a new liver, because it has enough nutrients'),
-                feedback: q('Một tế bào gan tách rời trong dung dịch nuôi chỉ có thể sống thêm một thời gian, không tự lớn thành một lá gan hoàn chỉnh như trong cơ thể sống.', 'A single isolated liver cell in a nutrient solution can stay alive for a while, but it cannot grow into a complete liver on its own.') }
+                feedback: q('Một tế bào gan tách rời trong dung dịch nuôi không thể tự phát triển thành cả lá gan hoàn chỉnh như trong cơ thể sống.', 'A single isolated liver cell in a nutrient solution cannot grow into a complete liver as it would inside a living body.') }
             ],
             explain: q('Tế bào là đơn vị cơ sở có hoạt động sống riêng, nhưng cần được tiếp tế chất dinh dưỡng và oxygen; trong cơ thể, các hệ cơ quan phối hợp làm nhiệm vụ tiếp tế đó.', 'Cells are living units that need steady nutrients and oxygen; inside the body, organ systems work together to supply them.') },
 

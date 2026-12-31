@@ -497,7 +497,7 @@
             options: [
               { text: { vi: '124°', en: '124°' }, correct: true, feedback: { vi: 'Đúng. Vì a // b nên hai góc trong cùng phía bù nhau: 180° − 56° = 124°.', en: 'Right. Since a // b, co-interior angles are supplementary: 180° − 56° = 124°.' } },
               { text: { vi: '56°', en: '56°' }, feedback: { vi: '56° là góc so le trong (nằm khác phía thanh c). Hai góc nằm cùng một phía giữa a và b là góc trong cùng phía, có tổng 180°.', en: '56° is the alternate interior angle (across bar c). Two angles on the same side between a and b are co-interior and sum to 180°.' } },
-              { text: { vi: '34°', en: '34°' }, feedback: { vi: 'Con lấy 90° − 56° = 34°. Hai góc trong cùng phía bù nhau (tổng 180°), nên phải tính 180° − 56° = 124°.', en: 'You computed 90° − 56° = 34°. Co-interior angles sum to 180°, so compute 180° − 56° = 124°.' } }
+              { text: { vi: '34°', en: '34°' }, feedback: { vi: 'Con lấy 90° − 56° = 34° rồi. Hai góc trong cùng phía bù nhau (tổng 180°), con tính lại nhé.', en: 'You did 90° − 56° = 34°. Co-interior angles are supplementary (sum 180°), so recalculate.' } }
             ],
             explain: { vi: 'Vì a // b, hai góc trong cùng phía có tổng 180°, nên góc ở thanh trên bằng 180° − 56° = 124°.', en: 'Since a // b, co-interior angles sum to 180°, so the upper angle equals 180° − 56° = 124°.' } }
         ],

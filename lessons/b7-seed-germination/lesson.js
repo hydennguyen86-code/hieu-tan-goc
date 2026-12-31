@@ -329,7 +329,7 @@
             prompt: { vi: 'Với Khay 1 gieo 25 hạt, biến cố "Số hạt nảy mầm không vượt quá 25 hạt" thuộc loại biến cố nào?', en: 'For Tray 1 with 25 seeds planted, what type of event is "At most 25 seeds sprout"?' },
             options: [
               { text: { vi: 'Biến cố chắc chắn', en: 'Certain event' }, correct: true, feedback: { vi: 'Chuẩn! Chỉ gieo 25 hạt thì số hạt nảy mầm luôn từ 0 đến 25, chắc chắn không vượt quá 25.', en: 'Right! With 25 seeds planted, at most 25 can ever sprout.' } },
-              { text: { vi: 'Biến cố ngẫu nhiên', en: 'Random event' }, feedback: { vi: 'Không thể nào nảy mầm 26 hạt khi chỉ gieo 25 hạt, nên biến cố này luôn đúng (chắc chắn).', en: 'You cannot sprout 26 seeds from 25, so it always holds (certain).' } },
+              { text: { vi: 'Biến cố ngẫu nhiên', en: 'Random event' }, feedback: { vi: 'Không thể nảy mầm quá 25 hạt khi chỉ gieo 25 hạt, nên kết quả này không phải ngẫu nhiên mà luôn xảy ra.', en: 'More than 25 seeds cannot sprout when only 25 are sown, so this outcome is not random; it always happens.' } },
               { text: { vi: 'Biến cố không thể', en: 'Impossible event' }, feedback: { vi: '22 ≤ 25 đã xảy ra và luôn luôn đúng với mọi kết quả.', en: '22 ≤ 25 occurred and always holds for every possible outcome.' } },
               { text: { vi: 'Biến cố có tỉ lệ 88%', en: '88% likely event' }, feedback: { vi: '88% là tỉ lệ nảy mầm của Khay 1, còn mệnh đề "≤ 25 hạt" luôn đúng 100%.', en: '88% is Tray 1\'s sprouting ratio; "≤ 25 seeds" is always true.' } }
             ],

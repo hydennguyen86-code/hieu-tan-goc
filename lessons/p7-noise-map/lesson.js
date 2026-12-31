@@ -302,7 +302,7 @@
             explain: { vi: 'Tại 12h nhà ăn đạt 79 dB (> 70 dB), âm to nhất nên biên độ dao động lớn nhất.', en: 'At 12h the canteen hits 79 dB (> 70 dB), giving the largest vibration amplitude.' } },
 
           { id: 'p7nm-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Đọc biểu đồ Nhà ăn ở trên. Trong đoạn tăng mạnh nhất giữa hai mốc liền nhau, tiếng ồn tăng bao nhiêu dB?', en: 'Read the Canteen graph above. In the biggest rise between two neighbouring readings, by how many dB does the noise go up?' },
+            prompt: { vi: 'Đọc biểu đồ Nhà ăn ở câu 1. Trong đoạn tăng mạnh nhất giữa hai mốc liền nhau, tiếng ồn tăng bao nhiêu dB?', en: 'Read the Canteen graph in question 1. In the biggest rise between two neighbouring readings, by how many dB does the noise go up?' },
             answer: 17, tolerance: 0, unit: { vi: 'dB', en: 'dB' },
             commonErrors: [
               { value: 14, feedback: { vi: 'Đó là một đoạn tăng. Còn đoạn nào tăng mạnh hơn không?', en: 'That is one rising part. Is there another that rises more?' } },
@@ -323,7 +323,7 @@
             explain: { vi: 'Hai số đo của Bình lệch giờ. Thêm Vườn trường lúc 10 giờ thì mới so được hai nơi trong cùng điều kiện.', en: 'Binh’s two readings come from different hours. A 10h garden reading lets the two places be compared fairly.' } },
 
           { id: 'p7nm-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Đọc biểu đồ Nhà ăn ở trên. Muốn giờ ồn nhất cũng yên như giờ yên nhất đã đo thì phải giảm bao nhiêu dB?', en: 'Read the Canteen graph above. To make the loudest hour as quiet as the quietest measured hour, how many dB must be cut?' },
+            prompt: { vi: 'Đọc biểu đồ Nhà ăn ở câu 1. Muốn giờ ồn nhất cũng yên như giờ yên nhất đã đo thì phải giảm bao nhiêu dB?', en: 'Read the Canteen graph in question 1. To make the loudest hour as quiet as the quietest measured hour, how many dB must be cut?' },
             answer: 31, tolerance: 0, unit: { vi: 'dB', en: 'dB' },
             commonErrors: [
               { value: 28, feedback: { vi: 'Con đã so với một mốc khá yên. Đó đã là mốc yên nhất chưa?', en: 'You compared with a fairly quiet hour. Is it the quietest one?' } },

@@ -284,7 +284,7 @@
             options: [
               choice(q('Phải viết VIII, đặt III sau V', 'It should be VIII, with III after V'), q('Đúng! 5 rồi thêm 3 que nữa.', 'Right! Five, then three more sticks.'), true),
               choice(q('IIX cũng đúng, chỉ là cách khác', 'IIX is fine, just another way'), q('Chỉ được đặt một dấu I trước X, như IX là 9. IIX không phải cách viết số La Mã.', 'Only one I may stand before X, as in IX = 9. IIX is not a Roman numeral.')),
-              choice(q('Phải viết VIIII, thêm que là được', 'It should be VIIII, just add a stick'), q('VIIII là 5 + 4 = 9, không phải 8. Số 8 là VIII.', 'VIIII is 5 + 4 = 9, not 8. Eight is VIII.'))
+              choice(q('Phải viết VIIII, thêm que là được', 'It should be VIIII, just add a stick'), q('VIIII là 5 + 4 = 9, không phải 8. Con đếm lại số dấu I sau V nhé.', 'VIIII has four Is, making 5 + 4 = 9, not 8. Recount how many Is you need.'))
             ],
             explain: q('Viết số La Mã: lấy dấu to trước, rồi thêm dấu nhỏ phía sau.', 'Start with the big sign, then add small signs behind it.') }),
 
@@ -327,7 +327,7 @@
             figure: { svg: picEleven, alt: q('Đồng hồ số La Mã, kim ngắn chỉ XI, kim dài chỉ XII.', 'A Roman numeral clock; the short hand points to XI, the long hand to XII.') },
             options: [
               choice(q('11 giờ', '11 o’clock'), q('Đúng! XI là 10 thêm 1, kim dài ở XII là giờ đúng.', 'Right! XI is 10 plus 1, and the long hand at XII means exactly on the hour.'), true),
-              choice(q('9 giờ', '9 o’clock'), q('Con đọc XI thành IX. I đứng sau X thì cộng: XI là 11. IX mới là 9.', 'You read XI as IX. An I after X is added: XI is 11. IX is 9.')),
+              choice(q('9 giờ', '9 o’clock'), q('Con đọc nhầm XI thành IX rồi. I đứng sau X là phép cộng, con tính lại giờ nhé.', 'You read XI as IX. When I follows X you add, so work out the hour again.')),
               choice(q('12 giờ', '12 o’clock'), q('XII là chỗ kim dài. Giờ phải nhìn kim ngắn, kim ngắn chỉ XI.', 'XII is where the long hand is. The hour is read from the short hand, at XI.'))
             ],
             explain: q('Kim ngắn chỉ XI, tức 11. Kim dài chỉ XII nên là 11 giờ đúng.', 'The short hand is at XI, which is 11. The long hand is at XII, so it is 11 o’clock.') }),
@@ -350,7 +350,7 @@
           question('a-clock', 'mcq', 'real-world', q('Đồng hồ nhà con chỉ IIII giờ. Lúc đó là mấy giờ?', 'Your clock shows IIII. What time is it?'), {
             options: [
               choice(q('4 giờ', '4 o’clock'), q('Đúng! Thợ đồng hồ ghi 4 là IIII.', 'Right! Watchmakers write 4 as IIII.'), true),
-              choice(q('3 giờ', '3 o’clock'), q('Đếm cả bốn vạch, con nhé. IIII là 4.', 'Count all four marks. IIII is 4.')),
+              choice(q('3 giờ', '3 o’clock'), q('Con đếm lại cả bốn vạch nhé, trên mặt đồng hồ mỗi vạch tính là 1.', 'Count all four strokes carefully; each stroke on the clock face stands for 1.')),
               choice(q('5 giờ', '5 o’clock'), q('Số 5 trên đồng hồ ghi V, không có vạch dọc.', 'The 5 on a dial is V, no straight sticks.'))
             ],
             explain: q('Trên mặt đồng hồ, IIII cũng là số 4.', 'On a clock face, IIII is still 4.') }),
@@ -360,7 +360,7 @@
             options: [
               choice(q('X', 'X'), q('Đúng! 8 + 2 = 10, mặt đồng hồ ghi 10 là X.', 'Right! 8 + 2 = 10, and the dial writes 10 as X.'), true),
               choice(q('VI', 'VI'), q('VI là 6, tức lùi 2 giờ. Hai giờ nữa là đi tiếp: 8 + 2 = 10.', 'VI is 6, two hours earlier. Two hours later goes forward: 8 + 2 = 10.')),
-              choice(q('XII', 'XII'), q('XII là chỗ kim dài lúc giờ đúng. Kim ngắn chỉ 10 giờ, ghi X.', 'XII is where the long hand points on the hour. The short hand shows 10, written X.'))
+              choice(q('XII', 'XII'), q('XII là chỗ kim dài lúc giờ đúng. Con tìm chữ số La Mã cho giờ mới của kim ngắn.', 'XII is where the minute hand points on the hour. Find the Roman numeral for the new hour.'))
             ],
             explain: q('8 giờ thêm 2 giờ là 10 giờ. Kim ngắn chỉ X.', '8 o’clock plus 2 hours is 10 o’clock. The short hand points to X.') }),
 

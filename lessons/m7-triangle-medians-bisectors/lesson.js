@@ -573,8 +573,8 @@
             prompt: { vi: 'Muốn treo thăng bằng tấm gỗ tam giác ABC tại trọng tâm G (minh hoạ), đo được trung tuyến AM = 15 cm. Phải khoan lỗ G trên AM cách A bao nhiêu cm?', en: 'To hang a triangular wooden board ABC balanced at its centroid G (illustrative), you measure median AM = 15 cm. How far from vertex A along AM should you drill hole G?' },
             options: [
               { text: { vi: '10 cm', en: '10 cm' }, correct: true, feedback: { vi: 'Đúng. Trọng tâm G cách đỉnh A một khoảng bằng 2/3 độ dài trung tuyến AM: AG = (2/3) · 15 = 10 cm.', en: 'Right. Centroid G lies 2/3 of the way from vertex A along AM: AG = (2/3) · 15 = 10 cm.' } },
-              { text: { vi: '7,5 cm', en: '7.5 cm' }, feedback: { vi: '7,5 cm là trung điểm của AM (chia đôi 15 : 2). Trọng tâm G nằm gần cạnh đáy hơn, cách đỉnh A bằng (2/3) · 15 = 10 cm.', en: '7.5 cm is the midpoint of AM (15 ÷ 2). Centroid G sits closer to the base, at (2/3) · 15 = 10 cm from A.' } },
-              { text: { vi: '5 cm', en: '5 cm' }, feedback: { vi: '5 cm là khoảng cách từ G đến trung điểm M (GM = (1/3) · 15), còn câu hỏi hỏi khoảng cách từ đỉnh A đến G (10 cm).', en: '5 cm is the distance from G to midpoint M (GM = 1/3 · 15), whereas the question asks for the distance from vertex A to G (10 cm).' } }
+              { text: { vi: '7,5 cm', en: '7.5 cm' }, feedback: { vi: '7,5 cm là trung điểm của AM (15 : 2). Trọng tâm G cách đỉnh A bằng 2/3 độ dài trung tuyến AM.', en: '7.5 cm is the midpoint of AM (15 / 2). The centroid G is 2/3 of the median length AM from vertex A.' } },
+              { text: { vi: '5 cm', en: '5 cm' }, feedback: { vi: '5 cm là khoảng cách từ G đến trung điểm M (GM = (1/3) · 15), còn đề hỏi khoảng cách từ đỉnh A đến G.', en: '5 cm is the distance from G to midpoint M (GM = (1/3) × 15), whereas the question asks for the distance from A to G.' } }
             ],
             explain: { vi: 'Trọng tâm G chia trung tuyến AM theo tỉ lệ AG = (2/3)AM = (2/3) · 15 = 10 cm (và GM = 5 cm).', en: 'Centroid G divides median AM so that AG = (2/3)AM = (2/3) · 15 = 10 cm (and GM = 5 cm).' } }
         ]

@@ -530,8 +530,8 @@ KL.registerLesson({
                 "en": "Hai confused a right angle with a straight angle."
               },
               "feedback": {
-                "vi": "Gọi là góc vuông không sai; lỗi nằm ở chỗ Hải dùng kết luận để chứng minh chính nó.",
-                "en": "Calling it a right angle is fine; the real flaw is circular reasoning."
+                "vi": "Gọi là góc vuông không sai; con hãy xem Hải đã bắt đầu chứng minh từ giả thiết hay từ đâu.",
+                "en": "Calling it a right angle is fine; check whether Hai started the proof from the hypothesis or from elsewhere."
               },
               "correct": false
             },

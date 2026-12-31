@@ -381,7 +381,7 @@
             options: [
               { text: { vi: '1/8, vì 2·2·2 = 8', en: '1/8, because 2·2·2 = 8' }, correct: true, feedback: { vi: 'Đúng. Ba thừa số 1/2: tử 1·1·1 = 1, mẫu 2·2·2 = 8, nên được 1/8.', en: 'Right. Three factors of 1/2: top 1·1·1 = 1, bottom 2·2·2 = 8, so 1/8.' } },
               { text: { vi: '1/6, vì lấy 2 nhân 3', en: '1/6, because 2 times 3' }, feedback: { vi: 'Số mũ 3 không phải một thừa số để nhân. Mẫu phải là 2·2·2 = 8, không phải 2·3 = 6.', en: 'The exponent 3 is not a factor to multiply. The bottom is 2·2·2 = 8, not 2·3 = 6.' } },
-              { text: { vi: '3/2, vì đổi 1/2 thành 2 rồi nhân 3', en: '3/2, because flipping 1/2 gives 2 times 3' }, feedback: { vi: 'Đó là phép chia cho 1/2, không phải nâng lên mũ 3. Nâng mũ vẫn giữ nguyên phân số rồi nhân lặp lại.', en: 'That is dividing by 1/2, not cubing. A power keeps the fraction and repeats it as a factor.' } }
+              { text: { vi: '3/2, vì đổi 1/2 thành 2 rồi nhân 3', en: '3/2, because flipping 1/2 gives 2 times 3' }, feedback: { vi: '3/2 là lấy 1/2 nhân với 3, không phải nâng lên mũ 3. Nâng mũ là nhân lặp ba thừa số 1/2.', en: '3/2 comes from multiplying 1/2 by 3, not cubing. Raising to the power 3 multiplies three factors of 1/2.' } }
             ],
             explain: { vi: '(a/b)ⁿ = aⁿ/bⁿ (b ≠ 0). Số mũ lặp cả tử lẫn mẫu đúng n lần.', en: '(a/b)ⁿ = aⁿ/bⁿ (b ≠ 0). The exponent repeats both top and bottom exactly n times.' } } },
           { type: 'chain', title: { vi: 'Dấu ngoặc quyết định tất cả', en: 'Brackets decide everything' }, items: [
@@ -512,7 +512,7 @@
             options: [
               { text: { vi: 'Thành −128: gấp đôi độ lớn và đổi sang âm', en: 'It becomes −128: double the size and flip to negative' }, correct: true, feedback: { vi: 'Đúng. (−2)⁷ = (−2)⁶ · (−2) = 64 · (−2) = −128. Thêm một thừa số âm làm dấu đổi.', en: 'Right. (−2)⁷ = (−2)⁶ · (−2) = 64 · (−2) = −128. One more negative factor flips the sign.' } },
               { text: { vi: 'Thành 128, vì độ lớn vẫn gấp đôi như mọi lần', en: 'It becomes 128, since the size doubles as always' }, feedback: { vi: 'Độ lớn đúng là gấp đôi, nhưng nhân thêm một số âm thì dấu phải đổi. Mũ 7 là mũ lẻ nên kết quả âm.', en: 'The size does double, but multiplying by a negative flips the sign. Exponent 7 is odd, so the result is negative.' } },
-              { text: { vi: 'Thành 65, vì cộng thêm 1 vào kết quả', en: 'It becomes 65, because you add 1 to the result' }, feedback: { vi: 'Tăng số mũ không cộng vào kết quả: nó **nhân thêm một lần cơ số**. 64 · (−2) = −128.', en: 'Raising the exponent does not add to the result: it **multiplies by the base once more**. 64 × (−2) = −128.' } }
+              { text: { vi: 'Thành 65, vì cộng thêm 1 vào kết quả', en: 'It becomes 65, because you add 1 to the result' }, feedback: { vi: 'Tăng số mũ không cộng thêm 1 vào kết quả mà nhân thêm một lần cơ số −2. Con tính lại nhé.', en: 'Increasing the exponent does not add 1 to the result; it multiplies by another factor of −2. Try again.' } }
             ],
             explain: { vi: 'Thêm một đơn vị vào số mũ là nhân thêm đúng một cơ số. Với cơ số âm, mỗi bước như vậy lật dấu.', en: 'One more in the exponent means one more factor. With a negative base each such step flips the sign.' } },
 
@@ -523,7 +523,7 @@
             options: [
               { text: { vi: 'Không nhân cơ số: tích có 5 thừa số −6, nên bằng (−6)⁵', en: 'Keep base −6: five factors of −6 give (−6)⁵' }, correct: true, feedback: { vi: 'Đúng. (−6)² · (−6)³ = (−6)⁵ = −7 776 (số âm), còn 36⁵ lại dương và lớn hơn rất nhiều.', en: 'Right. (−6)² · (−6)³ = (−6)⁵ = −7 776 (negative), whereas 36⁵ is positive and far too large.' } },
               { text: { vi: 'Phải nhân cả số mũ: kết quả là 36⁶', en: 'Multiply the exponents too, giving 36⁶' }, feedback: { vi: 'Đếm thừa số chỉ có 2 + 3 = 5 thừa số −6, không phải 6, và cơ số vẫn giữ nguyên là −6.', en: 'Counting factors gives 2 + 3 = 5 factors of −6, not 6, and the base stays −6.' } },
-              { text: { vi: 'Hà làm đúng, vì hai số âm nhân nhau thành dương', en: 'Ha is right, because two negatives make a positive' }, feedback: { vi: 'Giữ nguyên cơ số −6 với số mũ lẻ 5 cho (−6)⁵ = −7 776 < 0, còn 36⁵ > 0 (sai cả dấu).', en: 'Keeping base −6 with odd exponent 5 gives (−6)⁵ = −7 776 < 0, while 36⁵ > 0 has the wrong sign too.' } }
+              { text: { vi: 'Hà làm đúng, vì hai số âm nhân nhau thành dương', en: 'Ha is right, because two negatives make a positive' }, feedback: { vi: 'Năm thừa số âm nhân nhau vẫn cho số âm, còn 36⁵ lại dương (sai cả dấu lẫn độ lớn).', en: 'Five negative factors multiply to a negative number, whereas 36⁵ is positive (wrong in both sign and size).' } }
             ],
             explain: { vi: 'Viết thành tích: (−6)² · (−6)³ gồm 2 thừa số −6 nhân 3 thừa số −6, tổng là 5 thừa số −6, tức (−6)⁵ = −7 776 (âm).', en: 'Expand into factors: (−6)² · (−6)³ has two −6s times three −6s, making five −6s in total: (−6)⁵ = −7 776 (negative).' } },
 
@@ -533,10 +533,10 @@
               alt: { vi: 'Sáu ô ghi −2 tạo thành (−2)⁶ = 64, hai ô cuối bị gạch mờ; bốn ô đầu gom lại ghi (−2)⁴ = ?.', en: 'Six boxes of −2 forming (−2)⁶ = 64 with the last two crossed out; the first four are grouped as (−2)⁴ = ?.' } },
             options: [
               { text: { vi: '16, vì chia cho (−2)² = 4', en: '16, because we divide by (−2)² = 4' }, correct: true, feedback: { vi: 'Đúng. Giảm số mũ đi 2 tức bớt hai thừa số −2: 64 : 4 = 16, và số mũ 4 chẵn nên dương.', en: 'Right. Reducing the exponent by 2 removes two factors of −2: 64 ÷ 4 = 16, positive since 4 is even.' } },
-              { text: { vi: '−16, vì cơ số là số âm', en: '−16, because the base is negative' }, feedback: { vi: 'Cơ số âm nhưng số mũ 4 là số chẵn: bốn thừa số −2 ghép thành hai cặp dương, nên kết quả là 16.', en: 'Even though the base is negative, the exponent 4 is even: four factors of −2 pair up positively to 16.' } },
-              { text: { vi: '32, vì giảm số mũ đi 2 thì chia cho 2', en: '32, because reducing the exponent by 2 divides by 2' }, feedback: { vi: 'Giảm số mũ đi 1 mới chia cho −2; giảm đi 2 phải chia cho (−2)² = 4, nên 64 : 4 = 16.', en: 'Reducing the exponent by 1 divides by −2; reducing by 2 divides by (−2)² = 4, giving 16.' } }
+              { text: { vi: '−16, vì cơ số là số âm', en: '−16, because the base is negative' }, feedback: { vi: 'Cơ số âm nhưng số mũ 4 là số chẵn: bốn thừa số −2 ghép thành hai cặp dương nên kết quả phải dương.', en: 'The base is negative, but the exponent 4 is even: four factors of −2 pair up into positive products, so the answer is positive.' } },
+              { text: { vi: '32, vì giảm số mũ đi 2 thì chia cho 2', en: '32, because reducing the exponent by 2 divides by 2' }, feedback: { vi: 'Giảm số mũ đi 1 mới chia cho −2; giảm đi 2 phải chia cho (−2)² = 4. Con chia lại 64 cho 4 nhé.', en: 'Lowering the exponent by 1 divides by −2; lowering it by 2 divides by (−2)² = 4. Divide 64 by 4 again.' } }
             ],
-            explain: { vi: '(−2)⁶ : (−2)² = (−2)⁴ = 64 : 4 = 16. Mỗi khi giảm số mũ đi 2, giá trị chia cho bình phương của cơ số.', en: '(−2)⁶ ÷ (−2)² = (−2)⁴ = 64 ÷ 4 = 16. Decreasing the exponent by 2 divides the value by the square of the base.' } },
+            explain: { vi: '(−2)⁶ : (−2)² = (−2)⁴ = 64 : 4 = 16. Mỗi khi giảm số mũ đi 2, giá trị chia cho bình phương của cơ số.', en: '(−2)⁶ ÷ (−2)² = (−2)⁴ = 64 ÷ 4 = 16. Each time the exponent drops by 2, divide by the square of the base.' } },
 
           { id: 'p-val', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Tính giá trị của (−0,5)³. Trả lời bằng số thập phân.', en: 'Compute (−0.5)³. Answer with a decimal.' },
@@ -570,8 +570,8 @@
             prompt: { vi: 'Một chủng vi khuẩn trong lọ chia đôi mỗi 20 phút. Từ 1 vi khuẩn, sau 2 giờ có bao nhiêu con?', en: 'A bacterium in a jar divides every 20 minutes. Starting from one, how many are there after 2 hours?' },
             options: [
               { text: { vi: '64, vì 2 giờ = 6 lần chia đôi nên 2⁶', en: '64, since 2 hours = 6 doublings, so 2⁶' }, correct: true, feedback: { vi: 'Đúng. 2 giờ = 120 phút = 6 khoảng 20 phút, số lượng là 2⁶ = 64. Khai triển: 2·2·2·2·2·2.', en: 'Right. 2 hours = 120 minutes = six 20-minute slots, so 2⁶ = 64. Expanded: 2·2·2·2·2·2.' } },
-              { text: { vi: '12, vì 2 nhân 6', en: '12, because 2 times 6' }, feedback: { vi: 'Con biến số mũ thành thừa số. 6 ở đây là **số lần nhân**, không phải số để nhân: 2⁶ = 64.', en: 'You turned the exponent into a factor. The 6 counts **how many times you multiply**: 2⁶ = 64.' } },
-              { text: { vi: '36, vì 6 lần chia đôi nên lấy 6 bình phương', en: '36, because 6 doublings means 6 squared' }, feedback: { vi: 'Con đổi chỗ cơ số và số mũ. Cơ số là 2 (mỗi lần nhân đôi), số mũ là 6 (số lần chia): 2⁶ = 64, không phải 6² = 36.', en: 'You swapped base and exponent. The base is 2 (each doubling) and the exponent is 6 (how many splits): 2⁶ = 64, not 6² = 36.' } }
+              { text: { vi: '12, vì 2 nhân 6', en: '12, because 2 times 6' }, feedback: { vi: 'Con biến số mũ thành thừa số rồi. 6 là số lần nhân đôi, không phải số để nhân với 2.', en: 'You treated the exponent as a factor. 6 is the number of doublings, not a number to multiply by 2.' } },
+              { text: { vi: '36, vì 6 lần chia đôi nên lấy 6 bình phương', en: '36, because 6 doublings means 6 squared' }, feedback: { vi: 'Con đổi chỗ cơ số và số mũ rồi. Cơ số là 2 (nhân đôi), số mũ là 6 (số lần chia), không phải 6².', en: 'You swapped the base and the exponent. The base is 2 (doubling) and the exponent is 6 (number of splits), not 6².' } }
             ],
             explain: { vi: 'Đếm số lần chia đôi để lấy số mũ, cơ số là 2. Sau 2 giờ: 2⁶ = 64 vi khuẩn.', en: 'Count the doublings for the exponent; the base is 2. After 2 hours: 2⁶ = 64 bacteria.' } },
 
@@ -600,7 +600,7 @@
               alt: { vi: 'Trục thời gian 6 bước 20 phút đánh dấu 2⁴ ở 80 phút và 2⁶ ở 120 phút, giữa hai mốc có hai cung ×2.', en: 'A timeline of six 20-minute steps marking 2⁴ at 80 min and 2⁶ at 120 min, with two ×2 hops between them.' } },
             options: [
               { text: { vi: '2² = 4 lần', en: '2² = 4 times' }, correct: true, feedback: { vi: 'Đúng. 2⁶ : 2⁴ = 2⁶⁻⁴ = 2² = 4 lần, ứng với thêm 2 lần chia đôi trong 40 phút cuối.', en: 'Right. 2⁶ ÷ 2⁴ = 2⁶⁻⁴ = 2² = 4 times, matching 2 more doublings in the last 40 minutes.' } },
-              { text: { vi: '2 lần', en: '2 times' }, feedback: { vi: '2 là hiệu hai số mũ (6 − 4 = 2), chưa phải tỉ số. Phải tính 2² = 4 lần.', en: '2 is the difference of exponents (6 − 4 = 2), not the ratio. You need 2² = 4 times.' } },
+              { text: { vi: '2 lần', en: '2 times' }, feedback: { vi: '2 mới là hiệu hai số mũ (6 − 4 = 2), chưa phải tỉ số. Con giữ cơ số 2 rồi tính luỹ thừa đó nhé.', en: '2 is only the difference of the exponents (6 − 4 = 2), not the ratio. Keep base 2 and evaluate that power.' } },
               { text: { vi: '2¹⁰ lần', en: '2¹⁰ times' }, feedback: { vi: 'Con cộng số mũ thay vì trừ. Tìm "gấp mấy lần" là phép chia 2⁶ : 2⁴, nên lấy 6 − 4 = 2.', en: 'You added exponents instead of subtracting. Finding "how many times" divides 2⁶ by 2⁴, giving 6 − 4 = 2.' } }
             ],
             explain: { vi: 'Dùng chia hai luỹ thừa cùng cơ số: 2⁶ : 2⁴ = 2⁶⁻⁴ = 2² = 4 (lần). Thử lại: 64 : 16 = 4.', en: 'Divide powers with the same base: 2⁶ ÷ 2⁴ = 2⁶⁻⁴ = 2² = 4 (times). Check: 64 ÷ 16 = 4.' } },
@@ -611,8 +611,8 @@
               alt: { vi: 'Hộp lập phương nhỏ cạnh 5 cm thể tích 125 cm³ đặt cạnh hộp lập phương lớn cạnh 10 cm có lưới chia mờ 2 × 2 × 2.', en: 'A small 5 cm cube of volume 125 cm³ beside a 10 cm cube with faint 2 × 2 × 2 grid lines.' } },
             options: [
               { text: { vi: '8 lần, vì 10³ = 1 000 = 8 · 125', en: '8 times, because 10³ = 1 000 = 8 · 125' }, correct: true, feedback: { vi: 'Đúng. Cả ba chiều đều gấp đôi nên thể tích gấp 2³ = 2 · 2 · 2 = 8 lần.', en: 'Right. All three edges double, so the volume grows by 2³ = 2 · 2 · 2 = 8 times.' } },
-              { text: { vi: '2 lần, vì cạnh chỉ tăng gấp đôi', en: '2 times, because the side only doubled' }, feedback: { vi: 'Thể tích là tích ba cạnh: 10 · 10 · 10 = 1 000 cm³, lớn hơn 125 cm³ tới 8 lần chứ không phải 2.', en: 'Volume multiplies three edges: 10 · 10 · 10 = 1 000 cm³, which is 8 times 125 cm³, not 2.' } },
-              { text: { vi: '6 lần, vì 2 · 3 = 6', en: '6 times, because 2 · 3 = 6' }, feedback: { vi: 'Con tính 2 · 3 thay vì 2³. Cạnh gấp đôi ở cả 3 chiều là 2 · 2 · 2 = 8 lần.', en: 'You used 2 · 3 instead of 2³. Doubling all 3 edges gives 2 · 2 · 2 = 8 times.' } }
+              { text: { vi: '2 lần, vì cạnh chỉ tăng gấp đôi', en: '2 times, because the side only doubled' }, feedback: { vi: 'Thể tích là tích ba cạnh: 10 · 10 · 10 = 1 000 cm³. Con chia 1 000 cho 125 xem gấp mấy lần nhé.', en: 'Volume is the product of three sides: 10 · 10 · 10 = 1 000 cm³. Divide 1 000 by 125 to find the ratio.' } },
+              { text: { vi: '6 lần, vì 2 · 3 = 6', en: '6 times, because 2 · 3 = 6' }, feedback: { vi: 'Con tính 2 · 3 thay vì 2³. Cạnh gấp đôi ở cả 3 chiều nên con phải tính 2 · 2 · 2 nhé.', en: 'You did 2 · 3 instead of 2³. Doubling all three dimensions means multiplying 2 · 2 · 2.' } }
             ],
             explain: { vi: 'Hộp cũ có thể tích 5³ = 125 cm³, hộp mới là 10³ = 1 000 cm³. Vì 1 000 : 125 = 8 = 2³, thể tích gấp 8 lần.', en: 'The old volume is 5³ = 125 cm³ and the new one is 10³ = 1 000 cm³. Since 1 000 ÷ 125 = 8 = 2³, the volume is 8 times larger.' } }
         ],
@@ -650,7 +650,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"34\" width=\"222\" height=\"152\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"127\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">(−2/3)²</text><text x=\"127\" y=\"138\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">= (−2/3)·(−2/3)</text><rect x=\"254\" y=\"34\" width=\"130\" height=\"152\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"319\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">−(2/3)²</text><text x=\"319\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">= ?</text></svg>",
    "alt": {
     "vi": "Hai thẻ so sánh (−2/3)² trong khung xanh dương và −(2/3)² trong khung xám.",
-    "en": "Two cards comparing (-2/3)² in a blue frame versus -(2/3)² in a grey frame."
+    "en": "Two cards comparing (−2/3)² in a blue frame versus −(2/3)² in a grey frame."
    }
   },
   "p-whatif": {

@@ -278,8 +278,8 @@
             options: [
               { text: { vi: 'Chỉ gương dưới M2 đặt lệch khỏi 45°', en: 'Only bottom mirror M2 is off from 45°' }, correct: true, feedback: { vi: 'Chính xác! Tia đi thẳng đứng xuống tâm M2 chứng tỏ M1 đã đúng 45°; chỉ M2 bị lệch nên tia ló mới chếch lên.', en: 'Right! A vertical beam hitting M2 centre proves M1 is at 45°; only M2 is tilted, causing the upward exit ray.' } },
               { text: { vi: 'Chỉ gương trên M1 đặt lệch khỏi 45°', en: 'Only top mirror M1 is off from 45°' }, feedback: { vi: 'Nếu M1 đặt lệch khỏi 45° thì tia đã đi chéo và không thể rơi thẳng đứng xuống đúng tâm M2.', en: 'If M1 were off 45°, the beam would slant instead of dropping straight onto the centre of M2.' } },
-              { text: { vi: 'Cả hai gương đều đặt lệch khỏi 45°', en: 'Both mirrors are tilted off from 45°' }, feedback: { vi: 'M1 đã bẻ tia đúng 90° thẳng xuống nên M1 đúng góc chuẩn, chỉ cần chỉnh lại M2.', en: 'M1 already turns the beam 90° straight down, so M1 is right and only M2 needs adjustment.' } },
-              { text: { vi: 'Không gương nào lệch, do ống quá dài', en: 'Neither mirror is off; the tube is long' }, feedback: { vi: 'Chiều dài ống không làm lệch góc tia sáng; tia chếch lên chắc chắn do gương dưới M2 lệch góc.', en: 'Tube length does not tilt light rays; an upward exit ray means bottom mirror M2 is off 45°.' } }
+              { text: { vi: 'Cả hai gương đều đặt lệch khỏi 45°', en: 'Both mirrors are tilted off from 45°' }, feedback: { vi: 'Tia từ M1 đi thẳng đứng xuống đúng tâm M2; con xem M1 có bị lệch không.', en: 'The ray from M1 goes straight down to the centre of M2; check whether M1 is off angle.' } },
+              { text: { vi: 'Không gương nào lệch, do ống quá dài', en: 'Neither mirror is off; the tube is long' }, feedback: { vi: 'Chiều dài ống không làm lệch góc tia sáng; con xem tia chỉ bị đổi hướng sai từ gương nào.', en: 'Tube length does not deflect the ray; check which mirror sends the ray off at the wrong angle.' } }
             ],
             explain: { vi: 'Tia giữa thẳng đứng chứng tỏ M1 đúng 45°, nên lỗi chỉ nằm ở gương dưới M2.', en: 'A vertical middle ray shows M1 is at 45°, so only bottom mirror M2 is misaligned.' } } },
           { type: 'callout', kind: 'tip', text: {
@@ -325,9 +325,9 @@
           { id: 'p7ps-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Hai gương song song cùng nghiêng 49 độ; tia ngang tới gương trên, xuống gương dưới rồi ra ngang; hai góc giữa các tia ghi dấu hỏi.', en: 'Two parallel mirrors tilted 49 degrees; a level ray meets the top one, goes to the bottom one and leaves level; the two angles between the rays show question marks.' }
+              alt: { vi: 'Hai gương song song cùng nghiêng 49 độ so với phương ngang; tia ngang tới gương trên, xuống gương dưới rồi ra ngang; hai góc giữa các tia ghi dấu hỏi.', en: 'Two parallel mirrors tilted 49 degrees from the horizontal; a level ray meets the top one, goes to the bottom one and leaves level; the two angles between the rays show question marks.' }
             },
-            prompt: { vi: 'Hai gương song song cùng nghiêng 49° (giả sử). Khi gương nghiêng 45°, góc giữa hai tia là 90°. Mỗi góc ?° trong hình bằng bao nhiêu?', en: 'Two parallel mirrors both tilt 49° (assumed). When the tilt is 45°, the angle between the rays is 90°. What is each ?° angle in the diagram?' },
+            prompt: { vi: 'Hai gương song song cùng nghiêng 49° so với phương ngang (giả sử). Khi gương nghiêng 45°, góc giữa hai tia là 90°. Mỗi góc ?° trong hình bằng bao nhiêu?', en: 'Two parallel mirrors both tilt 49° from the horizontal (assumed). When the tilt is 45°, the angle between the rays is 90°. What is each ?° angle in the diagram?' },
             options: [
               { text: { vi: '82°', en: '82°' }, correct: true, feedback: { vi: 'Chuẩn! Gương tăng 4° nên góc trong giảm 2 × 4° = 8°, còn 90° − 8° = 82° ở cả hai gương song song.', en: 'Right! Increasing mirror tilt by 4° reduces the interior angle by 8°, giving 90° − 8° = 82° at both parallel mirrors.' } },
               { text: { vi: '86°', en: '86°' }, feedback: { vi: 'Con mới trừ độ tăng của gương. Gương xoay thì tia phản xạ đổi hướng nhiều hơn hay ít hơn gương?', en: 'You only took away the change in the mirror. Does the reflected ray turn more or less than the mirror?' } },

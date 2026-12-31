@@ -350,8 +350,8 @@
             prompt: q('Viết gọn 1 · x · y và 3 · a · b theo quy ước nào là đúng?', 'Which is the correct shorthand for 1 · x · y and 3 · a · b?'),
             options: [
               { text: q('xy và 3ab', 'xy and 3ab'), correct: true, feedback: q('Đúng. Bỏ dấu nhân và bỏ thừa số 1.', 'Right. Drop the × signs and the factor 1.') },
-              { text: q('1xy và 3ab', '1xy and 3ab'), feedback: q('Thừa số 1 không cần viết: 1xy viết là xy.', 'The factor 1 is not written: 1xy is just xy.') },
-              { text: q('xy và ab3', 'xy and ab3'), feedback: q('Số viết trước chữ: 3ab. Viết ab3 dễ đọc nhầm thành luỹ thừa.', 'The number goes before the letters: 3ab. ab3 is easily misread.') }
+              { text: q('1xy và 3ab', '1xy and 3ab'), feedback: q('Thừa số 1 không cần viết ở đầu tích chữ. Con bỏ số 1 đi rồi chọn lại nhé.', 'A factor of 1 is not written in front of letters. Drop the 1 and try again.') },
+              { text: q('xy và ab3', 'xy and ab3'), feedback: q('Số phải viết trước chữ; viết ab3 dễ đọc nhầm thành luỹ thừa. Con đổi thứ tự lại nhé.', 'The number goes before the letters; ab3 can look like a power. Swap the order.') }
             ],
             explain: q('Quy ước: số đứng trước, không viết dấu nhân giữa số và chữ, không viết thừa số 1.', 'Convention: number first, no × between numbers and letters, no factor 1.') },
 
@@ -406,7 +406,7 @@
             options: [
               { text: q('3x + 4', '3x + 4'), correct: true, feedback: q('Đúng. x + (x + 4) + x = 3x + 4.', 'Right. x + (x + 4) + x = 3x + 4.') },
               { text: q('4x + 8', '4x + 8'), feedback: q('Đó là cả chu vi, 2(x + x + 4). Cạnh sát tường không cần rào.', 'That is the whole perimeter, 2(x + x + 4). The side on the wall needs no fence.') },
-              { text: q('2x + 8', '2x + 8'), feedback: q('Con rào hai cạnh dài và một cạnh rộng. Hình vẽ cho thấy rào hai cạnh rộng x.', 'You fenced two long sides and one short. The picture shows two short sides x.') },
+              { text: q('2x + 8', '2x + 8'), feedback: q('2x + 8 là 2(x + 4), mới tính hai cạnh dài. Hình vẽ rào một cạnh dài và hai cạnh rộng x.', '2x + 8 is 2(x + 4), just two long sides. The diagram fences one long side and two width sides x.') },
               { text: q('x(x + 4)', 'x(x + 4)'), feedback: q('Đó là diện tích vườn, không phải độ dài hàng rào.', 'That is the garden\'s area, not the fence length.') }
             ],
             explain: q('Đi dọc hàng rào: x, rồi x + 4, rồi x. Cộng lại được 3x + 4 (m).', 'Walk along the fence: x, then x + 4, then x. Together 3x + 4 (m).') },
@@ -416,7 +416,7 @@
             options: [
               { text: q('x + 30', 'x + 30'), correct: true, feedback: q('Đúng. Mẹ nay x + 25 tuổi, sau 5 năm là x + 25 + 5 = x + 30.', 'Right. Mum is x + 25 now, and x + 25 + 5 = x + 30 in 5 years.') },
               { text: q('x + 25', 'x + 25'), feedback: q('Đó là tuổi mẹ năm nay. Sau 5 năm phải cộng thêm 5.', 'That is Mum\'s age now. Add 5 for five years later.') },
-              { text: q('25x + 5', '25x + 5'), feedback: q('“Hơn 25 tuổi” là cộng 25, không phải nhân 25. Thử x = 10: mẹ 35 tuổi chứ không phải 250.', '“25 years older” means add 25, not times 25. Try x = 10: Mum is 35, not 250.') },
+              { text: q('25x + 5', '25x + 5'), feedback: q('“Hơn 25 tuổi” là cộng 25, không phải nhân 25. Thử x = 10: sau 5 năm mẹ 40 tuổi, không phải 255.', '"25 years older" means adding 25, not multiplying by 25. At x = 10, Mum will be 40 in 5 years, not 255.') },
               { text: q('x + 20', 'x + 20'), feedback: q('Sau 5 năm tuổi tăng thêm 5, không giảm 5.', 'In 5 years the age goes up by 5, not down.') }
             ],
             explain: q('Tuổi mẹ nay: x + 25. Sau 5 năm: (x + 25) + 5 = x + 30.', 'Mum now: x + 25. In 5 years: (x + 25) + 5 = x + 30.') },
@@ -437,7 +437,7 @@
             options: [
               { text: q('3x + 2 (m)', '3x + 2 (m)'), correct: true, feedback: q('Đúng. Ba cạnh rào dài (x + 4) + x + x = 3x + 4, trừ đi cổng 2 m còn 3x + 2.', 'Right. The three sides total (x + 4) + x + x = 3x + 4; subtracting the 2 m gate leaves 3x + 2.') },
               { text: q('3x + 6 (m)', '3x + 6 (m)'), feedback: q('Con cộng thêm 2 m thay vì trừ đi. Chỗ cổng không rào nên phải bớt 2 m lưới.', 'You added 2 m instead of subtracting. The gate is left open, so subtract 2 m of fencing.') },
-              { text: q('4x + 6 (m)', '4x + 6 (m)'), feedback: q('Một cạnh dài đã sát tường nên không rào, và phải trừ đi cổng 2 m chứ không cộng.', 'One long side is against the wall and needs no fence, and the 2 m gate must be subtracted.') }
+              { text: q('4x + 6 (m)', '4x + 6 (m)'), feedback: q('Con tính cả bốn cạnh (4x + 8) rồi trừ cổng 2 m. Một cạnh dài đã sát tường nên không rào.', 'You took all four sides (4x + 8) and subtracted the 2 m gate. One long side is against the wall, so it needs no fence.') }
             ],
             explain: q('Tổng ba cạnh cần rào là 3x + 4 (m). Bớt đoạn cổng 2 m thì phần lưới cần mua là (3x + 4) − 2 = 3x + 2 (m).', 'The three sides total 3x + 4 (m). Taking off the 2 m gate leaves (3x + 4) − 2 = 3x + 2 (m) of fencing.') }
         ],

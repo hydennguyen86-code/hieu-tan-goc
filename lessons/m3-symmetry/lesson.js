@@ -450,7 +450,7 @@
             figure: { svg: picThree, alt: q('Một chữ nhật to, một tam giác đều vừa, một hình vuông nhỏ.', 'A big rectangle, a medium equilateral triangle, a small square.') },
             options: [
               choice(q('Hình vuông', 'The square'), q('Đúng: vuông 4, tam giác đều 3, chữ nhật 2.', 'Right: square 4, equilateral triangle 3, rectangle 2.'), true),
-              choice(q('Tam giác đều', 'The equilateral triangle'), q('Nó có 3 đường, vẫn kém hình vuông.', 'It has 3 lines, still fewer than the square.')),
+              choice(q('Tam giác đều', 'The equilateral triangle'), q('Tam giác đều có 3 đường đối xứng, nhưng vẫn còn hình có nhiều đường hơn nữa.', 'An equilateral triangle has 3 lines of symmetry, but another shape has even more.')),
               choice(q('Hình chữ nhật', 'The rectangle'), q('Chữ nhật chỉ có 2 đường thôi.', 'A rectangle has only 2 lines.'))
             ],
             explain: q('Đếm đường gấp khít, đừng nhìn hình to hay nhỏ.', 'Count the folds that shut, ignore the size.') }) },

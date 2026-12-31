@@ -381,24 +381,24 @@
     q("r-sign-de2", "real-world", "r-sign", "m7-rational", "Nhiệt độ kho lạnh đang là −4°C, mỗi giờ giảm thêm 1,5°C. Sau 4 giờ, nhiệt độ kho là bao nhiêu?", "A cold storage room starts at −4°C and drops 1.5°C each hour. What is the temperature after 4 hours?",
       [
         o("+2°C", "+2°C", "Nhiệt độ giảm thêm 6°C thì phải lạnh hơn −4°C, không thể ấm lên +2°C.", "Dropping 6°C makes it colder than −4°C, not warmer at +2°C."), // lỗi: cộng thay vì giảm
-        o("−2°C", "−2°C", "4 giờ giảm 4 × (−1,5) = −6°C; cộng với −4°C phải được −10°C.", "Four hours drop by 4 × (−1.5) = −6°C, reaching −10°C from −4°C."), // lỗi: lấy −4 + 2
+        o("−2°C", "−2°C", "4 giờ giảm 4 × (−1,5) = −6°C; cộng tiếp với −4°C xem ra bao nhiêu.", "In 4 hours it drops by 4 × (−1.5) = −6°C; now add that to −4°C."), // lỗi: lấy −4 + 2
         o("−10°C", "−10°C", "Độ giảm là 4 × (−1,5) = −6°C, nên nhiệt độ mới là −4 + (−6) = −10°C.", "The drop is 4 × (−1.5) = −6°C, so −4 + (−6) = −10°C.", true),
-        o("+10°C", "+10°C", "Cộng hai số âm −4 và −6 vẫn ra số âm −10°C.", "Adding −4 and −6 stays negative: −10°C.")], // lỗi: nhầm hai số âm cộng ra dương
+        o("+10°C", "+10°C", "Cộng hai số âm −4 và −6 vẫn phải ra một số âm.", "Adding two negative numbers, −4 and −6, must still give a negative number.")], // lỗi: nhầm hai số âm cộng ra dương
       "Sau 4 giờ nhiệt độ là −4 + 4 × (−1,5) = −4 − 6 = −10°C.",
       "After 4 hours: −4 + 4 × (−1.5) = −4 − 6 = −10°C."),
     q("r-frac-de1", "find-error", "r-frac", "m7-rational", "Lan tính (−2/3) + 1/6 = (−2 + 1)/(3 + 6) = −1/9. Lan sai ở bước nào?", "Lan computes (−2/3) + 1/6 = (−2 + 1)/(3 + 6) = −1/9. What is Lan's mistake?",
       [
-        o("Cộng sai −2 + 1", "Added −2 + 1 wrong", "−2 + 1 đúng bằng −1, lỗi nằm ở chỗ Lan cộng hai mẫu số mà không quy đồng.", "−2 + 1 is −1; the error is adding denominators instead of finding a common one."), // lỗi: tưởng sai phép cộng tử
+        o("Cộng sai −2 + 1", "Added −2 + 1 wrong", "−2 + 1 đúng bằng −1; con kiểm tra xem Lan đã xử lí hai mẫu số thế nào.", "−2 + 1 is indeed −1; check what Lan did with the two denominators."), // lỗi: tưởng sai phép cộng tử
         o("Cộng mẫu mà không quy đồng", "Added denominators without matching", "Phải quy đồng thành −4/6 + 1/6 = −3/6 = −1/2, không cộng mẫu 3 + 6.", "Convert to common denominator: −4/6 + 1/6 = −3/6 = −1/2.", true),
         o("Quên nghịch đảo phân số thứ hai", "Forgot to flip the second fraction", "Nghịch đảo chỉ dùng cho phép chia phân số, không dùng cho phép cộng.", "Flipping the second fraction is for division, not addition."), // lỗi: nhầm phép cộng với phép chia
-        o("Lan làm đúng rồi", "Lan did it right", "Cộng phân số khác mẫu bắt buộc quy đồng mẫu chung là 6, không cộng mẫu với mẫu.", "Adding unlike fractions requires a common denominator of 6, never adding denominators.")], // lỗi: mắc cùng lỗi cộng mẫu
+        o("Lan làm đúng rồi", "Lan did it right", "Hai phân số khác mẫu không cộng như vậy được; con xem lại cách cộng phân số.", "Fractions with different denominators cannot be added like that; review fraction addition.")], // lỗi: mắc cùng lỗi cộng mẫu
       "Quy đồng mẫu chung 6: (−2/3) + 1/6 = −4/6 + 1/6 = −3/6 = −1/2.",
       "With denominator 6: −4/6 + 1/6 = −3/6 = −1/2."),
     q("r-frac-de2", "real-world", "r-frac", "m7-rational", "Một cuộn dây dài 3/2 m được cắt đều thành các đoạn dài 3/8 m. Cắt được mấy đoạn?", "A 3/2 m rope is cut into equal pieces of 3/8 m each. How many pieces are cut?",
       [
         o("9/16 đoạn", "9/16 pieces", "Em đã nhân 3/2 × 3/8 thay vì chia 3/2 cho 3/8.", "You multiplied 3/2 × 3/8 instead of dividing 3/2 by 3/8."), // lỗi: nhân thay vì chia
         o("1/4 đoạn", "1/4 piece", "Phải giữ nguyên 3/2 và nhân với nghịch đảo 8/3, không nghịch đảo 3/2.", "Keep 3/2 and multiply by 8/3; do not flip 3/2."), // lỗi: nghịch đảo nhầm phân số bị chia
-        o("6 đoạn", "6 pieces", "3/2 : 3/8 = 3/2 × 8/3 = 24/6 = 4 đoạn, không phải 6.", "3/2 ÷ 3/8 = 3/2 × 8/3 = 24/6 = 4 pieces, not 6."), // lỗi: chia 8 cho 2 rồi cộng 2
+        o("6 đoạn", "6 pieces", "Con nhân 3/2 với nghịch đảo 8/3 rồi rút gọn lại 24/6.", "Multiply 3/2 by the reciprocal 8/3, then simplify 24/6 again."), // lỗi: chia 8 cho 2 rồi cộng 2
         o("4 đoạn", "4 pieces", "Số đoạn là 3/2 : 3/8 = 3/2 × 8/3 = 4 đoạn.", "Number of pieces: 3/2 ÷ 3/8 = 3/2 × 8/3 = 4 pieces.", true)],
       "Chia phân số bằng cách nhân nghịch đảo: 3/2 : 3/8 = 3/2 × 8/3 = 4 đoạn.",
       "Divide by multiplying the reciprocal: 3/2 × 8/3 = 4 pieces."),
@@ -413,7 +413,7 @@
     q("r-order-de2", "real-world", "r-order", "m7-rational", "Độ sâu bốn điểm dưới mực nước biển (mét) là −3,2; −11/4; −2,9; −7/2. Điểm nào sâu nhất?", "Four depths below sea level (m) are −3.2, −11/4, −2.9, and −7/2. Which point is deepest?",
       [
         o("−7/2 m", "−7/2 m", "Đổi −7/2 = −3,5 và −11/4 = −2,75. Số nhỏ nhất là −3,5 nên −7/2 m sâu nhất.", "−7/2 = −3.5 and −11/4 = −2.75. The least value −3.5 is deepest.", true),
-        o("−3,2 m", "−3.2 m", "−7/2 = −3,5 nhỏ hơn −3,2 nên nằm sâu hơn −3,2 m.", "−7/2 = −3.5 is less than −3.2, so it lies deeper."), // lỗi: bỏ qua −7/2 = −3,5
+        o("−3,2 m", "−3.2 m", "Con đổi hai phân số ra số thập phân rồi so lại với −3,2.", "Convert both fractions to decimals and compare again with −3.2."), // lỗi: bỏ qua −7/2 = −3,5
         o("−11/4 m", "−11/4 m", "−11/4 = −2,75, thực ra là điểm nông nhất trong bốn điểm.", "−11/4 = −2.75, which is actually the shallowest point."), // lỗi: thấy tử số 11 lớn nhất
         o("−2,9 m", "−2.9 m", "−2,9 lớn hơn −3,2 và −3,5 nên không phải điểm sâu nhất.", "−2.9 is greater than −3.2 and −3.5, so it is not deepest.")], // lỗi: nhầm gần 0 với sâu hơn
       "Đổi ra số thập phân: −3,5 < −3,2 < −2,9 < −2,75. Điểm sâu nhất là −7/2 m.",
@@ -428,25 +428,25 @@
       "Without parentheses, only 3 is squared: −3² = −(3²) = −9."),
     q("pow-sign-de2", "what-if", "pow-sign", "m7-powers", "Biết (−2)⁵ = −32. Nếu tăng số mũ thêm 1 thành (−2)⁶ thì dấu và giá trị đổi thế nào?", "Given (−2)⁵ = −32, if the exponent rises by 1 to (−2)⁶, how do sign and value change?",
       [
-        o("Đổi thành −64", "Changes to −64", "Nhân thêm một thừa số −2 nữa: (−32) × (−2) = +64, không phải −64.", "Multiplying by another −2 gives (−32) × (−2) = +64, not −64."), // lỗi: quên đổi dấu khi nhân −2
+        o("Đổi thành −64", "Changes to −64", "Nhân thêm một thừa số −2 nữa: hai số âm nhân nhau ra dấu gì con nhỉ?", "Multiply by another −2: what sign do two negative numbers give?"), // lỗi: quên đổi dấu khi nhân −2
         o("Đổi sang dương và bằng 64", "Turns positive and equals 64", "Số mũ 6 chẵn và (−32) × (−2) = +64.", "Exponent 6 is even and (−32) × (−2) = +64.", true),
-        o("Đổi sang dương và bằng 12", "Turns positive and equals 12", "(−2)⁶ là 6 thừa số −2 nhân nhau, bằng 64 chứ không phải 2 × 6.", "(−2)⁶ multiplies six copies of −2 to give 64, not 2 × 6."), // lỗi: lấy 2 × 6
+        o("Đổi sang dương và bằng 12", "Turns positive and equals 12", "(−2)⁶ là 6 thừa số −2 nhân nhau, không phải 2 × 6; con nhân lại nhé.", "(−2)⁶ is six factors of −2 multiplied together, not 2 × 6; recalculate."), // lỗi: lấy 2 × 6
         o("Giữ nguyên dấu âm và bằng −34", "Stays negative and equals −34", "Tăng số mũ thêm 1 là nhân thêm cơ số −2, không cộng thêm −2.", "Raising the exponent by 1 multiplies by −2, not adds −2.")], // lỗi: cộng thêm −2 thay vì nhân
       "(−2)⁶ = (−2)⁵ × (−2) = (−32) × (−2) = 64 (dương vì mũ chẵn).",
       "(−2)⁶ = (−32) × (−2) = 64, positive because the exponent is even."),
     q("pow-rules-de1", "find-error", "pow-rules", "m7-powers", "Hoa rút gọn (2³)² = 2⁵ vì cộng hai số mũ 3 + 2 = 5. Hoa sai ở đâu?", "Hoa simplifies (2³)² = 2⁵ by adding exponents 3 + 2 = 5. What is Hoa's mistake?",
       [
         o("Phải nhân hai số mũ", "Must multiply the exponents", "(2³)² = 2³ × 2³ = 2^(3 × 2) = 2⁶, không cộng 3 + 2.", "(2³)² = 2³ × 2³ = 2^(3 × 2) = 2⁶, not 3 + 2.", true),
-        o("Phải nâng số mũ thành 3² = 9", "Must raise exponent to 3² = 9", "Có ngoặc ở (2³)² nên nhân số mũ 3 × 2 = 6, không tính 3².", "Brackets in (2³)² mean multiply exponents 3 × 2 = 6, not 3²."), // lỗi: nhầm (2³)² với 2^(3²)
-        o("Phải nhân cơ số thành 4⁵", "Must multiply base to 4⁵", "Giữ nguyên cơ số 2 và nhân hai số mũ: (2³)² = 2⁶.", "Keep base 2 and multiply exponents: (2³)² = 2⁶."), // lỗi: nhân cơ số 2 × 2
+        o("Phải nâng số mũ thành 3² = 9", "Must raise exponent to 3² = 9", "Có ngoặc ở (2³)² nên không tính 3²; con xem lại quy tắc luỹ thừa của luỹ thừa nhé.", "With brackets in (2³)², do not work out 3²; review the power-of-a-power rule."), // lỗi: nhầm (2³)² với 2^(3²)
+        o("Phải nhân cơ số thành 4⁵", "Must multiply base to 4⁵", "Cơ số 2 phải giữ nguyên; con kiểm tra lại phép tính cần làm với hai số mũ nhé.", "Keep the base 2 unchanged; check which operation applies to the two exponents."), // lỗi: nhân cơ số 2 × 2
         o("Hoa rút gọn đúng rồi", "Hoa simplified right", "Chỉ khi tính 2³ × 2² mới cộng số mũ thành 2⁵, còn (2³)² = 2⁶.", "Adding exponents works for 2³ × 2², whereas (2³)² = 2⁶.")], // lỗi: nhầm quy tắc nhân cùng cơ số
       "Quy tắc luỹ thừa của luỹ thừa: (a^m)^n = a^(m × n), nên (2³)² = 2⁶.",
       "Power of a power rule: (a^m)^n = a^(m × n), so (2³)² = 2⁶."),
     q("pow-rules-de2", "compute", "pow-rules", "m7-powers", "Một tệp dữ liệu lớn 3⁷ KB được chia đều thành các gói 3⁴ KB. Hỏi chia được mấy gói?", "A 3⁷ KB file is split equally into 3⁴ KB packets. How many packets are formed?",
       [
         o("3¹¹ gói", "3¹¹ packets", "Chia hai luỹ thừa cùng cơ số phải trừ số mũ, không cộng 7 + 4.", "Dividing like bases subtracts exponents, not adds 7 + 4."), // lỗi: cộng số mũ khi chia
-        o("1³ gói", "1³ packets", "Phải giữ nguyên cơ số 3 và trừ số mũ: 3^(7 − 4) = 3³ = 27.", "Keep base 3 and subtract exponents: 3^(7 − 4) = 3³ = 27."), // lỗi: chia cả cơ số 3 : 3
-        o("9 gói", "9 packets", "3³ = 3 × 3 × 3 = 27 gói, không phải 9 gói.", "3³ = 3 × 3 × 3 = 27 packets, not 9."), // lỗi: tính sai 3³ thành 3 × 3
+        o("1³ gói", "1³ packets", "Phải giữ nguyên cơ số 3 và trừ hai số mũ rồi tính giá trị luỹ thừa nhé.", "Keep base 3, subtract the exponents, and then work out the power."), // lỗi: chia cả cơ số 3 : 3
+        o("9 gói", "9 packets", "Con nhân lại ba thừa số 3 (3 × 3 × 3) để kiểm tra kết quả 3³ nhé.", "Multiply three factors of 3 (3 × 3 × 3) again to check 3³."), // lỗi: tính sai 3³ thành 3 × 3
         o("27 gói", "27 packets", "Số gói là 3⁷ : 3⁴ = 3^(7 − 4) = 3³ = 27 gói.", "Number of packets: 3⁷ ÷ 3⁴ = 3³ = 27 packets.", true)],
       "Chia hai luỹ thừa cùng cơ số: 3⁷ : 3⁴ = 3³ = 27 gói.",
       "Subtract exponents for division: 3⁷ ÷ 3⁴ = 3³ = 27 packets."),
@@ -454,21 +454,21 @@
       [
         o("−3/2", "−3/2", "Luỹ thừa bậc 3 là nhân ba thừa số −1/2 với nhau, không nhân với 3.", "Cubing multiplies three factors of −1/2, not times 3."), // lỗi: nhân cơ số với số mũ 3
         o("−1/8", "−1/8", "(−1/2)³ = (−1/2) × (−1/2) × (−1/2) = −1/8.", "(−1/2)³ = (−1/2) × (−1/2) × (−1/2) = −1/8.", true),
-        o("1/8", "1/8", "Cơ số âm với số mũ lẻ 3 phải cho kết quả âm −1/8.", "A negative base with odd exponent 3 gives a negative result: −1/8."), // lỗi: quên dấu âm của mũ lẻ
+        o("1/8", "1/8", "Cơ số âm với số mũ lẻ 3 phải cho kết quả mang dấu âm nhé.", "A negative base with an odd exponent 3 must give a negative result."), // lỗi: quên dấu âm của mũ lẻ
         o("−1/6", "−1/6", "Ở mẫu số, 2³ = 2 × 2 × 2 = 8, không phải 6.", "In the denominator, 2³ = 2 × 2 × 2 = 8, not 6.")], // lỗi: tính 2³ thành 2 × 3 = 6
       "(−1/2)³ = (−1)³/2³ = −1/8.",
       "(−1/2)³ = (−1)³/2³ = −1/8."),
     q("pow-value-de2", "real-world", "pow-value", "m7-powers", "Một loại vi khuẩn cứ sau 1 giờ lại tách đôi. Từ 1 con ban đầu, sau 5 giờ có bao nhiêu con?", "A bacterium splits in two every hour. Starting from 1 cell, how many are there after 5 hours?",
       [
-        o("10 con", "10 cells", "Sau mỗi giờ số vi khuẩn nhân đôi nên sau 5 giờ là 2⁵ = 32, không phải 2 × 5.", "Doubling each hour gives 2⁵ = 32 cells, not 2 × 5."), // lỗi: lấy 2 × 5
-        o("25 con", "25 cells", "Cơ số là 2 (nhân đôi) và số mũ là 5 (5 giờ): 2⁵ = 32, không phải 5².", "Base is 2 and exponent is 5: 2⁵ = 32, not 5²."), // lỗi: nhầm 2⁵ với 5²
+        o("10 con", "10 cells", "Sau mỗi giờ nhân đôi nên sau 5 giờ là 2⁵, không phải 2 × 5 nhé.", "It doubles every hour, so after 5 hours it is 2⁵, not 2 × 5."), // lỗi: lấy 2 × 5
+        o("25 con", "25 cells", "Cơ số là 2 và số mũ là 5 nên phải tính 2⁵, không phải 5² nhé.", "The base is 2 and the exponent is 5, so work out 2⁵, not 5²."), // lỗi: nhầm 2⁵ với 5²
         o("32 con", "32 cells", "Sau 5 giờ số vi khuẩn là 2⁵ = 2 × 2 × 2 × 2 × 2 = 32 con.", "After 5 hours there are 2⁵ = 32 cells.", true),
-        o("16 con", "16 cells", "16 = 2⁴ là số vi khuẩn sau 4 giờ; giờ thứ 5 nhân đôi tiếp thành 32.", "16 = 2⁴ is after 4 hours; the fifth hour doubles it to 32.")], // lỗi: mới tính sau 4 giờ
+        o("16 con", "16 cells", "16 = 2⁴ là số vi khuẩn sau 4 giờ. Giờ thứ 5 con nhân đôi thêm một lần.", "16 = 2⁴ is the number after 4 hours. Double it once more for the 5th hour.")], // lỗi: mới tính sau 4 giờ
       "Mỗi giờ nhân đôi nên sau 5 giờ có 2⁵ = 32 con vi khuẩn.",
       "Doubling every hour gives 2⁵ = 32 bacteria after 5 hours."),
     q("ot-order-de1", "find-error", "ot-order", "m7-order-transpose", "Bình tính 12 − 2 × 3² = 10 × 9 = 90. Bình sai ở bước nào?", "Binh computes 12 − 2 × 3² = 10 × 9 = 90. Where did Binh go wrong?",
       [
-        o("Tính sai 3² thành 9", "Computed 3² as 9 wrong", "3² đúng bằng 9, nhưng Bình không được trừ 12 − 2 trước khi nhân.", "3² is 9, yet Binh should not subtract 12 − 2 before multiplying."), // lỗi: tưởng sai luỹ thừa
+        o("Tính sai 3² thành 9", "Computed 3² as 9 wrong", "3² đúng bằng 9; con xem lại thứ tự giữa phép trừ và phép nhân trong bài của Bình.", "3² is indeed 9; check the order of subtraction and multiplication in Binh's work."), // lỗi: tưởng sai luỹ thừa
         o("Phải nhân 2 × 3 trước rồi bình phương", "Must multiply 2 × 3 then square", "Phải tính luỹ thừa 3² = 9 trước, rồi nhân 2 × 9 = 18.", "Compute the power 3² = 9 first, then multiply 2 × 9 = 18."), // lỗi: nhân trước luỹ thừa
         o("Trừ 12 − 2 trước phép nhân 2 × 9", "Subtracted 12 − 2 before multiplying 2 × 9", "Thứ tự đúng là luỹ thừa → nhân → trừ: 12 − 2 × 9 = 12 − 18 = −6.", "Proper order is power, multiply, subtract: 12 − 2 × 9 = 12 − 18 = −6.", true),
         o("Bình tính đúng rồi", "Binh calculated right", "Phép nhân ưu tiên hơn phép trừ nên phải tính 2 × 9 = 18 trước khi lấy 12 − 18.", "Multiplication comes before subtraction, so compute 2 × 9 = 18 first.")], // lỗi: làm trừ trước nhân
@@ -484,7 +484,7 @@
       "5 + 3 × (4 − 8) = 5 + 3 × (−4) = −7."),
     q("ot-move-de1", "find-error", "ot-move", "m7-order-transpose", "Tìm x biết x − 3/4 = 1/2. Huy chuyển vế viết x = 1/2 − 3/4 = −1/4. Huy sai ở đâu?", "Solve x − 3/4 = 1/2. Huy moves −3/4 and writes x = 1/2 − 3/4 = −1/4. What is wrong?",
       [
-        o("Tính sai 1/2 − 3/4", "Subtracted 1/2 − 3/4 wrong", "1/2 − 3/4 đúng bằng −1/4, nhưng Huy đã sai dấu ngay khi chuyển vế.", "1/2 − 3/4 is −1/4, but Huy failed to flip the sign when moving terms."), // lỗi: tưởng sai phép trừ
+        o("Tính sai 1/2 − 3/4", "Subtracted 1/2 − 3/4 wrong", "1/2 − 3/4 đúng bằng −1/4; con kiểm tra lại bước đầu tiên khi Huy chuyển −3/4 nhé.", "1/2 − 3/4 is indeed −1/4; check Huy's first step when moving −3/4 across."), // lỗi: tưởng sai phép trừ
         o("Phải đổi 1/2 sang vế trái", "Must move 1/2 to the left", "Chuyển −3/4 sang vế phải là đúng hướng, chỉ cần đổi dấu trừ thành dấu cộng.", "Moving −3/4 right is fine; just change minus to plus."), // lỗi: chuyển không cần thiết
         o("Huy giải đúng rồi", "Huy solved it right", "Thử lại: −1/4 − 3/4 = −1 khác 1/2. Khi chuyển −3/4 sang phải phải đổi thành +3/4.", "Check: −1/4 − 3/4 = −1 ≠ 1/2. Moving −3/4 across changes it to +3/4."), // lỗi: quên đổi dấu khi chuyển vế
         o("Chuyển vế quên đổi dấu", "Forgot to flip sign", "Chuyển vế phải đổi dấu: x = 1/2 + 3/4 = 5/4.", "Moving a term flips its sign: x = 1/2 + 3/4 = 5/4.", true)],
@@ -512,16 +512,16 @@
       [
         o("√16 chỉ lấy giá trị không âm là 4", "√16 takes only nonnegative value 4", "Kí hiệu √a luôn chỉ căn bậc hai số học không âm, nên √16 chỉ bằng 4.", "The symbol √a means the nonnegative root only, so √16 = 4.", true),
         o("(−4)² bằng −16 chứ không phải 16", "(−4)² equals −16, not 16", "(−4)² = (−4) × (−4) = 16 là đúng, nhưng √16 quy ước chỉ lấy số không âm.", "(−4)² = 16 is true, yet √16 by definition takes only the nonnegative root."), // lỗi: nhầm dấu (−4)²
-        o("√16 bằng 8", "√16 equals 8", "8² = 64 ≠ 16; căn bậc hai số học của 16 là 4 vì 4² = 16.", "8² = 64 ≠ 16; the square root of 16 is 4 since 4² = 16."), // lỗi: chia 16 cho 2
-        o("Mai viết đúng rồi", "Mai wrote it right", "Phương trình x² = 16 có hai nghiệm ±4, nhưng giá trị √16 chỉ là 4.", "x² = 16 has solutions ±4, but √16 itself equals only 4.")], // lỗi: nhầm căn bậc hai số học với hai nghiệm
+        o("√16 bằng 8", "√16 equals 8", "8² = 64 ≠ 16; con tìm số không âm có bình phương bằng 16.", "8² = 64 ≠ 16; find the non-negative number whose square is 16."), // lỗi: chia 16 cho 2
+        o("Mai viết đúng rồi", "Mai wrote it right", "Có hai số bình phương bằng 16, nhưng kí hiệu √ chỉ lấy giá trị không âm.", "Two numbers square to 16, but the √ sign only takes the non-negative value.")], // lỗi: nhầm căn bậc hai số học với hai nghiệm
       "Căn bậc hai số học của 16 là số không âm có bình phương bằng 16, nên √16 = 4.",
       "The principal square root of 16 is nonnegative, so √16 = 4."),
     q("real-sqrt-de2", "real-world", "real-sqrt", "m7-real", "Một mảnh vườn hình vuông có diện tích 49 m². Bác nông dân rào kín bốn cạnh vườn cần bao nhiêu mét lưới?", "A square garden has area 49 m². How many metres of fence are needed around all four sides?",
       [
-        o("7 m", "7 m", "7 m mới là độ dài 1 cạnh (√49 = 7); rào bốn cạnh cần 7 × 4 = 28 m.", "7 m is only one side (√49 = 7); four sides need 7 × 4 = 28 m."), // lỗi: mới tìm một cạnh
+        o("7 m", "7 m", "7 m mới là độ dài 1 cạnh (√49 = 7); rào bốn cạnh cần nhân thêm 4.", "7 m is just one side (√49 = 7); fencing all four sides means multiplying by 4."), // lỗi: mới tìm một cạnh
         o("28 m", "28 m", "Cạnh vườn là √49 = 7 m, nên chu vi hàng rào là 7 × 4 = 28 m.", "Side length is √49 = 7 m, so perimeter is 7 × 4 = 28 m.", true),
-        o("14 m", "14 m", "Hình vuông có 4 cạnh bằng nhau, nên chu vi là 7 × 4 = 28 m, không phải 7 × 2.", "A square has 4 sides, so perimeter is 7 × 4 = 28 m, not 7 × 2."), // lỗi: mới tính 2 cạnh
-        o("98 m", "98 m", "Phải lấy căn bậc hai √49 = 7 m để ra cạnh, không lấy 49 : 2.", "Take the square root √49 = 7 m for the side, not 49 ÷ 2.")], // lỗi: chia nhầm 49 : 2 rồi nhân 4
+        o("14 m", "14 m", "Hình vuông có 4 cạnh bằng nhau, con nhân độ dài một cạnh với 4 chứ không nhân 2.", "A square has 4 equal sides, so multiply one side length by 4, not by 2."), // lỗi: mới tính 2 cạnh
+        o("98 m", "98 m", "Con lấy 49 × 2; phải khai căn √49 tìm cạnh trước rồi tính chu vi.", "You worked out 49 × 2; take √49 to find one side first, then find the perimeter.")], // lỗi: chia nhầm 49 : 2 rồi nhân 4
       "Cạnh hình vuông là √49 = 7 m. Chiều dài lưới rào là 7 × 4 = 28 m.",
       "Side = √49 = 7 m. Fence length = 7 × 4 = 28 m."),
     q("real-sets-de1", "explain", "real-sets", "m7-real", "Trong các số sau, số nào là số vô tỉ?", "Which of the following numbers is an irrational number?",
@@ -535,7 +535,7 @@
     q("real-sets-de2", "compute", "real-sets", "m7-real", "Tính giá trị biểu thức |−3,5| + |2| − |−1,5|.", "Evaluate the expression |−3.5| + |2| − |−1.5|.",
       [
         o("0", "0", "Giá trị tuyệt đối luôn không âm: |−3,5| = 3,5 và |−1,5| = 1,5.", "Absolute values are nonnegative: |−3.5| = 3.5 and |−1.5| = 1.5."), // lỗi: giữ nguyên dấu âm bên trong
-        o("7", "7", "Trước |−1,5| có dấu trừ ở ngoài, nên là 3,5 + 2 − 1,5 = 4, không phải cộng 1,5.", "The minus outside |−1.5| stays: 3.5 + 2 − 1.5 = 4, not +1.5."), // lỗi: cộng cả 1,5 thay vì trừ
+        o("7", "7", "Trước |−1,5| có dấu trừ ở ngoài, nên con phải trừ đi 1,5 chứ không cộng 1,5.", "There is a minus sign outside |−1.5|, so subtract 1.5 instead of adding 1.5."), // lỗi: cộng cả 1,5 thay vì trừ
         o("4", "4", "Ta có |−3,5| = 3,5; |2| = 2; |−1,5| = 1,5. Vậy 3,5 + 2 − 1,5 = 4.", "|−3.5| = 3.5, |2| = 2, |−1.5| = 1.5, so 3.5 + 2 − 1.5 = 4.", true),
         o("−3", "−3", "|−3,5| bằng +3,5 chứ không phải −3,5.", "|−3.5| equals +3.5, not −3.5.")], // lỗi: đổi dấu sai ở số đầu
       "|−3,5| + |2| − |−1,5| = 3,5 + 2 − 1,5 = 4.",
@@ -550,7 +550,7 @@
       "Since 3² = 9 < 10 < 16 = 4², we have 3 < √10 < 4.", FIG["real-line-de1"]),
     q("real-line-de2", "what-if", "real-line", "m7-real", "Điểm M biểu diễn −√5 và điểm N biểu diễn −2 trên trục số. Điểm nào nằm bên trái hơn?", "Point M shows −√5 and point N shows −2 on the number line. Which point lies further left?",
       [
-        o("Điểm N (−2)", "Point N (−2)", "Vì √5 > 2 nên khi thêm dấu trừ ta có −√5 < −2, tức M ở bên trái N.", "Since √5 > 2, adding minus flips the order: −√5 < −2, so M is left of N."), // lỗi: thấy √5 > 2 nên tưởng −√5 > −2
+        o("Điểm N (−2)", "Point N (−2)", "Vì √5 > 2 nên khi thêm dấu trừ, chiều so sánh đảo ngược. Số nhỏ hơn nằm bên trái.", "Since √5 > 2, adding minus signs reverses the order. The smaller number lies to the left."), // lỗi: thấy √5 > 2 nên tưởng −√5 > −2
         o("Hai điểm trùng nhau", "Both points coincide", "2² = 4 khác 5 nên √5 > 2, hai điểm không trùng nhau.", "2² = 4 ≠ 5, so √5 > 2 and the points do not match."), // lỗi: nhầm √5 = 2
         o("Không so sánh được vì √5 vô tỉ", "Cannot compare since √5 is irrational", "Mọi số thực đều có vị trí rõ ràng trên trục số; vì 5 > 4 nên √5 > 2.", "Every real number sits on the number line; 5 > 4 gives √5 > 2."), // lỗi: nghĩ số vô tỉ không xếp được trên trục số
         o("Điểm M (−√5)", "Point M (−√5)", "Vì √5 > √4 = 2 nên −√5 < −2; số nhỏ hơn nằm bên trái trên trục số.", "Since √5 > 2, −√5 < −2; the smaller number lies further left.", true)],
@@ -559,7 +559,7 @@
     q("real-round-de1", "find-error", "real-round", "m7-real", "Làm tròn số 12,486 với độ chính xác 0,05 (đến hàng phần mười), Dũng viết 12,4. Dũng sai ở đâu?", "Rounding 12.486 to the nearest tenth (accuracy 0.05), Dung writes 12.4. What is wrong?",
       [
         o("Phải làm tròn đến hàng đơn vị là 12", "Must round to nearest unit 12", "Độ chính xác 0,05 ứng với làm tròn đến hàng phần mười, không phải hàng đơn vị.", "Accuracy 0.05 rounds to the nearest tenth, not the ones place."), // lỗi: nhầm độ chính xác 0,05 với 0,5
-        o("Phải giữ chữ số 6 thành 12,49", "Must round to hundredths as 12.49", "12,49 là làm tròn đến hàng phần trăm (độ chính xác 0,005), còn hàng phần mười là 12,5.", "12.49 rounds to hundredths; rounding to tenths gives 12.5."), // lỗi: nhầm sang hàng phần trăm
+        o("Phải giữ chữ số 6 thành 12,49", "Must round to hundredths as 12.49", "12,49 là làm tròn đến hàng phần trăm (độ chính xác 0,005), hãy làm tròn đến hàng phần mười.", "12.49 is rounded to two decimal places (accuracy 0.005); round to one decimal place instead."), // lỗi: nhầm sang hàng phần trăm
         o("Dũng làm tròn đúng rồi", "Dung rounded right", "Chữ số ngay sau hàng phần mười là 8 ≥ 5 nên phải cộng thêm 1 vào 4.", "The next digit is 8 ≥ 5, so round 4 up to 5."), // lỗi: cắt cụt thay vì làm tròn
         o("Hàng phần trăm là 8 ≥ 5, phải tăng lên 12,5", "Hundredths digit 8 ≥ 5 rounds up to 12.5", "Khi làm tròn đến hàng phần mười, thấy chữ số kế tiếp là 8 ≥ 5 phải tăng lên 12,5.", "Rounding to tenths with next digit 8 ≥ 5 rounds 12.486 up to 12.5.", true)],
       "Hàng phần trăm là 8 ≥ 5 nên làm tròn 12,486 đến hàng phần mười được 12,5.",
@@ -567,7 +567,7 @@
     q("real-round-de2", "real-world", "real-round", "m7-real", "Dân số một huyện là 148 620 người. Làm tròn số này với độ chính xác 500 (đến hàng nghìn) được bao nhiêu?", "A district has 148,620 residents. Round this number to the nearest thousand (accuracy 500).",
       [
         o("149 000 người", "149,000 residents", "Hàng nghìn là chữ số 8, hàng trăm là 6 ≥ 5 nên tăng lên 149 000.", "Thousands digit is 8 and hundreds digit is 6 ≥ 5, so round up to 149,000.", true),
-        o("148 000 người", "148,000 residents", "Hàng trăm là 6 ≥ 5 nên không giữ nguyên 148 000 mà phải làm tròn lên 149 000.", "Since the hundreds digit is 6 ≥ 5, round up to 149,000 instead of 148,000."), // lỗi: quên tăng 1 khi hàng trăm là 6
+        o("148 000 người", "148,000 residents", "Hàng trăm là 6 ≥ 5 nên không giữ nguyên hàng nghìn mà phải làm tròn lên.", "The hundreds digit is 6 ≥ 5, so do not keep the thousands digit; round up instead."), // lỗi: quên tăng 1 khi hàng trăm là 6
         o("148 600 người", "148,600 residents", "148 600 là làm tròn đến hàng trăm (độ chính xác 50); độ chính xác 500 làm tròn đến hàng nghìn.", "148,600 rounds to hundreds; accuracy 500 rounds to the nearest thousand."), // lỗi: làm tròn đến hàng trăm
         o("150 000 người", "150,000 residents", "150 000 là làm tròn đến hàng chục nghìn (độ chính xác 5 000), không phải 500.", "150,000 rounds to ten-thousands (accuracy 5,000), not 500.")], // lỗi: làm tròn đến hàng chục nghìn
       "Độ chính xác 500 là làm tròn đến hàng nghìn. Vì hàng trăm là 6 ≥ 5 nên được 149 000.",
@@ -587,22 +587,22 @@
       [
         o("Tổng hai góc kề bù là 180°", "Supplementary angles sum to 180°", "∠xOz và ∠yOz kề bù nên tổng bằng 180°; đúng là ∠yOz = 180° − 55° = 125°.", "∠xOz and ∠yOz are supplementary, so ∠yOz = 180° − 55° = 125°.", true),
         o("Hai góc đó bằng nhau nên ∠yOz = 55°", "They are equal so ∠yOz = 55°", "∠yOt mới đối đỉnh với ∠xOz nên bằng 55°; còn ∠yOz kề bù với ∠xOz.", "∠yOt is vertically opposite to ∠xOz (55°), whereas ∠yOz is supplementary to it."), // lỗi: nhầm kề bù với đối đỉnh
-        o("An trừ sai 90° − 55°", "An subtracted 90° − 55° wrong", "90° − 55° đúng bằng 35°, nhưng tổng hai góc kề bù phải là 180°.", "90° − 55° is 35°, yet supplementary angles must sum to 180°."), // lỗi: tưởng sai phép trừ
-        o("An tính đúng rồi", "An calculated right", "Hai góc kề bù tạo thành góc bẹt 180°, nên ∠yOz = 180° − 55° = 125°.", "A straight angle is 180°, so ∠yOz = 180° − 55° = 125°.")], // lỗi: nhầm kề bù với phụ nhau
+        o("An trừ sai 90° − 55°", "An subtracted 90° − 55° wrong", "90° − 55° đúng bằng 35°; con xem lại tổng hai góc kề bù bằng bao nhiêu độ.", "90° − 55° is indeed 35°; check what two adjacent supplementary angles add up to."), // lỗi: tưởng sai phép trừ
+        o("An tính đúng rồi", "An calculated right", "Hai góc này kề bù trên một đường thẳng; con xem lại tổng của chúng.", "These two angles lie on a straight line; check what their sum should be.")], // lỗi: nhầm kề bù với phụ nhau
       "Hai góc kề bù có tổng bằng 180°, nên ∠yOz = 180° − 55° = 125°.",
       "Adjacent supplementary angles sum to 180°, giving ∠yOz = 125°.", FIG["ang-pair-de1"]),
     q("ang-pair-de2", "compute", "ang-pair", "m7-angles", "Hai đường thẳng AB và CD cắt nhau tại O sao cho ∠AOC = 130°. Tính số đo góc đối đỉnh ∠BOD và góc kề bù ∠AOD.", "Lines AB and CD intersect at O with ∠AOC = 130°. Find vertically opposite ∠BOD and supplementary ∠AOD.",
       [
-        o("∠BOD = 50° và ∠AOD = 130°", "∠BOD = 50° and ∠AOD = 130°", "∠BOD đối đỉnh với ∠AOC nên bằng 130°; còn ∠AOD kề bù nên bằng 50°.", "∠BOD is opposite ∠AOC (130°); ∠AOD is supplementary (50°)."), // lỗi: đảo vai trò đối đỉnh và kề bù
+        o("∠BOD = 50° và ∠AOD = 130°", "∠BOD = 50° and ∠AOD = 130°", "Con bị đổi chỗ hai góc: xem lại góc nào đối đỉnh và góc nào kề bù với ∠AOC.", "You swapped the two angles: check which one is vertically opposite and which is supplementary to ∠AOC."), // lỗi: đảo vai trò đối đỉnh và kề bù
         o("∠BOD = 130° và ∠AOD = 50°", "∠BOD = 130° and ∠AOD = 50°", "Hai góc đối đỉnh bằng nhau nên ∠BOD = 130°; hai góc kề bù cho ∠AOD = 180° − 130° = 50°.", "Opposite angles are equal (∠BOD = 130°) and supplementary ∠AOD = 180° − 130° = 50°.", true),
-        o("∠BOD = 130° và ∠AOD = 130°", "∠BOD = 130° and ∠AOD = 130°", "Chỉ khi hai đường vuông góc bốn góc mới bằng nhau; ở đây ∠AOD = 180° − 130° = 50°.", "Only perpendicular lines make all four angles equal; here ∠AOD = 50°."), // lỗi: tưởng bốn góc đều bằng nhau
+        o("∠BOD = 130° và ∠AOD = 130°", "∠BOD = 130° and ∠AOD = 130°", "Chỉ khi hai đường vuông góc bốn góc mới bằng nhau; ∠AOD kề bù với ∠AOC.", "All four angles are equal only when the lines are perpendicular; ∠AOD is supplementary to ∠AOC."), // lỗi: tưởng bốn góc đều bằng nhau
         o("∠BOD = 50° và ∠AOD = 50°", "∠BOD = 50° and ∠AOD = 50°", "∠BOD đối đỉnh với ∠AOC nên giữ nguyên 130°, không trừ từ 180°.", "∠BOD is vertically opposite ∠AOC, so it stays 130°.")], // lỗi: lấy 180° − 130° cho cả hai góc
       "∠BOD = ∠AOC = 130° (đối đỉnh) và ∠AOD = 180° − 130° = 50° (kề bù).",
       "∠BOD = 130° (vertically opposite) and ∠AOD = 50° (supplementary).", FIG["ang-pair-de2"]),
     q("ang-proof-de1", "explain", "ang-proof", "m7-angles", "Trên đường thẳng xy có hai tia Oz, Ot cùng phía với ∠xOz = 40°, ∠zOt = 65°. Vì sao tính được ∠tOy = 75° mà không cần đo?", "On line xy, rays Oz and Ot lie on the same side with ∠xOz = 40° and ∠zOt = 65°. Why can you find ∠tOy = 75° without a protractor?",
       [
-        o("Vì ba góc tạo thành một góc vuông 90°", "Because the three angles form a 90° angle", "Đường thẳng xy tạo góc bẹt 180°, không phải góc vuông 90°.", "Straight line xy forms a 180° angle, not a 90° right angle."), // lỗi: nhầm góc bẹt với góc vuông
-        o("Vì nhìn hình thấy góc ∠tOy gần vuông", "Because ∠tOy looks close to right", "Trong hình học phải lập luận từ tính chất góc bẹt 180°, không ước lượng bằng mắt.", "Geometry uses the 180° straight-angle property, not visual guessing."), // lỗi: suy luận bằng mắt
+        o("Vì ba góc tạo thành một góc vuông 90°", "Because the three angles form a 90° angle", "Hai tia Ox, Oy đối nhau trên đường thẳng xy tạo góc bao nhiêu độ?", "What angle do opposite rays Ox and Oy on the straight line xy form?"), // lỗi: nhầm góc bẹt với góc vuông
+        o("Vì nhìn hình thấy góc ∠tOy gần vuông", "Because ∠tOy looks close to right", "Trong hình học phải lập luận từ dữ kiện đường thẳng xy, không ước lượng bằng mắt.", "In geometry, reason from the straight line xy rather than estimating by eye."), // lỗi: suy luận bằng mắt
         o("Ba góc tạo thành góc bẹt 180°", "Three angles form a 180° line", "Ta có ∠xOz + ∠zOt + ∠tOy = 180°, nên ∠tOy = 180° − 40° − 65° = 75°.", "∠xOz + ∠zOt + ∠tOy = 180°, so ∠tOy = 180° − 40° − 65° = 75°.", true),
         o("Vì ∠tOy đối đỉnh với ∠zOt", "Because ∠tOy is vertically opposite ∠zOt", "Hai góc này kề nhau chung cạnh Ot, không phải hai góc đối đỉnh.", "These two angles share side Ot and are adjacent, not vertically opposite.")], // lỗi: gọi sai quan hệ góc
       "Ba góc kề nhau tạo góc bẹt 180°, nên lập luận được ∠tOy = 180° − 40° − 65° = 75°.",
@@ -617,18 +617,18 @@
       "Reasoning gives ∠zOy = 120° − 45° = 75°, avoiding protractor error.", FIG["ang-proof-de2"]),
     q("ang-bisect-de1", "find-error", "ang-bisect", "m7-angles", "Cho ∠AOB = 80°. Tia OC nằm ngoài ∠AOB và ∠BOC = 80°. Nam nói OC là tia phân giác của ∠AOB. Nam sai ở đâu?", "Given ∠AOB = 80° and ray OC outside ∠AOB with ∠BOC = 80°, Nam calls OC the bisector of ∠AOB. What is wrong?",
       [
-        o("Vì 80° không chia hết cho 2", "Because 80° is not divisible by 2", "80° chia hết cho 2 bằng 40°; lỗi là tia OC không nằm giữa OA và OB.", "80° divides by 2 to 40°; the error is that OC is not between OA and OB."), // lỗi: nhầm số học
+        o("Vì 80° không chia hết cho 2", "Because 80° is not divisible by 2", "80° chia hết cho 2 bằng 40°; con xem lại vị trí của tia OC so với ∠AOB.", "80° divides evenly by 2 to give 40°; check where ray OC lies relative to ∠AOB."), // lỗi: nhầm số học
         o("Tia phân giác phải nằm trong góc đó", "An angle bisector must lie inside the angle", "OC không nằm giữa OA và OB; đúng ra OB mới là tia phân giác của ∠AOC.", "OC is outside ∠AOB; actually OB is the bisector of ∠AOC.", true),
-        o("Vì ∠AOB và ∠BOC không bằng nhau", "Because ∠AOB and ∠BOC are unequal", "Hai góc đều bằng 80°, nhưng tia phân giác của ∠AOB phải nằm giữa hai cạnh OA, OB.", "Both angles are 80°, yet a bisector of ∠AOB must lie between OA and OB."), // lỗi: đọc sai hình
+        o("Vì ∠AOB và ∠BOC không bằng nhau", "Because ∠AOB and ∠BOC are unequal", "Hai góc đều bằng 80°, nhưng con kiểm tra thêm điều kiện vị trí của tia OC.", "Both angles are 80°, so check the position condition for ray OC as well."), // lỗi: đọc sai hình
         o("Nam nói đúng rồi", "Nam is right", "Tia phân giác phải thỏa hai điều kiện: nằm giữa hai cạnh và tạo hai góc bằng nhau.", "A bisector must lie between the two rays and form two equal angles.")], // lỗi: quên điều kiện tia nằm giữa
       "Tia OC nằm ngoài ∠AOB nên không thể là tia phân giác của ∠AOB (OB mới là tia phân giác của ∠AOC).",
       "Ray OC lies outside ∠AOB, so it cannot bisect ∠AOB (OB bisects ∠AOC).", FIG["ang-bisect-de1"]),
     q("ang-bisect-de2", "compute", "ang-bisect", "m7-angles", "Cho hai góc kề bù ∠xOy và ∠yOz với ∠xOy = 110°. Vẽ tia phân giác Ot của ∠yOz. Tính số đo ∠xOt.", "Angles ∠xOy and ∠yOz are adjacent supplementary with ∠xOy = 110°. Ray Ot bisects ∠yOz. Find ∠xOt.",
       [
         o("145°", "145°", "∠yOz = 180° − 110° = 70°. Tia phân giác Ot cho ∠yOt = 35°, nên ∠xOt = 110° + 35° = 145°.", "∠yOz = 70°, so ∠yOt = 35° and ∠xOt = 110° + 35° = 145°.", true),
-        o("35°", "35°", "35° là số đo ∠yOt; đề hỏi ∠xOt = ∠xOy + ∠yOt = 110° + 35° = 145°.", "35° is ∠yOt; the question asks for ∠xOt = 110° + 35° = 145°."), // lỗi: mới tính ∠yOt
+        o("35°", "35°", "35° là số đo ∠yOt; đề hỏi ∠xOt = ∠xOy + ∠yOt, con cộng thêm 110°.", "35° is ∠yOt; the question asks for ∠xOt = ∠xOy + ∠yOt, so add 110°."), // lỗi: mới tính ∠yOt
         o("70°", "70°", "70° là cả góc ∠yOz; cần cộng một nửa của 70° vào 110° để được ∠xOt.", "70° is all of ∠yOz; add half of 70° to 110° to get ∠xOt."), // lỗi: nhầm sang ∠yOz
-        o("125°", "125°", "180° − 110° = 70°, chia đôi là 35°, cộng 110° phải bằng 145°, không phải 125°.", "70° ÷ 2 = 35°, and 110° + 35° = 145°, not 125°.")], // lỗi: trừ sai 180° − 110° hoặc chia đôi sai
+        o("125°", "125°", "180° − 110° = 70°, chia đôi là 35°; con cộng lại 110° + 35° cho cẩn thận.", "180° − 110° = 70°, half is 35°; add 110° + 35° again carefully.")], // lỗi: trừ sai 180° − 110° hoặc chia đôi sai
       "∠yOz = 180° − 110° = 70°, nên ∠yOt = 35° và ∠xOt = 110° + 35° = 145°.",
       "∠yOz = 70°, ∠yOt = 35°, so ∠xOt = 110° + 35° = 145°.", FIG["ang-bisect-de2"]),
     q("par-pairs-de1", "explain", "par-pairs", "m7-parallel", "Đường thẳng c cắt hai đường thẳng a, b tại A và B như hình vẽ. Cặp góc nào là cặp góc so le trong?", "Transversal c crosses lines a and b at A and B as shown. Which pair are alternate interior angles?",
@@ -641,26 +641,26 @@
       "∠A3 and ∠B1 are interior angles on opposite sides of c, so they are alternate interior.", FIG["par-pairs-de1"]),
     q("par-pairs-de2", "compute", "par-pairs", "m7-parallel", "Cho a // b, đường thẳng c cắt a tại A, cắt b tại B, ∠A2 = 115°. Tính ∠B2 và ∠B1.", "Given a // b, line c cuts a at A and b at B with ∠A2 = 115°. Find ∠B2 and ∠B1.",
       [
-        o("∠B2 = 65° và ∠B1 = 115°", "∠B2 = 65° and ∠B1 = 115°", "∠B2 đồng vị với ∠A2 nên bằng 115°, còn ∠B1 kề bù với ∠B2 nên bằng 65°.", "∠B2 corresponds to ∠A2 (115°), while ∠B1 is supplementary to ∠B2 (65°)."), // lỗi: đảo vai trò đồng vị và kề bù
-        o("∠B2 = 115° và ∠B1 = 115°", "∠B2 = 115° and ∠B1 = 115°", "∠B1 và ∠B2 kề bù nên tổng bằng 180°; do đó ∠B1 = 180° − 115° = 65°.", "∠B1 and ∠B2 are supplementary, so ∠B1 = 180° − 115° = 65°."), // lỗi: tưởng hai góc kề bù bằng nhau
+        o("∠B2 = 65° và ∠B1 = 115°", "∠B2 = 65° and ∠B1 = 115°", "∠B2 đồng vị với ∠A2 nên bằng nhau, còn ∠B1 kề bù với ∠B2; con tính lại hai góc nhé.", "∠B2 corresponds to ∠A2 so they are equal, and ∠B1 is supplementary to ∠B2; recalculate both."), // lỗi: đảo vai trò đồng vị và kề bù
+        o("∠B2 = 115° và ∠B1 = 115°", "∠B2 = 115° and ∠B1 = 115°", "∠B1 và ∠B2 kề bù nên tổng bằng 180°; con lấy 180° trừ 115° để tìm ∠B1 nhé.", "∠B1 and ∠B2 are supplementary so they add to 180°; subtract 115° from 180° to find ∠B1."), // lỗi: tưởng hai góc kề bù bằng nhau
         o("∠B2 = 115° và ∠B1 = 65°", "∠B2 = 115° and ∠B1 = 65°", "Vì a // b nên góc đồng vị ∠B2 = ∠A2 = 115°; ∠B1 kề bù ∠B2 nên bằng 180° − 115° = 65°.", "Since a // b, corresponding ∠B2 = 115° and supplementary ∠B1 = 180° − 115° = 65°.", true),
-        o("∠B2 = 65° và ∠B1 = 65°", "∠B2 = 65° and ∠B1 = 65°", "Góc đồng vị ∠B2 bằng chính ∠A2 = 115°, không trừ từ 180°.", "Corresponding angle ∠B2 equals ∠A2 = 115°, not 180° − 115°.")], // lỗi: lấy 180° − 115° cho cả hai góc
+        o("∠B2 = 65° và ∠B1 = 65°", "∠B2 = 65° and ∠B1 = 65°", "∠B2 đồng vị với ∠A2 nên bằng đúng ∠A2, không trừ từ 180° nhé.", "∠B2 corresponds to ∠A2 so it equals ∠A2, without subtracting from 180°.")], // lỗi: lấy 180° − 115° cho cả hai góc
       "Do a // b nên ∠B2 = ∠A2 = 115° (đồng vị), và ∠B1 = 180° − 115° = 65° (kề bù với ∠B2).",
       "Because a // b, ∠B2 = 115° (corresponding) and ∠B1 = 180° − 115° = 65° (supplementary).", FIG["par-pairs-de2"]),
     q("par-test-de1", "find-error", "par-test", "m7-parallel", "Đường c cắt a, b tại A, B tạo hai góc so le trong 72° và 75°. Dũng bảo a // b vì hai góc gần bằng nhau. Sai đâu?", "Line c cuts a and b at A and B with alternate interior angles 72° and 75°. Dung claims a // b since they are close. What is wrong?",
       [
         o("Hai góc so le trong phải bằng nhau", "Alternate interior angles must be equal", "Vì 72° ≠ 75° nên hai đường a và b không song song, kéo dài ra sẽ cắt nhau.", "Since 72° ≠ 75°, lines a and b are not parallel and will intersect.", true),
-        o("Hai góc so le trong phải có tổng 180°", "Alternate interior angles must sum to 180°", "Dấu hiệu song song là hai góc so le trong bằng nhau, không phải tổng 180°.", "Parallel lines require equal alternate interior angles, not a sum of 180°."), // lỗi: nhầm dấu hiệu so le trong với trong cùng phía
-        o("Hai góc phải cùng bằng 90° mới song song", "Both angles must be 90° to be parallel", "Chỉ cần hai góc so le trong bằng nhau (như cùng 72°) là đủ để a // b.", "Any equal pair of alternate interior angles (e.g., both 72°) makes a // b."), // lỗi: bó hẹp điều kiện song song
+        o("Hai góc so le trong phải có tổng 180°", "Alternate interior angles must sum to 180°", "Cặp góc so le trong không xét tổng 180°. Con nhớ lại dấu hiệu song song của cặp góc này.", "A sum of 180° is not the test for alternate interior angles. Recall the test for this pair."), // lỗi: nhầm dấu hiệu so le trong với trong cùng phía
+        o("Hai góc phải cùng bằng 90° mới song song", "Both angles must be 90° to be parallel", "Hai góc không cần phải là 90°; con nhớ lại điều kiện của cặp góc so le trong để a // b nhé.", "The angles do not have to be 90°; recall the condition on alternate interior angles for a // b."), // lỗi: bó hẹp điều kiện song song
         o("Dũng kết luận đúng rồi", "Dung is right", "Lệch dù chỉ 3° thì hai đường thẳng vẫn sẽ cắt nhau khi kéo dài.", "Even a 3° difference means the lines will eventually cross.")], // lỗi: chấp nhận góc gần bằng nhau
       "Muốn a // b thì cặp góc so le trong phải bằng đúng nhau; 72° ≠ 75° nên a không song song b.",
       "For a // b, alternate interior angles must be equal; 72° ≠ 75° means not parallel.", FIG["par-test-de1"]),
     q("par-test-de2", "explain", "par-test", "m7-parallel", "Nhìn hình: đường c cắt m, n có ∠M1 = 120° và ∠N2 = 60° (kề bù ∠N1). Hai đường m, n có song song không?", "Line c cuts m and n with ∠M1 = 120°, and ∠N2 = 60° supplementary to corresponding ∠N1. Are m and n parallel?",
       [
-        o("Không, vì 120° khác 60°", "No, because 120° differs from 60°", "∠M1 và ∠N2 không đồng vị; phải tính ∠N1 = 180° − 60° = 120° rồi mới so với ∠M1.", "∠M1 and ∠N2 are not corresponding; find ∠N1 = 180° − 60° = 120° first."), // lỗi: so trực tiếp hai góc không đồng vị
-        o("Không, vì chưa biết góc đối đỉnh", "No, because opposite angles are unknown", "Từ ∠N2 = 60° ta tính ngay được góc kề bù ∠N1 = 120° = ∠M1.", "From ∠N2 = 60°, supplementary ∠N1 = 120° equals ∠M1 immediately."), // lỗi: không dùng quan hệ kề bù
+        o("Không, vì 120° khác 60°", "No, because 120° differs from 60°", "∠M1 và ∠N2 không đồng vị; con tính góc kề bù ∠N1 trước rồi mới so với ∠M1 nhé.", "∠M1 and ∠N2 are not corresponding; find the supplementary angle ∠N1 first, then compare with ∠M1."), // lỗi: so trực tiếp hai góc không đồng vị
+        o("Không, vì chưa biết góc đối đỉnh", "No, because opposite angles are unknown", "Từ ∠N2 = 60° con tính ngay được góc kề bù ∠N1 rồi so với góc đồng vị ∠M1 nhé.", "From ∠N2 = 60°, work out the supplementary angle ∠N1 and compare it with ∠M1."), // lỗi: không dùng quan hệ kề bù
         o("Có, vì ∠N1 = 120° = ∠M1", "Yes, because ∠N1 = 120° = ∠M1", "Hai góc đồng vị ∠M1 và ∠N1 cùng bằng 120° nên m // n.", "Corresponding angles ∠M1 and ∠N1 are both 120°, so m // n.", true),
-        o("Chưa đủ dữ kiện để kết luận", "Not enough information", "Đủ dữ kiện: ∠N1 kề bù ∠N2 nên ∠N1 = 120°, bằng góc đồng vị ∠M1.", "There is enough data: ∠N1 = 180° − 60° = 120°, matching ∠M1.")], // lỗi: bỏ sót tính chất kề bù
+        o("Chưa đủ dữ kiện để kết luận", "Not enough information", "Đủ dữ kiện rồi: con tính góc kề bù ∠N1 từ ∠N2 = 60° rồi so với góc đồng vị ∠M1 nhé.", "There is enough information: find ∠N1 from ∠N2 = 60° and compare it with ∠M1.")], // lỗi: bỏ sót tính chất kề bù
       "Tính ∠N1 = 180° − 60° = 120° = ∠M1. Vì cặp góc đồng vị bằng nhau nên m // n.",
       "∠N1 = 180° − 60° = 120° = ∠M1; equal corresponding angles prove m // n.", FIG["par-test-de2"])
       ] },
@@ -685,15 +685,15 @@
       "∠A + ∠B = 115°, so ∠C = 180° − 115° = 65°.", FIG["cong-sum-de1"]),
     q("cong-sum-de2", "compute", "cong-sum", "m7-congruent-triangles", "Cho ΔDEF có ∠D = 40°, ∠E = 85°. Kéo dài cạnh EF về phía F lấy điểm K. Tính góc ngoài ∠DFK.", "In ΔDEF, ∠D = 40° and ∠E = 85°. Extend EF past F to K. Find the exterior angle ∠DFK.",
       [
-        o("55°", "55°", "55° là góc trong ∠DFE; góc ngoài ∠DFK kề bù với nó nên bằng 180° − 55° = 125°.", "55° is interior ∠DFE; exterior ∠DFK = 180° − 55° = 125°."), // lỗi: tính góc trong ∠DFE thay vì góc ngoài
-        o("140°", "140°", "Góc ngoài bằng tổng hai góc trong không kề với nó: 40° + 85° = 125°.", "Exterior angle equals the sum of the two remote interior angles: 40° + 85° = 125°."), // lỗi: lấy 180° − 40°
+        o("55°", "55°", "55° là góc trong ∠DFE; góc ngoài ∠DFK kề bù với nó, con lấy 180° trừ 55°.", "55° is the interior angle ∠DFE; the exterior angle ∠DFK is supplementary to it, so take 180° − 55°."), // lỗi: tính góc trong ∠DFE thay vì góc ngoài
+        o("140°", "140°", "Góc ngoài bằng tổng hai góc trong không kề với nó; con cộng lại 40° + 85°.", "An exterior angle equals the sum of the two opposite interior angles; add 40° + 85° again."), // lỗi: lấy 180° − 40°
         o("95°", "95°", "95° là 180° − ∠E, không phải góc ngoài tại F.", "95° is 180° − ∠E, not the exterior angle at F."), // lỗi: lấy 180° − 85°
         o("125°", "125°", "Góc ngoài tại F bằng tổng hai góc trong không kề: ∠DFK = 40° + 85° = 125°.", "Exterior angle ∠DFK = ∠D + ∠E = 40° + 85° = 125°.", true)],
       "∠DFE = 180° − 40° − 85° = 55°, nên góc ngoài ∠DFK = 180° − 55° = 125° (cũng bằng 40° + 85°).",
       "∠DFE = 55°, so exterior ∠DFK = 180° − 55° = 125° (= 40° + 85°).", FIG["cong-sum-de2"]),
     q("cong-case-de1", "find-error", "cong-case", "m7-congruent-triangles", "Cho ΔABC và ΔMNP có AB = MN = 7 cm, AC = MP = 6 cm, ∠B = ∠N = 45°. Chi kết luận ΔABC = ΔMNP (c.g.c). Chi sai đâu?", "ΔABC and ΔMNP have AB = MN = 7 cm, AC = MP = 6 cm, and ∠B = ∠N = 45°. Chi claims ΔABC = ΔMNP by SAS. What is wrong?",
       [
-        o("Cạnh 5 cm và 7 cm không thể chung một tam giác", "5 cm and 7 cm cannot be sides of one triangle", "Hai cạnh 5 cm và 7 cm vẫn tạo được tam giác. Lỗi nằm ở vị trí của góc bằng nhau.", "Sides of 5 cm and 7 cm can form a triangle. The mistake is where the equal angle sits."), // lỗi: nghi ngờ số đo thay vì xét góc xen giữa
+        o("Cạnh 6 cm và 7 cm không thể chung một tam giác", "6 cm and 7 cm cannot be sides of one triangle", "Hai cạnh 6 cm và 7 cm vẫn tạo được tam giác. Lỗi nằm ở vị trí của góc bằng nhau.", "Sides of 6 cm and 7 cm can still form a triangle. The mistake is the position of the equal angle."), // lỗi: nghi ngờ số đo thay vì xét góc xen giữa
         o("Phải kết luận theo trường hợp g.c.g", "Must use ASA instead", "Chỉ có một cặp góc bằng nhau nên không thể dùng g.c.g.", "Only one pair of angles is equal, so ASA does not apply."), // lỗi: đổi sang g.c.g vô căn cứ
         o("Góc B, N không xen giữa hai cạnh", "Angles B, N are not included", "Góc xen giữa AB và AC là ∠A, không phải ∠B, nên chưa dùng được c.g.c.", "The angle between AB and AC is ∠A, not ∠B, so SAS fails.", true),
         o("Chi kết luận đúng rồi", "Chi is right", "Hình cho thấy hai tam giác có cùng số đo này mà vẫn khác nhau, nên Chi sai.", "The figure shows two triangles with these measures that still differ, so Chi is wrong.")], // lỗi: quên điều kiện góc xen giữa
@@ -702,14 +702,14 @@
     q("cong-case-de2", "explain", "cong-case", "m7-congruent-triangles", "Cho hình vẽ có hai đoạn thẳng AC và BD cắt nhau tại trung điểm O của mỗi đoạn (OA = OC, OB = OD). ΔOAB = ΔOCD theo trường hợp nào?", "Segments AC and BD bisect each other at O (OA = OC, OB = OD). Which congruence rule proves ΔOAB = ΔOCD?",
       [
         o("Cạnh – góc – cạnh (c.g.c)", "Side – Angle – Side (SAS)", "Ta có OA = OC, OB = OD và góc xen giữa ∠AOB = ∠COD (đối đỉnh), nên bằng nhau theo c.g.c.", "OA = OC, OB = OD, and included ∠AOB = ∠COD (vertically opposite) give SAS.", true),
-        o("Cạnh – cạnh – cạnh (c.c.c)", "Side – Side – Side (SSS)", "Chưa cho AB = CD từ đầu; ta phải dùng góc đối đỉnh ở O để chứng minh theo c.g.c.", "AB = CD is not given yet; use the opposite angles at O for SAS."), // lỗi: tự cho AB = CD trước khi chứng minh
+        o("Cạnh – cạnh – cạnh (c.c.c)", "Side – Side – Side (SSS)", "Chưa cho AB = CD từ đầu; con tìm cặp góc đối đỉnh tại O để chọn trường hợp đúng.", "AB = CD is not given; look for vertically opposite angles at O to pick the right congruence rule."), // lỗi: tự cho AB = CD trước khi chứng minh
         o("Góc – cạnh – góc (g.c.g)", "Angle – Side – Angle (ASA)", "Mới chỉ có một cặp góc đối đỉnh tại O, chưa có hai cặp góc bằng nhau.", "We only have one pair of equal angles at O, not two."), // lỗi: chỉ có 1 cặp góc
         o("Không đủ điều kiện bằng nhau", "Not enough conditions", "Hai đoạn thẳng cắt nhau tại O luôn tạo cặp góc đối đỉnh ∠AOB = ∠COD.", "Crossing segments at O always form equal vertically opposite angles.")], // lỗi: quên cặp góc đối đỉnh tại O
       "Xét ΔOAB và ΔOCD có OA = OC, ∠AOB = ∠COD (đối đỉnh), OB = OD, nên bằng nhau theo c.g.c.",
       "OA = OC, ∠AOB = ∠COD (opposite), OB = OD prove ΔOAB = ΔOCD by SAS.", FIG["cong-case-de2"]),
     q("rt-case-de1", "find-error", "rt-case", "m7-right-triangle-congruence", "Nhìn hình: ΔABC vuông tại A, ΔDEF vuông tại D có ∠B = ∠E = 35°, ∠C = ∠F = 55°. Phong bảo ΔABC = ΔDEF. Sai đâu?", "Right triangles ΔABC (right at A) and ΔDEF (right at D) have ∠B = ∠E = 35° and ∠C = ∠F = 55°. Phong claims ΔABC = ΔDEF. What is wrong?",
       [
-        o("Tổng hai góc nhọn không bằng 90°", "Acute angles do not sum to 90°", "35° + 55° đúng bằng 90°; lỗi là hai tam giác chưa có cặp cạnh nào bằng nhau.", "35° + 55° is 90°; the missing piece is an equal pair of sides."), // lỗi: cộng nhầm 35° + 55°
+        o("Tổng hai góc nhọn không bằng 90°", "Acute angles do not sum to 90°", "35° + 55° đúng bằng 90°. Xem lại giả thiết đã có đủ điều kiện về cạnh chưa.", "35° + 55° is indeed 90°. Check whether the given information includes any sides."), // lỗi: cộng nhầm 35° + 55°
         o("Phải viết ΔABC = ΔDFE", "Must write ΔABC = ΔDFE", "Thứ tự đỉnh khớp góc, nhưng chỉ có ba góc bằng nhau chưa đủ để hai tam giác bằng nhau.", "Vertices match angles, yet equal angles alone cannot prove congruence."), // lỗi: tưởng sai thứ tự đỉnh
         o("Phong kết luận đúng rồi", "Phong is right", "Hai tam giác có thể cùng ba góc nhưng một hình to, một hình nhỏ nên không bằng nhau.", "Two triangles can share all angles while having different sizes."), // lỗi: nhầm đồng dạng với bằng nhau
         o("Chưa có cặp cạnh nào bằng nhau", "No pair of sides is equal", "Mọi trường hợp bằng nhau của tam giác vuông đều cần ít nhất một cặp cạnh bằng nhau.", "Every right-triangle congruence rule requires at least one pair of equal sides.", true)],
@@ -717,31 +717,31 @@
       "Equal angles alone allow different sizes; at least one equal side pair is required.", FIG["rt-case-de1"]),
     q("rt-case-de2", "explain", "rt-case", "m7-right-triangle-congruence", "Cho ΔABC cân tại A, kẻ đường cao AH vuông góc BC (H thuộc BC). Hai tam giác vuông ΔAHB và ΔAHC bằng nhau theo trường hợp nào?", "In isosceles ΔABC (AB = AC), altitude AH is perpendicular to BC. Which rule proves ΔAHB = ΔAHC?",
       [
-        o("Hai cạnh góc vuông", "Two legs (LL)", "Chưa có HB = HC từ giả thiết; ta có cạnh huyền AB = AC và cạnh góc vuông chung AH.", "HB = HC is not given; we have hypotenuse AB = AC and shared leg AH."), // lỗi: tự cho HB = HC trước khi chứng minh
+        o("Hai cạnh góc vuông", "Two legs (LL)", "Chưa có HB = HC từ giả thiết. Xem lại hai tam giác vuông đã có sẵn những cặp cạnh nào bằng nhau.", "HB = HC is not given. Check which pairs of sides are already known to be equal."), // lỗi: tự cho HB = HC trước khi chứng minh
         o("Cạnh huyền – cạnh góc vuông", "Hypotenuse – Leg (HL)", "Hai tam giác vuông tại H có cạnh huyền AB = AC và cạnh góc vuông chung AH.", "Both right triangles share leg AH and have equal hypotenuses AB = AC.", true),
         o("Cạnh huyền – góc nhọn tại đỉnh A", "Hypotenuse – Acute angle at A", "Đề chỉ cho AH là đường cao, chưa cho ∠BAH = ∠CAH.", "AH is given as an altitude, not yet an angle bisector."), // lỗi: tự cho AH là phân giác
-        o("Chưa đủ dữ kiện bằng nhau", "Not enough conditions", "Cạnh góc vuông AH dùng chung cho cả hai tam giác vuông nên đủ điều kiện cạnh huyền – cạnh góc vuông.", "Shared leg AH plus AB = AC satisfies the Hypotenuse – Leg rule.")], // lỗi: quên cạnh chung AH
+        o("Chưa đủ dữ kiện bằng nhau", "Not enough conditions", "Cạnh góc vuông AH dùng chung cho cả hai tam giác vuông, nên đã đủ dữ kiện để kết luận bằng nhau.", "The right-angle side AH is shared by both right triangles, so there is enough information.")], // lỗi: quên cạnh chung AH
       "ΔAHB và ΔAHC vuông tại H có AB = AC (cạnh huyền) và AH chung (cạnh góc vuông), nên bằng nhau theo cạnh huyền – cạnh góc vuông.",
       "Right triangles ΔAHB and ΔAHC have AB = AC (hypotenuse) and shared leg AH (HL rule).", FIG["rt-case-de2"]),
     q("rt-angle-de1", "compute", "rt-angle", "m7-right-triangle-congruence", "Cho ΔMNP vuông tại M có ∠N = 32°. Tính số đo góc nhọn ∠P.", "In right triangle ΔMNP with right angle at M and ∠N = 32°, find acute angle ∠P.",
       [
         o("58°", "58°", "Trong tam giác vuông, hai góc nhọn phụ nhau: ∠P = 90° − 32° = 58°.", "In a right triangle, acute angles sum to 90°: ∠P = 90° − 32° = 58°.", true),
         o("148°", "148°", "Đã có góc vuông ∠M = 90° nên tổng hai góc nhọn chỉ là 90°, không trừ từ 180°.", "∠M already takes 90°, so subtract 32° from 90°, not 180°."), // lỗi: lấy 180° − 32° quên góc vuông
-        o("68°", "68°", "Kiểm tra lại: 68° + 32° = 100° > 90°; đúng là 90° − 32° = 58°.", "Check: 68° + 32° = 100° > 90°; 90° − 32° = 58°."), // lỗi: trừ nhầm có nhớ 90 − 32
-        o("32°", "32°", "Chỉ tam giác vuông cân mới có hai góc nhọn 45° bằng nhau; ở đây ∠P = 58°.", "Only an isosceles right triangle has equal 45° angles; here ∠P = 58°.")], // lỗi: tưởng hai góc nhọn luôn bằng nhau
+        o("68°", "68°", "Kiểm tra lại: 68° + 32° = 100° > 90°. Hãy tính lại phép trừ 90° − 32°.", "Check again: 68° + 32° = 100° > 90°. Recalculate 90° − 32°."), // lỗi: trừ nhầm có nhớ 90 − 32
+        o("32°", "32°", "Chỉ tam giác vuông cân mới có hai góc nhọn 45° bằng nhau; hãy tính 90° − 32°.", "Only an isosceles right triangle has equal 45° acute angles; calculate 90° − 32°.")], // lỗi: tưởng hai góc nhọn luôn bằng nhau
       "Hai góc nhọn của tam giác vuông phụ nhau nên ∠P = 90° − 32° = 58°.",
       "Acute angles of a right triangle are complementary: ∠P = 90° − 32° = 58°.", FIG["rt-angle-de1"]),
     q("rt-angle-de2", "real-world", "rt-angle", "m7-right-triangle-congruence", "Chiếc thang dựa vào tường thẳng đứng tạo với mặt đất nằm ngang góc 68°. Hỏi thang tạo với tường một góc bao nhiêu độ?", "A ladder leans against a vertical wall, making a 68° angle with the horizontal ground. What angle does it make with the wall?",
       [
-        o("112°", "112°", "Tường vuông góc mặt đất tạo góc 90°, nên góc ở đỉnh thang là 90° − 68° = 22°.", "Wall and ground form 90°, so the top angle is 90° − 68° = 22°."), // lỗi: lấy 180° − 68°
-        o("32°", "32°", "32° + 68° = 100° > 90°; trừ đúng là 90° − 68° = 22°.", "32° + 68° = 100° > 90°; correctly 90° − 68° = 22°."), // lỗi: trừ nhầm 90° − 68°
+        o("112°", "112°", "Tường vuông góc mặt đất tạo góc 90°, nên tổng hai góc nhọn chỉ là 90° chứ không phải 180°.", "The wall meets the ground at 90°, so the two acute angles add up to 90°, not 180°."), // lỗi: lấy 180° − 68°
+        o("32°", "32°", "32° + 68° = 100° > 90°. Hãy tính lại phép trừ 90° − 68°.", "32° + 68° = 100° > 90°. Recalculate 90° − 68°."), // lỗi: trừ nhầm 90° − 68°
         o("68°", "68°", "Hai góc nhọn cộng lại bằng 90°; 68° + 68° = 136° là sai.", "The two acute angles sum to 90°, whereas 68° + 68° = 136°."), // lỗi: cho hai góc bằng nhau
         o("22°", "22°", "Tường, mặt đất và thang tạo tam giác vuông, nên góc với tường là 90° − 68° = 22°.", "Wall, ground, and ladder form a right triangle: 90° − 68° = 22°.", true)],
       "Tam giác tạo bởi tường, mặt đất và thang vuông tại chân tường, nên góc cần tìm là 90° − 68° = 22°.",
       "In the right triangle formed, the angle with the wall is 90° − 68° = 22°.", FIG["rt-angle-de2"]),
     q("iso-angle-de1", "compute", "iso-angle", "m7-isosceles", "Cho ΔABC cân tại A có góc ở đỉnh ∠A = 50°. Tính số đo góc ở đáy ∠B.", "In isosceles ΔABC with AB = AC and vertex angle ∠A = 50°, find base angle ∠B.",
       [
-        o("130°", "130°", "130° là tổng cả hai góc đáy ∠B + ∠C; phải chia đôi để ra ∠B = 65°.", "130° is the sum ∠B + ∠C; divide by 2 to get ∠B = 65°."), // lỗi: quên chia đôi tổng hai góc ở đáy
+        o("130°", "130°", "130° là tổng cả hai góc đáy ∠B + ∠C; con cần chia đôi để tìm ∠B.", "130° is the sum of both base angles ∠B + ∠C; divide by 2 to find ∠B."), // lỗi: quên chia đôi tổng hai góc ở đáy
         o("65°", "65°", "Hai góc ở đáy bằng nhau nên ∠B = (180° − 50°) : 2 = 130° : 2 = 65°.", "Base angles are equal, so ∠B = (180° − 50°) ÷ 2 = 65°.", true),
         o("50°", "50°", "ΔABC cân tại A nên ∠B = ∠C chứ không bằng ∠A; tổng ba góc phải là 180°.", "Isosceles at A means ∠B = ∠C, not ∠A; three 50° angles sum to only 150°."), // lỗi: nhầm góc ở đáy bằng góc ở đỉnh
         o("80°", "80°", "∠A = 50° là góc ở đỉnh, không phải góc ở đáy nên không nhân đôi 50°.", "50° is the vertex angle, not a base angle, so do not double it.")], // lỗi: lấy 180° − 2 × 50°
@@ -749,7 +749,7 @@
       "Since AB = AC, ∠B = ∠C = (180° − 50°) ÷ 2 = 65°.", FIG["iso-angle-de1"]),
     q("iso-angle-de2", "find-error", "iso-angle", "m7-isosceles", "Cho ΔDEF cân tại D có góc ở đáy ∠E = 70°. Sơn tính góc ở đỉnh ∠D = (180° − 70°) : 2 = 55°. Sơn sai ở đâu?", "In isosceles ΔDEF with DE = DF and base angle ∠E = 70°, Son finds ∠D = (180° − 70°) ÷ 2 = 55°. What is wrong?",
       [
-        o("Phải lấy 90° − 70° = 20°", "Must do 90° − 70° = 20°", "ΔDEF không vuông nên tổng ba góc là 180°: ∠D = 180° − 2 × 70° = 40°.", "ΔDEF is not right-angled; use 180° − 2 × 70° = 40°."), // lỗi: tưởng tam giác vuông
+        o("Phải lấy 90° − 70° = 20°", "Must do 90° − 70° = 20°", "ΔDEF không vuông nên tổng ba góc là 180°; con trừ cả hai góc ở đáy 70°.", "ΔDEF is not right-angled, so the angle sum is 180°; subtract both 70° base angles."), // lỗi: tưởng tam giác vuông
         o("Sơn chia nhầm 110° : 2", "Son divided 110° ÷ 2 wrong", "110° : 2 đúng bằng 55°, nhưng công thức Sơn dùng là để tìm góc ở đáy, không phải góc ở đỉnh.", "110° ÷ 2 is 55°, yet that formula finds a base angle, not the vertex angle."), // lỗi: tưởng sai phép chia
         o("Dùng nhầm công thức góc đáy; đúng là ∠D = 40°", "Used the base-angle formula; correctly ∠D = 180° − 2 × 70° = 40°", "Vì ∠F = ∠E = 70° nên góc ở đỉnh là ∠D = 180° − 70° − 70° = 40°.", "Since ∠F = ∠E = 70°, vertex angle ∠D = 180° − 140° = 40°.", true),
         o("Sơn tính đúng rồi", "Son calculated right", "Thử cộng ba góc: 55° + 70° + 70° = 195° > 180°, nên 55° sai.", "Check sum: 55° + 70° + 70° = 195° > 180°, so 55° is wrong.")], // lỗi: không phân biệt góc đỉnh và góc đáy
@@ -758,16 +758,16 @@
     q("iso-axis-de1", "explain", "iso-axis", "m7-isosceles", "Cho ΔABC cân tại A (AB = AC ≠ BC). Đường thẳng d là đường trung trực của cạnh đáy BC. Khẳng định nào đúng?", "In isosceles ΔABC (AB = AC ≠ BC), line d is the perpendicular bisector of base BC. Which statement is true?",
       [
         o("Đường d qua A, là trục đối xứng", "Line d passes A as symmetry axis", "Vì AB = AC nên A cách đều B và C, do đó A thuộc đường trung trực d của BC.", "Since AB = AC, A is equidistant from B and C, so A lies on d.", true),
-        o("Đường d chỉ đi qua trung điểm M, không qua A", "Line d passes through M only, not A", "Mọi điểm cách đều B và C đều nằm trên trung trực BC, mà AB = AC nên A nằm trên d.", "Every point equidistant from B and C lies on d, and AB = AC puts A on d."), // lỗi: quên tính chất điểm cách đều hai đầu đoạn thẳng
+        o("Đường d chỉ đi qua trung điểm M, không qua A", "Line d passes through M only, not A", "Mọi điểm cách đều B và C đều nằm trên trung trực của BC; hãy so sánh AB và AC.", "Every point equidistant from B and C lies on the perpendicular bisector of BC; compare AB and AC."), // lỗi: quên tính chất điểm cách đều hai đầu đoạn thẳng
         o("ΔABC có 3 trục đối xứng giống tam giác đều", "ΔABC has 3 symmetry axes like an equilateral triangle", "Đề cho AB = AC ≠ BC nên ΔABC không đều, chỉ có đúng 1 trục đối xứng là d.", "Since AB = AC ≠ BC, it is not equilateral and has only 1 symmetry axis."), // lỗi: nhầm tam giác cân với tam giác đều
         o("Đường d song song với cạnh AB", "Line d is parallel to side AB", "Đường d đi qua đỉnh A nên cắt cạnh AB tại A, không song song với AB.", "Line d passes through A, so it meets side AB at A rather than being parallel.")], // lỗi: nhầm quan hệ song song
       "Do AB = AC nên đỉnh A nằm trên đường trung trực của BC; đường này là trục đối xứng của ΔABC.",
       "AB = AC places A on BC's perpendicular bisector, which is the triangle's axis of symmetry.", FIG["iso-axis-de1"]),
     q("iso-axis-de2", "compute", "iso-axis", "m7-isosceles", "Cho ΔABC cân tại A, đường trung trực của BC cắt BC tại M và đi qua A. Biết BM = 6 cm và ∠BAM = 28°. Tính BC và ∠BAC.", "In isosceles ΔABC (AB = AC), BC's perpendicular bisector meets BC at M and passes through A. Given BM = 6 cm and ∠BAM = 28°, find BC and ∠BAC.",
       [
-        o("BC = 6 cm và ∠BAC = 56°", "BC = 6 cm and ∠BAC = 56°", "M là trung điểm BC nên BC = 2 × BM = 12 cm, không phải 6 cm.", "M is the midpoint of BC, so BC = 2 × 6 = 12 cm, not 6 cm."), // lỗi: quên nhân đôi BM
+        o("BC = 6 cm và ∠BAC = 56°", "BC = 6 cm and ∠BAC = 56°", "M là trung điểm của BC nên độ dài BC gấp đôi BM, không phải 6 cm.", "M is the midpoint of BC, so BC is twice BM, not 6 cm."), // lỗi: quên nhân đôi BM
         o("BC = 12 cm và ∠BAC = 56°", "BC = 12 cm and ∠BAC = 56°", "M là trung điểm BC nên BC = 12 cm; AM là trục đối xứng nên ∠BAC = 2 × 28° = 56°.", "M bisects BC (BC = 12 cm) and AM bisects ∠BAC (∠BAC = 56°).", true),
-        o("BC = 12 cm và ∠BAC = 28°", "BC = 12 cm and ∠BAC = 28°", "Đường trục đối xứng AM chia đôi ∠BAC, nên ∠BAC = 2 × 28° = 56°.", "Symmetry axis AM halves ∠BAC, so ∠BAC = 2 × 28° = 56°."), // lỗi: quên nhân đôi góc 28°
+        o("BC = 12 cm và ∠BAC = 28°", "BC = 12 cm and ∠BAC = 28°", "Đường trục đối xứng AM chia đôi ∠BAC, nên con cần nhân đôi 28°.", "The line of symmetry AM bisects ∠BAC, so double 28°."), // lỗi: quên nhân đôi góc 28°
         o("BC = 3 cm và ∠BAC = 14°", "BC = 3 cm and ∠BAC = 14°", "BM mới là nửa BC và ∠BAM là nửa ∠BAC, nên phải nhân đôi chứ không chia đôi.", "BM is half of BC and ∠BAM is half of ∠BAC, so double them.")], // lỗi: chia đôi thay vì nhân đôi
       "Đường trung trực của BC là trục đối xứng của ΔABC cân tại A, nên BC = 2 × 6 = 12 cm và ∠BAC = 2 × 28° = 56°.",
       "The perpendicular bisector is the symmetry axis, giving BC = 12 cm and ∠BAC = 56°.", FIG["iso-axis-de2"])
@@ -799,9 +799,9 @@
     q("data-pie-de1", "compute", "data-pie", "m7-data", "Nhìn biểu đồ của 200 học sinh khối 7. Có bao nhiêu bạn đi xe đạp?", "A pie chart shows how 200 Grade 7 students commute: Bike 45%, Walk 25%, Bus 20%, Family drop-off 10%. How many ride bikes?",
       [
         o("90 học sinh", "90 students", "Số học sinh đi xe đạp là 45% × 200 = 90 học sinh.", "Students riding bikes: 45% × 200 = 90 students.", true),
-        o("45 học sinh", "45 students", "45% là tỉ lệ phần trăm trên 200 bạn, nên phải tính 45% × 200 = 90 bạn.", "45% is a percentage of 200 students, so 45% × 200 = 90."), // lỗi: nhầm % thành số bạn
+        o("45 học sinh", "45 students", "45% mới là tỉ lệ phần trăm trên 200 bạn, con cần tính 45% × 200 nhé.", "45% is only the percentage of 200 pupils; work out 45% × 200."), // lỗi: nhầm % thành số bạn
         o("110 học sinh", "110 students", "110 bạn là số học sinh không đi xe đạp (55%), không phải nhóm đi xe đạp.", "110 is the 55% who do not ride bikes, not the bike group."), // lỗi: tính phần còn lại 55%
-        o("80 học sinh", "80 students", "80 bạn ứng với 40%, còn đi xe đạp là 45% × 200 = 90 bạn.", "80 students is 40%; bike riders are 45% × 200 = 90.")], // lỗi: nhẩm 40% × 200
+        o("80 học sinh", "80 students", "80 bạn ứng với 40%, còn đi xe đạp là 45% của 200 bạn; con tính lại nhé.", "80 pupils is 40%, whereas cycling is 45% of 200 pupils; recalculate.")], // lỗi: nhẩm 40% × 200
       "Tổng 45% + 25% + 20% + 10% = 100%. Số bạn đi xe đạp là 200 × 45% = 90 học sinh.",
       "Percentages sum to 100%. Bike riders = 200 × 45% = 90 students.", FIG["data-pie-de1"]),
     q("data-pie-de2", "find-error", "data-pie", "m7-data", "Khi vẽ biểu đồ quạt tròn từ bảng tỉ lệ: Đọc sách 35%, Thể thao 30%, Âm nhạc 20%, Vẽ 25%, Vy vẽ xong rồi kiểm lại. Bảng số liệu sai ở đâu?", "To draw a pie chart, Vy uses: Reading 35%, Sports 30%, Music 20%, Drawing 25%. What is wrong with the table?",
@@ -809,13 +809,13 @@
         o("Có quá nhiều nhóm để vẽ quạt tròn", "Too many categories for a pie chart", "4 nhóm vẽ biểu đồ quạt tròn rất đẹp; lỗi nằm ở tổng phần trăm vượt quá 100%.", "4 categories fit a pie chart well; the error is the total exceeding 100%."), // lỗi: nhầm số nhóm cho phép
         o("Tổng phần trăm bằng 110%, không đúng 100%", "Percentages sum to 110%, not 100%", "35% + 30% + 20% + 25% = 110%; biểu đồ quạt tròn bắt buộc có tổng đúng 100%.", "35% + 30% + 20% + 25% = 110%, whereas a pie chart must total 100%.", true),
         o("Các phần trăm phải chia hết cho 10", "Percentages must be multiples of 10", "Số 35% hoàn toàn hợp lệ; chỉ cần tổng tất cả các phần đúng bằng 100%.", "35% is valid; only the total needs to equal 100%."), // lỗi: đặt điều kiện sai
-        o("Bảng số liệu hoàn toàn hợp lệ", "The table is completely valid", "Cộng bốn số ra 110% ≠ 100% nên không thể ghép thành một hình tròn 100%.", "The four numbers total 110% ≠ 100%, so they cannot form one pie chart.")], // lỗi: quên cộng kiểm tổng phần trăm
+        o("Bảng số liệu hoàn toàn hợp lệ", "The table is completely valid", "Con thử cộng cả bốn tỉ lệ phần trăm xem có đúng bằng 100% không nhé.", "Try adding all four percentages to see whether they total 100%.")], // lỗi: quên cộng kiểm tổng phần trăm
       "Tổng tỉ lệ là 35% + 30% + 20% + 25% = 110% ≠ 100%, nên bảng số liệu bị sai.",
       "The shares sum to 110% instead of 100%, so the data table has an error.", FIG["data-pie-de2"]),
     q("data-line-de1", "compute", "data-line", "m7-data", "Biểu đồ đoạn thẳng ghi nhiệt độ tại Cần Thơ lúc 7h, 10h, 13h, 16h lần lượt là 26°C, 30°C, 34°C, 31°C. Khoảng thời gian nào nhiệt độ tăng nhanh nhất?", "A line graph shows Can Tho temperatures at 7h, 10h, 13h, 16h as 26°C, 30°C, 34°C, 31°C. Which interval has the fastest rise?",
       [
-        o("Chỉ từ 7h đến 10h", "Only from 7h to 10h", "Từ 7h đến 10h tăng 4°C, nhưng từ 10h đến 13h cũng tăng đúng 4°C (30°C lên 34°C).", "7h–10h rises 4°C, and 10h–13h also rises 4°C (30°C to 34°C)."), // lỗi: chỉ nhìn đoạn đầu
-        o("Chỉ từ 10h đến 13h", "Only from 10h to 13h", "Cả hai khoảng 7h–10h và 10h–13h đều tăng thêm 4°C trong 3 giờ như nhau.", "Both 7h–10h and 10h–13h rise by 4°C over 3 hours."), // lỗi: thấy 34°C cao nhất nên chọn
+        o("Chỉ từ 7h đến 10h", "Only from 7h to 10h", "Từ 7h đến 10h tăng 4°C, con hãy tính tiếp mức tăng từ 10h đến 13h rồi so sánh nhé.", "It rises 4°C from 7:00 to 10:00; work out the rise from 10:00 to 13:00 and compare."), // lỗi: chỉ nhìn đoạn đầu
+        o("Chỉ từ 10h đến 13h", "Only from 10h to 13h", "Từ 10h đến 13h tăng 4°C, con so lại với mức tăng ở khoảng 7h–10h xem sao nhé.", "It rises 4°C from 10:00 to 13:00; compare that with the rise from 7:00 to 10:00."), // lỗi: thấy 34°C cao nhất nên chọn
         o("Từ 13h đến 16h", "From 13h to 16h", "Từ 13h đến 16h nhiệt độ giảm từ 34°C xuống 31°C (giảm 3°C), không tăng.", "From 13h to 16h temperature drops from 34°C to 31°C instead of rising."), // lỗi: nhầm đoạn đi xuống với tăng
         o("7h–10h và 10h–13h tăng như nhau", "7h–10h and 10h–13h rise equally", "30 − 26 = 4°C và 34 − 30 = 4°C trong cùng 3 giờ, nên độ dốc hai đoạn bằng nhau.", "Both 30 − 26 = 4°C and 34 − 30 = 4°C occur in 3 hours, with equal slope.", true)],
       "Khoảng 7h–10h tăng 4°C và khoảng 10h–13h cũng tăng 4°C trong cùng 3 giờ nên tăng nhanh như nhau.",
@@ -823,7 +823,7 @@
     q("data-line-de2", "compute", "data-line", "m7-data", "Biểu đồ đoạn thẳng ghi số sách mượn ở thư viện từ Thứ Hai đến Thứ Năm: 35, 42, 38, 55 quyển. Số sách Thứ Năm nhiều hơn Thứ Ba bao nhiêu quyển?", "A line graph shows library books borrowed Monday to Thursday: 35, 42, 38, 55. How many more books were borrowed on Thursday than Tuesday?",
       [
         o("17 quyển", "17 books", "55 − 38 = 17 là so với Thứ Tư; đề hỏi so với Thứ Ba (42 quyển).", "55 − 38 = 17 compares with Wednesday; Tuesday had 42 books."), // lỗi: lấy Thứ Năm trừ Thứ Tư (55 − 38)
-        o("20 quyển", "20 books", "55 − 35 = 20 là so với Thứ Hai; Thứ Ba có 42 quyển nên 55 − 42 = 13.", "55 − 35 = 20 compares with Monday; compare with Tuesday (42)."), // lỗi: lấy Thứ Năm trừ Thứ Hai (55 − 35)
+        o("20 quyển", "20 books", "55 − 35 = 20 là so với Thứ Hai; con lấy số sách Thứ Năm trừ Thứ Ba (42) nhé.", "55 − 35 = 20 compares with Monday; subtract Tuesday's 42 books from Thursday's."), // lỗi: lấy Thứ Năm trừ Thứ Hai (55 − 35)
         o("13 quyển", "13 books", "Thứ Năm mượn 55 quyển, Thứ Ba mượn 42 quyển, hiệu là 55 − 42 = 13 quyển.", "Thursday had 55 books and Tuesday had 42, so 55 − 42 = 13 books.", true),
         o("97 quyển", "97 books", "55 + 42 = 97 là tổng hai ngày; hỏi nhiều hơn bao nhiêu phải lấy hiệu.", "55 + 42 = 97 is the sum; subtract to find how many more.")], // lỗi: cộng thay vì trừ
       "Số sách Thứ Năm (55) nhiều hơn Thứ Ba (42) là 55 − 42 = 13 quyển.",
@@ -839,25 +839,25 @@
       questions: [
     q("pop-check-de1", "find-error", "pop-check", "m7-polynomial-operations", "Linh rút gọn (2x + 3) − (x − 1) = x + 2. Thử với x = 2 để kiểm tra xem Linh đúng hay sai.", "Linh simplifies (2x + 3) − (x − 1) = x + 2. Substitute x = 2 to check if Linh is right.",
       [
-        o("Đúng, vì cả hai vế đều bằng 6", "Right, because both sides equal 6", "Thay x = 2 vào x + 2 chỉ ra 4, còn vế trái (4 + 3) − (2 − 1) = 6, không khớp.", "At x = 2, x + 2 = 4 while the left side is 7 − 1 = 6, so they differ."), // lỗi: thay sai vào x + 2
+        o("Đúng, vì cả hai vế đều bằng 6", "Right, because both sides equal 6", "Con thử tính riêng vế phải x + 2 tại x = 2 rồi so với vế trái nhé.", "Work out the right-hand side x + 2 at x = 2 and compare it with the left-hand side."), // lỗi: thay sai vào x + 2
         o("Sai, vì vế trái bằng 6 còn vế phải bằng 4", "Wrong, because left side is 6 while right side is 4", "Khi x = 2: (4 + 3) − (2 − 1) = 6 ≠ 2 + 2 = 4. Linh quên đổi dấu −(−1) thành +1.", "At x = 2: 7 − 1 = 6 ≠ 4. Linh forgot to flip −(−1) to +1.", true),
-        o("Đúng, vì cả hai vế đều bằng 4", "Right, because both sides equal 4", "Vế trái là (2 × 2 + 3) − (2 − 1) = 7 − 1 = 6, không phải 4.", "The left side is (4 + 3) − (2 − 1) = 7 − 1 = 6, not 4."), // lỗi: tính sai vế trái
+        o("Đúng, vì cả hai vế đều bằng 4", "Right, because both sides equal 4", "Con thay x = 2 vào vế trái (2 × 2 + 3) − (2 − 1) và tính lại cẩn thận nhé.", "Substitute x = 2 into the left-hand side (2 × 2 + 3) − (2 − 1) and recalculate."), // lỗi: tính sai vế trái
         o("Không thử được bằng x = 2", "Cannot test using x = 2", "Thay một giá trị cụ thể như x = 2 là cách nhanh nhất để phát hiện lỗi rút gọn đa thức.", "Plugging in a number like x = 2 is a fast way to catch simplification errors.")], // lỗi: nghĩ đa thức không thay số được
       "Với x = 2, vế trái bằng 7 − 1 = 6, còn vế phải bằng 4. Kết quả đúng là x + 4.",
       "At x = 2, left side is 6 and right side is 4. Correct result is x + 4."),
     q("pop-check-de2", "find-error", "pop-check", "m7-polynomial-operations", "Khoa nhân đa thức (x + 2)(x − 3) và ghi kết quả x² − 6. Em thử với x = 1 để chỉ ra lỗi của Khoa.", "Khoa expands (x + 2)(x − 3) as x² − 6. Substitute x = 1 to spot Khoa's error.",
       [
         o("Với x = 1, đề bằng −6 còn Khoa ra −5, nên sai", "At x = 1, expression is −6 while Khoa's answer is −5, so wrong", "(1 + 2)(1 − 3) = 3 × (−2) = −6, còn 1² − 6 = −5. Khoa đã nhân thiếu hạng tử −x.", "(3)(−2) = −6, while 1² − 6 = −5. Khoa missed the middle term −x.", true),
-        o("Khi x = 1, cả hai đều bằng −6 nên Khoa đúng", "At x = 1, both equal −6 so Khoa is right", "1² − 6 = 1 − 6 = −5, khác −6 nên kết quả x² − 6 là sai.", "1² − 6 = −5, which differs from −6, so x² − 6 is wrong."), // lỗi: tính sai 1² − 6
-        o("Khi x = 1, cả hai đều bằng −5 nên Khoa đúng", "At x = 1, both equal −5 so Khoa is right", "(1 + 2)(1 − 3) = 3 × (−2) = −6, không phải −5.", "(1 + 2)(1 − 3) = 3 × (−2) = −6, not −5."), // lỗi: tính sai (1 + 2)(1 − 3)
+        o("Khi x = 1, cả hai đều bằng −6 nên Khoa đúng", "At x = 1, both equal −6 so Khoa is right", "Con tính lại 1² − 6 xem có đúng bằng −6 không nhé.", "Recalculate 1² − 6 to see whether it really equals −6."), // lỗi: tính sai 1² − 6
+        o("Khi x = 1, cả hai đều bằng −5 nên Khoa đúng", "At x = 1, both equal −5 so Khoa is right", "Con tính lại vế trái (1 + 2)(1 − 3) xem có ra −5 không nhé.", "Recalculate the left-hand side (1 + 2)(1 − 3) to see whether it gives −5."), // lỗi: tính sai (1 + 2)(1 − 3)
         o("Khi x = 0 cả hai đều là −6 nên Khoa đúng", "At x = 0 both give −6 so Khoa is right", "Khớp tại x = 0 chỉ kiểm được hệ số tự do −6, không phát hiện thiếu hạng tử −x.", "Matching at x = 0 checks only the constant −6 and misses the −x term.")], // lỗi: tưởng khớp tại x = 0 là đủ
       "Với x = 1, (x + 2)(x − 3) = −6 còn x² − 6 = −5. Kết quả đúng là x² − x − 6.",
       "At x = 1, (x + 2)(x − 3) = −6 while x² − 6 = −5. Correct expansion: x² − x − 6."),
     q("tm-tell-de1", "explain", "tm-tell", "m7-triangle-medians-bisectors", "Trong ΔABC không cân, G là giao điểm ba đường trung tuyến và I là giao điểm ba đường phân giác. Khẳng định nào đúng?", "In scalene ΔABC, G is the centroid (medians) and I is the incentre (angle bisectors). Which statement is true?",
       [
-        o("G cách đều ba cạnh của tam giác", "G is equidistant from the three sides", "Điểm cách đều ba cạnh là giao điểm ba đường phân giác I, không phải trọng tâm G.", "The point equidistant from all three sides is incenter I, not centroid G."), // lỗi: nhầm tính chất của I sang G
-        o("I chia mỗi đường phân giác theo tỉ lệ 2/3 từ đỉnh", "I splits each bisector in a 2/3 ratio from the vertex", "Tỉ lệ 2/3 từ đỉnh là tính chất của trọng tâm G trên đường trung tuyến, không phải của I.", "The 2/3 ratio from the vertex belongs to centroid G on medians, not I."), // lỗi: nhầm tính chất của G sang I
-        o("G cách đỉnh 2/3 trung tuyến, còn I cách đều ba cạnh", "G lies 2/3 down each median, while I is equidistant from the three sides", "Trọng tâm G thỏa AG = (2/3)AM; còn giao điểm ba đường phân giác I cách đều ba cạnh.", "Centroid G satisfies AG = (2/3)AM, and incenter I is equidistant from all sides.", true),
+        o("G cách đều ba cạnh của tam giác", "G is equidistant from the three sides", "Trọng tâm G không có tính chất cách đều ba cạnh của tam giác. Hãy nhớ lại vai trò của G.", "The centroid G is not equidistant from the three sides. Recall the property of G."), // lỗi: nhầm tính chất của I sang G
+        o("I chia mỗi đường phân giác theo tỉ lệ 2/3 từ đỉnh", "I splits each bisector in a 2/3 ratio from the vertex", "Giao điểm ba đường phân giác I không chia đường phân giác theo tỉ lệ 2/3 từ đỉnh.", "The intersection of the angle bisectors I does not divide them in a 2/3 ratio from the vertex."), // lỗi: nhầm tính chất của G sang I
+        o("G cách đỉnh 2/3 trung tuyến, còn I cách đều ba cạnh", "G lies 2/3 down each median, while I is equidistant from the three sides", "Trọng tâm G thỏa AG = (2/3)AM; còn giao điểm ba đường phân giác I cách đều ba cạnh.", "Centroid G satisfies AG = (2/3)AM, and incentre I is equidistant from all sides.", true),
         o("Trong mọi tam giác, hai điểm G và I luôn trùng nhau", "In every triangle, G and I always coincide", "Chỉ tam giác đều mới có G trùng I; trong tam giác thường, G và I là hai điểm khác nhau.", "G and I coincide only in equilateral triangles, not in scalene triangles.")], // lỗi: nhầm tính chất tam giác đều cho mọi tam giác
       "Trọng tâm G cách mỗi đỉnh 2/3 độ dài đường trung tuyến; giao điểm ba đường phân giác I cách đều ba cạnh.",
       "Centroid G is 2/3 along each median from its vertex; incentre I is equidistant from all three sides.", FIG["tm-tell-de1"]),
@@ -879,10 +879,10 @@
       "In a triangle obtuse at A, the altitude from B meets line AC outside segment AC.", FIG["alt-foot-de1"]),
     q("alt-foot-de2", "explain", "alt-foot", "m7-triangle-perpendicular-altitudes", "Trong tam giác tù ΔMNP có ∠M = 110°, gọi H là trực tâm (giao điểm ba đường thẳng chứa ba đường cao). Vị trí của điểm H ở đâu?", "In obtuse ΔMNP with ∠M = 110°, let H be the orthocentre (intersection of the three altitude lines). Where does H lie?",
       [
-        o("Nằm bên trong ΔMNP", "Inside ΔMNP", "Chỉ tam giác nhọn mới có trực tâm nằm bên trong; tam giác tù có trực tâm nằm ngoài.", "Only acute triangles have an interior orthocenter; obtuse ones have it outside."), // lỗi: nhầm tam giác tù với tam giác nhọn
+        o("Nằm bên trong ΔMNP", "Inside ΔMNP", "Chỉ tam giác nhọn mới có trực tâm nằm bên trong. Hãy vẽ thử đường cao của tam giác tù.", "Only acute triangles have the orthocentre inside. Try drawing the altitudes of an obtuse triangle."), // lỗi: nhầm tam giác tù với tam giác nhọn
         o("Nằm bên ngoài ΔMNP", "Outside ΔMNP", "Trong tam giác tù, hai đường cao nằm ngoài nên ba đường thẳng chứa ba đường cao giao nhau ở ngoài tam giác.", "In an obtuse triangle, two altitudes lie outside, so the three altitude lines meet outside.", true),
-        o("Trùng với đỉnh góc tù M", "Coincides with obtuse vertex M", "Chỉ ở tam giác vuông thì trực tâm mới trùng đỉnh góc vuông, không phải ở tam giác tù.", "The orthocenter sits at the vertex only in a right triangle, not an obtuse one."), // lỗi: nhầm tam giác tù với tam giác vuông
-        o("Nằm trên cạnh đối diện NP", "Lies on opposite side NP", "Chân đường cao từ M nằm trên NP, còn trực tâm H là giao cả ba đường cao nên nằm ngoài tam giác.", "The foot from M lies on NP, while orthocenter H lies outside ΔMNP.")], // lỗi: nhầm trực tâm với chân đường cao từ M
+        o("Trùng với đỉnh góc tù M", "Coincides with obtuse vertex M", "Chỉ ở tam giác vuông thì trực tâm mới trùng đỉnh góc vuông, không phải ở tam giác tù.", "The orthocentre sits at the vertex only in a right triangle, not an obtuse one."), // lỗi: nhầm tam giác tù với tam giác vuông
+        o("Nằm trên cạnh đối diện NP", "Lies on opposite side NP", "Chân đường cao từ M nằm trên NP, nhưng trực tâm H là giao điểm của cả ba đường cao.", "The foot of the altitude from M lies on NP, but the orthocentre H is where all three altitudes meet.")], // lỗi: nhầm trực tâm với chân đường cao từ M
       "Trong tam giác tù, trực tâm luôn nằm bên ngoài tam giác.",
       "In an obtuse triangle, the orthocentre always lies outside the triangle.", FIG["alt-foot-de2"])
       ] }

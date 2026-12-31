@@ -276,8 +276,8 @@
                   { text: { vi: '−26', en: '−26' } },
                   { text: { vi: '−24', en: '−24' } }
                 ] } },
-              { text: { vi: '−8', en: '−8' }, feedback: { vi: 'Con lấy −(3² − 1). Nhưng bình phương tính trước: (−3)² = 9 rồi mới trừ 1, được 8.', en: 'You took −(3² − 1). Square first: (−3)² = 9, then subtract 1 to get 8.' } },
-              { text: { vi: '2', en: '2' }, feedback: { vi: 'Con lấy 3 − 1 = 2, tức là quên bình phương: (−3)² − 1 = 8.', en: 'You did 3 − 1 = 2 and forgot to square: (−3)² − 1 = 8.' } }
+              { text: { vi: '−8', en: '−8' }, feedback: { vi: 'Con lấy −(3² − 1). Bình phương tính trước: (−3)² = 9, rồi con trừ 1 xem ra bao nhiêu.', en: 'You worked out −(3² − 1). Square first: (−3)² = 9, then subtract 1.' } },
+              { text: { vi: '2', en: '2' }, feedback: { vi: 'Con lấy 3 − 1 = 2, tức là quên bình phương; con tính lại (−3)² − 1 nhé.', en: 'You worked out 3 − 1 = 2, forgetting to square; recalculate (−3)² − 1.' } }
             ],
             variants: [
               { prompt: { vi: 'Xe chạy đều 45 km/h, S = 45t. S(6) bằng bao nhiêu?', en: 'A car goes a steady 45 km/h, S = 45t. What is S(6)?' }, explain: { vi: 'S(6) = 45 · 6 = 270 km.', en: 'S(6) = 45 · 6 = 270 km.' }, options: [
@@ -434,7 +434,7 @@
                   { text: { vi: 'x: 1, 1, 2 và y: 5, 6, 7', en: 'x: 1, 1, 2 and y: 5, 6, 7' } },
                   { text: { vi: 'x: 2, 2, 3 và y: 4, 0, 4', en: 'x: 2, 2, 3 and y: 4, 0, 4' } }
                 ] } },
-              { text: { vi: 'Chưa đủ dữ kiện kết luận', en: 'Not enough data to decide' }, feedback: { vi: 'Bảng A đã ghi đủ cả 5 cặp (x; y), không có x nào lặp lại nên đủ kết luận bảng A là hàm số.', en: 'Table A lists all five (x; y) pairs with no repeated x, which is enough to confirm it is a function.' } }
+              { text: { vi: 'Chưa đủ dữ kiện kết luận', en: 'Not enough data to decide' }, feedback: { vi: 'Bảng A đã ghi đủ cả 5 cặp (x; y), nên con kiểm tra dòng x xem có giá trị nào lặp lại không để kết luận.', en: 'Table A lists all 5 pairs (x; y), so check whether any x value repeats to reach your conclusion.' } }
             ],
             explain: { vi: 'Khi xét hàm số, nhìn **dòng x** trước: có giá trị x nào xuất hiện hai lần với hai y khác nhau không.', en: 'To test a function, look at the **x row** first: does any x appear twice with two different y values?' } },
 
@@ -535,8 +535,8 @@
             },
             options: [
               { text: { vi: 'Điểm (3; 135) thuộc đồ thị S = 45t', en: 'Point (3; 135) lies on S = 45t' }, correct: true, feedback: { vi: 'Nghiệm t = 3 nghĩa là với t = 3 thì S = 135, tức cặp (3; 135) là một điểm của đồ thị.', en: 'The solution t = 3 means S = 135 when t = 3, so the pair (3; 135) is a point of the graph.' } },
-              { text: { vi: 'Điểm (135; 3) thuộc đồ thị S = 45t', en: 'Point (135; 3) lies on S = 45t' }, feedback: { vi: 'Chỗ trước là biến số t, chỗ sau là giá trị S. Phải viết (3; 135); kiểm tra: 45 · 3 = 135, còn 45 · 135 ≠ 3.', en: 'The first place is the variable t, the second is the value S. It must be (3; 135); check 45 · 3 = 135, while 45 · 135 ≠ 3.' } },
-              { text: { vi: 'Điểm (3; 45) thuộc đồ thị S = 45t', en: 'Point (3; 45) lies on S = 45t' }, feedback: { vi: 'Ứng với t = 3 là S = 135 chứ không phải 45. Số 45 là vận tốc, hệ số của công thức.', en: 'When t = 3, S = 135, not 45. The 45 is the speed, the number multiplying t.' } }
+              { text: { vi: 'Điểm (135; 3) thuộc đồ thị S = 45t', en: 'Point (135; 3) lies on S = 45t' }, feedback: { vi: 'Chỗ trước là biến số t, chỗ sau là giá trị S; con đổi lại đúng thứ tự (t; S) rồi kiểm tra bằng S = 45t.', en: 'The first coordinate is t and the second is S; put them in the order (t; S) and check with S = 45t.' } },
+              { text: { vi: 'Điểm (3; 45) thuộc đồ thị S = 45t', en: 'Point (3; 45) lies on S = 45t' }, feedback: { vi: '45 là vận tốc (hệ số của công thức), chưa phải quãng đường S ứng với t = 3; con xem lại nghiệm đã cho.', en: '45 is the speed (the coefficient in the formula), not the distance S when t = 3; recheck the given solution.' } }
             ],
             explain: { vi: 'Giải phương trình f(x) = a chính là tìm điểm trên đồ thị có tung độ bằng a. Mỗi nghiệm cho một điểm.', en: 'Solving f(x) = a means finding the point of the graph whose y-coordinate is a. Each solution gives one point.' } },
 
@@ -635,7 +635,7 @@
             figure: { svg: figWalkRest, alt: { vi: 'Đồ thị đi bộ của Minh: đi từ 0 đến 1 200 m trong 15 phút đầu, nằm ngang từ phút 15 đến phút 25, rồi đi tiếp lên 2 000 m ở phút 35.', en: 'Minh\'s walking graph: rises to 1,200 m at 15 min, stays flat from 15 to 25 min, then rises to 2,000 m at 35 min.' } },
             options: [
               { text: { vi: '10 phút', en: '10 minutes' }, correct: true, feedback: { vi: 'Đúng! Đường đồ thị nằm ngang ở mức 1 200 m từ phút 15 đến phút 25, nên Minh nghỉ 25 − 15 = 10 phút.', en: 'Right! The graph stays flat at 1,200 m from minute 15 to minute 25, so Minh rested 25 − 15 = 10 minutes.' } },
-              { text: { vi: '25 phút', en: '25 minutes' }, feedback: { vi: 'Phút 25 là thời điểm Minh đi tiếp, không phải thời gian nghỉ. Cần lấy 25 − 15 = 10 phút.', en: 'Minute 25 is when Minh started walking again, not the rest duration. Subtract: 25 − 15 = 10 minutes.' } },
+              { text: { vi: '25 phút', en: '25 minutes' }, feedback: { vi: 'Phút 25 là thời điểm Minh đi tiếp, không phải thời gian nghỉ. Con trừ thời điểm bắt đầu nghỉ nhé.', en: '25 minutes is when Minh starts walking again, not the rest duration. Subtract the time he started resting.' } },
               { text: { vi: '15 phút', en: '15 minutes' }, feedback: { vi: '15 phút đầu là quãng thời gian Minh đi bộ từ 0 m đến 1 200 m, trước khi dừng nghỉ.', en: 'The first 15 minutes were spent walking from 0 m to 1,200 m before stopping.' } }
             ],
             explain: { vi: 'Khi dừng nghỉ, quãng đường không đổi nên đồ thị nằm ngang từ phút 15 đến phút 25: thời gian nghỉ là 25 − 15 = 10 phút.', en: 'During a rest, distance stays constant so the graph is flat from minute 15 to 25, lasting 25 − 15 = 10 minutes.' } }

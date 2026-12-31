@@ -250,9 +250,9 @@
             prompt: q('Góc P và góc Q, góc nào lớn hơn?', 'Angle P and angle Q: which is bigger?'),
             figure: { svg: picPQ, alt: q('Góc P cạnh dài, mở hẹp. Góc Q cạnh ngắn, mở rộng hơn.', 'Angle P has long sides and a narrow opening. Angle Q has short sides and a wider opening.') },
             options: [
-              { text: q('Góc P vì có hai cạnh dài hơn', 'Angle P has much longer sides'), feedback: q('Cạnh dài không làm góc lớn hơn. Con nhìn chỗ hai cạnh mở ra, góc P mở hẹp hơn góc Q.', 'Longer sides do not make a bigger angle. Look at the opening: P opens less than Q.') },
+              { text: q('Góc P vì có hai cạnh dài hơn', 'Angle P has much longer sides'), feedback: q('Cạnh dài không làm góc lớn hơn. Con so độ mở giữa hai cạnh của góc P và góc Q xem góc nào rộng hơn nhé.', 'Longer sides do not make an angle larger. Compare how wide the sides open in angle P and angle Q.') },
               { text: q('Góc Q vì độ mở rộng hơn hẳn', 'Angle Q opens noticeably wider'), correct: true, feedback: q('Đúng rồi, góc Q mở rộng hơn nên lớn hơn dù cạnh ngắn.', 'Yes! Q opens wider, so it is bigger, even with short sides.') },
-              { text: q('Hai góc có độ mở bằng nhau', 'Both angles open equally wide'), feedback: q('Hai góc không bằng nhau đâu. Con so độ mở sẽ thấy góc Q mở rộng hơn góc P.', 'They are not the same. Compare the openings: Q opens wider than P.') }
+              { text: q('Hai góc có độ mở bằng nhau', 'Both angles open equally wide'), feedback: q('Hai góc không bằng nhau đâu. Con so độ mở giữa hai cạnh của hai góc xem góc nào rộng hơn nhé.', 'The two angles are not equal. Compare how wide their sides open to see which angle is wider.') }
             ],
             explain: q('So hai góc thì so độ mở, đừng so độ dài cạnh.', 'To compare angles, compare the openings, not the side lengths.') } },
           { type: 'callout', kind: 'myth', text: q('**“Cạnh dài hơn thì góc to hơn.”** Không đúng. Số đo góc chỉ tuỳ vào độ mở của hai cạnh. Kéo dài cạnh ra, góc vẫn giữ nguyên số đo.', '**“Longer sides make a bigger angle.”** Not true. The size of an angle depends only on how wide the sides open. Make the sides longer and the angle stays the same.') },
@@ -405,8 +405,8 @@
             figure: { svg: picClose30, alt: q('Góc AOB mở 120 độ với mũi tên cong cho biết cạnh OB khép bớt 30 độ về phía cạnh OA.', 'Angle AOB open to 120 degrees with a curved arrow showing side OB closing by 30 degrees toward OA.') },
             options: [
               { text: q('Góc vuông', 'Right angle'), correct: true, feedback: q('Đúng! Khép bớt 30° từ 120° thì góc mới nhỏ đi đúng bằng một góc vuông.', 'Right! Closing 30° from 120° leaves a right angle.') },
-              { text: q('Góc tù', 'Obtuse angle'), feedback: q('120° là góc tù, nhưng khép bớt 30° thì góc thu nhỏ vừa khít góc vuông rồi.', '120° is obtuse, but closing by 30° brings it right down to a right angle.') },
-              { text: q('Góc nhọn', 'Acute angle'), feedback: q('Góc nhọn phải hẹp hơn góc vuông. Ở đây 120° bớt 30° vừa tròn một góc vuông.', 'An acute angle is narrower than a right angle. Taking 30° from 120° hits a right angle exactly.') }
+              { text: q('Góc tù', 'Obtuse angle'), feedback: q('120° là góc tù, nhưng khép bớt 30° thì còn bao nhiêu độ? Con tính 120 − 30 rồi gọi tên góc nhé.', '120° is obtuse, but what is left after closing it by 30°? Calculate 120 − 30 and name the angle.') },
+              { text: q('Góc nhọn', 'Acute angle'), feedback: q('Góc nhọn phải bé hơn 90°. Con tính 120° bớt 30° còn mấy độ rồi xem thuộc loại góc nào nhé.', 'An acute angle is less than 90°. Work out 120° − 30° and check which type of angle that is.') }
             ],
             explain: q('120° bớt 30° còn 90°, đó là góc vuông.', '120° take away 30° leaves 90°: a right angle.') }
         ]

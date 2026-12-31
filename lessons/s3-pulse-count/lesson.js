@@ -197,9 +197,9 @@
               { text: { vi: '80 lần/phút', en: '80 bpm' }, correct: true, feedback: { vi: 'Chuẩn! 20 × 4 = 80 lần/phút (nằm trong khoảng 70–110 của trẻ 8–9 tuổi).', en: 'Right! 20 × 4 = 80 bpm (within the 70–110 resting range for ages 8–9).' } },
               { text: { vi: '20 lần/phút', en: '20 bpm' }, feedback: { vi: '20 mới là số nhịp trong 15 giây; phải nhân 4 để ra 60 giây (1 phút).', en: '20 is only for 15 seconds; multiply by 4 for 1 minute.' } },
               { text: { vi: '35 lần/phút', en: '35 bpm' }, feedback: { vi: 'Không lấy 20 + 15 = 35; 1 phút gồm 4 lần 15 giây nên nhân 4.', en: 'Do not add 20 + 15 = 35; 1 minute is four 15-second blocks, so multiply by 4.' } },
-              { text: { vi: '24 lần/phút', en: '24 bpm' }, feedback: { vi: 'Ta nhân 4 (20 × 4 = 80), không cộng 4.', en: 'Multiply by 4 (20 × 4 = 80), do not add 4.' } }
+              { text: { vi: '24 lần/phút', en: '24 bpm' }, feedback: { vi: 'Con cộng 4 là nhầm rồi; cần nhân 4 cho đủ 1 phút.', en: 'Adding 4 is wrong; multiply by 4 to get 1 full minute.' } }
             ],
-            explain: { vi: '1 phút = 4 × 15 giây, nên lấy 20 × 4 = 80 lần/phút.', en: '1 minute = 4 × 15 s, so 20 × 4 = 80 bpm.' } } },
+            explain: { vi: '1 phút = 4 × 15 giây, nên lấy 20 × 4 = 80 lần/phút.', en: '1 minute = 4 × 15 seconds, so 20 × 4 = 80 beats per minute.' } } },
           { type: 'callout', kind: 'warning', text: {
             vi: '**An toàn:** Chỉ chạy nhẹ tại chỗ 1 phút. Thấy **mệt, chóng mặt hay khó thở** thì dừng nghỉ ngay và báo thầy cô hoặc bố mẹ.',
             en: '**Exercise safety:** Only jog lightly in place for 1 minute. If anyone feels **tired, dizzy, or short of breath**, stop right away and tell a teacher or parent.'
@@ -248,9 +248,9 @@
             prompt: { vi: 'Nhìn bảng số liệu trên (lần/phút, số giả sử). Sau khi chạy nhẹ, bạn nào có nhịp tim cao nhất?', en: 'Look at the assumed table (bpm). After jogging, who has the highest heart rate?' },
             options: [
               { text: { vi: 'Bình (140 lần/phút)', en: 'Binh (140 bpm)' }, correct: true, feedback: { vi: 'Chuẩn! Đọc cột "Sau chạy": 140 > 120 > 116 nên Bình cao nhất.', en: 'Right! In the After-jog column, 140 > 120 > 116, so Binh is highest.' } },
-              { text: { vi: 'An (120 lần/phút)', en: 'An (120 bpm)' }, feedback: { vi: '120 nhỏ hơn 140 của Bình ở cùng cột Sau chạy.', en: '120 is less than Binh\'s 140 in the After-jog column.' } },
+              { text: { vi: 'An (120 lần/phút)', en: 'An (120 bpm)' }, feedback: { vi: '120 chưa phải số lớn nhất ở cột Sau chạy. Con so lại nhé.', en: '120 is not the largest number in the After-run column. Compare again.' } },
               { text: { vi: 'Chi (116 lần/phút)', en: 'Chi (116 bpm)' }, feedback: { vi: '116 là số bé nhất trong cột Sau chạy.', en: '116 is the lowest in the After-jog column.' } },
-              { text: { vi: 'Bình (100 lần/phút)', en: 'Binh (100 bpm)' }, feedback: { vi: '100 là ở cột Nghỉ, đề hỏi cột Sau chạy (140).', en: '100 is in the Rest column; the question asks for After jog (140).' } }
+              { text: { vi: 'Bình (100 lần/phút)', en: 'Binh (100 bpm)' }, feedback: { vi: '100 là ở cột Nghỉ, đề hỏi cột Sau chạy. Con xem lại nhé.', en: '100 is in the Rest column, while the question asks for After-run. Check again.' } }
             ],
             explain: { vi: 'Đọc cột Sau chạy: 140 (Bình) lớn nhất trong ba số 120, 140, 116.', en: 'In the After-jog column, Binh\'s 140 bpm is the highest.' } },
 
@@ -269,7 +269,7 @@
             options: [
               { text: { vi: 'Quên nhân 4 (đúng là 88)', en: 'Forgot × 4 (true is 88)' }, correct: true, feedback: { vi: 'Chính xác! 1 phút dài gấp 4 lần 15 giây nên phải tính 22 × 4 = 88 lần/phút.', en: 'Exact! 1 minute is 4 times 15 s, so 22 × 4 = 88 bpm.' } },
               { text: { vi: 'Quên chia 4 (đúng là 5)', en: 'Forgot ÷ 4 (true is 5)' }, feedback: { vi: '1 phút dài hơn 15 giây nên số nhịp phải nhiều hơn (nhân 4, không chia).', en: '1 minute is longer than 15 s, so multiply by 4 instead of dividing.' } },
-              { text: { vi: 'Quên cộng 15 (đúng là 37)', en: 'Forgot + 15 (true is 37)' }, feedback: { vi: 'Mỗi khoảng 15 giây có khoảng 22 nhịp, 4 khoảng là 22 × 4 = 88.', en: 'Four 15-second blocks give 22 × 4 = 88, not 22 + 15.' } },
+              { text: { vi: 'Quên cộng 15 (đúng là 37)', en: 'Forgot + 15 (true is 37)' }, feedback: { vi: 'Cộng 15 là nhầm phép tính; 1 phút gồm 4 khoảng 15 giây, con xem lại nhé.', en: 'Adding 15 is the wrong operation; 1 minute has four 15-second parts, so check again.' } },
               { text: { vi: 'Không sai, 22 là đúng rồi', en: 'No mistake, 22 is right' }, feedback: { vi: 'Trẻ 8–9 tuổi nghỉ khoảng 70–110 lần/phút; 22 mới là 15 giây.', en: 'Resting rate for ages 8–9 is 70–110 bpm; 22 is only 15 seconds.' } }
             ],
             explain: { vi: 'Đếm trong 15 giây phải nhân 4 mới ra số nhịp trong 1 phút (22 × 4 = 88).', en: 'A 15-second count must be multiplied by 4 to get bpm (22 × 4 = 88).' } },
@@ -309,9 +309,9 @@
             prompt: { vi: 'Nhìn cột Nghỉ trong bảng tổ 2, bạn nào có nhịp tim lúc nghỉ thấp nhất?', en: 'In the Rest column of Group 2\'s table, who has the lowest resting heart rate?' },
             options: [
               { text: { vi: 'Minh (76 lần/phút)', en: 'Minh (76 bpm)' }, correct: true, feedback: { vi: 'Đúng! So 88, 76, 96 ở cột Nghỉ thì 76 bé nhất (vẫn trong khoảng 70–110).', en: 'Right! Among 88, 76, and 96, 76 is lowest (still within 70–110).' } },
-              { text: { vi: 'Lan (88 lần/phút)', en: 'Lan (88 bpm)' }, feedback: { vi: '88 lớn hơn 76 của Minh.', en: '88 is higher than Minh\'s 76.' } },
+              { text: { vi: 'Lan (88 lần/phút)', en: 'Lan (88 bpm)' }, feedback: { vi: '88 chưa phải số bé nhất ở cột Nghỉ.', en: '88 is not the smallest number in the Rest column.' } },
               { text: { vi: 'Vy (96 lần/phút)', en: 'Vy (96 bpm)' }, feedback: { vi: '96 là cao nhất trong cột Nghỉ, không phải thấp nhất.', en: '96 is the highest in the Rest column, not the lowest.' } },
-              { text: { vi: 'Minh (112 lần/phút)', en: 'Minh (112 bpm)' }, feedback: { vi: '112 là cột Sau chạy; cột Nghỉ của Minh là 76.', en: '112 is After jog; Minh\'s resting rate is 76.' } }
+              { text: { vi: 'Minh (112 lần/phút)', en: 'Minh (112 bpm)' }, feedback: { vi: '112 là cột Sau chạy; con đọc lại cột Nghỉ của Minh nhé.', en: '112 is in the After-run column; check Minh\'s Rest column again.' } }
             ],
             explain: { vi: 'Ở cột Nghỉ: 76 < 88 < 96, nên Minh có nhịp nghỉ thấp nhất.', en: 'In the Rest column, 76 < 88 < 96, so Minh is lowest.' } },
 

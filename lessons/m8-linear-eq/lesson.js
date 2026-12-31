@@ -626,7 +626,7 @@
             { text: q('−6 + 3x', '−6 + 3x'), correct: true,
               feedback: q('Đúng. (−3) · 2 = −6 và (−3) · (−x) = +3x.', 'Right. (−3) · 2 = −6 and (−3) · (−x) = +3x.') },
             { text: q('−6 − 3x', '−6 − 3x'),
-              feedback: q('Âm nhân âm ra dương: (−3) · (−x) = +3x.', 'Negative times negative is positive: (−3) · (−x) = +3x.') },
+              feedback: q('Âm nhân âm ra dấu gì? Con xem lại dấu của tích (−3) · (−x) nhé.', 'What sign do you get when multiplying two negatives? Recheck the sign of (−3) × (−x).') },
             { text: q('−6 − x', '−6 − x'),
               feedback: q('Con chỉ nhân −3 với 2. Phải nhân với cả −x.', 'You multiplied −3 by 2 only. It must multiply −x as well.') }
           ],
@@ -652,7 +652,7 @@
             options: [
               { text: q('x = 1', 'x = 1'), correct: true, feedback: q('Đúng! Chuyển +7 sang vế phải thành −7 ta có 5x = 12 − 7 = 5, suy ra x = 1.', 'Right! Moving +7 to the right as −7 gives 5x = 12 − 7 = 5, so x = 1.') },
               { text: q('x = 3,8', 'x = 3.8'), feedback: q('Con lấy 12 + 7 = 19 rồi chia 5, tức là quên đổi dấu +7 thành −7 khi chuyển vế.', 'You computed (12 + 7)/5 = 3.8, forgetting to flip +7 to −7 when moving it across.') },
-              { text: q('x = −1', 'x = −1'), feedback: q('Ta có 12 − 7 = 5 dương, không phải −5, nên x = 5 : 5 = 1.', 'Notice 12 − 7 = +5, not −5, so x = 5 / 5 = 1.') }
+              { text: q('x = −1', 'x = −1'), feedback: q('Con kiểm tra lại dấu của 12 − 7 trước khi chia cho 5 nhé.', 'Recheck the sign of 12 − 7 before dividing by 5.') }
             ],
             explain: q('Từ 5x + 7 = 12, chuyển +7 sang vế phải đổi thành −7: 5x = 5 ⇒ x = 1.', 'From 5x + 7 = 12, subtract 7 from both sides: 5x = 5, so x = 1.') }
         ]

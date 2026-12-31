@@ -274,9 +274,9 @@
               kind: 'explain',
               prompt: b('Vì sao ăn nhiều đồ ngọt, đồ chiên rán và ít vận động dễ gây thừa cân, béo phì?', 'Why do sugary snacks, fried food and low activity cause overweight and obesity?'),
               options: [
-                opt('Đồ ngọt làm cơ thể giữ nhiều nước nên nặng', 'Sweets make the body hold extra water weight', 'Thừa cân, béo phì là do tích tụ mỡ thừa từ năng lượng dư, không phải chỉ do giữ nước.', 'Overweight comes from stored body fat from surplus energy, not just water.'),
+                opt('Đồ ngọt làm cơ thể giữ nhiều nước nên nặng', 'Sweets make the body hold extra water weight', 'Thừa cân không phải do giữ nước. Con nghĩ xem phần năng lượng ăn dư sẽ đi đâu.', 'Being overweight is not caused by holding water. Think about what happens to extra energy from food.'),
                 opt('Nạp dư năng lượng khiến cơ thể tích mỡ thừa', 'Extra unused energy is stored as body fat', 'Đúng. Nạp nhiều năng lượng từ đường, chất béo nhưng ít vận động nên cơ thể tích mỡ thừa.', 'Right. Taking in extra energy with little activity stores excess fat.', true),
-                opt('Đồ chiên khó tiêu nên đọng mãi trong dạ dày', 'Fried food stays undigested in the stomach', 'Đồ chiên vẫn được tiêu hoá; phần năng lượng dư không dùng hết mới tích thành mỡ.', 'Fried food is still digested; unused extra energy is what gets stored as fat.')
+                opt('Đồ chiên khó tiêu nên đọng mãi trong dạ dày', 'Fried food stays undigested in the stomach', 'Đồ chiên vẫn được tiêu hoá bình thường. Con nghĩ xem cơ thể làm gì với năng lượng dư.', 'Fried food is still digested normally. Think about what the body does with unused extra energy.')
               ],
               explain: b('Thừa cân, béo phì xảy ra khi nạp quá nhiều đồ ngọt, chất béo trong khi vận động quá ít.', 'Overweight and obesity result from excess sugary, fatty foods combined with low physical activity.')
             }

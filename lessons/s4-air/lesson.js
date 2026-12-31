@@ -329,8 +329,8 @@
             figure: { svg: picSoil, alt: q('Cục đất khô nằm ở đáy cốc nước, có bọt khí nổi lên.', 'A lump of dry soil at the bottom of a glass of water, with bubbles rising.') },
             options: [
               { text: q('Không khí trong khe đất', 'Air from the gaps in the soil'), correct: true, feedback: q('Đúng rồi. Đất khô có nhiều khe nhỏ chứa không khí. Nước tràn vào chiếm chỗ, đẩy không khí ra thành bọt.', 'Yes. Dry soil has tiny gaps full of air. Water takes their place and pushes the air out as bubbles.') },
-              { text: q('Nước gặp đất thì sôi lên', 'The water boils when it meets soil'), feedback: q('Nước vẫn mát chứ không hề sôi. Bọt là không khí từ các khe trong đất thoát ra.', 'The water is cool; it is not boiling. The bubbles are air leaving the gaps in the soil.') },
-              { text: q('Cục đất tan ra biến thành khí', 'The soil melts and turns into gas'), feedback: q('Đất không biến thành khí đâu, cục đất vẫn nằm ở đáy cốc. Bọt là không khí vốn ở sẵn trong đất.', 'The soil does not turn into gas; it is still at the bottom. The bubbles are air that was already in it.') }
+              { text: q('Nước gặp đất thì sôi lên', 'The water boils when it meets soil'), feedback: q('Nước vẫn mát chứ không hề sôi. Con nghĩ xem có thứ gì vốn ở sẵn trong cục đất khô.', 'The water is still cool, not boiling at all. Think about what was already inside the dry lump of soil.') },
+              { text: q('Cục đất tan ra biến thành khí', 'The soil melts and turns into gas'), feedback: q('Đất không biến thành khí đâu, cục đất vẫn nằm ở đáy cốc. Con nghĩ xem nước đã đẩy thứ gì ra.', 'Soil does not turn into gas; the lump stays at the bottom. Think about what the water pushed out.') }
             ],
             explain: q('Chỗ rỗng trong đồ vật có không khí. Nước vào chiếm chỗ thì không khí thoát ra.', 'The empty spaces in things hold air. When water takes their place, the air comes out.') } },
           { type: 'callout', kind: 'myth', text: q('**“Cốc rỗng là không có gì.”** Chưa đúng. Không nhìn thấy không có nghĩa là không có. Cốc “rỗng” chứa đầy không khí.', '**“An empty cup has nothing in it.”** Not quite. Not seeing something does not mean it is not there. The “empty” cup is full of air.') },
@@ -475,7 +475,7 @@
             figure: { svg: picBag, alt: q('Túi ni-lông đã buộc chặt, phồng căng.', 'A plastic bag tied tight and puffed up.') },
             options: [
               { text: q('Không khí', 'Air'), correct: true, feedback: q('Đúng đấy. Không khí chui vào túi, buộc chặt lại thì không ra được nên túi căng phồng.', 'Yes. Air went into the bag, and once it is tied the air cannot get out, so the bag puffs up.') },
-              { text: q('Không có gì cả', 'Nothing at all'), feedback: q('Nếu không có gì thì túi đã xẹp. Con không thấy không khí, nhưng không khí làm túi phồng lên.', 'If there were nothing, the bag would be flat. You cannot see the air, but it puffs the bag up.') },
+              { text: q('Không có gì cả', 'Nothing at all'), feedback: q('Nếu không có gì thì túi đã xẹp rồi. Có thứ gì vô hình xung quanh ta làm túi căng phồng nhỉ?', 'If there were nothing inside, the bag would be flat. What invisible thing around us puffs it up?') },
               { text: q('Chỉ có khí oxygen', 'Only oxygen'), feedback: q('Oxygen chỉ là một phần nhỏ. Túi hứng cả khí nitrogen và những khí khác quanh con.', 'Oxygen is only a small part. The bag also catches nitrogen and the other gases around you.') }
             ],
             explain: q('Tuy con không nhìn thấy không khí, nhưng không khí vẫn chiếm chỗ, làm túi và bóng phồng lên.', 'You cannot see air, but it takes up space and puffs up bags and balloons.') }
@@ -493,7 +493,7 @@
             prompt: q('Vì sao bơm được rất nhiều không khí vào một cái lốp xe đạp?', 'Why can you pump so much air into one bicycle tyre?'),
             options: [
               { text: q('Khí nén lại được nên vào thêm được', 'Air can be squeezed, so more fits in'), correct: true, feedback: q('Rất đúng. Không khí nén lại được nên lốp chứa được nhiều và căng lên.', 'Yes. Air can be squeezed, so the tyre holds a lot and gets firm.') },
-              { text: q('Càng bơm, vỏ lốp càng phình to mãi', 'The tyre just keeps on getting bigger'), feedback: q('Lốp chỉ phồng tới cỡ của nó thôi. Bơm thêm thì không khí bị nén chặt hơn.', 'The tyre only fills to its size. Pumping more squeezes the air tighter.') },
+              { text: q('Càng bơm, vỏ lốp càng phình to mãi', 'The tyre just keeps on getting bigger'), feedback: q('Lốp chỉ phồng tới cỡ của nó thôi. Con nghĩ xem tính chất nào của khí giúp bơm thêm được.', 'The tyre only expands to its set size. Think about which property of air lets more fit inside.') },
               { text: q('Khí bơm lúc trước đã biến mất rồi', 'The air from before has vanished'), feedback: q('Không khí không tự biến mất. Lốp chỉ xẹp khi bị thủng hoặc hở van.', 'Air does not vanish. A tyre only goes flat if it has a hole or a leaky valve.') }
             ],
             explain: q('Lốp xe, bóng đá, phao bơi đều chứa không khí bị nén lại.', 'Bike tyres, footballs and swim rings all hold squeezed air.') },
@@ -512,7 +512,7 @@
             options: [
               { text: q('Của bánh, bay theo không khí', 'The cake, carried by the air'), correct: true, feedback: q('Chuẩn luôn. Mùi thơm là của bánh, bay theo không khí tới mũi con.', 'Yes. The smell comes from the cake and the air carries it to your nose.') },
               { text: q('Của chính không khí trong nhà', 'The air in the house itself'), feedback: q('Không khí sạch không có mùi. Lúc chưa nướng bánh, con đâu có ngửi thấy mùi này.', 'Clean air has no smell. Before the baking, you could not smell it.') },
-              { text: q('Của khí oxygen trong nhà', 'The oxygen in the house'), feedback: q('Khí oxygen không có mùi. Mùi thơm là do bánh tỏa ra.', 'Oxygen has no smell. The smell comes from the cake.') }
+              { text: q('Của khí oxygen trong nhà', 'The oxygen in the house'), feedback: q('Khí oxygen không có mùi. Con nhớ lại xem mùi thơm xuất hiện khi nào.', 'Oxygen has no smell. Remember what was happening in the kitchen when the smell appeared.') }
             ],
             explain: q('Không khí sạch không mùi. Ngửi thấy mùi là do có chất khác bay vào không khí.', 'Clean air has no smell. When you smell something, something else is in the air.') }
         ],

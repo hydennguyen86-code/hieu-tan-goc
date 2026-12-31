@@ -97,7 +97,7 @@
           [{"vi":"5 tế bào","en":"5 cells","loi":{"vi":"Hàng 5 tế bào mới dài 1 000 µm. Con đổi số ấy ra milimét rồi so với 1 cm.","en":"A row of 5 cells is only 1 000 µm long. Change that to millimetres and compare with 1 cm."}},
             {"vi":"200 tế bào","en":"200 cells","loi":{"vi":"200 là chiều dài một tế bào, tính bằng µm. Con đổi 1 cm ra µm trước.","en":"200 is the length of one cell in µm. Change 1 cm into µm first."}},
             {"vi":"500 tế bào","en":"500 cells","loi":{"vi":"Con thử lại: 500 tế bào, mỗi tế bào 200 µm thì dài mấy xentimét?","en":"Check: how many centimetres long are 500 cells of 200 µm each?"}}],
-          {"vi":"1 cm = 10 mm = 10 000 µm. Số tế bào là 10 000 : 200 = 50.","en":"1 cm = 10 mm = 10 000 µm. The number of cells is 10 000 : 200 = 50."}),
+          {"vi":"1 cm = 10 mm = 10 000 µm. Số tế bào là 10 000 : 200 = 50.","en":"1 cm = 10 mm = 10 000 µm. The number of cells is 10 000 ÷ 200 = 50."}),
         q("b6-cl-size-tt2", "b6-cells", 3,
           {"vi":"Thấy lòng đỏ trứng gà to khoảng 30 mm, Mai kết luận mọi tế bào động vật đều thấy được bằng mắt thường, chỉ tế bào thực vật mới cần kính hiển vi. Mai hiểu sai ở đâu?","en":"Seeing a 30 mm chicken egg yolk, Mai concludes all animal cells are visible to the naked eye and only plant cells need a microscope. Where is Mai's mistake?"},
           {"vi":"Phần lớn tế bào động vật rất nhỏ, chỉ vài loại như trứng lớn","en":"Most animal cells are microscopic; only a few like eggs are large"},

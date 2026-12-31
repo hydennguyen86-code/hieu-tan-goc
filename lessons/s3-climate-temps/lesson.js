@@ -327,7 +327,7 @@
               { text: { vi: 'Mũi Bắc (8 °C)', en: 'North Cape (8 °C)' }, correct: true, feedback: { vi: 'Chuẩn! Mũi Bắc ở đới lạnh nên ngày mùa hè cũng chỉ mát lạnh 8 °C.', en: 'Right! North Cape is in the polar zone (only 8 °C even in summer).' } },
               { text: { vi: 'Cần Thơ (34 °C)', en: 'Can Tho (34 °C)' }, feedback: { vi: 'Cần Thơ ở Việt Nam, thuộc đới nóng (34 °C).', en: 'Can Tho is in the tropical zone (34 °C).' } },
               { text: { vi: 'Pa-ri (22 °C)', en: 'Paris (22 °C)' }, feedback: { vi: 'Pa-ri thuộc đới ôn hoà (22 °C).', en: 'Paris is in the temperate zone (22 °C).' } },
-              { text: { vi: 'Cả Pa-ri và Mũi Bắc', en: 'Both Paris and North Cape' }, feedback: { vi: 'Pa-ri là đới ôn hoà; chỉ Mũi Bắc ở đới lạnh.', en: 'Paris is temperate; only North Cape is polar.' } }
+              { text: { vi: 'Cả Pa-ri và Mũi Bắc', en: 'Both Paris and North Cape' }, feedback: { vi: 'Pa-ri thuộc đới ôn hoà, không ở đới lạnh. Con chọn lại nhé.', en: 'Paris is in the temperate zone, not the polar zone. Try again.' } }
             ],
             explain: { vi: 'Mũi Bắc (8 °C) thuộc đới lạnh; Pa-ri thuộc đới ôn hoà; Cần Thơ thuộc đới nóng.', en: 'North Cape (8 °C) is in the polar zone.' } }
         ],

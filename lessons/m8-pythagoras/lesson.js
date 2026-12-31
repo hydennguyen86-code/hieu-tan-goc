@@ -595,8 +595,8 @@
               {
                 "text": { "vi": "Có, góc vuông nằm đối diện thanh 50 cm", "en": "Yes, the right angle is opposite the 50 cm strip" },
                 "feedback": {
-                  "vi": "Góc vuông luôn đối diện cạnh dài nhất (cạnh huyền), tức là thanh 130 cm, không phải thanh 50 cm.",
-                  "en": "The right angle is always opposite the longest side (hypotenuse), which is 130 cm, not 50 cm."
+                  "vi": "Góc vuông luôn đối diện cạnh dài nhất (cạnh huyền); con xem thanh nào dài nhất trong ba thanh.",
+                  "en": "The right angle is always opposite the longest side (the hypotenuse); check which of the three strips is longest."
                 }
               }
             ]

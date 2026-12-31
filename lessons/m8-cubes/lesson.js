@@ -382,9 +382,9 @@
             prompt: { vi: 'Khai triển (x − 2)³ được biểu thức nào?', en: 'What do you get when you expand (x − 2)³?' },
             options: [
               { text: { vi: 'x³ − 6x² + 12x − 8', en: 'x³ − 6x² + 12x − 8' }, correct: true, feedback: { vi: 'Chính xác. Với a = x, b = 2 ta có 3a²b = 6x², 3ab² = 12x, b³ = 8, dấu đổi lần lượt.', en: 'Right. With a = x, b = 2: 3a²b = 6x², 3ab² = 12x, b³ = 8, and the signs take turns.' } },
-              { text: { vi: 'x³ − 8', en: 'x³ − 8' }, feedback: { vi: 'Con mắc lỗi (a − b)³ = a³ − b³ rồi. Còn thiếu hai hạng tử giữa −6x² và +12x.', en: 'This is the mistake (a − b)³ = a³ − b³. You forgot the middle terms −6x² and +12x.' } },
-              { text: { vi: 'x³ − 6x² − 12x − 8', en: 'x³ − 6x² − 12x − 8' }, feedback: { vi: 'Không phải dấu nào cũng là trừ. Vì (−2)² = +4 nên hạng tử 3ab² = 12x mang dấu cộng.', en: 'Not every sign is minus. (−2)² = +4, so the term 3ab² = 12x has a plus sign.' } },
-              { text: { vi: 'x³ − 3x² + 3x − 8', en: 'x³ − 3x² + 3x − 8' }, feedback: { vi: 'Con dùng nhầm hệ số của (x − 1)³ rồi. Ở đây b = 2 nên 3a²b = 3 · x² · 2 = 6x² và 3ab² = 3 · x · 4 = 12x.', en: 'You copied the coefficients of (x − 1)³. Here b = 2, so 3a²b = 3 · x² · 2 = 6x² and 3ab² = 3 · x · 4 = 12x.' } }
+              { text: { vi: 'x³ − 8', en: 'x³ − 8' }, feedback: { vi: 'Con mắc lỗi (a − b)³ = a³ − b³ rồi. Con tính thêm hai hạng tử giữa −3a²b và +3ab² nhé.', en: 'You used (a − b)³ = a³ − b³ by mistake. Work out the two middle terms −3a²b and +3ab² as well.' } },
+              { text: { vi: 'x³ − 6x² − 12x − 8', en: 'x³ − 6x² − 12x − 8' }, feedback: { vi: 'Không phải dấu nào cũng là trừ. Con xem lại dấu của (−2)² khi tính hạng tử 3ab² nhé.', en: 'Not every term is negative. Check the sign of (−2)² when working out the 3ab² term.' } },
+              { text: { vi: 'x³ − 3x² + 3x − 8', en: 'x³ − 3x² + 3x − 8' }, feedback: { vi: 'Con dùng nhầm hệ số của (x − 1)³ rồi. Ở đây b = 2, con tính lại hai hạng tử 3a²b và 3ab² nhé.', en: 'You used the coefficients for (x − 1)³ by mistake. Here b = 2, so recalculate the 3a²b and 3ab² terms.' } }
             ],
             explain: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³, dấu đổi lần lượt cộng, trừ, cộng, trừ.', en: '(a − b)³ = a³ − 3a²b + 3ab² − b³: the signs go plus, minus, plus, minus.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**Ngộ nhận:** trong (a − b)³ mọi dấu đều là trừ. Thử a = 3, b = 1 thì 27 − 27 − 9 − 1 = −10, trong khi (3 − 1)³ = 8. Hạng tử 3ab² luôn mang dấu cộng.', en: '**Myth:** in (a − b)³ every sign is minus. Try a = 3, b = 1: 27 − 27 − 9 − 1 = −10, but (3 − 1)³ = 8. The term 3ab² always has a plus sign.' } },
@@ -414,7 +414,7 @@
             options: [
               { text: { vi: '(x + 2)(x² − 2x + 4)', en: '(x + 2)(x² − 2x + 4)' }, correct: true, feedback: { vi: 'Chuẩn rồi. Vì 8 = 2³ nên a = x, b = 2 và a² − ab + b² = x² − 2x + 4.', en: 'Right. 8 = 2³, so a = x, b = 2 and a² − ab + b² = x² − 2x + 4.' } },
               { text: { vi: '(x + 2)(x² + 2x + 4)', en: '(x + 2)(x² + 2x + 4)' }, feedback: { vi: 'Ngoặc thứ hai sai dấu. Với tổng hai lập phương thì hạng tử ab mang dấu trừ.', en: 'The second bracket has the wrong sign. For a sum of two cubes the term ab has a minus sign.' } },
-              { text: { vi: '(x + 2)(x² − 4x + 4)', en: '(x + 2)(x² − 4x + 4)' }, feedback: { vi: 'x² − 4x + 4 là (x − 2)². Trong ngoặc phải là a² − ab + b², tức là chỉ trừ một lần ab = 2x.', en: 'x² − 4x + 4 is (x − 2)². The bracket must be a² − ab + b²: subtract ab = 2x only once.' } },
+              { text: { vi: '(x + 2)(x² − 4x + 4)', en: '(x + 2)(x² − 4x + 4)' }, feedback: { vi: 'x² − 4x + 4 là (x − 2)². Trong ngoặc phải là a² − ab + b², tức chỉ trừ một lần ab chứ không phải 2ab.', en: 'x² − 4x + 4 is (x − 2)². The second bracket should be a² − ab + b², subtracting ab once rather than 2ab.' } },
               { text: { vi: '(x + 2)³', en: '(x + 2)³' }, feedback: { vi: '(x + 2)³ còn có hai hạng tử giữa nữa. Tổng hai lập phương không phải lập phương của một tổng.', en: '(x + 2)³ also has two middle terms. A sum of two cubes is not the cube of a sum.' } }
             ],
             explain: { vi: 'a³ + b³ = (a + b)(a² − ab + b²). Với x³ + 8 thì a = x, b = 2.', en: 'a³ + b³ = (a + b)(a² − ab + b²). For x³ + 8, a = x and b = 2.' } } },
@@ -473,8 +473,8 @@
             options: [
               { text: { vi: '8x³ − 12x² + 6x − 1', en: '8x³ − 12x² + 6x − 1' }, correct: true, feedback: { vi: 'Rất đúng. Với a = 2x, b = 1 ta có a³ = 8x³, 3a²b = 12x², 3ab² = 6x, b³ = 1 và dấu đổi lần lượt.', en: 'Right. a = 2x, b = 1: a³ = 8x³, 3a²b = 12x², 3ab² = 6x, b³ = 1, signs taking turns.' } },
               { text: { vi: '2x³ − 6x² + 6x − 1', en: '2x³ − 6x² + 6x − 1' }, feedback: { vi: 'Lập phương của 2x là 2x · 2x · 2x = 8x³. Con nhớ lập phương cả hệ số 2 nhé.', en: 'The cube of 2x is 2x · 2x · 2x = 8x³. The coefficient 2 must be cubed too.' } },
-              { text: { vi: '8x³ − 12x² − 6x − 1', en: '8x³ − 12x² − 6x − 1' }, feedback: { vi: 'Vì (−1)² = +1 nên hạng tử 3ab² = 6x mang dấu cộng.', en: '(−1)² = +1, so the term 3ab² = 6x has a plus sign.' } },
-              { text: { vi: '8x³ − 1', en: '8x³ − 1' }, feedback: { vi: 'Con quên hai hạng tử giữa −12x² và +6x rồi.', en: 'You forgot the middle terms −12x² and +6x.' } }
+              { text: { vi: '8x³ − 12x² − 6x − 1', en: '8x³ − 12x² − 6x − 1' }, feedback: { vi: 'Con kiểm tra lại dấu của (−1)² khi tính hạng tử 3ab² nhé.', en: 'Check the sign of (−1)² when working out the 3ab² term.' } },
+              { text: { vi: '8x³ − 1', en: '8x³ − 1' }, feedback: { vi: 'Con quên hai hạng tử giữa −3a²b và +3ab² rồi. Tính thêm với a = 2x, b = 1 nhé.', en: 'You missed the two middle terms −3a²b and +3ab². Work them out with a = 2x and b = 1.' } }
             ],
             explain: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³. Khi a có hệ số thì lập phương cả hệ số: (2x)³ = 8x³.', en: '(a − b)³ = a³ − 3a²b + 3ab² − b³. When a has a coefficient, cube it too: (2x)³ = 8x³.' } },
 

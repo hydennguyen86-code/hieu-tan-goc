@@ -235,9 +235,9 @@
               prompt: q('Chị Thảo có 28 răng vĩnh viễn chia đều 4 góc. Một góc (1/4) có mấy răng?', 'Thao has 28 grown-up teeth in 4 equal corners. How many sit in 1/4?'),
               options: [
                 { text: q('7 chiếc răng', '7 teeth'), correct: true, feedback: q('Chuẩn! 1/4 của 28 chiếc là 28 : 4 = 7 chiếc răng ở mỗi góc hàm.', 'Spot on! 1/4 of 28 teeth is 28 ÷ 4 = 7 teeth in each corner.') },
-                { text: q('4 chiếc răng', '4 teeth'), feedback: q('4 là số góc hàm, không phải số răng trong một góc; lấy 28 : 4 = 7.', '4 is the number of corners, not teeth per corner; divide 28 ÷ 4 = 7.') },
-                { text: q('14 chiếc răng', '14 teeth'), feedback: q('14 là một nửa (1/2) cung hàm gồm 2 góc; còn 1/4 là 1 góc (7 răng).', '14 is one half (1/2, two corners); one quarter (1/4) is 1 corner (7 teeth).') },
-                { text: q('8 chiếc răng', '8 teeth'), feedback: q('4 × 8 = 32 (khi đã mọc đủ cả 4 răng khôn); với 28 răng thì 28 : 4 = 7.', '4 × 8 = 32 (with all 4 wisdom teeth); for 28 teeth, 28 ÷ 4 = 7.') }
+                { text: q('4 chiếc răng', '4 teeth'), feedback: q('4 là số góc hàm, không phải số răng một góc. Con tính 28 : 4 nhé.', '4 is the number of quarters, not the teeth in one quarter. Work out 28 ÷ 4.') },
+                { text: q('14 chiếc răng', '14 teeth'), feedback: q('14 là nửa hàm gồm 2 góc. Con tìm số răng ở 1 góc (1/4) nhé.', '14 is half the jaw (2 quarters). Find the number of teeth in 1 quarter.') },
+                { text: q('8 chiếc răng', '8 teeth'), feedback: q('4 × 8 = 32 răng, nhiều hơn đề cho. Con tính lại 28 : 4 nhé.', '4 × 8 = 32 teeth, more than she has. Work out 28 ÷ 4 again.') }
               ],
               explain: q('Chia đều 28 chiếc răng vào 4 góc bằng nhau thì mỗi góc (1/4 cung hàm) có 28 : 4 = 7 chiếc.', 'Splitting 28 teeth evenly into 4 corners gives 28 ÷ 4 = 7 teeth per quarter.')
             }
@@ -289,7 +289,7 @@
             ),
             options: [
               { text: q('Mỗi góc thêm 3 răng, cả hàm thêm 12.', 'Each corner gains 3 teeth, 12 in all.'), correct: true, feedback: q('Đúng rồi! Mỗi góc tăng từ 5 lên 8 răng (thêm 3 chiếc), cả 4 góc thêm 4 × 3 = 12 chiếc.', 'Right! Each corner grows from 5 to 8 teeth (3 extra), adding 4 × 3 = 12 teeth total.') },
-              { text: q('Mỗi góc vẫn 5 răng, nhưng răng to hơn.', 'Each corner keeps 5 teeth, only bigger.'), feedback: q('Ngoài việc thay 20 răng sữa, hàm còn mọc thêm 12 răng hàm ở phía sau (3 chiếc mỗi góc).', 'Besides replacing 20 baby teeth, the jaw grows 12 extra back molars (3 per corner).') },
+              { text: q('Mỗi góc vẫn 5 răng, nhưng răng to hơn.', 'Each corner keeps 5 teeth, only bigger.'), feedback: q('Ngoài thay 20 răng sữa, hàm còn mọc thêm răng mới phía sau. Con trừ 32 cho 20 nhé.', 'Besides replacing 20 milk teeth, extra back teeth grow. Subtract 20 from 32.') },
               { text: q('Chỉ hàm dưới thêm 6 răng, hàm trên không.', 'Only the lower jaw gains 6; the upper none.'), feedback: q('Cả hàm trên và hàm dưới đều mọc thêm như nhau: mỗi hàm thêm 6 chiếc (3 trái, 3 phải).', 'Both upper and lower jaws grow extra teeth equally: 6 more in each jaw.') },
               { text: q('Mỗi góc bớt 2 răng cho răng mới đủ chỗ.', 'Each corner loses 2 teeth to make room.'), feedback: q('Khi bé lớn lên xương hàm cũng lớn theo nên chứa được nhiều răng hơn (từ 5 lên 8 mỗi góc).', 'As children grow, the jaw grows larger too, fitting more teeth (from 5 up to 8 per corner).') }
             ],
@@ -329,9 +329,9 @@
             prompt: q('Nhìn 4 góc hàm của bé Hoa. Ô nét đứt là răng vừa rụng, chưa mọc răng mới. Bé Hoa còn mấy chiếc răng?', 'Look at Hoa’s 4 mouth corners. A dashed outline is a tooth that just fell out, with no new one yet. How many teeth does Hoa have now?'),
             options: [
               { text: q('18 chiếc răng', '18 teeth'), correct: true, feedback: q('Đúng rồi! 3 × 5 = 15 chiếc ở 3 góc đủ, cộng thêm 3 chiếc ở góc dưới trái được 18 chiếc (hoặc 20 − 2 = 18).', 'Correct! 3 × 5 = 15 teeth in three corners plus 3 in the lower left makes 18 teeth (or 20 − 2 = 18).') },
-              { text: q('15 chiếc răng', '15 teeth'), feedback: q('Con đừng quên cộng thêm 3 chiếc răng vẫn đang còn ở góc dưới trái nhé: 15 + 3 = 18.', 'Do not forget to add the 3 teeth still sitting in the lower-left corner: 15 + 3 = 18.') },
-              { text: q('20 chiếc răng', '20 teeth'), feedback: q('Khi đang thay răng, hai chiếc răng sữa vừa rụng chưa mọc răng mới nên số răng giảm đi 2 chiếc còn 18.', 'While losing baby teeth, 2 teeth fell out before new ones arrived, leaving 20 − 2 = 18.') },
-              { text: q('16 chiếc răng', '16 teeth'), feedback: q('Trên sơ đồ góc dưới phải vẫn còn đủ 5 răng, chỉ góc dưới trái rụng 2 răng nên còn 20 − 2 = 18.', 'The chart shows the lower-right corner still has all 5 teeth; only 2 fell out on the left, leaving 18.') }
+              { text: q('15 chiếc răng', '15 teeth'), feedback: q('Con quên cộng 3 răng còn lại ở góc dưới trái. Con tính 15 + 3 nhé.', 'You forgot to add the 3 teeth left in the bottom-left quarter. Work out 15 + 3.') },
+              { text: q('20 chiếc răng', '20 teeth'), feedback: q('Hai răng sữa vừa rụng chưa mọc lại nên không đủ 20. Con tính 20 − 2 nhé.', 'Two milk teeth fell out and have not regrown, so it is not 20. Work out 20 − 2.') },
+              { text: q('16 chiếc răng', '16 teeth'), feedback: q('Chỉ góc dưới trái rụng 2 răng, các góc kia đủ 5 răng. Con tính 20 − 2 nhé.', 'Only the bottom-left quarter lost 2 teeth; the others have 5. Work out 20 − 2.') }
             ],
             explain: q('Tính theo 4 góc: 3 × 5 + 3 = 18 chiếc răng (hoặc lấy 20 − 2 = 18 chiếc).', 'Counting by corners: 3 × 5 + 3 = 18 teeth (or 20 − 2 = 18 teeth).')
           },

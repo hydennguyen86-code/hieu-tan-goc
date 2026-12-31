@@ -284,8 +284,8 @@
             prompt: q('Cá bơi được nhờ những bộ phận nào?', 'Which parts help a fish swim?'),
             options: [
               { text: q('Vây và đuôi', 'Fins and tail'), correct: true, feedback: q('Đúng. Đuôi quẫy đẩy cá đi, vây giúp cá giữ thăng bằng và rẽ hướng.', 'Yes. The tail swishes to push the fish along; the fins help it balance and turn.') },
-              { text: q('Vảy trên mình', 'The scales on its body'), feedback: q('Vảy che chở mình cá, không đẩy cá đi. Cá bơi nhờ vây và đuôi.', 'Scales protect the fish’s body; they do not push it along. It swims with its fins and tail.') },
-              { text: q('Mang ở hai bên đầu', 'The gills by its head'), feedback: q('Mang giúp cá thở dưới nước. Cá bơi nhờ vây và đuôi.', 'Gills help a fish breathe under water. It swims with its fins and tail.') }
+              { text: q('Vảy trên mình', 'The scales on its body'), feedback: q('Vảy chỉ che chở mình cá, không đẩy cá đi. Con xem bộ phận nào quẫy nước nhé.', 'Scales only protect the fish\'s body and do not push it forward. Check which parts push the water.') },
+              { text: q('Mang ở hai bên đầu', 'The gills by its head'), feedback: q('Mang giúp cá thở dưới nước. Con tìm bộ phận đẩy cá bơi nhé.', 'Gills help the fish breathe underwater. Look for the parts that push the fish forward.') }
             ],
             explain: q('Vây và đuôi là cơ quan di chuyển của cá.', 'Fins and tail are the fish’s body parts for moving.') } },
           { type: 'chain', title: q('Lớp gì phủ lên cơ thể con vật?', 'What covers an animal’s body?'), items: [
@@ -321,8 +321,8 @@
             prompt: q('Gà cũng có cánh. Vì sao gà không bay xa như chim én?', 'A hen has wings too. Why can’t it fly far like a swallow?'),
             options: [
               { text: q('Gà nặng, cánh ngắn', 'A hen is heavy, with short wings'), correct: true, feedback: q('Đúng. Thân gà nặng mà cánh lại ngắn. Gà chỉ bay thấp, bay ngắn.', 'Yes. A hen’s body is heavy and its wings are short. It only flies low and short.') },
-              { text: q('Gà lười, không chịu bay', 'A hen is lazy and won’t fly'), feedback: q('Không phải do lười. Dù cố hết sức, gà vẫn chỉ bay thấp vì thân nặng, cánh ngắn.', 'It is not laziness. Even trying hard, a hen flies low, because its body is heavy and its wings are short.') },
-              { text: q('Gà không có lông vũ', 'A hen has no feathers'), feedback: q('Gà có lông vũ, giống chim. Gà bay kém vì thân nặng, cánh ngắn.', 'A hen does have feathers, like birds. It flies badly because its body is heavy and its wings are short.') }
+              { text: q('Gà lười, không chịu bay', 'A hen is lazy and won’t fly'), feedback: q('Không phải do lười. Con xem thân gà và cánh gà so với chim én nhé.', 'It is not laziness. Compare the hen\'s body and wings with the swallow\'s.') },
+              { text: q('Gà không có lông vũ', 'A hen has no feathers'), feedback: q('Gà vẫn có lông vũ như chim. Con xem lại thân và cánh gà nhé.', 'Hens have feathers just like birds. Look again at the hen\'s body and wings.') }
             ],
             explain: q('Có cánh chưa chắc bay giỏi. Còn tuỳ thân nặng hay nhẹ, cánh dài hay ngắn.', 'Having wings does not mean flying well. It depends on body weight and wing length.') } },
           { type: 'callout', kind: 'myth', text: q('**“Gà có cánh nên bay giỏi như chim én.”** Chưa đúng. Gà nặng, cánh ngắn, chỉ bay thấp và ngắn. Gà đi lại bằng chân là chính.',
@@ -469,9 +469,9 @@
           { id: 'a-cat-winter', type: 'mcq', kind: 'real-world',
             prompt: q('Trời rét, mèo nằm cuộn tròn trong ổ, lông xù lên. Lông mao giúp mèo thế nào?', 'On a cold day the cat curls up in its bed with its fur fluffed up. How does the fur help?'),
             options: [
-              { text: q('Mèo xù lông vì đang giận', 'The cat is fluffed up because it is angry'), feedback: q('Mèo có xù lông khi sợ hay giận. Nhưng nằm cuộn tròn lúc trời rét là để giữ ấm.', 'Cats do fluff up when scared or angry. But curling up on a cold day is to keep warm.') },
+              { text: q('Mèo xù lông vì đang giận', 'The cat is fluffed up because it is angry'), feedback: q('Mèo xù lông khi giận, nhưng lúc trời rét cuộn tròn là vì lí do khác. Con chọn lại.', 'Cats puff up when angry, but curling up in the cold is for another reason. Try again.') },
               { text: q('Lông giữ hơi ấm cho mèo', 'The fur keeps the cat warm'), correct: true, feedback: q('Đúng. Lông mao dày, xù lên giữ hơi ấm sát người mèo.', 'Yes. Thick fluffed-up fur keeps the warmth close to the cat’s body.') },
-              { text: q('Lông giúp mèo che nắng', 'The fur shades the cat from the sun'), feedback: q('Trời đang rét, không phải trời nắng. Ở đây lông giúp mèo giữ ấm.', 'It is a cold day, not a sunny one. Here the fur helps the cat stay warm.') }
+              { text: q('Lông giúp mèo che nắng', 'The fur shades the cat from the sun'), feedback: q('Trời đang rét chứ không nắng. Con nghĩ xem lớp lông dày giúp mèo điều gì nhé.', 'It is cold, not sunny. Think about how thick fur helps the cat in winter.') }
             ],
             explain: q('Lông mao, lông vũ giữ ấm cho con vật.', 'Fur and feathers keep animals warm.') },
 

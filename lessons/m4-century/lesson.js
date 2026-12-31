@@ -272,7 +272,7 @@
               { text: q('Thế kỉ XI', 'Century XI'), correct: true,
                 feedback: q('Chuẩn rồi! 1010 không phải năm tròn trăm: che 10 cuối, lấy 10 + 1 = 11, viết là thế kỉ XI.', 'Spot on! 1010 is not a round hundred: drop the last two digits, 10 + 1 = 11, written XI.') },
               { text: q('Thế kỉ IX', 'Century IX'),
-                feedback: q('Đặt chữ I sang bên trái X thì trừ đi: IX là 10 − 1 = 9. Còn 11 phải đặt I bên phải X: XI.', 'Putting I before X subtracts: IX is 10 − 1 = 9. For 11, put I after X: XI.') }
+                feedback: q('Đặt chữ I bên trái X thì trừ đi: IX là 10 − 1 = 9. Con xem lại cách viết số 11 bằng số La Mã nhé.', 'Putting I to the left of X subtracts: IX is 10 − 1 = 9. Check how to write 11 in Roman numerals.') }
             ],
             explain: q('Từ năm 1001 đến 1100 là thế kỉ XI, nên năm 1010 thuộc thế kỉ XI.', 'Years 1001 to 1100 form Century XI, so 1010 belongs to Century XI.')
           } },

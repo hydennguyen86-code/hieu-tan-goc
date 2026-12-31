@@ -220,7 +220,7 @@
           { type: 'check', question: mcq('c-sub', 'compute', 'Tính nhẩm 9 000 − 5 000 bằng bao nhiêu?', 'What is 9 000 − 5 000 in your head?', [
             opt('4 000', 'Đúng! 9 nghìn trừ 5 nghìn bằng 4 nghìn, viết là 4 000.', 'Yes! 9 thousands minus 5 thousands is 4 thousands, written 4 000.', true),
             opt('400', 'Con nhẩm 9 − 5 = 4 đúng rồi nhưng thiếu một chữ số 0 ở hàng nghìn.', '9 − 5 = 4 is right, but you missed one zero in the thousands.'),
-            opt('14 000', 'Đề hỏi phép trừ. Con lấy 9 nghìn bớt 5 nghìn còn 4 nghìn.', 'The sign is minus. Take 5 thousands away from 9 thousands to get 4 000.')
+            opt('14 000', 'Đề hỏi phép trừ, không phải cộng. Con lấy 9 nghìn bớt 5 nghìn nhé.', 'This is subtraction, not addition. Take 5 thousand away from 9 thousand.')
           ], '9 nghìn trừ 5 nghìn bằng 4 nghìn, viết là 4 000.', '9 thousands minus 5 thousands equals 4 thousands, or 4 000.') },
           { type: 'chain', title: q('Nhân, chia theo hàng', 'Multiplying and dividing by place'), items: [
             { svg: figDouble, alt: q('Ba khung, mỗi khung 2 thẻ 1 000. Mũi tên gộp sang phải thành 6 thẻ 1 000.', 'Three frames, each with 2 cards of 1 000. An arrow joins them into 6 cards of 1 000 on the right.'),
@@ -230,9 +230,9 @@
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Nhân 2 000 × 3 phải thêm một số 0 thành 60 000.”** Sai rồi, không phải 60 000. Số 3 không có số 0, nên tích là 6 000.', '**“2 000 × 3 adds an extra zero to make 60 000.”** Wrong, not 60 000. The number 3 has no zero, so the product is 6 000.') },
           { type: 'check', question: mcq('c-double', 'compute', 'Tính nhẩm 4 000 × 2 bằng bao nhiêu?', 'What is 4 000 × 2 in your head?', [
-            opt('80 000', 'Con thêm thừa một chữ số 0 rồi. 4 nghìn nhân 2 bằng 8 nghìn, là 8 000.', 'You added an extra zero. 4 thousands times 2 is 8 thousands, or 8 000.'),
+            opt('80 000', 'Con thêm thừa một chữ số 0 rồi. Hàng nghìn chỉ có ba chữ số 0 thôi.', 'You added one zero too many. Thousands only have three zeros.'),
             opt('8 000', 'Đúng! 4 nghìn × 2 = 8 nghìn, viết là 8 000.', 'Yes! 4 thousands × 2 = 8 thousands, written 8 000.', true),
-            opt('6 000', 'Đây là phép nhân. Con nhân 4 × 2 = 8 rồi giữ hàng nghìn.', 'This is multiplication. Multiply 4 × 2 = 8 and keep the thousands.')
+            opt('6 000', 'Con đã cộng 4 + 2 rồi. Đây là phép nhân, con tính lại 4 × 2 nhé.', 'You added 4 + 2 by mistake. This is multiplication, so work out 4 × 2.')
           ], '4 nghìn × 2 = 8 nghìn, viết là 8 000.', '4 thousands × 2 = 8 thousands, written 8 000.') },
           { type: 'text', text: q('Chia nhẩm cũng dùng tên hàng. Ví dụ 6 000 : 3 là 6 nghìn chia 3, bằng 2 nghìn.', 'Mental division also uses place names. For example, 6 000 ÷ 3 is 6 thousands divided by 3, giving 2 thousands.') },
           /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0; words and pictures our own) */
@@ -263,8 +263,8 @@
           mcq('p-add', 'compute', 'Tính nhẩm 50 000 + 30 000 bằng bao nhiêu?', 'What is 50 000 + 30 000 in your head?', [
             opt('8 000', '50 000 là 5 chục nghìn, không phải 5 nghìn. Kết quả phải có bốn chữ số 0.', '50 000 is 5 ten-thousands, not 5 thousands. The answer needs four zeros.'),
             opt('80 000', 'Đúng! 5 chục nghìn cộng 3 chục nghìn bằng 8 chục nghìn.', 'Yes! 5 ten-thousands plus 3 ten-thousands is 8 ten-thousands.', true),
-            opt('20 000', 'Đề là phép cộng. Con lấy 5 chục nghìn cộng 3 chục nghìn thành 8 chục nghìn.', 'The sign is plus. Add 5 ten-thousands and 3 ten-thousands to get 80 000.'),
-            opt('53 000', 'Không ghép 5 và 3 thành 53. Phải cộng 5 chục nghìn với 3 chục nghìn thành 80 000.', 'Do not join 5 and 3 into 53. Add 5 ten-thousands and 3 ten-thousands to get 80 000.')
+            opt('20 000', 'Con đã trừ 5 − 3 rồi. Đề là phép cộng, con cộng 5 chục nghìn với 3 chục nghìn.', 'You subtracted 5 − 3 by mistake. Add 5 ten-thousands and 3 ten-thousands.'),
+            opt('53 000', 'Không ghép 5 và 3 thành 53. Con cộng 5 chục nghìn với 3 chục nghìn nhé.', 'Do not join 5 and 3 into 53. Add 5 ten-thousands and 3 ten-thousands.')
           ], '5 chục nghìn cộng 3 chục nghìn bằng 8 chục nghìn, viết là 80 000.', '5 ten-thousands plus 3 ten-thousands equals 8 ten-thousands, written 80 000.'),
 
           mcq('p-error', 'find-error', 'An nhẩm 300 × 3 = 9 000. An đã làm sai ở chỗ nào?', 'An works out 300 × 3 = 9 000 in his head. What mistake did An make?', [
@@ -279,13 +279,13 @@
             opt('2 000', 'Số bị chia tăng thêm một chữ số 0 nên thương cũng tăng thêm một chữ số 0.', 'The dividend gained one zero, so the quotient also gains one zero.'),
             opt('200', '60 000 lớn hơn 6 000 nên thương phải lớn hơn 2 000, không thể bé đi.', '60 000 is larger than 6 000, so the quotient must be larger than 2 000.'),
             opt('20 000', 'Đúng! 6 chục nghìn chia 3 được 2 chục nghìn.', 'Yes! 6 ten-thousands divided by 3 is 2 ten-thousands.', true),
-            opt('60 000', 'Con mới đổi 6 000 lên 60 000 mà quên chia cho 3. Lấy 60 000 : 3 = 20 000.', 'You changed 6 000 to 60 000 but forgot to divide by 3: 60 000 ÷ 3 = 20 000.')
+            opt('60 000', 'Con mới đổi 6 000 lên 60 000 mà quên chia cho 3. Con chia 60 000 cho 3 nhé.', 'You changed 6 000 to 60 000 but forgot to divide by 3. Work out 60 000 ÷ 3.')
           ], '60 000 là 6 chục nghìn. Chia cho 3 được 2 chục nghìn, viết là 20 000.', '60 000 is 6 ten-thousands. Divided by 3, it gives 2 ten-thousands, or 20 000.'),
 
           mcq('p-hundreds', 'connect', 'Tính nhẩm 800 × 5 bằng bao nhiêu?', 'What is 800 × 5 in your head?', [
-            opt('400', '8 × 5 = 40, nên 8 trăm nhân 5 bằng 40 trăm, tức là 4 000.', '8 × 5 = 40, so 8 hundreds times 5 is 40 hundreds, which is 4 000.'),
+            opt('400', '8 × 5 = 40 nên 8 trăm nhân 5 là 40 trăm. Con đổi 40 trăm ra số nhé.', '8 × 5 = 40, so 8 hundreds times 5 is 40 hundreds. Write 40 hundreds as a number.'),
             opt('4 000', 'Đúng! 8 × 5 = 40 (bảng nhân 5), nên 8 trăm × 5 = 40 trăm = 4 000.', 'Yes! 8 × 5 = 40 (the 5 times table), so 8 hundreds × 5 = 40 hundreds = 4 000.', true),
-            opt('40 000', '800 là 8 trăm, không phải 8 nghìn. 40 trăm chỉ bằng 4 000.', '800 is 8 hundreds, not 8 thousands. 40 hundreds equals 4 000.'),
+            opt('40 000', '800 là 8 trăm, không phải 8 nghìn. Con đổi lại 40 trăm xem có mấy số 0.', '800 is 8 hundreds, not 8 thousands. Check how many zeros 40 hundreds has.'),
             opt('1 300', 'Con đã cộng 8 + 5 = 13. Phải nhân 8 × 5 = 40 trăm.', 'You added 8 + 5 = 13. Multiply 8 × 5 = 40 hundreds instead.')
           ], '8 trăm × 5 = 40 trăm. Vì 10 trăm bằng 1 nghìn, 40 trăm bằng 4 000.', '8 hundreds × 5 = 40 hundreds, which equals 4 000.',
             { svg: figBridge, alt: q('Trên: bài trước, bảng nhân 5, 8 × 5 = 40. Mũi tên xuống. Dưới: bài này, 800 × 5 = ?', 'Top: earlier, the 5 times table, 8 × 5 = 40. An arrow down. Bottom: now, 800 × 5 = ?') }),
@@ -298,7 +298,7 @@
 
           mcq('p-whatif-zero', 'what-if', 'Biết 12 000 : 4 = 3 000. Bớt một số 0 ở 12 000 thành 1 200, thương mới là mấy?', 'Given 12 000 ÷ 4 = 3 000, if 12 000 loses one zero to become 1 200, what is the new quotient?', [
             opt('3 000', 'Số bị chia giảm 10 lần từ nghìn xuống trăm, nên thương cũng giảm 10 lần.', 'The dividend became 10 times smaller, so the quotient also shrinks 10 times.'),
-            opt('30', '1 200 là 12 trăm. Chia cho 4 được 3 trăm, tức là 300 chứ không phải 30.', '1 200 is 12 hundreds. Divided by 4, it gives 3 hundreds, or 300.'),
+            opt('30', '1 200 là 12 trăm. Con chia 12 trăm cho 4 rồi viết đủ chữ số 0 nhé.', '1 200 is 12 hundreds. Divide 12 hundreds by 4 and write all the zeros.'),
             opt('300', 'Đúng! 12 trăm chia 4 bằng 3 trăm.', 'Yes! 12 hundreds divided by 4 is 3 hundreds.', true),
             opt('30 000', '1 200 nhỏ hơn 12 000 nên thương phải nhỏ hơn 3 000.', '1 200 is smaller than 12 000, so the quotient must be smaller than 3 000.')
           ], '1 200 là 12 trăm. 12 trăm chia 4 bằng 3 trăm, viết là 300.', '1 200 is 12 hundreds. 12 hundreds divided by 4 is 3 hundreds, or 300.')
@@ -310,7 +310,7 @@
         questions: [
           mcq('a-shop', 'real-world', 'Con mua bút chì giá 2 000 đồng và cục tẩy giá 3 000 đồng. Con trả tất cả bao nhiêu tiền?', 'You buy a pencil for 2 000 dong and an eraser for 3 000 dong. How much do you pay in all?', [
             opt(['5 000 đồng', '5 000 dong'], 'Đúng! 2 nghìn cộng 3 nghìn bằng 5 nghìn đồng.', 'Yes! 2 thousands plus 3 thousands is 5 thousand dong.', true),
-            opt(['500 đồng', '500 dong'], '2 nghìn cộng 3 nghìn bằng 5 nghìn, viết là 5 000 đồng.', '2 thousands plus 3 thousands is 5 thousands, written 5 000 dong.'),
+            opt(['500 đồng', '500 dong'], '500 đồng thiếu một chữ số 0 ở hàng nghìn. Con viết lại số tiền nhé.', '500 dong is missing a zero in the thousands. Write the amount again.'),
             opt(['6 000 đồng', '6 000 dong'], 'Mua hai món thì cộng giá tiền lại, không nhân 2 với 3.', 'Add the two prices together instead of multiplying 2 by 3.'),
             opt(['1 000 đồng', '1 000 dong'], 'Muốn tìm tổng số tiền phải trả, con cộng 2 000 + 3 000.', 'To find the total cost, add 2 000 + 3 000.')
           ], '2 nghìn đồng + 3 nghìn đồng = 5 nghìn đồng, tức 5 000 đồng.', '2 000 dong + 3 000 dong = 5 000 dong.',
@@ -319,12 +319,12 @@
           mcq('a-notebooks', 'real-world', 'Mẹ mua 3 quyển vở, mỗi quyển giá 6 000 đồng. Mẹ phải trả bao nhiêu tiền?', 'Mum buys 3 notebooks at 6 000 dong each. How much does she pay?', [
             opt(['9 000 đồng', '9 000 dong'], 'Có 3 quyển cùng giá 6 000 đồng, con phải nhân 6 000 × 3, không cộng 6 + 3.', 'There are 3 notebooks at 6 000 dong each, so multiply 6 000 × 3, do not add 6 + 3.'),
             opt(['18 000 đồng', '18 000 dong'], 'Đúng! 6 nghìn × 3 = 18 nghìn đồng.', 'Yes! 6 thousands × 3 = 18 thousand dong.', true),
-            opt(['1 800 đồng', '1 800 dong'], '6 nghìn nhân 3 bằng 18 nghìn, viết là 18 000 đồng.', '6 thousands times 3 is 18 thousands, written 18 000 dong.')
+            opt(['1 800 đồng', '1 800 dong'], '1 800 đồng thiếu một chữ số 0. Hàng nghìn có ba chữ số 0 ở cuối nhé.', '1 800 dong is missing a zero. Thousands end with three zeros.')
           ], '6 nghìn đồng × 3 = 18 nghìn đồng, viết là 18 000 đồng.', '6 000 dong × 3 = 18 000 dong.',
             { svg: figBooks, alt: q('3 quyển vở giống nhau, dưới mỗi quyển ghi 6 000 đ.', '3 identical notebooks, each labelled 6 000 dong.'), caption: q('Giá minh hoạ.', 'Made-up prices.') }),
 
           mcq('a-share', 'real-world', 'Bố chia đều 12 000 đồng cho 3 anh em mua kem. Mỗi người nhận được bao nhiêu tiền?', 'Dad shares 12 000 dong equally among 3 siblings for ice cream. How much does each get?', [
-            opt(['400 đồng', '400 dong'], '12 nghìn chia 3 bằng 4 nghìn, viết là 4 000 đồng.', '12 thousands divided by 3 is 4 thousands, or 4 000 dong.'),
+            opt(['400 đồng', '400 dong'], '400 đồng thiếu một chữ số 0. Hàng nghìn có ba chữ số 0 ở cuối nhé.', '400 dong is missing a zero. Thousands end with three zeros.'),
             opt(['9 000 đồng', '9 000 dong'], 'Chia đều cho 3 người thì làm phép chia 12 000 : 3.', 'Sharing equally among 3 people means dividing: 12 000 ÷ 3.'),
             opt(['4 000 đồng', '4 000 dong'], 'Đúng! 12 nghìn đồng : 3 = 4 nghìn đồng.', 'Yes! 12 thousand dong ÷ 3 = 4 thousand dong.', true),
             opt(['36 000 đồng', '36 000 dong'], 'Chia đều thì phần mỗi người phải ít hơn 12 000 đồng.', 'Sharing equally means each person gets less than 12 000 dong.')
@@ -647,7 +647,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"52\" width=\"320\" height=\"114\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"176\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">5 000 × 2 = 1 000 ?</text><circle cx=\"364\" cy=\"62\" r=\"22\" fill=\"#ea580c\"/><text x=\"364\" y=\"70\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Bài tính sai của Lan 5 000 × 2 = 1 000 ?",
-    "en": "Lan wrong maths 5 000 x 2 = 1 000 ?"
+    "en": "Lan wrong maths 5 000 × 2 = 1 000 ?"
    }
   }
  }

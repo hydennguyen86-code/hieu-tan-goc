@@ -405,7 +405,7 @@
             options: [
               { text: q('Về 0, còn hàng trăm nghìn thêm 1', 'It goes to 0, hundred thousands go up 1'), correct: true, feedback: q('Đúng rồi đó. 10 chục nghìn đổi thành 1 trăm nghìn, giống như con đã thấy trên bảng.', 'Yes! 10 ten thousands make 1 hundred thousand, as you saw on the board.') },
               { text: q('Phòng hàng chục nghìn sẽ ghi số 10', 'The ten thousands room will show 10'), feedback: q('Mỗi phòng chỉ chứa một chữ số, từ 0 đến 9. Đủ 10 thì phải đổi lên hàng trên.', 'Each room holds one digit, 0 to 9. At 10 you must move 1 up to the next place.') },
-              { text: q('Không thêm được nữa vì đã đến số 9', 'You cannot add any more after number 9'), feedback: q('Vẫn thêm được con ạ. Nếu thử trên bảng, con sẽ thấy chữ số 9 về 0 và hàng bên trái tăng thêm 1.', 'You can. Try it on the board: the 9 goes to 0 and the place on the left goes up by 1.') }
+              { text: q('Không thêm được nữa vì đã đến số 9', 'You cannot add any more after number 9'), feedback: q('Vẫn thêm được con ạ. Khi một hàng đủ 10 đơn vị, con nhớ lại cách đổi sang hàng liền trên nhé.', 'You can still add 1. When a place reaches 10, remember how it regroups to the next place on the left.') }
             ],
             explain: q('10 đơn vị của một hàng bằng 1 đơn vị của hàng liền trên.', '10 of one place equal 1 of the next place up.') },
 

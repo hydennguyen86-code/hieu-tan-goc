@@ -340,8 +340,8 @@
           [
             o('Chất dinh dưỡng', 'Nutrients', 'Phân bón cung cấp chất khoáng cần thiết giúp cây lúa sinh trưởng, phát triển tốt.', 'Fertiliser supplies mineral nutrients needed for healthy rice growth.', true),
             o('Từ trường của đất ruộng', 'Magnetic field of the soil', 'Phân bón cung cấp chất dinh dưỡng, không tạo ra từ trường.', 'Fertiliser supplies nutrients, not a magnetic field.'),
-            o('Tập tính bẩm sinh của cây lúa', 'Innate behaviour of rice', 'Thực vật không có tập tính; bón phân tác động vào dinh dưỡng.', 'Plants do not have behaviours; fertilizing adjusts nutrition.'),
-            o('Độ dài ngày và đêm trong năm', 'Day and night length', 'Bón phân không làm thay đổi thời gian chiếu sáng của Mặt Trời.', 'Fertilizing does not change daylight duration.')
+            o('Tập tính bẩm sinh của cây lúa', 'Innate behaviour of rice', 'Thực vật không có tập tính; bón phân tác động vào dinh dưỡng.', 'Plants do not have behaviours; fertilising adjusts nutrition.'),
+            o('Độ dài ngày và đêm trong năm', 'Day and night length', 'Bón phân không làm thay đổi thời gian chiếu sáng của Mặt Trời.', 'Fertilising does not change daylight duration.')
           ],
           'Chất dinh dưỡng là nhân tố chủ yếu ảnh hưởng sinh trưởng và phát triển; bón phân hợp lí giúp tăng năng suất.',
           'Nutrients strongly affect growth and development; balanced fertilising raises crop yields.')

@@ -199,7 +199,7 @@
           ] },
           { type: 'check', question: q('c-books-total', 'compute', 'Bảng sách đọc: Lan 6 quyển, Minh 9 quyển, Hoa 4 quyển. Cả ba bạn đọc bao nhiêu quyển?',
             'Books read: Lan 6, Minh 9, Hoa 4. How many books did all three read?', [
-              o('15 quyển', '15 books', '6 + 9 = 15 mới là hai bạn. Con cộng thêm 4 quyển của Hoa được 19.', "6 + 9 = 15 is only two friends. Add Hoa's 4 books to get 19."),
+              o('15 quyển', '15 books', '6 + 9 = 15 mới là hai bạn. Con cộng thêm 4 quyển của Hoa nữa nhé.', "6 + 9 = 15 is only two children. Add Hoa's 4 books as well."),
               o('19 quyển', '19 books', 'Đúng rồi. 6 + 9 + 4 = 19.', 'Right. 6 + 9 + 4 = 19.', true),
               o('5 quyển', '5 books', '9 − 4 = 5 là phần hơn kém. Hỏi cả ba bạn thì con cộng lại.', '9 − 4 = 5 is the difference. Add all three to find the total.')
             ], 'Tổng số sách cả ba bạn đọc là 6 + 9 + 4 = 19 quyển.', 'The total number of books is 6 + 9 + 4 = 19.') },
@@ -235,7 +235,7 @@
               o('50 quyển', '50 notebooks', '31 + 19 = 50 là tổng hai lớp. Hỏi nhiều hơn bao nhiêu thì con trừ.', '31 + 19 = 50 is the sum. Subtract to find how many more.'),
               o('12 quyển', '12 notebooks', 'Đúng rồi. 31 − 19 = 12.', 'Right. 31 − 19 = 12.', true),
               o('7 quyển', '7 notebooks', '31 − 24 = 7 là phần 3B hơn 3A. Đề hỏi 3B hơn 3C.', '31 − 24 = 7 compares 3B with 3A, not 3C.'),
-              o('22 quyển', '22 notebooks', '1 không trừ được 9, lấy 11 − 9 = 2, nhớ 1 sang hàng chục thành 3 − 2 = 1.', 'Remember to borrow: 31 − 19 = 12, not 22.')
+              o('22 quyển', '22 notebooks', '1 không trừ được 9 nên phải mượn 1 chục. Con đặt tính trừ lại 31 − 19 nhé.', '1 is less than 9, so borrow 1 ten. Work out 31 − 19 again.')
             ], 'Lớp 3B góp nhiều hơn lớp 3C là 31 − 19 = 12 quyển vở.', 'Class 3B donated 31 − 19 = 12 more notebooks than 3C.', figNotebooks),
           q('p-flowers', 'find-error', 'Tổ 1 được 14 hoa, Tổ 2 được 10, Tổ 3 được 16. Nam bảo Tổ 1 nhất. Sai đâu?',
             'Merit flowers: Group 1 has 14, Group 2 has 10, Group 3 has 16. Nam says Group 1 leads. What is wrong?', [
@@ -246,10 +246,10 @@
             ], 'So cả ba số thấy 16 > 14 > 10, nên Tổ 3 mới nhiều nhất.', 'Comparing all three gives 16 > 14 > 10, so Group 3 has the most.'),
           q('p-trees-more', 'what-if', 'Ba tổ trồng 12, 18 và 15 cây. Nếu Tổ 3 thêm 5 cây, tổ nào trồng nhiều nhất?',
             'Trees: Group 1 has 12, Group 2 has 18, Group 3 has 15. If Group 3 plants 5 more, which has the most?', [
-              o('Vẫn là Tổ 2', 'Still Group 2', "Tổ 3 thêm 5 cây thành 15 + 5 = 20 cây, đã vượt qua 18 cây của Tổ 2.", "Group 3 reaches 15 + 5 = 20 trees, passing Group 2's 18."),
+              o('Vẫn là Tổ 2', 'Still Group 2', "Con cộng thêm 5 cây cho Tổ 3 trước, rồi so lại với 18 cây của Tổ 2 nhé.", "Add 5 trees to Group 3 first, then compare again with Group 2's 18 trees."),
               o('Tổ 1', 'Group 1', 'Tổ 1 chỉ có 12 cây, vẫn ít nhất trong ba tổ.', 'Group 1 still has only 12 trees, the fewest.'),
               o('Tổ 3 với 20 cây', 'Group 3 with 20 trees', 'Đúng rồi. 20 lớn hơn 18 và 12.', 'Right. 20 is more than 18 and 12.', true),
-              o('Tổ 2 và Tổ 3 bằng nhau', 'Groups 2 and 3 tie', '15 + 5 = 20, lớn hơn 18 là 2 cây chứ không bằng nhau.', '15 + 5 = 20, which is 2 more than 18, not a tie.')
+              o('Tổ 2 và Tổ 3 bằng nhau', 'Groups 2 and 3 tie', 'Con tính lại 15 + 5 rồi so với 18 cây của Tổ 2 xem có bằng nhau không.', 'Work out 15 + 5 again and compare with Group 2\'s 18 trees.')
             ], 'Sau khi thêm, Tổ 3 có 15 + 5 = 20 cây, lớn hơn 18 và 12 nên đứng đầu.', 'Group 3 now has 15 + 5 = 20 trees, beating 18 and 12.'),
           q('p-school-way', 'explain', 'Cách đến trường: Đi bộ 15 bạn, Xe đạp 8 bạn, Bố mẹ chở 12 bạn. Nhận xét nào đúng?',
             'Ways to school: Walk 15, Bike 8, Driven 12. Which conclusion is right?', [
@@ -274,9 +274,9 @@
           q('p-oranges', 'compute', 'Sáng bà hái 25 quả cam, chiều hái 18 quả. Cả ngày bà hái bao nhiêu quả?',
             'Grandma picks 25 oranges in the morning and 18 in the afternoon. How many in all?', [
               o('7 quả', '7 oranges', '25 − 18 = 7 là buổi sáng hơn buổi chiều. Hỏi cả ngày thì cộng lại.', "25 − 18 = 7 is the difference. Add to find the whole day's total."),
-              o('33 quả', '33 oranges', '5 + 8 = 13, viết 3 nhớ 1 sang hàng chục: 2 + 1 + 1 = 4, ra 43.', 'Remember to carry 1 from 5 + 8 = 13 to get 43.'),
+              o('33 quả', '33 oranges', '5 + 8 = 13, viết 3 nhớ 1 sang hàng chục. Con cộng lại hàng chục nhé.', '5 + 8 = 13, write 3 and carry 1 to the tens. Add the tens again.'),
               o('43 quả', '43 oranges', 'Đúng rồi. 25 + 18 = 43.', 'Right. 25 + 18 = 43.', true),
-              o('53 quả', '53 oranges', '25 + 18 = 43, không phải 53.', '25 + 18 = 43, not 53.')
+              o('53 quả', '53 oranges', 'Con nhớ nhầm 2 ở hàng chục. Tính lại nhé.', 'You carried 2 instead of 1 in the tens. Try again.')
             ], 'Cả ngày bà hái được 25 + 18 = 43 quả cam.', 'In all, she picked 25 + 18 = 43 oranges.')
         ]
       },
@@ -287,7 +287,7 @@
             'Weekly canteen sales: Milk 32, Bread 20, Water 15. Which item should be stocked most next week?', [
               o('Sữa, vì bán chạy nhất', 'Milk, since it sold the most', 'Đúng rồi. 32 là số lớn nhất.', 'Right. 32 is the greatest.', true),
               o('Nước lọc, vì bán ít nhất', 'Water, since it sold least', 'Nước lọc chỉ bán 15 chai, ít nhất nên không cần nhập nhiều nhất.', 'Water sold only 15 bottles, the least, so it should not be stocked most.'),
-              o('Bánh mì, vì ở hàng giữa', 'Bread, since it is in the middle', 'Bánh mì bán 20 cái, ít hơn sữa (32 hộp).', "Bread sold 20, fewer than milk's 32.")
+              o('Bánh mì, vì ở hàng giữa', 'Bread, since it is in the middle', 'Bánh mì bán 20 cái, chưa phải số lớn nhất bảng.', "Bread sold 20, which is not the largest number in the table.")
             ], 'Sữa bán được 32 hộp, nhiều nhất bảng, nên tuần sau nên nhập sữa nhiều nhất.', 'Milk had the highest sales (32), so it makes sense to stock milk most.', figCanteen),
           q('a-reading', 'real-world', 'An đọc sách 3 ngày: 20, 15 và 25 phút. Thứ Tư hơn Thứ Ba mấy phút?',
             "An's reading minutes: Monday 20, Tuesday 15, Wednesday 25. How many more minutes on Wednesday than Tuesday?", [

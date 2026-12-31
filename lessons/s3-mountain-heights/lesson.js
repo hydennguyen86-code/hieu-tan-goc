@@ -328,7 +328,7 @@
               { text: { vi: 'Đồi gần trường (140 m)', en: 'The school hill (140 m)' }, correct: true, feedback: { vi: 'Chuẩn! 140 m là ngọn đồi thấp gần trường, thấp hơn nhiều so với hai ngọn núi.', en: 'Right! 140 m is the low hill.' } },
               { text: { vi: 'Núi Chứa Chan (837 m)', en: 'Chua Chan peak (837 m)' }, feedback: { vi: '837 m cao hơn 200 m rất nhiều, đó là ngọn núi.', en: '837 m is much higher than 200 m; it is a mountain.' } },
               { text: { vi: 'Đỉnh Phu Luông (2 985 m)', en: 'Phu Luong Peak (2,985 m)' }, feedback: { vi: '2 985 m là đỉnh núi rất cao thuộc dãy Hoàng Liên Sơn.', en: '2,985 m is a very tall mountain peak.' } },
-              { text: { vi: 'Cả Chứa Chan và Đồi gần trường', en: 'Both Chua Chan and School hill' }, feedback: { vi: 'Chỉ có Đồi gần trường (140 m) dưới 200 m.', en: 'Only School hill (140 m) is under 200 m.' } }
+              { text: { vi: 'Cả Chứa Chan và Đồi gần trường', en: 'Both Chua Chan and School hill' }, feedback: { vi: 'Núi Chứa Chan (837 m) cao hơn 200 m rồi. Con chọn lại nhé.', en: 'Chua Chan Mountain (837 m) is well over 200 m. Try again.' } }
             ],
             explain: { vi: 'Đồi gần trường (140 m) thấp hơn 200 m; còn Chứa Chan (837 m) và Phu Luông (2 985 m) là núi.', en: 'School hill (140 m) is under 200 m; the other two are mountains.' } }
         ],

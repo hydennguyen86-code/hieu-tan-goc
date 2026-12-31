@@ -363,8 +363,8 @@
             options: [
               { text: { vi: 'x² + 10x + 25', en: 'x² + 10x + 25' }, correct: true, feedback: { vi: 'Đúng rồi. Ở đây a = x, b = 5 nên 2ab = 2 · x · 5 = 10x và b² = 25.', en: 'Right. Here a = x and b = 5, so 2ab = 2 · x · 5 = 10x and b² = 25.' } },
               { text: { vi: 'x² + 25', en: 'x² + 25' }, feedback: { vi: 'Con quên mất 2ab, tức hai mảnh x · 5. Thử x = 1 sẽ thấy (1 + 5)² = 36, còn 1 + 25 chỉ bằng 26.', en: 'You forgot 2ab, the two x · 5 pieces. Try x = 1: (1 + 5)² = 36, but 1 + 25 is only 26.' } },
-              { text: { vi: 'x² + 5x + 25', en: 'x² + 5x + 25' }, feedback: { vi: 'Con mới tính một mảnh x · 5. Hình vuông có hai mảnh như thế nên hạng tử giữa phải là 10x.', en: 'You counted only one x · 5 piece. The square has two of them, so the middle term is 10x.' } },
-              { text: { vi: 'x² + 10x + 10', en: 'x² + 10x + 10' }, feedback: { vi: 'Hạng tử cuối là b² = 5 · 5 = 25, không phải 5 · 2.', en: 'The last term is b² = 5 · 5 = 25, not 5 · 2.' } }
+              { text: { vi: 'x² + 5x + 25', en: 'x² + 5x + 25' }, feedback: { vi: 'Con mới tính một mảnh x · 5. Hình vuông có hai mảnh như thế nên con nhân đôi hạng tử giữa nhé.', en: 'You only counted one x × 5 strip. The square has two such strips, so double the middle term.' } },
+              { text: { vi: 'x² + 10x + 10', en: 'x² + 10x + 10' }, feedback: { vi: 'Hạng tử cuối là b² (bình phương của 5), không phải 5 · 2; con tính lại nhé.', en: 'The last term is b² (5 squared), not 5 × 2; recalculate it.' } }
             ],
             explain: { vi: '(a + b)² = a² + 2ab + b²: bình phương số thứ nhất, cộng hai lần tích, cộng bình phương số thứ hai.', en: '(a + b)² = a² + 2ab + b²: the first squared, plus twice the product, plus the second squared.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**Ngộ nhận:** (a + b)² = a² + b². Thử a = b = 1 sẽ thấy vế trái bằng 4, còn vế phải chỉ bằng 2. Bình phương của một tổng luôn có thêm 2ab.', en: '**Myth:** (a + b)² = a² + b². Try a = b = 1: the left side is 4, the right side only 2. The square of a sum always has the extra 2ab.' } },
@@ -459,7 +459,7 @@
             prompt: { vi: 'Khai triển (2x − 1)² được biểu thức nào?', en: 'What do you get when you expand (2x − 1)²?' },
             options: [
               { text: { vi: '4x² − 4x + 1', en: '4x² − 4x + 1' }, correct: true, feedback: { vi: 'Chính xác. Với a = 2x, b = 1, ta có a² = 4x², 2ab = 4x, b² = 1 và chỉ 2ab mang dấu trừ.', en: 'Right. a = 2x, b = 1: a² = 4x², 2ab = 4x, b² = 1. Only 2ab has a minus sign.' } },
-              { text: { vi: '4x² − 1', en: '4x² − 1' }, feedback: { vi: 'Đây là a² − b², tức (2x + 1)(2x − 1). Con đã quên hạng tử −2ab = −4x.', en: 'That is a² − b², which is (2x + 1)(2x − 1). You forgot the term −2ab = −4x.' } },
+              { text: { vi: '4x² − 1', en: '4x² − 1' }, feedback: { vi: 'Đây là a² − b², tức (2x + 1)(2x − 1). Con còn thiếu hạng tử giữa −2ab.', en: 'That is a² − b², or (2x + 1)(2x − 1). You missed the middle term −2ab.' } },
               { text: { vi: '4x² − 4x − 1', en: '4x² − 4x − 1' }, feedback: { vi: 'Vì (−1) · (−1) = +1 nên b² luôn mang dấu cộng.', en: '(−1) · (−1) = +1, so b² always has a plus sign.' } },
               { text: { vi: '4x² − 2x + 1', en: '4x² − 2x + 1' }, feedback: { vi: '2ab = 2 · 2x · 1. Con mới lấy một lần ab.', en: '2ab = 2 · 2x · 1. You took ab only once.' } }
             ],
@@ -584,8 +584,8 @@
             figure: { svg: figTarp, alt: { vi: 'Hình vuông cạnh 10 m bên trái biến đổi sang hình chữ nhật dài 12 m, rộng 8 m bên phải kèm dấu hỏi so sánh diện tích.', en: 'A 10 m square on the left reshaped into a 12 m by 8 m rectangle on the right with a question mark comparing areas.' } },
             options: [
               { text: { vi: 'Giảm đi 4 m²', en: 'Decreases by 4 m²' }, correct: true, feedback: { vi: 'Đúng! Diện tích mới là (10 + 2)(10 − 2) = 10² − 2² = 96 m², nhỏ hơn 100 m² đúng 4 m².', en: 'Right! The new area is (10 + 2)(10 − 2) = 10² − 2² = 96 m², which is 4 m² less than 100 m².' } },
-              { text: { vi: 'Giữ nguyên không đổi', en: 'Stays the same' }, feedback: { vi: 'Chu vi giữ nguyên (cùng bằng 40 m), nhưng diện tích giảm đi 2² = 4 m² theo hằng đẳng thức hiệu hai bình phương.', en: 'The perimeter stays 40 m, but the area drops by 2² = 4 m² by the difference of squares identity.' } },
-              { text: { vi: 'Giảm đi 2 m²', en: 'Decreases by 2 m²' }, feedback: { vi: 'Ta phải trừ 2² = 4 m², không phải trừ 2 m². Kiểm tra: 12 × 8 = 96 m², ít hơn 100 m² là 4 m².', en: 'Subtract 2² = 4 m², not 2 m². Check: 12 × 8 = 96 m², which is 4 m² less than 100 m².' } }
+              { text: { vi: 'Giữ nguyên không đổi', en: 'Stays the same' }, feedback: { vi: 'Chu vi giữ nguyên (cùng bằng 40 m), nhưng con thử tính diện tích mới 12 × 8 rồi so với 10 × 10 nhé.', en: 'The perimeter stays 40 m, but calculate the new area 12 × 8 and compare it with 10 × 10.' } },
+              { text: { vi: 'Giảm đi 2 m²', en: 'Decreases by 2 m²' }, feedback: { vi: 'Con áp dụng (10 + 2)(10 − 2) = 10² − 2² hoặc tính 12 × 8 rồi so với 100 m² để tìm phần giảm.', en: 'Use (10 + 2)(10 − 2) = 10² − 2², or work out 12 × 8 and compare it with 100 m² to find the decrease.' } }
             ],
             explain: { vi: 'Diện tích mới là (10 + 2)(10 − 2) = 10² − 2² = 100 − 4 = 96 m², giảm 4 m² so với hình vuông ban đầu.', en: 'The new area is (10 + 2)(10 − 2) = 10² − 2² = 96 m², which is 4 m² smaller than the original square.' } }
         ],
