@@ -125,4 +125,132 @@ D['s4-fungi'] = async function (page) {
   await waitAll(page, 's4-fungi', ['watch-mold', 'sort-fungi', 'predict-fridge']);
 };
 
+// One bar wrong at the first check, then the steps of 2 and 10, then a wrong guess in Predict
+D['m4-bar-charts'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const up = async (list) => { for (let i = 0; i < list.length; i++) await taps(page, '[data-role="plus-' + i + '"]', list[i]); };
+  await up([2, 3, 2, 1]); await go(['check-btn', 'plus-3', 'check-btn']);
+  await waitTask(page, 't-build-small');
+  await go(['tab-paper']); await up([2, 3, 2, 2]); await go(['check-btn']);
+  await waitTask(page, 't-build-large');
+  await go(['tab-predict', 'pred-1']);
+  await waitAll(page, 'm4-bar-charts', ['t-build-small', 't-build-large', 't-predict']);
+};
+
+// A wrong value for one part, an answer before the bar is long enough, then the trays, then a wrong guess in Predict
+D['m4-unit-rate'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['split-btn', 'unit-0', 'unit-2', 'final-2', 'part-plus', 'part-plus', 'part-plus', 'final-0', 'final-2']);
+  await waitTask(page, 't-forward');
+  await go(['prob-3', 'split-btn', 'unit-0', 'final-check', 'part-plus', 'part-plus', 'part-plus', 'part-plus', 'final-check']);
+  await waitTask(page, 't-inverse');
+  await go(['tab-predict', 'pred-8', 'pred-reveal']);
+  await waitAll(page, 'm4-unit-rate', ['t-forward', 't-inverse', 't-predict']);
+};
+
+// One card on the wrong side, five cards for the cow, five for the bean plant by day, then a wrong guess about the night
+D['s4-body-exchange'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['card-o2', 'place-out', 'place-in', 'card-water', 'place-in', 'card-food', 'place-in', 'card-co2', 'place-out', 'card-waste', 'place-out']);
+  await waitTask(page, 't-animal');
+  await go(['org-plant-day', 'card-light', 'place-in', 'card-minerals', 'place-in', 'card-food', 'place-in', 'place-none', 'card-co2', 'place-in', 'card-o2', 'place-out']);
+  await waitTask(page, 't-plant');
+  await go(['tab-predict', 'pred-no', 'pred-reveal']);
+  await waitAll(page, 's4-body-exchange', ['t-animal', 't-plant', 't-predict']);
+};
+
+// A clumsy order first, the round pairs next; one wrong product at the cut; then a wrong guess about swapping
+D['m4-smart-calc'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['card-0', 'card-1', 'card-0', 'card-1', 'card-0', 'card-1', 'pairs-reset', 'card-0', 'card-2', 'card-1', 'card-2', 'card-0', 'card-1']);
+  await waitTask(page, 't-pairs');
+  const pick = async (side, value) => page.locator('[data-role^="' + side + '-"]', { hasText: new RegExp('^' + value + '$') }).click();
+  await go(['mode-rect']);
+  await pick('left', 36);
+  await pick('right', 54);
+  await pick('left', 30);
+  await waitTask(page, 't-rect');
+  await go(['mode-predict', 'pred-plus']);
+  await waitAll(page, 'm4-smart-calc', ['t-pairs', 't-rect', 't-predict']);
+};
+
+// Ten rows and a wrong total, then the right one; a unit too small, three objects; then a wrong guess
+D['m4-area-units'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['tile-add', 'tile-add', 'tile-fill']);
+  const total = async (value) => page.locator('[data-role^="total-"]', { hasText: new RegExp('^' + value + '$') }).click();
+  await total(20);
+  await total(100);
+  await waitTask(page, 't-tile');
+  await go(['mode-unit', 'unit-3', 'unit-0', 'obj-2', 'unit-2', 'obj-5', 'unit-3']);
+  await waitTask(page, 't-unit');
+  await go(['mode-predict', 'pred-smaller']);
+  await waitAll(page, 'm4-area-units', ['t-tile', 't-unit', 't-predict']);
+};
+
+// One odd basket first, then two; one house on the wrong side; then a wrong guess
+D['m4-even-odd'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['pair-btn', 'merge-btn', 'b-inc', 'pair-btn', 'merge-btn']);
+  await waitTask(page, 't-merge');
+  await go(['tab-street', 'house-0-odd', 'house-1-even', 'house-2-odd', 'house-3-odd', 'house-4-even', 'street-check', 'house-2-even', 'street-check']);
+  await waitTask(page, 't-street');
+  await go(['tab-predict', 'pred-depends', 'pred-reveal']);
+  await waitAll(page, 'm4-even-odd', ['t-merge', 't-street', 't-predict']);
+};
+
+// One bar shaded wrongly first; bars checked before the parts match; then a wrong guess
+D['m4-compare-fractions'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['split-2', 'shade-inc', 'shade-inc', 'shade-check', 'shade-inc', 'shade-inc', 'shade-check', 'split-3', ...Array(6).fill('shade-inc'), 'shade-check']);
+  await waitTask(page, 't-equiv');
+  await go(['tab-compare', 'pick-bot', 'cmp-check', 'sa-2', 'cmp-check', 'pair-1', 'sa-3', 'sb-4', 'pick-bot', 'cmp-check', 'pick-top', 'cmp-check']);
+  await waitTask(page, 't-compare');
+  await go(['tab-predict', 'pred-eq', 'pred-reveal']);
+  await waitAll(page, 'm4-compare-fractions', ['t-equiv', 't-compare', 't-predict']);
+};
+
+// A tray that lacks a group, a look at one dish, a full tray, three days, then a wrong guess
+D['s4-balanced-meals'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['food-com', 'food-rau', 'check-meal', 'inspect-toggle', 'food-ca', 'inspect-toggle', 'food-ca', 'food-cam', 'food-bi', 'check-meal']);
+  await waitTask(page, 't-meal');
+  await go(['tab-week', 'check-week', 'day-1', 'food-bun', 'food-lac', 'food-carot', 'day-2', 'food-khoai', 'food-trung', 'check-week']);
+  await waitTask(page, 't-week');
+  await go(['tab-predict', 'pred-dau', 'pred-reveal']);
+  await waitAll(page, 's4-balanced-meals', ['t-meal', 't-week', 't-predict']);
+};
+
+// Checks too early, then records eight minutes; sorts by swapping; a wrong day first; then a wrong guess
+D['m4-data-series'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['check-record']);
+  for (const [i, n] of [3, 5, 0, 4, 5, 2, 6, 3].entries()) await go(['turn-' + i].concat(Array(n).fill('val-plus'), ['save-turn']));
+  await go(['check-record']);
+  await waitTask(page, 't-record');
+  await go(['tab-sort', 'card-0', 'card-1', 'card-1', 'card-3', 'card-2', 'card-5', 'card-3', 'card-5', 'card-3', 'card-4']);
+  const cards = await page.locator('[data-role^="card-"]').allTextContents();
+  const cur = cards.map(Number);
+  for (let i = 0; i < cur.length; i++) {
+    let m = i; for (let j = i + 1; j < cur.length; j++) if (cur[j] < cur[m]) m = j;
+    if (m !== i) { await go(['card-' + i, 'card-' + m]); [cur[i], cur[m]] = [cur[m], cur[i]]; }
+  }
+  await go(['q1-sorted', 'q1-ans-t1', 'q2-orig', 'q2-ans-3', 'check-sort', 'q1-orig', 'q1-ans-t2', 'check-sort']);
+  await waitTask(page, 't-sort');
+  await go(['tab-predict', 'pred-max', 'pred-reveal']);
+  await waitAll(page, 'm4-data-series', ['t-record', 't-sort', 't-predict']);
+};
+
+// Two quick estimates; a wrong number of ticks first, then both targets; then a wrong guess
+D['m4-seconds'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['est-btn', 'est-btn', 'est-btn', 'est-btn']);
+  await waitTask(page, 't-estimate');
+  await go(['tab-set', 'check-set', 'turn-p1', 'sec-p5', 'check-set', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-p5', 'check-set']);
+  await go(['turn-p1', 'turn-p1', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-m1', 'sec-m1', 'check-set']);
+  await waitTask(page, 't-set-hand');
+  await go(['tab-pred', 'run-pred', 'pred-b', 'run-pred']);
+  await waitAll(page, 'm4-seconds', ['t-estimate', 't-set-hand', 't-predict']);
+};
+
 module.exports = D;

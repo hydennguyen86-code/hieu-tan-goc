@@ -660,8 +660,8 @@
               { text: q('Đầu máng chúc xuống làm nước trong máng đổ hết ra ngoài', 'The scoop tilts downward and pours the water out') },
               { text: q('Đầu máng nhẹ đi, chày giáng xuống cối và máng quay về hứng lượt mới', 'The lighter scoop swings back to catch water as the pestle strikes the mortar') }
             ],
-            wrongFeedback: q('Con theo dõi lượng nước trong máng từ lúc rỗng, đầy dần, đổ ra cho tới lúc chày rơi xuống.', 'Follow the water in the scoop from empty, filling up, spilling out, until the pestle drops.'),
-            hint: q('Nước chưa đổ ra khỏi máng thì đầu máng đã nhẹ đi để chày giáng xuống được chưa?', 'Before water spills out of the scoop, can the scoop lighten enough for the pestle to fall?'),
+            wrongFeedback: q('Con vẽ nhanh cái máng ở từng bước, rồi so các hình với nhau.', 'Sketch the trough at each step, then compare your sketches.'),
+            hint: q('Ở mỗi bước, phía nào của đòn đang nặng hơn?', 'At each step, which side of the beam is heavier?'),
             explain: q('Chu kì bắt đầu khi máng rỗng và chày nằm trong cối. Nước vào làm moment máng vượt phía chày để nhấc chày lên, rồi máng chúc đổ nước ra nên nhẹ đi để chày giáng xuống cối.',
               'The cycle starts with an empty scoop and the pestle down. Water raises the scoop’s moment to lift the pestle, tipping spills the water out, and the lighter scoop lets the pestle drop.')
           },

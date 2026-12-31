@@ -120,4 +120,72 @@ D['s5-new-substance'] = async function (page) {
   await waitAll(page, 's5-new-substance', ['t-sort-4', 't-sort-all', 't-rust-predict']);
 };
 
+// A wrong guess first, then the two lamp puzzles in the village
+D['s5-clean-energy'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['pred-0', 'tab-sim', 'time-night', 'wind-moderate', 'wind-strong']);
+  await waitTask(page, 't-night-wind');
+  await go(['time-noon']);
+  await waitAll(page, 's5-clean-energy', ['t-predict', 't-night-wind', 't-all-lamps']);
+};
+
+// One wrong basket, the clue, the four tricky animals, then a wrong guess about the two eggs
+D['s5-animal-young'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['pick-egg', 'clue-btn', 'pick-live', 'animal-turtle', 'pick-egg', 'animal-penguin', 'pick-egg', 'animal-bat', 'pick-live']);
+  await waitTask(page, 't-tricky-4');
+  await go(['tab-predict', 'pred-both', 'pred-reveal', 'day-7', 'day-21']);
+  await waitAll(page, 's5-animal-young', ['t-sort-4', 't-tricky-4', 't-predict']);
+};
+
+// A leaf that does not grow, a plant with no tuber, two seeds, two other parts, then a wrong guess about the dishes
+D['s5-new-plants'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['part-la', 'grow-btn', 'part-cu', 'grow-btn', 'part-hat', 'grow-btn', 'plant-ngo', 'part-hat', 'grow-btn']);
+  await waitTask(page, 't-seed');
+  await go(['plant-khoai-tay', 'part-cu', 'grow-btn', 'plant-la-bong', 'part-la', 'grow-btn']);
+  await waitTask(page, 't-other');
+  await go(['tab-predict', 'pred-flood', 'day-next', 'day-next', 'day-next', 'day-next']);
+  await waitAll(page, 's5-new-plants', ['t-seed', 't-other', 't-predict']);
+};
+
+// Two different valleys in the rain; the litter first, which leaves the mud, then the forest; then a wrong guess
+D['s5-environment'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['run-rain', 'exp-factory-bad', 'run-rain']);
+  await waitTask(page, 't-rain');
+  await go(['tab-detective', 'det-litter-good', 'det-rain', 'det-litter-bad', 'det-forest-good', 'det-rain']);
+  await waitTask(page, 't-detective');
+  await go(['tab-predict', 'pred-stay', 'pred-reveal']);
+  await waitAll(page, 's5-environment', ['t-rain', 't-detective', 't-predict']);
+};
+
+// The closed room is refused, then one change at a time; one card in the wrong group; then a wrong guess
+D['s5-fuels'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['win-closed', 'boil-btn', 'win-open', 'boil-btn', 'lid-on', 'boil-btn', 'flame-fit', 'boil-btn']);
+  await waitTask(page, 't-save');
+  await go(['sort', 'xang-liquid', 'cui-solid', 'khi-ga-liquid', 'than-da-solid', 'biogas-gas', 'dau-hoa-liquid', 'check', 'khi-ga-gas', 'check'].map((r) => (r === 'sort' ? 'tab-sort' : r === 'check' ? 'check-sort' : 'sort-' + r)));
+  await waitTask(page, 't-sort');
+  await go(['tab-predict', 'pred-b', 'pred-reveal']);
+  await waitAll(page, 's5-fuels', ['t-save', 't-sort', 't-predict']);
+};
+
+// Two cards swapped first, then right; a cycle that starts in the middle; one card in the wrong group; then a wrong guess
+D['s5-life-cycles'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const put = async (list) => { for (let i = 0; i < 4; i++) await go(['card-' + list[i], 'slot-' + i]); };
+  await put(['egg', 'chrysalis', 'caterpillar', 'butterfly']);
+  await go(['check-wheel', 'clear-wheel']);
+  await put(['egg', 'caterpillar', 'chrysalis', 'butterfly']);
+  await go(['check-wheel', 'species-bean']);
+  await put(['seedling', 'flower-pod', 'seed', 'sprout']);
+  await go(['check-wheel']);
+  await waitTask(page, 't-cycles');
+  await go(['tab-young', 'young-tadpole-diff', 'young-chick-same', 'young-caterpillar-diff', 'young-nymph-diff', 'young-wriggler-diff', 'check-young', 'young-nymph-same', 'check-young']);
+  await waitTask(page, 't-young');
+  await go(['tab-predict', 'pred-stay', 'pred-reveal']);
+  await waitAll(page, 's5-life-cycles', ['t-cycles', 't-young', 't-predict']);
+};
+
 module.exports = D;

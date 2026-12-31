@@ -358,8 +358,8 @@
     ], 2,
       q('Cắn thử một miếng bánh gio mới luộc thấy vị đắng nồng và hơi rát đầu lưỡi. Dấu này nói gì?',
         'A freshly boiled ash cake tastes harsh, bitter, and slightly stinging on the tongue. What does this clue tell you?'),
-      q('Nước tro quá đậm, ngâm quá lâu hoặc rửa chưa kĩ làm còn nhiều chất kiềm dư trong bánh, gây vị nồng đắng.',
-        'Ash water that is too strong, soaking too long, or weak rinsing leaves extra alkali in the cake, causing harshness.'))
+      q('Nước tro quá đậm, ngâm quá lâu hoặc rửa chưa kĩ làm còn nhiều kiềm dư, gây vị nồng đắng. Gặp vậy thì nhả ra, súc miệng, không ăn tiếp và báo người lớn.',
+        'Ash water that is too strong, soaking too long, or weak rinsing leaves extra alkali, causing harshness. If this happens, spit it out, rinse your mouth, stop eating and tell an adult.'))
   ];
 
   var GAMES = [

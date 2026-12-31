@@ -613,7 +613,7 @@
               { text: q('Hoà bột tơi vào bể nước có nhựa mò rồi seo thành tờ', 'Mix loose pulp into a mucilage vat and lift sheets with a screen') }
             ],
             wrongFeedback: q('Con kiểm từng cặp bước: bước trước đã tạo ra thứ mà bước sau cần dùng chưa?', 'Check each pair of steps: has the earlier step produced what the next step needs?'),
-            hint: q('Chưa nấu vôi thì đã có vôi để rửa sạch chưa, và chưa giã tơi thì đã có bột để hoà bể chưa?', 'Before lime cooking is there lime to rinse, and before pounding is there loose pulp for the vat?'),
+            hint: q('Nhìn từng bước, con hỏi: bước này nhận vào thứ gì và để lại thứ gì?', 'For each step, ask: what goes in, and what comes out?'),
             explain: q('Vỏ khô phải ngâm nước cho mềm, nấu với nước vôi để tách chất gắn, rồi rửa sạch vôi và nhặt bỏ vỏ đen. Khi chỉ còn vỏ trắng mới giã tơi thành bột, hoà vào bể có nhựa mò và seo thành tờ.',
               'Dry bark is soaked soft, cooked in limewater to break binders, then rinsed clean of lime and picked free of dark bark. Only then is the white bark pounded into pulp, mixed in the mucilage vat, and formed into sheets.')
           },
