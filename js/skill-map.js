@@ -1282,6 +1282,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-tc-why', 'b8-quail-egg', 'vì sao trứng cút có đốm mà mỗi trứng một kiểu', 'why quail eggs are speckled', 'b8tc-c1 b8tc-p1 b8tc-p2 b8tc-p3 b8tc-a1'),
+    S('b8-tc-act', 'b8-quail-egg', 'tính nhóm trứng khó thấy nở thêm được bao nhiêu cút con, đọc bảng bốn chỗ đẻ và chọn chỗ an toàn cho trứng', 'working out how many more chicks hatch from hidden nests, reading a table of four laying places and choosing one', 'b8tc-c2 b8tc-p4 b8tc-p5 b8tc-p6 b8tc-a2 b8tc-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
