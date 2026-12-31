@@ -75592,5 +75592,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H42V6M58 6V52H92V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H40V50H10ZM60 20H90V50H60Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"38\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"44\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"27\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"32\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"42\" r=\"2\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3304",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-halogens",
+  "title": {
+    "vi": "Ba nguyên tố khác nhau sao cùng thiếu một chấm?",
+    "en": "Why do three different elements need one more dot?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-halogens",
+        "tone": "gold",
+        "label": {
+          "vi": "Fluorine, chlorine và bromine",
+          "en": "Fluorine, chlorine and bromine"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-periodic-table",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng nhóm VIIA",
+          "en": "Same group VIIA"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm đặc điểm chung",
+          "en": "Find a shared feature"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba hàng lần lượt là F, Cl và Br. Mỗi hàng có bảy chấm xanh cho electron lớp ngoài cùng của nguyên tử trung hòa ở trạng thái cơ bản.",
+        "en": "Rows represent F, Cl and Br. Seven teal dots show outer electrons of each neutral ground-state atom."
+      }
+    ],
+    [
+      {
+        "vi": "Chấm cam là electron nhận thêm khi tạo ion halide mang điện tích −1. Các lớp electron bên trong không được vẽ.",
+        "en": "Orange marks the extra electron gained to form a halide ion with charge −1. Inner shells are omitted."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chung số electron ngoài cùng không có nghĩa là cùng tổng số electron hay cùng mức độ phản ứng.",
+    "en": "Equal outer counts do not imply equal total electron counts or reactivity."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chỉ nhìn bảy chấm xanh mà che tên hàng, có xác định được hàng nào là Cl không?",
+      "en": "Can seven teal dots alone identify the Cl row if labels are hidden?"
+    },
+    "choices": [
+      {
+        "vi": "Có",
+        "en": "Yes"
+      },
+      {
+        "vi": "Không",
+        "en": "No"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả ba thẻ đều có bảy chấm xanh. Cần thêm dấu hiệu như số lớp electron.",
+      "en": "All three cards have seven teal dots. Another clue such as shell count is needed."
+    }
+  },
+  "apply": {
+    "vi": "Thêm số lớp electron vào từng thẻ dựa trên chu kì trong bảng tuần hoàn rồi đổi thẻ cho bạn đoán.",
+    "en": "Add shell counts using periodic table periods and ask a friend to identify shuffled cards."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"98\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"98\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"98\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3305",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-vision",
+  "title": {
+    "vi": "Nhìn thấy vật có chắc gọi đúng màu?",
+    "en": "Does seeing an object mean naming its colour correctly?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "gold",
+        "label": {
+          "vi": "Tế bào que và tế bào nón",
+          "en": "Rods and cones"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai nhiệm vụ trên cùng bộ thẻ",
+          "en": "Two tasks on the same cards"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So kết quả theo từng cột",
+          "en": "Compare results by column"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong ánh sáng yếu, tế bào que giúp phát hiện vật nhưng không phân biệt màu. Tế bào nón giúp nhận màu khi đủ sáng.",
+        "en": "In dim light rods aid detection but cannot distinguish colours. Cones support colour vision with sufficient light."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi cột là một thẻ trong trò chơi mô phỏng. Xanh ở hàng trên là phát hiện đúng hình, xanh ở hàng dưới là gọi đúng màu. Xám là chưa đúng.",
+        "en": "Each column is one card in a simulated game. Teal above means correct shape detection and teal below means correct colour naming. Grey means incorrect."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Điểm trò chơi chỉ minh họa sự khác nhau giữa hai nhiệm vụ.",
+    "en": "Game scores only illustrate how the two tasks differ."
+  },
+  "check": {
+    "question": {
+      "vi": "Có mấy thẻ được phát hiện đúng hình nhưng gọi sai màu?",
+      "en": "How many cards had correct shape detection but incorrect colour naming?"
+    },
+    "choices": [
+      {
+        "vi": "5 thẻ",
+        "en": "5 cards"
+      },
+      {
+        "vi": "6 thẻ",
+        "en": "6 cards"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Các cột 5 đến 9 có chấm xanh trên và xám dưới. Cột 10 sai cả hai.",
+      "en": "Columns 5 to 9 show teal above and grey below. Column 10 misses both."
+    }
+  },
+  "apply": {
+    "vi": "Tính tỉ lệ gọi đúng màu trên cả bộ rồi tính lại chỉ trên các thẻ phát hiện đúng hình. Giải thích vì sao hai kết quả khác nhau.",
+    "en": "Find the colour success rate for all cards and then only for correctly detected shapes. Explain the difference."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"14\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"14\" r=\"3.3\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"42\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"42\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"42\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"42\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"42\" r=\"3.3\" fill=\"#cbd5e1\"/><circle cx=\"54\" cy=\"42\" r=\"3.3\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"42\" r=\"3.3\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"42\" r=\"3.3\" fill=\"#cbd5e1\"/><circle cx=\"78\" cy=\"42\" r=\"3.3\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"42\" r=\"3.3\" fill=\"#cbd5e1\"/></svg>"
+  }
+},
+{
+  "id": "s3306",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-softener",
+  "title": {
+    "vi": "Khăn mềm hơn có hút nhiều nước hơn?",
+    "en": "Does a softer towel absorb more water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-softener",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp phủ trên sợi vải",
+          "en": "Coating on fibres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Cân trước và sau khi thấm",
+          "en": "Weigh before and after wetting"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So lượng nước mỗi gam vải",
+          "en": "Compare water per gram of fabric"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đuôi hydrocarbon của chất làm mềm có thể khiến nước khó thấm vào sợi. Hai mẫu cùng loại được thử trong cùng thời gian và để ráo như nhau.",
+        "en": "Hydrocarbon tails in softeners can hinder wetting. Matching fabrics receive equal wetting and draining times."
+      }
+    ],
+    [
+      {
+        "vi": "Cam là khối lượng khô 10 g mỗi mẫu. Xanh là nước giữ lại. Mẫu không xả ở trên cân được 40 g khi ướt, mẫu có xả ở dưới 30 g.",
+        "en": "Orange marks 10 g dry mass each. Teal shows retained water. The untreated sample above weighs 40 g wet and the softened sample below 30 g."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu mô phỏng chỉ so hai mẫu trong điều kiện đã nêu.",
+    "en": "These simulated values compare only the two samples under stated conditions."
+  },
+  "check": {
+    "question": {
+      "vi": "Mỗi gam mẫu khô đã dùng nước xả giữ bao nhiêu gam nước?",
+      "en": "How much water does each dry gram of softened fabric retain?"
+    },
+    "choices": [
+      {
+        "vi": "2 g",
+        "en": "2 g"
+      },
+      {
+        "vi": "3 g",
+        "en": "3 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trừ khối lượng khô trước. Còn 20 g nước trên 10 g vải.",
+      "en": "Subtract dry mass first. That leaves 20 g of water per 10 g of fabric."
+    }
+  },
+  "apply": {
+    "vi": "Dự đoán khối lượng ướt của mẫu không xả nặng 15 g khi khô nếu tỉ lệ giữ nước không đổi.",
+    "en": "Predict wet mass for a 15 g dry untreated sample at the same retention ratio."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H30V22H10ZM10 38H30V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 10H90V22H30ZM30 38H70V50H30Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
