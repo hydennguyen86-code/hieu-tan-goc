@@ -69784,5 +69784,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H94M10 48V9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48H25L30 15L35 48H65L70 15L75 48H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3238",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-vault",
+  "title": {
+    "vi": "Sào có tự tạo thêm năng lượng không?",
+    "en": "Does a pole create extra energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-vault",
+        "tone": "gold",
+        "label": {
+          "vi": "Động năng khi chạy đà",
+          "en": "Kinetic energy from the run"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Sào tạm giữ năng lượng",
+          "en": "The pole stores energy temporarily"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối năng lượng vào và ra",
+          "en": "Balance energy in and out"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô phỏng cho vận động viên 1 600 J động năng ban đầu và thêm 400 J công cơ bắp. Đó là hai phần xanh và cam ở thanh trên.",
+        "en": "A simulation starts with 1,600 J of kinetic energy and adds 400 J of muscular work. These are the teal and orange upper segments."
+      }
+    ],
+    [
+      {
+        "vi": "Sào cong tích trữ rồi trả năng lượng. Ở thanh dưới, thế năng trọng trường tăng 1 800 J. Màu cam gồm động năng còn lại và phần hao phí.",
+        "en": "The pole bends, stores and returns energy. Below, gravitational potential energy rises by 1,800 J. Orange includes remaining kinetic energy and losses."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sào đã duỗi lại ở cuối mô hình nên không cộng thêm năng lượng đàn hồi vào tổng đầu vào.",
+    "en": "The pole is straight again at the end. Its temporary elastic energy is not an extra input."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần cam ở thanh dưới là bao nhiêu?",
+      "en": "How much energy is orange in the lower bar?"
+    },
+    "choices": [
+      {
+        "vi": "600 J",
+        "en": "600 J"
+      },
+      {
+        "vi": "200 J",
+        "en": "200 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng vào là 2 000 J. Trừ 1 800 J còn 200 J.",
+      "en": "Input totals 2,000 J. Subtracting 1,800 J leaves 200 J."
+    }
+  },
+  "apply": {
+    "vi": "Nếu công cơ bắp giảm 100 J còn phần cam dưới giữ nguyên, hãy vẽ lại hai thanh và tìm độ tăng thế năng.",
+    "en": "Reduce muscular work by 100 J while keeping the lower orange amount fixed. Redraw both bars and find the potential energy gain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H74V22H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 10H90V22H74Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 37H82V49H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 37H90V49H82Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3239",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-doubleyolk",
+  "title": {
+    "vi": "Đếm vỏ hay đếm lòng đỏ trong khay?",
+    "en": "Should we count shells or yolks in a tray?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-doubleyolk",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai lòng đỏ chung một vỏ",
+          "en": "Two yolks share one shell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi quả đôi thêm một lòng đỏ",
+          "en": "Each double adds one yolk"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Chọn mẫu số là số quả",
+          "en": "Use the number of eggs as denominator"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi hai lòng đỏ được giải phóng gần nhau, chúng có thể được bọc chung trong một vỏ. Mỗi vòng xám là một quả, mỗi chấm cam là một lòng đỏ.",
+        "en": "Two yolks released close together can share one shell. Each grey circle is one egg and each orange dot one yolk."
+      }
+    ],
+    [
+      {
+        "vi": "Khay minh họa có 10 quả và 12 lòng đỏ. Nếu có x quả đôi và các quả khác đều một lòng đỏ thì 10 + x = 12.",
+        "en": "The model tray has 10 eggs and 12 yolks. With x doubles and only singles otherwise, 10 + x = 12."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là khay minh họa được chọn sẵn, không dùng để ước tính tần suất trong cả đàn.",
+    "en": "This selected tray does not estimate frequency across a flock."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm số quả trong khay có hai lòng đỏ?",
+      "en": "What percentage of eggs in this tray have two yolks?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "40%",
+        "en": "40%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai quả đôi trong mười quả chiếm 20%. Bốn là số lòng đỏ trong hai quả đó.",
+      "en": "Two doubles among ten eggs give 20%. Four counts the yolks in those two eggs."
+    }
+  },
+  "apply": {
+    "vi": "Một khay khác có 15 quả và 18 lòng đỏ, mỗi quả có một hoặc hai lòng đỏ. So tỉ lệ quả đôi với khay đầu.",
+    "en": "Another tray has 15 eggs and 18 yolks, each egg single or double. Compare the double rate with the first tray."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"15\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"10\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"15\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"26\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"15\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"50\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"15\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"15\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"90\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"45\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"10\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"45\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"30\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"45\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"46\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"45\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"45\" r=\"9\" fill=\"#cbd5e1\"/><circle cx=\"90\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3240",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-nuclear-power",
+  "title": {
+    "vi": "Vì sao bảng tin nhà máy ghi hai mức công suất?",
+    "en": "Why does a power station list two power ratings?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-nuclear-power",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt từ phân hạch",
+          "en": "Heat from fission"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Máy phát cung cấp điện",
+          "en": "A generator supplies electricity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ chuyển thành điện",
+          "en": "Electrical conversion efficiency"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sơ đồ nhà máy, nhiệt tạo hơi nước để quay turbine nối với máy phát. Thanh trên biểu diễn công suất nhiệt 2 000 MW.",
+        "en": "In this station diagram heat produces steam to spin a turbine connected to a generator. The upper bar represents 2,000 MW of thermal power."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh dưới chia cùng mức đầu vào thành 700 MW điện màu xanh và 1 300 MW còn lại chủ yếu dưới dạng nhiệt.",
+        "en": "The lower bar splits the same input into 700 MW of electricity in teal and 1,300 MW remaining mostly as heat."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các giá trị minh họa trạng thái ổn định. MW đo công suất, MWh đo năng lượng.",
+    "en": "These are illustrative steady values. MW measures power and MWh measures energy."
+  },
+  "check": {
+    "question": {
+      "vi": "Hiệu suất chuyển nhiệt thành điện của mô hình là bao nhiêu?",
+      "en": "What is the model’s thermal-to-electric efficiency?"
+    },
+    "choices": [
+      {
+        "vi": "35%",
+        "en": "35%"
+      },
+      {
+        "vi": "65%",
+        "en": "65%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy công suất điện 700 chia công suất nhiệt 2 000 được 0,35.",
+      "en": "Divide electrical output 700 by thermal input 2,000 to get 0.35."
+    }
+  },
+  "apply": {
+    "vi": "Nếu công suất điện giữ nguyên trong 3 giờ, tính điện năng tạo ra và ghi đúng đơn vị.",
+    "en": "If electric power stays constant for three hours, calculate the electrical energy generated with its unit."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V22H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38H38V50H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 38H90V50H38Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
