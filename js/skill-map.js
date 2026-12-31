@@ -1367,6 +1367,8 @@
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
     S('p8-tx-rule', 'p8-thermal-expansion', 'chất rắn, lỏng, khí nở ra khi nóng, co lại khi lạnh', 'solids, liquids and gases expand when heated', 'p8tx-chk1 p8tx-p1 p8tx-p4'),
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
+    S('p8-gc-why', 'p8-hot-glass', 'vì sao rót nước sôi vào ly thuỷ tinh có khi nghe cái tách rồi nứt', 'why a glass can crack when boiling water is poured in', 'p8gc-c1 p8gc-p1 p8gc-p2 p8gc-p3 p8gc-a1'),
+    S('p8-gc-act', 'p8-hot-glass', 'tính hai mặt thành ly nở lệch nhau bao nhiêu, đọc bảng bốn cái ly và chọn ly hợp để rót trà nóng', 'working out how unevenly two faces of a glass expand, reading a table of four glasses and choosing one', 'p8gc-c2 p8gc-p4 p8gc-p5 p8gc-p6 p8gc-a2 p8gc-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
