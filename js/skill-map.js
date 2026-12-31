@@ -1587,6 +1587,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-nt-why', 'p8-soft-tyre', 'vì sao bánh xe non hơi bẹt rộng ra dưới đáy và đạp nặng chân hơn', 'why a soft bicycle tyre spreads out and feels heavy to ride', 'p8nt-c1 p8nt-p1 p8nt-p2 p8nt-p3 p8nt-a1'),
+    S('p8-nt-act', 'p8-soft-tyre', 'tính diện tích chỗ bẹt từ lực đè và áp suất, đọc bảng bốn bánh xe và chọn bánh hợp', 'working out the contact patch from load and pressure, reading a table of four tyres and choosing one', 'p8nt-c2 p8nt-p4 p8nt-p5 p8nt-p6 p8nt-a2 p8nt-a3'),
     S('p8-bx-why', 'p8-cake-thread', 'vì sao sợi chỉ mềm lại cắt được đòn bánh tét gọn gàng', 'why a soft thread slices a sticky rice cake neatly', 'p8bx-c1 p8bx-p1 p8bx-p2 p8bx-p3 p8bx-a1'),
     S('p8-bx-act', 'p8-cake-thread', 'tính áp suất dưới sợi chỉ, đọc bảng bốn loại chỉ và chọn loại hợp', 'working out the pressure under a thread, reading a table of four threads and choosing one', 'p8bx-c2 p8bx-p4 p8bx-p5 p8bx-p6 p8bx-a2 p8bx-a3'),
     S('p8-vr-why', 'p8-tube-bubbles', 'vì sao dìm ruột xe xuống nước thì thấy ngay chỗ thủng', 'why bubbles in a basin point to the hole in an inner tube', 'p8vr-c1 p8vr-p1 p8vr-p2 p8vr-p3 p8vr-a1'),
