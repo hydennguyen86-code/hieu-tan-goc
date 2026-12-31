@@ -75328,5 +75328,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 45L14 15L23 45L32 15L41 45L50 15L59 45L68 15L77 45L86 15L94 45Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 53H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3301",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-dryice",
+  "title": {
+    "vi": "Sương trắng trên sân khấu có phải khí CO₂?",
+    "en": "Is white stage fog carbon dioxide gas?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-dryice",
+        "tone": "gold",
+        "label": {
+          "vi": "Đá khô thăng hoa",
+          "en": "Dry ice sublimates"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo khoảng cách qua mốc 0",
+          "en": "Measure across zero"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-thermal-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Không khí ẩm bị làm lạnh",
+          "en": "Humid air cools"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở áp suất khí quyển thông thường, đá khô chuyển thẳng thành CO₂ khí không màu. Chấm xanh là nhiệt độ đá khô làm tròn −79 °C.",
+        "en": "At normal atmospheric pressure dry ice changes directly into colourless carbon dioxide gas. Teal marks its approximate temperature of −79 °C."
+      }
+    ],
+    [
+      {
+        "vi": "Vạch đứng là 0 °C, chấm cam là không khí ở 25 °C. Khi không khí ẩm lạnh đi đủ mức, hơi nước ngưng tụ thành các giọt nhỏ tán xạ ánh sáng.",
+        "en": "The tick marks 0 °C and orange marks air at 25 °C. Sufficient cooling of humid air condenses water vapour into tiny light-scattering droplets."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đám sương nhìn thấy chủ yếu là giọt nước. Hình chỉ so hai nhiệt độ ban đầu.",
+    "en": "The visible fog is mostly water droplets. The diagram compares initial temperatures only."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai chấm cách nhau bao nhiêu độ trên trục nhiệt độ?",
+      "en": "What temperature difference separates the dots?"
+    },
+    "choices": [
+      {
+        "vi": "104 °C",
+        "en": "104 °C"
+      },
+      {
+        "vi": "54 °C",
+        "en": "54 °C"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ −79 tới 0 là 79 độ, rồi thêm 25 độ nữa.",
+      "en": "From −79 to zero is 79 degrees, followed by another 25."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại trục với không khí ở 15 °C. Tính độ chênh mới và nêu thêm dữ kiện cần để dự đoán lượng sương.",
+    "en": "Redraw for air at 15 °C. Find the new difference and name another variable needed to predict fog quantity."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 38H90M69 31V45\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"13.7\" cy=\"38\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86.5\" cy=\"38\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3302",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-muscle",
+  "title": {
+    "vi": "Khi cơ co, sợi nào ngắn đi trên hình?",
+    "en": "Which filament shortens in the diagram?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-muscle",
+        "tone": "gold",
+        "label": {
+          "vi": "Các sợi trượt tương đối",
+          "en": "Filaments slide past each other"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo chiều dài giữa hai vạch",
+          "en": "Measure between boundaries"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính tỉ lệ co ngắn",
+          "en": "Calculate fractional shortening"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình một đơn vị co cơ dùng xanh cho actin và cam cho myosin. Hai vạch đứng là ranh giới. Hàng dưới là sau khi co.",
+        "en": "A model contractile unit shows actin in teal and myosin in orange. Vertical lines mark boundaries. The lower row shows contraction."
+      }
+    ],
+    [
+      {
+        "vi": "Trên bản vẽ, mỗi sợi xanh vẫn dài 3 cm và sợi cam vẫn dài 4 cm. Khoảng giữa hai vạch giảm từ 8 xuống 6 cm do các sợi chồng lên nhau nhiều hơn.",
+        "en": "On paper each teal filament stays 3 cm and orange stays 4 cm. Greater overlap reduces boundary spacing from 8 to 6 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là kích thước mô hình phóng đại. Cả hai loại sợi đều giữ chiều dài.",
+    "en": "Dimensions are for an enlarged model. Both filament types keep their lengths."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng giữa hai vạch giảm bao nhiêu phần trăm?",
+      "en": "By what percentage does boundary spacing decrease?"
+    },
+    "choices": [
+      {
+        "vi": "75%",
+        "en": "75%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Giảm 2 cm so với 8 cm ban đầu. 75% là phần còn lại.",
+      "en": "The decrease is 2 cm out of the original 8 cm. The remaining fraction is 75%."
+    }
+  },
+  "apply": {
+    "vi": "Đo phần chồng nhau ở bên trái trước và sau co bằng cách chiếu hai đoạn lên cùng một trục.",
+    "en": "Project the two segments onto one axis and measure the left overlap before and after contraction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V23M90 8V23M20 37V52M80 37V52\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H40M60 12H90M20 41H50M50 41H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 19H70M30 48H70\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3303",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-gluten",
+  "title": {
+    "vi": "Bột nở thêm một nửa có nghĩa khối lượng tăng một nửa?",
+    "en": "Does dough gaining half its volume gain half its mass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-gluten",
+        "tone": "gold",
+        "label": {
+          "vi": "Lưới gluten giữ khí",
+          "en": "Gluten traps gas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-prisms",
+        "tone": "blue",
+        "label": {
+          "vi": "Khuôn có đáy không đổi",
+          "en": "Constant base area"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính mức tăng thể tích",
+          "en": "Find the volume increase"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mạng protein trong bột mì giữ các bóng khí. Hai hình cùng mô tả một khối bột ở hai thời điểm, các chấm chỉ minh họa bóng khí.",
+        "en": "A protein network traps gas bubbles. Both sketches show the same dough at different times. Dots merely illustrate bubbles."
+      }
+    ],
+    [
+      {
+        "vi": "Trong khuôn thành thẳng có đáy 100 cm², bột cao từ 4 lên 6 cm. Coi mặt bột phẳng, thể tích tăng từ 400 lên 600 cm³.",
+        "en": "In a straight-sided tin with a 100 cm² base the dough rises from 4 to 6 cm. Assuming a flat top, volume grows from 400 to 600 cm³."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khí chiếm chỗ nên chỉ đo thể tích chưa đủ để kết luận về khối lượng.",
+    "en": "Gas occupies space, so volume alone cannot determine mass."
+  },
+  "check": {
+    "question": {
+      "vi": "Thể tích tăng bao nhiêu phần trăm so với đầu?",
+      "en": "What percentage volume increase occurred?"
+    },
+    "choices": [
+      {
+        "vi": "150%",
+        "en": "150%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tăng 200 trên 400 cm³. Thể tích cuối bằng 150% thể tích đầu.",
+      "en": "The gain is 200 out of 400 cm³. Final volume is 150% of the original."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chuyển nguyên thể tích cuối sang khuôn đáy 150 cm², mặt bột phẳng sẽ cao bao nhiêu?",
+    "en": "Transfer the same final volume to a tin with a 150 cm² base. How high is the flat top?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H42V6M58 6V52H92V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H40V50H10ZM60 20H90V50H60Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"38\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"44\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"27\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"32\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"42\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
