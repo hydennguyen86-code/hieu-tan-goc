@@ -51,7 +51,7 @@
       bi(107, 126, 'BÊN BỐ', 'DAD’S SIDE', { fill: BLUE }) +
       '<rect x="208" y="24" width="170" height="140" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
       person(260, 56, GREEN, { f: 1, s: 1.2 }) + person(326, 56, '#22c55e', { f: 1, s: 1.2 }) +
-      bi(293, 126, 'BÊN MẸ', 'Mum’S SIDE', { fill: GREEN }) +
+      bi(293, 126, 'BÊN MẸ', 'MUM’S SIDE', { fill: GREEN }) +
       bi(200, 200, 'CÔ HAY DÌ?', 'CO OR DI?', { size: 24, fill: ORANGE }),
       256
     );
@@ -75,7 +75,7 @@
     return figBranch(BLUE, '#3b82f6', '#eff6ff', '#60a5fa', ['ÔNG BÀ NỘI', 'DAD’S PARENTS'], [['BỐ', 'DAD', 0], ['CÔ', 'AUNT CO', 1], ['CHÚ', 'UNCLE CHU', 0]]);
   }
   function figChainMaternal() {
-    return figBranch(GREEN, '#22a65a', '#f0fdf4', '#4ade80', ['ÔNG BÀ NGOẠI', 'Mum’S PARENTS'], [['MẸ', 'Mum', 1], ['DÌ', 'AUNT DI', 1], ['CẬU', 'UNCLE CAU', 0]]);
+    return figBranch(GREEN, '#22a65a', '#f0fdf4', '#4ade80', ['ÔNG BÀ NGOẠI', 'MUM’S PARENTS'], [['MẸ', 'MUM', 1], ['DÌ', 'AUNT DI', 1], ['CẬU', 'UNCLE CAU', 0]]);
   }
 
   function figChainDays() {
@@ -104,7 +104,7 @@
       bi(107, 124, 'HỌ NỘI', 'DAD’S SIDE', { fill: BLUE }) +
       '<rect x="208" y="24" width="170" height="138" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
       person(266, 54, GREEN, { old: 1, s: 1.2 }) + person(320, 54, '#22a65a', { old: 1, f: 1, s: 1.2 }) +
-      bi(293, 124, 'HỌ NGOẠI', 'Mum’S SIDE', { fill: GREEN }) +
+      bi(293, 124, 'HỌ NGOẠI', 'MUM’S SIDE', { fill: GREEN }) +
       '<rect x="22" y="176" width="356" height="76" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
       cake(72, 214) +
       bi(236, 208, 'NGÀY KỈ NIỆM', 'SPECIAL DAYS', { fill: ORANGE }),

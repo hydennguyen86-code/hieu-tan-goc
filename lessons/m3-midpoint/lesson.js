@@ -39,7 +39,7 @@
       '<text x="' + xB + '" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">B</text>' +
       '<text x="' + ((xA + xM) / 2) + '" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="' + ORANGE + '">4 cm</text>' +
       '<text x="' + ((xM + xB) / 2) + '" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="' + BLUE + '">8 cm</text>' +
-      t(200, 174, 'ĐÈN TREO LỆCH', 'LANTERN OFF-Centre', { size: 22, weight: 800, fill: ORANGE, anchor: 'middle' }),
+      t(200, 174, 'ĐÈN TREO LỆCH', 'LANTERN OFF-CENTRE', { size: 22, weight: 800, fill: ORANGE, anchor: 'middle' }),
       242
     );
   }
