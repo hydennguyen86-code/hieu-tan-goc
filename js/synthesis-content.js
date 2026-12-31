@@ -77440,5 +77440,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H50M10 36H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 18H70M10 46H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3325",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-arrhenius",
+  "title": {
+    "vi": "Tăng nhiệt đều thì tốc độ có tăng đều?",
+    "en": "Do equal temperature steps give equal rate increases?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-arrhenius",
+        "tone": "gold",
+        "label": {
+          "vi": "Năng lượng hoạt hóa",
+          "en": "Activation energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhân liên tiếp một hệ số",
+          "en": "Repeat a multiplier"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "So chiều cao các cột",
+          "en": "Compare bar heights"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi nhiệt độ tăng, nhiều va chạm có đủ năng lượng để phản ứng. Trong trò chơi mô phỏng, mỗi nấc tăng nhiệt làm hằng số tốc độ tăng gấp đôi.",
+        "en": "At higher temperatures more collisions have enough energy to react. In the simulation each temperature step doubles the rate constant."
+      }
+    ],
+    [
+      {
+        "vi": "Bốn cột biểu diễn giá trị tương đối 1, 2, 4, 8. Hiệu liên tiếp là 1, 2, 4 dù tỉ số luôn là 2.",
+        "en": "Bars show relative values 1, 2, 4, 8. Differences are 1, 2, 4 while ratios stay at two."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hệ số 2 là giả định của trò chơi. Phương trình Arrhenius không quy định mọi phản ứng đều tăng gấp đôi.",
+    "en": "Doubling is a game assumption. The Arrhenius equation does not prescribe universal doubling."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ cột đầu đến cột cuối có mấy lần nhân đôi?",
+      "en": "How many doublings separate first and last bars?"
+    },
+    "choices": [
+      {
+        "vi": "3",
+        "en": "3"
+      },
+      {
+        "vi": "4",
+        "en": "4"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn cột có ba khoảng, nên 2³ = 8.",
+      "en": "Four bars span three steps, so 2³ = 8."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một cột theo quy luật rồi tính hiệu giữa hai cột cuối. Vì sao cộng 2 mỗi lần không phù hợp?",
+    "en": "Extend the pattern by one bar and find the last difference. Why would adding two each time fail?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 52V47\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 52V42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 52V32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 52V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3326",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-salts",
+  "title": {
+    "vi": "Dung dịch nào giữ pH gần mức ban đầu hơn?",
+    "en": "Which solution keeps pH closer to its starting value?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-salts",
+        "tone": "gold",
+        "label": {
+          "vi": "Hệ đệm hạn chế biến đổi pH",
+          "en": "A buffer limits pH change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "So cùng lượng acid thêm vào",
+          "en": "Compare equal additions of acid"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Đo độ dịch chuyển trên trục",
+          "en": "Measure shifts on a scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, hai mẫu cùng thể tích bắt đầu ở pH 7 bên phải. Cùng một lượng nhỏ acid làm pH mẫu trên xuống 6,8 và mẫu dưới xuống 5,4.",
+        "en": "In a simulation equal volumes start at pH 7 on the right. Equal small acid additions lower the upper sample to 6.8 and the lower to 5.4."
+      }
+    ],
+    [
+      {
+        "vi": "Hai trục cùng thang từ pH 5 đến 7. Đoạn cam càng ngắn thì pH thay đổi càng ít. Chấm xanh là số đọc sau cùng.",
+        "en": "Both scales run from pH 5 to 7. Shorter orange spans mean smaller changes. Teal dots mark final readings."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "So độ giảm pH, không dùng tỉ số này để suy ra tỉ số nồng độ ion H⁺.",
+    "en": "Compare pH drops only. Their ratio is not a hydrogen ion concentration ratio."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ giảm pH ở mẫu dưới gấp mấy lần mẫu trên?",
+      "en": "How many times greater is the lower sample’s pH drop than the upper one’s?"
+    },
+    "choices": [
+      {
+        "vi": "2 lần",
+        "en": "Twofold"
+      },
+      {
+        "vi": "8 lần",
+        "en": "Eightfold"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai mức giảm là 1,6 và 0,2. Chia 1,6 cho 0,2 được 8.",
+      "en": "The drops are 1.6 and 0.2. Dividing gives eight."
+    }
+  },
+  "apply": {
+    "vi": "Đặt thêm một điểm ở pH 6,4. Độ giảm của mẫu này nằm giữa hai mẫu cũ như thế nào?",
+    "en": "Plot another reading at pH 6.4 and compare its drop with the original two."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 14H82M90 44H26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3327",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-amine",
+  "title": {
+    "vi": "Ba thẻ amine khác nhau ở đâu?",
+    "en": "What distinguishes these three amine cards?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-amine",
+        "tone": "gold",
+        "label": {
+          "vi": "Nitrogen là tâm của thẻ",
+          "en": "Nitrogen at the centre"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc nhóm gắn trực tiếp",
+          "en": "Read directly attached groups"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Phân loại theo số nhóm carbon",
+          "en": "Classify by attached carbon groups"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi tâm xanh là N. Mỗi chấm cam tượng trưng một nhóm CH₃ và mỗi chấm xám là H gắn trực tiếp với N.",
+        "en": "Each teal centre is N. Orange dots stand for CH₃ groups and grey dots for H directly bound to N."
+      }
+    ],
+    [
+      {
+        "vi": "Từ trái sang phải có một, hai rồi ba nhóm methyl gắn với N. Đó là amine bậc một, hai và ba.",
+        "en": "From left to right one, two and three methyl groups attach to N, giving primary, secondary and tertiary amines."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thẻ phẳng chỉ mô tả liên kết. Không đếm H trong CH₃ như H gắn với N.",
+    "en": "Flat cards show connectivity. Hydrogens in CH₃ do not count as N-bound H."
+  },
+  "check": {
+    "question": {
+      "vi": "Thẻ giữa có bao nhiêu liên kết N–H?",
+      "en": "How many N–H bonds are on the middle card?"
+    },
+    "choices": [
+      {
+        "vi": "2",
+        "en": "2"
+      },
+      {
+        "vi": "1",
+        "en": "1"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai nhánh cam và một nhánh xám tương ứng với (CH₃)₂NH.",
+      "en": "Two orange branches and one grey branch represent (CH₃)₂NH."
+    }
+  },
+  "apply": {
+    "vi": "Thay một nhóm methyl ở thẻ giữa bằng nhóm ethyl. Bậc amine có đổi không? Giải thích bằng số nhánh gắn với N.",
+    "en": "Replace one middle-card methyl with ethyl. Does the amine class change? Explain using the branches on N."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M17 30V10M17 30l-11 14M17 30l11 14\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"17\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"6\" cy=\"44\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"28\" cy=\"44\" r=\"4\" fill=\"#94a3b8\"/><path d=\"M50 30V10M50 30l-11 14M50 30l11 14\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"39\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"61\" cy=\"44\" r=\"4\" fill=\"#94a3b8\"/><path d=\"M83 30V10M83 30l-11 14M83 30l11 14\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"83\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"94\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
