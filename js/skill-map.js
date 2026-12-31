@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-mi-why', 'p8-cane-press', 'vì sao hai trục lăn ép được cây mía cứng ra nước, và tay quay lớn giúp gì', 'how two rollers squeeze juice from hard cane when bare hands cannot, and why the cane is folded and pressed again', 'p8mi-c1 p8mi-p1 p8mi-p2 p8mi-p3 p8mi-a1'),
+    S('p8-mi-act', 'p8-cane-press', 'tính lực ở mép trục từ lực đẩy tay quay, đọc bảng bốn máy ép và chọn chiếc hợp với quán nhỏ', 'working out the force at the roller from a push on the crank, reading a table of four presses and choosing one', 'p8mi-c2 p8mi-p4 p8mi-p5 p8mi-p6 p8mi-a2 p8mi-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
