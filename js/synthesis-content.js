@@ -85096,5 +85096,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 16h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"19\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><path d=\"M33 16h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><path d=\"M57 16h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"57\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><path d=\"M81 16h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><path d=\"M9 44h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"19\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><path d=\"M33 44h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><path d=\"M57 44h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"57\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><path d=\"M81 44h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3412",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-excretion",
+  "title": {
+    "vi": "Lọc qua rồi có mất hết không?",
+    "en": "Is everything filtered lost?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-excretion",
+        "tone": "gold",
+        "label": {
+          "vi": "Cân bằng nội môi",
+          "en": "Homeostasis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-excretion",
+        "tone": "blue",
+        "label": {
+          "vi": "Tái hấp thu",
+          "en": "Reabsorption"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính phần còn lại",
+          "en": "Find the remainder"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thận giúp điều hoà lượng nước trong cơ thể. Một phần nước đã lọc được đưa từ ống thận trở về máu.",
+        "en": "Kidneys help regulate body water. Water can return from kidney tubules to the blood after filtration."
+      }
+    ],
+    [
+      {
+        "vi": "Trong trò chơi, thanh trên là 20 thẻ nước đã lọc. Thanh giữa là 18 thẻ trả lại. Đoạn cam là phần còn lại.",
+        "en": "In the game the upper bar represents 20 filtered water tokens. The middle shows 18 returned. Orange marks the rest."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các thẻ chỉ minh hoạ cách cân đối lượng nước. Tỉ lệ trong trò chơi không phải số đo sinh lý.",
+    "en": "Tokens illustrate water accounting. Game proportions are not physiological measurements."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm thẻ đã lọc không được trả lại?",
+      "en": "What percentage of filtered tokens are not returned?"
+    },
+    "choices": [
+      {
+        "vi": "90%",
+        "en": "90%"
+      },
+      {
+        "vi": "10%",
+        "en": "10%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Còn hai trong 20 thẻ. Chia 2 cho 20 được 0,1 tức 10%.",
+      "en": "Two of twenty remain. Two divided by twenty gives 0.1 or 10%."
+    }
+  },
+  "apply": {
+    "vi": "Lượt sau vẫn lọc 20 thẻ nhưng trả lại 19. Phần còn lại giảm bao nhiêu phần trăm so với hai thẻ ban đầu?",
+    "en": "Next round returns 19 of 20. By what percentage does the remainder fall compared with the original two?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3413",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-dialysis",
+  "title": {
+    "vi": "Hai ngăn bằng nhau, hạt nhỏ đi về đâu?",
+    "en": "Equal compartments, where do small particles go?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-dialysis",
+        "tone": "gold",
+        "label": {
+          "vi": "Lọc máu",
+          "en": "Dialysis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-membrane",
+        "tone": "blue",
+        "label": {
+          "vi": "Màng chọn lọc",
+          "en": "Selective membrane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm hạt hai bên",
+          "en": "Compare counts"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong lọc máu, một số chất tan nhỏ có thể khuếch tán qua màng. Tế bào máu vẫn ở phía máu.",
+        "en": "In dialysis some small solutes can diffuse across a membrane. Blood cells stay on the blood side."
+      }
+    ],
+    [
+      {
+        "vi": "Hai ngăn kín có thể tích bằng nhau. Màng giữa chỉ cho hạt cam qua. Bên trái có sáu hạt cam, bên phải có hai.",
+        "en": "Two closed compartments have equal volumes. Only orange particles can cross. Six orange particles start on the left and two on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình tĩnh bỏ qua dòng chảy. Chỉ tính số hạt cam chuyển ròng.",
+    "en": "This static model omits flow. Count only the net transfer of orange particles."
+  },
+  "check": {
+    "question": {
+      "vi": "Để mỗi bên có bốn hạt cam, cần chuyển ròng bao nhiêu từ trái sang phải?",
+      "en": "What net transfer from left to right gives four orange particles on each side?"
+    },
+    "choices": [
+      {
+        "vi": "2 hạt",
+        "en": "2 particles"
+      },
+      {
+        "vi": "4 hạt",
+        "en": "4 particles"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bên trái bớt hai còn bốn, bên phải thêm hai thành bốn. Hạt xanh không qua màng.",
+      "en": "Six minus two and two plus two both give four. Teal particles stay put."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại khi hai bên có số hạt cam bằng nhau. Nếu mỗi bên có một hạt đi sang bên kia thì số đếm thay đổi không?",
+    "en": "Redraw equal orange counts. If one particle crosses each way, do the counts change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V55\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"27\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"27\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"27\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"17\" cy=\"45\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"45\" r=\"7\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3414",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-chromosome-mutation",
+  "title": {
+    "vi": "Dải màu đổi thứ tự mà không mất ô",
+    "en": "When a strip changes order without losing tiles"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-chromosome-mutation",
+        "tone": "gold",
+        "label": {
+          "vi": "Đảo đoạn",
+          "en": "Inversion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-chromosome",
+        "tone": "blue",
+        "label": {
+          "vi": "Trật tự trên nhiễm sắc thể",
+          "en": "Chromosome order"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "green",
+        "label": {
+          "vi": "Đối xứng trên dải",
+          "en": "Mirror order"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đảo đoạn làm một đoạn nhiễm sắc thể đổi hướng. Ta dùng các ô màu để theo dõi thứ tự các mốc.",
+        "en": "An inversion reverses a chromosome segment. Coloured tiles track marker order."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng trên đọc từ trái sang phải là A B C D E. Lật thứ tự ba ô giữa cho hàng dưới A D C B E.",
+        "en": "The upper row reads A B C D E. Reversing the middle three gives A D C B E below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô chỉ biểu diễn vị trí một mốc, không biểu diễn hướng bên trong mốc.",
+    "en": "Each tile shows a marker position, not its internal orientation."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu mốc đổi vị trí trên dải?",
+      "en": "How many markers change position on the strip?"
+    },
+    "choices": [
+      {
+        "vi": "2 mốc",
+        "en": "2 markers"
+      },
+      {
+        "vi": "3 mốc",
+        "en": "3 markers"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "B và D đổi chỗ. C thuộc đoạn bị đảo nhưng vẫn ở giữa.",
+      "en": "B and D swap places. C belongs to the reversed segment but stays in the middle."
+    }
+  },
+  "apply": {
+    "vi": "Trên giấy, đảo bốn ô đầu của dải ban đầu. Viết thứ tự mới và đếm số mốc đổi vị trí.",
+    "en": "Reverse the first four original tiles on paper. Write the new order and count displaced markers."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 8h14v14h-14Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 8h14v14h-14Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 8h14v14h-14Z\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 8h14v14h-14Z\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 8h14v14h-14Z\" fill=\"#64748b\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 38h14v14h-14Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 38h14v14h-14Z\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 38h14v14h-14Z\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 38h14v14h-14Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 38h14v14h-14Z\" fill=\"#64748b\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
