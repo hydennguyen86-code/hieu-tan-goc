@@ -59224,5 +59224,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H60M10 30H85M10 50H65\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M60 5V55\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3118",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-propositions",
+  "title": {
+    "vi": "Trở lại đúng chỗ cũ có chứng minh đã đứng yên?",
+    "en": "Does returning to the starting point prove there was no motion?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-propositions",
+        "tone": "gold",
+        "label": {
+          "vi": "Nếu đứng yên thì vị trí đầu và cuối trùng nhau",
+          "en": "Rest implies matching initial and final positions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-position-graph",
+        "tone": "blue",
+        "label": {
+          "vi": "Thử đảo chiều mệnh đề",
+          "en": "Try the converse"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm một phản ví dụ trên đồ thị",
+          "en": "Find a counterexample on the graph"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang là thời gian, trục đứng là vị trí trên đường thẳng. Hai điểm cam có cùng độ cao.",
+        "en": "Time runs horizontally and position vertically. Both orange points share the same height."
+      }
+    ],
+    [
+      {
+        "vi": "Người đi từ nhà tới thư viện rồi trở về. Hai vị trí đầu cuối trùng nhau nhưng đường biểu diễn không nằm ngang.",
+        "en": "A walker goes from home to the library and back. The endpoints match but the graph is not horizontal."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một phản ví dụ đủ bác bỏ phát biểu cho mọi hành trình.",
+    "en": "One counterexample refutes a claim about every trip."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu thư viện cách nhà 400 m và người đó đi thẳng cả hai lượt, quãng đường là bao nhiêu?",
+      "en": "If the library is 400 m from home and both legs are direct, what is the distance travelled?"
+    },
+    "choices": [
+      {
+        "vi": "0 m",
+        "en": "0 m"
+      },
+      {
+        "vi": "800 m",
+        "en": "800 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Độ dịch chuyển bằng 0 còn tổng quãng đường là 400 + 400 m.",
+      "en": "Displacement is zero while distance totals 400 + 400 m."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đồ thị người đứng yên suốt cùng khoảng thời gian rồi so hai đầu mút.",
+    "en": "Draw the position graph for someone staying still over the same time and compare endpoints."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 7V51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44L50 10L90 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3119",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-photosynthesis",
+  "title": {
+    "vi": "Thêm ánh sáng có luôn làm cây quang hợp nhanh hơn?",
+    "en": "Does more light always speed up photosynthesis?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-photosynthesis",
+        "tone": "gold",
+        "label": {
+          "vi": "Bốn mức sáng tăng dần",
+          "en": "Four increasing light levels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Tốc độ tương đối là 3, 10, 15 và 15",
+          "en": "Relative rates are 3, 10, 15 and 15"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Hai điểm cuối ngang nhau",
+          "en": "Last two points are level"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dữ liệu mô phỏng cho một lá ở bốn mức sáng cách đều. Tốc độ tăng mạnh nhất từ lần đo đầu sang lần hai.",
+        "en": "Model data for one leaf use four evenly spaced light levels. The largest increase occurs between readings one and two."
+      }
+    ],
+    [
+      {
+        "vi": "Từ mức ba lên mức bốn, tốc độ không tăng thêm. Có thể yếu tố khác đang giới hạn quá trình.",
+        "en": "From level three to four the rate stops rising. Another factor may be limiting the process."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ từ đường này chưa biết yếu tố giới hạn là CO₂, nhiệt độ hay nguyên nhân khác.",
+    "en": "This graph alone cannot identify carbon dioxide, temperature or another factor as the limit."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn kiểm tra riêng ảnh hưởng của CO₂ trong mô phỏng ở mức sáng bốn, nên đổi gì?",
+      "en": "To isolate the effect of carbon dioxide at light level four in the model, what should change?"
+    },
+    "choices": [
+      {
+        "vi": "Chỉ nồng độ CO₂",
+        "en": "Only carbon dioxide concentration"
+      },
+      {
+        "vi": "Cả CO₂ lẫn nhiệt độ",
+        "en": "Both carbon dioxide and temperature"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đổi hai yếu tố cùng lúc khiến ta không tách được tác động của từng yếu tố.",
+      "en": "Changing both together prevents isolating their effects."
+    }
+  },
+  "apply": {
+    "vi": "Tính mức tăng của tốc độ ở ba khoảng liên tiếp và vẽ ba cột.",
+    "en": "Calculate the three successive increases and draw three bars."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 45L36 31L60 21L84 21\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"36\" cy=\"31\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"21\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"84\" cy=\"21\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3120",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-biosphere",
+  "title": {
+    "vi": "Cùng lượng mưa năm, cây có gặp mùa khô như nhau?",
+    "en": "Does equal annual rainfall mean similar dry seasons?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-biosphere",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai vùng đều nhận 1 200 mm mỗi năm",
+          "en": "Both regions receive 1,200 mm a year"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi nhóm gồm bốn quý",
+          "en": "Each group shows four quarters"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So lượng mưa từng quý",
+          "en": "Compare quarterly rainfall"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình vùng xanh có 300 mm mỗi quý. Vùng cam lần lượt có 840, 240, 60 và 60 mm.",
+        "en": "The green model region gets 300 mm each quarter. Orange gets 840, 240, 60 and 60 mm."
+      }
+    ],
+    [
+      {
+        "vi": "Nửa cuối năm vùng xanh nhận 600 mm, vùng cam chỉ nhận 120 mm. Cùng tổng năm vẫn có thể khác mùa thiếu nước.",
+        "en": "In the second half green gets 600 mm and orange only 120 mm. Equal annual totals can hide seasonal shortages."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cần thêm dữ liệu về nhiệt độ, bốc hơi và khả năng giữ nước của đất để đánh giá nước cây dùng được.",
+    "en": "Temperature, evaporation and soil water retention also matter for plant water availability."
+  },
+  "check": {
+    "question": {
+      "vi": "Vùng cam nhận bao nhiêu phần trăm lượng mưa năm trong hai quý cuối?",
+      "en": "What fraction of annual rain falls in the final two orange quarters?"
+    },
+    "choices": [
+      {
+        "vi": "10%",
+        "en": "10%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cộng 60 và 60 rồi chia cho 1 200 được 0,1.",
+      "en": "Add 60 and 60 then divide by 1,200 to get 0.1."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ cách phân bố thứ ba có cùng tổng năm và quý cuối không mưa.",
+    "en": "Draw a third pattern with the same annual total and no rain in the final quarter."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 50V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M23 50V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M33 50V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M43 50V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M58 50V8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M68 50V38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M78 50V47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M88 50V47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
