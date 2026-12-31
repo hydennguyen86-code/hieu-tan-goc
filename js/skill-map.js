@@ -1351,6 +1351,8 @@
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
+    S('p8-rb-why', 'p8-float-valve', 'vì sao quả phao nhỏ trên cần dài khoá được dòng nước, và vì sao có lúc bồn vẫn tràn', 'how a floating ball on a long arm shuts off a water tank by itself, with no electricity', 'p8rb-c1 p8rb-p1 p8rb-p2 p8rb-p3 p8rb-a1'),
+    S('p8-rb-act', 'p8-float-valve', 'tính lực ép lên miếng cao su từ lực nước đẩy phao, đọc bảng bốn bộ phao và chọn bộ hợp', 'working out the force on the rubber plug from the push on the ball, reading a table of four float valves and choosing one', 'p8rb-c2 p8rb-p4 p8rb-p5 p8rb-p6 p8rb-a2 p8rb-a3'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
