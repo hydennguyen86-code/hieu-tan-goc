@@ -80344,5 +80344,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15Q50 35 90 15M10 35Q50 55 90 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"52\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"52\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3358",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-dandruff",
+  "title": {
+    "vi": "Ảnh phóng to có làm vảy da lớn hơn?",
+    "en": "Does zooming change flake size?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-dandruff",
+        "tone": "gold",
+        "label": {
+          "vi": "Vảy da đầu",
+          "en": "Scalp flake"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "blue",
+        "label": {
+          "vi": "Thước trên ảnh",
+          "en": "Image scale bar"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi độ dài",
+          "en": "Convert length"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi các tế bào da bong thành cụm, ta có thể thấy vảy. Để ước lượng kích thước trên ảnh cần một mốc đo.",
+        "en": "Groups of shed skin cells can form visible flakes. Estimating size from an image requires a reference."
+      }
+    ],
+    [
+      {
+        "vi": "Trong ảnh mô phỏng, vạch cam ứng với 0,2 mm. Đường xanh ngang vảy dài bằng ba vạch cam.",
+        "en": "In this simulated image the orange bar represents 0.2 mm. The green line across the flake spans three bars."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khi phóng to, phải phóng cả ảnh và thước cùng tỉ lệ.",
+    "en": "Zoom the picture and scale bar together."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường xanh biểu diễn chiều dài thật bao nhiêu?",
+      "en": "What actual length does the green line represent?"
+    },
+    "choices": [
+      {
+        "vi": "3 mm",
+        "en": "3 mm"
+      },
+      {
+        "vi": "0,6 mm",
+        "en": "0.6 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba lần 0,2 mm là 0,6 mm. Số lần dài hơn chưa phải số milimét.",
+      "en": "Three times 0.2 mm is 0.6 mm. The ratio alone is not a length in millimetres."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ảnh in rộng gấp đôi, hãy vẽ lại vạch cam và giải thích vì sao vẫn ghi 0,2 mm.",
+    "en": "If the print is twice as wide, redraw the bar and explain why its label still reads 0.2 mm."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 16L36 9L70 13L80 23L61 35L31 32Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 42V50M40 42V50M20 46H40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 24H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3359",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-hiccup",
+  "title": {
+    "vi": "Bốn tiếng nấc tạo mấy khoảng chờ?",
+    "en": "How many gaps between four hiccups?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-hiccup",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản xạ nấc",
+          "en": "Hiccup reflex"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Dấu âm trên bản ghi",
+          "en": "Sound markers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian giữa hai tiếng",
+          "en": "Time between sounds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cơ hoành co đột ngột, rồi thanh môn đóng nhanh tạo tiếng nấc. Micro ghi lại biến đổi áp suất âm.",
+        "en": "A sudden diaphragm contraction followed by rapid glottis closure produces a hiccup. A microphone records sound pressure changes."
+      }
+    ],
+    [
+      {
+        "vi": "Bốn dấu cam trong bản ghi minh hoạ cách đều nhau. Từ tiếng đầu tới tiếng cuối là 9 giây.",
+        "en": "Four orange markers are equally spaced in the example recording. The first and last are 9 seconds apart."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi dấu là một tiếng, không phải một chu kì dao động của sóng âm.",
+    "en": "Each marker represents a sound event, not one cycle of a sound wave."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai tiếng liên tiếp cách nhau bao lâu?",
+      "en": "How far apart are consecutive sounds?"
+    },
+    "choices": [
+      {
+        "vi": "3 giây",
+        "en": "3 seconds"
+      },
+      {
+        "vi": "2,25 giây",
+        "en": "2.25 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn dấu có ba khoảng. Chia 9 giây cho 3 được 3 giây.",
+      "en": "Four markers enclose three gaps. Divide 9 seconds by 3 to get 3 seconds."
+    }
+  },
+  "apply": {
+    "vi": "Đặt thêm một tiếng sau tiếng cuối 5 giây. Tính khoảng cách thời gian trung bình mới.",
+    "en": "Add a sound 5 seconds after the last one. Find the new average interval."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 30l2 -19l2 35l2 -16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 30l2 -19l2 35l2 -16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 30l2 -19l2 35l2 -16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M83 30l2 -19l2 35l2 -16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3360",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-lipstick",
+  "title": {
+    "vi": "Một chấm hồng trong bảng thành phần son",
+    "en": "One pink dot on a lipstick chart"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-lipstick",
+        "tone": "gold",
+        "label": {
+          "vi": "Sáp, dầu và hạt màu",
+          "en": "Wax, oil and pigment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-mixtures",
+        "tone": "blue",
+        "label": {
+          "vi": "Hỗn hợp",
+          "en": "Mixture"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần trăm khối lượng",
+          "en": "Mass percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khung sáp giữ dầu và phân tán hạt màu. Một thỏi nhìn đều màu vẫn có thể chứa nhiều thành phần.",
+        "en": "A wax framework holds oil and dispersed pigment. A uniform-looking stick can contain several ingredients."
+      }
+    ],
+    [
+      {
+        "vi": "Bảng minh hoạ chia 5 g thành 10 phần bằng nhau theo khối lượng. Xanh là sáp, cam là dầu, hồng là hạt màu.",
+        "en": "The chart splits 5 g into 10 equal mass units. Teal means wax, orange oil and pink pigment."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một chấm biểu diễn khối lượng, không phải một hạt thật.",
+    "en": "A dot represents mass, not an individual particle."
+  },
+  "check": {
+    "question": {
+      "vi": "Bốn chấm sáp tương ứng bao nhiêu gam?",
+      "en": "How many grams do four wax dots represent?"
+    },
+    "choices": [
+      {
+        "vi": "2 g",
+        "en": "2 g"
+      },
+      {
+        "vi": "4 g",
+        "en": "4 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi chấm bằng 0,5 g nên 4 chấm bằng 2 g, tức 40% tổng khối lượng.",
+      "en": "Each dot is 0.5 g so four dots are 2 g, or 40% of the total."
+    }
+  },
+  "apply": {
+    "vi": "Đổi sang thỏi 3 g có cùng tỉ lệ. Tính khối lượng dầu và giải thích vì sao vẫn vẽ năm chấm cam.",
+    "en": "Switch to a 3 g stick with the same proportions. Find the oil mass and explain why five orange dots still work."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"18\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"42\" r=\"7\" fill=\"#be185d\"/></svg>"
+  }
 }
 ];
