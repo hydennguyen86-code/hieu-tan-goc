@@ -60808,5 +60808,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 50V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M30 50V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M44 50V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M78 50V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M6 20H96\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3136",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-highjump",
+  "title": {
+    "vi": "Trọng tâm có thể nằm ở chỗ trống không?",
+    "en": "Can a centre of mass be in empty space?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-highjump",
+        "tone": "gold",
+        "label": {
+          "vi": "Ba khối nhỏ bằng nhau",
+          "en": "Three equal masses"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai khối ở độ cao 1 m, một khối ở 4 m",
+          "en": "Two masses at 1 m and one at 4 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Trọng tâm cao 2 m",
+          "en": "Centre of mass at 2 m"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các thanh nối coi như không có khối lượng. Do ba khối bằng nhau, độ cao trọng tâm là (1 + 4 + 1) : 3.",
+        "en": "Assume massless connectors. Equal masses make the centre height the mean, (1 + 4 + 1) ÷ 3."
+      }
+    ],
+    [
+      {
+        "vi": "Chấm cam nằm trên trục đối xứng, thấp hơn thanh ngang xanh lam dù phần giữa khung vượt lên trên thanh.",
+        "en": "The orange dot lies on the symmetry axis below the blue crossbar even though the middle of the frame rises above it."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình minh họa tư thế cong khi nhảy cao. Cơ thể thật có các phần khối lượng khác nhau.",
+    "en": "This models an arch in high jumping. Real body segments have different masses."
+  },
+  "check": {
+    "question": {
+      "vi": "Nâng riêng khối giữa thêm 0,6 m trong mô hình. Trọng tâm tăng bao nhiêu?",
+      "en": "Raise only the middle mass by 0.6 m in the model. How far does the centre rise?"
+    },
+    "choices": [
+      {
+        "vi": "0,6 m",
+        "en": "0.6 m"
+      },
+      {
+        "vi": "0,2 m",
+        "en": "0.2 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một trong ba số hạng tăng 0,6 m nên trung bình tăng 0,6 : 3 = 0,2 m.",
+      "en": "One of three terms rises by 0.6 m, so the mean rises by 0.6 ÷ 3 = 0.2 m."
+    }
+  },
+  "apply": {
+    "vi": "Thử nâng cả ba khối thêm 0,6 m rồi so sánh.",
+    "en": "Raise all three masses by 0.6 m and compare."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 42L50 6L88 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"42\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"6\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"42\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><path d=\"M42 22H58\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3137",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-owl",
+  "title": {
+    "vi": "Âm đến hai tai lệch nhau một phần nhỏ giây nói lên điều gì?",
+    "en": "What can a tiny delay between the ears reveal?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-owl",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai bản ghi cùng một tiếng động",
+          "en": "Two recordings of one sound"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Tai A nhận trước tai B",
+          "en": "Ear A receives the sound first"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-decimals",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi độ trễ thành chênh lệch đường đi",
+          "en": "Convert delay to path difference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai hàng là trục thời gian cùng mốc. Chấm cam đánh dấu lúc âm tới mỗi tai. Trong mô hình độ trễ là 0,0003 giây.",
+        "en": "Both time traces share a start. Orange dots mark arrivals. The model delay is 0.0003 seconds."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy tốc độ âm 340 m mỗi giây, đường tới tai B dài hơn 340 × 0,0003 = 0,102 m, tức 10,2 cm.",
+        "en": "At 340 metres per second the path to ear B is longer by 340 × 0.0003 = 0.102 m or 10.2 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chênh lệch giúp định hướng, chưa cho biết chính xác khoảng cách từ cú tới nguồn âm.",
+    "en": "The difference helps with direction but does not specify the owl’s distance from the source."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu độ trễ chỉ còn 0,0001 giây ở cùng tốc độ âm, chênh lệch quãng đường bằng bao nhiêu?",
+      "en": "At the same speed, what path difference corresponds to 0.0001 seconds?"
+    },
+    "choices": [
+      {
+        "vi": "3,4 cm",
+        "en": "3.4 cm"
+      },
+      {
+        "vi": "34 cm",
+        "en": "34 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tích bằng 0,034 m. Nhân với 100 để đổi mét ra xăng-ti-mét.",
+      "en": "The product is 0.034 m. Multiply by 100 to convert metres to centimetres."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai dấu thời gian khi âm tới hai tai cùng lúc.",
+    "en": "Draw arrival marks for simultaneous sound at both ears."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10V49M10 19H50M10 40H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"19\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3138",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-starch",
+  "title": {
+    "vi": "Cùng sáu mắt xích, vì sao chưa thể gọi tên chất?",
+    "en": "Why are six matching units not enough to identify a substance?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-starch",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai đoạn mạch cùng số mắt xích",
+          "en": "Two chain segments with equal unit counts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "So cách nối giữa các đơn vị glucose",
+          "en": "Compare the linkages between glucose units"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểu nối ảnh hưởng hình dạng mạch",
+          "en": "Bond geometry affects chain shape"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các chấm tượng trưng cho đơn vị glucose trong mạch. Hàng trên phác một đoạn cong, hàng dưới phác một đoạn duỗi.",
+        "en": "Dots represent glucose units within chains. The top segment curves and the lower segment extends."
+      }
+    ],
+    [
+      {
+        "vi": "Trong amylose của tinh bột, liên kết α(1→4) thuận lợi cho mạch cuộn. Cellulose có liên kết β(1→4) thuận lợi cho mạch duỗi.",
+        "en": "In starch amylose, α(1→4) links favour coiling. In cellulose, β(1→4) links favour extended chains."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là sơ đồ hình dạng, không phải công thức cấu tạo. Không thể suy kiểu liên kết chỉ từ nét cong.",
+    "en": "This sketch shows shapes, not structural formulas. Curvature alone cannot identify the linkage."
+  },
+  "check": {
+    "question": {
+      "vi": "Mỗi đoạn hở gồm sáu chấm nối liên tiếp. Có bao nhiêu nối giữa các chấm trong một đoạn?",
+      "en": "Each open segment has six successive dots. How many connections are in one segment?"
+    },
+    "choices": [
+      {
+        "vi": "5",
+        "en": "5"
+      },
+      {
+        "vi": "6",
+        "en": "6"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bắt đầu ở chấm thứ nhất, thêm năm chấm cần năm đoạn nối. Không có đường khép vòng.",
+      "en": "Starting at the first dot, adding five more requires five connections. The chain is open."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hàng dưới thành đường cong mà vẫn giữ nguyên các cặp chấm kề nhau.",
+    "en": "Redraw the lower chain as a curve while keeping the same neighbours."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 19L20 7H34L44 19L34 31H20M10 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"7\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"7\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"31\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"31\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
