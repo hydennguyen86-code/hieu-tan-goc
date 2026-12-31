@@ -69256,5 +69256,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H23V15H45V6H87M45 15V23H87M23 30V45H45V37H87M45 45V54H87\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"87\" cy=\"6\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"23\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"37\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"54\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3232",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-tail",
+  "title": {
+    "vi": "Ảnh đuôi mới dài bằng bao nhiêu phần đuôi cũ?",
+    "en": "How long is the new tail relative to the old one?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-tail",
+        "tone": "gold",
+        "label": {
+          "vi": "Đuôi tái sinh ở thằn lằn",
+          "en": "Lizard tail regeneration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc thước riêng từng ảnh",
+          "en": "Read each photo’s scale"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So chiều dài thật",
+          "en": "Compare actual lengths"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đuôi mới có thể có ống sụn thay cho các đốt sống. Trong hai ảnh minh họa, đoạn xanh biểu diễn chiều dài đuôi và mỗi vạch cam ứng với 2 cm thật.",
+        "en": "The new tail may have a cartilage tube instead of vertebrae. Teal marks tail length in each model image and each orange bar represents 2 actual centimetres."
+      }
+    ],
+    [
+      {
+        "vi": "Đuôi cũ ở trên dài bốn vạch chuẩn. Đuôi mới ở dưới dài hai vạch chuẩn. Độ phóng đại hai ảnh khác nhau.",
+        "en": "The old tail above spans four scale bars. The new one below spans two. The images have different magnifications."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đo chiều dài chưa cho biết cấu tạo bên trong đã giống ban đầu hay chưa.",
+    "en": "Length alone cannot establish whether the internal structure matches the original."
+  },
+  "check": {
+    "question": {
+      "vi": "Đuôi mới dài bằng bao nhiêu phần trăm đuôi cũ?",
+      "en": "What percentage of the old length is the new tail?"
+    },
+    "choices": [
+      {
+        "vi": "75%",
+        "en": "75%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đuôi cũ dài 8 cm, đuôi mới dài 4 cm. So trực tiếp hai nét xanh sẽ bỏ qua thước chuẩn.",
+      "en": "The lengths are 8 cm and 4 cm. Comparing teal lines directly ignores the scale bars."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai đuôi trên cùng một thước với mỗi centimet thật ứng với 5 mm trên giấy.",
+    "en": "Redraw both tails at a common scale of 5 mm on paper per actual centimetre."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 36H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H30M10 46H40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3233",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-pitcher",
+  "title": {
+    "vi": "Miệng bình ướt có làm côn trùng dễ trượt?",
+    "en": "Does a wet pitcher rim make slipping more likely?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-pitcher",
+        "tone": "gold",
+        "label": {
+          "vi": "Bẫy của cây nắp ấm",
+          "en": "Pitcher plant trap"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Khả năng bám trên mặt ướt",
+          "en": "Grip on a wet surface"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm lượt trượt trong video",
+          "en": "Count slips on video"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Màng nước trên miệng bình có thể làm chân côn trùng khó bám. Cây lấy thêm chất khoáng từ con mồi nhưng vẫn cần quang hợp.",
+        "en": "A water film on the rim can reduce insect grip. Prey supplies nutrients but the plant still photosynthesises."
+      }
+    ],
+    [
+      {
+        "vi": "Video mô phỏng có 10 lượt qua miệng khô ở trên và 10 lượt qua miệng ướt ở dưới. Cam là trượt, xanh là giữ được chỗ bám.",
+        "en": "A model video shows ten dry crossings above and ten wet crossings below. Orange means slipping and teal means keeping a grip."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một lần trượt chưa chắc dẫn đến bị bắt. Hai sự kiện cần được ghi riêng.",
+    "en": "A slip does not guarantee capture. Record the two events separately."
+  },
+  "check": {
+    "question": {
+      "vi": "Miệng ướt có thêm bao nhiêu lượt trượt trong video?",
+      "en": "How many additional slips occur on the wet rim?"
+    },
+    "choices": [
+      {
+        "vi": "5 lượt",
+        "en": "5 slips"
+      },
+      {
+        "vi": "7 lượt",
+        "en": "7 slips"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có 7 lượt trượt khi ướt và 2 khi khô nên chênh 5 lượt.",
+      "en": "Seven wet slips minus two dry slips gives five extra slips."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ 4 trong 7 lượt trượt khi ướt dẫn tới rơi vào bình, tính tỉ lệ rơi trên cả 10 lượt qua miệng ướt.",
+    "en": "If four of seven wet slips end in a fall into the pitcher, find the fraction of falls among all ten wet crossings."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"16\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"16\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"16\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"16\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"16\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"16\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"16\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"43\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"43\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"43\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"43\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"43\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"43\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"43\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"43\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"43\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"43\" r=\"3.2\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3234",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-pangolin",
+  "title": {
+    "vi": "Camera ghi nhiều tê tê hơn có nghĩa đàn đã lớn hơn?",
+    "en": "Do more camera records mean more pangolins?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-pangolin",
+        "tone": "gold",
+        "label": {
+          "vi": "Theo dõi loài cần bảo tồn",
+          "en": "Monitoring a species at risk"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-conservation",
+        "tone": "blue",
+        "label": {
+          "vi": "Tách lượt ghi khỏi số cá thể",
+          "en": "Separate detections from individuals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Quy về cùng số đêm",
+          "en": "Compare equal observation times"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tê tê sinh ít con nên việc theo dõi phục hồi quần thể rất quan trọng. Một con có thể đi qua camera nhiều lần.",
+        "en": "Pangolins have few young, making recovery monitoring important. One animal may pass a camera repeatedly."
+      }
+    ],
+    [
+      {
+        "vi": "Đợt trên có 6 lượt ghi trong 20 đêm, đợt dưới có 9 lượt trong 40 đêm. Thanh xanh biểu diễn số đêm, cam biểu diễn lượt ghi theo thang riêng.",
+        "en": "The upper survey has 6 detections in 20 nights and the lower 9 in 40. Teal shows nights and orange shows records on a separate scale."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "So cùng màu giữa hai đợt. Tỉ lệ ghi còn phụ thuộc vị trí camera và hoạt động của con vật.",
+    "en": "Compare like colours across surveys. Detection rates also depend on camera placement and animal activity."
+  },
+  "check": {
+    "question": {
+      "vi": "Quy về 40 đêm, đợt nào có tần suất ghi cao hơn?",
+      "en": "Which survey has the higher rate per 40 nights?"
+    },
+    "choices": [
+      {
+        "vi": "Đợt trên",
+        "en": "Upper survey"
+      },
+      {
+        "vi": "Đợt dưới",
+        "en": "Lower survey"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "6 lượt trong 20 đêm tương ứng 12 lượt trên 40 đêm, cao hơn 9.",
+      "en": "Six per 20 nights is equivalent to twelve per 40, above nine."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đợt ba kéo dài 60 đêm, cần bao nhiêu lượt để bằng tần suất đợt trên? Giải thích vì sao chưa thể đếm số cá thể.",
+    "en": "How many detections in 60 nights would match the upper rate? Explain why individual numbers remain unknown."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H50M10 36H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H34M10 47H46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
