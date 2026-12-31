@@ -1376,6 +1376,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-nl-why', 'c8-can-recycle', 'vì sao nấu lon nhôm cũ tốn ít năng lượng hơn nhiều so với làm nhôm từ quặng', 'why melting old cans takes far less energy than making aluminum from ore', 'c8nl-c1 c8nl-p1 c8nl-p2 c8nl-p3 c8nl-a1'),
+    S('c8-nl-act', 'c8-can-recycle', 'tính khối lượng aluminium oxide sinh ra khi một phần nhôm bị cháy hao, đọc bảng bốn mẻ lon và chọn mẻ hợp', 'working out how much oxide forms when some aluminum burns off, reading a table of four batches and choosing one', 'c8nl-c2 c8nl-p4 c8nl-p5 c8nl-p6 c8nl-a2 c8nl-a3'),
     S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
     S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
