@@ -63712,5 +63712,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 52V22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 52V17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 52V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 52V32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 52V27\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 52V22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3169",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-lipids",
+  "title": {
+    "vi": "Cùng dự trữ một lượng năng lượng, kho nào nhẹ hơn?",
+    "en": "Which store weighs less for equal energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "gold",
+        "label": {
+          "vi": "Lipid dự trữ năng lượng",
+          "en": "Fat stores energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "So cùng mức 36 kcal",
+          "en": "Compare equal stores of 36 kcal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng bằng năng lượng chia cho năng lượng mỗi gam",
+          "en": "Divide energy by energy per gram"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình dùng giá trị gần đúng 9 kcal mỗi gam chất béo và 4 kcal mỗi gam carbohydrate tiêu hóa được.",
+        "en": "Use approximate values of 9 kcal per gram of fat and 4 kcal per gram of digestible carbohydrate."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh cam là 4 g chất béo, thanh xanh là 9 g carbohydrate. Mỗi thanh tương ứng 36 kcal dù chiều dài biểu diễn khối lượng khác nhau.",
+        "en": "Orange represents 4 g of fat and teal 9 g of carbohydrate. Both represent 36 kcal although bar lengths show different masses."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là so sánh thành phần riêng, chưa tính nước và các chất khác trong mô dự trữ.",
+    "en": "This compares isolated components, excluding water and other materials in storage tissue."
+  },
+  "check": {
+    "question": {
+      "vi": "Để biểu diễn 72 kcal bằng chất béo, cần ghi khối lượng nào?",
+      "en": "What mass of fat represents 72 kcal?"
+    },
+    "choices": [
+      {
+        "vi": "8 g",
+        "en": "8 g"
+      },
+      {
+        "vi": "18 g",
+        "en": "18 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "8 × 9 = 72. Còn 18 g là khối lượng carbohydrate cho cùng năng lượng.",
+      "en": "8 × 9 = 72. The 18 g figure is for carbohydrate at the same energy."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai thanh cho cùng khối lượng 10 g mỗi chất, lần này lấy chiều dài biểu diễn năng lượng.",
+    "en": "Draw bars for equal masses of 10 g each, this time using length to show energy."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42H91\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3170",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-penguin",
+  "title": {
+    "vi": "Vì sao máu trở về có thể ấm hơn máu tới bàn chân?",
+    "en": "Why can returning blood be warmer than blood reaching the foot?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-penguin",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai dòng máu đi ngược chiều",
+          "en": "Opposing blood flows"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt truyền tại từng vị trí",
+          "en": "Heat flows locally"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "So hai nhiệt độ cùng chỗ",
+          "en": "Compare temperatures at one position"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bên trái gần thân, bên phải gần bàn chân. Trong mô hình, máu đi ra màu cam nguội từ 36 xuống 12 °C. Máu về màu xanh ấm từ 8 lên 32 °C.",
+        "en": "Left is near the body and right near the foot. In this model outgoing orange blood cools from 36 to 12 °C. Returning teal blood warms from 8 to 32 °C."
+      }
+    ],
+    [
+      {
+        "vi": "Gần thân, 36 lớn hơn 32. Gần chân, 12 lớn hơn 8. Nếu nhiệt độ mỗi dòng thay đổi tuyến tính, chênh lệch luôn là 4 °C.",
+        "en": "Near the body 36 exceeds 32. Near the foot 12 exceeds 8. With linear profiles the gap stays at 4 °C."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đừng so 32 với 12 để đoán chiều truyền nhiệt vì chúng ở hai đầu khác nhau.",
+    "en": "Comparing 32 with 12 cannot tell heat flow direction because the readings come from different ends."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở giữa đường, máu đi ra là 24 °C. Máu trở về ở đó bao nhiêu độ?",
+      "en": "Halfway along, outgoing blood is at 24 °C. How warm is returning blood there?"
+    },
+    "choices": [
+      {
+        "vi": "28 °C",
+        "en": "28 °C"
+      },
+      {
+        "vi": "20 °C",
+        "en": "20 °C"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Máu về lạnh hơn 4 °C tại cùng vị trí nên nhận nhiệt từ máu đi ra.",
+      "en": "Returning blood is 4 °C cooler at that point and receives heat from outgoing blood."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai đường nhiệt độ theo vị trí từ thân tới chân. Đánh dấu chiều dòng chảy trên mỗi đường.",
+    "en": "Plot both temperatures against position from body to foot. Mark each flow direction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H92L84 6M92 12L84 18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M92 48H8L16 42M8 48L16 54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 21v17l-4 -5M22 38l4 -5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 21v17l-4 -5M50 38l4 -5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 21v17l-4 -5M78 38l4 -5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3171",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-tree",
+  "title": {
+    "vi": "Đổi vị trí nhãn trong bảo tàng có đổi họ hàng?",
+    "en": "Does rearranging museum labels change kinship?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-tree",
+        "tone": "gold",
+        "label": {
+          "vi": "Đọc cây từ gốc bên trái",
+          "en": "Read from the root on the left"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Gom các ngọn cùng nhánh",
+          "en": "Group tips on one branch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-evidence",
+        "tone": "green",
+        "label": {
+          "vi": "Đối chiếu bằng chứng chung",
+          "en": "Compare shared evidence"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba mẫu vật A, B, C nằm từ trên xuống. Nút cam có tập hậu duệ gồm A, B, C. Nút xanh ở bên phải chỉ có B và C.",
+        "en": "Specimens A, B, C run top to bottom. The orange node has descendants A, B, C. The teal node on the right has only B and C."
+      }
+    ],
+    [
+      {
+        "vi": "B và C có tổ tiên chung gần đây hơn. Để kiểm tra giả thuyết này, có thể so các đặc điểm di truyền chung của ba mẫu.",
+        "en": "B and C share a more recent ancestor. Shared genetic features across the specimens can help test this hypothesis."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài nét ở đây chỉ để bố trí hình, không biểu diễn thời gian.",
+    "en": "Line lengths here serve layout only and do not represent time."
+  },
+  "check": {
+    "question": {
+      "vi": "Xoay hai nhánh con quanh nút xanh để C nằm trên B. Mẫu nào vẫn gần B nhất?",
+      "en": "Rotate the two branches at the teal node so C sits above B. Which remains closest to B?"
+    },
+    "choices": [
+      {
+        "vi": "A",
+        "en": "A"
+      },
+      {
+        "vi": "C",
+        "en": "C"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tập hậu duệ của nút xanh vẫn là B và C sau khi xoay.",
+      "en": "The teal node still groups B and C after rotation."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại cây với A ở dưới cùng và giải thích vì sao hai tập hậu duệ vẫn giữ nguyên.",
+    "en": "Redraw with A at the bottom and explain why both descendant sets are unchanged."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H26V10H90M26 30V43H58V32H90M58 43V54H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"32\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"54\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
