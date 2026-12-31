@@ -72688,5 +72688,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 12V48M12 12H90M12 30H90M12 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"48\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3271",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-nata",
+  "title": {
+    "vi": "Cắt thạch dừa có làm tăng diện tích tiếp xúc?",
+    "en": "Does dicing coconut jelly increase exposed area?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-nata",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạng cellulose giữ nước",
+          "en": "Cellulose holds water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-prisms",
+        "tone": "blue",
+        "label": {
+          "vi": "Cắt khối hộp thành tám viên",
+          "en": "Cut a block into eight cubes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm mặt mới lộ ra",
+          "en": "Count newly exposed faces"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một miếng thạch dừa thành phẩm có mạng cellulose giữ nước. Mô hình khối hộp dài 4 cm, rộng 2 cm, dày 1 cm.",
+        "en": "A finished piece of coconut jelly holds water in a cellulose network. Model it as a block measuring 4 by 2 by 1 cm."
+      }
+    ],
+    [
+      {
+        "vi": "Hình nhìn từ trên chia khối thành tám viên lập phương cạnh 1 cm. Tách rời các viên làm lộ thêm mặt, thể tích vẫn là 8 cm³.",
+        "en": "The top view divides the block into eight unit cubes of side 1 cm. Separating them exposes new faces while volume remains 8 cm³."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tính cả đáy và mặt bên, không chỉ phần nhìn thấy từ trên.",
+    "en": "Include bases and sides as well as the visible tops."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng diện tích ngoài của tám viên rời là bao nhiêu?",
+      "en": "What is the total outer area of eight separated cubes?"
+    },
+    "choices": [
+      {
+        "vi": "48 cm²",
+        "en": "48 cm²"
+      },
+      {
+        "vi": "8 cm²",
+        "en": "8 cm²"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi viên có sáu mặt rộng 1 cm². Tám viên có 48 mặt.",
+      "en": "Each cube has six faces of one square centimetre. Eight cubes have 48 faces."
+    }
+  },
+  "apply": {
+    "vi": "Tính diện tích ngoài trước khi cắt rồi tìm phần diện tích tăng thêm.",
+    "en": "Calculate the original outer area and find the increase after cutting."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H88V50H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 10V50M48 10V50M68 10V50M8 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3272",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-bone",
+  "title": {
+    "vi": "Khối lượng xương không đổi thì xương có ngừng đổi mới?",
+    "en": "Does constant bone mass mean renewal has stopped?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-bone",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô cũ được thay mới",
+          "en": "Old tissue is replaced"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Tính phần tạo trừ phần mất",
+          "en": "Subtract removal from formation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc từng khoảng thời gian",
+          "en": "Read each interval"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, thanh cam bên trái là lượng mô bị loại bỏ và thanh xanh bên phải là lượng mô tạo mới. Mỗi hàng ứng với một khoảng thời gian bằng nhau.",
+        "en": "Orange on the left represents tissue removed and teal on the right tissue formed. Rows span equal times."
+      }
+    ],
+    [
+      {
+        "vi": "Từ trên xuống, các cặp mất và tạo là 4 và 6, 8 và 8, 6 và 4 đơn vị. Biến đổi ròng là +2, 0 và −2.",
+        "en": "Removal and formation pairs are 4 and 6, 8 and 8, then 6 and 4 units. Net changes are +2, 0 and −2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đơn vị giả định chỉ dùng để phân biệt lượng thay đổi với mức hoạt động.",
+    "en": "Illustrative units distinguish net change from activity."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng nào tạo nhiều mô mới nhất?",
+      "en": "Which row shows the most new tissue?"
+    },
+    "choices": [
+      {
+        "vi": "Hàng đầu",
+        "en": "Top row"
+      },
+      {
+        "vi": "Hàng giữa",
+        "en": "Middle row"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hàng giữa tạo 8 đơn vị và mất đúng 8 nên tổng không đổi dù quá trình vẫn diễn ra.",
+      "en": "The middle row forms eight units and removes eight. Renewal continues despite zero net change."
+    }
+  },
+  "apply": {
+    "vi": "Bắt đầu với 100 đơn vị, ghi lượng còn lại sau mỗi hàng. So sánh tổng lượng đã tạo với mức tăng cuối cùng.",
+    "en": "Start with 100 units and record the amount after each row. Compare total formation with final net gain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V55\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 12h-16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 12h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30h-32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30h32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 48h-24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 48h16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3273",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-cuckoo",
+  "title": {
+    "vi": "Trứng giống màu có dễ được chim chủ giữ lại?",
+    "en": "Are similar eggs more likely to be retained?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-cuckoo",
+        "tone": "gold",
+        "label": {
+          "vi": "Trứng cúc cu và trứng chim chủ",
+          "en": "Cuckoo eggs and host eggs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "So hai bộ ảnh tổ chim",
+          "en": "Compare two nest image sets"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm tỉ lệ bị loại",
+          "en": "Count rejection rates"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trò chơi mô phỏng chim chủ nhận diện trứng lạ. Mỗi chấm là một tổ có một trứng lạ. Cam là bị loại, xanh là được giữ.",
+        "en": "A game models host recognition. Each dot is a nest with one unfamiliar egg. Orange means rejected and teal retained."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng trên có trứng giống màu trứng chủ, hàng dưới khác màu. Trong mỗi nhóm mười tổ, số trứng bị loại lần lượt là 3 và 7.",
+        "en": "The upper row has colour matches and the lower row mismatches. Among ten nests per group, three and seven eggs are rejected respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dữ liệu mô phỏng chưa chứng minh màu là dấu hiệu duy nhất. Kích thước và hoa văn cũng có thể khác.",
+    "en": "Simulated results do not establish colour as the only cue. Size and markings may differ too."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm trứng giống màu được giữ lại?",
+      "en": "What percentage of colour matches were retained?"
+    },
+    "choices": [
+      {
+        "vi": "30%",
+        "en": "30%"
+      },
+      {
+        "vi": "70%",
+        "en": "70%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trong mười tổ ở hàng trên có ba trứng bị loại nên còn bảy.",
+      "en": "Three rejections among ten upper nests leave seven eggs."
+    }
+  },
+  "apply": {
+    "vi": "Thiết kế hai bộ thẻ trứng để chỉ thử ảnh hưởng của hoa văn. Ghi các đặc điểm cần giữ giống nhau.",
+    "en": "Design two egg card sets testing only markings. List features to keep identical."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"16\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"16\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"16\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
