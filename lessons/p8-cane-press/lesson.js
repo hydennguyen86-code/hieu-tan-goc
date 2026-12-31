@@ -13,6 +13,8 @@
  *   https://www.jmest.org/wp-content/uploads/JMESTN42350769.pdf [trích]
  * - Video VI (Báo và PTTH Thái Nguyên, verified 2026-12-31):
  *   https://www.youtube.com/watch?v=OZE6fSVSQxk [xem]
+ * - Video EN (Green Planet Farm, transcript read 2026-12-31):
+ *   https://www.youtube.com/watch?v=vqDfABJQOtc [xem]
  *
  * Note: Practice scenarios and numeric problem figures are clearly marked as supposed ("giả sử")
  * classroom examples; table C in p6 uses 55 N (below 100 N) so p6 numbers stay disjoint from p4 (60 N). */
@@ -372,9 +374,9 @@
         url: 'https://www.youtube.com/watch?v=OZE6fSVSQxk'
       },
       {
-        kind: 'search', lang: 'en', source: 'YouTube',
-        title: q('Tìm video máy ép mía hai trục (tiếng Anh)', 'Search sugarcane roller press videos'),
-        url: 'https://www.youtube.com/results?search_query=sugarcane+roller+press+how+it+works'
+        kind: 'video', lang: 'en', source: 'Green Planet Farm', verified: '2026-12-31',
+        title: q('Bên trong máy ép mía: trục, lò xo ép, chỗ bánh răng (tiếng Anh)', 'A cane juicer explained: rollers, pressing springs and gears'),
+        url: 'https://www.youtube.com/watch?v=vqDfABJQOtc'
       }
     ],
     steps: {
