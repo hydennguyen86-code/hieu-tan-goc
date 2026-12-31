@@ -74800,5 +74800,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"19\" cy=\"30\" r=\"18\" fill=\"#c2410c\"/><circle cx=\"47\" cy=\"10\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"47\" cy=\"30\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"47\" cy=\"50\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"10\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"30\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"50\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"20\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"40\" r=\"9\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3295",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-boomerang",
+  "title": {
+    "vi": "Vì sao hai đầu cánh gặp gió khác nhau?",
+    "en": "Why do two wing tips meet different airspeeds?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-boomerang",
+        "tone": "gold",
+        "label": {
+          "vi": "Bay tới và quay cùng lúc",
+          "en": "Moving forward while spinning"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng hai vận tốc thẳng hàng",
+          "en": "Add collinear velocities"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Giữ dấu khi đổi chiều",
+          "en": "Keep track of direction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong không khí đứng yên, tâm boomerang đi sang phải 12 m mỗi giây. Ở thời điểm xét, đầu trên do quay đi sang phải 20 m mỗi giây so với tâm, đầu dưới đi ngược lại.",
+        "en": "In still air the centre moves right at 12 metres per second. At this instant rotation adds 20 metres per second rightward at the top relative to the centre and leftward at the bottom."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mũi tên trên cùng chiều nên tổng là +32. Hai mũi tên dưới ngược chiều nên tổng là 12 − 20 = −8, tính bằng mét mỗi giây.",
+        "en": "The upper arrows add to +32. The lower pair opposes, giving 12 − 20 = −8 in metres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dấu âm cho biết hướng. Tốc độ là độ lớn của vận tốc.",
+    "en": "A minus sign indicates direction. Speed is the magnitude of velocity."
+  },
+  "check": {
+    "question": {
+      "vi": "Tốc độ đầu trên gấp mấy lần đầu dưới tại thời điểm này?",
+      "en": "How many times as fast is the upper tip at this instant?"
+    },
+    "choices": [
+      {
+        "vi": "4 lần",
+        "en": "Four times"
+      },
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "So hai độ lớn 32 và 8, ta có 32 chia 8 bằng 4.",
+      "en": "Compare the magnitudes 32 and 8. Their ratio is four."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tâm đi sang phải 20 m mỗi giây và giữ nguyên tốc độ quay, vẽ lại các mũi tên và tìm đầu cánh đứng yên tức thời.",
+    "en": "For a centre speed of 20 metres per second rightward and unchanged spin, redraw the arrows and identify the momentarily stationary tip."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M42 8H66L62 5M42 22H82L78 19M42 36H66L62 33M42 50H2L6 47\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 4V55\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3296",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-plant-repro",
+  "title": {
+    "vi": "Mười hoa, tám hoa nhận phấn, bao nhiêu hoa thành quả?",
+    "en": "Ten flowers, eight pollinated, how many set fruit?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-plant-repro",
+        "tone": "gold",
+        "label": {
+          "vi": "Theo dõi từng hoa",
+          "en": "Track each flower"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Giữ nguyên thứ tự các cột",
+          "en": "Keep column order fixed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Chọn nhóm làm mẫu số",
+          "en": "Choose the denominator"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi cột ứng với một hoa trong vườn mẫu. Từ trên xuống, chấm xanh đánh dấu hoa được theo dõi, hoa nhận phấn rồi hoa đậu quả.",
+        "en": "Each column tracks one flower. From top to bottom teal marks flowers observed, flowers receiving pollen and flowers setting fruit."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mười hoa theo dõi, tám hoa nhận phấn và sáu trong số đó đậu quả. Nhận phấn chưa bảo đảm thụ tinh thành công.",
+        "en": "Of ten flowers monitored, eight receive pollen and six of these set fruit. Pollination does not guarantee fertilisation."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tỉ lệ phụ thuộc câu hỏi đang xét toàn bộ hoa hay chỉ nhóm đã nhận phấn.",
+    "en": "The rate depends on whether we consider all flowers or only pollinated ones."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong nhóm nhận phấn, bao nhiêu phần trăm đã đậu quả?",
+      "en": "What percentage of pollinated flowers set fruit?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "75%",
+        "en": "75%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu trên tám là 75%. Sáu trên mười là tỉ lệ của cả vườn mẫu.",
+      "en": "Six out of eight gives 75%. Six out of ten describes the whole sample."
+    }
+  },
+  "apply": {
+    "vi": "Thêm hai hoa đều nhận phấn nhưng chỉ một hoa đậu quả. Tính lại hai tỉ lệ.",
+    "en": "Add two pollinated flowers of which only one sets fruit. Recalculate both rates."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"48\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"48\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"78\" cy=\"48\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"48\" r=\"3\" fill=\"#cbd5e1\"/></svg>"
+  }
+},
+{
+  "id": "s3297",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-hydrangea",
+  "title": {
+    "vi": "Nhìn màu hoa có đọc được chính xác pH đất?",
+    "en": "Can flower colour reveal exact soil pH?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-hydrangea",
+        "tone": "gold",
+        "label": {
+          "vi": "Phức màu chứa nhôm",
+          "en": "Aluminium pigment complex"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "So cùng giống cây",
+          "en": "Compare one cultivar"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hai nhóm màu",
+          "en": "Read two colour groups"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở giống cẩm tú cầu có thể đổi màu, đất chua thường giúp cây lấy nhôm dễ hơn. Nhôm kết hợp với sắc tố và các chất khác tạo màu xanh.",
+        "en": "In a colour-changing hydrangea cultivar, acidic soil often makes aluminium more available. Aluminium combines with pigment and other compounds to produce blue."
+      }
+    ],
+    [
+      {
+        "vi": "Hồ sơ giả định cùng giống ở hai luống. Luống trên pH 5 có tám cây hoa xanh, luống dưới pH 6,5 có hai cây hoa xanh. Mỗi luống mười cây.",
+        "en": "Two model beds share a cultivar. The upper bed at pH 5 has eight blue plants and the lower at pH 6.5 has two. Each contains ten plants."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cả hai luống đều có hoa xanh và hồng. Lượng nhôm sẵn có cũng cần được xét.",
+    "en": "Both beds contain blue and pink flowers. Available aluminium also matters."
+  },
+  "check": {
+    "question": {
+      "vi": "Một ảnh hoa xanh có đủ để xác định cây thuộc luống trên không?",
+      "en": "Does a photo of blue flowers identify the upper bed with certainty?"
+    },
+    "choices": [
+      {
+        "vi": "Có",
+        "en": "Yes"
+      },
+      {
+        "vi": "Không",
+        "en": "No"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai cây ở luống dưới cũng có hoa xanh.",
+      "en": "Two plants in the lower bed also have blue flowers."
+    }
+  },
+  "apply": {
+    "vi": "Thiết kế bảng ghi để so hai luống cùng pH nhưng khác lượng nhôm sẵn có. Nêu hai yếu tố cần giữ giống nhau.",
+    "en": "Design a log for beds with equal pH but different aluminium availability. Name two factors to keep constant."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"22\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"30\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"38\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"46\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"54\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"62\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"70\" cy=\"15\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"78\" cy=\"15\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"86\" cy=\"15\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"14\" cy=\"44\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"22\" cy=\"44\" r=\"3.4\" fill=\"#1d4ed8\"/><circle cx=\"30\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"38\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"46\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"54\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"62\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"70\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"78\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/><circle cx=\"86\" cy=\"44\" r=\"3.4\" fill=\"#db2777\"/></svg>"
+  }
 }
 ];
