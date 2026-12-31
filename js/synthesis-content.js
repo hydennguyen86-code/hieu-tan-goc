@@ -52624,5 +52624,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30C23.333 0 36.667 0 50 30S76.667 60 90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14.09H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3043",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-free-fall",
+  "title": {
+    "vi": "Vì sao các chấm trên đồ thị rơi ngày càng cao?",
+    "en": "Why do the dots rise on a graph of falling motion?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-free-fall",
+        "tone": "gold",
+        "label": {
+          "vi": "Quãng rơi đo từ điểm thả",
+          "en": "Distance fallen from release"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-parabola",
+        "tone": "blue",
+        "label": {
+          "vi": "Thời gian tăng đều theo trục ngang",
+          "en": "Equal time intervals horizontally"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Quãng rơi tỉ lệ với bình phương thời gian",
+          "en": "Distance grows with time squared"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục đứng là quãng đã rơi, không phải độ cao còn lại. Vật được thả từ nghỉ, bỏ qua sức cản.",
+        "en": "The vertical axis shows distance fallen, not remaining height. Release is from rest with negligible drag."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy g bằng 10 m mỗi giây bình phương. Sau 0, 1, 2, 3 và 4 giây, quãng rơi lần lượt là 0, 5, 20, 45 và 80 m.",
+        "en": "Use gravity of 10 metres per second squared. After 0, 1, 2, 3 and 4 seconds the distances are 0, 5, 20, 45 and 80 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình giả sử vật chưa chạm đất trong cả bốn giây.",
+    "en": "The model assumes no ground contact during the four seconds."
+  },
+  "check": {
+    "question": {
+      "vi": "Riêng trong giây thứ tư, vật rơi bao xa?",
+      "en": "How far does it fall during the fourth second alone?"
+    },
+    "choices": [
+      {
+        "vi": "35 m",
+        "en": "35 m"
+      },
+      {
+        "vi": "80 m",
+        "en": "80 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy tổng sau bốn giây trừ tổng sau ba giây. Hiệu là 80 − 45 = 35 m.",
+      "en": "Subtract the three-second total from the four-second total. The difference is 80 − 45 = 35 m."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đồ thị độ cao còn lại nếu thả từ 100 m.",
+    "en": "Plot the remaining height for a release from 100 m."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 51Q50 51 90 11\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"51.0\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"48.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"41.0\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"11.0\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3044",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-timbre",
+  "title": {
+    "vi": "Hai âm cùng độ cao sao vẫn nghe khác nhau?",
+    "en": "Why can two sounds of equal pitch sound different?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-timbre",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai nguồn cùng tần số cơ bản 200 Hz",
+          "en": "Both sources have a 200 Hz fundamental"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "So các thành phần 400 và 600 Hz",
+          "en": "Compare the 400 and 600 Hz components"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Phân bố biên độ khác nhau",
+          "en": "Different amplitude patterns"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi cặp cột biểu diễn một tần số, từ trái sang phải là 200, 400 và 600 Hz. Màu phân biệt hai nguồn.",
+        "en": "Each pair represents a frequency, from left to right 200, 400 and 600 Hz. Colours distinguish the sources."
+      }
+    ],
+    [
+      {
+        "vi": "Theo cùng đơn vị, nguồn xanh có biên độ 4, 2, 1. Nguồn cam có biên độ 4, 1, 2. Sự khác biệt này góp phần tạo âm sắc.",
+        "en": "In common units green has amplitudes 4, 2, 1 and orange has 4, 1, 2. This difference contributes to timbre."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ mô tả ba thành phần của hai âm giả định.",
+    "en": "The chart shows just three components of two model sounds."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở nguồn cam, thành phần nào có biên độ bằng nửa biên độ âm cơ bản?",
+      "en": "Which orange component has half the fundamental amplitude?"
+    },
+    "choices": [
+      {
+        "vi": "400 Hz",
+        "en": "400 Hz"
+      },
+      {
+        "vi": "600 Hz",
+        "en": "600 Hz"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nửa của 4 là 2. Cột cam cao 2 đơn vị nằm trong cặp cuối.",
+      "en": "Half of 4 is 2. The orange bar of height 2 is in the last pair."
+    }
+  },
+  "apply": {
+    "vi": "Đổi chỗ hai cột cam cuối và so lại hai bộ số.",
+    "en": "Swap the last two orange bars and compare the patterns again."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 49V13\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M26 49V13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M45 49V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M56 49V40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M75 49V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M86 49V31\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s3045",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-balloon",
+  "title": {
+    "vi": "Khí cầu có thể nâng thêm bao nhiêu khối lượng?",
+    "en": "How much extra mass can a balloon lift?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-balloon",
+        "tone": "gold",
+        "label": {
+          "vi": "Không khí bị chiếm chỗ có khối lượng 500 kg",
+          "en": "Displaced air has mass 500 kg"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Khí bên trong có khối lượng 400 kg",
+          "en": "Inside air has mass 400 kg"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Chênh lệch 100 kg trước khi tính vỏ và giỏ",
+          "en": "100 kg difference before envelope and basket"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình có thể tích 400 m³. Khối lượng riêng bên ngoài và bên trong lần lượt là 1,25 và 1 kg mỗi mét khối.",
+        "en": "The model volume is 400 cubic metres. Outside and inside densities are 1.25 and 1 kilogram per cubic metre."
+      }
+    ],
+    [
+      {
+        "vi": "Ba thanh từ trên xuống biểu diễn 500, 400 và 100 kg. Chênh lệch bằng 20% khối lượng không khí bị chiếm chỗ.",
+        "en": "From top to bottom the bars show 500, 400 and 100 kg. The difference is 20% of displaced air mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xét cân bằng theo phương thẳng đứng trong mô hình tĩnh, bỏ qua gió.",
+    "en": "Consider vertical balance in a static model without wind."
+  },
+  "check": {
+    "question": {
+      "vi": "Vỏ, giỏ và thiết bị có tổng khối lượng 70 kg. Thêm bao nhiêu để vừa cân bằng?",
+      "en": "Envelope, basket and equipment total 70 kg. How much more gives exact balance?"
+    },
+    "choices": [
+      {
+        "vi": "100 kg",
+        "en": "100 kg"
+      },
+      {
+        "vi": "30 kg",
+        "en": "30 kg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ở cân bằng, tổng khối lượng bằng 500 kg. Lấy 500 − 400 − 70 = 30 kg.",
+      "en": "At balance total mass equals 500 kg. Subtract 400 and 70 to leave 30 kg."
+    }
+  },
+  "apply": {
+    "vi": "Tính lại nếu khối lượng khí bên trong tăng lên 410 kg và mọi số khác giữ nguyên.",
+    "en": "Recalculate if the inside air mass rises to 410 kg with other values unchanged."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H89M9 29H73M9 48H25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
