@@ -74272,5 +74272,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"12\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"74\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"12\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"30\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"74\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"48\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"38\" cy=\"48\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"50\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"48\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3289",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-lift",
+  "title": {
+    "vi": "Cánh nghiêng hơn có luôn nâng mạnh hơn?",
+    "en": "Does a steeper wing always lift more?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-lift",
+        "tone": "gold",
+        "label": {
+          "vi": "Luồng khí quanh cánh",
+          "en": "Airflow around a wing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "Góc giữa cánh và dòng khí",
+          "en": "Angle to the airflow"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So lực nâng ở bốn góc",
+          "en": "Compare lift at four angles"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong hầm gió mô phỏng, cùng một cánh được thử ở cùng tốc độ gió. Góc giữa dây cung cánh và hướng dòng khí tới tăng từ trái sang phải.",
+        "en": "A simulated wind tunnel tests one wing at fixed airspeed. The angle between its chord and incoming airflow increases left to right."
+      }
+    ],
+    [
+      {
+        "vi": "Ở 0°, 5°, 10° và 15°, lực nâng lần lượt là 3, 7, 10 và 6 N. Khi góc quá lớn, dòng khí có thể tách khỏi mặt cánh làm giảm lực nâng.",
+        "en": "At 0°, 5°, 10° and 15° the lift readings are 3, 7, 10 and 6 N. At excessive angles flow separation can reduce lift."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn cột chỉ cho biết các điểm đã thử, chưa xác định góc tối ưu chính xác.",
+    "en": "Four bars show tested points only, not the exact optimum."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong bốn góc đã thử, góc nào cho lực nâng lớn nhất?",
+      "en": "Which tested angle gives the greatest lift?"
+    },
+    "choices": [
+      {
+        "vi": "10°",
+        "en": "10°"
+      },
+      {
+        "vi": "15°",
+        "en": "15°"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cột thứ ba đạt 10 N, cao hơn cột cuối 4 N.",
+      "en": "The third bar reaches 10 N, four more than the last."
+    }
+  },
+  "apply": {
+    "vi": "Chọn hai góc mới gần cột cao nhất để kiểm tra xem lực nâng có vượt 10 N không.",
+    "en": "Choose two new angles near the tallest bar to check whether lift exceeds 10 N."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 50V38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 50V22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 50V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 50V26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3290",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-phenol",
+  "title": {
+    "vi": "Hai thẻ đều có vòng và OH, thẻ nào là phenol?",
+    "en": "Both cards have a ring and OH. Which is phenol?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-phenol",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhóm OH gắn trực tiếp vào vòng",
+          "en": "OH directly on the ring"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-alcohol",
+        "tone": "blue",
+        "label": {
+          "vi": "So với alcohol thơm",
+          "en": "Compare with an aromatic alcohol"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Phân nhóm theo nguyên tử kề",
+          "en": "Classify by immediate neighbour"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai lục giác biểu diễn vòng benzene. Chấm cam là nhóm OH. Chấm xanh nhỏ bên phải là nhóm CH₂ nằm giữa vòng và OH.",
+        "en": "Hexagons represent benzene rings. Orange dots mean OH. The small teal dot on the right is a CH₂ group between the ring and OH."
+      }
+    ],
+    [
+      {
+        "vi": "Thẻ trái là C₆H₅OH. Thẻ phải là C₆H₅CH₂OH, một alcohol vì OH gắn vào carbon no ngoài vòng.",
+        "en": "Left is C₆H₅OH. Right is C₆H₅CH₂OH, an alcohol because OH attaches to a saturated carbon outside the ring."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ tìm hai dấu hiệu vòng thơm và OH chưa đủ. Cần xem chúng nối với nhau thế nào.",
+    "en": "Finding both an aromatic ring and OH is insufficient. Check their connection."
+  },
+  "check": {
+    "question": {
+      "vi": "Thẻ nào có OH gắn trực tiếp vào carbon của vòng?",
+      "en": "Which card has OH attached directly to a ring carbon?"
+    },
+    "choices": [
+      {
+        "vi": "Thẻ phải",
+        "en": "Right card"
+      },
+      {
+        "vi": "Thẻ trái",
+        "en": "Left card"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bên trái không có nhóm CH₂ chen giữa vòng và OH.",
+      "en": "There is no intervening CH₂ on the left."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thẻ C₆H₅CH₂CH₂OH. Đếm số carbon ngoài vòng trên đường từ vòng đến OH rồi phân loại.",
+    "en": "Draw C₆H₅CH₂CH₂OH. Count intervening carbons and classify it."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M11 16h16l8 14l-8 14h-16l-8 -14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"19\" cy=\"30\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"19\" cy=\"30\" r=\"7\" fill=\"#ffffff\"/><path d=\"M56 16h16l8 14l-8 14h-16l-8 -14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"30\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"30\" r=\"7\" fill=\"#ffffff\"/><path d=\"M35 30H44M80 30H96\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"96\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3291",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-fuelcell",
+  "title": {
+    "vi": "Xe mô hình lấy được bao nhiêu điện từ pin nhiên liệu?",
+    "en": "How much electricity does a fuel cell deliver to a model car?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-fuelcell",
+        "tone": "gold",
+        "label": {
+          "vi": "Hóa năng chuyển thành điện",
+          "en": "Chemical energy becomes electricity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo công suất và thời gian",
+          "en": "Measure power and duration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính hiệu suất chuyển đổi",
+          "en": "Calculate conversion efficiency"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong pin nhiên liệu, electron đi qua mạch ngoài. Thanh trên biểu diễn 500 J hóa năng đầu vào trong một lượt chạy mô phỏng.",
+        "en": "Electrons travel through the external circuit of a fuel cell. The upper bar shows 500 J of chemical input in a simulated run."
+      }
+    ],
+    [
+      {
+        "vi": "Pin cấp 6 W trong 50 giây. Phần xanh dưới là điện năng cấp cho động cơ, phần cam là năng lượng còn lại, chủ yếu dưới dạng nhiệt.",
+        "en": "The cell delivers 6 W for 50 seconds. Lower teal represents electricity delivered to the motor and orange the remainder, mainly heat."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là hiệu suất của pin, chưa xét tổn hao trong động cơ và bánh xe.",
+    "en": "This is cell efficiency. Motor and wheel losses are outside the calculation."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm hóa năng trở thành điện năng?",
+      "en": "What percentage of chemical energy becomes electricity?"
+    },
+    "choices": [
+      {
+        "vi": "40%",
+        "en": "40%"
+      },
+      {
+        "vi": "60%",
+        "en": "60%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "6 × 50 = 300 J. Lấy 300 chia 500 được 0,6.",
+      "en": "6 × 50 = 300 J. Dividing 300 by 500 gives 0.6."
+    }
+  },
+  "apply": {
+    "vi": "Với cùng điện năng 300 J, động cơ có thể nhận công suất 5 W trong bao lâu?",
+    "en": "For the same 300 J, how long can the motor receive 5 W?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V22H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 37H58V49H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 37H90V49H58Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
