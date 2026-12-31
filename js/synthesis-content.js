@@ -82456,5 +82456,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H36\" fill=\"none\" stroke=\"#f1f5f9\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 30H92\" fill=\"none\" stroke=\"#422006\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 12V18M36 12V18M64 12V18M92 12V18M8 15H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3382",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cancer",
+  "title": {
+    "vi": "Hai chốt kiểm soát trong trò chơi tế bào",
+    "en": "Two checkpoints in a cell game"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cancer",
+        "tone": "gold",
+        "label": {
+          "vi": "Kiểm soát phân chia",
+          "en": "Division control"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-cell-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Trạm kiểm soát chu kì",
+          "en": "Cell cycle checkpoints"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hai tình huống",
+          "en": "Read two cases"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một số biến đổi gene có thể làm suy yếu kiểm soát phân chia tế bào. Trò chơi dùng hai chốt để hình dung nhiều lớp bảo vệ.",
+        "en": "Some gene changes can weaken control of cell division. A game uses two gates to illustrate layers of protection."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng là một lượt riêng. Đọc từ trái sang phải. Xanh cho qua, cam chặn lại. Muốn về đích phải qua cả hai chốt.",
+        "en": "Each row is a separate run. Read left to right. Teal lets you pass and orange stops you. Both gates must allow passage."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Luật trò chơi không dùng để xác định số gene biến đổi hay dự đoán ung thư.",
+    "en": "The game cannot tell us how many genes change or predict cancer."
+  },
+  "check": {
+    "question": {
+      "vi": "Có mấy lượt đi được tới đích?",
+      "en": "How many runs reach the finish?"
+    },
+    "choices": [
+      {
+        "vi": "Một lượt",
+        "en": "One run"
+      },
+      {
+        "vi": "Không lượt nào",
+        "en": "Neither run"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hàng trên dừng ở chốt đầu. Hàng dưới qua chốt đầu nhưng dừng ở chốt sau.",
+      "en": "The upper run stops at the first gate. The lower one passes the first but stops at the second."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai hàng còn thiếu để có đủ mọi cách phối hai màu. Đánh dấu hàng đi được đến đích.",
+    "en": "Draw the two missing rows to show all colour pairs. Mark the one that reaches the finish."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"14\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"14\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3383",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-earwax",
+  "title": {
+    "vi": "Băng chuyền tự nhiên trong ống tai",
+    "en": "A natural conveyor in the ear canal"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-earwax",
+        "tone": "gold",
+        "label": {
+          "vi": "Da ống tai",
+          "en": "Ear canal skin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuyển động ra ngoài",
+          "en": "Outward motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc vị trí",
+          "en": "Read positions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lớp da trong ống tai dịch dần ra ngoài và có thể mang theo ráy tai. Hãy theo dõi một dấu trên băng chuyền giấy.",
+        "en": "Ear canal skin moves outwards and can carry wax. Follow one mark on a paper conveyor."
+      }
+    ],
+    [
+      {
+        "vi": "Ba chấm là ba vị trí của cùng một dấu ở giây 0, 2 và 4. Từ trái sang phải chúng ở vạch 2, 4 và 6 cm.",
+        "en": "Three dots show one mark at seconds 0, 2 and 4. From left to right the readings are 2, 4 and 6 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bên phải tượng trưng cho cửa tai. Số liệu chỉ thuộc băng giấy.",
+    "en": "The right represents the ear opening. The numbers describe only the paper model."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong bốn giây dấu đi được bao xa?",
+      "en": "How far does the mark travel in four seconds?"
+    },
+    "choices": [
+      {
+        "vi": "4 cm",
+        "en": "4 cm"
+      },
+      {
+        "vi": "6 cm",
+        "en": "6 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Dấu bắt đầu tại 2 cm nên quãng đường là 6 trừ 2 bằng 4 cm.",
+      "en": "The mark starts at 2 cm so the distance is 6 minus 2 or 4 cm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu băng chạy đều, dấu tới vạch 8 cm vào giây thứ mấy? Vẽ thêm vị trí đó.",
+    "en": "At constant speed when does the mark reach 8 cm? Draw that position."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 30H80L73 24M80 30L73 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3384",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-mri",
+  "title": {
+    "vi": "Một lát cắt MRI gồm bao nhiêu ô?",
+    "en": "How many pixels make an MRI slice?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-mri",
+        "tone": "gold",
+        "label": {
+          "vi": "Tín hiệu MRI",
+          "en": "MRI signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-magnetic-field",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ trường và vị trí",
+          "en": "Field and position"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích điểm ảnh",
+          "en": "Pixel area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máy MRI thu tín hiệu từ hạt nhân hydrogen. Những biến thiên từ trường có kiểm soát giúp mã hoá vị trí.",
+        "en": "MRI records signals from hydrogen nuclei. Controlled magnetic field gradients help encode position."
+      }
+    ],
+    [
+      {
+        "vi": "Máy tính dựng lại ảnh từ tín hiệu. Tranh ghép minh hoạ có 4 cột và 3 hàng, mỗi ô ứng với 2 mm × 2 mm.",
+        "en": "A computer reconstructs an image from signals. This teaching mosaic has four columns and three rows, each tile representing 2 mm by 2 mm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn ô xanh là vùng do người vẽ chọn để đo diện tích. Màu không mang ý nghĩa chẩn đoán.",
+    "en": "Four teal tiles mark a selected area for measurement. Colour has no diagnostic meaning."
+  },
+  "check": {
+    "question": {
+      "vi": "Vùng xanh biểu diễn diện tích bao nhiêu?",
+      "en": "What area do the teal tiles represent?"
+    },
+    "choices": [
+      {
+        "vi": "16 mm²",
+        "en": "16 mm²"
+      },
+      {
+        "vi": "8 mm²",
+        "en": "8 mm²"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi ô có diện tích 4 mm². Bốn ô chiếm 16 mm².",
+      "en": "Each tile covers 4 mm². Four tiles cover 16 mm²."
+    }
+  },
+  "apply": {
+    "vi": "Chia mỗi ô thành bốn ô vuông bằng nhau. Đếm lại ô xanh và giải thích vì sao diện tích vẫn thế.",
+    "en": "Split each tile into four equal squares. Recount the teal squares and explain why the area stays the same."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 6h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 22h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 38h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 6h17v15h-17Z\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 22h17v15h-17Z\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 38h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 6h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 22h17v15h-17Z\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 38h17v15h-17Z\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 6h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 22h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 38h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
