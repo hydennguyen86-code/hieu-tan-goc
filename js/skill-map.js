@@ -1492,6 +1492,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-cl-why', 'b8-creeper-snail', 'vì sao ốc len leo lên thân đước trước khi nước lớn tới', 'why creeper snails climb mangrove trunks before the tide comes in', 'b8cl-c1 b8cl-p1 b8cl-p2 b8cl-p3 b8cl-a1'),
+    S('b8-cl-act', 'b8-creeper-snail', 'tính lúc ốc phải bắt đầu bò, đọc bảng bốn khu rừng và chọn khu hợp để thả ốc', 'working out when a snail must start moving, reading a table of four plots and choosing one', 'b8cl-c2 b8cl-p4 b8cl-p5 b8cl-p6 b8cl-a2 b8cl-a3'),
     S('b8-eu-why', 'b8-bullfrog-rain', 'vì sao ễnh ương im re cả mùa khô mà mưa lớn xong lại kêu dậy cả xóm', 'why chubby frogs call so loudly right after heavy rain', 'b8eu-c1 b8eu-p1 b8eu-p2 b8eu-p3 b8eu-a1'),
     S('b8-eu-act', 'b8-bullfrog-rain', 'tính số ễnh ương con nở được từ một ổ trứng, đọc bảng bốn vũng nước và chọn vũng hợp', 'working out how many young frogs one clutch gives, reading a table of four pools and choosing one', 'b8eu-c2 b8eu-p4 b8eu-p5 b8eu-p6 b8eu-a2 b8eu-a3'),
     S('b8-lx-why', 'b8-bark-lichen', 'vì sao những mảng địa y trên thân cây cho ta biết không khí quanh đó ra sao', 'why the patches on tree bark can tell us about the air', 'b8lx-c1 b8lx-p1 b8lx-p2 b8lx-p3 b8lx-a1'),
