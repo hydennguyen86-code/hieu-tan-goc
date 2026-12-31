@@ -53152,5 +53152,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 20H70M62 12L70 20L62 28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 43H30M38 35L30 43L38 51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3049",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-momentum",
+  "title": {
+    "vi": "Hai xe đồ chơi ngược chiều có triệt tiêu động lượng không?",
+    "en": "Do opposite toy cars always cancel each other’s momentum?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-momentum",
+        "tone": "gold",
+        "label": {
+          "vi": "Chọn chiều sang phải là dương",
+          "en": "Take right as positive"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Xe xanh 2 kg chạy sang phải 3 m mỗi giây",
+          "en": "Green moves right at 3 metres per second with mass 2 kg"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Xe cam 1 kg chạy sang trái 4 m mỗi giây",
+          "en": "Orange moves left at 4 metres per second with mass 1 kg"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhân khối lượng với vận tốc. Mũi tên xanh biểu diễn động lượng +6 kg·m·s⁻¹.",
+        "en": "Multiply mass by velocity. The green arrow represents momentum of +6 kg·m·s⁻¹."
+      }
+    ],
+    [
+      {
+        "vi": "Mũi tên cam biểu diễn −4 kg·m·s⁻¹. Tổng là +2 kg·m·s⁻¹, hướng sang phải.",
+        "en": "Orange represents −4 kg·m·s⁻¹. The total is +2 kg·m·s⁻¹ to the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài mũi tên theo tỉ lệ độ lớn động lượng, không theo tốc độ.",
+    "en": "Arrow lengths scale with momentum magnitude, not speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Giữ xe xanh như cũ. Xe cam phải chạy sang trái nhanh bao nhiêu để tổng bằng 0?",
+      "en": "With green unchanged, how fast must orange move left for zero total momentum?"
+    },
+    "choices": [
+      {
+        "vi": "6 m mỗi giây",
+        "en": "6 metres per second"
+      },
+      {
+        "vi": "3 m mỗi giây",
+        "en": "3 metres per second"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Xe cam cần động lượng −6 kg·m·s⁻¹. Khối lượng 1 kg nên tốc độ cần là 6 m mỗi giây.",
+      "en": "Orange needs −6 kg·m·s⁻¹ of momentum. At 1 kg its required speed is 6 metres per second."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai vectơ khi xe cam có khối lượng 2 kg và vẫn chạy sang trái 4 m mỗi giây.",
+    "en": "Redraw both vectors with orange at 2 kg and still moving left at 4 metres per second."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H70L63 9M70 15L63 21\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 44H10L17 38M10 44L17 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3050",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-potential",
+  "title": {
+    "vi": "Đổi mốc điện thế có làm đổi công của lực điện?",
+    "en": "Does a new voltage reference change electric work?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-potential",
+        "tone": "gold",
+        "label": {
+          "vi": "Mốc thứ nhất cho A là 8 V và B là 3 V",
+          "en": "First reference gives A at 8 V and B at 3 V"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Trừ cả hai số đi 5 V",
+          "en": "Subtract 5 V from both"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu điện thế vẫn là 5 V",
+          "en": "The difference remains 5 V"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vạch xanh là A, vạch cam là B. Cặp bên phải cùng hạ xuống 5 V.",
+        "en": "Green marks A and orange marks B. Both levels on the right shift down by 5 V."
+      }
+    ],
+    [
+      {
+        "vi": "Tính theo chiều từ A tới B, ta có 8 − 3 = 3 − (−2) = 5.",
+        "en": "From A to B the difference is 8 − 3 = 3 − (−2) = 5."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Với điện tích +2 C, lực điện sinh công 2 × 5 = 10 J từ A đến B trong điện trường tĩnh.",
+    "en": "For a charge of +2 C, electrostatic work from A to B is 2 × 5 = 10 J."
+  },
+  "check": {
+    "question": {
+      "vi": "Cũng điện tích đó đi ngược từ B về A. Công của lực điện là bao nhiêu?",
+      "en": "The same charge moves back from B to A. What is the electric work?"
+    },
+    "choices": [
+      {
+        "vi": "10 J",
+        "en": "10 J"
+      },
+      {
+        "vi": "−10 J",
+        "en": "−10 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đổi thứ tự lấy hiệu làm đổi dấu. Lấy 2 × (−5) được −10 J.",
+      "en": "Reversing the subtraction changes its sign. Multiplying 2 by −5 gives −10 J."
+    }
+  },
+  "apply": {
+    "vi": "Chọn A làm mốc 0 V rồi tìm điện thế của B.",
+    "en": "Set A to zero volts and find the potential at B."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 10H42M58 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30H42M58 50H88\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 12V28M73 32V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3051",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-induction",
+  "title": {
+    "vi": "Đưa nam châm vào rồi rút ra, lúc nào điện áp lớn hơn?",
+    "en": "When does a moving magnet induce a larger voltage?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "gold",
+        "label": {
+          "vi": "Một vòng dây cố định",
+          "en": "One stationary wire loop"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ thông tăng rồi giữ nguyên rồi giảm",
+          "en": "Flux rises, stays flat, then falls"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So độ lớn độ dốc",
+          "en": "Compare absolute slopes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang là thời gian. Từ thông tăng đều từ 0 đến 6 mWb trong 2 giây, giữ nguyên 2 giây rồi giảm đều về 0 trong 4 giây.",
+        "en": "Time runs horizontally. Flux rises linearly from 0 to 6 mWb in 2 seconds, holds for 2 seconds, then falls linearly to zero in 4 seconds."
+      }
+    ],
+    [
+      {
+        "vi": "Độ lớn suất điện động cảm ứng lần lượt là 3 mV, 0 mV và 1,5 mV.",
+        "en": "Induced emf magnitudes are 3 mV, 0 mV and 1.5 mV respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ở đoạn ngang từ thông lớn nhất nhưng không biến thiên nên không có suất điện động cảm ứng.",
+    "en": "On the plateau flux is maximal but constant, so induced emf is zero."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu rút nam châm để từ thông giảm đều 6 mWb chỉ trong 1 giây thì độ lớn suất điện động bằng bao nhiêu?",
+      "en": "If flux drops uniformly by 6 mWb in just 1 second, what is the emf magnitude?"
+    },
+    "choices": [
+      {
+        "vi": "1 mV",
+        "en": "1 mV"
+      },
+      {
+        "vi": "6 mV",
+        "en": "6 mV"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Với một vòng, chia độ biến thiên từ thông cho thời gian. Đơn vị mWb mỗi giây tương ứng mV.",
+      "en": "For one loop divide the magnitude of flux change by time. Milliwebers per second give millivolts."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại đoạn cam để hai đoạn nghiêng cho cùng độ lớn suất điện động.",
+    "en": "Redraw orange so both slopes give equal emf magnitudes."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L30 10H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 10L90 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
