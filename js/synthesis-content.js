@@ -62392,5 +62392,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 14H92M8 43H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"92\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"8.0\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"12.941176470588236\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"17.88235294117647\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"22.823529411764707\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"27.764705882352942\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"32.705882352941174\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"37.64705882352941\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"42.588235294117645\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"47.529411764705884\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"52.470588235294116\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"57.411764705882355\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"62.35294117647059\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"67.29411764705883\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"72.23529411764706\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"77.17647058823529\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"82.11764705882354\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"87.05882352941177\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><circle cx=\"92.0\" cy=\"43\" r=\"1.8\" fill=\"#c2410c\"/><path d=\"M8 20V37M92 20V37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3154",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-levels",
+  "title": {
+    "vi": "Sổ quan sát ao trường cần mấy lớp thông tin?",
+    "en": "How many layers does a pond log need?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-levels",
+        "tone": "gold",
+        "label": {
+          "vi": "Từ cá thể đến hệ sinh thái",
+          "en": "From individual to ecosystem"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhóm theo loài trong cùng ao",
+          "en": "Group by species in one pond"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-ecosystem",
+        "tone": "green",
+        "label": {
+          "vi": "Thêm môi trường và tương tác",
+          "en": "Add surroundings and interactions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong ao giả định chỉ có ba cá thể loài A và hai cá thể loài B cùng sống. Chấm tròn và tam giác biểu diễn hai quần thể.",
+        "en": "A model pond has just three individuals of species A and two of B living together. Circles and triangles represent two populations."
+      }
+    ],
+    [
+      {
+        "vi": "Khung trong gom các sinh vật thành quần xã. Khung ngoài thêm môi trường nước. Khi nghiên cứu hệ sinh thái, ta còn xét cách chúng tác động qua lại.",
+        "en": "The inner box groups living things into a community. The outer box adds the water environment. Ecosystem studies also examine interactions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba nét ngang tượng trưng cho nước, không phải ba cá thể nữa.",
+    "en": "Three horizontal lines represent water, not three more individuals."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cả hai loài đều tăng gấp đôi số cá thể, ao có mấy quần thể như trên?",
+      "en": "If both species double in number, how many populations are there?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "2",
+        "en": "2"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có 6 cá thể A và 4 cá thể B nhưng vẫn chỉ hai loài trong ao.",
+      "en": "There are six A and four B individuals but still only two species in the pond."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một loài rong vào sơ đồ. Đặt nó vào đúng khung và nêu một tương tác với môi trường nước.",
+    "en": "Add an aquatic plant species to the correct box and describe one interaction with the water."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 5H95V55H5ZM14 12H72V48H14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"22\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"22\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"33\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><path d=\"M57 18L63 29H51ZM57 33L63 44H51Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 23h10M78 30h10M78 37h10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3155",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-animal-growth",
+  "title": {
+    "vi": "Thiếu một ảnh có làm bướm mất giai đoạn nhộng?",
+    "en": "Can a missing photo erase the pupal stage?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-animal-growth",
+        "tone": "gold",
+        "label": {
+          "vi": "Bướm biến thái hoàn toàn",
+          "en": "Butterflies undergo complete metamorphosis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-growth",
+        "tone": "blue",
+        "label": {
+          "vi": "Phát triển gồm cả đổi hình dạng",
+          "en": "Development includes changes of form"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng trống trong nhật kí",
+          "en": "A gap in the log"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hàng trên đánh dấu trứng, sâu, nhộng và bướm trưởng thành ở ngày 0, 5, 10 và 20 trong một bộ ảnh giả định.",
+        "en": "The top row marks egg, caterpillar, pupa and adult at days 0, 5, 10 and 20 in a fictional photo set."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng dưới là bản sao mất ảnh ngày 10. Dấu cam là dữ liệu thiếu. Hai ảnh cách nhau 15 ngày có thể bỏ qua cả một giai đoạn.",
+        "en": "The bottom copy lacks day 10. Orange marks missing data. A 15-day photo gap can hide an entire stage."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ngày chụp cho biết lúc nhìn thấy một giai đoạn, chưa cho biết lúc nó bắt đầu.",
+    "en": "A photo records when a stage was observed, not when it began."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ bộ ảnh đầy đủ có biết chắc giai đoạn nhộng kéo dài đúng 10 ngày không?",
+      "en": "Does the full set prove the pupal stage lasted exactly ten days?"
+    },
+    "choices": [
+      {
+        "vi": "Không",
+        "en": "No"
+      },
+      {
+        "vi": "Có",
+        "en": "Yes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhộng có thể xuất hiện trước ngày 10 và bướm có thể ra trước ngày 20.",
+      "en": "The pupa may have formed before day 10 and the adult emerged before day 20."
+    }
+  },
+  "apply": {
+    "vi": "Chọn thêm hai ngày chụp để tìm hiểu thời điểm chuyển từ sâu sang nhộng. Giải thích lựa chọn.",
+    "en": "Choose two extra photo dates to narrow down the transition from caterpillar to pupa. Explain your choice."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><path d=\"M47 41L53 47M53 41L47 47\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3156",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-conservation",
+  "title": {
+    "vi": "Hai khu rừng bằng diện tích có cùng vùng lõi?",
+    "en": "Do equal forest areas have equal interiors?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-conservation",
+        "tone": "gold",
+        "label": {
+          "vi": "Bảo tồn tại chỗ",
+          "en": "Protect habitat in place"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Trừ dải ven rừng ở bốn phía",
+          "en": "Remove a strip along all four sides"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-ecofactors",
+        "tone": "green",
+        "label": {
+          "vi": "Ánh sáng và gió ở bìa rừng",
+          "en": "Light and wind at forest edges"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai phương án là hình vuông cạnh 60 m và hình chữ nhật 90 m × 40 m. Mỗi khu rộng 3 600 m².",
+        "en": "Compare a 60 m square and a 90 m by 40 m rectangle. Both cover 3,600 m²."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử gió và ánh sáng ở bìa ảnh hưởng sâu 10 m. Vùng lõi màu đậm còn 40 m × 40 m hoặc 70 m × 20 m.",
+        "en": "Assume edge effects from wind and light reach 10 m inward. Dark interiors measure 40 m by 40 m or 70 m by 20 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ sâu 10 m là giả định để so sánh. Từng loài có thể phản ứng khác nhau với bìa rừng.",
+    "en": "The 10 m depth is a modelling assumption. Species can respond differently to edges."
+  },
+  "check": {
+    "question": {
+      "vi": "Khu vuông có thêm bao nhiêu diện tích lõi?",
+      "en": "How much extra interior does the square have?"
+    },
+    "choices": [
+      {
+        "vi": "200 m²",
+        "en": "200 m²"
+      },
+      {
+        "vi": "0 m²",
+        "en": "0 m²"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Diện tích lõi chênh nhau 1 600 − 1 400 = 200 m² dù tổng diện tích bằng nhau.",
+      "en": "The interiors differ by 1,600 − 1,400 = 200 m² despite equal total areas."
+    }
+  },
+  "apply": {
+    "vi": "Nếu dải ven rộng 5 m, hãy tính lại hai diện tích lõi và xem khoảng chênh thay đổi thế nào.",
+    "en": "With a 5 m strip, recalculate both interiors and compare the new gap with the old one."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M4 12H40V48H4ZM43 19H97V43H43Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 18H34V42H10ZM49 25H91V37H49Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
