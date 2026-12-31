@@ -79288,5 +79288,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"54\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"30\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"38\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"46\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"54\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"78\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"50\" r=\"3\" fill=\"#cbd5e1\"/></svg>"
   }
+},
+{
+  "id": "s3346",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-fire",
+  "title": {
+    "vi": "Vì sao áp phích vẽ bốn chấm cam?",
+    "en": "Why four orange dots on the poster?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-fire",
+        "tone": "gold",
+        "label": {
+          "vi": "Tam giác lửa",
+          "en": "Fire triangle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-oxygen-air",
+        "tone": "blue",
+        "label": {
+          "vi": "Oxygen trong không khí",
+          "en": "Oxygen in air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Mô hình 20 chấm",
+          "en": "A 20-dot model"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Oxygen giúp duy trì sự cháy. Nó chỉ chiếm khoảng 21% thể tích không khí khô.",
+        "en": "Oxygen supports combustion. It makes up about 21% of dry air by volume."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi chấm biểu diễn 5% thể tích. Bốn chấm cam gần đúng với phần oxygen.",
+        "en": "Each dot represents 5% by volume. Four orange dots approximate the oxygen share."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu xanh gộp tất cả các khí còn lại.",
+    "en": "Green covers all other gases."
+  },
+  "check": {
+    "question": {
+      "vi": "Hình biểu diễn oxygen ít hơn 21% bao nhiêu điểm phần trăm?",
+      "en": "How many percentage points below 21% is the picture?"
+    },
+    "choices": [
+      {
+        "vi": "4 điểm",
+        "en": "4 points"
+      },
+      {
+        "vi": "1 điểm",
+        "en": "1 point"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "4 trong 20 là 20%. Lấy 21 trừ 20 được 1.",
+      "en": "4 out of 20 is 20%. Subtract 20 from 21 to get 1."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại bằng 100 ô để biểu diễn đúng 21%. Hãy thêm chú giải màu.",
+    "en": "Use 100 squares to show exactly 21%. Add a colour key."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"24\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3347",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-tears",
+  "title": {
+    "vi": "Mắt trong gió có thể ướt hơn không?",
+    "en": "Can eyes get wetter in the wind?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-tears",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản xạ tiết nước mắt",
+          "en": "Reflex tears"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước bay hơi",
+          "en": "Evaporation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So hai dòng nước",
+          "en": "Compare two flows"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gió có thể làm nước bay hơi nhanh hơn và kích thích mắt tiết thêm nước mắt.",
+        "en": "Wind can speed evaporation and trigger extra tears."
+      }
+    ],
+    [
+      {
+        "vi": "Trong hai cảnh hoạt hình, thanh xanh là 3 phần nước vào. Thanh cam là 2 rồi 1 phần bay hơi trong cùng thời gian.",
+        "en": "In two cartoon frames green shows 3 units entering. Orange shows 2 then 1 evaporating over equal times."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tạm bỏ qua nước thoát qua đường lệ. Đây là số minh hoạ.",
+    "en": "Ignore tear drainage for now. These are illustrative numbers."
+  },
+  "check": {
+    "question": {
+      "vi": "Cảnh bên phải tăng bao nhiêu phần nước?",
+      "en": "How much water is gained on the right?"
+    },
+    "choices": [
+      {
+        "vi": "2 phần",
+        "en": "2 units"
+      },
+      {
+        "vi": "4 phần",
+        "en": "4 units"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có 3 phần vào nhưng 1 phần rời đi nên còn tăng 2 phần.",
+      "en": "Three enter and one leaves for a net gain of two."
+    }
+  },
+  "apply": {
+    "vi": "Thêm dòng thoát 2 phần vào cảnh phải. Màng nước dày lên hay giữ nguyên?",
+    "en": "Add drainage of 2 units on the right. Does the film thicken or stay the same?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 14Q25 2 42 14Q25 26 8 14ZM58 14Q75 2 92 14Q75 26 58 14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><path d=\"M10 47H40M60 47H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 35H30M60 35H70\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3348",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-diaper",
+  "title": {
+    "vi": "Cân lõi thấm trước hay sau khi ngậm nước?",
+    "en": "When should we weigh the absorbent core?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-diaper",
+        "tone": "gold",
+        "label": {
+          "vi": "Lưới polymer",
+          "en": "Polymer network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-solutions",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước và dung dịch muối",
+          "en": "Water and salt solution"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Trừ khối lượng khô",
+          "en": "Subtract dry mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lưới polymer trương nở trong nước. Muối hoà tan có thể làm lưới trương ít hơn.",
+        "en": "The polymer network swells in water. Dissolved salt can reduce swelling."
+      }
+    ],
+    [
+      {
+        "vi": "Hai lõi khô đều nặng 2 g. Sau khi thấm nước và nước muối, chúng lần lượt nặng 22 g và 12 g.",
+        "en": "Both dry cores weigh 2 g. After absorbing water and salt solution they weigh 22 g and 12 g respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cột xanh và cam chỉ phần chất lỏng giữ lại, lần lượt 20 g và 10 g theo số liệu giả định.",
+    "en": "Green and orange show only retained liquid, 20 g and 10 g in this example."
+  },
+  "check": {
+    "question": {
+      "vi": "Lõi thứ hai giữ bao nhiêu chất lỏng trên mỗi gam lõi khô?",
+      "en": "How much liquid per gram of dry core does the second retain?"
+    },
+    "choices": [
+      {
+        "vi": "5 g",
+        "en": "5 g"
+      },
+      {
+        "vi": "6 g",
+        "en": "6 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trừ 2 g lõi rồi chia 10 g cho 2 được 5 g trên mỗi gam.",
+      "en": "Subtract the 2 g core and divide 10 g by 2 to get 5 g per gram."
+    }
+  },
+  "apply": {
+    "vi": "Một lõi khác từ 3 g lên 21 g. So sánh lượng giữ trên mỗi gam với hai lõi trên.",
+    "en": "Another core rises from 3 g to 21 g. Compare retention per gram with both cores."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 51H88\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 46V6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 46V26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
