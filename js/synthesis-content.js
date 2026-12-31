@@ -87736,5 +87736,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V52H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 12H28L88 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 12L48 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3442",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-blood-match",
+  "title": {
+    "vi": "Bốn thẻ hồng cầu có mấy kiểu dấu?",
+    "en": "How many marker patterns appear on four red cell cards?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-blood-match",
+        "tone": "gold",
+        "label": {
+          "vi": "Dấu trên hồng cầu",
+          "en": "Red cell markers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-blood-donation",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhóm máu ABO",
+          "en": "ABO blood groups"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Phân loại theo hai dấu",
+          "en": "Sort by two markers"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hệ ABO phân biệt hồng cầu theo sự có mặt của kháng nguyên A và B. Một hồng cầu có thể mang cả hai.",
+        "en": "The ABO system distinguishes red cells by the presence of A and B antigens. A cell may carry both."
+      }
+    ],
+    [
+      {
+        "vi": "Chấm xanh tượng trưng cho A, tam giác cam cho B. Vòng hồng cuối không có dấu nào trong hai dấu đang xét.",
+        "en": "Teal dots stand for A and orange triangles for B. The last pink disc has neither of these two markers."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thẻ chỉ dùng để học phân loại, không dùng để quyết định truyền máu.",
+    "en": "These cards illustrate classification only, not transfusion decisions."
+  },
+  "check": {
+    "question": {
+      "vi": "Có mấy thẻ mang đúng một loại dấu?",
+      "en": "How many cards carry exactly one marker type?"
+    },
+    "choices": [
+      {
+        "vi": "Ba thẻ",
+        "en": "Three cards"
+      },
+      {
+        "vi": "Hai thẻ",
+        "en": "Two cards"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thẻ thứ nhất chỉ có A, thẻ thứ hai chỉ có B. Thẻ thứ ba mang cả hai nên không tính.",
+      "en": "The first has only A and the second only B. The third has both and does not count."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng hai hàng có hoặc không có A và hai cột có hoặc không có B. Đặt từng thẻ vào đúng ô.",
+    "en": "Make two rows for A present or absent and two columns for B present or absent. Place each card in its cell."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"30\" r=\"10\" fill=\"#fecaca\"/><circle cx=\"38\" cy=\"30\" r=\"10\" fill=\"#fecaca\"/><circle cx=\"62\" cy=\"30\" r=\"10\" fill=\"#fecaca\"/><circle cx=\"86\" cy=\"30\" r=\"10\" fill=\"#fecaca\"/><circle cx=\"14\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><path d=\"M38 36l5 8h-10ZM62 36l5 8h-10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3443",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-immunity",
+  "title": {
+    "vi": "Trò chơi nhớ mặt trên màn hình",
+    "en": "A recognition game on screen"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-immunity",
+        "tone": "gold",
+        "label": {
+          "vi": "Trí nhớ miễn dịch",
+          "en": "Immune memory"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhận ra biểu tượng",
+          "en": "Recognising a symbol"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian phản hồi",
+          "en": "Response time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sau lần gặp trước, tế bào nhớ có thể giúp cơ thể đáp ứng nhanh hơn khi gặp lại cùng kháng nguyên.",
+        "en": "After an earlier encounter memory cells can help the body respond faster to the same antigen."
+      }
+    ],
+    [
+      {
+        "vi": "Trong trò chơi tìm hình, lần đầu bạn nhận ra biểu tượng sau 6 giây. Lần sau chỉ mất 2 giây. Chấm cam là lúc bấm nút.",
+        "en": "In a picture search you recognise a symbol in six seconds at first and two seconds next time. Orange marks the button press."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trò chơi chỉ minh hoạ ý nhớ lại. Trí nhớ thần kinh và miễn dịch có cơ chế khác nhau.",
+    "en": "The game illustrates recall only. Neural and immune memory work differently."
+  },
+  "check": {
+    "question": {
+      "vi": "Lượt sau tiết kiệm bao nhiêu giây?",
+      "en": "How many seconds did the second round save?"
+    },
+    "choices": [
+      {
+        "vi": "4 giây",
+        "en": "4 seconds"
+      },
+      {
+        "vi": "3 giây",
+        "en": "3 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hiệu thời gian là 6 trừ 2 bằng 4 giây. Chia 6 cho 2 chỉ cho tỉ số.",
+      "en": "Subtract two from six to get four seconds. Dividing six by two gives a ratio."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thay biểu tượng ở lượt sau, ta còn đang kiểm tra việc nhận lại đúng hình cũ không? Giải thích.",
+    "en": "If the symbol changes in round two, are we still testing recognition of the original image? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 45H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 15H70M10 45H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"45\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3444",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-biocontrol",
+  "title": {
+    "vi": "Vườn trường còn rệp, bọ rùa có vô ích không?",
+    "en": "Do remaining aphids mean ladybirds are useless?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-biocontrol",
+        "tone": "gold",
+        "label": {
+          "vi": "Thiên địch",
+          "en": "Natural enemies"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-foodweb",
+        "tone": "blue",
+        "label": {
+          "vi": "Quan hệ ăn và bị ăn",
+          "en": "Predator and prey"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc chuỗi quan sát",
+          "en": "Read a series"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bọ rùa ăn rệp là một ví dụ về thiên địch. Kiểm soát sinh học có thể hạn chế số lượng loài gây hại mà không loại bỏ hết.",
+        "en": "Aphid-eating ladybirds are natural enemies. Biological control can limit pest numbers without eliminating every individual."
+      }
+    ],
+    [
+      {
+        "vi": "Nhật ký giả định ghi 10, 6, 3 rồi 4 con rệp trên cùng nhóm lá qua bốn lần đếm. Đường ngang là mức 0.",
+        "en": "A fictional log records 10, 6, 3 and 4 aphids on the same leaves across four counts. The baseline is zero."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn lần đếm chưa tách được ảnh hưởng của bọ rùa khỏi các yếu tố khác.",
+    "en": "Four counts alone cannot separate ladybird effects from other factors."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ lần đầu tới lần cuối số rệp giảm bao nhiêu?",
+      "en": "How many fewer aphids were counted at the end than at the start?"
+    },
+    "choices": [
+      {
+        "vi": "6 con",
+        "en": "6 aphids"
+      },
+      {
+        "vi": "7 con",
+        "en": "7 aphids"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mốc cuối là 4 chứ không phải mức thấp nhất 3. Lấy 10 trừ 4 được 6.",
+      "en": "The final count is four, not the minimum of three. Ten minus four gives six."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm đường cho một nhóm lá khác luôn có 6 con. Hai đường gặp nhau ở lần đếm nào?",
+    "en": "Add a line for another group with six aphids throughout. When do the two lines meet?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 10L38 26L64 38L90 34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"26\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"38\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"34\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
