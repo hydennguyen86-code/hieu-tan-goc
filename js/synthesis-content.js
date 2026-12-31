@@ -68464,5 +68464,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 40H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 40V17l-4 5M8 17l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"10\" r=\"2\" fill=\"#c2410c\"/><path d=\"M28 40V17l-4 5M28 17l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"10\" r=\"2\" fill=\"#c2410c\"/><path d=\"M56 40V17l-4 5M56 17l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"56\" cy=\"10\" r=\"2\" fill=\"#c2410c\"/><path d=\"M92 40V17l-4 5M92 17l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"92\" cy=\"10\" r=\"2\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3223",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-orbitals",
+  "title": {
+    "vi": "Bốn electron có lấp đầy phân lớp 2p?",
+    "en": "Do four electrons fill the 2p subshell?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-orbitals",
+        "tone": "gold",
+        "label": {
+          "vi": "Ba orbital trong phân lớp 2p",
+          "en": "Three orbitals in 2p"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân nhóm theo số electron",
+          "en": "Group by electron count"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính phần sức chứa đã dùng",
+          "en": "Find the fraction of capacity used"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên thẻ cấu hình của oxygen trung hòa ở trạng thái cơ bản, phần 2p có bốn electron. Mỗi ô là một orbital chứa tối đa hai electron ngược spin.",
+        "en": "On a ground-state neutral oxygen card, 2p contains four electrons. Each box is an orbital holding at most two electrons of opposite spin."
+      }
+    ],
+    [
+      {
+        "vi": "Cả ba ô đều có electron nhưng chỉ một ô đầy. Hai ô còn lại mỗi ô có một electron độc thân.",
+        "en": "All three boxes are occupied but only one is full. Each other box holds one unpaired electron."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên biểu diễn spin, không chỉ đường chuyển động của electron.",
+    "en": "Arrows represent spin rather than electron paths."
+  },
+  "check": {
+    "question": {
+      "vi": "Bốn electron chiếm bao nhiêu phần sức chứa của 2p?",
+      "en": "What fraction of 2p capacity do four electrons occupy?"
+    },
+    "choices": [
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      },
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba ô có sáu chỗ. Bốn trên sáu rút gọn thành hai phần ba.",
+      "en": "Three boxes have six places. Four out of six reduces to two thirds."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thẻ 2p của fluorine trung hòa ở trạng thái cơ bản với năm electron. Có bao nhiêu ô đầy và bao nhiêu electron độc thân?",
+    "en": "Draw ground-state neutral fluorine with five 2p electrons. Count full boxes and unpaired electrons."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 13h24v34h-24Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 13h24v34h-24Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M67 13h24v34h-24Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 38V21l-4 5M15 21l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 38V21l-4 5M50 21l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 38V21l-4 5M79 21l4 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 21V38l-4 -5M27 38l4 -5\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3224",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-arene",
+  "title": {
+    "vi": "Sáu vị trí trên vòng benzene có tạo sáu sản phẩm khác nhau?",
+    "en": "Do six benzene positions give six different products?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-arene",
+        "tone": "gold",
+        "label": {
+          "vi": "Sáu carbon tương đương",
+          "en": "Six equivalent carbon atoms"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-regular-polygons",
+        "tone": "blue",
+        "label": {
+          "vi": "Quay lục giác đều",
+          "en": "Rotate a regular hexagon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "green",
+        "label": {
+          "vi": "Nhận ra mô hình trùng nhau",
+          "en": "Recognise matching models"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chấm cam là một carbon mang một H không vẽ ra. Vòng tròn giữa biểu diễn hệ electron π dùng chung.",
+        "en": "Each orange dot is a carbon bearing one omitted H. The inner circle represents the shared π electron system."
+      }
+    ],
+    [
+      {
+        "vi": "Quay thẻ quanh tâm 60° đưa mỗi đỉnh tới đỉnh kế tiếp. Một nhãn thay cho H ở đỉnh bất kì đều có thể quay tới cùng vị trí.",
+        "en": "Rotating the card 60° moves each vertex to its neighbour. A label replacing any one H can be rotated to the same position."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lập luận dùng vòng benzene ban đầu chưa có nhóm thế.",
+    "en": "This reasoning starts with unsubstituted benzene."
+  },
+  "check": {
+    "question": {
+      "vi": "Thay đúng một H bằng Cl thì có mấy cấu tạo khác nhau?",
+      "en": "How many distinct structures result from replacing one H with Cl?"
+    },
+    "choices": [
+      {
+        "vi": "Sáu",
+        "en": "Six"
+      },
+      {
+        "vi": "Một",
+        "en": "One"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu cách đánh dấu cùng chỉ một cấu tạo vì các đỉnh tương đương.",
+      "en": "Six markings show one structure because the vertices are equivalent."
+    }
+  },
+  "apply": {
+    "vi": "Đánh dấu hai đỉnh kề nhau trên một thẻ và hai đỉnh đối diện trên thẻ khác. Có thể xoay để trùng cả hai dấu không? Vì sao?",
+    "en": "Mark adjacent vertices on one card and opposite vertices on another. Can rotation match both marks? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M26 30L38 9.22H62L74 30L62 50.78H38Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"9.22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"9.22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"50.78\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"50.78\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"13\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"11\" fill=\"#ffffff\"/></svg>"
+  }
+},
+{
+  "id": "s3225",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-peptide",
+  "title": {
+    "vi": "Cắt hai liên kết thì được mấy đoạn?",
+    "en": "How many pieces follow two cuts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-peptide",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạch peptide thẳng",
+          "en": "Linear peptide"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-biomolecules",
+        "tone": "blue",
+        "label": {
+          "vi": "Giữ nguyên số mắt xích",
+          "en": "Keep the residue count"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm đoạn từ số liên kết",
+          "en": "Count fragments from bonds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hàng trên có sáu gốc amino acid nối bằng năm liên kết peptide. Hàng dưới bỏ liên kết giữa vị trí 2 và 3, rồi giữa 5 và 6.",
+        "en": "Six amino acid residues share five peptide bonds above. Below, the bonds between positions 2 and 3 and between 5 and 6 are removed."
+      }
+    ],
+    [
+      {
+        "vi": "Ba phần có lần lượt 2, 3 và 1 mắt xích. Với n mắt xích chia thành k đoạn thẳng rời, số liên kết còn lại là n − k.",
+        "en": "The fragments contain 2, 3 and 1 units. For n units in k separate linear pieces, n − k bonds remain."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một mắt xích đứng riêng là amino acid tự do, vẫn tính là một phần khi đếm.",
+    "en": "An isolated unit is a free amino acid and counts as one piece."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng dưới còn mấy liên kết peptide?",
+      "en": "How many peptide bonds remain below?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đoạn đầu còn một, đoạn giữa còn hai và phần cuối không có liên kết nào.",
+      "en": "The first piece has one, the middle two and the last none."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một mạch thẳng tám mắt xích sau khi cắt ba liên kết để các phần dài bằng nhau.",
+    "en": "Show an eight-unit linear chain after cutting three bonds to give equal pieces."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H26M42 44H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
