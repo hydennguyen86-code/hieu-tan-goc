@@ -56848,5 +56848,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 6V52H44V6ZM56 6V52H94V6Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"34\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"34\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"34\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"63\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"29\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"42\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"77\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3091",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-triangle-relations",
+  "title": {
+    "vi": "Hai bạn cùng xuất phát, sau một phút cách nhau bao xa?",
+    "en": "How far apart are two walkers after one minute?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-triangle-relations",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai đường thẳng tạo góc 60°",
+          "en": "Two straight paths form a 60° angle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-trig-values",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi bạn đi được 60 m hoặc 40 m",
+          "en": "The walkers cover 60 m and 40 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "green",
+        "label": {
+          "vi": "Cạnh cam nối hai điểm đến",
+          "en": "Orange joins their endpoints"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai bạn xuất phát ở góc trái dưới. Khoảng cách cần tìm đối diện góc 60°.",
+        "en": "Both start at the lower left. The required distance is opposite the 60° angle."
+      }
+    ],
+    [
+      {
+        "vi": "Định lí cosin cho bình phương khoảng cách bằng 60² + 40² − 2 × 60 × 40 × cos 60° = 2 800.",
+        "en": "The cosine rule gives squared distance 60² + 40² − 2 × 60 × 40 × cos 60° = 2,800."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khoảng cách xấp xỉ 52,9 m. Tổng 100 m là quãng đường hai bạn đã đi cộng lại.",
+    "en": "Separation is about 52.9 m. The sum of their path lengths is 100 m."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu hai đường vuông góc mà quãng đường giữ nguyên, khoảng cách tăng hay giảm?",
+      "en": "With the same path lengths but a right angle, does separation grow or shrink?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng",
+        "en": "Increases"
+      },
+      {
+        "vi": "Giảm",
+        "en": "Decreases"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cos 90° bằng 0 nên bình phương khoảng cách tăng lên 5 200 m².",
+      "en": "Cos 90° is zero, so squared distance increases to 5,200 square metres."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai trường hợp cùng hướng và ngược hướng rồi tìm khoảng cách nhỏ nhất và lớn nhất.",
+    "en": "Draw the same and opposite directions and find the minimum and maximum separations."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 50H74L34 15.359Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 15.359L74 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"15.359\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3092",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-functional-groups",
+  "title": {
+    "vi": "Một phân tử có thể thuộc hai nhóm cùng lúc không?",
+    "en": "Can one molecule belong to two groups at once?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-functional-groups",
+        "tone": "gold",
+        "label": {
+          "vi": "Khung xanh có nhóm hydroxyl của alcohol",
+          "en": "Green marks an alcohol hydroxyl group"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Khung cam có nhóm carboxyl",
+          "en": "Orange marks a carboxyl group"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-carboxylic",
+        "tone": "green",
+        "label": {
+          "vi": "Vùng giao có cả hai đặc điểm",
+          "en": "The overlap has both features"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ethanol CH₃CH₂OH nằm bên trái. Acid acetic CH₃COOH nằm bên phải. Phần OH trong COOH không tính là nhóm alcohol riêng.",
+        "en": "Ethanol CH₃CH₂OH lies on the left and acetic acid CH₃COOH on the right. The OH within COOH is not a separate alcohol group."
+      }
+    ],
+    [
+      {
+        "vi": "Acid lactic CH₃CH(OH)COOH có OH trên carbon no và một nhóm COOH khác nên thuộc vùng giao.",
+        "en": "Lactic acid CH₃CH(OH)COOH has an OH on a saturated carbon and a separate COOH group, placing it in the overlap."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba chấm đại diện cho ba chất. Cần xem các nguyên tử nối với nhau thế nào.",
+    "en": "The dots stand for three substances. Connectivity matters."
+  },
+  "check": {
+    "question": {
+      "vi": "HOCH₂COOH nằm ở đâu trên sơ đồ?",
+      "en": "Where does HOCH₂COOH belong?"
+    },
+    "choices": [
+      {
+        "vi": "Chỉ trong khung cam",
+        "en": "Only in orange"
+      },
+      {
+        "vi": "Trong vùng giao",
+        "en": "In the overlap"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đầu HOCH₂ có nhóm alcohol, đầu kia có nhóm carboxyl.",
+      "en": "The HOCH₂ end contains an alcohol group and the other end a carboxyl group."
+    }
+  },
+  "apply": {
+    "vi": "Khoanh riêng hai nhóm trên công thức acid lactic.",
+    "en": "Circle the two groups separately on the lactic acid formula."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 8H61V52H5Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 5H95V55H39Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"21\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"5\" fill=\"#4338ca\"/><circle cx=\"78\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3093",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-mendel",
+  "title": {
+    "vi": "Bốn ô dự đoán có buộc bốn hạt đậu chia đúng tỉ lệ?",
+    "en": "Must four pea seeds match a four-cell prediction exactly?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-mendel",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình một gene với hai allele A và a",
+          "en": "One gene with alleles A and a"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-sample-space",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai cây bố mẹ đều có kiểu gene Aa",
+          "en": "Both parent plants have genotype Aa"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "green",
+        "label": {
+          "vi": "Bốn kết quả đồng khả năng",
+          "en": "Four equally likely outcomes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi cây cho A hoặc a với xác suất bằng nhau. Hàng và cột đều theo thứ tự A rồi a, hai lựa chọn độc lập.",
+        "en": "Each parent contributes A or a with equal probability. Rows and columns follow A then a, with independent choices."
+      }
+    ],
+    [
+      {
+        "vi": "Ô xanh là AA, hai ô cam là Aa, ô tím là aa. Xác suất Aa là hai phần tư.",
+        "en": "Green is AA, both orange cells are Aa and purple is aa. The probability of Aa is two fourths."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các ô là khả năng cho từng hạt. Bốn hạt thực tế có thể khác tỉ lệ dự đoán.",
+    "en": "The cells represent possibilities for each seed. Four actual seeds need not match those proportions."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu A trội hoàn toàn, xác suất một hạt biểu hiện tính trạng trội là bao nhiêu?",
+      "en": "With complete dominance of A, how likely is a seed to show the dominant trait?"
+    },
+    "choices": [
+      {
+        "vi": "50%",
+        "en": "50%"
+      },
+      {
+        "vi": "75%",
+        "en": "75%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một ô AA và hai ô Aa đều biểu hiện tính trạng trội. Tổng là ba trong bốn ô.",
+      "en": "One AA and two Aa cells show the dominant trait, making three out of four."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại bảng nếu một cây có kiểu gene aa và cây kia là Aa.",
+    "en": "Redraw the grid for an aa parent and an Aa parent."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M26 6H74V54H26ZM50 6V54M26 30H74\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"18\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"42\" r=\"7\" fill=\"#4338ca\"/></svg>"
+  }
 }
 ];
