@@ -63976,5 +63976,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H26V10H90M26 30V43H58V32H90M58 43V54H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"32\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"54\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3172",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-photosynthesis",
+  "title": {
+    "vi": "Cảm biến nhà kính có đo hết CO₂ lá hấp thụ?",
+    "en": "Does a greenhouse sensor see all the CO₂ a leaf absorbs?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-photosynthesis",
+        "tone": "gold",
+        "label": {
+          "vi": "Quang hợp lấy CO₂ vào",
+          "en": "Photosynthesis takes in CO₂"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-respiration",
+        "tone": "blue",
+        "label": {
+          "vi": "Hô hấp trả CO₂ ra",
+          "en": "Respiration releases CO₂"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm lượng hấp thụ từ hiệu",
+          "en": "Recover uptake from the difference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong buồng đo kín có một lá được chiếu sáng, giả sử chỉ có hai dòng CO₂. Mũi tên xanh lá chỉ lượng hấp thụ, mũi tên cam chỉ lượng thải.",
+        "en": "In a sealed chamber with one illuminated leaf, assume just two CO₂ flows. Teal shows uptake and orange shows release."
+      }
+    ],
+    [
+      {
+        "vi": "Trong một phút, cảm biến ghi lượng CO₂ trong buồng giảm 9 µmol, ứng với mũi tên dưới. Biết lá thải 3 µmol trong phút đó.",
+        "en": "In one minute chamber CO₂ falls by 9 µmol, shown by the bottom arrow. The leaf releases 3 µmol in that minute."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cảm biến ghi thay đổi ròng. Chỉ số này chưa tách được hai quá trình nếu thiếu dữ kiện khác.",
+    "en": "The sensor records net change. That alone cannot separate the two processes."
+  },
+  "check": {
+    "question": {
+      "vi": "Quang hợp đã lấy vào bao nhiêu CO₂ trong phút đó?",
+      "en": "How much CO₂ did photosynthesis take up in that minute?"
+    },
+    "choices": [
+      {
+        "vi": "6 µmol",
+        "en": "6 µmol"
+      },
+      {
+        "vi": "12 µmol",
+        "en": "12 µmol"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lượng lấy vào x thỏa x − 3 = 9 nên x = 12 µmol.",
+      "en": "Uptake x satisfies x − 3 = 9, giving 12 µmol."
+    }
+  },
+  "apply": {
+    "vi": "Giữ lượng hấp thụ như cũ nhưng tăng lượng thải lên 5 µmol. Vẽ lại mũi tên dưới theo cùng tỉ lệ.",
+    "en": "Keep uptake fixed but increase release to 5 µmol. Redraw the bottom arrow to scale."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 12H84L77 6M84 12L77 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 30H12L19 24M12 30L19 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 48H66L59 42M66 48L59 54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3173",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-plant-water",
+  "title": {
+    "vi": "Cân chậu cây có đo riêng nước thoát qua lá?",
+    "en": "Does weighing a pot isolate leaf water loss?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-plant-water",
+        "tone": "gold",
+        "label": {
+          "vi": "Nước thoát qua lá",
+          "en": "Water escapes through leaves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Dùng chậu đất đối chứng",
+          "en": "Use a soil control"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Ước tính trung bình mỗi giờ",
+          "en": "Estimate the hourly mean"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong 3 giờ, chậu có cây giảm 40 g, chậu chỉ có đất giảm 10 g. Hai thanh xanh biểu diễn hai mức giảm. Không tưới thêm và không có nước chảy ra đáy.",
+        "en": "Over three hours a planted pot loses 40 g and a soil-only pot loses 10 g. Teal bars show both losses. No water is added or drains out."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử hai mặt đất bốc hơi như nhau và bỏ qua thay đổi khác. Đoạn cam 30 g ước tính lượng nước cây thoát ra.",
+        "en": "Assume equal soil evaporation and ignore other changes. The orange 30 g segment estimates water lost by the plant."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bóng lá có thể làm đất trong chậu cây bốc hơi ít hơn, khiến phép trừ chỉ là ước tính.",
+    "en": "Leaf shade may reduce soil evaporation in the planted pot, making subtraction an estimate."
+  },
+  "check": {
+    "question": {
+      "vi": "Theo mô hình, cây thoát trung bình bao nhiêu nước mỗi giờ?",
+      "en": "Under the model, what is the mean hourly water loss from the plant?"
+    },
+    "choices": [
+      {
+        "vi": "10 g",
+        "en": "10 g"
+      },
+      {
+        "vi": "30 g",
+        "en": "30 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chia phần chênh 30 g cho 3 giờ được 10 g mỗi giờ.",
+      "en": "Dividing the 30 g difference by three hours gives 10 g per hour."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đất trong chậu có cây chỉ mất 7 g, hãy tính lại lượng nước cây thoát ra mỗi giờ và so với ước tính ban đầu.",
+    "en": "If the planted soil loses only 7 g, recalculate hourly plant loss and compare with the first estimate."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 29H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3174",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-population",
+  "title": {
+    "vi": "Bốn cây mang A có nghĩa A chiếm 80%?",
+    "en": "Do four plants carrying A mean an 80% A frequency?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-population",
+        "tone": "gold",
+        "label": {
+          "vi": "Năm cây lưỡng bội",
+          "en": "Five diploid plants"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm cây hay đếm bản sao?",
+          "en": "Count plants or copies?"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "green",
+        "label": {
+          "vi": "Rút ngẫu nhiên một thẻ allele",
+          "en": "Draw a random allele card"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi khung là một cây. Tại một locus, chấm xanh là A và cam là a. Có hai cây AA, hai cây Aa và một cây aa.",
+        "en": "Each box is a plant. At one locus teal is A and orange is a. There are two AA, two Aa and one aa plants."
+      }
+    ],
+    [
+      {
+        "vi": "Bốn trong năm cây có A. Nhưng nếu viết mỗi bản sao lên một thẻ thì có 10 thẻ, trong đó 6 thẻ A.",
+        "en": "Four of five plants carry A. Yet writing each copy on a card gives ten cards, six marked A."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là tỉ lệ trong năm cây quan sát, chưa đại diện cho toàn bộ khu vườn.",
+    "en": "These proportions describe the five observed plants and may not represent the entire garden."
+  },
+  "check": {
+    "question": {
+      "vi": "Trộn đều rồi rút một trong mười thẻ. Xác suất gặp A là bao nhiêu?",
+      "en": "Shuffle and draw one of the ten cards uniformly. What is the probability of A?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "80%",
+        "en": "80%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai cây AA góp bốn bản sao A và hai cây Aa góp thêm hai, tổng cộng sáu trên mười.",
+      "en": "Two AA plants contribute four A copies and two Aa plants add two, making six out of ten."
+    }
+  },
+  "apply": {
+    "vi": "Thay một cây AA bằng cây Aa. Tính lại tỉ lệ cây mang A và tần số A. Đại lượng nào giữ nguyên?",
+    "en": "Replace one AA plant with Aa. Recalculate the carrier share and A frequency. Which stays unchanged?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M3 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><path d=\"M23 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><path d=\"M43 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><path d=\"M63 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><path d=\"M83 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"24\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
