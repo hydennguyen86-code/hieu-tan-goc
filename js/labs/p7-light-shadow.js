@@ -220,7 +220,7 @@
               'Fuzzy edges come from light starting at many points across the lamp, not from low brightness.') },
           { text: B('Đèn to không bao giờ tạo ra vùng tối phía sau quyển sách', 'A wide lamp never creates any dark umbra behind the book'),
             hint: B('Ở ngay dưới giữa quyển sách, cả đèn ống đều bị che khuất nên vẫn có vùng tối.',
-              'Directly under the center of the book, the entire lamp is blocked, so an umbra can still exist.') }
+              'Directly under the centre of the book, the entire lamp is blocked, so an umbra can still exist.') }
         ],
         correct: 0,
         proof: B('Mỗi điểm trên đèn ống dài đều phát tia sáng thẳng. Ở rìa bóng, quyển sách chỉ che được một phần đèn ống còn phần kia vẫn rọi tới, tạo thành vùng nửa tối mờ.',

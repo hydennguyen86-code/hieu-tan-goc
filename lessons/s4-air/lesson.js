@@ -562,7 +562,7 @@
   "h": 225,
   "alt": {
    "vi": "Bạn nhỏ Việt Nam tươi cười ngồi ở phòng khách hướng về cửa bếp nơi có khay bánh nướng vàng thơm trên bàn.",
-   "en": "A smiling Vietnamese child in a cozy living room looking toward an open doorway with freshly baked bread on a kitchen counter."
+   "en": "A smiling Vietnamese child in a cosy living room looking toward an open doorway with freshly baked bread on a kitchen counter."
   }
  },
  {

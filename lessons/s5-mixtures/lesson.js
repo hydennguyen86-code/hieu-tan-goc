@@ -505,7 +505,7 @@
   "h": 225,
   "alt": {
    "vi": "Một đĩa cát vàng trộn lẫn các vụn giấy bạc sáng bóng đặt trên bàn gỗ, cạnh nam châm hình chữ U màu đỏ xanh.",
-   "en": "A shallow dish of yellow sand mixed with shiny silver aluminum foil pieces on a wooden table beside a red and blue horseshoe magnet."
+   "en": "A shallow dish of yellow sand mixed with shiny silver aluminium foil pieces on a wooden table beside a red and blue horseshoe magnet."
   }
  },
  {

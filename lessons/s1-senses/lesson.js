@@ -317,7 +317,7 @@
   "h": 225,
   "alt": {
    "vi": "Một viên kẹo bọc giấy nhiều màu nằm riêng lẻ trên nền gạch sáng trong nhà.",
-   "en": "One single brightly wrapped colorful candy lying alone on a clean pale tiled floor indoors."
+   "en": "One single brightly wrapped colourful candy lying alone on a clean pale tiled floor indoors."
   }
  },
  {

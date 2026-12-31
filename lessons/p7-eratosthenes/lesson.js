@@ -209,7 +209,7 @@
         answer: 0,
         reveal: q(
           'Chính xác! Cả hai gậy đều cắm thẳng đứng hướng về tâm Trái Đất. Vì mặt Trái Đất cong, hai bán kính hợp nhau góc α ở tâm — đúng bằng góc nghiêng của bóng nắng tại B!',
-          'Correct! Both vertical sticks point toward Earth’s center. Because Earth curves, the two radii meet at central angle α — equal to the shadow angle at B!'
+          'Correct! Both vertical sticks point toward Earth’s centre. Because Earth curves, the two radii meet at central angle α — equal to the shadow angle at B!'
         )
       },
       explore: {
@@ -434,7 +434,7 @@
               'Before measuring the solar noon shadow, teams check the stick with a plumb line so it stands vertical. Why is this step essential?'
             ),
             options: [
-              { text: q('Chỉ gậy thẳng đứng mới hướng đúng về tâm Trái Đất để đo đúng góc bóng.', 'Only a vertical stick points toward Earth’s center to give the true angle.'), correct: true, feedback: q('Chính xác! Nếu gậy cắm nghiêng đi 2°, góc bóng đo được sẽ lệch luôn 2° dù tia nắng vẫn song song.', 'Correct! Tilting the stick by 2° shifts the measured shadow angle by 2° even with parallel rays.') },
+              { text: q('Chỉ gậy thẳng đứng mới hướng đúng về tâm Trái Đất để đo đúng góc bóng.', 'Only a vertical stick points toward Earth’s centre to give the true angle.'), correct: true, feedback: q('Chính xác! Nếu gậy cắm nghiêng đi 2°, góc bóng đo được sẽ lệch luôn 2° dù tia nắng vẫn song song.', 'Correct! Tilting the stick by 2° shifts the measured shadow angle by 2° even with parallel rays.') },
               { text: q('Gậy cắm hơi nghiêng sẽ làm đổi phương tia nắng chiếu từ Mặt Trời xuống.', 'A slightly tilted stick changes the direction of rays arriving from the Sun.'), feedback: q('Tia nắng không đổi hướng; chỉ có phương của gậy không còn trùng bán kính hướng tâm Trái Đất nên góc bóng bị lệch.', 'Incoming sun rays do not shift; the stick itself leaves Earth’s radial line, skewing the angle.') },
               { text: q('Chỉ gậy thẳng đứng mới tạo ra bóng đủ dài để đọc bằng thước đo góc.', 'Only a vertical stick casts a shadow long enough for a protractor reading.'), feedback: q('Gậy nghiêng vẫn tạo bóng, nhưng góc giữa gậy và tia nắng không còn bằng góc ở tâm Trái Đất.', 'A tilted stick still casts a shadow, yet the angle between stick and ray no longer matches the central angle.') },
               { text: q('Dây dọi giúp đo luôn khoảng cách Bắc–Nam giữa hai trường trên bản đồ.', 'The plumb line also measures the North–South distance between schools.'), feedback: q('Dây dọi chỉ xác định phương thẳng đứng hướng tâm Trái Đất, còn khoảng cách d lấy theo bản đồ kinh tuyến.', 'A plumb line only finds true vertical; distance d comes from North–South meridian measurements.') }
@@ -462,7 +462,7 @@
       },
       review: {
         cards: [
-          { id: 'p7er-r1', front: q('Vì sao hai cây gậy cắm thẳng đứng ở hai thành phố trên cùng kinh tuyến không song song nhau?', 'Why are vertical sticks in two cities on the same meridian not parallel?'), back: q('Vì bề mặt Trái Đất hình cầu nên cả hai cây gậy đều hướng về tâm Trái Đất O, tạo thành góc ở tâm α.', 'Because Earth is spherical, so both vertical sticks point toward Earth’s center O, forming central angle α.') },
+          { id: 'p7er-r1', front: q('Vì sao hai cây gậy cắm thẳng đứng ở hai thành phố trên cùng kinh tuyến không song song nhau?', 'Why are vertical sticks in two cities on the same meridian not parallel?'), back: q('Vì bề mặt Trái Đất hình cầu nên cả hai cây gậy đều hướng về tâm Trái Đất O, tạo thành góc ở tâm α.', 'Because Earth is spherical, so both vertical sticks point toward Earth’s centre O, forming central angle α.') },
           { id: 'p7er-r2', front: q('Vì sao góc bóng tại B bằng đúng góc ở tâm ∠AOB trong phép đo Eratosthenes?', 'Why does the shadow angle at B equal the central angle ∠AOB?'), back: q('Vì tia nắng Mặt Trời gần như song song, nên đường bán kính qua cọc B tạo cặp góc so le trong bằng nhau.', 'Because sun rays are nearly parallel, so stick B’s radial line forms equal alternate interior angles.') },
           { id: 'p7er-r3', front: q('Nêu hai điều kiện bắt buộc để áp dụng trực tiếp công thức C = d × (360° / α).', 'State the two required conditions to apply C = d × (360° / α) directly.'), back: q('Hai địa điểm gần trên cùng một kinh tuyến Bắc–Nam và đo đồng thời vào chính ngọ địa phương bằng cọc thẳng đứng.', 'Both sites lie near the same North–South meridian and measure simultaneously at local solar noon with vertical sticks.') },
           { id: 'p7er-r4', front: q('Nếu học sinh đo nhầm góc bóng α lớn hơn thực tế (ví dụ 10° thay vì 9°), chu vi Trái Đất tính ra bị lớn lên hay nhỏ đi?', 'If students overestimate shadow angle α (e.g., 10° instead of 9°), is the calculated Earth circumference too large or too small?'), back: q('Bị nhỏ đi, vì α nằm ở mẫu số trong C = d × (360° / α): α lớn hơn thì số phần quạt 360° / α giảm.', 'Too small, because α sits in the denominator of C = d × (360° / α): a larger α yields fewer wedges 360° / α.') },

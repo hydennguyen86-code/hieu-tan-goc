@@ -273,9 +273,9 @@
             question: {
               id: 'b7tr-w1',
               type: 'mcq',
-              prompt: q('Mỗi vòng gỗ năm thường gồm một dải sáng và một dải sẫm ghép lại. Vì sao trong cùng một năm lại có hai dải màu khác nhau như vậy?', 'Each annual wood ring pairs a light band with a dark band. Why do two different-colored bands form within the same year?'),
+              prompt: q('Mỗi vòng gỗ năm thường gồm một dải sáng và một dải sẫm ghép lại. Vì sao trong cùng một năm lại có hai dải màu khác nhau như vậy?', 'Each annual wood ring pairs a light band with a dark band. Why do two different-coloured bands form within the same year?'),
               options: [
-                { text: q('Dải sáng tạo vào ban ngày có nắng, còn dải sẫm tạo vào ban đêm tối.', 'Light wood grows in daytime sun, while dark wood grows at night.'), feedback: q('Sự đổi màu diễn ra theo chu kì mùa kéo dài nhiều tháng, không phải theo chu kì ngày và đêm.', 'The color shift follows multi-month seasons, not daily light and dark cycles.') },
+                { text: q('Dải sáng tạo vào ban ngày có nắng, còn dải sẫm tạo vào ban đêm tối.', 'Light wood grows in daytime sun, while dark wood grows at night.'), feedback: q('Sự đổi màu diễn ra theo chu kì mùa kéo dài nhiều tháng, không phải theo chu kì ngày và đêm.', 'The colour shift follows multi-month seasons, not daily light and dark cycles.') },
                 { text: q('Dải sẫm là đất bùn rễ hút lên thân, còn dải sáng là phần gỗ sạch.', 'Dark bands are soil mud drawn up by roots, while light wood is clean.'), feedback: q('Rễ chỉ hút nước và muối khoáng hòa tan, không hút đất bùn tạo vệt màu trong thân gỗ.', 'Roots absorb water and dissolved minerals, not mud streaks inside the trunk.') },
                 { text: q('Mùa thuận lợi tế bào gỗ to và sáng; mùa khô lạnh tế bào nhỏ, sẫm.', 'In favourable seasons cells grow large and light; in dry cold, small, dark.'), correct: true, feedback: q('Chính xác! Mùa mưa ấm cây sinh trưởng nhanh tạo dải gỗ sớm sáng màu; mùa khô lạnh sinh trưởng chậm tạo dải gỗ muộn đặc và sẫm màu.', 'Correct! Fast growth in wet warm seasons builds wide, light cells; slow growth in dry or cold seasons builds dense, dark cells.') },
                 { text: q('Mỗi dải sáng và mỗi dải sẫm là hai năm sinh trưởng tách rời nhau.', 'Each light band and each dark band count as two separate years.'), feedback: q('Một cặp dải sáng + dải sẫm hợp lại mới tính là một vòng gỗ của một năm sinh trưởng.', 'One light band paired with one dark band together form a single annual growth ring.') }
@@ -314,7 +314,7 @@
           },
           {
             lesson: 'm7-data',
-            note: q('Ôn lại cách đọc biểu đồ cột và phân tích dữ liệu thực tế trong Toán 7.', 'Review reading bar charts and analyzing real data in Maths 7.')
+            note: q('Ôn lại cách đọc biểu đồ cột và phân tích dữ liệu thực tế trong Toán 7.', 'Review reading bar charts and analysing real data in Maths 7.')
           }
         ]
       },

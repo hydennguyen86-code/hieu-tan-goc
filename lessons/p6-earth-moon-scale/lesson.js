@@ -74,7 +74,7 @@
     terms: [
       { vi: 'tỉ lệ mô hình', en: 'model scale', note: q('độ dài trong mô hình so với độ dài thật', 'a length in the model compared with the real length') },
       { vi: 'đường kính trung bình', en: 'mean diameter', note: q('bề rộng của quả cầu đo qua tâm: Trái Đất 12 742 km, Mặt Trăng 3 474 km', 'the width of a ball through its centre: Earth 12,742 km, Moon 3,474 km') },
-      { vi: 'khoảng cách trung bình tâm–tâm', en: 'mean center-to-center distance', note: q('đo từ tâm Trái Đất tới tâm Mặt Trăng, trung bình 384 400 km', 'from the centre of Earth to the centre of the Moon, 384,400 km on average') },
+      { vi: 'khoảng cách trung bình tâm–tâm', en: 'mean centre-to-centre distance', note: q('đo từ tâm Trái Đất tới tâm Mặt Trăng, trung bình 384 400 km', 'from the centre of Earth to the centre of the Moon, 384,400 km on average') },
       { vi: 'hình minh họa không đúng tỉ lệ', en: 'not-to-scale diagram', note: q('hình vẽ gần lại hoặc to ra cho dễ nhìn', 'a picture drawn closer or bigger so that it is easy to see') }
     ],
     videos: [

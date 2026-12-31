@@ -477,7 +477,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"56\" cy=\"46\" r=\"18\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><circle cx=\"196\" cy=\"70\" r=\"22\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.2\"/><rect x=\"174\" y=\"96\" width=\"44\" height=\"58\" rx=\"12\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"174\" y1=\"112\" x2=\"148\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"218\" y1=\"112\" x2=\"244\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"154\" x2=\"180\" y2=\"188\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"206\" y1=\"154\" x2=\"212\" y2=\"188\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M228,62 Q233,72 228,76 Q223,72 228,62 Z\" fill=\"#38bdf8\"/><path d=\"M238,78 Q243,88 238,92 Q233,88 238,78 Z\" fill=\"#38bdf8\"/><path d=\"M164,66 Q169,76 164,80 Q159,76 164,66 Z\" fill=\"#38bdf8\"/><circle cx=\"280\" cy=\"176\" r=\"16\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"280,166 287,172 284,180 276,180 273,172\" fill=\"#1e293b\"/><circle cx=\"338\" cy=\"84\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"338\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"112\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sau đá bóng</text><text class=\"en\" x=\"112\" y=\"199\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">After football</text></g></svg>",
    "alt": {
     "vi": "Bạn nhỏ ướt mồ hôi dưới nắng sau giờ đá bóng bên cạnh quả bóng và dấu hỏi.",
-    "en": "Sweaty child in the sun after playing football beside a soccer ball and a question mark."
+    "en": "Sweaty child in the sun after playing football beside a football and a question mark."
    }
   },
   "a-sort-role": {
@@ -658,7 +658,7 @@
   "h": 225,
   "alt": {
    "vi": "Hai bạn học sinh mặc áo thể thao ngồi nghỉ trên ghế gỗ bên sân bóng nắng, trán lấm tấm mồ hôi.",
-   "en": "Two Vietnamese middle school students in sports jerseys resting on a wooden bench beside a sunny soccer field."
+   "en": "Two Vietnamese middle school students in sports jerseys resting on a wooden bench beside a sunny football field."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

@@ -445,7 +445,7 @@
                 correct: false
               }
             ],
-            explain: q('Giữ trật tự, lắng nghe và vỗ tay cổ vũ lịch sự thể hiện nét đẹp văn hoá học đường trong ngày lễ của trường.', 'Staying attentive and clapping politely honors teachers and upholds school traditions.')
+            explain: q('Giữ trật tự, lắng nghe và vỗ tay cổ vũ lịch sự thể hiện nét đẹp văn hoá học đường trong ngày lễ của trường.', 'Staying attentive and clapping politely honours teachers and upholds school traditions.')
           },
           {
             id: 's3st-a2',
@@ -473,7 +473,7 @@
                 correct: false
               }
             ],
-            explain: q('Quyên góp sách sạch, nguyên vẹn với sự đồng ý của người lớn vừa giữ truyền thống trường vừa sẻ chia với cộng đồng.', 'Donating clean, intact books with parents’ consent honors both school tradition and community care.')
+            explain: q('Quyên góp sách sạch, nguyên vẹn với sự đồng ý của người lớn vừa giữ truyền thống trường vừa sẻ chia với cộng đồng.', 'Donating clean, intact books with parents’ consent honours both school tradition and community care.')
           },
           {
             id: 's3st-a3',

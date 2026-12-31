@@ -863,7 +863,7 @@
   "h": 225,
   "alt": {
    "vi": "Một con trâu xám đen đi thong thả dọc lối cỏ về phía chuồng gỗ nơi người nông dân cầm chiếc mõ tre.",
-   "en": "A dark gray Vietnamese water buffalo walking along a village path toward a wooden barn where a farmer holds a bamboo clapper."
+   "en": "A dark grey Vietnamese water buffalo walking along a village path toward a wooden barn where a farmer holds a bamboo clapper."
   }
  },
  {

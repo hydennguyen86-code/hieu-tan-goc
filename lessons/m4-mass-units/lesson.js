@@ -205,7 +205,7 @@
             type: 'chain',
             title: b('Bậc thang khối lượng gấp 10 lần', 'Mass units step up by ×10'),
             items: [
-              { svg: figUnits.svg, alt: figUnits.alt, text: b('Hai đơn vị liền kề gấp nhau 10 lần: kg, yến, tạ, tấn.', 'Each neighboring unit is 10 times larger: kg, yen, quintal, tonne.') },
+              { svg: figUnits.svg, alt: figUnits.alt, text: b('Hai đơn vị liền kề gấp nhau 10 lần: kg, yến, tạ, tấn.', 'Each neighbouring unit is 10 times larger: kg, yen, quintal, tonne.') },
               { svg: figCompareUnit.svg, alt: figCompareUnit.alt, text: b('Muốn so sánh hay cộng trừ, luôn đổi về cùng một đơn vị.', 'To compare or add masses, convert to the same unit first.') }
             ]
           },
@@ -292,7 +292,7 @@
             id: 'm4ms-p2',
             type: 'numeric',
             kind: 'compute',
-            prompt: b('Nhà Lan cần 100 kg gạo cho ba tháng, trong nhà đã có 3 yến. Mẹ cần mua thêm mấy yến?', 'Lan’s family needs 100 kg of rice for three months and already has 3 yen. How many more yen should Mom buy?'),
+            prompt: b('Nhà Lan cần 100 kg gạo cho ba tháng, trong nhà đã có 3 yến. Mẹ cần mua thêm mấy yến?', 'Lan’s family needs 100 kg of rice for three months and already has 3 yen. How many more yen should Mum buy?'),
             answer: 7,
             unit: b('yến', 'yen'),
             wrongFeedback: b('Con đổi 100 kg ra yến trước, rồi bớt số yến đã có.', 'Change 100 kg to yen first, then take away the yen they have.'),

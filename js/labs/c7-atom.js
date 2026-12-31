@@ -108,7 +108,7 @@
     },
     base: {
       text: B('Nguyên tử carbon trung hòa có 6 proton (đỏ), 6 neutron (xám) trong hạt nhân và 6 electron (xanh) ở 2 lớp vỏ (2 và 4).',
-        'A neutral Carbon atom has 6 protons (red), 6 neutrons (gray) in its nucleus, and 6 electrons (blue) across 2 shells (2 and 4).'),
+        'A neutral Carbon atom has 6 protons (red), 6 neutrons (grey) in its nucleus, and 6 electrons (blue) across 2 shells (2 and 4).'),
       draw: function () { return drawAtom(6, 'keep'); },
       alt: B('Mô hình nguyên tử carbon với 6 proton, 6 neutron ở hạt nhân và 6 electron trên hai lớp vỏ (2 ở lớp trong, 4 ở lớp ngoài).',
         'Carbon atom model with 6 protons and 6 neutrons in the nucleus and 6 electrons in two shells (2 inner, 4 outer).')

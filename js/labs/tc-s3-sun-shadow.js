@@ -102,7 +102,7 @@
     model: {
       title: B('Đổi giờ trong ngày để quan sát bóng cột cờ', 'Change the time of day to observe the shadow'),
       keep: B('Giữ nguyên cột cờ cao 1 m dựng thẳng đứng ở giữa sân.',
-        'Keep the 1 m flagpole upright at the center of the yard.'),
+        'Keep the 1 m flagpole upright at the centre of the yard.'),
       controls: [
         {
           id: 't', kind: 'choice',

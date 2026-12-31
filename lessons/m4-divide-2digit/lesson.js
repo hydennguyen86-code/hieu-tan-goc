@@ -327,7 +327,7 @@
           },
 
           { id: 'm4d2-p4', type: 'numeric', kind: 'compute',
-            prompt: q('Bác thợ đóng 713 bánh quy vào các hộp, mỗi hộp 23 bánh. Đóng được bao nhiêu hộp đầy?', 'A baker packs 713 cookies into boxes of 23. How many full boxes are made?'),
+            prompt: q('Bác thợ đóng 713 bánh quy vào các hộp, mỗi hộp 23 bánh. Đóng được bao nhiêu hộp đầy?', 'A baker packs 713 biscuits into boxes of 23. How many full boxes are made?'),
             answer: 31, tolerance: 0, unit: q('hộp', 'boxes'),
             commonErrors: [
               { value: 30, feedback: q('71 − 69 = 2, hạ 3 được 23, rồi 23 : 23 = 1 nên thương là 31, không phải 30.', '71 − 69 = 2, bring down 3 → 23, and 23 ÷ 23 = 1, so the quotient is 31, not 30.') },

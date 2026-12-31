@@ -211,7 +211,7 @@
             explain: { vi: 'Vì 1 g chất béo cung cấp 9 kcal nên tăng 6 g béo làm năng lượng tăng 9 × 6 = 54 kcal.', en: 'Since fat provides 9 kcal/g, adding 6 g adds 9 × 6 = 54 kcal.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Ăn đủ và cân đối:** Nhu cầu tham khảo tuổi 12–13 khoảng **2 000–2 500 kcal/ngày** tùy giới tính và vận động (Viện Dinh dưỡng / WHO–FAO). Bữa ăn cần cân đối đạm, bột đường, béo, vitamin và chất xơ.',
-            en: '**Balanced nutrition:** Reference daily energy for ages 12–13 is roughly **2,000–2,500 kcal/day** depending on sex and activity (WHO–FAO / National Institute of Nutrition). More kcal is not always better; growing bodies need balanced nutrients, vitamins, and fiber.'
+            en: '**Balanced nutrition:** Reference daily energy for ages 12–13 is roughly **2,000–2,500 kcal/day** depending on sex and activity (WHO–FAO / National Institute of Nutrition). More kcal is not always better; growing bodies need balanced nutrients, vitamins, and fibre.'
           } },
           { type: 'check', question: { id: 'b7me-c2', type: 'mcq',
             prompt: { vi: 'Vì sao không thể nói "bữa ăn càng nhiều kcal càng tốt cho sức khoẻ"?', en: 'Why is "the more kcal in a meal, the healthier" false?' },
@@ -221,7 +221,7 @@
               { text: { vi: 'Học sinh không cần năng lượng từ thức ăn', en: 'Students need no food energy' }, feedback: { vi: 'Học sinh đang lớn rất cần đủ năng lượng và dưỡng chất mỗi ngày.', en: 'Growing students need enough daily energy and nutrients.' } },
               { text: { vi: 'Biểu thức 4p + 4c + 9f chỉ đúng khi E nhỏ', en: '4p + 4c + 9f only works for small E' }, feedback: { vi: 'Công thức đúng với mọi giá trị p, c, f không âm; vấn đề là cân đối dinh dưỡng.', en: 'The formula works for all meals; the issue is nutritional balance.' } }
             ],
-            explain: { vi: 'Cơ thể đang lớn cần lượng năng lượng phù hợp và cân đối giữa đạm, bột đường, béo, vitamin và chất xơ.', en: 'Growing bodies need appropriate energy balanced across protein, carbs, fat, vitamins, and fiber.' } } }
+            explain: { vi: 'Cơ thể đang lớn cần lượng năng lượng phù hợp và cân đối giữa đạm, bột đường, béo, vitamin và chất xơ.', en: 'Growing bodies need appropriate energy balanced across protein, carbs, fat, vitamins, and fibre.' } } }
         ]
       },
 
@@ -338,12 +338,12 @@
           { id: 'b7me-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Một bạn ăn 2 hộp bánh này (832 kcal) thay hẳn bữa trưa chính. Nhận xét nào đúng nhất?', en: 'A student eats 2 boxes of this snack (832 kcal) instead of lunch. Which comment is best?' },
             options: [
-              { text: { vi: 'Mất cân đối: nhiều đường béo, thiếu đạm và rau', en: 'Unbalanced: high carb/fat, low protein & greens' }, correct: true, feedback: { vi: 'Chuẩn! Dù nhiều kcal nhưng thiếu đạm, vitamin, khoáng chất và chất xơ cần cho cơ thể đang lớn.', en: 'Right! High kcal cannot replace protein, vitamins, minerals, and fiber.' } },
+              { text: { vi: 'Mất cân đối: nhiều đường béo, thiếu đạm và rau', en: 'Unbalanced: high carb/fat, low protein & greens' }, correct: true, feedback: { vi: 'Chuẩn! Dù nhiều kcal nhưng thiếu đạm, vitamin, khoáng chất và chất xơ cần cho cơ thể đang lớn.', en: 'Right! High kcal cannot replace protein, vitamins, minerals, and fibre.' } },
               { text: { vi: 'Rất tốt vì 832 kcal cao hơn bữa cơm 555 kcal', en: 'Great because 832 kcal beats a 555 kcal lunch' }, feedback: { vi: 'Nhiều kcal hơn không có nghĩa là đủ chất; bữa chính cần cân đối nhóm chất.', en: 'More kcal does not mean better nutrition; meals must be balanced.' } },
               { text: { vi: 'Đủ năng lượng cả ngày cho học sinh lớp 7 rồi', en: 'Already meets a full day\'s energy for Grade 7' }, feedback: { vi: 'Nhu cầu tham khảo 12–13 tuổi khoảng 2 000–2 500 kcal/ngày, 832 kcal chưa tới một nửa.', en: 'Ages 12–13 reference is ~2,000–2,500 kcal/day; 832 kcal is less than half.' } },
               { text: { vi: 'Không có chút năng lượng nào từ chất đạm', en: 'Contains zero energy from protein' }, feedback: { vi: 'Vẫn có đạm (2 × 8 = 16 g, cho 64 kcal) nhưng tỉ lệ quá thấp so với đường và béo.', en: 'There is some protein (64 kcal), just too little relative to carbs and fat.' } }
             ],
-            explain: { vi: 'Bữa ăn lành mạnh cần cân đối đạm, bột đường, chất béo, vitamin và chất xơ, không chỉ nhìn vào tổng kcal.', en: 'Healthy meals balance protein, carbs, fat, vitamins, and fiber rather than just total kcal.' } }
+            explain: { vi: 'Bữa ăn lành mạnh cần cân đối đạm, bột đường, chất béo, vitamin và chất xơ, không chỉ nhìn vào tổng kcal.', en: 'Healthy meals balance protein, carbs, fat, vitamins, and fibre rather than just total kcal.' } }
         ],
         mission: {
           vi: 'Xem nhãn dinh dưỡng trên 1 hộp sữa hoặc gói bánh ở nhà: đọc số gam đạm (p), bột đường (c), chất béo (f) rồi tự tính 4p + 4c + 9f và so với con số kcal in trên bao bì.',

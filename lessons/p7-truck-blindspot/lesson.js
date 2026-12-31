@@ -31,10 +31,10 @@
    * No "wait here" label: the picture only names the places. */
   var figHook = card(
     '<rect x="6" y="6" width="388" height="276" rx="12" fill="#f8fafc" stroke="' + BLUE + '" stroke-width="2"/>' +
-    B(200, 32, 'Xe tải bật xi-nhan rẽ phải', 'Truck signaling right turn', 21, BLUE) +
+    B(200, 32, 'Xe tải bật xi-nhan rẽ phải', 'Truck signalling right turn', 21, BLUE) +
     '<rect x="12" y="72" width="276" height="204" rx="8" fill="#f1f5f9"/>' +
     '<rect x="288" y="72" width="100" height="204" rx="8" fill="#ecfdf5" stroke="#86efac" stroke-width="1.5"/>' +
-    B(338, 114, 'Vỉa hè', 'Sidewalk', 21, GREEN) +
+    B(338, 114, 'Vỉa hè', 'Pavement', 21, GREEN) +
     '<rect x="78" y="114" width="100" height="30" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>' +
     '<rect x="74" y="146" width="108" height="96" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>' +
     '<rect x="168" y="110" width="12" height="9" rx="3" fill="#f59e0b"/>' +
@@ -153,9 +153,9 @@
     s += '<rect x="10" y="10" width="380" height="68" rx="14" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
       B(200, 36, 'VÙNG MÙ CỦA XE TẢI', 'TRUCK BLIND SPOTS', 21, '#4c1d95');
     s += cell(10, 88, PURPLE, miniCone, "Dựng từ ảnh E'", "Drawn from E'") + cell(204, 88, BLUE, miniLaw, "Phản xạ i' = i", "Reflection i' = i");
-    s += cell(10, 270, RED, miniZones, 'Các vùng mù', 'Blind zones') + cell(204, 270, GREEN, miniSafe, 'Chờ ở vỉa hè', 'Wait on sidewalk');
+    s += cell(10, 270, RED, miniZones, 'Các vùng mù', 'Blind zones') + cell(204, 270, GREEN, miniSafe, 'Chờ ở vỉa hè', 'Wait on pavement');
     s += '<rect x="10" y="454" width="380" height="78" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      B(200, 484, 'Chờ trên vỉa hè, ngoài tầm rẽ!', 'Wait on sidewalk, outside turn!', 21, GREEN);
+      B(200, 484, 'Chờ trên vỉa hè, ngoài tầm rẽ!', 'Wait on pavement, outside turn!', 21, GREEN);
     return s + '</svg>';
   })();
 
@@ -169,7 +169,7 @@
   var kpSym = kpCard('#f5f3ff', PURPLE, miniCone, "Tia đi từ E' qua hai mép gương", "Rays from E' past both edges", P(136, 38, "E'", PURPLE, 21) + P(138, 98, 'E', BLUE, 21));
   var kpHigh = kpCard('#fef2f2', RED, miniZones, 'Vùng mù: trước, hai bên, sau', 'Blind: front, sides, rear');
   var kpMutual = kpCard('#eff6ff', BLUE, miniLaw, 'Tia đi được theo cả hai chiều', 'Light can go both ways', P(188, 96, 'i', INK, 21) + P(214, 96, "i'", INK, 21));
-  var kpSafe = kpCard('#f0fdf4', GREEN, miniSafe, 'Chờ trên vỉa hè, ngoài tầm rẽ', 'Wait on sidewalk, off the turn');
+  var kpSafe = kpCard('#f0fdf4', GREEN, miniSafe, 'Chờ trên vỉa hè, ngoài tầm rẽ', 'Wait on pavement, off the turn');
 
   KL.registerLesson({
     id: 'p7-truck-blindspot',
@@ -202,22 +202,22 @@
       hook: {
         scenario: {
           vi: 'Con đang đi xe đạp dừng chờ đèn đỏ gần một chiếc xe tải lớn đang bật đèn xi-nhan rẽ phải (số liệu giả sử). Có ba vị trí chờ A, B, C như sơ đồ nhìn từ trên xuống.',
-          en: 'You are cycling and stop at a red light near a large truck signaling a right turn (assumed). Three waiting spots A, B, and C are marked on the top-down map.'
+          en: 'You are cycling and stop at a red light near a large truck signalling a right turn (assumed). Three waiting spots A, B, and C are marked on the top-down map.'
         },
         figure: {
           svg: figHook,
-          alt: { vi: 'Góc nhìn từ trên xuống xe tải bật xi-nhan rẽ phải với ba vị trí chờ: A sát đầu xe, B sát hông phải, và C lùi xa trên vỉa hè ngoài tầm rẽ.', en: 'Top-down view of a truck signaling right turn: A ahead of cab, B tight beside right flank, and C back on the sidewalk outside the turn sweep.' }
+          alt: { vi: 'Góc nhìn từ trên xuống xe tải bật xi-nhan rẽ phải với ba vị trí chờ: A sát đầu xe, B sát hông phải, và C lùi xa trên vỉa hè ngoài tầm rẽ.', en: 'Top-down view of a truck signalling right turn: A ahead of cab, B tight beside right flank, and C back on the pavement outside the turn sweep.' }
         },
         prompt: { vi: 'Trong ba vị trí A, B, C, đứng chờ ở đâu là an toàn nhất khi xe tải chuẩn bị rẽ phải?', en: 'Among spots A, B, and C, which waiting position is safest as the truck prepares to turn right?' },
         options: [
           { text: { vi: 'Vị trí A ngay trước đầu xe để bác tài nhìn xuống', en: 'Spot A right ahead of the cab in direct front view' } },
           { text: { vi: 'Vị trí B sát cửa phụ bên phải cạnh thân xe tải', en: 'Spot B tight beside the right cab door of the truck' } },
-          { text: { vi: 'Vị trí C trên vỉa hè, lùi xa ngoài tầm rẽ của xe', en: 'Spot C on the sidewalk, back outside the turn sweep' } }
+          { text: { vi: 'Vị trí C trên vỉa hè, lùi xa ngoài tầm rẽ của xe', en: 'Spot C on the pavement, back outside the turn sweep' } }
         ],
         answer: 2,
         reveal: {
           vi: '**Vị trí C trên vỉa hè!** A ở sát đầu xe và B ở sát hông phải đều nằm trong vùng mù (và sát vòng cua rẽ phải), còn đứng ngay sau đuôi xe cũng nguy hiểm nếu xe lùi. Chờ trên vỉa hè, ngoài tầm rẽ là an toàn nhất.',
-          en: '**Spot C on the sidewalk!** A ahead of the bumper and B beside the right flank sit in blind zones (and the right-turn sweep), while right behind the tail is unsafe if the truck reverses. Waiting on the sidewalk outside the turn sweep is safest.'
+          en: '**Spot C on the pavement!** A ahead of the bumper and B beside the right flank sit in blind zones (and the right-turn sweep), while right behind the tail is unsafe if the truck reverses. Waiting on the pavement outside the turn sweep is safest.'
         }
       },
 
@@ -237,7 +237,7 @@
         blocks: [
           { type: 'text', text: {
             vi: 'Kết hợp định luật phản xạ ánh sáng (KHTN 7) với phép đối xứng và góc (Toán 7), ta vẽ được chính xác vùng mà gương chiếu hậu của xe tải quét tới.',
-            en: 'Combining the law of reflection (Science 7) with line symmetry and angles (Math 7) lets us draw the exact wedge a truck’s side mirror covers.'
+            en: 'Combining the law of reflection (Science 7) with line symmetry and angles (Maths 7) lets us draw the exact wedge a truck’s side mirror covers.'
           } },
           { type: 'chain', title: { vi: 'Cách dựng vùng nhìn của gương và vùng khuất cabin cao', en: 'Constructing mirror view and high-cab blind zones' }, items: [
             { svg: picMirrorCone, alt: { vi: 'Lấy điểm E phẩy đối xứng mắt E qua mặt gương phẳng, kẻ hai tia qua hai mép gương tạo thành vùng nhìn xanh.', en: 'Reflect eye E to virtual E prime across the flat mirror; rays through both edges bound the green view cone.' },
@@ -256,7 +256,7 @@
             explain: { vi: 'Xoay mặt gương ra ngoài làm dịch vị trí ảnh ảo E\', khiến vùng nhìn xoay ra ngoài hơn và để lại dải khuất sát thành xe rộng thêm.', en: 'Tilting the mirror outward shifts virtual eye E\', swinging the view cone outward and widening the blind strip beside the truck.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Quy định (EU) 2019/2144:** Xe tải, xe buýt kiểu mới phải có cảnh báo điểm mù; điểm chờ an toàn vẫn là **trên vỉa hè, ngoài tầm rẽ**.',
-            en: '**Regulation (EU) 2019/2144:** New truck and bus types need blind-spot alerts; waiting **on the sidewalk, outside the turn** stays safest.'
+            en: '**Regulation (EU) 2019/2144:** New truck and bus types need blind-spot alerts; waiting **on the pavement, outside the turn** stays safest.'
           } },
           { type: 'check', question: { id: 'p7tb-c2', type: 'mcq',
             prompt: { vi: 'Mắt hai tài xế cao bằng nhau, cách kính như nhau. Mép dưới kính lái của xe M thấp hơn xe N. Vùng khuất ngay trước đầu xe nào ngắn hơn?', en: 'Two drivers’ eyes are at the same height and distance from the windshield. Truck M’s windshield starts lower than Truck N’s. Which truck has the shorter hidden zone in front?' },
@@ -273,8 +273,8 @@
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Bốn hình nhỏ: vùng nhìn xanh dựng từ ảnh E phẩy, tia phản xạ hai bên pháp tuyến, vùng mù đỏ quanh xe tải, và người chờ trên vỉa hè xa vòng rẽ.', en: 'Four small pictures: the green view drawn from E prime, rays on both sides of the normal, red blind zones around a truck, and a person waiting on the sidewalk away from the turn.' },
-          caption: { vi: 'Hiểu quang học gương phẳng và hình học đối xứng để luôn chờ trên vỉa hè, ngoài tầm rẽ của xe lớn.', en: 'Using flat-mirror optics and symmetry geometry to wait safely on the sidewalk outside a truck’s turning sweep.' }
+          alt: { vi: 'Bốn hình nhỏ: vùng nhìn xanh dựng từ ảnh E phẩy, tia phản xạ hai bên pháp tuyến, vùng mù đỏ quanh xe tải, và người chờ trên vỉa hè xa vòng rẽ.', en: 'Four small pictures: the green view drawn from E prime, rays on both sides of the normal, red blind zones around a truck, and a person waiting on the pavement away from the turn.' },
+          caption: { vi: 'Hiểu quang học gương phẳng và hình học đối xứng để luôn chờ trên vỉa hè, ngoài tầm rẽ của xe lớn.', en: 'Using flat-mirror optics and symmetry geometry to wait safely on the pavement outside a truck’s turning sweep.' }
         },
         keyPoints: [
           { svg: kpSym, alt: { vi: 'Mắt E và ảnh E phẩy ở hai bên gương; hai tia từ E phẩy qua hai mép gương bao lấy vùng nhìn xanh.', en: 'Eye E and image E prime on either side of the mirror; two rays from E prime past its edges bound the green view.' },
@@ -283,12 +283,12 @@
             text: { vi: 'Quanh xe tải có vùng khuất sát trước, hông và sau đuôi.', en: 'Trucks have blind zones at the front, sides, and rear.' } },
           { svg: kpMutual, alt: { vi: 'Tia tới và tia phản xạ nằm hai bên pháp tuyến, mũi tên chỉ cả hai chiều.', en: 'Incoming and reflected rays on two sides of the normal, with arrows both ways.' },
             text: { vi: 'Tia phản xạ đi được theo cả hai chiều.', en: 'A reflected ray can travel both ways.' } },
-          { svg: kpSafe, alt: { vi: 'Xe tải rẽ phải quét qua vùng đỏ; một người đứng chờ trên vỉa hè xanh, xa vùng đỏ.', en: 'A truck turning right sweeps the red area; a person waits on the green sidewalk, away from it.' },
-            text: { vi: 'Điểm chờ an toàn là trên vỉa hè, ngoài tầm rẽ của xe.', en: 'Wait on the sidewalk, clear of the truck’s turning sweep.' } }
+          { svg: kpSafe, alt: { vi: 'Xe tải rẽ phải quét qua vùng đỏ; một người đứng chờ trên vỉa hè xanh, xa vùng đỏ.', en: 'A truck turning right sweeps the red area; a person waits on the green pavement, away from it.' },
+            text: { vi: 'Điểm chờ an toàn là trên vỉa hè, ngoài tầm rẽ của xe.', en: 'Wait on the pavement, clear of the truck’s turning sweep.' } }
         ],
         links: [
           { lesson: 'p7-reflection', note: { vi: 'Ôn lại định luật phản xạ ánh sáng và ảnh ảo đối xứng qua gương phẳng (KHTN 7).', en: 'Reviews the law of reflection and virtual mirror images (Science 7).' } },
-          { lesson: 'm7-angles', note: { vi: 'Ôn lại cách đo và tính hiệu góc tạo bởi hai tia chung gốc (Toán 7).', en: 'Reviews measuring and subtracting angles between rays (Math 7).' } }
+          { lesson: 'm7-angles', note: { vi: 'Ôn lại cách đo và tính hiệu góc tạo bởi hai tia chung gốc (Toán 7).', en: 'Reviews measuring and subtracting angles between rays (Maths 7).' } }
         ]
       },
 
@@ -309,7 +309,7 @@
             explain: { vi: 'Góc phản xạ bằng góc tới, nên tia đi được theo cả hai chiều trên cùng một đường. Có đường tia chưa chắc tài xế đang nhìn, nên vẫn phải đứng xa xe.', en: 'The angle of reflection equals the angle of incidence, so light can use the same path both ways. A light path does not mean the driver is looking, so still keep well away.' }},
 
           { id: 'p7tb-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Nhìn từ trên xuống, vùng nhìn loe đều từ ảnh E\' qua gương rộng 20 cm. Gương cách E\' 40 cm. Chỗ cách E\' 440 cm, vùng nhìn rộng bao nhiêu xăng-ti-mét?', en: 'Top view: the view fans out evenly from image E\' past a 20 cm wide mirror, 40 cm from E\'. How many centimeters wide is it 440 cm from E\'?' },
+            prompt: { vi: 'Nhìn từ trên xuống, vùng nhìn loe đều từ ảnh E\' qua gương rộng 20 cm. Gương cách E\' 40 cm. Chỗ cách E\' 440 cm, vùng nhìn rộng bao nhiêu xăng-ti-mét?', en: 'Top view: the view fans out evenly from image E\' past a 20 cm wide mirror, 40 cm from E\'. How many centimetres wide is it 440 cm from E\'?' },
             answer: 220, tolerance: 0, unit: { vi: 'cm', en: 'cm' },
             commonErrors: [
               { value: 200, feedback: { vi: 'Con đang đo từ gương. Vùng nhìn loe ra từ điểm nào?', en: 'You measured from the mirror. From which point does the view fan out?' } },
@@ -331,12 +331,12 @@
           { id: 'p7tb-p4', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Mai dừng gần bánh trước xe tải, nghĩ: “Mình thấy rõ vỏ gương và cabin, nên bác tài chắc chắn thấy mình.” Dấu hiệu nào mới cho biết bác tài có thể thấy Mai?', en: 'Mai stops near a truck’s front wheel, thinking: “I clearly see the mirror case and the cab, so the driver must see me.” Which sign would really show that the driver can see Mai?' },
             options: [
-              { text: { vi: 'Thấy mặt bác tài, trực tiếp hay trong gương', en: 'Seeing the driver’s face, directly or mirrored' }, correct: true, feedback: { vi: 'Đúng! Khi đó mới có đường tia nối hai người. Nhưng bác tài chưa chắc đang nhìn, nên Mai phải lên vỉa hè ngay.', en: 'Right! Only then does a light path link the two. The driver may still not be looking, so Mai must move to the sidewalk now.' } },
+              { text: { vi: 'Thấy mặt bác tài, trực tiếp hay trong gương', en: 'Seeing the driver’s face, directly or mirrored' }, correct: true, feedback: { vi: 'Đúng! Khi đó mới có đường tia nối hai người. Nhưng bác tài chưa chắc đang nhìn, nên Mai phải lên vỉa hè ngay.', en: 'Right! Only then does a light path link the two. The driver may still not be looking, so Mai must move to the pavement now.' } },
               { text: { vi: 'Thấy đèn xi-nhan đang nháy ở phía mình', en: 'Seeing the indicator flash on her side' }, feedback: { vi: 'Đèn cho biết xe sắp rẽ, không cho biết bác tài có thấy Mai không.', en: 'The indicator says the truck will turn, not whether the driver can see Mai.' } },
               { text: { vi: 'Thấy cả mặt sau vỏ gương và tay nắm cửa', en: 'Seeing the mirror’s back and the door handle' }, feedback: { vi: 'Đó vẫn là vỏ xe. Tia sáng từ đó không đi qua mắt bác tài.', en: 'Those are still truck parts. Light from them does not come by way of the driver’s eyes.' } },
               { text: { vi: 'Thấy cửa kính cabin đang mở hẳn xuống', en: 'Seeing the cab window rolled right down' }, feedback: { vi: 'Kính trong suốt nên mở hay đóng cũng không quyết định việc này.', en: 'Glass is clear, so open or shut does not decide this.' } }
             ],
-            explain: { vi: 'Thấy vỏ xe chỉ chứng tỏ có tia từ vỏ xe tới mắt Mai. Thấy mặt bác tài nghĩa là bác có thể thấy Mai, chưa phải là đã thấy. Chỗ này vẫn nguy hiểm: phải lên vỉa hè chờ.', en: 'Seeing the truck only proves light travels from the truck to Mai. Seeing the driver’s face means the driver can see her, not that they have. This spot is still dangerous: wait on the sidewalk.' }},
+            explain: { vi: 'Thấy vỏ xe chỉ chứng tỏ có tia từ vỏ xe tới mắt Mai. Thấy mặt bác tài nghĩa là bác có thể thấy Mai, chưa phải là đã thấy. Chỗ này vẫn nguy hiểm: phải lên vỉa hè chờ.', en: 'Seeing the truck only proves light travels from the truck to Mai. Seeing the driver’s face means the driver can see her, not that they have. This spot is still dangerous: wait on the pavement.' }},
 
           { id: 'p7tb-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Thay gương phẳng rộng 20 cm bằng gương phẳng rộng 30 cm ở cùng chỗ, mắt tài xế không đổi. Vùng nhìn qua gương thay đổi thế nào?', en: 'A 20 cm wide flat mirror is replaced by a 30 cm one in the same place; the driver’s eye does not move. How does the mirror view change?' },
@@ -374,21 +374,21 @@
             prompt: { vi: 'Con đạp xe cách đuôi xe tải khoảng 10 m thì xe tải bật xi-nhan phải. Con nên làm gì trước tiên?', en: 'You are cycling about 10 m behind a truck when its right indicator comes on. What should you do first?' },
             options: [
               { text: { vi: 'Bấm chuông rồi đi chậm qua bên phải xe', en: 'Ring the bell, then pass slowly on its right' }, feedback: { vi: 'Bên phải là phía thùng xe sẽ quét vào khi rẽ, đi chậm càng dễ bị kẹt.', en: 'The right is the side the truck sweeps across as it turns; going slowly keeps you there longer.' } },
-              { text: { vi: 'Giảm tốc, giữ xa xe, dắt xe lên vỉa hè', en: 'Slow down, keep back, walk to the sidewalk' }, correct: true, feedback: { vi: 'Đúng! Chờ trên vỉa hè cho tới khi xe tải rẽ xong hẳn.', en: 'Right! Wait on the sidewalk until the truck has fully turned.' } },
+              { text: { vi: 'Giảm tốc, giữ xa xe, dắt xe lên vỉa hè', en: 'Slow down, keep back, walk to the pavement' }, correct: true, feedback: { vi: 'Đúng! Chờ trên vỉa hè cho tới khi xe tải rẽ xong hẳn.', en: 'Right! Wait on the pavement until the truck has fully turned.' } },
               { text: { vi: 'Vượt bên trái và giữ cách thùng xe 1 m', en: 'Pass on its left, keeping 1 m from the box' }, feedback: { vi: 'Vượt lên là đi dọc thân xe, nơi tài xế khó thấy con.', en: 'Passing takes you along the truck’s side, where the driver can hardly see you.' } },
               { text: { vi: 'Đi chậm ngay sau đuôi xe chờ xe rẽ xong', en: 'Ride slowly right behind it until it turns' }, feedback: { vi: 'Ngay sau đuôi xe tài xế không thấy con, và xe có thể dừng gấp hoặc lùi.', en: 'Right behind, the driver cannot see you, and the truck may brake or reverse.' } }
             ],
-            explain: { vi: 'Giảm tốc và giữ xa trước, rồi lên vỉa hè chờ. Đừng đi vào giữa xe tải và lề đường.', en: 'Slow down and keep back first, then wait on the sidewalk. Never go between the truck and the curb.' }},
+            explain: { vi: 'Giảm tốc và giữ xa trước, rồi lên vỉa hè chờ. Đừng đi vào giữa xe tải và lề đường.', en: 'Slow down and keep back first, then wait on the pavement. Never go between the truck and the kerb.' }},
 
           { id: 'p7tb-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Chai nước của con lăn ra lòng đường, cách đầu xe tải đang dừng đèn đỏ khoảng 1 m. Con nên làm gì?', en: 'Your water bottle rolls into the road, about 1 m in front of a truck stopped at a red light. What should you do?' },
             options: [
               { text: { vi: 'Nhặt thật nhanh, vì đèn đỏ còn 30 giây', en: 'Grab it quickly: the light has 30 s left' }, feedback: { vi: 'Sát đầu xe tài xế không thấy con, và đèn có thể đổi khi con đang cúi.', en: 'Right in front, the driver cannot see you, and the light may change while you bend down.' } },
-              { text: { vi: 'Ở trên vỉa hè, nhờ người lớn lấy giúp sau', en: 'Stay on the sidewalk; ask an adult later' }, correct: true, feedback: { vi: 'Đúng! Đợi xe đi hẳn và đường an toàn, người lớn sẽ lấy giúp.', en: 'Right! Once the truck has gone and the road is safe, an adult can get it.' } },
+              { text: { vi: 'Ở trên vỉa hè, nhờ người lớn lấy giúp sau', en: 'Stay on the pavement; ask an adult later' }, correct: true, feedback: { vi: 'Đúng! Đợi xe đi hẳn và đường an toàn, người lớn sẽ lấy giúp.', en: 'Right! Once the truck has gone and the road is safe, an adult can get it.' } },
               { text: { vi: 'Vẫy tay cho tài xế thấy rồi mới ra nhặt', en: 'Wave until the driver sees, then get it' }, feedback: { vi: 'Tài xế có thể đang nhìn chỗ khác. Con không chắc được mình đã được thấy.', en: 'The driver may be looking elsewhere. You cannot be sure you were seen.' } },
               { text: { vi: 'Đợi xe tải đi hẳn rồi tự ra đường nhặt', en: 'Wait for it to leave, then fetch it alone' }, feedback: { vi: 'Xe tải đi rồi thì sau nó vẫn còn xe khác đang tới.', en: 'After the truck leaves, other vehicles are still coming.' } }
             ],
-            explain: { vi: 'Chai nước mua lại được. Con ở yên trên vỉa hè và nhờ người lớn.', en: 'A bottle can be replaced. Stay on the sidewalk and ask an adult for help.' }}
+            explain: { vi: 'Chai nước mua lại được. Con ở yên trên vỉa hè và nhờ người lớn.', en: 'A bottle can be replaced. Stay on the pavement and ask an adult for help.' }}
         ],
         mission: {
           vi: 'Ở nhà, con hãy đặt một chiếc gương cầm tay phẳng dựng đứng trên bàn, giữ mắt cố định (E), đặt một món đồ chơi nhỏ ở ngoài vùng thấy rồi dịch dần vào cho tới khi thấy nó trong gương và nhận ra vùng nhìn loe ra thế nào nhé. Đừng để gương hắt nắng vào mắt!',
@@ -403,11 +403,11 @@
           { id: 'p7tb-r2', front: { vi: 'Vì sao ngay phía trước đầu xe tải lớn vẫn có vùng mù dù kính chắn gió rất rộng?', en: 'Why does a large truck still have a front blind zone despite its wide windshield?' },
             back: { vi: 'Vì tài xế ngồi rất cao trong cabin, phần đầu xe chắn mất đường truyền thẳng của ánh sáng từ khu vực thấp sát cản trước.', en: 'Because the driver sits high in the cab, so the front hood blocks straight sightlines from low spots near the bumper.' } },
           { id: 'p7tb-r3', front: { vi: 'Thấy mặt tài xế trong gương cho biết điều gì mà thấy thân xe tải thì không?', en: 'What does seeing the driver’s face in the mirror tell you that seeing the truck body does not?' },
-            back: { vi: 'Có đường tia nối hai mắt, nên tài xế có thể thấy con. Có thể thấy chưa phải là đã thấy: vẫn phải lên vỉa hè chờ.', en: 'A light path joins your eyes, so the driver can see you. Can see is not the same as has seen: still go and wait on the sidewalk.' } },
+            back: { vi: 'Có đường tia nối hai mắt, nên tài xế có thể thấy con. Có thể thấy chưa phải là đã thấy: vẫn phải lên vỉa hè chờ.', en: 'A light path joins your eyes, so the driver can see you. Can see is not the same as has seen: still go and wait on the pavement.' } },
           { id: 'p7tb-r4', front: { vi: 'Khi gặp xe tải lớn chuẩn bị rẽ phải, vị trí chờ nào là an toàn nhất?', en: 'When near a large truck preparing to turn right, where is it safest to wait?' },
-            back: { vi: 'Đứng trên vỉa hè, lùi xa ngoài tầm quét vòng cua rẽ phải — không đứng sát đầu, sát hông hay sát đuôi xe.', en: 'Wait on the sidewalk, back outside the right-turn sweep — never near the front, side, or rear.' } },
+            back: { vi: 'Đứng trên vỉa hè, lùi xa ngoài tầm quét vòng cua rẽ phải — không đứng sát đầu, sát hông hay sát đuôi xe.', en: 'Wait on the pavement, back outside the right-turn sweep — never near the front, side, or rear.' } },
           { id: 'p7tb-r5', front: { vi: 'Nếu làm rơi đồ gần một chiếc xe tải đang nổ máy dừng đèn đỏ, con cần làm gì?', en: 'What should you do if you drop an item near a running truck stopped at a red light?' },
-            back: { vi: 'Đứng yên trên vỉa hè, tuyệt đối không bước sát xe để nhặt; nhờ người lớn hỗ trợ sau khi xe đã đi qua hẳn.', en: 'Stay on the sidewalk and never step near the truck; ask an adult for help once the truck has completely passed.' } }
+            back: { vi: 'Đứng yên trên vỉa hè, tuyệt đối không bước sát xe để nhặt; nhờ người lớn hỗ trợ sau khi xe đã đi qua hẳn.', en: 'Stay on the pavement and never step near the truck; ask an adult for help once the truck has completely passed.' } }
         ]
       }
     }

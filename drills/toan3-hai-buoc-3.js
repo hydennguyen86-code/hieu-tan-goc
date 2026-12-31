@@ -270,7 +270,7 @@
             {"vi":"Số IV","en":"Numeral IV","loi":{"vi":"Số IV là vị trí 20 phút. Thử cộng thêm 20 phút từ 20 phút xem có ra 45 phút không.","en":"IV is the 20-minute mark. Add 20 minutes to 20 and see if it reaches 45."}},
             {"vi":"Số VI","en":"Numeral VI","loi":{"vi":"Số VI là vị trí 30 phút. Thử đếm từ 30 phút đến 45 phút xem được mấy phút.","en":"VI is the 30-minute mark. Count how many minutes pass from 30 to 45."}}],
           {"vi":"Đồng hồ chỉ 4 giờ 45 phút. Lùi lại 20 phút là 4 giờ 25 phút, lúc đó kim dài chỉ số 5, viết bằng số La Mã là V.","en":"The clock shows 4:45. Going back 20 minutes gives 4:25, when the minute hand points to 5, which is V."},
-          {"loai":"dong-ho","mat":[{"gio":4,"phut":45,"nhan":{"vi":"Xong bài (chiều)","en":"Finished (PM)"}}],"alt":{"vi":"Đồng hồ số thường chỉ 4 giờ 45 phút buổi chiều, ghi nhãn Xong bài.","en":"Regular analog clock showing 4:45 PM, labeled Finished."}}),
+          {"loai":"dong-ho","mat":[{"gio":4,"phut":45,"nhan":{"vi":"Xong bài (chiều)","en":"Finished (PM)"}}],"alt":{"vi":"Đồng hồ số thường chỉ 4 giờ 45 phút buổi chiều, ghi nhãn Xong bài.","en":"Regular analogue clock showing 4:45 PM, labelled Finished."}}),
         q("ro-clock-tt4", "m3-roman", 0,
           {"vi":"Đồng hồ số thường chỉ giờ vào lớp buổi sáng. Hai giờ nữa là giờ ra chơi lớn. Kiên nói trên mặt đồng hồ La Mã, lúc đó kim ngắn chỉ số IX. Kiên đúng hay sai?","en":"This regular clock shows morning class start. Big recess is 2 hours later. Kien says on a Roman clock the hour hand will point to IX. Is Kien right?"},
           {"vi":"Sai, lúc 11 giờ kim ngắn chỉ số XI chứ không phải IX","en":"No, at 11 o'clock the hour hand points to XI, not IX"},
@@ -278,7 +278,7 @@
             {"vi":"Sai, lúc đó là 10 giờ nên kim ngắn chỉ số X","en":"No, it will be 10 o'clock so the hand points to X","loi":{"vi":"Thử đọc lại giờ trên đồng hồ rồi đếm tiến thêm đúng 2 giờ nữa.","en":"Read the clock again and count forward 2 full hours."}},
             {"vi":"Sai, lúc đó là 12 giờ nên kim ngắn chỉ số XII","en":"No, it will be 12 o'clock so the hand points to XII","loi":{"vi":"Thử kiểm tra lại giờ vào lớp trên đồng hồ: 9 giờ cộng 2 giờ bằng mấy giờ?","en":"Check the start time on the clock: what is 9 o'clock plus 2 hours?"}}],
           {"vi":"Đồng hồ chỉ 9 giờ sáng. Thêm 2 giờ là 11 giờ sáng, kim ngắn chỉ XI (10 + 1), còn IX là 9 giờ.","en":"The clock shows 9:00 AM. Two hours later is 11:00 AM, when the hour hand points to XI (10 + 1), while IX is 9."},
-          {"loai":"dong-ho","mat":[{"gio":9,"phut":0,"nhan":{"vi":"Vào lớp (sáng)","en":"Class start (AM)"}}],"alt":{"vi":"Đồng hồ số thường chỉ 9 giờ đúng buổi sáng, ghi nhãn Vào lớp.","en":"Regular analog clock showing 9:00 AM, labeled Class start."}})
+          {"loai":"dong-ho","mat":[{"gio":9,"phut":0,"nhan":{"vi":"Vào lớp (sáng)","en":"Class start (AM)"}}],"alt":{"vi":"Đồng hồ số thường chỉ 9 giờ đúng buổi sáng, ghi nhãn Vào lớp.","en":"Regular analogue clock showing 9:00 AM, labelled Class start."}})
       ]
     }
   ];

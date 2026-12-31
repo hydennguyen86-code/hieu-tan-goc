@@ -110,12 +110,12 @@
       at(164, 76, shape('M4,26 Q4,2 32,4 Q70,4 68,30 Q62,50 36,44 Q10,50 4,26 Z', '#fca5a5') + shape('M22,24 Q22,14 34,15 Q44,17 41,26 Q32,33 22,24 Z', '#fff')) +
       '<path d="M184,68 q-6,-7 0,-13 q6,-6 0,-13 M200,68 q-6,-7 0,-13 q6,-6 0,-13 M216,68 q-6,-7 0,-13 q6,-6 0,-13" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>' +
       '<path d="M174,70 L226,40" stroke="' + RED + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-      lbl(200, 160, 'Không ôi', 'No odor', { size: 21, fill: BLUE }) +
+      lbl(200, 160, 'Không ôi', 'No odour', { size: 21, fill: BLUE }) +
       '<rect x="262" y="30" width="116" height="188" rx="10" fill="#fff" stroke="' + AMBER + '" stroke-width="2.5"/>' +
       at(286, 60, shape('M34,18 Q66,14 68,42 Q66,68 34,68 Q2,68 0,42 Q2,14 34,18 Z', '#f87171') + shape('M34,18 L22,12 M34,18 L46,12 M34,18 V8', 'none')) +
       at(326, 38, shape('M12,46 Q0,46 2,36 L10,6 Q14,-4 24,2 Q30,6 27,14 L20,40 Q18,46 12,46 Z', '#fcd9b6')) +
       lbl(320, 160, 'Chắc tay', 'Firm', { size: 21, fill: AMBER }), 248),
-    alt: b('Ba dấu hiệu chọn thực phẩm tươi không có nhãn: màu sắc tươi tự nhiên, không có mùi ôi, sờ thấy chắc đàn hồi.', 'Three checks for fresh unlabelled food: natural color, no off smell, and firm texture.')
+    alt: b('Ba dấu hiệu chọn thực phẩm tươi không có nhãn: màu sắc tươi tự nhiên, không có mùi ôi, sờ thấy chắc đàn hồi.', 'Three checks for fresh unlabelled food: natural colour, no off smell, and firm texture.')
   };
 
   var figTwoYogurt = {
@@ -421,7 +421,7 @@
           { id: 's4fl-r2', front: b('"Sử dụng tốt nhất trước" (Best before) khác "Hạn sử dụng" (HSD) chỗ nào?', 'How does "Best before" differ from "Expiry date" (HSD)?'), back: b('Quá HSD thì không dùng nữa. Qua ngày “tốt nhất trước” thì đồ có thể bớt ngon, con hỏi bố mẹ.', 'Past the expiry date, do not use it. Past “best before”, food may be less tasty: ask your parents.') },
           { id: 's4fl-r3', front: b('Hộp còn hạn nhưng bị phồng hoặc móp sâu mép thì làm sao?', 'What if an in-date carton or can is bulging or seam-dented?'), back: b('Bỏ đi và báo người lớn, tuyệt đối không nếm hay cúi sát ngửi.', 'Discard it and tell an adult; never taste or sniff closely.') },
           { id: 's4fl-r4', front: b('Sau khi mở nắp hộp sữa, con xem mốc hạn nào?', 'After opening a milk carton, which limit do you follow?'), back: b('Theo dòng hướng dẫn "sau khi mở" và cách bảo quản trên nhãn.', 'Follow the "after opening" days and storage rule on the label.') },
-          { id: 's4fl-r5', front: b('Làm sao chọn thực phẩm tươi khi không có nhãn in?', 'How do you check fresh food that has no printed label?'), back: b('Nhìn màu tự nhiên, không có mùi ôi, ấn thấy chắc tay và chọn nơi bán sạch.', 'Check natural color, no foul smell, firm feel and a clean reliable source.') }
+          { id: 's4fl-r5', front: b('Làm sao chọn thực phẩm tươi khi không có nhãn in?', 'How do you check fresh food that has no printed label?'), back: b('Nhìn màu tự nhiên, không có mùi ôi, ấn thấy chắc tay và chọn nơi bán sạch.', 'Check natural colour, no foul smell, firm feel and a clean reliable source.') }
         ]
       }
     }

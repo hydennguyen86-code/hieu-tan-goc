@@ -90,7 +90,7 @@
     id: 'tc-c7-atom', kind: 'teacher',
     lesson: 'c7-atom', skill: 'c7-atom-parts', minutes: [1, 3, 2],
     use: B('Chọn lần lượt 6 nguyên tử trung hoà có thật để đếm số proton (đỏ), neutron (xám) và electron (xanh) trong mỗi nguyên tử.',
-      'Select 6 real neutral atoms to count protons (red), neutrons (gray), and electrons (blue) in each atom.'),
+      'Select 6 real neutral atoms to count protons (red), neutrons (grey), and electrons (blue) in each atom.'),
     character: {
       name: B('Hà', 'Ha'),
       says: B('“Vì nguyên tử trung hoà về điện nên mọi nguyên tử đều có số neutron bằng số proton.”',
@@ -105,10 +105,10 @@
     },
     base: {
       text: B('Nguyên tử carbon (C) trung hoà có 6 proton (đỏ), 6 neutron (xám) và 6 electron (xanh). Con thử đổi sang các nguyên tố khác.',
-        'A neutral Carbon (C) atom has 6 protons (red), 6 neutrons (gray), and 6 electrons (blue). Try switching to other elements.'),
+        'A neutral Carbon (C) atom has 6 protons (red), 6 neutrons (grey), and 6 electrons (blue). Try switching to other elements.'),
       draw: function () { return scene('C'); },
       alt: B('Mô hình nguyên tử carbon trung hoà gồm 6 proton đỏ, 6 neutron xám trong hạt nhân và 6 electron xanh ở 2 lớp vỏ.',
-        'Neutral Carbon atom model with 6 red protons, 6 gray neutrons in the nucleus, and 6 blue electrons in 2 shells.')
+        'Neutral Carbon atom model with 6 red protons, 6 grey neutrons in the nucleus, and 6 blue electrons in 2 shells.')
     },
     predict: {
       question: B('Hà nói đúng không?', 'Is Ha right?'),

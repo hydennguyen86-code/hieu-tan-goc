@@ -28,7 +28,7 @@ test('B6: js/drills-index.js matches all 326 drills/*.js (941 sets) without drif
   assert.deepEqual(JSON.parse(JSON.stringify(capturedFiles)), COURSE_DRILL_FILES);
 });
 
-test('B6: check-deploy wanted() lists all 70 exams/*.js and 326 drills/*.js via indexes', () => {
+test('B6: check-deploy wanted() lists all 70 exams/*.js and 343 drills/*.js via indexes', () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const manifest = fs.readFileSync(path.join(ROOT, 'lessons/manifest.js'), 'utf8');
   const mockExams = fs.readFileSync(path.join(ROOT, 'js/mock-exams.js'), 'utf8');
@@ -41,7 +41,7 @@ test('B6: check-deploy wanted() lists all 70 exams/*.js and 326 drills/*.js via 
   assert.ok(w.files.includes('js/mock-exams-index.js'));
   assert.ok(w.files.includes('js/drills-index.js'));
   const allDrills = Array.from(new Set(Object.values(COURSE_DRILL_FILES).flat()));
-  assert.equal(allDrills.length, 326);
+  assert.equal(allDrills.length, 343);
   for (const d of allDrills) {
     assert.ok(w.files.includes('drills/' + d + '.js'), 'wanted() must include drills/' + d + '.js');
   }

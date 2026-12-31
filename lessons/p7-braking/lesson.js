@@ -723,7 +723,7 @@
   "h": 225,
   "alt": {
    "vi": "Hai chiếc ô tô chạy nối đuôi nhau trên mặt đường nhựa ướt bóng dưới cơn mưa nhẹ, nước bắn lên sau bánh xe.",
-   "en": "Two passenger cars driving one behind the other along a wet glistening asphalt road in light rain with fine spray behind the tires."
+   "en": "Two passenger cars driving one behind the other along a wet glistening asphalt road in light rain with fine spray behind the tyres."
   }
  },
  {
@@ -741,7 +741,7 @@
   "h": 225,
   "alt": {
    "vi": "Hai bạn học sinh đứng an toàn trên vỉa hè cạnh vạch sang đường, nhìn về phía chiếc xe máy đang chạy tới từ xa.",
-   "en": "Two Vietnamese middle school students standing safely on a sidewalk beside a crosswalk looking at an approaching motorbike in the distance."
+   "en": "Two Vietnamese middle school students standing safely on a pavement beside a crosswalk looking at an approaching motorbike in the distance."
   }
  },
  {
@@ -750,7 +750,7 @@
   "h": 225,
   "alt": {
    "vi": "Con đường trước cổng trường học Việt Nam lúc tan học, học sinh đi bộ gọn gàng trên vỉa hè và một chiếc ô tô bạc chạy chậm qua vạch kẻ đường.",
-   "en": "A calm street outside a Vietnamese school gate at dismissal time with students walking on the sidewalk as a silver car drives slowly past a crosswalk."
+   "en": "A calm street outside a Vietnamese school gate at dismissal time with students walking on the pavement as a silver car drives slowly past a crosswalk."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

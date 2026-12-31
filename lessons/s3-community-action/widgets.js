@@ -17,10 +17,10 @@
       good: true,
       group: 'env',
       vi: 'Bỏ rác đúng thùng phân loại',
-      en: 'Put trash in the right bin',
+      en: 'Put rubbish in the right bin',
       reason: {
         vi: 'Phân loại rác giúp khu phố sạch và dễ tái chế.',
-        en: 'Sorting trash keeps streets clean and aids recycling.'
+        en: 'Sorting rubbish keeps streets clean and aids recycling.'
       }
     },
     {
@@ -64,7 +64,7 @@
       en: 'Break flowers along the street',
       reason: {
         vi: 'Bẻ cành làm hỏng cây xanh chung của cả khu phố.',
-        en: 'Breaking branches harms shared neighborhood plants.'
+        en: 'Breaking branches harms shared neighbourhood plants.'
       }
     },
     {

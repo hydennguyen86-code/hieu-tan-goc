@@ -250,7 +250,7 @@
             explain: { vi: 'Theo bất đẳng thức tam giác, tổng hai cạnh bất kì phải lớn hơn cạnh còn lại; ở đây 200 + 400 = 600 < 700.', en: 'By the triangle inequality, 200 + 400 = 600 < 700 fails.' } },
 
           { id: 'p7cw-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Đi vòng từ cột mốc D đến bãi cỏ E (420 m) rồi sang trạm F (270 m). Đi thẳng từ D đến F là 560 m (giả sử). Đi vòng dài hơn đi thẳng bao nhiêu mét?', en: 'Walking D→E (420 m) then E→F (270 m) vs straight D→F (560 m, assumed): how many meters longer is the detour?' },
+            prompt: { vi: 'Đi vòng từ cột mốc D đến bãi cỏ E (420 m) rồi sang trạm F (270 m). Đi thẳng từ D đến F là 560 m (giả sử). Đi vòng dài hơn đi thẳng bao nhiêu mét?', en: 'Walking D→E (420 m) then E→F (270 m) vs straight D→F (560 m, assumed): how many metres longer is the detour?' },
             answer: 130, tolerance: 0, unit: { vi: 'm', en: 'm' },
             commonErrors: [
               { value: 690, feedback: { vi: '690 m là tổng đường đi vòng; lấy 690 − 560 = 130 m để biết dài hơn bao nhiêu.', en: '690 m is the detour total; subtract 560 m to get 130 m.' } }
@@ -309,7 +309,7 @@
             explain: { vi: '600 + 450 = 1 050 (m).', en: '600 + 450 = 1,050 m.' } },
 
           { id: 'p7cw-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Đi thẳng từ Trại A đến Hồ C (800 m) ngắn hơn đi vòng qua Đồi B (1 050 m) bao nhiêu mét?', en: 'How many meters shorter is straight A→C (800 m) than going via Hill B (1,050 m)?' },
+            prompt: { vi: 'Đi thẳng từ Trại A đến Hồ C (800 m) ngắn hơn đi vòng qua Đồi B (1 050 m) bao nhiêu mét?', en: 'How many metres shorter is straight A→C (800 m) than going via Hill B (1,050 m)?' },
             answer: 250, tolerance: 0, unit: { vi: 'm', en: 'm' },
             commonErrors: [
               { value: 1850, feedback: { vi: 'Tìm ngắn hơn bao nhiêu thì trừ: 1 050 − 800 = 250 m.', en: 'Subtract 1,050 − 800 = 250 m.' } }

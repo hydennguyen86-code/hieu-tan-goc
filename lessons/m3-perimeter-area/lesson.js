@@ -588,7 +588,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"128\" y=\"34\" width=\"144\" height=\"114\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"26\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4 m</text><text x=\"286\" y=\"98\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Diện tích nền nhà: ?</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Floor area: ?</text></g></svg>",
    "alt": {
     "vi": "Sàn 4×3 ô vuông 1 m hỏi số tấm xốp",
-    "en": "4x3 meter floor grid asking number of tiles"
+    "en": "4x3 metre floor grid asking number of tiles"
    }
   }
  },

@@ -8,7 +8,7 @@
       en: 'Temple of Literature',
       hint: {
         vi: 'Công trình cổ xây dựng từ xưa để thờ các bậc hiền tài và dạy học.',
-        en: 'Historic site built centuries ago to honor scholars and learning.'
+        en: 'Historic site built centuries ago to honour scholars and learning.'
       }
     },
     {
@@ -88,7 +88,7 @@
       id: 'act-bin',
       good: true,
       vi: 'Bỏ rác vào đúng thùng quy định',
-      en: 'Put trash in the designated bin'
+      en: 'Put rubbish in the designated bin'
     },
     {
       id: 'act-quiet',

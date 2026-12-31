@@ -386,8 +386,8 @@
           { type: 'chain', title: bi('Từ đường thẳng đến tia và chùm', 'From straight lines to rays and beams'), items: [
             { svg: picRay, alt: bi('Một bóng đèn và một đường thẳng có mũi tên đi ra: tia sáng.', 'A bulb and a straight line with an arrow coming out: a light ray.'),
               text: bi('Ta vẽ đường đi của ánh sáng bằng đường thẳng có mũi tên: **tia sáng**. Tia chỉ là nét vẽ, không phải sợi dây.', 'We draw the path of light as a straight line with an arrow: a **light ray**. A ray is only a drawn line, not a real thread.') },
-            { svg: picBeam, alt: bi('Đèn pin phát ra một chùm sáng rộng màu vàng, bên trong vẽ ba tia đại diện.', 'A flashlight sends out a wide yellow beam, with three sample rays drawn inside.'),
-              text: bi('Đèn pin phát ra cả **chùm sáng** có bề rộng, gồm vô số tia. Khi vẽ, ta chỉ chọn vài tia đại diện.', 'A flashlight sends out a whole **beam** with width, made of countless rays. In a drawing we pick a few sample rays.') },
+            { svg: picBeam, alt: bi('Đèn pin phát ra một chùm sáng rộng màu vàng, bên trong vẽ ba tia đại diện.', 'A torch sends out a wide yellow beam, with three sample rays drawn inside.'),
+              text: bi('Đèn pin phát ra cả **chùm sáng** có bề rộng, gồm vô số tia. Khi vẽ, ta chỉ chọn vài tia đại diện.', 'A torch sends out a whole **beam** with width, made of countless rays. In a drawing we pick a few sample rays.') },
             { svg: picParallel, alt: bi('Các tia nắng song song chiếu xuống mặt đất.', 'Parallel rays of sunlight falling on the ground.'),
               text: bi('Chùm **song song**: các tia không gặp nhau, chùm giữ nguyên bề rộng. Nắng tới mặt đất gần như thế.', 'A **parallel** beam: the rays never meet and the beam keeps its width. Sunlight on the ground is almost like this.') },
             { svg: picConverge, alt: bi('Các tia song song đi qua kính lúp rồi gặp nhau ở một chấm sáng trên tờ giấy.', 'Parallel rays pass through a magnifying glass and meet at one bright spot on the paper.'),
@@ -398,7 +398,7 @@
               text: bi('Loại chùm nào thì mỗi tia vẫn là đường thẳng. Chỉ cách các tia xếp cạnh nhau là khác.', 'Whatever the beam, each ray is still a straight line. Only how the rays sit next to each other differs.') }
           ] },
           Object.assign({ type: 'figure' }, figBeams),
-          { type: 'callout', kind: 'myth', text: bi('**Ngộ nhận:** ánh sáng chỉ có ở mấy nét con vẽ. Không phải: ánh sáng lấp đầy cả chùm, tia chỉ là vài nét đại diện. Rọi đèn pin lên tường, con thấy một mảng sáng liền, không phải vài chấm.', '**Myth:** light exists only along the few lines you draw. Not true: light fills the whole beam; rays are just a few sample lines. Shine a flashlight on a wall and you see one lit patch, not a few dots.') },
+          { type: 'callout', kind: 'myth', text: bi('**Ngộ nhận:** ánh sáng chỉ có ở mấy nét con vẽ. Không phải: ánh sáng lấp đầy cả chùm, tia chỉ là vài nét đại diện. Rọi đèn pin lên tường, con thấy một mảng sáng liền, không phải vài chấm.', '**Myth:** light exists only along the few lines you draw. Not true: light fills the whole beam; rays are just a few sample lines. Shine a torch on a wall and you see one lit patch, not a few dots.') },
           { type: 'chain', title: bi('Theo tia để giải thích bóng', 'Follow rays to explain shadows'), items: [
             { svg: picMaterials, alt: bi('Ba bóng đèn chiếu xuống: tấm gỗ đục chặn hết, mặt sàn tối; kính trong cho ánh sáng qua; kính mờ cho qua một phần.', 'Three bulbs shine down: an opaque wooden board stops all light and the floor is dark; clear glass lets light through; frosted glass lets some through.'),
               text: bi('Vật **đục** (gỗ, bìa) chặn ánh sáng; vật **trong suốt** (kính trong) cho qua gần hết; vật **mờ** cho qua một phần.', 'An **opaque** object (wood, card) stops light; a **transparent** one (clear glass) lets almost all through; a **translucent** one lets some through.') },
@@ -450,7 +450,7 @@
       summary: {
         figure: { svg: figMap,
           alt: bi('Sơ đồ: trên cùng là Ánh sáng, bên dưới bốn ô. Một: đèn pin phát chùm sáng, các tia thẳng. Hai: ba loại chùm song song, hội tụ, phân kì. Ba: nguồn rộng, vật chắn, màn có vùng tối ở giữa và vùng nửa tối hai bên. Bốn: nắng chiếu tấm pin làm quạt quay.',
-            'Diagram: Light at the top, four boxes below. One: a flashlight beam with straight rays. Two: parallel, convergent and divergent beams. Three: a wide source, a blocker and a screen with full shadow in the middle and partial shadow on each side. Four: sunlight on a solar panel turns a fan.'),
+            'Diagram: Light at the top, four boxes below. One: a torch beam with straight rays. Two: parallel, convergent and divergent beams. Three: a wide source, a blocker and a screen with full shadow in the middle and partial shadow on each side. Four: sunlight on a solar panel turns a fan.'),
           caption: bi('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picRay, alt: bi('Tia sáng: đường thẳng có mũi tên.', 'A light ray: a straight line with an arrow.'),
@@ -470,8 +470,8 @@
       },
       practice: {
         questions: [
-          q('p-beam', 'find-error', 'Nam vẽ chùm đèn pin bằng ba tia. Sau đó Nam vẽ lại thành mười tia và bảo đèn pin giờ sáng hơn. Thật ra đèn pin thế nào?', 'Nam draws a flashlight beam with three rays, then redraws it with ten and says the flashlight is now brighter. What is really true of the flashlight?', [
-            a('Sáng như cũ, vì tia vẽ ra chỉ để chỉ hướng đi', 'Just as bright: drawn rays only show the direction', 'Số nét trên giấy do Nam chọn. Đèn pin thật không đổi.', 'Nam chose how many lines to draw. The real flashlight has not changed.', true),
+          q('p-beam', 'find-error', 'Nam vẽ chùm đèn pin bằng ba tia. Sau đó Nam vẽ lại thành mười tia và bảo đèn pin giờ sáng hơn. Thật ra đèn pin thế nào?', 'Nam draws a torch beam with three rays, then redraws it with ten and says the torch is now brighter. What is really true of the torch?', [
+            a('Sáng như cũ, vì tia vẽ ra chỉ để chỉ hướng đi', 'Just as bright: drawn rays only show the direction', 'Số nét trên giấy do Nam chọn. Đèn pin thật không đổi.', 'Nam chose how many lines to draw. The real torch has not changed.', true),
             a('Sáng hơn, vì càng nhiều tia thì càng nhiều ánh sáng', 'Brighter: more rays mean the torch gives more light', 'Chùm sáng thật gồm vô số tia. Ba hay mười nét đều chỉ là vài tia đại diện.', 'A real beam has countless rays. Three or ten lines are only samples.'),
             a('Rộng hơn, vì mười tia chiếm chỗ hơn ba tia', 'Wider: ten rays take up more room than three do', 'Bề rộng chùm do hai tia ngoài cùng cho biết, không do số nét ở giữa.', 'The two outer rays show the width, not the number of lines between them.')
           ], 'Tia sáng là nét vẽ để chỉ hướng truyền, không dùng để đếm ánh sáng.', 'A ray is a drawn line showing direction; it does not count light.'),
@@ -485,10 +485,10 @@
             a('Rộng ra, vì đèn ở xa thì các tia tách nhau mạnh hơn', 'It widens, because rays from a higher lamp spread apart much more', 'Đèn càng xa thì các tia từ hai mép chao đèn tới bút chì càng gần song song, nên dải nửa tối hẹp lại chứ không rộng ra.', 'The higher the lamp, the closer to parallel the rays from the shade edges are, so the band narrows instead of widening.'),
             a('Không đổi, vì cuốn vở và cây bút vẫn đứng yên', 'It stays the same, because the pencil and notebook did not move', 'Vở và bút đứng yên nhưng góc giữa hai tia biên nhỏ đi khi đèn lên cao, nên dải mờ trên vở hẹp lại.', 'The pencil and notebook stay put, but the angle between the edge rays shrinks as the lamp rises, narrowing the rim.')
           ], 'Đưa nguồn sáng rộng ra xa vật chắn làm dải nửa tối hẹp lại.', 'Moving a wide source farther from the blocker narrows the partial shadow.'),
-          q('p-dark', 'explain', 'Một bóng đèn tròn rộng chiếu vào quả bóng tennis trước tường trắng. Điểm M nằm giữa bóng đen kịt, điểm N nằm ở viền xám nhạt quanh bóng. Nhận xét nào đúng?', 'A wide round lamp shines on a tennis ball in front of a white wall. Point M lies in the pitch-dark center and point N lies in the pale-gray rim. Which statement is right?', [
+          q('p-dark', 'explain', 'Một bóng đèn tròn rộng chiếu vào quả bóng tennis trước tường trắng. Điểm M nằm giữa bóng đen kịt, điểm N nằm ở viền xám nhạt quanh bóng. Nhận xét nào đúng?', 'A wide round lamp shines on a tennis ball in front of a white wall. Point M lies in the pitch-dark centre and point N lies in the pale-grey rim. Which statement is right?', [
             a('M không nhận tia trực tiếp nào từ đèn, N nhận từ một phần đèn', 'M gets no direct rays from the lamp, while N gets light from part of it', 'Đúng: M ở vùng tối vì quả bóng che toàn bộ đèn; N ở vùng nửa tối vì vẫn nhận tia trực tiếp từ phần đèn còn lộ.', 'Right: M is in full shadow with the whole lamp hidden; N is in partial shadow receiving direct light from part of the lamp.', true),
             a('Cả M và N đều bị che hết tia sáng, nhưng N gần vùng sáng ngoài tường', 'Both M and N are fully blocked, but N is closer to the bright wall area', 'N sáng hơn M không chỉ vì gần vùng sáng mà vì từ N vẫn có đường thẳng không bị chắn tới một phần bóng đèn.', 'N is brighter than M because straight unblocked paths still reach N from part of the lamp, not just because it is near the lit wall.'),
-            a('M nhận ánh sáng yếu từ tâm đèn, còn N nhận đủ ánh sáng từ đèn', 'M gets dim light from the lamp center, while N gets full light from it', 'M ở vùng tối nên không nhận tia trực tiếp nào từ đèn; còn N chỉ nhận một phần, không phải toàn bộ bóng đèn.', 'M is in full shadow so it gets no direct rays at all; N receives only part of the lamp, not all of it.')
+            a('M nhận ánh sáng yếu từ tâm đèn, còn N nhận đủ ánh sáng từ đèn', 'M gets dim light from the lamp centre, while N gets full light from it', 'M ở vùng tối nên không nhận tia trực tiếp nào từ đèn; còn N chỉ nhận một phần, không phải toàn bộ bóng đèn.', 'M is in full shadow so it gets no direct rays at all; N receives only part of the lamp, not all of it.')
           ], 'Vùng tối không nhận tia sáng trực tiếp nào từ nguồn; vùng nửa tối nhận ánh sáng trực tiếp từ một phần nguồn.', 'Full shadow receives no direct light from the source; partial shadow receives direct light from part of it.'),
           q('p-energy', 'explain', 'Hai tấm bìa giống nhau để trong một phòng. Một tấm được rọi đèn, và sau ít phút tấm đó ấm hơn tấm kia. Quan sát này ủng hộ điều gì?', 'Two matching cards sit in the same room. A lamp shines on one, and a few minutes later it is warmer than the other. What does this support?', [
             a('Ánh sáng từ đèn đã truyền năng lượng làm ấm tấm bìa', 'Light from the lamp transferred energy that warmed the card', 'Đúng vì hai tấm khác nhau chỉ ở chỗ có ánh sáng tới, nên năng lượng ấm lên đến từ ánh sáng hấp thụ.', 'Right: the cards differ only in whether light reaches them, so the warmth comes from absorbed light.', true),
@@ -503,7 +503,7 @@
               { text: bi('Nước trong ly', 'Clear water in a glass'), bucket: 'clear', feedback: bi('Ta nhìn xuyên qua nước trong thấy đáy ly, tức ánh sáng đi qua gần hết.', 'We see the bottom of the glass through clear water, so almost all light passes.') },
               { text: bi('Giấy can (giấy bóng mờ)', 'Tracing paper'), bucket: 'some', feedback: bi('Có ánh sáng lọt qua nhưng hình phía sau nhòe, nên chỉ một phần ánh sáng đi qua.', 'Some light gets through but the view behind is blurred: only part passes.') },
               { text: bi('Kính nhám cửa phòng tắm', 'Frosted bathroom glass'), bucket: 'some', feedback: bi('Phòng vẫn sáng nhưng không nhìn rõ người bên trong, nên đây là vật mờ.', 'The room stays bright but you cannot see a person clearly: it is translucent.') },
-              { text: bi('Tấm gỗ', 'A wooden board'), bucket: 'none', feedback: bi('Đặt tấm gỗ trước đèn pin thì phía sau tối, nên gỗ là vật đục.', 'Put a board in front of a flashlight and the far side is dark: wood is opaque.') },
+              { text: bi('Tấm gỗ', 'A wooden board'), bucket: 'none', feedback: bi('Đặt tấm gỗ trước đèn pin thì phía sau tối, nên gỗ là vật đục.', 'Put a board in front of a torch and the far side is dark: wood is opaque.') },
               { text: bi('Bìa các tông', 'Cardboard'), bucket: 'none', feedback: bi('Bìa các tông chặn gần hết ánh sáng; thí nghiệm ba lỗ cũng dùng tính chất này.', 'Cardboard stops nearly all light; the three-hole experiment relies on this.') }
             ],
             explain: bi('Vật trong suốt cho ánh sáng đi qua gần hết, vật mờ cho qua một phần, vật đục không cho qua.', 'A transparent object passes almost all light, a translucent one passes some, an opaque one passes none.') },
@@ -580,7 +580,7 @@
    "svg": "<svg viewBox=\"0 0 400 226\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"226\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"43\" width=\"54\" height=\"26\" rx=\"6\" fill=\"#475569\"/><polygon points=\"74,41 90,33 90,79 74,71\" fill=\"#334155\"/><polygon points=\"90,33 262,14 262,98 90,79\" fill=\"#fef9c3\"/><line x1=\"94\" y1=\"37\" x2=\"256\" y2=\"18\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"56\" x2=\"256\" y2=\"56\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"75\" x2=\"256\" y2=\"94\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"153\" width=\"54\" height=\"26\" rx=\"6\" fill=\"#475569\"/><polygon points=\"74,151 90,143 90,189 74,181\" fill=\"#334155\"/><polygon points=\"90,143 262,124 262,208 90,189\" fill=\"#fef9c3\"/><line x1=\"94\" y1=\"147\" x2=\"256\" y2=\"128\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"151.2\" x2=\"256\" y2=\"136.4\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"155.4\" x2=\"256\" y2=\"144.9\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"159.7\" x2=\"256\" y2=\"153.3\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"163.9\" x2=\"256\" y2=\"161.8\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"168.1\" x2=\"256\" y2=\"170.2\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"172.3\" x2=\"256\" y2=\"178.7\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"176.6\" x2=\"256\" y2=\"187.1\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"180.8\" x2=\"256\" y2=\"195.6\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"185\" x2=\"256\" y2=\"204\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">3 tia</text><text class=\"en\" x=\"328\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">3 rays</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">→ 10 tia?</text><text class=\"en\" x=\"328\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">→ 10 rays?</text></g></svg>",
    "alt": {
     "vi": "Đèn pin vẽ hai lần, một lần ba tia, một lần mười tia.",
-    "en": "A flashlight drawn twice, once with three rays and once with ten."
+    "en": "A torch drawn twice, once with three rays and once with ten."
    }
   },
   "p-point": {
@@ -683,7 +683,7 @@
   "h": 225,
   "alt": {
    "vi": "Hai tấm bìa xám giống nhau. Trước tấm bên trái có một chiếc đèn bàn đang sáng, đặt trên bàn gỗ.",
-   "en": "Two identical gray cards. In front of the left one, a lit desk lamp stands on a wooden table."
+   "en": "Two identical grey cards. In front of the left one, a lit desk lamp stands on a wooden table."
   }
  },
  {
@@ -701,7 +701,7 @@
   "h": 225,
   "alt": {
    "vi": "Một chiếc cột đá xám đứng giữa hai cột đèn đang sáng ở hai phía.",
-   "en": "A gray stone pillar standing between two lit street lamps, one on each side."
+   "en": "A grey stone pillar standing between two lit street lamps, one on each side."
   }
  },
  {

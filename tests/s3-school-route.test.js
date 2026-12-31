@@ -208,7 +208,7 @@ test('s3-school-route: widget meets Rule 44/46, hides 950 m before solve, no spo
 
   // Task 2 buttons must not contain sidewalk/traffic light spoilers
   const q2Btns = findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q2']);
-  q2Btns.forEach((b) => assert.ok(!/vỉa hè|sidewalk/i.test(b.textContent), 'Task 2 buttons must not spoil safety answer'));
+  q2Btns.forEach((b) => assert.ok(!/vỉa hè|pavement|sidewalk/i.test(b.textContent), 'Task 2 buttons must not spoil safety answer'));
 
   const readout = findAll(host, (n) => n.className === 's3sr-card')[0];
   // Trigger park via keyboard Enter on SVG segment

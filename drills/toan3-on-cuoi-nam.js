@@ -336,11 +336,11 @@
         ], "Một phần hai chỉ dùng khi vật được chia thành 2 phần bằng nhau.",
         "One half only applies when the whole is split into 2 equal parts."),
       /* fr-equal-de3 · vận dụng */
-      q("fr-equal-de3", "real-world", "fr-equal", "m3-fractions", "Mẹ cắt bánh chưng thành 5 miếng đều nhau. Con ăn 1 miếng là ăn mấy phần bánh?", "Mom cuts a square banh chung into 5 equal pieces. You eat 1 piece. What fraction did you eat?",
+      q("fr-equal-de3", "real-world", "fr-equal", "m3-fractions", "Mẹ cắt bánh chưng thành 5 miếng đều nhau. Con ăn 1 miếng là ăn mấy phần bánh?", "Mum cuts a square banh chung into 5 equal pieces. You eat 1 piece. What fraction did you eat?",
         [
           o("1/5 chiếc bánh", "1/5 of the cake", "Bánh chia thành 5 phần bằng nhau và con ăn 1 phần, tức là 1/5.", "The cake has 5 equal pieces and you ate 1, which is 1/5.", true),
           o("1/4 chiếc bánh", "1/4 of the cake", "4 là số miếng còn lại. Phải đếm tổng cả 5 miếng bằng nhau.", "4 is what stays left. Count all 5 equal pieces in the whole."), // lỗi: đếm số miếng còn lại
-          o("1/6 chiếc bánh", "1/6 of the cake", "Mẹ chỉ cắt thành 5 miếng đều nhau chứ không phải 6 miếng.", "Mom cut only 5 equal pieces, not 6."), // lỗi: đếm thừa 1 phần
+          o("1/6 chiếc bánh", "1/6 of the cake", "Mẹ chỉ cắt thành 5 miếng đều nhau chứ không phải 6 miếng.", "Mum cut only 5 equal pieces, not 6."), // lỗi: đếm thừa 1 phần
           o("Không gọi được tên phần", "Cannot name the fraction", "Vì 5 miếng đều nhau nên mỗi miếng gọi đúng là 1/5 chiếc bánh.", "Since all 5 pieces are equal, each piece is 1/5 of the cake.") // lỗi: nghĩ 5 miếng không gọi được
         ], "Chia thành 5 phần bằng nhau, lấy 1 phần thì được 1/5 chiếc bánh.",
         "Splitting into 5 equal parts and taking 1 gives 1/5 of the cake."),
@@ -390,7 +390,7 @@
         ], "Tìm 1/3 của một số thì chia số đó cho 3: 18 : 3 = 6 quả táo.",
         "To find 1/3 of a number, divide by 3: 18 ÷ 3 = 6 apples."),
       /* fr-of-de3 · vận dụng */
-      q("fr-of-de3", "real-world", "fr-of", "m3-fractions", "Rổ có 24 quả quýt. Mẹ biếu bà 1/6 số quýt đó. Mẹ đã biếu bà mấy quả?", "A basket holds 24 tangerines. Mom gives Grandma 1/6 of them. How many tangerines does Grandma get?",
+      q("fr-of-de3", "real-world", "fr-of", "m3-fractions", "Rổ có 24 quả quýt. Mẹ biếu bà 1/6 số quýt đó. Mẹ đã biếu bà mấy quả?", "A basket holds 24 tangerines. Mum gives Grandma 1/6 of them. How many tangerines does Grandma get?",
         [
           o("6 quả", "6 tangerines", "6 là số phần chia đều, còn mỗi phần là 24 : 6 = 4 quả.", "6 is the number of parts; each part is 24 ÷ 6 = 4 tangerines."), // lỗi: lấy luôn số 6
           o("18 quả", "18 tangerines", "18 là 24 trừ 6. Tìm 1/6 phải lấy 24 chia cho 6.", "18 is 24 minus 6. Finding 1/6 needs 24 divided by 6."), // lỗi: lấy 24 − 6
@@ -399,7 +399,7 @@
         ], "Mẹ biếu bà số quả quýt là 24 : 6 = 4 quả.",
         "Grandma gets 24 ÷ 6 = 4 tangerines."),
       /* km-convert-de1 · nhận biết */
-      q("km-convert-de1", "compute", "km-convert", "m3-km", "3 km bằng bao nhiêu mét?", "How many meters are in 3 km?",
+      q("km-convert-de1", "compute", "km-convert", "m3-km", "3 km bằng bao nhiêu mét?", "How many metres are in 3 km?",
         [
           o("300 m", "300 m", "1 km bằng 1 000 m, không phải 100 m.", "1 km equals 1,000 m, not 100 m."), // lỗi: nhầm 1 km = 100 m
           o("3 000 m", "3,000 m", "1 km = 1 000 m nên 3 km = 3 000 m.", "1 km = 1,000 m, so 3 km = 3,000 m.", true),
@@ -417,7 +417,7 @@
         ], "1 cm = 10 mm nên 4 cm = 40 mm. Khanh đã nhầm 1 cm = 100 mm.",
         "1 cm = 10 mm, so 4 cm = 40 mm. Khanh confused 10 with 100."),
       /* km-convert-de3 · vận dụng */
-      q("km-convert-de3", "real-world", "km-convert", "m3-km", "Nhà An cách trường 1 km. An đã đi 600 m. An còn phải đi mấy mét nữa?", "An's school is 1 km from home. An has walked 600 m. How many meters are left?",
+      q("km-convert-de3", "real-world", "km-convert", "m3-km", "Nhà An cách trường 1 km. An đã đi 600 m. An còn phải đi mấy mét nữa?", "An's school is 1 km from home. An has walked 600 m. How many metres are left?",
         [
           o("40 m", "40 m", "1 km = 1 000 m, lấy 1 000 − 600 = 400 m, không phải 40 m.", "1 km = 1,000 m, and 1,000 − 600 = 400 m, not 40 m."), // lỗi: nhầm 1 km = 100 m hoặc trừ thiếu số 0
           o("1 600 m", "1,600 m", "Hỏi quãng đường còn lại nên phải trừ, không cộng thêm 600 m.", "Subtract the distance walked instead of adding 600 m."), // lỗi: cộng thay vì trừ
@@ -428,21 +428,21 @@
       /* km-unit-de1 · nhận biết */
       q("km-unit-de1", "explain", "km-unit", "m3-km", "Bề dày một đồng xu hoặc một hạt gạo nên đo bằng đơn vị nào?", "Which unit fits the thickness of a coin or a grain of rice?",
         [
-          o("km", "km", "Ki-lô-mét dùng đo quãng đường giữa các nơi, quá lớn so với hạt gạo.", "Kilometers measure long roads, far too big for a grain of rice."), // lỗi: chọn đơn vị đo quãng đường dài
-          o("m", "m", "Mét dùng đo chiều cao phòng học hay sân, quá lớn với bề dày đồng xu.", "Meters measure rooms or yards, too big for a coin thickness."), // lỗi: chọn đơn vị đo vật cao
+          o("km", "km", "Ki-lô-mét dùng đo quãng đường giữa các nơi, quá lớn so với hạt gạo.", "Kilometres measure long roads, far too big for a grain of rice."), // lỗi: chọn đơn vị đo quãng đường dài
+          o("m", "m", "Mét dùng đo chiều cao phòng học hay sân, quá lớn với bề dày đồng xu.", "Metres measure rooms or yards, too big for a coin thickness."), // lỗi: chọn đơn vị đo vật cao
           o("dm", "dm", "Đề-xi-mét dài bằng một gang tay ngắn, lớn hơn nhiều so với hạt gạo.", "A decimeter is about a hand width, much bigger than a grain of rice."), // lỗi: chọn đơn vị lớn hơn cm
-          o("mm", "mm", "Mi-li-mét dùng đo các vật rất nhỏ như bề dày đồng xu hay hạt gạo.", "Millimeters measure tiny lengths like a coin thickness or rice grain.", true)
+          o("mm", "mm", "Mi-li-mét dùng đo các vật rất nhỏ như bề dày đồng xu hay hạt gạo.", "Millimetres measure tiny lengths like a coin thickness or rice grain.", true)
         ], "Vật rất nhỏ như bề dày đồng xu hoặc hạt gạo đo bằng mi-li-mét (mm).",
-        "Very small lengths like coin thickness or rice grains use millimeters (mm).", FIG["km-unit-de1"]),
+        "Very small lengths like coin thickness or rice grains use millimetres (mm).", FIG["km-unit-de1"]),
       /* km-unit-de2 · thông hiểu */
       q("km-unit-de2", "find-error", "km-unit", "m3-km", "Long ghi: \"Quãng đường từ Hà Nội đến Hải Phòng dài khoảng 100 m.\" Long sai ở đâu?", "Long writes: \"The road from Hanoi to Hai Phong is about 100 m.\" What is wrong?",
         [
           o("Phải ghi là 100 mm", "Should write 100 mm", "100 mm chỉ dài 10 cm bằng chiếc bút, càng không thể nối hai thành phố.", "100 mm is only 10 cm, far too short between two cities."), // lỗi: chọn đơn vị còn nhỏ hơn
-          o("Nhầm đơn vị, phải là km", "Wrong unit, should be km", "Khoảng cách giữa hai thành phố phải đo bằng ki-lô-mét: khoảng 100 km.", "Distance between two cities uses kilometers: about 100 km.", true),
+          o("Nhầm đơn vị, phải là km", "Wrong unit, should be km", "Khoảng cách giữa hai thành phố phải đo bằng ki-lô-mét: khoảng 100 km.", "Distance between two cities uses kilometres: about 100 km.", true),
           o("Phải ghi là 100 cm", "Should write 100 cm", "100 cm chỉ bằng 1 m, dài cỡ một sải tay chứ không phải hai thành phố.", "100 cm is just 1 m, far shorter than a city-to-city road."), // lỗi: chọn đơn vị đo vật ngắn
           o("Long ghi đúng rồi", "Long wrote it right", "100 m chỉ cỡ chiều dài một sân bóng, không thể đi từ Hà Nội tới Hải Phòng.", "100 m is only about a football pitch, not between two cities.") // lỗi: không ước lượng được 100 m
         ], "Khoảng cách giữa hai thành phố rất xa nên dùng ki-lô-mét (km), không dùng mét.",
-        "Distances between cities are long, so we use kilometers (km), not meters."),
+        "Distances between cities are long, so we use kilometres (km), not metres."),
       /* km-unit-de3 · vận dụng */
       q("km-unit-de3", "real-world", "km-unit", "m3-km", "Con muốn đo chiều cao cánh cửa lớp học. Con chọn số đo nào hợp lí nhất?", "You want to measure a classroom door height. Which measurement makes the most sense?",
         [
@@ -471,7 +471,7 @@
         ], "Biểu thức chỉ có nhân và chia thì tính từ trái sang phải: 24 : 3 × 2 = 8 × 2 = 16.",
         "With only multiplication and division, go left to right: 24 ÷ 3 × 2 = 8 × 2 = 16."),
       /* ex-left-de3 · vận dụng */
-      q("ex-left-de3", "real-world", "ex-left", "m3-expressions", "Mẹ có 50 000 đ, tiêu 20 000 đ rồi chia đều phần còn lại cho 3 con. Biểu thức nào đúng?", "Mom has 50,000 VND, spends 20,000 VND, then shares the rest equally among 3 kids. Which expression fits?",
+      q("ex-left-de3", "real-world", "ex-left", "m3-expressions", "Mẹ có 50 000 đ, tiêu 20 000 đ rồi chia đều phần còn lại cho 3 con. Biểu thức nào đúng?", "Mum has 50,000 VND, spends 20,000 VND, then shares the rest equally among 3 kids. Which expression fits?",
         [
           o("50 000 − 20 000 : 3", "50,000 − 20,000 ÷ 3", "Không có ngoặc thì phải chia 20 000 : 3 trước, sai với ý trừ trước rồi mới chia.", "Without brackets, 20,000 ÷ 3 happens first instead of subtracting first."), // lỗi: quên dấu ngoặc
           o("(50 000 − 20 000) : 3", "(50,000 − 20,000) ÷ 3", "Dấu ngoặc giúp tính tiền còn lại 50 000 − 20 000 trước, rồi chia đều cho 3.", "Brackets find the remaining money first, then divide equally by 3.", true),
@@ -510,8 +510,8 @@
       q("sy-axis-de1", "explain", "sy-axis", "m3-symmetry", "Hình nào dưới đây có đường nét đứt là đường đối xứng (gấp theo đường đó hai nửa khớp khít)?", "In which shape is the dashed line a line of symmetry (both halves match when folded)?",
         [
           o("Hình A", "Shape A", "Gấp hình chữ nhật theo đường chéo thì hai góc không trùng nhau, không khớp khít.", "Folding a rectangle along a diagonal makes the corners miss each other."), // lỗi: tưởng đường chéo hình chữ nhật là đường đối xứng
-          o("Hình B", "Shape B", "Gấp hình trái tim theo đường dọc chính giữa, hai nửa đè khít lên nhau.", "Folding the heart along its center vertical line matches both halves exactly.", true),
-          o("Hình C", "Shape C", "Đường ngang lệch gần đáy chia hình thành hai phần to nhỏ khác nhau.", "The off-center line splits the triangle into two unequal parts."), // lỗi: thấy đường thẳng đi qua hình
+          o("Hình B", "Shape B", "Gấp hình trái tim theo đường dọc chính giữa, hai nửa đè khít lên nhau.", "Folding the heart along its centre vertical line matches both halves exactly.", true),
+          o("Hình C", "Shape C", "Đường ngang lệch gần đáy chia hình thành hai phần to nhỏ khác nhau.", "The off-centre line splits the triangle into two unequal parts."), // lỗi: thấy đường thẳng đi qua hình
           o("Hình D", "Shape D", "Chữ F có hai nét ngang quay sang phải, gấp đôi sẽ không khớp.", "The letter F sticks out only to the right, so halves do not match.") // lỗi: nhầm chữ cái có đối xứng
         ], "Đường đối xứng chia hình thành hai nửa gấp lại khớp khít lên nhau, chỉ có hình B đúng.",
         "A line of symmetry folds a shape into two matching halves; only Shape B works.", FIG["sy-axis-de1"]),
@@ -525,11 +525,11 @@
         ], "Hình chữ nhật không phải hình vuông thì gấp theo đường chéo hai nửa sẽ bị lệch nhau.",
         "For a non-square rectangle, folding along a diagonal does not line up the halves."),
       /* sy-axis-de3 · vận dụng */
-      q("sy-axis-de3", "real-world", "sy-axis", "m3-symmetry", "Gấp đôi giấy, vẽ nửa con bướm sát nếp gấp rồi cắt. Khi mở ra, nếp gấp là gì?", "You fold colored paper in half, draw half a butterfly on the fold, and cut it out. What is the fold?",
+      q("sy-axis-de3", "real-world", "sy-axis", "m3-symmetry", "Gấp đôi giấy, vẽ nửa con bướm sát nếp gấp rồi cắt. Khi mở ra, nếp gấp là gì?", "You fold coloured paper in half, draw half a butterfly on the fold, and cut it out. What is the fold?",
         [
           o("Chu vi con bướm", "Perimeter of the butterfly", "Chu vi là đường viền ngoài cùng, còn nếp gấp chạy dọc chính giữa con bướm.", "Perimeter is the outer edge, while the fold runs down the middle."), // lỗi: nhầm đường giữa với đường viền
           o("Diện tích con bướm", "Area of the butterfly", "Diện tích là phần bề mặt tờ giấy, không phải đường thẳng nếp gấp.", "Area is the flat surface, not the straight crease line."), // lỗi: nhầm đường với bề mặt
-          o("Tâm hình tròn", "Center of a circle", "Tâm là một điểm, còn nếp gấp là một đường thẳng chia đôi con bướm.", "A center is a single point, whereas the fold is a straight line."), // lỗi: nhầm đường thẳng với một điểm
+          o("Tâm hình tròn", "Centre of a circle", "Tâm là một điểm, còn nếp gấp là một đường thẳng chia đôi con bướm.", "A centre is a single point, whereas the fold is a straight line."), // lỗi: nhầm đường thẳng với một điểm
           o("Đường đối xứng của con bướm", "Line of symmetry of the butterfly", "Hai cánh bướm hai bên nếp gấp giống hệt nhau và gấp lại đè khít lên nhau.", "Both wings match across the crease and overlap exactly when folded.", true)
         ], "Cắt hình từ giấy gấp đôi luôn tạo ra hình đối xứng nhận nếp gấp làm đường đối xứng.",
         "Cutting folded paper always makes a symmetric shape with the fold as its symmetry line."),

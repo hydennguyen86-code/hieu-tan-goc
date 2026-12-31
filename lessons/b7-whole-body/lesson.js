@@ -772,7 +772,7 @@
   "h": 225,
   "alt": {
    "vi": "Thầy huấn luyện viên đứng trên sân bóng cỏ cạnh hai bạn cầu thủ mặc áo xanh đang uống từng ngụm nước từ bình cá nhân.",
-   "en": "A friendly coach on a grassy soccer field beside two sweaty teenage players sipping from reusable water bottles."
+   "en": "A friendly coach on a grassy football field beside two sweaty teenage players sipping from reusable water bottles."
   }
  },
  {

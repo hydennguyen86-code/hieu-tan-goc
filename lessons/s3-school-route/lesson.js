@@ -127,7 +127,7 @@
     F(172, 78, '1 000 m', BLUE) + F(200, 114, '1 km 200 m = 1 200 m', INK) + L('M20,130 H380', '#cbd5e1', 2) +
     house(52, 206, 1.1) + tree(110, 206, 1.1) + house(320, 206, 1.1, '#bbf7d0') + tree(368, 206, 1) +
     sidewalk(10, 206, 380, 22) + R(10, 228, 380, 36, ROAD) + zebra(232, 228, 64, 36) + walkers(150, 222, 0.92) + signal(222, 224, 1) +
-    B(200, 290, 'Vỉa hè, đèn tín hiệu', 'Sidewalk, signals', GREEN), 328);
+    B(200, 290, 'Vỉa hè, đèn tín hiệu', 'Pavement, signals', GREEN), 328);
 
   /* p1: bản đồ đúng tỉ lệ 0,4 px cho 1 m; chỉ có mũi tên hướng Bắc, không ghi hướng của từng chặng */
   var picConnect = card(
@@ -185,7 +185,7 @@
     terms: [
       { vi: 'tuyến đường', en: 'route', note: { vi: 'đường đi nối liền nhiều đoạn đường từ điểm xuất phát tới đích', en: 'a path joining street segments from start to destination' } },
       { vi: 'chặng đường', en: 'route leg', note: { vi: 'một đoạn thẳng giữa hai ngã rẽ trong cả tuyến đường đi bộ', en: 'one straight segment between turns along a walking route' } },
-      { vi: 'vỉa hè', en: 'sidewalk', note: { vi: 'phần đường dành riêng cho người đi bộ giúp tránh xe cộ an toàn', en: 'paved walkway reserved for pedestrians away from traffic' } }
+      { vi: 'vỉa hè', en: 'pavement', note: { vi: 'phần đường dành riêng cho người đi bộ giúp tránh xe cộ an toàn', en: 'paved walkway reserved for pedestrians away from traffic' } }
     ],
 
     videos: [
@@ -210,10 +210,10 @@
       hook: {
         scenario: q(
           'Từ nhà đến trường có hai đường (giả sử). Đường A đi ngõ nhỏ không có vỉa hè: 250 m rồi 350 m. Đường B đi phố lớn có vỉa hè và đèn tín hiệu: 300 m rồi 400 m. Minh nói: "Đường A ngắn hơn nên lúc nào cũng chọn Đường A!"',
-          'Two assumed routes go to school. Route A uses a narrow alley with no sidewalk: 250 m, then 350 m. Route B uses a main street with sidewalks and traffic lights: 300 m, then 400 m. Minh says: "Route A is shorter, so always take Route A!"'),
+          'Two assumed routes go to school. Route A uses a narrow alley with no pavement: 250 m, then 350 m. Route B uses a main street with pavements and traffic lights: 300 m, then 400 m. Minh says: "Route A is shorter, so always take Route A!"'),
         figure: {
           svg: figHook,
-          alt: q('Đường A: ngõ hẹp có xe máy, 250 + 350 m. Đường B: phố có vỉa hè, vạch qua đường và đèn, 300 + 400 m.', 'Route A: a narrow alley with a motorbike, 250 + 350 m. Route B: a street with a sidewalk, a crossing and lights, 300 + 400 m.')
+          alt: q('Đường A: ngõ hẹp có xe máy, 250 + 350 m. Đường B: phố có vỉa hè, vạch qua đường và đèn, 300 + 400 m.', 'Route A: a narrow alley with a motorbike, 250 + 350 m. Route B: a street with a pavement, a crossing and lights, 300 + 400 m.')
         },
         prompt: q('Con nghĩ sao về lời của Minh?', 'What do you think of Minh’s advice?'),
         options: [
@@ -224,7 +224,7 @@
         answer: 1,
         reveal: q(
           '**Chưa hợp lí!** Đường A dài 600 m, Đường B dài 700 m, chỉ hơn **100 m** (đi bộ thêm khoảng 1–2 phút), mà có vỉa hè và đèn tín hiệu nên an toàn hơn nhiều.',
-          '**Not wise!** Route A is 600 m and Route B is 700 m, only **100 m** longer (about 1–2 more minutes on foot), yet its sidewalks and traffic lights make it much safer.')
+          '**Not wise!** Route A is 600 m and Route B is 700 m, only **100 m** longer (about 1–2 more minutes on foot), yet its pavements and traffic lights make it much safer.')
       },
 
       explore: {
@@ -248,11 +248,11 @@
           { type: 'chain', title: q('Cộng các chặng, so hai tuyến và chọn đường an toàn', 'Adding legs, comparing routes and picking a safe path'), items: [
             { svg: picCompass, alt: q('Từ nhà tới trường gồm hai chặng: 240 + 350 = 590 m. Hai thanh dài 860 m và 590 m, phần chênh là 270 m.', 'From home to school there are two legs: 240 + 350 = 590 m. Two bars, 860 m and 590 m, with a gap of 270 m.'),
               text: q('Cộng **các chặng**, rồi lấy tuyến dài trừ tuyến ngắn để so.', 'Add **the legs**, then take the shorter route from the longer one.') },
-            { svg: picRoute, alt: q('Thanh 1 km và 200 m ghép lại là 1 200 m; bên dưới là phố có vỉa hè, vạch qua đường và đèn tín hiệu.', 'A 1 km bar and a 200 m bar make 1 200 m; below, a street with a sidewalk, a crossing and signals.'),
+            { svg: picRoute, alt: q('Thanh 1 km và 200 m ghép lại là 1 200 m; bên dưới là phố có vỉa hè, vạch qua đường và đèn tín hiệu.', 'A 1 km bar and a 200 m bar make 1 200 m; below, a street with a pavement, a crossing and signals.'),
               text: q('Đổi **ra mét** rồi mới so, và chọn lối **an toàn**.', 'Change to **metres** before comparing, and pick a **safe** path.') }
           ] },
           { type: 'check', question: { id: 's3sr-c1', type: 'mcq',
-            prompt: q('Hai lối có vỉa hè (giả sử): A 430 m + 390 m, B 650 m. Lối nào ngắn hơn?', 'Two routes with sidewalks (assumed): A is 430 m + 390 m, B is 650 m. Which is shorter?'),
+            prompt: q('Hai lối có vỉa hè (giả sử): A 430 m + 390 m, B 650 m. Lối nào ngắn hơn?', 'Two routes with pavements (assumed): A is 430 m + 390 m, B is 650 m. Which is shorter?'),
             options: [
               opt('Lối B, ngắn hơn 170 m', 'Route B, 170 m shorter', 'Đúng. A dài 820 m, và 820 − 650 = 170 m.', 'Yes. A is 820 m, and 820 − 650 = 170 m.', true),
               opt('Lối A, ngắn hơn 220 m', 'Route A, 220 m shorter', 'Con mới lấy chặng đầu 430 m. Lối A còn 390 m nữa.', 'You used only the first leg, 430 m. Route A has 390 m more.'),
@@ -262,7 +262,7 @@
             explain: q('A: 430 + 390 = 820 m. 820 − 650 = 170 m, nên B ngắn hơn 170 m.', 'A: 430 + 390 = 820 m. 820 − 650 = 170 m, so B is 170 m shorter.') } },
           { type: 'callout', kind: 'tip', text: q(
             '**Mẹo chọn đường đi bộ:** Đổi các chặng ra **mét** rồi cộng để so, sau đó xem đường có **vỉa hè** và **đèn tín hiệu** không.',
-            '**Walking route tip:** Change the legs to **metres** and add to compare, then check for **sidewalks** and **traffic lights**.') },
+            '**Walking route tip:** Change the legs to **metres** and add to compare, then check for **pavements** and **traffic lights**.') },
           { type: 'check', question: { id: 's3sr-c2', type: 'mcq',
             prompt: q('Lan muốn đi bộ đủ 1 km. Lan đã đi 420 m, rồi 380 m (giả sử). Đã đủ chưa?', 'Lan wants to walk 1 km. She has walked 420 m, then 380 m (assumed). Is that enough?'),
             options: [
@@ -278,7 +278,7 @@
       summary: {
         figure: {
           svg: figMap,
-          alt: q('Sơ đồ 4 ô hình: cộng các đoạn đường, so hai tuyến, 1 km bằng 1 000 m, đường an toàn có vỉa hè. Dòng cuối: ngắn chưa chắc an toàn.', 'Four picture boxes: add the legs, compare two routes, 1 km is 1 000 m, a safe path with a sidewalk. Last line: shortest is not always safe.'),
+          alt: q('Sơ đồ 4 ô hình: cộng các đoạn đường, so hai tuyến, 1 km bằng 1 000 m, đường an toàn có vỉa hè. Dòng cuối: ngắn chưa chắc an toàn.', 'Four picture boxes: add the legs, compare two routes, 1 km is 1 000 m, a safe path with a pavement. Last line: shortest is not always safe.'),
           caption: q('Cộng các đoạn, so hai tuyến và chọn lối đến trường an toàn.', 'Add the legs, compare routes and pick a safe way to school.')
         },
         keyPoints: [
@@ -360,7 +360,7 @@
         intro: q('Nhìn hình hai tuyến đến trường của Lan (giả sử) rồi trả lời 3 câu hỏi.', 'Look at Lan’s 2 routes to school (assumed), then answer 3 questions.'),
         figure: {
           svg: figApply,
-          alt: q('Hai tuyến của Lan (giả sử). Tuyến 1 qua Bến xe: 480 m + 460 m. Tuyến 2 qua Thư viện, có vỉa hè: 620 m + 500 m.', 'Lan’s 2 routes (assumed). Route 1 past the bus station: 480 m + 460 m. Route 2 past the library, with a sidewalk: 620 m + 500 m.')
+          alt: q('Hai tuyến của Lan (giả sử). Tuyến 1 qua Bến xe: 480 m + 460 m. Tuyến 2 qua Thư viện, có vỉa hè: 620 m + 500 m.', 'Lan’s 2 routes (assumed). Route 1 past the bus station: 480 m + 460 m. Route 2 past the library, with a pavement: 620 m + 500 m.')
         },
         questions: [
           { id: 's3sr-a1', type: 'numeric', kind: 'real-world',
@@ -374,7 +374,7 @@
             explain: q('620 + 500 = 1 120 (m), hơn 1 km một chút.', '620 + 500 = 1 120 m, a little over 1 km.') },
 
           { id: 's3sr-a2', type: 'numeric', kind: 'real-world',
-            prompt: q('Tuyến 1 đã sửa xong, nhưng mẹ và Lan vẫn đi Tuyến 2 vì có vỉa hè. Nhìn hình, hai mẹ con đi xa hơn Tuyến 1 bao nhiêu mét?', 'Route 1 is open again, but Lan and her mum still take Route 2 because it has a sidewalk. Look at the picture: how many metres longer than Route 1 is it?'),
+            prompt: q('Tuyến 1 đã sửa xong, nhưng mẹ và Lan vẫn đi Tuyến 2 vì có vỉa hè. Nhìn hình, hai mẹ con đi xa hơn Tuyến 1 bao nhiêu mét?', 'Route 1 is open again, but Lan and her mum still take Route 2 because it has a pavement. Look at the picture: how many metres longer than Route 1 is it?'),
             answer: 180, tolerance: 0, unit: q('m', 'm'),
             commonErrors: [
               { value: 280, feedback: q('Con cộng lại Tuyến 1: 480 + 460.', 'Add Route 1 again: 480 + 460.') },
@@ -384,14 +384,14 @@
             explain: q('Tuyến 1: 480 + 460 = 940 m. Tuyến 2: 1 120 m. 1 120 − 940 = 180 (m).', 'Route 1: 480 + 460 = 940 m. Route 2: 1 120 m. 1 120 − 940 = 180 m.') },
 
           { id: 's3sr-a3', type: 'mcq', kind: 'real-world',
-            prompt: q('Con đi bộ với mẹ tới trường. Tới một đoạn, vỉa hè bị xe máy đỗ kín. Đi tiếp thế nào là an toàn nhất?', 'You are walking to school with Mum. On one stretch, parked motorbikes fill the sidewalk. What is the safest way on?'),
+            prompt: q('Con đi bộ với mẹ tới trường. Tới một đoạn, vỉa hè bị xe máy đỗ kín. Đi tiếp thế nào là an toàn nhất?', 'You are walking to school with Mum. On one stretch, parked motorbikes fill the pavement. What is the safest way on?'),
             options: [
-              opt('Nắm tay mẹ, nhìn xe, đi sát mép đường', 'Hold Mum’s hand, look, keep to the edge', 'Đúng. Nhìn không có xe tới mới đi. Mẹ đi phía ngoài, con đi phía trong, đi chậm rồi lên lại vỉa hè.', 'Yes. Go when no vehicle is coming. Mum walks on the traffic side; go slowly, then step back onto the sidewalk.', true),
+              opt('Nắm tay mẹ, nhìn xe, đi sát mép đường', 'Hold Mum’s hand, look, keep to the edge', 'Đúng. Nhìn không có xe tới mới đi. Mẹ đi phía ngoài, con đi phía trong, đi chậm rồi lên lại vỉa hè.', 'Yes. Go when no vehicle is coming. Mum walks on the traffic side; go slowly, then step back onto the pavement.', true),
               opt('Cùng mẹ chạy thật nhanh dưới lòng đường', 'Run quickly along the road with Mum', 'Chạy dưới lòng đường, xe tới không kịp tránh.', 'Drivers may not avoid someone running in the road.'),
               opt('Lách qua khe giữa các xe máy đang đỗ', 'Squeeze between the parked motorbikes', 'Xe có thể đổ, ống xả còn nóng.', 'A bike may fall over, and exhaust pipes can be hot.'),
               opt('Đi trước mẹ một đoạn cho rộng chỗ', 'Walk ahead of Mum to make more room', 'Người lái khó thấy một bạn nhỏ đi tách ra. Con đi sát bên mẹ nhé.', 'Drivers can easily miss a small child walking apart. Stay right beside Mum.')
             ],
-            explain: q('Vỉa hè bị chắn thì nhìn xe trước, nắm tay người lớn, đi chậm sát mép. Hết chỗ chắn thì lên lại vỉa hè.', 'If the sidewalk is blocked, check for traffic, hold an adult’s hand and go slowly along the edge. Then step back onto the sidewalk.') }
+            explain: q('Vỉa hè bị chắn thì nhìn xe trước, nắm tay người lớn, đi chậm sát mép. Hết chỗ chắn thì lên lại vỉa hè.', 'If the pavement is blocked, check for traffic, hold an adult’s hand and go slowly along the edge. Then step back onto the pavement.') }
         ],
         mission: q(
           'Cùng bố mẹ vẽ nhanh sơ đồ một đường đi bộ quen thuộc (không đưa địa chỉ thật lên mạng), ước lượng từng chặng và đánh dấu chỗ có vạch qua đường nhé.',
@@ -400,7 +400,7 @@
 
       review: {
         cards: [
-          { id: 's3sr-r1', front: q('Vì sao nên chọn đường có vỉa hè và đèn tín hiệu, dù dài hơn 100–200 m?', 'Why choose a route with sidewalks and traffic lights even if it is 100–200 m longer?'),
+          { id: 's3sr-r1', front: q('Vì sao nên chọn đường có vỉa hè và đèn tín hiệu, dù dài hơn 100–200 m?', 'Why choose a route with pavements and traffic lights even if it is 100–200 m longer?'),
             back: q('Vì an toàn quan trọng hơn vài phút đi bộ.', 'Because safety matters more than a few minutes of walking.') },
           { id: 's3sr-r2', front: q('Muốn so độ dài hai tuyến 1 km 50 m và 980 m, việc đầu tiên cần làm là gì?', 'To compare 1 km 50 m and 980 m, what must you do first?'),
             back: q('Đổi 1 km 50 m = 1 050 m để cùng đơn vị mét rồi mới so sánh hoặc trừ.', 'Convert 1 km 50 m = 1 050 m to match units before comparing or subtracting.') },

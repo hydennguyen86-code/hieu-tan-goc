@@ -864,7 +864,7 @@
   "h": 225,
   "alt": {
    "vi": "Một tia chớp sáng rạch ngang đám mây giông xám sẫm phía trên cánh đồng lúa xanh ở xa.",
-   "en": "A bright jagged lightning bolt flashing across dark gray storm clouds above a distant green rice field."
+   "en": "A bright jagged lightning bolt flashing across dark grey storm clouds above a distant green rice field."
   }
  },
  {

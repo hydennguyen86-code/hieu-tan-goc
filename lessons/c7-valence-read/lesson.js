@@ -794,8 +794,8 @@
     ]),
     explain: { vi: 'Chỉ số 2 đếm nguyên tử F, không phải hoá trị. Một Ca góp 2, chia cho hai F nên F có hoá trị I (1 × 2 = 2 × 1).', en: 'Subscript 2 counts F atoms, not valency. One Ca contributes 2, shared by two F, so F has valency I (1 × 2 = 2 × 1).' } });
   insertAfter(A, 'a-smoke', { id: 'c7-vr-apply-k2o', type: 'mcq', kind: 'real-world',
-    prompt: { vi: 'Bao phân kali ghi hàm lượng theo K₂O. Biết O có 2 tay (hoá trị II), K trong K₂O có hoá trị mấy?', en: 'A potash fertilizer bag lists nutrient content as K₂O. Given that O has 2 hands (valency II), what is the valency of K in K₂O?' },
-    figure: { svg: figK2O, alt: { vi: 'Sơ đồ K₂O trên bao phân kali gồm hai thẻ K đánh dấu hỏi cân bằng với một thẻ O hoá trị II có hai tay nối.', en: 'Diagram of K₂O for potash fertilizer showing two K cards marked ? balanced against one 2-hand O(II) card.' } },
+    prompt: { vi: 'Bao phân kali ghi hàm lượng theo K₂O. Biết O có 2 tay (hoá trị II), K trong K₂O có hoá trị mấy?', en: 'A potash fertiliser bag lists nutrient content as K₂O. Given that O has 2 hands (valency II), what is the valency of K in K₂O?' },
+    figure: { svg: figK2O, alt: { vi: 'Sơ đồ K₂O trên bao phân kali gồm hai thẻ K đánh dấu hỏi cân bằng với một thẻ O hoá trị II có hai tay nối.', en: 'Diagram of K₂O for potash fertiliser showing two K cards marked ? balanced against one 2-hand O(II) card.' } },
     options: opts([
       ['I', 'I', 'Đúng. Một O góp 2 tay (1 × 2 = 2), chia đều cho 2 nguyên tử K nên mỗi K có 1 tay (hoá trị I).', 'Right. One O contributes 2 hands (1 × 2 = 2), shared evenly by 2 K atoms so each K has 1 hand (valency I).'],
       ['II', 'II', 'II là hoá trị của O (hoặc chép nhầm chỉ số 2 của K). Hai K cùng cân 2 tay của O nên mỗi K chỉ hoá trị I.', 'II is O\'s valency (or copying K\'s subscript 2). Two K atoms share O\'s 2 hands, so each K has valency I.'],

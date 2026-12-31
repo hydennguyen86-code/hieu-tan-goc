@@ -165,16 +165,16 @@
     ],
     steps: {
       hook: {
-        scenario: q('Khay trái có 8 cái bánh, khay phải có 5 cái.', 'The left tray has 8 cookies, the right tray has 5.'),
-        figure: { svg: figHook, alt: q('Hai khay mười ô. Khay trái có 8 cái bánh, khay phải có 5 cái bánh.', 'Two ten-cell trays. The left one holds 8 cookies, the right one 5.') },
-        prompt: q('Hai khay có tất cả bao nhiêu cái bánh?', 'How many cookies are there altogether?'),
+        scenario: q('Khay trái có 8 cái bánh, khay phải có 5 cái.', 'The left tray has 8 biscuits, the right tray has 5.'),
+        figure: { svg: figHook, alt: q('Hai khay mười ô. Khay trái có 8 cái bánh, khay phải có 5 cái bánh.', 'Two ten-cell trays. The left one holds 8 biscuits, the right one 5.') },
+        prompt: q('Hai khay có tất cả bao nhiêu cái bánh?', 'How many biscuits are there altogether?'),
         options: [
-          { text: q('12 cái', '12 cookies'), svg: numCard(12), alt: q('Số 12.', 'The number 12.') },
-          { text: q('13 cái', '13 cookies'), svg: numCard(13), alt: q('Số 13.', 'The number 13.') },
-          { text: q('14 cái', '14 cookies'), svg: numCard(14), alt: q('Số 14.', 'The number 14.') }
+          { text: q('12 cái', '12 biscuits'), svg: numCard(12), alt: q('Số 12.', 'The number 12.') },
+          { text: q('13 cái', '13 biscuits'), svg: numCard(13), alt: q('Số 13.', 'The number 13.') },
+          { text: q('14 cái', '14 biscuits'), svg: numCard(14), alt: q('Số 14.', 'The number 14.') }
         ],
         answer: 1,
-        reveal: q('13 cái. Chuyển 2 cái cho khay trái đủ 10, còn 3 cái nữa là 13.', '13 cookies. Move 2 so the left tray holds 10, and 3 more make 13.')
+        reveal: q('13 cái. Chuyển 2 cái cho khay trái đủ 10, còn 3 cái nữa là 13.', '13 biscuits. Move 2 so the left tray holds 10, and 3 more make 13.')
       },
       explore: {
         intro: q('Con bấm Chuyển chấm cho khung trái đủ 10.', 'Press Move dot until the left frame holds 10.'),

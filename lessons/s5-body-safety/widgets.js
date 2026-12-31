@@ -13,7 +13,7 @@
 
   /* Interleaved trusted & untrusted cards so clicking all cards in order never auto-completes pick-trust. */
   var PEOPLE = [
-    { id: 'parents', label: { vi: 'Bố hoặc mẹ', en: 'Mom or Dad' }, trusted: true },
+    { id: 'parents', label: { vi: 'Bố hoặc mẹ', en: 'Mum or Dad' }, trusted: true },
     { id: 'online', label: { vi: 'Bạn quen trên mạng', en: 'Online game contact' }, trusted: false,
       why: { vi: 'Người quen trên mạng không biết rõ ngoài đời; con hãy chọn lại 5 người lớn tin cậy nhé.', en: 'Online contacts are not verified real-life adults; please pick your 5 trusted adults again.' } },
     { id: 'grandparent', label: { vi: 'Ông hoặc bà', en: 'Grandparent' }, trusted: true },
