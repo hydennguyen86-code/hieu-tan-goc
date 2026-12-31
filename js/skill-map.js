@@ -1586,6 +1586,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-ho-why', 'c8-oxygen-sachet', 'vì sao một gói bột sắt nhỏ xíu lại giữ cho bánh trong túi kín lâu mốc', 'why a small packet of iron powder keeps a sealed cake from going mouldy', 'c8ho-c1 c8ho-p1 c8ho-p2 c8ho-p3 c8ho-a1'),
+    S('c8-ho-act', 'c8-oxygen-sachet', 'tính số gam sắt đủ cho một túi bánh, đọc bảng bốn loại gói và chọn loại hợp', 'working out how much iron one bag needs, reading a table of four packets and choosing one', 'c8ho-c2 c8ho-p4 c8ho-p5 c8ho-p6 c8ho-a2 c8ho-a3'),
     S('c8-kd-why', 'c8-super-glue', 'vì sao cùng một thứ keo mà trong chai lỏng cả tháng, ép giữa hai mảnh nhựa thì vài giây đã cứng', 'why super glue stays liquid in its bottle but sets in seconds between two pieces', 'c8kd-c1 c8kd-p1 c8kd-p2 c8kd-p3 c8kd-a1'),
     S('c8-kd-act', 'c8-super-glue', 'tính lượng keo cho một mẻ mối dán, đọc bảng bốn loại keo và chọn loại hợp', 'working out how much glue a batch of joints needs, reading a table of four glues and choosing one', 'c8kd-c2 c8kd-p4 c8kd-p5 c8kd-p6 c8kd-a2 c8kd-a3'),
     S('c8-gt-why', 'c8-egg-ring', 'vì sao màu xanh xám chỉ hiện đúng ở vành ngoài lòng đỏ', 'where the grey-green ring around a boiled yolk comes from', 'c8gt-c1 c8gt-p1 c8gt-p2 c8gt-p3 c8gt-a1'),
