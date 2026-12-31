@@ -1612,6 +1612,8 @@
     S('c8-sw-act', 'c8-salt-water', 'đọc số đo độ mặn và chọn cách lấy, pha, trữ nước hợp lí', 'reading salinity figures and choosing how to take, mix and store water', 'c8sw-c2 c8sw-p4 c8sw-p5 c8sw-p6 c8sw-a2 c8sw-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
+    S('c8-dr-why', 'c8-straw-burning', 'vì sao tro nhẹ hơn rơm rất nhiều, và chất nào bay theo khói, chất nào ở lại trong tro', 'where the mass of burned rice straw goes, and which nutrients stay in the ash or fly away', 'c8dr-c1 c8dr-p1 c8dr-p2 c8dr-p3 c8dr-a1'),
+    S('c8-dr-act', 'c8-straw-burning', 'tính lượng đạm mất đi khi đốt rơm, đọc bảng bốn cách xử lí rơm và chọn cách hợp', 'working out the nitrogen lost when straw is burned, reading a table of four ways to deal with straw and choosing one', 'c8dr-c2 c8dr-p4 c8dr-p5 c8dr-p6 c8dr-a2 c8dr-a3'),
     S('c8-st-calc', 'c8-stoichiometry', 'tính lượng chất theo phương trình hoá học', 'calculating amounts from chemical equations', 'c8st-p1 c8st-p2 c8st-p4'),
     S('c8-st-yield', 'c8-stoichiometry', 'hiệu suất phản ứng', 'reaction yield', 'c8st-chk1 c8st-p3 c8st-a1 c8st-a2 c8st-a3'),
     S('c8-gl-why', 'c8-green-glass', 'vì sao nấu cát phải thêm soda và đá vôi, còn mảnh chai chỉ cần nấu chảy và đỡ thải CO₂', 'why sand needs soda and limestone, while broken glass only needs melting and gives off less CO₂', 'c8gl-c1 c8gl-p1 c8gl-p2 c8gl-p3 c8gl-a1'),
