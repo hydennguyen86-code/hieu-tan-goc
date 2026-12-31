@@ -60280,5 +60280,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 7H88V17H12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3130",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-planets",
+  "title": {
+    "vi": "Hành tinh có quay đầu khi ta thấy nó đi lùi?",
+    "en": "Does a planet turn around when it appears to move backwards?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-planets",
+        "tone": "gold",
+        "label": {
+          "vi": "So vị trí với nền sao",
+          "en": "Compare positions against background stars"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integers",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc năm lần theo thứ tự thời gian",
+          "en": "Read five observations in time order"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Hướng biểu kiến đổi dấu",
+          "en": "Apparent motion changes sign"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang là thời gian, trục đứng là góc so với mốc trên nền sao. Năm số đo giả định là 0°, 1,1°, 2,1°, 1,5° và 0,6°.",
+        "en": "Time runs horizontally and angular position relative to a star reference vertically. Model readings are 0°, 1.1°, 2.1°, 1.5° and 0.6°."
+      }
+    ],
+    [
+      {
+        "vi": "Sau lần thứ ba góc giảm. Hướng nhìn từ Trái Đất đang chuyển động có thể đổi như vậy khi vượt một hành tinh ngoài.",
+        "en": "After reading three the angle decreases. The sightline from moving Earth can change this way as Earth overtakes an outer planet."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đồ thị biểu diễn góc nhìn, không vẽ quỹ đạo thật của hành tinh.",
+    "en": "The graph tracks viewing angle rather than the actual orbit."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ lần thứ ba tới lần thứ năm, độ thay đổi góc có dấu là bao nhiêu?",
+      "en": "What is the signed angular change from reading three to five?"
+    },
+    "choices": [
+      {
+        "vi": "+1,5°",
+        "en": "+1.5°"
+      },
+      {
+        "vi": "−1,5°",
+        "en": "−1.5°"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy giá trị sau trừ trước được 0,6° − 2,1° = −1,5°.",
+      "en": "Final minus initial gives 0.6° − 2.1° = −1.5°."
+    }
+  },
+  "apply": {
+    "vi": "Tính hiệu giữa từng cặp lần đo liên tiếp rồi khoanh chỗ đổi dấu.",
+    "en": "Calculate consecutive differences and circle the sign change."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 31H92M50 6V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 31L32 20L50 10L68 16L86 25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"31\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"20\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"25\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3131",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-migration",
+  "title": {
+    "vi": "Chim bay 60 km mỗi giờ, sao cả hành trình chỉ đạt 45?",
+    "en": "Why does a bird flying at 60 km per hour average only 45 on its trip?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-migration",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai chặng bay, mỗi chặng 3 giờ",
+          "en": "Two flights of 3 hours each"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Nghỉ giữa đường 2 giờ",
+          "en": "A 2 hour rest between flights"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng thời gian là 8 giờ",
+          "en": "Total elapsed time is 8 hours"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi khoảng giữa hai vạch là một giờ. Màu xanh chỉ lúc bay, màu cam chỉ lúc nghỉ tại chỗ.",
+        "en": "Each tick interval is one hour. Green means flight and orange a stationary rest."
+      }
+    ],
+    [
+      {
+        "vi": "Trong 6 giờ bay ở tốc độ 60 km mỗi giờ so với mặt đất, chim đi được 360 km. Chia cho 8 giờ được 45 km mỗi giờ.",
+        "en": "Six hours at a ground speed of 60 kilometres per hour cover 360 km. Dividing by eight hours gives 45 kilometres per hour."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là lịch di chuyển giả định. Tốc độ trung bình phụ thuộc khoảng thời gian được xét.",
+    "en": "This is a model itinerary. Average speed depends on the time interval considered."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chỉ nghỉ 1 giờ nhưng vẫn bay như cũ thì tốc độ trung bình toàn hành trình thay đổi thế nào?",
+      "en": "If the stop lasts only one hour with unchanged flights, how does the overall average change?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng",
+        "en": "Increases"
+      },
+      {
+        "vi": "Không đổi",
+        "en": "Stays the same"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Quãng đường vẫn 360 km nhưng chỉ mất 7 giờ, trung bình khoảng 51,4 km mỗi giờ.",
+      "en": "The same 360 km now take seven hours, averaging about 51.4 kilometres per hour."
+    }
+  },
+  "apply": {
+    "vi": "Thay đoạn cam bằng hai lần nghỉ mỗi lần một giờ. Tính lại tốc độ trung bình.",
+    "en": "Replace orange with two one-hour rests. Recalculate the average speed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H40M60 16H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M40 16H60\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 27V33\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3132",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-battery",
+  "title": {
+    "vi": "Vì sao hai mũi tên trên sơ đồ pin ngược chiều nhau?",
+    "en": "Why do the arrows on a battery diagram point opposite ways?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-battery",
+        "tone": "gold",
+        "label": {
+          "vi": "Pin đang cấp điện cho mạch ngoài",
+          "en": "Cell supplies an external circuit"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-current",
+        "tone": "blue",
+        "label": {
+          "vi": "Electron đi từ cực âm tới cực dương",
+          "en": "Electrons travel from negative to positive"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Dòng điện quy ước theo chiều ngược lại",
+          "en": "Conventional current goes the opposite way"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong dây kim loại bên ngoài pin, mũi tên cam biểu diễn chiều chuyển động có hướng của electron từ trái sang phải.",
+        "en": "In the external metal wire the orange arrow shows electron drift from left to right."
+      }
+    ],
+    [
+      {
+        "vi": "Electron mang điện âm. Mũi tên xanh chỉ chiều dòng điện quy ước trên cùng đoạn dây, được vẽ tách ra cho dễ đọc.",
+        "en": "Electrons are negative. Green shows conventional current in the same wire, shifted for clarity."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ mô tả chiều truyền điện tích ngoài pin. Hai mũi tên không phải hai dòng điện độc lập.",
+    "en": "The diagram shows charge flow outside the cell. The arrows are not two independent currents."
+  },
+  "check": {
+    "question": {
+      "vi": "Với dòng không đổi 0,3 A trong 10 giây, độ lớn điện lượng qua tiết diện dây là bao nhiêu?",
+      "en": "At a steady 0.3 A for 10 seconds, what charge magnitude passes a cross section?"
+    },
+    "choices": [
+      {
+        "vi": "3 C",
+        "en": "3 C"
+      },
+      {
+        "vi": "6 C",
+        "en": "6 C"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhân 0,3 với 10 được 3 C. Hai mũi tên mô tả cùng một quá trình nên chỉ tính một lần.",
+      "en": "Multiplying 0.3 by 10 gives 3 C. Both arrows describe one process so count it once."
+    }
+  },
+  "apply": {
+    "vi": "Ghi dấu hai cực lên hình dựa vào chiều trôi của electron.",
+    "en": "Mark the terminal signs from the electron drift direction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 45V12H80V45\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 12H64L58 6M64 12L58 18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 29H35L41 23M35 29L41 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"45\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
