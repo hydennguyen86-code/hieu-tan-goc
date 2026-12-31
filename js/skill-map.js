@@ -1659,6 +1659,8 @@
     S('p8-cp-relay', 'p8-circuit-protection', 'rơ-le và chuông điện: dòng nhỏ điều khiển mạch khác, tìm nguyên nhân sự cố', 'relays and electric bells: a small current controls another circuit, and finding a fault', 'p8cp-c2 p8cp-p4 p8cp-p5 p8cp-p6 p8cp-a2 p8cp-a3'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
     S('p8-ch-force', 'p8-charges', 'hút, đẩy giữa các vật nhiễm điện', 'attraction and repulsion between charged objects', 'p8ch-p2 p8ch-p3 p8ch-p4'),
+    S('p8-mh-why', 'p8-touch-screen', 'vì sao màn hình điện thoại nhận ngón tay trần mà không nhận ngón tay đeo găng len', 'why a phone screen answers a bare finger but not a woollen glove', 'p8mh-c1 p8mh-p1 p8mh-p2 p8mh-p3 p8mh-a1'),
+    S('p8-mh-act', 'p8-touch-screen', 'tính số lần đo của màn hình trong hai giây, đọc bảng bốn đôi găng và chọn đôi hợp túi tiền', 'working out how many spots a screen checks in two seconds, reading a table of four gloves and choosing one', 'p8mh-c2 p8mh-p4 p8mh-p5 p8mh-p6 p8mh-a2 p8mh-a3'),
     S('p8-su-why', 'p8-static-uses', 'vật nhiễm điện hút và giữ được hạt nhỏ như thế nào', 'how charged objects attract and hold tiny particles', 'p8su-c1 p8su-p1 p8su-p2 p8su-p3 p8su-a1'),
     S('p8-su-act', 'p8-static-uses', 'chọn chỗ dùng tĩnh điện và chỗ phải tránh tĩnh điện', 'choosing where static helps and where it must be avoided', 'p8su-c2 p8su-p4 p8su-p5 p8su-p6 p8su-a2 p8su-a3'),
     S('p8-cd-material', 'p8-conductors', 'vật dẫn điện, vật cách điện và dòng hạt mang điện trong dây', 'conductors, insulators and the flow of charged particles in a wire', 'p8cd-c1 p8cd-p1 p8cd-p2 p8cd-p3 p8cd-a1'),
