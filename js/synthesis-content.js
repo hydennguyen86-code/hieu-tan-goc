@@ -85888,5 +85888,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 43H90\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 15H30M10 43H50\" fill=\"none\" stroke=\"#475569\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 5V54\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3421",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-pain",
+  "title": {
+    "vi": "Giảm ba điểm có nghĩa là đau bằng một nửa?",
+    "en": "Does a three-point drop mean half the pain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-pain",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm giác đau",
+          "en": "Pain perception"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Xử lí tín hiệu",
+          "en": "Signal processing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Thang thứ bậc",
+          "en": "Ordered scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Não xử lí nhiều tín hiệu để tạo cảm giác đau. Cảm nhận không phải là phép đo trực tiếp mức tổn thương.",
+        "en": "The brain integrates signals to produce pain perception. Perception does not directly measure tissue damage."
+      }
+    ],
+    [
+      {
+        "vi": "Một nhân vật truyện tranh chọn mức 6 rồi mức 3 trên thang từ 1 tới 7. Đếm chấm xanh để đọc mức đã chọn.",
+        "en": "A comic character chooses level 6 then level 3 on a scale from 1 to 7. Count the teal dots to read each level."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các mức được xếp theo thứ tự. Khoảng cách cảm nhận giữa các mức chưa chắc bằng nhau.",
+    "en": "Levels are ordered. Perceived gaps between levels need not be equal."
+  },
+  "check": {
+    "question": {
+      "vi": "Kết luận nào được hai hàng chấm hỗ trợ?",
+      "en": "Which conclusion do the rows support?"
+    },
+    "choices": [
+      {
+        "vi": "Mức tự đánh giá giảm ba điểm",
+        "en": "The rating fell by three points"
+      },
+      {
+        "vi": "Tổn thương giảm đúng một nửa",
+        "en": "Tissue damage halved"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ta đọc được hai điểm số nhưng không có phép đo tổn thương trong biểu đồ.",
+      "en": "We can read both ratings but the chart contains no measurement of damage."
+    }
+  },
+  "apply": {
+    "vi": "Thay điểm bằng các từ nhẹ, vừa, mạnh. Phép so sánh nào vẫn có ý nghĩa khi bỏ số?",
+    "en": "Replace scores with mild, moderate and strong. What comparison still makes sense without numbers?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"15\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"44\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"44\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"74\" cy=\"44\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"44\" r=\"4\" fill=\"#cbd5e1\"/></svg>"
+  }
+},
+{
+  "id": "s3422",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-fireproof",
+  "title": {
+    "vi": "Hai đường nhiệt độ phía sau tấm vải",
+    "en": "Two temperature curves behind fabric"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-fireproof",
+        "tone": "gold",
+        "label": {
+          "vi": "Vải chậm cháy",
+          "en": "Flame-resistant fabric"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Lớp cản nhiệt",
+          "en": "Thermal barrier"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So mức tăng",
+          "en": "Compare rises"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một số sợi tạo lớp than khi bị nung nóng. Lớp này có thể làm chậm truyền nhiệt vào bên trong.",
+        "en": "Some fibres form char when heated. This layer can slow heat transfer into the material."
+      }
+    ],
+    [
+      {
+        "vi": "Đồ thị giả lập có ba mốc cách đều. Nhiệt độ phía sau mẫu cam là 20, 30, 38 °C. Mẫu xanh có lớp cản là 20, 24, 28 °C.",
+        "en": "Three evenly spaced simulation readings behind the orange sample are 20, 30, 38 °C. The teal sample with a barrier reads 20, 24, 28 °C."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu minh hoạ không xác nhận khả năng bảo hộ. Chỉ đọc hình, không thử với lửa.",
+    "en": "These illustrative values do not certify protection. Read the chart only and do not test with fire."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở mốc cuối, nhiệt độ mẫu xanh thấp hơn bao nhiêu?",
+      "en": "At the final reading how much cooler is the teal sample?"
+    },
+    "choices": [
+      {
+        "vi": "8 °C",
+        "en": "8 °C"
+      },
+      {
+        "vi": "10 °C",
+        "en": "10 °C"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy 38 trừ 28 được 10. Số 8 là mức tăng riêng của mẫu xanh.",
+      "en": "Subtract 28 from 38 to get 10. Eight is the rise of the teal sample alone."
+    }
+  },
+  "apply": {
+    "vi": "Tính chênh lệch ở mốc giữa. Vì sao đường xanh đi lên cho thấy lớp cản không chặn hết nhiệt?",
+    "en": "Find the middle gap. Why does the rising teal line suggest that the barrier does not stop all heat?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L50 26L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L50 38L90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3423",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-chemgarden",
+  "title": {
+    "vi": "Ống khoáng cao lên có phải là cây không?",
+    "en": "Is a growing mineral tube a plant?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-chemgarden",
+        "tone": "gold",
+        "label": {
+          "vi": "Vườn hoá học",
+          "en": "Chemical garden"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-membrane",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước qua màng",
+          "en": "Water through a membrane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ tăng chiều cao",
+          "en": "Height change rate"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong vườn hoá học, màng kết tủa có thể cho nước đi qua. Màng vỡ và kết tủa mới hình thành làm ống dài ra.",
+        "en": "In a chemical garden water can pass through a precipitate membrane. Rupture and new precipitation extend the tube."
+      }
+    ],
+    [
+      {
+        "vi": "Ba khung phim mô phỏng cùng một ống ở phút 0, 2 và 4. Đỉnh cam cao lần lượt 1, 4 và 5 cm.",
+        "en": "Three animation frames show one tube at minutes 0, 2 and 4. The orange tip reaches 1, 4 and 5 cm respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình dạng giống cây chưa chứng minh có tế bào sống. Hãy đọc chiều cao từ đường đáy.",
+    "en": "A plant-like shape does not establish living cells. Read heights from the baseline."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong hai phút đầu, tốc độ tăng chiều cao trung bình là bao nhiêu?",
+      "en": "What is the mean height gain per minute in the first two minutes?"
+    },
+    "choices": [
+      {
+        "vi": "2 cm mỗi phút",
+        "en": "2 cm per minute"
+      },
+      {
+        "vi": "1,5 cm mỗi phút",
+        "en": "1.5 cm per minute"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ống đã cao 1 cm lúc đầu. Chiều cao tăng 3 cm trong 2 phút.",
+      "en": "The tube starts at 1 cm. Its height increases by 3 cm in 2 minutes."
+    }
+  },
+  "apply": {
+    "vi": "Tính tốc độ ở hai phút cuối. So với đoạn đầu rồi giải thích vì sao chỉ nhìn chiều cao cuối dễ nhầm.",
+    "en": "Find the rate over the final two minutes. Compare with the first interval and explain why final height alone can mislead."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 50v-8h10v8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/><path d=\"M45 50v-32h10v32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"18\" r=\"3\" fill=\"#c2410c\"/><path d=\"M75 50v-40h10v40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
