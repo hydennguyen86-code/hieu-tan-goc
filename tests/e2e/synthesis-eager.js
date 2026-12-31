@@ -11,7 +11,7 @@ const maps = source.KL.synthesisContent;
 assert.ok(maps.length >= 968, 'published catalog must not shrink silently');
 
 (async () => {
-  const { browser, page, errors } = await L.open({ viewport: 'phone' });
+  let { browser, page, errors } = await L.open({ viewport: 'phone' });
   try {
     page.setDefaultTimeout(10000);
 
@@ -68,9 +68,17 @@ assert.ok(maps.length >= 968, 'published catalog must not shrink silently');
     assert.equal(eagerRes.finalErrors, 0, 'zero load-error cards in ?load=eager');
     assert.equal(eagerRes.contentLen, eagerRes.uniqueIds, 'no duplicate entries in KL.synthesisContent');
 
-    // 3. Eager mode via localStorage kl-load='eager' (without URL param) + reload
-    await page.evaluate(() => { KL.store.setActive('p7'); localStorage.setItem('kl-load', 'eager'); });
-    await page.goto('file://' + L.ROOT + '/index.html#/map/cross/7/s73');
+    assert.deepEqual(errors, []);
+
+    // 3. Eager mode via localStorage kl-load='eager' (without URL param) + reload.
+    // Fresh browser: part 2 draws every diagram on one page, which slows the next page load in that tab
+    // (measured 2026-12-31: 4-6 s in the same tab, about 2 s in a new one). Normal use never draws them all.
+    await browser.close();
+    ({ browser, page, errors } = await L.open({ viewport: 'phone' }));
+    page.setDefaultTimeout(10000);
+    await L.pickProfile(page, 'p7');
+    await page.evaluate(() => { localStorage.setItem('kl-load', 'eager'); location.hash = '#/map/cross/7/s73'; });
+    await page.reload();
     await page.waitForSelector('html[data-ready="1"]');
     await page.waitForSelector('[data-summary-map="s73"]');
     const lsEager = await page.evaluate(() => ({
