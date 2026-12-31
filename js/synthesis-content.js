@@ -77176,5 +77176,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 13H39M6 30H39M6 47H39M58 13H94M58 30H94M58 47H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 13V30M87 13V30M75 30V47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3322",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-catfall",
+  "title": {
+    "vi": "Hai phần quay ngược chiều có cần nhanh bằng nhau?",
+    "en": "Must opposite spins have equal speeds?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-catfall",
+        "tone": "gold",
+        "label": {
+          "vi": "Mèo thay đổi tư thế",
+          "en": "A cat changes posture"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "So hai tích có dấu",
+          "en": "Compare signed products"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Bù tốc độ bằng mômen quán tính",
+          "en": "Balance speed with rotational inertia"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình hai phần quay quanh cùng trục, phần co gọn có mômen quán tính 1 đơn vị và phần duỗi có 2. Hai mũi tên biểu diễn vận tốc góc +4 và −2.",
+        "en": "In a two-part model about one axis the tucked part has inertia 1 and the extended part 2. Arrows show angular velocities +4 and −2 in model units."
+      }
+    ],
+    [
+      {
+        "vi": "Mômen động lượng mỗi phần bằng mômen quán tính nhân vận tốc góc. Hai tích là +4 và −4 nên tổng bằng 0.",
+        "en": "Each angular momentum equals inertia times angular velocity. The products are +4 and −4, summing to zero."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ minh họa một thời điểm. Động tác xoay thật của mèo diễn ra trong không gian ba chiều.",
+    "en": "This illustrates one instant. A real cat turns in three dimensions."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu phần co gọn quay ở +6 và hai mômen quán tính giữ nguyên, phần kia cần quay ở mức nào để tổng vẫn bằng 0?",
+      "en": "With the tucked part at +6 and unchanged inertias, what opposite rate keeps the total zero?"
+    },
+    "choices": [
+      {
+        "vi": "−6",
+        "en": "−6"
+      },
+      {
+        "vi": "−3",
+        "en": "−3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "1 × 6 + 2 × (−3) = 0. Phần có mômen quán tính gấp đôi chỉ cần tốc độ góc bằng nửa.",
+      "en": "1 × 6 + 2 × (−3) = 0. Double the inertia requires half the angular speed."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai mũi tên khi hai phần có mômen quán tính bằng nhau và tổng mômen động lượng vẫn bằng 0.",
+    "en": "Redraw the arrows for equal inertias and zero total angular momentum."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V55\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 17H90L84 12M90 17L84 22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 43H30L36 38M30 43L36 48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3323",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-synapse",
+  "title": {
+    "vi": "Thêm một trạm chuyển tin mất bao lâu?",
+    "en": "How much delay does another relay add?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-synapse",
+        "tone": "gold",
+        "label": {
+          "vi": "Qua khe synapse hóa học",
+          "en": "Crossing a chemical synapse"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng thời gian trên các đoạn dẫn",
+          "en": "Add conduction times"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "green",
+        "label": {
+          "vi": "Mô hình thời gian theo số trạm",
+          "en": "Model delay by relay count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba chấm cam trên đường truyền tượng trưng cho ba synapse hóa học. Mỗi lần chuyển tiếp cần thời gian để chất truyền tin tác động lên tế bào sau.",
+        "en": "Three orange dots mark chemical synapses. Each transfer takes time for a messenger to act on the next cell."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh dưới dành 9 mili giây đầu cho tổng thời gian dẫn truyền trên các sợi, sau đó cộng 4 mili giây mỗi trạm. Với n trạm, thời gian là 9 + 4n mili giây.",
+        "en": "The lower bar starts with 9 milliseconds of total fibre conduction then adds 4 milliseconds per relay. For n relays the time is 9 + 4n milliseconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ trễ bằng nhau và tổng thời gian trên sợi cố định là giả định của mô hình.",
+    "en": "Equal relay delays and fixed total fibre time are modelling assumptions."
+  },
+  "check": {
+    "question": {
+      "vi": "Hình ba trạm cho tổng thời gian nào?",
+      "en": "What is the total time for the three relays shown including conduction?"
+    },
+    "choices": [
+      {
+        "vi": "21 mili giây",
+        "en": "21 milliseconds"
+      },
+      {
+        "vi": "12 mili giây",
+        "en": "12 milliseconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba trạm thêm 12 mili giây vào 9 mili giây có sẵn.",
+      "en": "Three relays add 12 milliseconds to the initial nine."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng thời gian với 1, 2, 3 và 4 trạm. Xác định phần không đổi khi thêm trạm.",
+    "en": "Tabulate times for one through four relays. Identify the part unchanged by adding relays."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 18H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"18\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"18\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"18\" r=\"5\" fill=\"#c2410c\"/><path d=\"M8 43H44M44 43H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 36V50M60 36V50M76 36V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3324",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-kevlar",
+  "title": {
+    "vi": "Chọn sợi theo lực kéo hay theo khối lượng?",
+    "en": "Choose fibres by load or by mass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-kevlar",
+        "tone": "gold",
+        "label": {
+          "vi": "Các mạch polymer định hướng",
+          "en": "Aligned polymer chains"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "So tải đo được",
+          "en": "Compare measured loads"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tính lực trên mỗi gam",
+          "en": "Find load per gram"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mạch thẳng hàng và liên kết giữa các mạch giúp sợi Kevlar chịu kéo tốt. Mô hình so hai bó sợi cùng chiều dài.",
+        "en": "Aligned chains and bonds between chains help Kevlar resist tension. Compare two model bundles of equal length."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh xanh biểu diễn khối lượng, cam biểu diễn lực đứt theo thang riêng. Bó A ở trên nặng 4 g chịu 60 N, bó B dưới nặng 8 g chịu 80 N.",
+        "en": "Teal shows mass and orange shows breaking force on separate scales. Bundle A above weighs 4 g and breaks at 60 N. B below weighs 8 g and breaks at 80 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dữ liệu giả định chỉ so hai mẫu, không phải thông số sử dụng của vật liệu thật.",
+    "en": "These illustrative results compare two specimens only and are not material ratings."
+  },
+  "check": {
+    "question": {
+      "vi": "Bó nào có lực đứt trên mỗi gam lớn hơn?",
+      "en": "Which bundle has a larger breaking force per gram?"
+    },
+    "choices": [
+      {
+        "vi": "Bó A",
+        "en": "Bundle A"
+      },
+      {
+        "vi": "Bó B",
+        "en": "Bundle B"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "A đạt 15 N mỗi gam, B đạt 10 N mỗi gam dù lực đứt của cả bó B lớn hơn.",
+      "en": "A gives 15 N per gram and B gives 10 despite the higher total breaking force of B."
+    }
+  },
+  "apply": {
+    "vi": "Một bó C cùng chiều dài nặng 6 g. Cần lực đứt bao nhiêu để có cùng tỉ số với A?",
+    "en": "A third bundle of equal length weighs 6 g. What breaking force matches the ratio for A?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H50M10 36H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 18H70M10 46H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
