@@ -1776,6 +1776,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-tx-why', 'c8-green-garlic', 'vì sao tép tỏi trắng ngâm trong giấm trong suốt lại tự hoá xanh', 'how white garlic turns green in clear vinegar without any dye', 'c8tx-c1 c8tx-p1 c8tx-p2 c8tx-p3 c8tx-a1'),
+    S('c8-tx-act', 'c8-green-garlic', 'tính lượng giấm đậm cần pha loãng, đọc bảng bốn hũ tỏi và chọn hũ dễ xanh nhất', 'working out how to dilute strong vinegar, reading a table of four jars and choosing one', 'c8tx-c2 c8tx-p4 c8tx-p5 c8tx-p6 c8tx-a2 c8tx-a3'),
     S('c8-nl-why', 'c8-can-recycle', 'vì sao nấu lon nhôm cũ tốn ít năng lượng hơn nhiều so với làm nhôm từ quặng', 'why melting old cans takes far less energy than making aluminum from ore', 'c8nl-c1 c8nl-p1 c8nl-p2 c8nl-p3 c8nl-a1'),
     S('c8-nl-act', 'c8-can-recycle', 'tính khối lượng aluminium oxide sinh ra khi một phần nhôm bị cháy hao, đọc bảng bốn mẻ lon và chọn mẻ hợp', 'working out how much oxide forms when some aluminum burns off, reading a table of four batches and choosing one', 'c8nl-c2 c8nl-p4 c8nl-p5 c8nl-p6 c8nl-a2 c8nl-a3'),
     S('c8-bg-why', 'c8-biogas', 'vì sao chất thải chuồng heo ủ trong hầm kín lại sinh ra khí cháy được', 'why pig waste in a sealed tank gives gas that burns', 'c8bg-c1 c8bg-p1 c8bg-p2 c8bg-p3 c8bg-a1'),
