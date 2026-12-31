@@ -69520,5 +69520,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H50M10 36H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H34M10 47H46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3235",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-gyro",
+  "title": {
+    "vi": "Trục quay một vòng thì bánh xe quay mấy vòng?",
+    "en": "How many spins fit into one axis sweep?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-gyro",
+        "tone": "gold",
+        "label": {
+          "vi": "Bánh quay quanh trục",
+          "en": "Wheel spin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Trục quét vòng khi tiến động",
+          "en": "Axis sweep during precession"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm khoảng giữa hai dấu",
+          "en": "Count intervals between marks"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Video quay chậm cho thấy bánh tự quay trong khi chính trục bánh cũng đổi hướng. Hai hàng chấm dùng chung trục thời gian.",
+        "en": "Slow motion shows a spinning wheel whose axis also changes direction. Both rows share one timeline."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi chấm xanh đánh dấu một lần vạch trên bánh trở về cùng vị trí so với giá. Hai chấm cam cách nhau đúng một vòng tiến động dài 6 giây.",
+        "en": "Teal marks each return of a wheel stripe relative to its support. The orange pair spans one six-second precession cycle."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tính cả mốc đầu nên 13 dấu xanh chỉ tạo 12 khoảng.",
+    "en": "Including the starting mark gives 13 teal dots but only 12 intervals."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong đoạn này bánh tự quay trung bình bao nhiêu vòng mỗi giây?",
+      "en": "What is the mean spin rate in this clip?"
+    },
+    "choices": [
+      {
+        "vi": "2 vòng mỗi giây",
+        "en": "2 turns per second"
+      },
+      {
+        "vi": "12 vòng mỗi giây",
+        "en": "12 turns per second"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bánh quay 12 vòng trong 6 giây, tức mỗi giây hai vòng.",
+      "en": "Twelve turns in six seconds gives two per second."
+    }
+  },
+  "apply": {
+    "vi": "Nếu vòng tiến động tiếp theo dài 8 giây và tốc độ tự quay giữ nguyên, cần vẽ bao nhiêu chấm xanh kể cả hai đầu?",
+    "en": "If the next sweep takes eight seconds at the same spin rate, how many teal dots include both endpoints?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"29\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"92\" cy=\"15\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"8\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"92\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3236",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-dognose",
+  "title": {
+    "vi": "Hai mùi cùng bật ba nhóm thụ thể có giống nhau?",
+    "en": "Are two scents alike if each activates three receptor groups?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-dognose",
+        "tone": "gold",
+        "label": {
+          "vi": "Mũi nhận tín hiệu theo tổ hợp",
+          "en": "The nose senses combinations"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Tìm phần giao của hai tập",
+          "en": "Find the intersection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So từng cột thay vì chỉ đếm",
+          "en": "Compare columns rather than totals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi nhận mùi, năm cột từ trái sang phải là năm nhóm thụ thể. Xanh là có tín hiệu vượt ngưỡng, xám là dưới ngưỡng.",
+        "en": "In a scent game five columns represent receptor groups from left to right. Teal means above threshold and grey below."
+      }
+    ],
+    [
+      {
+        "vi": "Mùi trên bật nhóm 1, 2, 4. Mùi dưới bật nhóm 2, 3, 4. Cùng số nhóm nhưng khác vị trí.",
+        "en": "The upper scent activates groups 1, 2, 4. The lower activates 2, 3, 4. Counts match but positions differ."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình chỉ ghi bật hoặc tắt. Tín hiệu thật còn thay đổi về cường độ.",
+    "en": "This model records on or off. Real signals vary in strength too."
+  },
+  "check": {
+    "question": {
+      "vi": "Những nhóm nào cùng bật ở cả hai hàng?",
+      "en": "Which groups are active in both rows?"
+    },
+    "choices": [
+      {
+        "vi": "1 và 3",
+        "en": "1 and 3"
+      },
+      {
+        "vi": "2 và 4",
+        "en": "2 and 4"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cột 2 và 4 có hai chấm xanh. Cột 1 và 3 giúp phân biệt hai mùi.",
+      "en": "Columns 2 and 4 each contain two teal dots. Columns 1 and 3 distinguish the scents."
+    }
+  },
+  "apply": {
+    "vi": "Thiết kế mùi thứ ba bật đúng ba nhóm và chỉ có một nhóm chung với hàng trên.",
+    "en": "Design a third scent activating three groups with exactly one shared with the upper row."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"14\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"14\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"14\" r=\"6\" fill=\"#cbd5e1\"/><circle cx=\"68\" cy=\"14\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"14\" r=\"6\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"44\" r=\"6\" fill=\"#cbd5e1\"/><circle cx=\"32\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"44\" r=\"6\" fill=\"#cbd5e1\"/></svg>"
+  }
+},
+{
+  "id": "s3237",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-imaging",
+  "title": {
+    "vi": "Hai tiếng vang cách nhau bao nhiêu milimét trong khối gel?",
+    "en": "How far apart are two reflectors in a gel block?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-imaging",
+        "tone": "gold",
+        "label": {
+          "vi": "Đầu dò phát một xung",
+          "en": "One pulse from a probe"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai mặt phản xạ tạo hai tiếng vang",
+          "en": "Two surfaces return echoes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi chênh lệch thời gian thành khoảng cách",
+          "en": "Convert a time difference into distance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong khối gel đồng nhất, hai mặt vuông góc với chùm siêu âm trả tín hiệu về cùng đầu dò. Trục ngang là thời gian sau khi phát.",
+        "en": "In uniform gel two surfaces perpendicular to the ultrasound beam reflect to one probe. The horizontal axis measures time after emission."
+      }
+    ],
+    [
+      {
+        "vi": "Hai đỉnh ở 20 và 60 micro giây. Giả sử âm đi 1,5 mm mỗi micro giây. Đỉnh muộn hơn ứng với mặt sâu hơn.",
+        "en": "Peaks occur at 20 and 60 microseconds. Assume sound travels 1.5 mm per microsecond. The later peak corresponds to the deeper surface."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi thời gian đo gồm cả lượt đi và lượt về. Chiều cao đỉnh không biểu diễn độ sâu.",
+    "en": "Each time includes both legs. Peak height does not represent depth."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai mặt phản xạ cách nhau bao xa?",
+      "en": "How far apart are the surfaces?"
+    },
+    "choices": [
+      {
+        "vi": "60 mm",
+        "en": "60 mm"
+      },
+      {
+        "vi": "30 mm",
+        "en": "30 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thêm 40 micro giây tương ứng 60 mm cả đi và về nên hai mặt cách nhau 30 mm.",
+      "en": "The extra 40 microseconds means 60 mm of round trip, or 30 mm between surfaces."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một đỉnh cho mặt phản xạ nằm chính giữa hai mặt. Ghi thời gian và độ sâu.",
+    "en": "Add a peak for a reflector halfway between the surfaces. Label its time and depth."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H94M10 48V9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48H25L30 15L35 48H65L70 15L75 48H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
