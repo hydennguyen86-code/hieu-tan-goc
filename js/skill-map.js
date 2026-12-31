@@ -1465,6 +1465,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-vr-why', 'p8-tube-bubbles', 'vì sao dìm ruột xe xuống nước thì thấy ngay chỗ thủng', 'why bubbles in a basin point to the hole in an inner tube', 'p8vr-c1 p8vr-p1 p8vr-p2 p8vr-p3 p8vr-a1'),
+    S('p8-vr-act', 'p8-tube-bubbles', 'tính lực khí đẩy lên miếng vá, đọc bảng bốn loại ruột xe và chọn loại hợp', 'working out the push of air on a patch, reading a table of four tubes and choosing one', 'p8vr-c2 p8vr-p4 p8vr-p5 p8vr-p6 p8vr-a2 p8vr-a3'),
     S('p8-am-why', 'p8-mud-piles', 'vì sao nhà xây trên nền bùn phải đóng cả trăm cây cừ nhỏ xíu', 'why a bed of small wooden piles keeps a house from sinking into soft mud', 'p8am-c1 p8am-p1 p8am-p2 p8am-p3 p8am-a1'),
     S('p8-am-act', 'p8-mud-piles', 'tính số cây cừ cho một căn nhà, đọc bảng bốn cách làm nền và chọn cách hợp', 'working out how many piles a house needs, reading a table of four plans and choosing one', 'p8am-c2 p8am-p4 p8am-p5 p8am-p6 p8am-a2 p8am-a3'),
     S('p8-hb-why', 'p8-vacuum-cleaner', 'vì sao cái quạt nằm tận phía sau máy mà bụi ở đầu ống lại chạy vào', 'what really pushes dust into a vacuum cleaner, and why it weakens when the filter clogs', 'p8hb-c1 p8hb-p1 p8hb-p2 p8hb-p3 p8hb-a1'),
