@@ -76648,5 +76648,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 40H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 40l3 -18l3 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 40l3 -28l3 28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 40l3 -13l3 13\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 40l3 -22l3 22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M63 40l3 -30l3 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 40l3 -16l3 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 7V52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3316",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-woodpecker",
+  "title": {
+    "vi": "Đọc phim quay chậm một cú gõ",
+    "en": "Reading a slow-motion peck"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-woodpecker",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỏ tiến về thân cây",
+          "en": "Beak approaches the trunk"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo quãng đường từng khung",
+          "en": "Measure frame-to-frame travel"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So tốc độ trung bình",
+          "en": "Compare average speeds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chấm là cùng một dấu trên mỏ trong năm khung hình liên tiếp cách nhau 1 mili giây. Vạch đứng là thân cây.",
+        "en": "Each dot marks the same beak point in five consecutive frames one millisecond apart. The vertical line marks the trunk."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, bốn khoảng cách lần lượt là 6, 4, 2 và 1 mm. Khoảng thời gian bằng nhau nên khoảng cách ngắn hơn cho biết tốc độ trung bình nhỏ hơn.",
+        "en": "The four model gaps are 6, 4, 2 and 1 mm. With equal times shorter gaps indicate lower average speed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các chấm mô phỏng chuyển động chậm dần. Chỉ từ đó chưa suy ra lực tác dụng lên não.",
+    "en": "The dots model slowing motion. They alone cannot determine forces on the brain."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ khung đầu tới khung cuối, dấu trên mỏ đi được bao xa?",
+      "en": "How far does the mark travel from the first frame to the last?"
+    },
+    "choices": [
+      {
+        "vi": "12 mm",
+        "en": "12 mm"
+      },
+      {
+        "vi": "13 mm",
+        "en": "13 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cộng bốn khoảng 6 + 4 + 2 + 1 = 13 mm.",
+      "en": "Add four gaps to get 6 + 4 + 2 + 1 = 13 mm."
+    }
+  },
+  "apply": {
+    "vi": "Tính tốc độ trung bình trên cả bốn khoảng bằng milimét mỗi mili giây rồi đổi sang mét mỗi giây.",
+    "en": "Find the mean speed in millimetres per millisecond and convert to metres per second."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 45H92M86 6V45\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"26\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"26\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"26\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"26\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"79\" cy=\"26\" r=\"2\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3317",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-yawn",
+  "title": {
+    "vi": "Xem người khác ngáp có khiến ai cũng ngáp theo?",
+    "en": "Does watching a yawn make everyone yawn?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-yawn",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản ứng ngáp theo",
+          "en": "Contagious yawning"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "So với video đối chứng",
+          "en": "Compare a control video"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm người thay vì số lần",
+          "en": "Count people rather than yawns"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai nhóm giả định xem video dài như nhau. Nhóm trên xem người ngáp, nhóm dưới xem người mở miệng nói. Mỗi chấm là một người.",
+        "en": "Two fictional groups watch equal-length clips. The upper group sees yawning and the lower sees talking. Each dot is one viewer."
+      }
+    ],
+    [
+      {
+        "vi": "Xanh nghĩa là ngáp ít nhất một lần. Có 6 người ở nhóm trên và 3 ở nhóm dưới trong mỗi nhóm 10 người.",
+        "en": "Teal means at least one yawn. Six viewers in the upper group and three in the lower yawned out of ten each."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chưa biết mức buồn ngủ ban đầu của hai nhóm. Kết quả nhỏ này không xác định được mục đích sinh học của ngáp.",
+    "en": "Initial sleepiness is unknown. This small comparison cannot establish the biological purpose of yawning."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu một người đã ngáp ở hàng trên ngáp thêm hai lần, tỉ lệ người ngáp là bao nhiêu?",
+      "en": "If someone who already yawned in the upper group yawns twice more, what share yawned?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "80%",
+        "en": "80%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Vẫn có sáu người khác nhau ngáp trong mười người.",
+      "en": "Six distinct viewers out of ten still meet the criterion."
+    }
+  },
+  "apply": {
+    "vi": "Đề xuất hai cột riêng để ghi số người ngáp và tổng số lần ngáp. Vì sao cần phân biệt?",
+    "en": "Propose separate columns for viewers who yawn and total yawns. Why distinguish them?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"16\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"16\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"16\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"16\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"16\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"16\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"16\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"78\" cy=\"16\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"16\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"44\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"46\" cy=\"44\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"54\" cy=\"44\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"44\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"44\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"78\" cy=\"44\" r=\"3.4\" fill=\"#cbd5e1\"/><circle cx=\"86\" cy=\"44\" r=\"3.4\" fill=\"#cbd5e1\"/></svg>"
+  }
+},
+{
+  "id": "s3318",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-tofu",
+  "title": {
+    "vi": "Ép đậu hũ có làm tăng lượng chất khô?",
+    "en": "Does pressing tofu increase its dry mass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-tofu",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạng protein giữ nước",
+          "en": "A protein network traps water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-biomolecules",
+        "tone": "blue",
+        "label": {
+          "vi": "Tách nước khỏi chất khô",
+          "en": "Separate water and solids"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So tỉ lệ trước và sau ép",
+          "en": "Compare fractions before and after pressing"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi protein đậu nành tạo mạng, nước nằm trong các khoảng trống. Mô hình giả sử chỉ nước thoát ra khi ép.",
+        "en": "Water occupies gaps in a soy protein network. The model assumes only water leaves during pressing."
+      }
+    ],
+    [
+      {
+        "vi": "Trước ép có 200 g đậu gồm 30 g chất khô màu cam và 170 g nước màu xanh. Sau ép còn 150 g đậu với 30 g chất khô.",
+        "en": "Before pressing, 200 g contains 30 g of orange solids and 170 g of teal water. Afterwards 150 g remains with 30 g of solids."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chất khô còn gồm những thành phần khác ngoài protein.",
+    "en": "Dry matter includes components besides protein."
+  },
+  "check": {
+    "question": {
+      "vi": "Chất khô chiếm bao nhiêu phần trăm sau ép?",
+      "en": "What percentage is dry matter after pressing?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "15%",
+        "en": "15%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "30 trên 150 bằng 20%. Khối lượng chất khô giữ nguyên dù tỉ lệ tăng.",
+      "en": "Thirty out of 150 is 20%. Dry mass stays fixed while its fraction rises."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ép tiếp để chất khô chiếm 25%, tính khối lượng đậu cuối và lượng nước phải tách thêm.",
+    "en": "For a final dry fraction of 25%, find the final mass and the extra water removed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 37H70V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H22V23H10ZM10 37H22V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
