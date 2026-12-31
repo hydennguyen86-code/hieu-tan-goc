@@ -1500,6 +1500,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-bs-why', 'b8-pigeon-milk', 'vì sao bồ câu cha mẹ chỉ ăn hạt mà vẫn có thức ăn mềm, giàu đạm cho con mới nở', 'how pigeon parents make their own baby food in the crop', 'b8bs-c1 b8bs-p1 b8bs-p2 b8bs-p3 b8bs-a1'),
+    S('b8-bs-act', 'b8-pigeon-milk', 'tính chim non lớn bao nhiêu phần trăm mỗi ngày, đọc bảng bốn chỗ làm tổ và chọn chỗ hợp', 'working out a chick growth rate, reading a table of four nesting spots and choosing one', 'b8bs-c2 b8bs-p4 b8bs-p5 b8bs-p6 b8bs-a2 b8bs-a3'),
     S('b8-kb-why', 'b8-antlion', 'vì sao một ấu trùng bé xíu nằm yên dưới đáy hố cát mà vẫn bắt được kiến', 'how a tiny larva turns dry sand into a trap that ants cannot climb out of', 'b8kb-c1 b8kb-p1 b8kb-p2 b8kb-p3 b8kb-a1'),
     S('b8-kb-act', 'b8-antlion', 'so tỉ lệ bắt mồi của hai loại cát bằng phần trăm, đọc bảng bốn chỗ đất và đoán chỗ nào có hố', 'comparing two capture rates in percent, reading a table of four spots and choosing one', 'b8kb-c2 b8kb-p4 b8kb-p5 b8kb-p6 b8kb-a2 b8kb-a3'),
     S('b8-kl-why', 'b8-fire-ant-raft', 'vì sao một con kiến lửa rớt xuống nước thì chật vật mà cả đàn móc nhau lại nổi được nhiều ngày', 'how a colony of fire ants floats through a flood when one ant alone struggles', 'b8kl-c1 b8kl-p1 b8kl-p2 b8kl-p3 b8kl-a1'),
