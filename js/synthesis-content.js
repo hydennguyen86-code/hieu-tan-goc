@@ -57112,5 +57112,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M26 6H74V54H26ZM50 6V54M26 30H74\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"18\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"42\" r=\"7\" fill=\"#4338ca\"/></svg>"
   }
+},
+{
+  "id": "s3094",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-waterwheel",
+  "title": {
+    "vi": "Cọn nước nâng cao gấp đôi thì được bao nhiêu nước?",
+    "en": "How much water can a wheel lift twice as high?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-waterwheel",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi lượt có 80 J công có ích",
+          "en": "Each turn supplies 80 J of useful work"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Nâng lên 2 m hoặc 4 m",
+          "en": "Lift by 2 m or 4 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Mỗi chấm tượng trưng 1 kg nước",
+          "en": "Each dot stands for 1 kg of water"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dùng g xấp xỉ 10 m mỗi giây bình phương. Nâng 1 kg lên 2 m cần 20 J, lên 4 m cần 40 J.",
+        "en": "Use gravity of about 10 metres per second squared. Lifting 1 kg by 2 m takes 20 J and by 4 m takes 40 J."
+      }
+    ],
+    [
+      {
+        "vi": "Ở mức thấp, 80 J nâng được 4 kg. Ở mức cao chỉ nâng được 2 kg.",
+        "en": "At the lower height 80 J lifts 4 kg. At the higher one it lifts only 2 kg."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử công có ích mỗi lượt không đổi. Chiều cao đo từ mặt nước tới máng.",
+    "en": "Assume constant useful work per turn. Height runs from the water surface to the trough."
+  },
+  "check": {
+    "question": {
+      "vi": "Nâng lên 4 m trong ba lượt như nhau thì được bao nhiêu nước?",
+      "en": "How much water reaches 4 m in three identical turns?"
+    },
+    "choices": [
+      {
+        "vi": "12 kg",
+        "en": "12 kg"
+      },
+      {
+        "vi": "6 kg",
+        "en": "6 kg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi lượt nâng 2 kg nên ba lượt nâng 6 kg.",
+      "en": "Each turn lifts 2 kg, giving 6 kg in three turns."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm máng cao 1 m và số chấm tương ứng với một lượt.",
+    "en": "Draw a trough at 1 m and the dots for one turn."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 51H94M28 51V31H9M72 51V11H91\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"13\" cy=\"26\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"26\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"13\" cy=\"18\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"18\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"6\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"6\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3095",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-breaker",
+  "title": {
+    "vi": "Dòng điện tăng gấp đôi, dây tỏa nhiệt gấp mấy lần?",
+    "en": "If current doubles, how much faster does a wire release heat?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-breaker",
+        "tone": "gold",
+        "label": {
+          "vi": "Đoạn dây mô phỏng có điện trở 5 Ω",
+          "en": "Simulated wire has resistance 5 Ω"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-resistance",
+        "tone": "blue",
+        "label": {
+          "vi": "Dòng thử lần lượt 2, 3 và 4 A",
+          "en": "Model currents of 2, 3 and 4 A"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Công suất nhiệt bằng I²R",
+          "en": "Heating power equals I²R"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Giữ điện trở cố định. Ba thanh từ trên xuống biểu diễn 20 W, 45 W và 80 W.",
+        "en": "Keep resistance fixed. The bars show 20 W, 45 W and 80 W from top to bottom."
+      }
+    ],
+    [
+      {
+        "vi": "Tăng dòng từ 2 lên 4 A làm bình phương cường độ tăng bốn lần. Trong cùng thời gian, nhiệt lượng cũng tăng bốn lần.",
+        "en": "Raising current from 2 to 4 A quadruples its square. Over equal times the heat released also quadruples."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ mô tả nhiệt sinh ra trong dây. Không thể suy ra thời điểm aptomat ngắt từ ba thanh này.",
+    "en": "The bars model wire heating alone. They cannot predict when a circuit breaker will trip."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở 3 A trong 2 giây, đoạn dây mô phỏng tỏa bao nhiêu nhiệt?",
+      "en": "At 3 A for 2 seconds, how much heat does the simulated wire release?"
+    },
+    "choices": [
+      {
+        "vi": "90 J",
+        "en": "90 J"
+      },
+      {
+        "vi": "45 J",
+        "en": "45 J"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Công suất 45 W nghĩa là mỗi giây tỏa 45 J. Hai giây cho 90 J.",
+      "en": "A power of 45 W means 45 J each second. Two seconds give 90 J."
+    }
+  },
+  "apply": {
+    "vi": "Tính trên giấy xem thanh ứng với 1 A dài bằng phần nào thanh 2 A.",
+    "en": "Calculate the length of a 1 A bar relative to the 2 A bar."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H30M10 30H55M10 47H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s3096",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-polymer",
+  "title": {
+    "vi": "Cùng số mắt xích, vì sao có mẫu tạo thành mạng?",
+    "en": "How can equal numbers of units form different networks?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi mẫu có mười chấm",
+          "en": "Ten dots per sample"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Mẫu trên gồm hai mạch riêng",
+          "en": "Two separate chains above"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Mẫu dưới có hai cầu nối ngang",
+          "en": "Two cross-links below"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chấm tượng trưng một mắt xích trong mô hình. Mỗi hàng năm chấm có bốn đoạn nối dọc mạch.",
+        "en": "Each dot represents a repeat unit in the model. Each five-dot row has four links along the chain."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hàng trên có tám đoạn nối. Hai hàng dưới có thêm hai cầu nên có mười đoạn và tạo một mạng liên thông.",
+        "en": "The upper rows have eight links. Two extra bridges give the lower rows ten links and one connected network."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình chỉ xét cách nối giữa các mắt xích, không đếm mọi liên kết hóa học trong phân tử.",
+    "en": "The model only tracks links between units, not every chemical bond within a molecule."
+  },
+  "check": {
+    "question": {
+      "vi": "Xóa một trong hai cầu của mẫu dưới. Từ chấm đầu có còn đi theo nét tới cả chín chấm khác không?",
+      "en": "Remove one lower bridge. Can a path from the first dot still reach all nine others?"
+    },
+    "choices": [
+      {
+        "vi": "Có, còn một cầu",
+        "en": "Yes, one bridge remains"
+      },
+      {
+        "vi": "Không, phải còn cả hai",
+        "en": "No, both are needed"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi hàng vẫn liền mạch. Chỉ cần một cầu để đi từ hàng này sang hàng kia.",
+      "en": "Each row stays connected. One bridge suffices to reach the other row."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ba hàng rời rồi tìm số cầu ít nhất để nối cả ba.",
+    "en": "Draw three separate rows and find the fewest bridges needed to connect all three."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90M10 21H90M10 37H90M10 49H90M30 37V49M70 37V49\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"9\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"49\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
