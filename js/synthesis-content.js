@@ -67408,5 +67408,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 49V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 49V34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 49V24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 49V19\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 49V14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M83 49V9\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3211",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-glow",
+  "title": {
+    "vi": "Que sáng yếu hơn có thể phát cùng lượng năng lượng không?",
+    "en": "Can a dimmer stick emit the same light energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-glow",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản ứng cung cấp năng lượng",
+          "en": "A reaction supplies energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Công suất phát sáng trung bình",
+          "en": "Mean radiant power"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích biểu diễn năng lượng",
+          "en": "Area represents energy"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phân tử nhận năng lượng từ phản ứng rồi phát ánh sáng. Hai que mô phỏng phát cùng màu nhưng có công suất trung bình khác nhau.",
+        "en": "Molecules receive energy from a reaction and emit light. Two model sticks emit the same colour at different average powers."
+      }
+    ],
+    [
+      {
+        "vi": "Chiều rộng biểu diễn thời gian, chiều cao là công suất trung bình. Que trái phát 4 mW trong 20 phút, que phải phát 2 mW trong 40 phút.",
+        "en": "Width is duration and height is average power. The left stick emits 4 mW for 20 minutes and the right 2 mW for 40 minutes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hình chữ nhật dùng cùng thang đo. Công suất thực có thể thay đổi khi phản ứng diễn ra.",
+    "en": "Both rectangles use the same scales. Actual power may vary as the reaction proceeds."
+  },
+  "check": {
+    "question": {
+      "vi": "Que nào phát tổng năng lượng ánh sáng lớn hơn?",
+      "en": "Which emits more light energy in total?"
+    },
+    "choices": [
+      {
+        "vi": "Hai que bằng nhau",
+        "en": "They are equal"
+      },
+      {
+        "vi": "Que bên trái",
+        "en": "The left stick"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "4 × 20 và 2 × 40 đều bằng 80 mW·phút, tương ứng 4,8 J.",
+      "en": "Both 4 × 20 and 2 × 40 equal 80 mW·min, or 4.8 J."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hình chữ nhật thứ ba cho que có công suất trung bình 1 mW và cùng tổng năng lượng. Ghi thời gian.",
+    "en": "Draw a third rectangle for a stick averaging 1 mW with the same energy. Label its duration."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50V10H30V50ZM46 50V30H86V50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3212",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-vanilla",
+  "title": {
+    "vi": "Hai chai vani khác dung tích có cùng lượng vanillin?",
+    "en": "Can two different bottle sizes hold equal vanillin?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-vanilla",
+        "tone": "gold",
+        "label": {
+          "vi": "Vanillin là một phân tử xác định",
+          "en": "Vanillin has a definite molecular structure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-mixtures",
+        "tone": "blue",
+        "label": {
+          "vi": "Chiết xuất còn chứa chất khác",
+          "en": "Extracts contain other substances"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Nhân hàm lượng với thể tích",
+          "en": "Multiply concentration by volume"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vanillin tinh khiết có cùng cấu tạo dù lấy từ quả hay tổng hợp. Hai hỗn hợp chứa nó vẫn có thể khác mùi.",
+        "en": "Pure vanillin has the same structure whether extracted or synthesised. Two mixtures containing it may still smell different."
+      }
+    ],
+    [
+      {
+        "vi": "Nhãn giả định ghi chai trên 40 mL với 2 mg mỗi mL, chai dưới 20 mL với 4 mg mỗi mL. Mỗi chấm cam tượng trưng 20 mg vanillin.",
+        "en": "Example labels give 40 mL at 2 mg per mL above and 20 mL at 4 mg per mL below. Each orange dot stands for 20 mg of vanillin."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh dài hơn biểu diễn nhiều dung dịch hơn. Số chấm cho biết tổng lượng vanillin.",
+    "en": "Longer bars mean more solution. Dot counts show total vanillin."
+  },
+  "check": {
+    "question": {
+      "vi": "Cả hai chai cộng lại chứa bao nhiêu vanillin?",
+      "en": "How much vanillin do both bottles contain together?"
+    },
+    "choices": [
+      {
+        "vi": "80 mg",
+        "en": "80 mg"
+      },
+      {
+        "vi": "160 mg",
+        "en": "160 mg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi chai chứa 80 mg. Tám chấm tương ứng 8 × 20 mg.",
+      "en": "Each bottle holds 80 mg. Eight dots represent 8 × 20 mg."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một chai 80 mL có cùng lượng vanillin như riêng chai trên. Ghi hàm lượng mỗi mL.",
+    "en": "Draw an 80 mL bottle containing as much vanillin as the upper bottle alone. Label its concentration per mL."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V22H10ZM10 38H50V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3213",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-photochromic",
+  "title": {
+    "vi": "Kính sẫm đi thì bao nhiêu ánh sáng còn tới cảm biến?",
+    "en": "How much light reaches a sensor when a lens darkens?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-photochromic",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính đổi màu chứa muối bạc",
+          "en": "Silver halide photochromic glass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo ánh sáng truyền qua",
+          "en": "Measure transmitted light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So với cùng mức chiếu tới",
+          "en": "Compare with the same incident level"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong loại kính này, tia tử ngoại làm xuất hiện các cụm bạc nhỏ khiến kính sẫm hơn. Ta đo ánh sáng nhìn thấy truyền qua ở hai trạng thái.",
+        "en": "In this glass ultraviolet exposure produces tiny silver clusters that darken the lens. We measure visible light transmission in two states."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh đầu là 100 đơn vị ánh sáng tới. Cùng nguồn đo, kính sáng cho qua 80 đơn vị, kính sẫm cho qua 30.",
+        "en": "The first bar represents 100 incident units. With the same source the clear lens passes 80 units and the dark lens passes 30."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là số đo minh họa cho ánh sáng nhìn thấy, không cho biết mức lọc tia tử ngoại.",
+    "en": "These example visible-light readings do not measure ultraviolet protection."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi kính sẫm, cảm biến nhận được bao nhiêu phần trăm ánh sáng tới?",
+      "en": "What percentage of incident light reaches the sensor in the dark state?"
+    },
+    "choices": [
+      {
+        "vi": "70%",
+        "en": "70%"
+      },
+      {
+        "vi": "30%",
+        "en": "30%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có 30 trong 100 đơn vị truyền qua. 70 đơn vị còn lại không tới cảm biến.",
+      "en": "30 out of 100 units pass through. The remaining 70 do not reach the sensor."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên trạng thái kính sẫm và tỉ lệ truyền qua. Nếu nguồn đo tăng lên 150 đơn vị, dự đoán số đọc.",
+    "en": "Keep the dark state and transmission fraction fixed. Predict the reading for 150 incident units."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 30H74M10 50H34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
