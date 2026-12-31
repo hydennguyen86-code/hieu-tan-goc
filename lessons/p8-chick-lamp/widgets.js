@@ -240,13 +240,13 @@
     var ui = KL.ui, h = ui.h, bi = ui.bi;
     var mode = 0, ci = [0, 0], solved = [{}, {}], lock = [{}, {}], picked = [{}, {}];
 
-    var modeBar = h('div', { className: 'kl-tabs', 'data-role': 'mode' });
-    var caseBar = h('div', { className: 'kl-cases', 'data-role': 'case' });
-    var intro = h('p', { className: 'kl-note' });
-    var promptEl = h('p', { className: 'kl-prompt' });
-    var pic = h('div', { className: 'kl-fig', 'data-role': 'picture' });
-    var pickBar = h('div', { className: 'kl-picks', 'data-role': 'pick' });
-    var msg = h('div', { className: 'kl-msg', 'data-role': 'msg' });
+    var modeBar = h('div', { 'class': 'wk-seg', role: 'group', 'data-role': 'mode' });
+    var caseBar = h('div', { 'class': 'wk-seg', role: 'group', 'data-role': 'case' });
+    var intro = h('p', { 'class': 'kl-note' });
+    var promptEl = h('p', { 'class': 'kl-prompt' });
+    var pic = h('div', { 'class': 'kl-fig', 'data-role': 'picture' });
+    var pickBar = h('div', { 'class': 'wk-seg', role: 'group', 'data-role': 'pick' });
+    var msg = h('div', { 'class': 'wk-msg', 'aria-live': 'polite', 'data-role': 'msg' });
 
     var modeBtns = GAMES.map(function (g, i) {
       var b = h('button', { type: 'button', 'data-value': String(i) }, bi(g.name));

@@ -328,12 +328,12 @@
     var mode = 0, ci = 0;
     var ok = {}, lock = {}, shown = {}, doneSent = {};
 
-    var modeRow = h('div', { className: 'kl-row', 'data-role': 'mode' });
-    var caseRow = h('div', { className: 'kl-row', 'data-role': 'case' });
-    var picBox = h('div', { className: 'kl-pic', 'data-role': 'picture' });
-    var promptEl = h('p', { className: 'kl-prompt' });
-    var pickRow = h('div', { className: 'kl-row', 'data-role': 'pick' });
-    var msgEl = h('div', { className: 'kl-msg', 'data-role': 'msg' });
+    var modeRow = h('div', { 'class': 'wk-seg', role: 'group', 'data-role': 'mode' });
+    var caseRow = h('div', { 'class': 'wk-seg', role: 'group', 'data-role': 'case' });
+    var picBox = h('div', { 'class': 'kl-pic', 'data-role': 'picture' });
+    var promptEl = h('p', { 'class': 'kl-prompt' });
+    var pickRow = h('div', { 'class': 'wk-seg', role: 'group', 'data-role': 'pick' });
+    var msgEl = h('div', { 'class': 'wk-msg', 'aria-live': 'polite', 'data-role': 'msg' });
 
     var modeBtns = GAMES.map(function (g, i) {
       var b = h('button', { type: 'button', 'data-value': String(i) }, bi(g.name));
