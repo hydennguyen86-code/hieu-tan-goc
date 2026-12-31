@@ -1370,7 +1370,9 @@
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
-    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
+    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-ff-why', 'p8-fishing-float', 'vì sao kẹp thêm chì thì phao chìm sâu hơn và đứng thẳng, và vì sao đầu tăm mảnh lún nhiều chỉ với một lực kéo rất nhỏ', 'why extra weight makes a float sink deeper and stand upright, and why a thin tip dips a long way for a tiny pull', 'p8ff-c1 p8ff-p1 p8ff-p2 p8ff-p3 p8ff-a1'),
+    S('p8-ff-act', 'p8-fishing-float', 'tính lượng chì cần kẹp cho một cây phao, đọc bảng bốn loại tăm và chọn loại hợp với chỗ câu', 'working out how much weight a float needs, reading a table of four float tips and choosing the right one', 'p8ff-c2 p8ff-p4 p8ff-p5 p8ff-p6 p8ff-a2 p8ff-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
