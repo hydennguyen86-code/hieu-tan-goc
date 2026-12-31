@@ -71896,5 +71896,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 35H92\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 11L30 27L50 43L70 27L90 11\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"11\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"27\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"27\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"11\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3262",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-surface",
+  "title": {
+    "vi": "Vì sao nước dâng cao hơn ở ống hẹp?",
+    "en": "Why does water rise higher in a narrow tube?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-surface",
+        "tone": "gold",
+        "label": {
+          "vi": "Mao dẫn trong ống thủy tinh",
+          "en": "Capillarity in glass tubes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-water-nutrients",
+        "tone": "blue",
+        "label": {
+          "vi": "Đối chiếu với mạch gỗ",
+          "en": "Compare with plant xylem"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đường kính tăng, độ cao giảm",
+          "en": "Greater diameter gives less rise"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong hai ống thủy tinh sạch cùng nhúng vào nước, sức căng bề mặt và sự thấm ướt giúp nước dâng lên. Đo từ mặt nước ngoài ống.",
+        "en": "In clean glass tubes dipped in water, surface tension and wetting help water rise. Measure from the external water level."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình cân bằng, độ cao tỉ lệ nghịch với đường kính. Ống phải rộng gấp đôi nên nước chỉ dâng cao bằng nửa ống trái.",
+        "en": "In this equilibrium model rise is inversely proportional to diameter. The right tube is twice as wide, so the rise is half as high."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trong cây cao, lực hút do thoát hơi nước cũng rất quan trọng. Không thể chỉ dùng mao dẫn để giải thích.",
+    "en": "In tall plants transpiration pull is also crucial. Capillarity alone cannot explain the ascent."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu nước dâng 6 cm bên trái, bên phải dâng bao nhiêu?",
+      "en": "If water rises 6 cm on the left, how high on the right?"
+    },
+    "choices": [
+      {
+        "vi": "12 cm",
+        "en": "12 cm"
+      },
+      {
+        "vi": "3 cm",
+        "en": "3 cm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đường kính nhân hai thì độ cao chia hai khi các điều kiện khác giữ nguyên.",
+      "en": "Doubling diameter halves the rise under otherwise identical conditions."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ống thứ ba rộng gấp ba ống trái. Đánh dấu độ cao nước so với mặt nước bên ngoài.",
+    "en": "Draw a third tube three times as wide as the left tube. Mark the rise above the external level."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 34V55H94V34M23 5V50M31 5V50M59 5V50M75 5V50\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 40H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 10H29V40H25ZM61 25H73V40H61Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3263",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-jellyfish",
+  "title": {
+    "vi": "Mạng không có trung tâm truyền tin thế nào?",
+    "en": "How can a network relay signals without a central hub?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-jellyfish",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạng thần kinh của sứa",
+          "en": "Jellyfish nerve net"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Gom điểm nhận tín hiệu",
+          "en": "Group receiving nodes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm điểm mới mỗi lượt",
+          "en": "Count new nodes per round"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mạng đơn giản hóa có sáu điểm trên một vòng. Điểm cam phát tín hiệu theo cả hai chiều. Mỗi lượt tín hiệu đi qua một cạnh.",
+        "en": "A simplified network has six nodes in a ring. Orange sends a signal both ways. Each round advances one edge."
+      }
+    ],
+    [
+      {
+        "vi": "Lượt đầu hai điểm gần nhất nhận tin. Lượt hai thêm hai điểm. Lượt ba hai đường cùng đến một điểm đối diện.",
+        "en": "Two neighbours receive the signal in round one and two more in round two. Both paths reach the same opposite node in round three."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vòng sáu điểm là trò chơi mô hình hóa, không phải sơ đồ giải phẫu thật.",
+    "en": "The six-node ring is a modelling game rather than an anatomical diagram."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau ba lượt có bao nhiêu điểm khác nhau đã nhận tin, không tính nguồn?",
+      "en": "How many distinct nodes have received the signal after three rounds, excluding the source?"
+    },
+    "choices": [
+      {
+        "vi": "5 điểm",
+        "en": "5 nodes"
+      },
+      {
+        "vi": "6 điểm",
+        "en": "6 nodes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai đường gặp nhau nên điểm cuối chỉ tính một lần. Tổng là 2 + 2 + 1.",
+      "en": "Both paths meet, so count the last node once. The total is 2 + 2 + 1."
+    }
+  },
+  "apply": {
+    "vi": "Xóa cạnh nối nguồn với điểm phía trên bên trái. Cần mấy lượt để cả năm điểm còn lại nhận tin?",
+    "en": "Remove the edge from the source to its upper neighbour. How many rounds until all five other nodes receive the signal?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 30L40 10L70 10L85 30L70 50L40 50Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"10\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"10\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"50\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"50\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3264",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-leidenfrost",
+  "title": {
+    "vi": "Mặt nóng hơn có luôn làm giọt biến mất nhanh hơn?",
+    "en": "Does a hotter surface always make a drop vanish faster?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-leidenfrost",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp hơi dưới giọt",
+          "en": "Vapour under a drop"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường truyền nhiệt thay đổi",
+          "en": "Heat transfer changes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc thời gian trên video",
+          "en": "Read times from a video"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên mặt đủ nóng, hơi nước có thể tạo lớp đệm làm giảm tiếp xúc trực tiếp giữa giọt và mặt nóng. Nhiệt truyền vào giọt chậm hơn so với khi tiếp xúc tốt.",
+        "en": "On a sufficiently hot surface, vapour can cushion a drop and reduce direct contact. Heat can enter more slowly than with good contact."
+      }
+    ],
+    [
+      {
+        "vi": "Video mô phỏng ba giọt cùng thể tích trên ba bề mặt có nhiệt độ tăng từ trái sang phải. Thời gian tồn tại là 12, 5 và 20 giây. Chỉ cột cam có đệm hơi ổn định.",
+        "en": "A simulated video shows equal drops on increasingly hot surfaces from left to right. Lifetimes are 12, 5 and 20 seconds. Only orange has a stable vapour layer."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số đo chỉ minh họa ba trường hợp. Không thể suy ra nhiệt độ tạo đệm hơi từ các cột này.",
+    "en": "The three illustrative readings cannot establish the temperature at which a vapour film forms."
+  },
+  "check": {
+    "question": {
+      "vi": "Giọt trên mặt nóng nhất tồn tại gấp mấy lần giọt ở giữa?",
+      "en": "How many times as long does the hottest case last as the middle one?"
+    },
+    "choices": [
+      {
+        "vi": "4 lần",
+        "en": "Four times"
+      },
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "20 giây chia 5 giây bằng 4.",
+      "en": "Twenty seconds divided by five gives four."
+    }
+  },
+  "apply": {
+    "vi": "Dùng số liệu video để chỉ ra một cặp phù hợp và một cặp trái với dự đoán càng nóng càng nhanh cạn.",
+    "en": "Use the video data to find one pair supporting and one contradicting the prediction that hotter always means faster evaporation."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 52H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 51V27\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 51V41\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 51V11\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
