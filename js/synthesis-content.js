@@ -80608,5 +80608,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"18\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"18\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"42\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"42\" r=\"7\" fill=\"#be185d\"/></svg>"
   }
+},
+{
+  "id": "s3361",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-odour",
+  "title": {
+    "vi": "Mùi từ áo thể thao đi khắp phòng thế nào?",
+    "en": "How does a sports shirt smell spread?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-odour",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất tạo mùi",
+          "en": "Odour compounds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-air",
+        "tone": "blue",
+        "label": {
+          "vi": "Không khí chuyển động",
+          "en": "Moving air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm theo vùng",
+          "en": "Count by region"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vi khuẩn trên da có thể biến chất tiết thành chất có mùi. Một số chất dễ bay hơi từ áo vào không khí.",
+        "en": "Skin bacteria can turn secretions into odour compounds. Some evaporate from a shirt into the air."
+      }
+    ],
+    [
+      {
+        "vi": "Dòng không khí mang chất đi. Ảnh mô phỏng chia phòng thành hai nửa bằng nhau, với áo ở bên trái.",
+        "en": "Air currents carry compounds along. The simulation splits a room into equal halves with the shirt on the left."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm cam đại diện một lượng chất như nhau. Cảm giác mùi còn phụ thuộc người ngửi.",
+    "en": "Each orange dot represents an equal amount. Perceived smell also depends on the observer."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần chất ở nửa phải chiếm bao nhiêu tổng lượng trong hình?",
+      "en": "What fraction of the total is in the right half?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      },
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có 2 chấm bên phải trên tổng 8 chấm. Chia 2 cho 6 chỉ so bên phải với bên trái.",
+      "en": "Two of eight dots are on the right. Dividing two by six compares right to left only."
+    }
+  },
+  "apply": {
+    "vi": "Di chuyển ít chấm nhất để hai nửa có lượng bằng nhau. Giải thích vì sao tổng lượng vẫn thế.",
+    "en": "Move the fewest dots to equalise the halves. Explain why the total stays the same."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 8H95V52H5ZM50 8V52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"28\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"18\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"16\" cy=\"38\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"21\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3362",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-bruise",
+  "title": {
+    "vi": "Hai ảnh khác màu có chắc được chụp khác ngày?",
+    "en": "Do different colours prove photos were taken on different days?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-bruise",
+        "tone": "gold",
+        "label": {
+          "vi": "Sắc tố dưới da",
+          "en": "Pigments under skin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng tới máy ảnh",
+          "en": "Light reaching the camera"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Mốc so sánh",
+          "en": "Reference patch"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi máu thoát khỏi mạch nhỏ dưới da, các sắc tố có thể biến đổi dần. Màu ảnh còn phụ thuộc ánh sáng.",
+        "en": "When blood leaks from small vessels under skin, pigments can change over time. Photo colour also depends on illumination."
+      }
+    ],
+    [
+      {
+        "vi": "Máy ảnh nhận ánh sáng phản xạ. Trong hai ảnh mô phỏng cùng một thời điểm, ngay cả vạch xám chuẩn cũng tối đi ở ảnh phải.",
+        "en": "A camera receives reflected light. In these simulated views of the same instant even the grey reference darkens on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch chuẩn là cùng một vật. Hai vòng tròn minh hoạ cùng một vùng da.",
+    "en": "The reference is the same object. Both circles represent the same patch of skin."
+  },
+  "check": {
+    "question": {
+      "vi": "Chỉ dựa vào màu đậm hơn có thể xác định ảnh nào chụp trước không?",
+      "en": "Can darkness alone tell which image came first?"
+    },
+    "choices": [
+      {
+        "vi": "Ảnh phải chắc chắn chụp trước",
+        "en": "The right one must be earlier"
+      },
+      {
+        "vi": "Không đủ dữ liệu",
+        "en": "Insufficient evidence"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả mốc xám cũng đổi độ sáng. Màu riêng lẻ không xác định được tuổi vết bầm.",
+      "en": "Even the grey reference changes brightness. Colour alone cannot date a bruise."
+    }
+  },
+  "apply": {
+    "vi": "Chụp một tờ giấy màu cạnh thẻ xám dưới hai đèn khác nhau. Giữ góc máy cố định rồi so sánh.",
+    "en": "Photograph coloured paper beside a grey card under two different lamps. Keep the camera angle fixed and compare."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 8H46V52H6ZM54 8H94V52H54Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"30\" r=\"12\" fill=\"#7c568a\"/><circle cx=\"74\" cy=\"30\" r=\"12\" fill=\"#493352\"/><path d=\"M10 14H20\" fill=\"none\" stroke=\"#999999\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 14H68\" fill=\"none\" stroke=\"#555555\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3363",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-leather",
+  "title": {
+    "vi": "Vì sao mô hình da thuộc có những thanh ngang nối sợi?",
+    "en": "Why does a leather model have crosslinks?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-leather",
+        "tone": "gold",
+        "label": {
+          "vi": "Da thuộc",
+          "en": "Tanned leather"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Sợi collagen",
+          "en": "Collagen fibres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm cầu nối",
+          "en": "Count bridges"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thuộc da giúp ổn định mạng collagen. Collagen là protein cấu trúc tạo thành sợi.",
+        "en": "Tanning helps stabilise the collagen network. Collagen is a structural protein that forms fibres."
+      }
+    ],
+    [
+      {
+        "vi": "Ba sợi xanh được nối bởi các cầu cam. Mỗi cầu gắn vào hai sợi nên đếm đầu gắn khác với đếm cầu.",
+        "en": "Orange bridges link three teal fibres. Each bridge joins two fibres so counting ends differs from counting bridges."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là mô hình bằng dây cho lớp học. Số cầu không đủ để suy ra độ bền thật của da.",
+    "en": "This is a classroom string model. Bridge count alone cannot predict actual leather strength."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu đếm được 10 đầu gắn, có bao nhiêu cầu?",
+      "en": "If there are 10 attachment ends, how many bridges are there?"
+    },
+    "choices": [
+      {
+        "vi": "10 cầu",
+        "en": "10 bridges"
+      },
+      {
+        "vi": "5 cầu",
+        "en": "5 bridges"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba cầu phía trên và hai cầu phía dưới tạo 5 cầu với 10 đầu gắn.",
+      "en": "Three upper and two lower bridges make five bridges with ten ends."
+    }
+  },
+  "apply": {
+    "vi": "Tháo cả hai cầu dưới. Sợi nào tách khỏi mạng? Thử tìm cách tháo hai cầu mà cả ba sợi vẫn nối nhau.",
+    "en": "Remove both lower bridges. Which fibre detaches? Find a way to remove two bridges while keeping all three fibres connected."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 10V30M50 10V30M80 10V30M35 30V50M65 30V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
