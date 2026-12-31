@@ -86416,5 +86416,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 23H30M8 35H30M62 9H90M62 39H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 21H90M62 51H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 29L54 15M36 29L54 45\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3427",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-leech",
+  "title": {
+    "vi": "Nét chặn trên bản đồ đông máu nói gì?",
+    "en": "What does a stop bar mean on a clotting map?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-leech",
+        "tone": "gold",
+        "label": {
+          "vi": "Hirudin ở đỉa",
+          "en": "Leech hirudin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-clotting",
+        "tone": "blue",
+        "label": {
+          "vi": "Vai trò của thrombin",
+          "en": "Role of thrombin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc kí hiệu",
+          "en": "Read the key"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hirudin trong nước bọt đỉa ức chế thrombin. Thrombin có vai trò trong việc tạo fibrin.",
+        "en": "Hirudin in leech saliva inhibits thrombin. Thrombin helps form fibrin."
+      }
+    ],
+    [
+      {
+        "vi": "Trên sơ đồ, chấm giữa là thrombin, chấm cuối là kết quả tạo fibrin. Nét cam kết thúc bằng thanh ngang biểu diễn sự ức chế.",
+        "en": "The middle dot represents thrombin and the last dot represents fibrin formation. The orange line ending in a bar indicates inhibition."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên xanh chỉ chiều diễn tiến. Độ dài nét không cho biết thời gian.",
+    "en": "The teal arrow shows progression. Line length does not encode time."
+  },
+  "check": {
+    "question": {
+      "vi": "Nét cam cho biết tác động nào lên bước giữa?",
+      "en": "What does the orange mark indicate at the middle step?"
+    },
+    "choices": [
+      {
+        "vi": "Kìm hãm",
+        "en": "Inhibition"
+      },
+      {
+        "vi": "Thúc đẩy",
+        "en": "Activation"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thanh ngang là kí hiệu chặn trong chú giải. Nó khác với đầu mũi tên chỉ chiều đi.",
+      "en": "The key uses a bar for inhibition. It differs from the arrowhead showing direction."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ sơ đồ xe đạp có bàn đạp và phanh cùng tác động tới bánh xe. Chọn nét nào cho phanh và giải thích.",
+    "en": "Draw a bicycle diagram with pedals and brakes acting on a wheel. Which mark fits the brake and why?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 40H90M82 33L90 40L82 47\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 8V27M40 27H60\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"40\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"40\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"77\" cy=\"40\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3428",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-gene",
+  "title": {
+    "vi": "Mười hai chấm sao chỉ có ba hạt phía dưới?",
+    "en": "Why do twelve dots give only three beads below?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-gene",
+        "tone": "gold",
+        "label": {
+          "vi": "Thông tin từ gene",
+          "en": "Gene information"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuỗi amino acid",
+          "en": "Amino acid chain"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc từng bộ ba",
+          "en": "Read in triplets"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi dịch mã, thông tin trên RNA thông tin được đọc theo bộ ba. Bộ ba kết thúc báo dừng mà không thêm amino acid.",
+        "en": "During translation messenger RNA is read in triplets. A stop codon signals an end without adding an amino acid."
+      }
+    ],
+    [
+      {
+        "vi": "Đoạn cuối trong tranh có 12 chấm, chia thành bốn nhóm. Ba nhóm xanh mỗi nhóm thêm một hạt, nhóm cam báo dừng.",
+        "en": "The illustrated final segment has 12 dots in four groups. Each teal group adds one bead and the orange group signals stop."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét phần cuối của bản tin, không phải toàn bộ protein.",
+    "en": "Only the end of the message is shown, not the entire protein."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần nào trong bốn nhóm thêm hạt vào chuỗi?",
+      "en": "What fraction of the four groups add beads to the chain?"
+    },
+    "choices": [
+      {
+        "vi": "Cả bốn nhóm",
+        "en": "All four groups"
+      },
+      {
+        "vi": "Ba phần tư",
+        "en": "Three quarters"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba nhóm xanh thêm ba hạt. Nhóm cam vẫn được đọc nhưng không thêm hạt.",
+      "en": "Three teal groups add three beads. The orange group is read but adds none."
+    }
+  },
+  "apply": {
+    "vi": "Trên sàn diễn, ba tiếng vỗ tay là một hiệu lệnh. Vẽ năm nhóm lệnh với nhóm cuối để dừng và đếm số lần bước.",
+    "en": "In a stage game three claps make a cue. Draw five cues with the last one signalling stop and count the steps."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"6\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"17\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"17\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"94\" cy=\"17\" r=\"3\" fill=\"#c2410c\"/><path d=\"M3 26v6h22v-6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 26v6h22v-6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 26v6h22v-6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 26v6h22v-6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 47H62\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3429",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-mutation",
+  "title": {
+    "vi": "Hai bản in cùng chiều dài có giống hệt nhau?",
+    "en": "Are two equal-length prints identical?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-mutation",
+        "tone": "gold",
+        "label": {
+          "vi": "Thay đổi ở gene",
+          "en": "Gene change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-dna-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Thứ tự thông tin",
+          "en": "Information order"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ vị trí khác nhau",
+          "en": "Share of differing positions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một thay đổi thay thế có thể làm khác thông tin tại một vị trí mà không làm đổi độ dài của đoạn DNA.",
+        "en": "A substitution can change information at one position without changing the length of a DNA segment."
+      }
+    ],
+    [
+      {
+        "vi": "Hai bản in tượng trưng có mười ô mỗi hàng. So từng cột từ trái sang phải. Ô thứ sáu ở hàng dưới đổi màu.",
+        "en": "Two symbolic prints have ten tiles each. Compare columns from left to right. The sixth lower tile changes colour."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu chỉ đánh dấu khác biệt. Không thể dựa vào số ô đổi màu để kết luận tác động sinh học.",
+    "en": "Colour marks a difference. The count alone cannot establish biological impact."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm vị trí khác nhau giữa hai bản?",
+      "en": "What percentage of positions differ between the prints?"
+    },
+    "choices": [
+      {
+        "vi": "5%",
+        "en": "5%"
+      },
+      {
+        "vi": "10%",
+        "en": "10%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có một cột khác trong mười cột đối chiếu. Không chia cho hai mươi ô của cả hai hàng.",
+      "en": "One of ten compared columns differs. The denominator is not the twenty tiles in both rows."
+    }
+  },
+  "apply": {
+    "vi": "Nối thêm mười cột giống nhau vào bên phải cả hai bản. Tính lại tỉ lệ và giải thích vì sao số khác biệt vẫn giữ nguyên.",
+    "en": "Append ten matching columns to both prints. Recalculate the percentage and explain why the difference count stays the same."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 38h6v12h-6Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
