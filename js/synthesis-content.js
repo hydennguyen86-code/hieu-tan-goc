@@ -79816,5 +79816,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H58M10 48H42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 30H90M46 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3352",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-enzyme",
+  "title": {
+    "vi": "Máy đo vẫn tăng, sao phản ứng lại chậm?",
+    "en": "Why does a rising reading hide a slowdown?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "gold",
+        "label": {
+          "vi": "Enzyme xúc tác",
+          "en": "Enzyme catalysis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-rate",
+        "tone": "blue",
+        "label": {
+          "vi": "Tốc độ tạo sản phẩm",
+          "en": "Product formation rate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc độ dốc",
+          "en": "Reading slope"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Enzyme giúp phản ứng diễn ra nhanh hơn. Tốc độ vẫn có thể giảm khi cơ chất ít dần.",
+        "en": "Enzymes speed reactions up. The rate can still fall as substrate runs low."
+      }
+    ],
+    [
+      {
+        "vi": "Màn hình mô phỏng ghi tổng sản phẩm ở phút 0, 2 và 4 lần lượt là 0, 6 và 8 đơn vị.",
+        "en": "The simulated display shows cumulative product of 0, 6 and 8 units at minutes 0, 2 and 4."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đoạn càng dốc lên thì lượng tăng mỗi phút càng lớn. Đồ thị chưa cho biết nguyên nhân chậm lại.",
+    "en": "A steeper rise means more gain per minute. The graph alone cannot explain the slowdown."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong hai phút cuối, trung bình mỗi phút tạo bao nhiêu đơn vị?",
+      "en": "How many units form per minute on average in the last two minutes?"
+    },
+    "choices": [
+      {
+        "vi": "2 đơn vị",
+        "en": "2 units"
+      },
+      {
+        "vi": "1 đơn vị",
+        "en": "1 unit"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng tăng từ 6 lên 8, tức 2 đơn vị trong 2 phút.",
+      "en": "The total rises from 6 to 8, a gain of 2 in 2 minutes."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tốc độ trung bình của đoạn cuối giữ nguyên thêm 2 phút, hãy vẽ tiếp và ghi tổng mới.",
+    "en": "Extend the plot by 2 minutes at the last average rate and label the new total."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L50 20L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3353",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-breathing",
+  "title": {
+    "vi": "Tại sao mô hình mang cá dùng giấy xếp quạt?",
+    "en": "Why model fish gills with accordion folds?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-breathing",
+        "tone": "gold",
+        "label": {
+          "vi": "Phiến mang",
+          "en": "Gill lamellae"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích dải giấy",
+          "en": "Paper strip area"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ số diện tích",
+          "en": "Area ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhiều phiến mang tạo bề mặt lớn để trao đổi khí. Giấy gấp minh hoạ cách xếp diện tích lớn vào chỗ hẹp.",
+        "en": "Many gill lamellae give a large exchange surface. Pleats illustrate how to fit more surface into a narrow space."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng bề rộng giấy 2 cm, dải cam dài 40 cm. Dải xanh có 8 đoạn nghiêng dài 13 cm mỗi đoạn.",
+        "en": "Both strips are 2 cm wide. Orange is 40 cm long. Green has 8 sloping segments of 13 cm each."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi đoạn xanh chiếm 5 cm theo chiều ngang và cao 12 cm. Chỉ tính một mặt giấy.",
+    "en": "Each green segment spans 5 cm horizontally and 12 cm vertically. Count one face only."
+  },
+  "check": {
+    "question": {
+      "vi": "Diện tích xanh gấp mấy lần diện tích cam?",
+      "en": "How many times the orange area is the green area?"
+    },
+    "choices": [
+      {
+        "vi": "2,6 lần",
+        "en": "2.6 times"
+      },
+      {
+        "vi": "8 lần",
+        "en": "8 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Dải xanh dài 104 cm. Chia 104 cho 40 được 2,6 vì hai bề rộng bằng nhau.",
+      "en": "Green is 104 cm long. Equal widths give a ratio of 104 to 40, or 2.6."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ép các nếp sát nhau khiến nước khó đi qua, vì sao diện tích lớn chưa đủ để trao đổi khí tốt?",
+    "en": "If tight folds block water flow, why is large area alone insufficient for good gas exchange?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48L20 24L30 48L40 24L50 48L60 24L70 48L80 24L90 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3354",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-cement",
+  "title": {
+    "vi": "Mẫu bê tông trong bể vẫn chịu tải tốt hơn theo thời gian?",
+    "en": "Can submerged concrete gain load capacity over time?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-cement",
+        "tone": "gold",
+        "label": {
+          "vi": "Xi măng và nước",
+          "en": "Cement and water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-reactions",
+        "tone": "blue",
+        "label": {
+          "vi": "Phản ứng tạo chất mới",
+          "en": "Formation of new substances"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc tải phá huỷ",
+          "en": "Reading failure loads"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xi măng phản ứng với nước tạo sản phẩm liên kết các hạt. Bê tông có thể cứng dần ngay dưới nước.",
+        "en": "Cement reacts with water to form products that bind particles. Concrete can harden even underwater."
+      }
+    ],
+    [
+      {
+        "vi": "Ba mẫu giống nhau được dưỡng trong nước rồi thử riêng ở ngày 3, 7 và 28. Tải phá huỷ giả định là 10, 20 và 30 kN.",
+        "en": "Three identical specimens cure in water and are tested separately on days 3, 7 and 28. Illustrative failure loads are 10, 20 and 30 kN."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba cột cách đều để so sánh mẫu. Khoảng thời gian giữa các lần thử khác nhau.",
+    "en": "Equal bar spacing compares samples. The time intervals differ."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai khoảng đều tăng 10 kN. Khoảng nào tăng nhanh hơn tính theo ngày?",
+      "en": "Both gains are 10 kN. Which interval has the higher daily gain?"
+    },
+    "choices": [
+      {
+        "vi": "Ngày 3 đến 7",
+        "en": "Days 3 to 7"
+      },
+      {
+        "vi": "Ngày 7 đến 28",
+        "en": "Days 7 to 28"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cùng mức tăng nhưng chỉ mất 4 ngày thay vì 21 ngày.",
+      "en": "The same gain takes 4 days versus 21 days."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại trên trục thời gian đúng tỉ lệ. Đoạn nào dốc hơn? Vì sao cần ba mẫu khi thử đến phá huỷ?",
+    "en": "Replot on a scaled time axis. Which segment is steeper? Why use three specimens in destructive testing?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10V50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 46V34M52 46V22M76 46V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
