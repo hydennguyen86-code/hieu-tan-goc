@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-hb-why', 'p8-vacuum-cleaner', 'vì sao cái quạt nằm tận phía sau máy mà bụi ở đầu ống lại chạy vào', 'what really pushes dust into a vacuum cleaner, and why it weakens when the filter clogs', 'p8hb-c1 p8hb-p1 p8hb-p2 p8hb-p3 p8hb-a1'),
+    S('p8-hb-act', 'p8-vacuum-cleaner', 'tính lực ép lên tấm ván bịt miệng ống, đọc bảng bốn máy và chọn máy hợp', 'working out the push on a board that seals the hose, reading a table of four cleaners and choosing one', 'p8hb-c2 p8hb-p4 p8hb-p5 p8hb-p6 p8hb-a2 p8hb-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),

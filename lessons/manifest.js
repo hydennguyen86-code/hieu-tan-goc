@@ -305,6 +305,10 @@ KL.defineManifest({
       title: { vi: 'Áp suất trên một bề mặt', en: 'Pressure on a surface' },
       ref: { vi: 'KHTN 8 · Chương III Khối lượng riêng và áp suất', en: 'Science 8 · Chapter III Density and pressure' },
       prerequisites: [], related: ['p8-density', 'p7-friction'] },
+    { id: 'p8-vacuum-cleaner', grade: 8, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Máy hút bụi: ai đẩy bụi chui vào ống?', en: 'The vacuum cleaner: what pushes the dust into the hose?' },
+      ref: { vi: 'KHTN 8 · Chương III, áp suất chất khí (mở rộng)', en: 'Science 8 · Chapter III, gas pressure (extension)' },
+      prerequisites: ['p8-pressure'], related: ['p8-fluid-pressure'] },
     /* ---------- Grade 7 · Sinh học (docs/DOT3-SINH.md) ---------- */
     { id: 'b7-photosynthesis', grade: 7, subject: 'biology', owner: 'Opus',
       title: { vi: 'Quang hợp ở thực vật', en: 'Photosynthesis in plants' },
