@@ -58696,5 +58696,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 6H45V46H5ZM58 26H98V46H58Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"11\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"11\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"11\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"11\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"28.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"21\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"33.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"21\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"33.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"21\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"33.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"21\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"33.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"31\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"38.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"31\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"38.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"31\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"38.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"31\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"38.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"41\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"43.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"41\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"43.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"41\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"43.5\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"41\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"43.5\" r=\"2\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3112",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-force-sum",
+  "title": {
+    "vi": "Tổng lực bằng 0, thanh có thể bắt đầu quay không?",
+    "en": "Can a bar start rotating with zero net force?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai lực song song ngược chiều",
+          "en": "Two opposite parallel forces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi lực có độ lớn 5 N",
+          "en": "Each force has magnitude 5 N"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "green",
+        "label": {
+          "vi": "Hai đường tác dụng cách nhau 0,6 m",
+          "en": "Lines of action are 0.6 m apart"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét hai lực trên thanh nằm ngang trong mặt phẳng hình vẽ. Cộng hai vectơ lực được vectơ không.",
+        "en": "Consider the two forces on a horizontal bar in the drawing plane. Their vector sum is zero."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi lực cách tâm 0,3 m và cùng tạo chiều quay thuận kim đồng hồ. Tổng moment là 2 × 5 × 0,3 = 3 N·m.",
+        "en": "Both forces act 0.3 m from the centre and turn the bar clockwise. Total torque is 2 × 5 × 0.3 = 3 N·m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Để thanh đứng yên cần cả tổng lực và tổng moment bằng 0.",
+    "en": "For static equilibrium both net force and net torque must vanish."
+  },
+  "check": {
+    "question": {
+      "vi": "Giữ độ lớn và hướng lực nhưng đưa cả hai đường tác dụng qua tâm. Moment tổng còn bao nhiêu?",
+      "en": "Keep both forces but move both lines of action through the centre. What is the net torque?"
+    },
+    "choices": [
+      {
+        "vi": "3 N·m",
+        "en": "3 N·m"
+      },
+      {
+        "vi": "0 N·m",
+        "en": "0 N·m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cánh tay đòn của từng lực đối với tâm đều bằng 0.",
+      "en": "Each force now has zero lever arm about the centre."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai lực ban đầu khi đảo chiều cả hai. Xác định chiều quay mới.",
+    "en": "Reverse both original forces in the drawing and find the new turning direction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30H88\" fill=\"none\" stroke=\"#075985\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 30V6L15 11M20 6L25 11\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 30V54L75 49M80 54L85 49\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3113",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-thermocouple",
+  "title": {
+    "vi": "Cùng tín hiệu nhiệt điện có nghĩa là cùng nhiệt độ nóng?",
+    "en": "Does equal thermocouple output imply equal hot temperatures?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-thermocouple",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai mối nối có nhiệt độ khác nhau",
+          "en": "Two junctions at different temperatures"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu phụ thuộc độ chênh",
+          "en": "Signal depends on the difference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Cần biết nhiệt độ mốc",
+          "en": "Reference temperature matters"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hình minh họa hai kim loại khác nhau. Trong khoảng xét, giả sử mỗi độ C chênh lệch tạo 40 microvôn.",
+        "en": "The sketch shows two metals. Assume a response of 40 microvolts per Celsius degree of difference over this range."
+      }
+    ],
+    [
+      {
+        "vi": "Tín hiệu 800 microvôn ứng với chênh lệch 20 °C. Nếu mối lạnh ở 15 °C thì mối nóng ở 35 °C.",
+        "en": "An 800 microvolt signal corresponds to a 20 °C difference. A 15 °C reference gives a 35 °C hot junction."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hệ số là số liệu giả định trong mô hình tuyến tính.",
+    "en": "The coefficient is an illustrative linear approximation."
+  },
+  "check": {
+    "question": {
+      "vi": "Mối lạnh ở 25 °C mà tín hiệu vẫn như cũ. Mối nóng ở bao nhiêu độ?",
+      "en": "The reference is 25 °C with unchanged output. What is the hot temperature?"
+    },
+    "choices": [
+      {
+        "vi": "45 °C",
+        "en": "45 °C"
+      },
+      {
+        "vi": "35 °C",
+        "en": "35 °C"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chênh lệch vẫn là 20 °C. Cộng 20 vào 25 được 45.",
+      "en": "The difference stays at 20 °C. Adding 20 to 25 gives 45."
+    }
+  },
+  "apply": {
+    "vi": "Lập hai cặp nhiệt độ khác có cùng độ chênh 10 °C.",
+    "en": "Give two other temperature pairs with the same 10 °C difference."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 30L35 10H65L86 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 30L35 50H65L86 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"30\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"86\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3114",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-freezedry",
+  "title": {
+    "vi": "Nước rời khỏi miếng quả đông lạnh ở thể nào?",
+    "en": "In what state does water leave frozen fruit?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-freezedry",
+        "tone": "gold",
+        "label": {
+          "vi": "Nước trong quả đã đóng băng",
+          "en": "Water in the fruit is frozen"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-states",
+        "tone": "blue",
+        "label": {
+          "vi": "Băng chuyển trực tiếp thành hơi",
+          "en": "Ice changes directly to vapour"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "green",
+        "label": {
+          "vi": "Hơi có thể đóng thành băng ở bẫy lạnh",
+          "en": "Vapour can form ice on a cold trap"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong giai đoạn sấy sơ cấp, áp suất thấp và nhiệt độ thích hợp giúp băng nhận nhiệt rồi thăng hoa.",
+        "en": "During primary drying, suitable low pressure and temperature let ice absorb heat and sublime."
+      }
+    ],
+    [
+      {
+        "vi": "Hơi nước rời quả rồi gặp bề mặt đủ lạnh để chuyển trực tiếp thành băng. Nước được chuyển sang nơi khác.",
+        "en": "Water vapour leaves the fruit and meets a surface cold enough for direct deposition as ice. Water changes location."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét cam chỉ quá trình thăng hoa. Các chấm bên phải mô tả hơi nước, không phải giọt lỏng.",
+    "en": "Orange indicates sublimation. Dots on the right represent vapour rather than droplets."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu 25 g băng thăng hoa và bẫy giữ toàn bộ hơi đó, khối lượng bẫy tăng bao nhiêu?",
+      "en": "If 25 g of ice sublimes and the trap captures it all, how much mass does it gain?"
+    },
+    "choices": [
+      {
+        "vi": "25 g",
+        "en": "25 g"
+      },
+      {
+        "vi": "0 g",
+        "en": "0 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chuyển thể không làm mất khối lượng. Nước rời quả được giữ lại ở bẫy.",
+      "en": "Phase changes preserve mass. The trap retains the water that left the fruit."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai đường từ băng tới hơi, một đường qua nước lỏng và một đường không qua nước lỏng.",
+    "en": "Draw two paths from ice to vapour, one through liquid water and one bypassing it."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 43H45V51H9ZM18 43V35H36V43\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 30V10H76M70 5L76 10L70 15\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"55\" cy=\"26\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"39\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"89\" cy=\"49\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
