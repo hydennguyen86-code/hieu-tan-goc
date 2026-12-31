@@ -82720,5 +82720,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 6h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 22h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 38h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 6h17v15h-17Z\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 22h17v15h-17Z\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 38h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 6h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 22h17v15h-17Z\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 38h17v15h-17Z\" fill=\"#0f766e\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 6h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 22h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 38h17v15h-17Z\" fill=\"#cbd5e1\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3385",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-wart",
+  "title": {
+    "vi": "Nhìn từ trên có đo được bề dày không?",
+    "en": "Can a top view reveal thickness?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-wart",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp sừng",
+          "en": "Horny layer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Mặt cắt da",
+          "en": "Skin section"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Đo theo tỉ lệ",
+          "en": "Scale measurement"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở mụn cóc, lớp sừng có thể dày lên. Tranh mặt cắt cho thấy chiều dày theo hướng vuông góc với đáy.",
+        "en": "The outer skin layer can thicken in a wart. A cross section shows thickness perpendicular to the base."
+      }
+    ],
+    [
+      {
+        "vi": "Trên mô hình xốp, vạch cam bên trái dài 1 cm và vạch giữa dài 3 cm. Hai vạch cùng bắt đầu từ đáy.",
+        "en": "On a foam model the left orange mark measures 1 cm and the middle mark 3 cm. Both start at the base."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số đo thuộc mô hình phóng đại, không phải kích thước da thật.",
+    "en": "Measurements belong to an enlarged model, not real skin."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần giữa dày hơn bên trái bao nhiêu trên mô hình?",
+      "en": "How much thicker is the middle than the left on this model?"
+    },
+    "choices": [
+      {
+        "vi": "2 cm",
+        "en": "2 cm"
+      },
+      {
+        "vi": "3 cm",
+        "en": "3 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chiều dày ở giữa là 3 cm nhưng phần tăng thêm là 3 trừ 1 bằng 2 cm.",
+      "en": "The middle is 3 cm thick but the extra thickness is 3 minus 1 or 2 cm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại mô hình với mọi độ dài giảm một nửa. Tỉ số hai chiều dày có thay đổi không?",
+    "en": "Redraw at half size. Does the ratio of the two thicknesses change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 46H92V36H65V16H35V36H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 36V46M50 16V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3386",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-tattoo",
+  "title": {
+    "vi": "Tế bào thay đổi, sao dấu mực vẫn còn?",
+    "en": "Why can pigment remain as cells change?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-tattoo",
+        "tone": "gold",
+        "label": {
+          "vi": "Mực trong trung bì",
+          "en": "Ink in the dermis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-immunity",
+        "tone": "blue",
+        "label": {
+          "vi": "Đại thực bào",
+          "en": "Macrophages"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Theo dấu sáu hạt",
+          "en": "Follow six particles"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đại thực bào có thể giữ hạt mực. Khi tế bào cũ mất đi, tế bào khác có thể thu lại một số hạt được giải phóng.",
+        "en": "Macrophages can hold ink particles. When old cells die, other cells may capture some released particles."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình theo dõi sáu hạt trắng qua hai thời điểm. Bên phải tế bào trên giữ bốn hạt và tế bào dưới giữ hai.",
+        "en": "The model tracks six white particles at two times. On the right the upper cell holds four and the lower one holds two."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên chỉ thời gian, không phải một tế bào phân chia. Mô hình giả sử cả sáu hạt được thu lại.",
+    "en": "The arrow shows time, not cell division. The model assumes all six particles are recaptured."
+  },
+  "check": {
+    "question": {
+      "vi": "Tế bào trên bên phải giữ phần nào trong sáu hạt?",
+      "en": "What fraction of the six particles is in the upper right cell?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      },
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn trong sáu rút gọn thành hai phần ba. Hai tế bào không nhất thiết giữ số hạt bằng nhau.",
+      "en": "Four sixths simplifies to two thirds. Two cells need not hold equal numbers."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ tình huống chỉ năm hạt được thu lại. Đặt hạt còn lại ngoài tế bào rồi tính phần được thu lại.",
+    "en": "Draw a case with only five particles recaptured. Place the remaining particle outside and find the fraction recaptured."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"21\" cy=\"30\" r=\"17\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"18\" r=\"12\" fill=\"#0369a1\"/><circle cx=\"78\" cy=\"43\" r=\"12\" fill=\"#0369a1\"/><path d=\"M42 30H53L49 26M53 30L49 34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"23\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"21\" cy=\"23\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"28\" cy=\"23\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"14\" cy=\"36\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"21\" cy=\"36\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"28\" cy=\"36\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"63\" cy=\"14\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"71\" cy=\"14\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"63\" cy=\"22\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"71\" cy=\"22\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"74\" cy=\"43\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"82\" cy=\"43\" r=\"2.5\" fill=\"#ffffff\"/></svg>"
+  }
+},
+{
+  "id": "s3387",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-knuckle",
+  "title": {
+    "vi": "Ghép tiếng rắc với khung hình nào?",
+    "en": "Which frame goes with the pop?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-knuckle",
+        "tone": "gold",
+        "label": {
+          "vi": "Áp suất dịch khớp",
+          "en": "Joint fluid pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu âm thanh",
+          "en": "Sound signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "green",
+        "label": {
+          "vi": "Đồng bộ thời gian",
+          "en": "Time alignment"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi hai mặt khớp tách nhanh, áp suất dịch giảm và một khoang khí có thể hình thành. Tiếng rắc là sự kiện âm thanh ngắn.",
+        "en": "As joint surfaces separate quickly, fluid pressure drops and a gas cavity can form. The pop is a brief sound event."
+      }
+    ],
+    [
+      {
+        "vi": "Phim hoạt hình đặt áp suất ở trên và âm thanh ở dưới. Cả hai trục ngang chạy từ 0 đến 80 mili giây.",
+        "en": "An animation shows pressure above and sound below. Both horizontal axes span 0 to 80 milliseconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch dọc đánh dấu 30 mili giây. Đây là dữ liệu dựng cho bài đọc đồ thị, không phải phép đo cơ thể.",
+    "en": "The vertical line marks 30 milliseconds. This is invented graph-reading data, not a body measurement."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở vạch dọc, đường áp suất đang ở mức nào so với lúc đầu?",
+      "en": "At the marker how does pressure compare with its initial value?"
+    },
+    "choices": [
+      {
+        "vi": "Cao hơn",
+        "en": "Higher"
+      },
+      {
+        "vi": "Thấp hơn",
+        "en": "Lower"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đường trên đã đi xuống khi tín hiệu âm bắt đầu dao động. Hai đường có thang đo khác nhau.",
+      "en": "The upper trace has fallen as the sound trace begins oscillating. The traces use different vertical scales."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phát phim chậm bốn lần, mốc 30 mili giây xuất hiện sau bao lâu trên đồng hồ phát? Dữ liệu gốc có đổi không?",
+    "en": "At one quarter speed when does the 30 millisecond mark appear on the playback clock? Does the original data change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H32L40 25H90M10 48H39L42 34L45 54L48 40L51 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 7V55\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
