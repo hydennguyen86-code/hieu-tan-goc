@@ -1390,6 +1390,8 @@
     S('c8-rr-catalyst', 'c8-reaction-rate', 'chất xúc tác', 'catalysts', 'c8rr-chk1 c8rr-p4 c8rr-a2'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
+    S('c8-vg-why', 'c8-rust-stain', 'vì sao nước chanh làm tan vết gỉ mà xà phòng thì không', 'why lemon juice lifts a rust stain that soap cannot', 'c8vg-c1 c8vg-p1 c8vg-p2 c8vg-p3 c8vg-a1'),
+    S('c8-vg-act', 'c8-rust-stain', 'tính lượng nước chanh cho một vết gỉ, đọc bảng bốn cách tẩy và chọn cách hợp', 'working out how much lemon juice a stain needs, reading a table of four treatments and choosing one', 'c8vg-c2 c8vg-p4 c8vg-p5 c8vg-p6 c8vg-a2 c8vg-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
     S('c8-sa-react', 'c8-salts', 'phản ứng và điều chế muối', 'reactions and preparation of salts', 'c8sa-p2 c8sa-a1 c8sa-a2 c8sa-a3'),
     S('c8-fe-npk', 'c8-fertilizers', 'vai trò N, P, K và đọc nhãn phân bón', 'roles of N, P, K and reading fertilizer labels', 'c8fe-chk1 c8fe-p2 c8fe-p4 c8fe-a2'),
