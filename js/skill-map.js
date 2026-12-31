@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-vr-why', 'p8-tube-bubbles', 'vì sao dìm ruột xe xuống nước thì thấy ngay chỗ thủng', 'why bubbles in a basin point to the hole in an inner tube', 'p8vr-c1 p8vr-p1 p8vr-p2 p8vr-p3 p8vr-a1'),
+    S('p8-vr-act', 'p8-tube-bubbles', 'tính lực khí đẩy lên miếng vá, đọc bảng bốn loại ruột xe và chọn loại hợp', 'working out the push of air on a patch, reading a table of four tubes and choosing one', 'p8vr-c2 p8vr-p4 p8vr-p5 p8vr-p6 p8vr-a2 p8vr-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
