@@ -312,21 +312,21 @@
     var msgEl = h('div', { className: 'kl-msg', 'data-role': 'msg' });
 
     var modeBtns = GAMES.map(function (g, i) {
-      var b = h('button', { type: 'button', 'data-value': String(i) }, bi(g.name));
+      var b = h('button', { type: 'button', className: 'kl-btn', 'data-value': String(i) }, bi(g.name));
       b.addEventListener('click', function () { mode = i; ci = 0; render(); });
       modeRow.appendChild(b);
       return b;
     });
 
     var caseBtns = [0, 1, 2, 3, 4, 5].map(function (i) {
-      var b = h('button', { type: 'button', 'data-value': String(i) });
+      var b = h('button', { type: 'button', className: 'kl-btn', 'data-value': String(i) });
       b.addEventListener('click', function () { ci = i; render(); });
       caseRow.appendChild(b);
       return b;
     });
 
     var pickBtns = [0, 1, 2].map(function (i) {
-      var b = h('button', { type: 'button', 'data-value': String(i) });
+      var b = h('button', { type: 'button', className: 'kl-btn', 'data-value': String(i) });
       b.addEventListener('click', function () { onPick(i); });
       pickRow.appendChild(b);
       return b;

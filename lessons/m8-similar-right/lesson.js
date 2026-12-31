@@ -177,7 +177,7 @@
       { vi: 'tam giác vuông đồng dạng', en: 'similar right triangles' },
       { vi: 'cạnh huyền – cạnh góc vuông', en: 'hypotenuse-leg' },
       { vi: 'hình đồng dạng phối cảnh', en: 'homothetic figures' },
-      { vi: 'tâm phối cảnh', en: 'center of homothety' }
+      { vi: 'tâm phối cảnh', en: 'centre of homothety' }
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16', title: { vi: 'Đồng dạng của hai tam giác vuông', en: 'Similar right triangles' }, url: 'https://www.youtube.com/watch?v=iZcvedsBtDA' },
@@ -225,13 +225,13 @@
       explore: {
         intro: {
           vi: 'Thay đổi độ dài bóng cột để xem chiều cao thay đổi theo tỉ số đồng dạng, rồi chuyển sang phép đồng dạng phối cảnh tâm O.',
-          en: 'Adjust the pole shadow to see height scale with similarity, then switch to homothety from center O.'
+          en: 'Adjust the pole shadow to see height scale with similarity, then switch to homothety from centre O.'
         },
         widget: 'm8-similar-right/shadow-homothety',
         tasks: [
           { id: 't-shadow', text: { vi: 'Kéo độ dài bóng cột để xem chiều cao tỉ lệ theo.', en: 'Drag the pole shadow to see height scale proportionally.' }, auto: true },
           { id: 't-homo', text: { vi: 'Chuyển sang chế độ Đồng dạng phối cảnh.', en: 'Switch to Homothety mode.' }, auto: true },
-          { id: 't-shrink', text: { vi: 'Đặt tỉ số k < 1 để thu nhỏ hình về gần tâm O.', en: 'Set k < 1 to shrink the figure toward center O.' }, auto: true },
+          { id: 't-shrink', text: { vi: 'Đặt tỉ số k < 1 để thu nhỏ hình về gần tâm O.', en: 'Set k < 1 to shrink the figure toward centre O.' }, auto: true },
           { id: 't-enlarge', text: { vi: 'Đặt tỉ số k > 1 để phóng to hình ra xa tâm O.', en: 'Set k > 1 to enlarge the figure away from O.' }, auto: true }
         ]
       },
@@ -251,8 +251,8 @@
                 svg: picAltitude
               },
               {
-                text: { vi: 'Phóng to hay thu nhỏ hình H từ tâm O theo tỉ số k tạo hình đồng dạng phối cảnh với H.', en: 'Scaling shape H from center O by factor k creates a homothetic figure similar to H.' },
-                alt: { vi: 'Hình chữ nhật được phóng to đúng tỉ số k = 2 theo tia xuất phát từ tâm phối cảnh O.', en: 'Rectangle enlarged by exact factor k = 2 along rays starting from center of homothety O.' },
+                text: { vi: 'Phóng to hay thu nhỏ hình H từ tâm O theo tỉ số k tạo hình đồng dạng phối cảnh với H.', en: 'Scaling shape H from centre O by factor k creates a homothetic figure similar to H.' },
+                alt: { vi: 'Hình chữ nhật được phóng to đúng tỉ số k = 2 theo tia xuất phát từ tâm phối cảnh O.', en: 'Rectangle enlarged by exact factor k = 2 along rays starting from centre of homothety O.' },
                 svg: picHomo
               }
             ]
@@ -317,7 +317,7 @@
         keyPoints: [
           { text: { vi: 'Tam giác vuông đồng dạng: một góc nhọn, hai cạnh góc vuông, hoặc huyền–cạnh.', en: 'Right triangles are similar by one acute angle, two legs, or hypotenuse–leg.' }, svg: picRightCases, alt: { vi: 'Ba cặp tam giác vuông minh hoạ ba trường hợp đồng dạng.', en: 'Three right-triangle pairs illustrating similarity cases.' } },
           { text: { vi: 'Tỉ số hai đường cao tương ứng bằng đúng tỉ số đồng dạng k.', en: 'The ratio of matching altitudes equals the similarity ratio k.' }, svg: picAltitude, alt: { vi: 'Hai tam giác đồng dạng có tỉ số đường cao bằng k.', en: 'Two similar triangles whose altitudes have ratio k.' } },
-          { text: { vi: 'Hình đồng dạng phối cảnh phóng to hoặc thu nhỏ từ tâm O.', en: 'Homothety enlarges or shrinks a figure from center O.' }, svg: picHomo, alt: { vi: 'Hình chữ nhật đồng dạng phối cảnh qua tâm O.', en: 'Homothetic rectangles from center O.' } }
+          { text: { vi: 'Hình đồng dạng phối cảnh phóng to hoặc thu nhỏ từ tâm O.', en: 'Homothety enlarges or shrinks a figure from centre O.' }, svg: picHomo, alt: { vi: 'Hình chữ nhật đồng dạng phối cảnh qua tâm O.', en: 'Homothetic rectangles from centre O.' } }
         ],
         links: [
           {

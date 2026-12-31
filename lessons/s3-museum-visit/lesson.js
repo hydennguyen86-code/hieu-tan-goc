@@ -200,7 +200,7 @@
         blocks: [
           { type: 'text', text: {
             vi: 'Thăm di tích cần cộng giờ qua mốc 60 phút, xem giờ mở cửa và tính đủ tiền vé.',
-            en: 'A smooth heritage visit combines crossing-the-hour time addition, checking opening hours, and totaling every ticket.'
+            en: 'A smooth heritage visit combines crossing-the-hour time addition, checking opening hours, and totalling every ticket.'
           } },
           { type: 'chain', title: { vi: 'Mẹo cộng 45 phút qua mốc giờ và giữ gìn di tích', en: 'Crossing-the-hour tip and heritage care' }, items: [
             { svg: picClockAdd, alt: { vi: 'Ba đồng hồ 8:25, 9:00 và 9:10: thêm 35 phút thì tròn 9:00, thêm 10 phút nữa là 9:10.', en: 'Three clocks, 8:25, 9:00 and 9:10: add 35 min to reach 9:00, then 10 min more to reach 9:10.' },

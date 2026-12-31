@@ -651,7 +651,7 @@
               { text: q('Kiểm tra thấy củ năng dưới đất đã nhiều rồi mới thả đàn sếu nuôi về đồng kiếm ăn', 'Confirm sedge tubers are plentiful underground before releasing raised cranes to feed') }
             ],
             wrongFeedback: q('Con xem bước nào phải làm xong trước thì mặt đất và nguồn thức ăn mới sẵn sàng cho bước sau.', 'Check which step must finish first so the ground and food supply are ready for the next step.'),
-            hint: q('Có đốt được lớp cỏ dày khi nó đang chìm dưới nước không, và có nên thả sếu trước khi có củ năng không?', 'Can grass burn while submerged, and should cranes be released before sedge tubers grow?'),
+            hint: q('Ở mỗi việc, đồng cỏ đang ngập hay khô, và đã có thức ăn cho sếu chưa?', 'At each step, is the meadow flooded or dry, and is there food for the cranes yet?'),
             explain: q('Hạ nước trước để lớp cỏ lộ ra thì cán bộ vườn mới đốt dọn được mặt đất. Sau đó trồng cỏ, giữ nhiều mùa khô cho đủ củ rồi mới thả sếu.',
               'Lower water first so exposed grass can be safely burned to clear the soil. Only after replanting sedge and growing lasting tubers should raised cranes be released.')
           },

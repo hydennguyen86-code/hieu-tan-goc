@@ -139,8 +139,8 @@ test('new pictures: marked "Minh hoạ", labels at least size 18, physics as des
   assert.match(m.figure.svg, /Mô hình A/); assert.match(m.figure.svg, /Mô hình B/);
   assert.match(m.figure.svg, /stroke-dasharray="4 3"/, 'model B shows the flame swinging both ways (dashed ghosts)');
   const w = NEW['p7-snd-whatif-water'].figure.svg;
-  assert.match(w, /Trong không khí: nhỏ hơn/); assert.doesNotMatch(w, /Trên không khí/);
-  assert.match(w, /Dưới nước: to, rõ hơn/);
+  assert.match(w, /Trong không khí/); assert.doesNotMatch(w, /Trên không khí/);
+  assert.match(w, /Dưới nước/); assert.doesNotMatch(w, /nhỏ hơn|rõ hơn|quieter|louder/);
   assert.match(NEW['p7-snd-a-fish'].options[1].feedback.vi, /1 500 m\/s/, 'same water speed as the bar chart');
   assert.ok(JSON.stringify(lesson).indexOf('≈ 1 500 m/s') >= 0, 'the bar chart picMedium still says ≈ 1 500 m/s');
 });

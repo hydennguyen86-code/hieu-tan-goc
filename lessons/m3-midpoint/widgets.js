@@ -78,21 +78,32 @@
     var mPos = 1;
     var collinear = true;
     var log = { testedBetween: false, foundAb8: false, foundCd12: false, testedOff: false };
+    var reported = {};
+
+    /* ctx.done(id) là cách app tích việc; mỗi việc báo một lần, chỉ sau thao tác của bé */
+    function report(done) {
+      Object.keys(done).forEach(function (tid) {
+        if (reported[tid]) return;
+        reported[tid] = true;
+        if (ctx && typeof ctx.done === 'function') ctx.done(tid);
+      });
+    }
+
+    /* gọi sau khi bé dời hoặc nhấc M; lúc mở bài và lúc đổi đoạn, M do widget đặt nên không tính */
+    function record() {
+      var seg = SEGMENTS[segIdx];
+      var st = status(seg.a, mPos, seg.b, collinear);
+      if (st === 'between' && seg.id === 'ab8') log.testedBetween = true;
+      if (st === 'midpoint' && seg.id === 'ab8') log.foundAb8 = true;
+      if (st === 'midpoint' && seg.id === 'cd12') log.foundCd12 = true;
+      if (st === 'outside' || st === 'not-collinear') log.testedOff = true;
+      report(tasksDone(log));
+    }
 
     function render() {
       var seg = SEGMENTS[segIdx];
       var st = status(seg.a, mPos, seg.b, collinear);
       var d = distances(seg.a, mPos, seg.b);
-
-      if (st === 'between' && seg.id === 'ab8') log.testedBetween = true;
-      if (st === 'midpoint' && seg.id === 'ab8') log.foundAb8 = true;
-      if (st === 'midpoint' && seg.id === 'cd12') log.foundCd12 = true;
-      if (st === 'outside' || st === 'not-collinear') log.testedOff = true;
-
-      if (ctx && ctx.onTask) {
-        var done = tasksDone(log);
-        Object.keys(done).forEach(function (tid) { ctx.onTask(tid); });
-      }
 
       var scale = 24, x0 = 26, yLine = 84;
       function sx(cm) { return x0 + cm * scale; }
@@ -153,6 +164,7 @@
       container.querySelectorAll('[data-move]').forEach(function (btn) {
         btn.onclick = function () {
           mPos = Math.max(0, Math.min(14, mPos + Number(btn.getAttribute('data-move'))));
+          record();
           render();
         };
       });
@@ -160,6 +172,7 @@
       if (colBtn) {
         colBtn.onclick = function () {
           collinear = !collinear;
+          record();
           render();
         };
       }

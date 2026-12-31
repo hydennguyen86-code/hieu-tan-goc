@@ -215,7 +215,7 @@ KL.registerLesson({
       "source": "YouTube",
       "title": {
         "vi": "Cùng nhau giữ trường và phố sạch (EN)",
-        "en": "Keeping our school and neighborhood clean"
+        "en": "Keeping our school and neighbourhood clean"
       },
       "url": "https://www.youtube.com/results?search_query=keeping+neighborhood+clean+for+kids"
     }

@@ -142,7 +142,7 @@
     /* Đáy 9 và 5, cạnh bên trái 4, chân lệch 1: 30 đơn vị hình cho 1 cm. */
     var u = 30, x = 70, y = 36, h = Math.sqrt(15) * u;
     FIG['m6-sh-measure-de1'] = svg(188, poly([[x, y + h], [x + 9 * u, y + h], [x + 6 * u, y], [x + u, y]], FILL) + text([x + 3.5 * u, y - 10], '5 cm', { color: BLUE }) + text([x + 4.5 * u, y + h + 26], '9 cm', { color: BLUE }) + text([x, y + h / 2 + 2], '4 cm', { anchor: 'end', color: BLUE }),
-      'Hình thang có hai đáy 9 cm và 5 cm, một cạnh bên nằm nghiêng dài 4 cm. Cạnh bên kia chưa ghi số đo.', 'A trapezoid with bases 9 cm and 5 cm and one slanted side of 4 cm. The other slanted side has no measurement.');
+      'Hình thang có hai đáy 9 cm và 5 cm, một cạnh bên nằm nghiêng dài 4 cm. Cạnh bên kia chưa ghi số đo.', 'A trapezium with bases 9 cm and 5 cm and one slanted side of 4 cm. The other slanted side has no measurement.');
   })();
   (function () {
     /* 25 đơn vị hình cho 1 m. */
@@ -160,7 +160,7 @@
       poly([[114, 164], [180, 206], [114, 248], [48, 206]], WATER) + cut([147, 185], [81, 227], 18) + poly([[236, 244], [360, 244], [330, 168], [266, 168]], PINK) + cut([298, 168], [298, 244], 14) +
       text([28, 40], 'A', { color: BLUE }) + text([222, 40], 'B', { color: BLUE }) + text([28, 178], 'C', { color: BLUE }) + text([222, 178], 'D', { color: BLUE }),
       'Hình A là hình chữ nhật, nét đứt là một đường chéo. Hình B là hình bình hành, nét đứt qua trung điểm hai cạnh đáy. Hình C là hình thoi, nét đứt qua trung điểm hai cạnh đối. Hình D là hình thang cân, nét đứt qua trung điểm hai đáy.',
-      'Shape A is a rectangle with a dashed diagonal. Shape B is a parallelogram, dashed line through the midpoints of its bases. Shape C is a rhombus, dashed line through the midpoints of two opposite sides. Shape D is an isosceles trapezoid, dashed line through the midpoints of its bases.');
+      'Shape A is a rectangle with a dashed diagonal. Shape B is a parallelogram, dashed line through the midpoints of its bases. Shape C is a rhombus, dashed line through the midpoints of two opposite sides. Shape D is an isosceles trapezium, dashed line through the midpoints of its bases.');
   })();
   (function () {
     /* Lưới 4 hàng 6 cột, ô 42; d nằm giữa cột 3 và cột 4. */
@@ -761,17 +761,17 @@
           'Vy measures a four-sided shape and finds that its two diagonals are equal in length. She concludes that it is a rectangle. Which comment is right?',
           [
             o('Vy đúng, vì chỉ hình chữ nhật mới có điều đó', 'Vy is right: only rectangles have this', 'Con nhớ lại các hình đã học. Còn hình nào khác cũng có hai đường chéo bằng nhau?', 'Think back to the shapes you know. Which other shape also has two equal diagonals?'), // lỗi: coi tính chất chung là của riêng hình chữ nhật
-            o('Chưa chắc, đó có thể là hình thang cân', 'Not certain: it may be an isosceles trapezoid', 'Hình thang cân cũng có hai đường chéo bằng nhau, nên chỉ biết vậy thì chưa đủ.', 'An isosceles trapezoid also has equal diagonals, so this fact alone is not enough.', true),
+            o('Chưa chắc, đó có thể là hình thang cân', 'Not certain: it may be an isosceles trapezium', 'Hình thang cân cũng có hai đường chéo bằng nhau, nên chỉ biết vậy thì chưa đủ.', 'An isosceles trapezium also has equal diagonals, so this fact alone is not enough.', true),
             o('Vy sai, đó chắc chắn là hình thoi', 'Vy is wrong: it must be a rhombus', 'Ở hình thoi, hai đường chéo vuông góc với nhau, còn độ dài thì có thể khác nhau.', 'In a rhombus the diagonals are at right angles, but their lengths may differ.'), // lỗi: lẫn đường chéo bằng nhau với vuông góc
             o('Vy sai, đường chéo hình chữ nhật không bằng nhau', 'Vy is wrong: a rectangle’s diagonals are not equal', 'Con lấy thước đo hai đường chéo của một tờ giấy hình chữ nhật rồi so lại.', 'Measure the two diagonals of a rectangular sheet of paper and compare them.') // lỗi: nhớ sai tính chất hình chữ nhật
           ],
           'Hình chữ nhật có hai đường chéo bằng nhau, hình thang cân cũng vậy. Muốn kết luận là hình chữ nhật thì cần xét thêm các góc.',
-          'A rectangle has equal diagonals, and so does an isosceles trapezoid. To conclude that it is a rectangle, the angles must be checked too.'),
+          'A rectangle has equal diagonals, and so does an isosceles trapezium. To conclude that it is a rectangle, the angles must be checked too.'),
         q('m6-sh-measure-de1', 'explain', 'm6-sh-measure', SH,
           'Hình thang ở hình đã biết ba cạnh. Muốn dùng công thức tính diện tích hình thang, con còn thiếu số đo nào?',
-          'Three sides of the trapezoid shown are known. Which measurement is still missing for the area formula of a trapezoid?',
+          'Three sides of the trapezium shown are known. Which measurement is still missing for the area formula of a trapezium?',
           [
-            o('Chiều cao', 'The height', 'Diện tích hình thang là (a + b) · h : 2. Đã có hai đáy, còn thiếu chiều cao h.', 'The area of a trapezoid is (a + b) · h : 2. Both bases are given; the height h is missing.', true),
+            o('Chiều cao', 'The height', 'Diện tích hình thang là (a + b) · h : 2. Đã có hai đáy, còn thiếu chiều cao h.', 'The area of a trapezium is (a + b) · h : 2. Both bases are given; the height h is missing.', true),
             o('Cạnh bên còn lại', 'The other slanted side', 'Biết thêm cạnh này thì tính được chu vi. Công thức diện tích dùng những số đo nào?', 'With this side you could find the perimeter. Which measures does the area formula use?'), // lỗi: lẫn dữ kiện của chu vi và diện tích
             o('Chu vi', 'The perimeter', 'Chu vi là độ dài đi quanh hình. Con viết công thức diện tích ra rồi xem còn thiếu chữ nào.', 'The perimeter is the distance around the shape. Write the area formula and see which letter is missing.'), // lỗi: nghĩ diện tích tính từ chu vi
             o('Không cần gì nữa', 'Nothing more', 'Cách này lấy (9 + 5) · 4 : 2, nhưng cạnh 4 cm nằm nghiêng. Nó có vuông góc với hai đáy không?', 'This would use (9 + 5) · 4 : 2, but the 4 cm side is slanted. Is it at right angles to the bases?') // lỗi: coi cạnh bên là chiều cao
@@ -796,7 +796,7 @@
             o('Hình A', 'Shape A', 'Đường chéo chia hình chữ nhật thành hai nửa bằng nhau, nhưng gấp theo đường đó thì hai góc thò ra ngoài.', 'The diagonal cuts the rectangle into equal halves, but if you fold along it, two corners stick out.'), // lỗi: coi hai nửa bằng nhau là đủ
             o('Hình B', 'Shape B', 'Con tưởng tượng gấp hình bình hành theo đường này. Hai phần có cùng nghiêng về một phía không?', 'Imagine folding the parallelogram along this line. Do both parts lean the same way?'), // lỗi: coi đường qua trung điểm hai cạnh luôn là trục
             o('Hình C', 'Shape C', 'Đường này đi qua trung điểm hai cạnh đối của hình thoi. Trục của hình thoi là những đường nào?', 'This line joins the midpoints of two opposite sides of the rhombus. Which lines are the axes of a rhombus?'), // lỗi: lẫn trục hình thoi với trục hình chữ nhật
-            o('Hình D', 'Shape D', 'Gấp hình thang cân theo đường qua trung điểm hai đáy thì hai cạnh bên chồng khít lên nhau.', 'Fold the isosceles trapezoid along the line through the midpoints of its bases, and the slanted sides fit exactly.', true)
+            o('Hình D', 'Shape D', 'Gấp hình thang cân theo đường qua trung điểm hai đáy thì hai cạnh bên chồng khít lên nhau.', 'Fold the isosceles trapezium along the line through the midpoints of its bases, and the slanted sides fit exactly.', true)
           ],
           'Chia thành hai nửa bằng nhau chưa đủ. Gấp theo đường đó, hai nửa phải chồng khít lên nhau.',
           'Cutting into two equal halves is not enough. When folded along the line, the halves must fit exactly on each other.', FIG['m6-sy-axis-de1']),
@@ -835,7 +835,7 @@
           'A half-turn turns each digit and also reverses their order. Both effects must be checked together.', FIG['m6-sy-center-de2']),
         q('m6-sy-apply-de1', 'real-world', 'm6-sy-apply', SY,
           'Con gấp đôi tờ giấy rồi cắt một mảnh sát nếp gấp như hình. Mở ra được một hình thang cân. Đáy lớn, đáy nhỏ và chiều cao dài bao nhiêu?',
-          'You fold a sheet of paper in half and cut out a piece along the fold, as shown. It opens into an isosceles trapezoid. How long are the longer base, the shorter base and the height?',
+          'You fold a sheet of paper in half and cut out a piece along the fold, as shown. It opens into an isosceles trapezium. How long are the longer base, the shorter base and the height?',
           [
             o('7 cm; 4 cm; 6 cm', '7 cm; 4 cm; 6 cm', 'Đây là số đo của mảnh còn gấp. Mở tờ giấy ra thì phần bên kia nếp gấp hiện thêm.', 'These are the measurements while folded. When you open the paper, the part on the other side of the fold appears.'), // lỗi: quên nửa bên kia nếp gấp
             o('14 cm; 8 cm; 6 cm', '14 cm; 8 cm; 6 cm', 'Hai đáy đi ngang qua nếp gấp nên dài gấp đôi. Chiều cao nằm dọc nếp gấp nên giữ nguyên.', 'The bases cross the fold, so they double. The height runs along the fold, so it stays the same.', true),

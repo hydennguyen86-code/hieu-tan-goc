@@ -211,14 +211,14 @@
               'The cotton bag is bigger but weighs only 150 g, while the pebble is 420 g. Which number is greater?') },
           { text: B('Viên sỏi nhỏ, nặng hơn 370 g', 'The small pebble, by 370 g'),
             hint: B('Con tính lại phép trừ 420 − 150 cẩn thận (nhớ mượn 1 ở hàng trăm).',
-              'Recheck 420 - 150 carefully (remember to borrow from the hundreds).') },
+              'Recheck 420 − 150 carefully (remember to borrow from the hundreds).') },
           { text: B('Hai vật nặng bằng nhau, đều nhỏ hơn 500 g', 'Both weigh the same, both under 500 g'),
             hint: B('So trực tiếp hai số gam: 420 g và 150 g chênh nhau bao nhiêu?',
               'Compare the grams directly: what is the difference between 420 g and 150 g?') }
         ],
         correct: 0,
         proof: B('420 g > 150 g nên viên sỏi nhỏ nặng hơn, và nặng hơn 420 − 150 = 270 g.',
-          '420 g > 150 g so the small pebble is heavier by 420 - 150 = 270 g.')
+          '420 g > 150 g so the small pebble is heavier by 420 − 150 = 270 g.')
       }
     ],
     done: B('Con đã giúp Mèo Mun hiểu rõ: cùng chất liệu đặc thì vật nặng hơn chắc chắn to hơn, còn khác chất liệu thì có lúc đúng có lúc sai.',

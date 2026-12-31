@@ -135,7 +135,7 @@
             range: B('H, He, C, O, Na, Al', 'H, He, C, O, Na, Al'),
             keep: B('trạng thái trung hoà điện (p = e, điện tích = 0)', 'electrically neutral state (p = e, charge = 0)'),
             rule: B('proton mang điện +1, electron mang điện −1, còn neutron không mang điện nên n không cần bằng p',
-              'protons have +1 charge, electrons -1, and neutrons 0, so n does not need to equal p')
+              'protons have +1 charge, electrons −1, and neutrons 0, so n does not need to equal p')
           }
         }
       ],
@@ -166,11 +166,11 @@
       title: B('Trung hoà điện là do số proton bằng số electron, không phải neutron', 'Electrical neutrality means protons equal electrons, not neutrons'),
       lines: [
         B('Proton mang điện dương (+1), electron mang điện âm (−1), còn neutron không mang điện (0).',
-          'Protons carry positive charge (+1), electrons carry negative charge (-1), and neutrons carry no charge (0).'),
+          'Protons carry positive charge (+1), electrons carry negative charge (−1), and neutrons carry no charge (0).'),
         B('Nguyên tử sodium (Na) có 11 proton, 12 neutron và 11 electron: điện tích bằng 0 nhưng 12 ≠ 11.',
-          'A Sodium (Na) atom has 11 protons, 12 neutrons, and 11 electrons: charge is 0 yet 12 != 11.'),
+          'A Sodium (Na) atom has 11 protons, 12 neutrons, and 11 electrons: charge is 0 yet 12 ≠ 11.'),
         B('Tương tự, hydrogen (1p, 0n, 1e) và aluminium (13p, 14n, 13e) đều trung hoà điện dù số neutron khác số proton. Vậy câu của Hà sai.',
-          'Likewise, Hydrogen (1p, 0n, 1e) and Aluminium (13p, 14n, 13e) are neutral with n != p. So Ha is wrong.')
+          'Likewise, Hydrogen (1p, 0n, 1e) and Aluminium (13p, 14n, 13e) are neutral with n ≠ p. So Ha is wrong.')
       ],
       limit: B('Một số nguyên tử nhẹ như helium (2p, 2n), carbon (6p, 6n) và oxygen (8p, 8n) tình cờ có số neutron bằng số proton, nhưng đó không phải quy luật chung cho mọi nguyên tử.',
         'Some light atoms like Helium (2p, 2n), Carbon (6p, 6n), and Oxygen (8p, 8n) happen to have n = p, but that is not a general rule.')
@@ -190,11 +190,11 @@
           { text: B('Chỉ các electron ở lớp vỏ ngoài cùng mới quyết định nguyên tử có trung hoà hay không.',
             'Only the electrons in the outermost shell decide whether an atom is neutral.'),
             hint: B('Mọi electron ở cả 3 lớp vỏ đều mang điện âm (−1), nên phải đếm tổng 11 electron so với 11 proton.',
-              'Every electron across all shells carries -1 charge, so total electrons (11) must match total protons (11).') }
+              'Every electron across all shells carries −1 charge, so total electrons (11) must match total protons (11).') }
         ],
         correct: 0,
         proof: B('Tổng điện tích chỉ phụ thuộc proton (+1) và electron (−1): (+11) + (−11) = 0; 12 neutron mang điện 0 nên không làm lệch điện tích.',
-          'Net charge depends only on protons (+1) and electrons (-1): (+11) + (-11) = 0; 12 neutral neutrons add zero charge.')
+          'Net charge depends only on protons (+1) and electrons (−1): (+11) + (−11) = 0; 12 neutral neutrons add zero charge.')
       },
       {
         id: 'xp-tc-at-charge',
@@ -214,7 +214,7 @@
         ],
         correct: 0,
         proof: B('Vì mỗi proton mang điện +1 và mỗi electron mang điện −1, nguyên tử trung hoà luôn có số p = số e.',
-          'Since each proton has +1 charge and each electron -1, neutrality always requires p = e.')
+          'Since each proton has +1 charge and each electron −1, neutrality always requires p = e.')
       },
       {
         id: 'xp-tc-at-fluorine',
@@ -234,7 +234,7 @@
         ],
         correct: 0,
         proof: B('Trung hoà điện nên số e = số p = 9; khối lượng p + n ≈ 19 amu nên số n = 19 − 9 = 10.',
-          'Neutrality gives e = p = 9; mass p + n ≈ 19 amu gives n = 19 - 9 = 10.')
+          'Neutrality gives e = p = 9; mass p + n ≈ 19 amu gives n = 19 − 9 = 10.')
       }
     ],
     done: B('Con đã giúp Hà phân biệt rõ: nguyên tử trung hoà thì số proton bằng số electron, còn số neutron có thể khác số proton.',

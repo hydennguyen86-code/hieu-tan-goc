@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./helpers');
+const { mountHtmlWidget } = require('./html-widget');
 
 const ID = 'm3-two-step';
 const WIDGET = 'm3-two-step/two-step-builder';
@@ -76,7 +77,7 @@ test('m3-two-step: numeric answers, summary.links, and connect SVG bridges', () 
   const a1 = L.steps.apply.questions.find((q) => q.id === 'm3ts-a1');
   const a1Right = a1.options.find((o) => o.correct);
   assert.ok(a1Right.text.vi.includes(String(16 + (16 + 8))));
-  assert.equal(L.version, 2);
+  assert.equal(L.version, 3);
 });
 
 test('Rule 91: mọi chữ SVG nằm gọn trong khung và không chữ nào dưới 18px', () => {
@@ -140,4 +141,26 @@ test('m3-two-step: a2 is not the widget sharing problem (18 + 6, : 4)', () => {
   assert.ok(!/>[^<]*\b(18|24)\b/.test(a2.figure.svg) && !/\b(18|24)\b/.test(JSON.stringify(a2.prompt)), 'no numbers of the widget problem p-share');
   const share = KL.widgets['m3-two-step/two-step-builder'].model.problems().find((p) => p.id === 'p-share');
   assert.notDeepEqual([share.a, share.b, share.c], [15, 13, 4]);
+});
+
+test('m3-two-step: every explore task reaches ctx.done once, only after a fully correct check', () => {
+  const { KL } = load({ lessons: [ID] });
+  const W = KL.widgets[WIDGET], tasks = Array.from(KL.lessons[ID].steps.explore.tasks, (t) => t.id);
+  const w = mountHtmlWidget(W);
+  assert.deepEqual(w.calls, [], 'mounting reports nothing');
+  w.press('data-check', 1);
+  assert.deepEqual(w.calls, [], 'checking with nothing chosen is not enough');
+
+  const want = [];
+  W.model.problems().forEach((p, i) => {
+    const wrong2 = p.op2Choices.find((c) => c.id !== p.correctOp2Id).id;
+    w.press('data-prob', i).press('data-sub', p.correctSubQ).press('data-op1', p.correctOp1Id).press('data-op2', wrong2).press('data-check', 1);
+    assert.deepEqual(w.calls, want, p.id + ': a wrong step 2 reports nothing');
+    w.press('data-op2', p.correctOp2Id);
+    assert.deepEqual(w.calls, want, p.id + ': the right choices without Check report nothing');
+    w.press('data-check', 1, 2);
+    want.push(p.taskId);
+    assert.deepEqual(w.calls, want, p.id + ': reported once');
+  });
+  assert.deepEqual(w.calls, tasks, 'all lesson tasks, each once');
 });

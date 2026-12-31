@@ -1,4 +1,4 @@
-/* Widget for m8-quadrilaterals: explore 360-degree angle sum and isosceles trapezoid properties. */
+/* Widget for m8-quadrilaterals: explore 360-degree angle sum and isosceles trapezium properties. */
 (function (root) {
   'use strict';
 
@@ -69,7 +69,7 @@
     },
     iso: {
       vi: 'Hình thang cân',
-      en: 'Isosceles trapezoid',
+      en: 'Isosceles trapezium',
       pts: [{ x: 135, y: 50 }, { x: 265, y: 50 }, { x: 325, y: 170 }, { x: 75, y: 170 }]
     },
     counter: {
@@ -200,11 +200,11 @@
         },
         iso: {
           vi: 'Hình thang cân: hai góc kề đáy bằng nhau, AD = BC và AC = BD.',
-          en: 'Isosceles trapezoid: equal base angles, AD = BC, and AC = BD.'
+          en: 'Isosceles trapezium: equal base angles, AD = BC, and AC = BD.'
         },
         counter: {
           vi: 'Hình bình hành này cũng là hình thang: AD = BC nhưng hai góc kề đáy khác nhau, AC ≠ BD → không cân.',
-          en: 'This parallelogram is also a trapezoid: AD = BC, yet its base angles differ and AC ≠ BD → not isosceles.'
+          en: 'This parallelogram is also a trapezium: AD = BC, yet its base angles differ and AC ≠ BD → not isosceles.'
         }
       }[state.mode];
       var measures = 'AD = ' + len[0] + ', BC = ' + len[1] + ' · AC = ' + len[2] + ', BD = ' + len[3];

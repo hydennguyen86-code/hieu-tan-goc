@@ -432,7 +432,7 @@
       q('điểm tựa', 'fulcrum')
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'Vớ Va Vớ Vẩn', verified: '2026-12-30', title: q('Giếng khoan bơm tay ở sân giếng làng', 'A village hand-pump well (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=5iznm5B5Yd8' },
+      { kind: 'video', lang: 'vi', source: 'Vớ Va Vớ Vẩn', verified: '2026-12-30', title: q('Tự làm mô hình giếng bơm tay ở sân giếng làng', 'Making a model of a village hand-pump well (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=5iznm5B5Yd8' },
       { kind: 'video', lang: 'en', source: 'WEDC Publications', verified: '2026-12-30', title: q('Phần lớn bơm tay chạy thế nào (tiếng Anh)', 'How most types of handpump work'), url: 'https://www.youtube.com/watch?v=abcB13M9gnQ' }
     ],
     steps: {

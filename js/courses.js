@@ -62,21 +62,25 @@
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 4', en: 'Grade 4 maths' },
       chapters: [
-        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-expressions', 'm4-flag-gaps'] },
+        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-even-odd', 'm4-expressions', 'm4-flag-gaps'] },
         { title: { vi: 'Góc và đơn vị đo góc', en: 'Angles' }, ids: ['m4-angles'] },
+        { title: { vi: 'Đường thẳng vuông góc, song song', en: 'Perpendicular and parallel lines' }, ids: ['m4-parallel-lines'] },
         { title: { vi: 'Số có nhiều chữ số', en: 'Large numbers' }, ids: ['m4-big-numbers', 'm4-compare-round'] },
         { title: { vi: 'Phép cộng và phép trừ', en: 'Addition and subtraction' }, ids: ['m4-sum-difference'] },
-        { title: { vi: 'Một số đại lượng', en: 'Some quantities' }, ids: ['m4-mass-units', 'm4-century'] },
-        { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-multiply-2digit', 'm4-divide-2digit'] },
+        { title: { vi: 'Một số đại lượng', en: 'Some quantities' }, ids: ['m4-mass-units', 'm4-area-units', 'm4-seconds', 'm4-century'] },
+        { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-smart-calc', 'm4-multiply-2digit', 'm4-divide-2digit'] },
+        { title: { vi: 'Dãy số liệu và biểu đồ cột', en: 'Data series and bar charts' }, ids: ['m4-data-series', 'm4-bar-charts'] },
         { title: { vi: 'Số trung bình cộng', en: 'The mean' }, ids: ['m4-average'] },
-        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions'] }
+        { title: { vi: 'Bài toán rút về đơn vị', en: 'Finding one first' }, ids: ['m4-unit-rate'] },
+        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-compare-fractions', 'm4-add-fractions', 'm4-multiply-fractions'] }
       ] },
     { id: 'khoahoc4', grade: 4, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 4', en: 'Grade 4 science' },
       chapters: [
         { title: { vi: 'Chất: nước và không khí', en: 'Matter: water and air' }, ids: ['s4-water', 's4-water-cycle', 's4-air', 's4-wind'] },
-        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s4-nutrition-diseases', 's4-food-label', 's4-drowning-safety'] }
+        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car', 's4-sound', 's4-light', 's4-keep-heat'] },
+        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s4-body-exchange', 's4-food-chains', 's4-fungi'] },
+        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s4-nutrition-diseases', 's4-balanced-meals', 's4-food-label', 's4-drowning-safety'] }
       ] },
     { id: 'toan8', grade: 8, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math8',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 8', en: 'Grade 8 maths' },
@@ -119,19 +123,30 @@
     { id: 'toan5', grade: 5, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
       chapters: [
-        { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals'] },
+        { title: { vi: 'Hỗn số', en: 'Mixed numbers' }, ids: ['m5-mixed-numbers'] },
+        { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals', 'm5-round-decimals', 'm5-measure-decimals', 'm5-decimal-ops'] },
+        { title: { vi: 'Phần trăm', en: 'Percentages' }, ids: ['m5-percent'] },
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
-        { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-difference-ratio', 'm5-map-scale'] },
+        { title: { vi: 'Hình tam giác, hình thang', en: 'Triangles and trapeziums' }, ids: ['m5-triangle-area'] },
+        { title: { vi: 'Hình tròn', en: 'Circles' }, ids: ['m5-circle'] },
+        { title: { vi: 'Hình khai triển và diện tích mặt hộp', en: 'Nets and surface area of boxes' }, ids: ['m5-nets', 'm5-box-surface'] },
+        { title: { vi: 'Thể tích', en: 'Volume' }, ids: ['m5-volume'] },
+        { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-sum-ratio', 'm5-difference-ratio', 'm5-map-scale'] },
         { title: { vi: 'Sử dụng máy tính cầm tay', en: 'Using a calculator' }, ids: ['m5-calculator'] },
         { title: { vi: 'Số đo thời gian', en: 'Measures of time' }, ids: ['m5-time-calc'] },
+        { title: { vi: 'Biểu đồ hình quạt tròn', en: 'Pie charts' }, ids: ['m5-pie-charts'] },
+        { title: { vi: 'Số lần lặp lại của một kết quả', en: 'How often a result comes up' }, ids: ['m5-repeat-count'] },
         { title: { vi: 'Chuyển động đều', en: 'Steady motion' }, ids: ['m5-speed'] }
       ] },
     { id: 'khoahoc5', grade: 5, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 5', en: 'Grade 5 science' },
       chapters: [
-        { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] },
-        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] }
+        { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures', 's5-new-substance'] },
+        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit', 's5-fuels', 's5-clean-energy'] },
+        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-new-plants', 's5-animal-young', 's5-life-cycles'] },
+        { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
+        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] },
+        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s5-environment'] }
       ] },
     { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math6',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 6', en: 'Grade 6 maths' },
@@ -227,10 +242,10 @@
         { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-directions', 's3-school-route', 's3-sun-shadow', 's3-day-night', 's3-day-length', 's3-climate-zones', 's3-weather-chance', 's3-rain-gauge', 's3-climate-temps', 's3-landforms', 's3-mountain-heights'] },
         { title: { vi: 'Chất và năng lượng quanh em (mở rộng)', en: 'Materials and energy around you (extension)' }, ids: ['s3-materials', 's3-states', 's3-heat', 's3-static'] }
       ] },
-    { id: 'toan1', grade: 1, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 1', en: 'Grade 1 maths' }, chapters: [{ title: { vi: 'Các số từ 0 đến 10', en: 'Numbers 0 to 10' }, ids: ['m1-numbers-10', 'm1-compare', 'm1-part-whole'] }, { title: { vi: 'Phép cộng, phép trừ trong phạm vi 10', en: 'Adding and subtracting within 10' }, ids: ['m1-add-sub-10', 'm1-word-problems'] }, { title: { vi: 'Vị trí', en: 'Position' }, ids: ['m1-position'] }, { title: { vi: 'Hình phẳng', en: 'Flat shapes' }, ids: ['m1-shapes'] }, { title: { vi: 'Hình khối', en: 'Solid shapes' }, ids: ['m1-solids'] }, { title: { vi: 'Các số đến 100', en: 'Numbers to 100' }, ids: ['m1-numbers-100', 'm1-add-sub-100'] }, { title: { vi: 'Độ dài', en: 'Length' }, ids: ['m1-length-cm'] }, { title: { vi: 'Giờ và ngày', en: 'Clock and days' }, ids: ['m1-clock-week'] }] },
-    { id: 'tnxh1', grade: 1, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 1', en: 'Grade 1 nature & society' }, chapters: [{ title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s1-senses', 's1-body-parts', 's1-healthy-body'] }, { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s1-sky', 's1-weather'] }, { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s1-plants-animals'] }, { title: { vi: 'Cộng đồng địa phương', en: 'Local community' }, ids: ['s1-community', 's1-road-safety'] }, { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s1-family-home'] }, { title: { vi: 'Trường học', en: 'School' }, ids: ['s1-school'] }] },
+    { id: 'toan1', grade: 1, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 1', en: 'Grade 1 maths' }, chapters: [{ title: { vi: 'Các số từ 0 đến 10', en: 'Numbers 0 to 10' }, ids: ['m1-numbers-10', 'm1-compare', 'm1-part-whole'] }, { title: { vi: 'Phép cộng, phép trừ trong phạm vi 10', en: 'Adding and subtracting within 10' }, ids: ['m1-add-sub-10', 'm1-word-problems'] }, { title: { vi: 'Vị trí', en: 'Position' }, ids: ['m1-position'] }, { title: { vi: 'Hình phẳng', en: 'Flat shapes' }, ids: ['m1-shapes', 'm1-make-shapes'] }, { title: { vi: 'Hình khối', en: 'Solid shapes' }, ids: ['m1-solids'] }, { title: { vi: 'Các số đến 100', en: 'Numbers to 100' }, ids: ['m1-numbers-100', 'm1-add-sub-100'] }, { title: { vi: 'Độ dài', en: 'Length' }, ids: ['m1-length-cm'] }, { title: { vi: 'Giờ và ngày', en: 'Clock and days' }, ids: ['m1-clock-week'] }] },
+    { id: 'tnxh1', grade: 1, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 1', en: 'Grade 1 nature & society' }, chapters: [{ title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s1-senses', 's1-senses-care', 's1-body-parts', 's1-healthy-body'] }, { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s1-sky', 's1-weather'] }, { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s1-plants-animals'] }, { title: { vi: 'Cộng đồng địa phương', en: 'Local community' }, ids: ['s1-community', 's1-road-safety'] }, { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s1-family-home'] }, { title: { vi: 'Trường học', en: 'School' }, ids: ['s1-school'] }] },
     { id: 'tnxh2', grade: 2, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 2', en: 'Grade 2 nature & society' }, chapters: [{ title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s2-habitats', 's2-habitat-care'] }, { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s2-seasons', 's2-floods-landslides'] }, { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s2-bones-muscles', 's2-breathing', 's2-urinary'] }, { title: { vi: 'Gia đình và cộng đồng', en: 'Family and community' }, ids: ['s2-family-work', 's2-home-safety', 's2-school-events', 's2-transport', 's2-traffic-signs', 's2-shopping'] }] },
-    { id: 'toan2', grade: 2, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 2', en: 'Grade 2 maths' }, chapters: [{ title: { vi: 'Phép cộng, phép trừ trong phạm vi 20', en: 'Adding and subtracting within 20' }, ids: ['m2-add-sub-20', 'm2-number-line', 'm2-sum-parts', 'm2-more-less'] }, { title: { vi: 'Làm quen với khối lượng, dung tích', en: 'Mass and capacity' }, ids: ['m2-kg-litre'] }, { title: { vi: 'Phép cộng, phép trừ (có nhớ) trong phạm vi 100', en: 'Adding and subtracting with regrouping within 100' }, ids: ['m2-add-sub-100'] }, { title: { vi: 'Phép nhân, phép chia', en: 'Multiplication and division' }, ids: ['m2-times-2-5', 'm2-times-parts'] }, { title: { vi: 'Các số trong phạm vi 1 000', en: 'Numbers to 1,000' }, ids: ['m2-numbers-1000'] }, { title: { vi: 'Phép cộng, phép trừ trong phạm vi 1 000', en: 'Adding and subtracting within 1,000' }, ids: ['m2-add-sub-1000'] }, { title: { vi: 'Tiền Việt Nam', en: 'Vietnamese money' }, ids: ['m2-money'] }, { title: { vi: 'Ngày, giờ và tờ lịch', en: 'Days, hours and calendars' }, ids: ['m2-clock'] }, { title: { vi: 'Độ dài và đơn vị đo độ dài', en: 'Length and its units' }, ids: ['m2-lengths'] }, { title: { vi: 'Hình phẳng và hình khối', en: 'Flat shapes and solids' }, ids: ['m2-points-lines', 'm2-lines-solids'] }, { title: { vi: 'Thống kê và khả năng xảy ra', en: 'Data and chance' }, ids: ['m2-pictograph', 'm2-chance'] }] }
+    { id: 'toan2', grade: 2, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 2', en: 'Grade 2 maths' }, chapters: [{ title: { vi: 'Phép cộng, phép trừ trong phạm vi 20', en: 'Adding and subtracting within 20' }, ids: ['m2-add-sub-20', 'm2-number-line', 'm2-sum-parts', 'm2-more-less'] }, { title: { vi: 'Làm quen với khối lượng, dung tích', en: 'Mass and capacity' }, ids: ['m2-kg-litre'] }, { title: { vi: 'Phép cộng, phép trừ (có nhớ) trong phạm vi 100', en: 'Adding and subtracting with regrouping within 100' }, ids: ['m2-add-sub-100', 'm2-left-to-right'] }, { title: { vi: 'Phép nhân, phép chia', en: 'Multiplication and division' }, ids: ['m2-times-2-5', 'm2-times-parts'] }, { title: { vi: 'Các số trong phạm vi 1 000', en: 'Numbers to 1,000' }, ids: ['m2-estimate-tens', 'm2-numbers-1000'] }, { title: { vi: 'Phép cộng, phép trừ trong phạm vi 1 000', en: 'Adding and subtracting within 1,000' }, ids: ['m2-add-sub-1000'] }, { title: { vi: 'Tiền Việt Nam', en: 'Vietnamese money' }, ids: ['m2-money'] }, { title: { vi: 'Ngày, giờ và tờ lịch', en: 'Days, hours and calendars' }, ids: ['m2-clock'] }, { title: { vi: 'Độ dài và đơn vị đo độ dài', en: 'Length and its units' }, ids: ['m2-lengths'] }, { title: { vi: 'Hình phẳng và hình khối', en: 'Flat shapes and solids' }, ids: ['m2-points-lines', 'm2-lines-solids'] }, { title: { vi: 'Thống kê và khả năng xảy ra', en: 'Data and chance' }, ids: ['m2-pictograph', 'm2-chance'] }] }
   ];
 
   var C = KL.courses = {

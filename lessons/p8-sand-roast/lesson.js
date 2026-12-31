@@ -423,7 +423,7 @@
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'Hương Vị Đồng Quê', verified: '2026-12-30', title: q('Đậu phộng rang cát ở Bến Tre', 'Sand-roasted peanuts in Ben Tre (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=9Ye4sIoF5EM' },
-      { kind: 'video', lang: 'en', source: 'CookingWithAba!', verified: '2026-12-30', title: q('Rang đậu phộng bằng cát ở Ghana (tiếng Anh)', 'How to Roast Groundnut/Peanut with Sand'), url: 'https://www.youtube.com/watch?v=NDUUrT7qR_U' }
+      { kind: 'video', lang: 'en', source: 'StreetFood Bee', verified: '2026-12-30', title: q('Rang đậu phộng trong cát ở Bangladesh (tên tiếng Anh)', 'How to roast peanuts in sand, Bangladesh'), url: 'https://www.youtube.com/watch?v=pSsX66be7jY' }
     ],
     steps: {
       hook: {

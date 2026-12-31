@@ -235,7 +235,7 @@
         ],
         correct: 0,
         proof: B('Với Al₃O₂ thì 3 × 3 = 9 khác 2 × 2 = 4, không cân bằng tay nối. Đổi đúng tỉ lệ x : y = 2 : 3 cho 3 × 2 = 2 × 3 = 6 tay nối, công thức là Al₂O₃.',
-          'In Al₃O₂, 3 × 3 = 9 != 2 × 2 = 4. Using x : y = 2 : 3 balances 3 × 2 = 2 × 3 = 6 bonds, giving Al₂O₃.')
+          'In Al₃O₂, 3 × 3 = 9 ≠ 2 × 2 = 4. Using x : y = 2 : 3 balances 3 × 2 = 2 × 3 = 6 bonds, giving Al₂O₃.')
       },
       {
         id: 'xp-va-fe',

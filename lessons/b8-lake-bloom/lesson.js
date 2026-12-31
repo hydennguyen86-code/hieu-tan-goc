@@ -109,7 +109,7 @@
     summary: q('Vì sao hồ thừa chất dinh dưỡng lại hoá xanh, cá chết ngạt, và làm gì để hồ trong trở lại?', 'Why does a lake with too many nutrients turn green and suffocate its fish, and what brings it back?'),
     terms: [q('phú dưỡng', 'eutrophication'), q('chất dinh dưỡng', 'nutrients'), q('tảo nở hoa', 'algal bloom'), q('vi khuẩn lam', 'cyanobacteria, blue-green algae'), q('oxygen hoà tan', 'dissolved oxygen'), q('phân giải', 'decomposition'), q('độc tố', 'toxin')],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'Hải Hoá Học', verified: '2026-12-26', title: q('Hiện tượng phú dưỡng', 'Eutrophication, a short lesson (Vietnamese)'), url: 'https://www.youtube.com/watch?v=hlwxFWTYF6U' },
+      { kind: 'video', lang: 'en', source: 'Hải Hoá Học', verified: '2026-12-26', title: q('Hiện tượng phú dưỡng (tiếng Anh)', 'Eutrophication, a short lesson'), url: 'https://www.youtube.com/watch?v=hlwxFWTYF6U' },
       { kind: 'video', lang: 'vi', source: 'Hiền Như Đỗ', verified: '2026-12-26', title: q('Thế nào là phú dưỡng hoá?', 'What is eutrophication? (Vietnamese)'), url: 'https://www.youtube.com/watch?v=ICTif2qwTh4' },
       { kind: 'video', lang: 'en', source: 'usoceangov', verified: '2026-12-26', title: q('Phú dưỡng là gì? (tiếng Anh, 1 phút)', 'What is eutrophication?'), url: 'https://www.youtube.com/watch?v=92TFJTtuq6k' }
     ],

@@ -616,7 +616,7 @@
               { text: q('Xả và rửa gạo đã ngâm nhiều lần bằng nước sạch cho bớt kiềm', 'Rinse the soaked rice repeatedly with clean water to reduce alkali') }
             ],
             wrongFeedback: q('Con kiểm từng cặp bước: bước đứng trước đã tạo ra thứ mà bước sau cần dùng chưa?', 'Check each pair of steps: does the earlier step produce what the next step needs?'),
-            hint: q('Chưa đốt cây thì đã có tro để hoà nước chưa, và chưa gạn nước trong thì đã có nước để ngâm gạo chưa?', 'Before burning plants do you have ash to mix, and before decanting do you have clear water for soaking?'),
+            hint: q('Với mỗi việc, con hỏi: lúc này mình cần thứ gì trong tay, và thứ ấy từ đâu mà có?', 'For each task, ask: what do I need in hand right now, and where does it come from?'),
             explain: q('Phải đốt rơm cây khô thành tro rồi mới hoà vào nước. Để lắng cặn rồi gạn lấy phần trong xong mới ngâm gạo nếp, và ngâm xong mới rửa gạo nhiều lần cho bớt kiềm trước khi gói.',
               'Dry plants must burn to ash before stirring into water. Only after settling and decanting clear water can you soak the rice, and only after soaking do you rinse away excess alkali.')
           },

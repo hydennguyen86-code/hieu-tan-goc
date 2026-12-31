@@ -255,10 +255,10 @@
       ['sweet', 'Mẫu đã rất ngọt', 'Already very sweet'],
       ['warm', 'Mẫu đang rất nóng', 'Sample is very hot']
     ], 0,
-      q('Giả sử người lớn nhỏ dung dịch iodine vào một mẫu xôi trắng vừa đồ xong, thấy chuyển màu xanh đen đậm. Màu này báo gì?',
-        'Suppose an adult drops iodine solution onto freshly steamed sticky rice and it turns dark blue-black. What does this colour tell you?'),
-      q('Dung dịch iodine hoá xanh đen là dấu hiệu cho biết trong mẫu thử đang có tinh bột.',
-        'Iodine turning blue-black is the test sign that starch is present in the sample.')),
+      q('Giả sử người lớn nhỏ dung dịch iodine vào một mẫu xôi trắng vừa đồ xong, thấy chuyển màu nâu đỏ đậm. Màu này báo gì?',
+        'Suppose an adult drops iodine solution onto freshly steamed sticky rice and it turns dark reddish-brown. What does this colour tell you?'),
+      q('Tinh bột gạo nếp làm iodine hoá nâu đỏ, còn tinh bột gạo tẻ làm iodine hoá xanh đen.',
+        'Sticky-rice starch turns iodine reddish-brown, while ordinary rice starch turns it blue-black.')),
     aCase('a4', [
       ['char', 'Kẹo cháy đen khét', 'Syrup burns black'],
       ['steam', 'Hơi bốc, nước cạn', 'Steam, water drops'],

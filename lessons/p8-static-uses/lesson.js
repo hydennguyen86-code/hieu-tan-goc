@@ -82,7 +82,7 @@
     terms: [q('tĩnh điện', 'static electricity'), q('nhiễm điện', 'charged'), q('trung hoà điện', 'neutral'), q('máy lọc bụi tĩnh điện', 'electrostatic precipitator'), q('bột mực', 'toner'), q('nối đất', 'grounding (earthing)'), q('linh kiện điện tử', 'electronic component'), q('bụi cháy được', 'combustible dust')],
     videos: [
       { kind: 'video', lang: 'vi', source: 'Môi Trường Hợp Nhất', verified: '2026-12-26', title: q('Xử lý khí thải bằng hệ thống lọc bụi tĩnh điện', 'Cleaning waste gas with an electrostatic dust collector (Vietnamese)'), url: 'https://www.youtube.com/watch?v=z-3K_TTXOIY' },
-      { kind: 'video', lang: 'vi', source: 'REXAM', verified: '2026-12-26', title: q('Sơn tĩnh điện là gì? Nguyên lý hoạt động', 'What is electrostatic painting and how does it work? (Vietnamese)'), url: 'https://www.youtube.com/watch?v=FwOkHfrA7BQ' },
+      { kind: 'video', lang: 'en', source: 'REXAM', verified: '2026-12-26', title: q('Sơn tĩnh điện là gì? Nguyên lý hoạt động (tiếng Anh)', 'What is electrostatic painting and how does it work?'), url: 'https://www.youtube.com/watch?v=FwOkHfrA7BQ' },
       { kind: 'video', lang: 'en', source: 'Learn Engineer', verified: '2026-12-26', title: q('Máy lọc bụi tĩnh điện chạy thế nào (tiếng Anh)', 'Electrostatic Precipitator: How does it work'), url: 'https://www.youtube.com/watch?v=i-nFEJPOK3E' }
     ],
     steps: {

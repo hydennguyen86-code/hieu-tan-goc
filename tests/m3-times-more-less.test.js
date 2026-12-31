@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./helpers');
+const { mountHtmlWidget } = require('./html-widget');
 
 const ID = 'm3-times-more-less';
 const WIDGET = 'm3-times-more-less/scale-machine';
@@ -83,7 +84,7 @@ test('m3-times-more-less: numeric answers, summary.links, and connect SVG bridge
   const a2 = L.steps.apply.questions.find((q) => q.id === 'm3tm-a2');
   const a2Right = a2.options.find((o) => o.correct);
   assert.ok(a2Right.text.vi.includes(String(8 + 8 * 4)));
-  assert.equal(L.version, 2);
+  assert.equal(L.version, 3);
 });
 
 test('Rule 91: mọi chữ SVG nằm gọn trong khung và không chữ nào dưới 18px', () => {
@@ -154,4 +155,25 @@ test('m3-times-more-less: pictures before a question do not work it out; widget 
   assert.deepEqual(pairs, [[21, 7], [28, 4], [16, 8], [14, 2]]);
   assert.ok(!pairs.some(([b, s]) => b === 18 && s === 3), 'not p1 (18 and 3)');
   assert.notEqual(30 % 4, 0, '30 cannot be reduced 4 times, so the widget does not show c1 (36 : 4)');
+});
+
+test('m3-times-more-less: every explore task reaches ctx.done once, only after Run or Compare', () => {
+  const { KL } = load({ lessons: [ID] });
+  const w = mountHtmlWidget(KL.widgets[WIDGET]);
+  assert.deepEqual(w.calls, [], 'mounting reports nothing, although a result is already drawn');
+
+  w.press('data-n', 2).press('data-op', 'div').press('data-op', 'mul');
+  assert.deepEqual(w.calls, [], 'choosing without running is not enough');
+  w.press('data-run', 1);
+  assert.deepEqual(w.calls, ['t-mul']);
+  w.press('data-x', 6).press('data-n', 4).press('data-op', 'div').press('data-run', 1);
+  assert.deepEqual(w.calls, ['t-mul'], '6 : 4 is not exact');
+  w.press('data-x', 24).press('data-run', 1);
+  assert.deepEqual(w.calls, ['t-mul', 't-div']);
+  w.press('data-op', 'sub').press('data-run', 1).press('data-op', 'add').press('data-run', 1);
+  assert.deepEqual(w.calls, ['t-mul', 't-div', 't-contrast']);
+  w.press('data-mode', 'ratio').press('data-pair', '28,4');
+  assert.deepEqual(w.calls, ['t-mul', 't-div', 't-contrast'], 'opening the tab and picking a pair is not comparing');
+  w.press('data-compare', 1, 2);
+  assert.deepEqual(w.calls, Array.from(KL.lessons[ID].steps.explore.tasks, (t) => t.id), 'all lesson tasks, each once');
 });

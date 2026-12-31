@@ -143,7 +143,7 @@
 
   KL.registerLesson({
     id: 'm3-two-step',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q(
       'Vì sao có bài toán con không thể tính ra đáp số ngay bằng một phép tính mà phải qua bước trung gian?',

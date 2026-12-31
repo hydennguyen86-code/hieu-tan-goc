@@ -162,7 +162,7 @@
     ),
     /* Luật 52: định nghĩa trung tính, không lộ đáp án hook hay câu hỏi */
     terms: [
-      { vi: 'phôi gà', en: 'chick embryo', note: q('cơ thể gà con đang hình thành bên trong quả trứng được thụ tinh khi có điều kiện ấp phù hợp', 'developing baby chick inside a fertilized egg under proper incubation conditions') },
+      { vi: 'phôi gà', en: 'chick embryo', note: q('cơ thể gà con đang hình thành bên trong quả trứng được thụ tinh khi có điều kiện ấp phù hợp', 'developing baby chick inside a fertilised egg under proper incubation conditions') },
       { vi: 'đảo trứng', en: 'egg turning', note: q('thay đổi mặt nằm hoặc góc nghiêng của quả trứng trong máy ấp theo lịch đều đặn hằng ngày', 'changing the resting side or tilt of incubating eggs on a regular daily schedule') },
       { vi: 'soi trứng', en: 'egg candling', note: q('chiếu đèn sáng vào đầu to của trứng trong phòng tối để quan sát trạng thái bên trong vỏ', 'shining a bright light through the blunt end in a dark room to inspect inside the shell') },
       { vi: 'khẽ mỏ', en: 'pipping', note: q('thời điểm gà con dùng răng trứng mổ lỗ nhỏ đầu tiên trên vỏ trước khi tách vỏ chui ra', 'the moment a chick pokes its first small hole in the shell before exiting') }
@@ -274,7 +274,7 @@
         links: [
           {
             lesson: 'b7-reproduction',
-            note: q('Ôn lại bài Sinh sản ở sinh vật (KHTN 7) về thụ tinh và hình thành phôi.', 'Review Reproduction in Living Things (Science 7) on fertilization and embryos.')
+            note: q('Ôn lại bài Sinh sản ở sinh vật (KHTN 7) về thụ tinh và hình thành phôi.', 'Review Reproduction in Living Things (Science 7) on fertilisation and embryos.')
           },
           {
             lesson: 'b7-growth',

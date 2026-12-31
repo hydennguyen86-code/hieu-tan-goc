@@ -77,7 +77,7 @@
     biSvg(200, 198, 'OA = OC, OB = OD', 'Diagonals bisect each other', { size: 21, fill: '#0f766e' })
   ].join(''), 244);
 
-  /* Chain 3: Valid sign (AB // CD & AB = CD) vs trap (MN // QP & MQ = NP isosceles trapezoid) */
+  /* Chain 3: Valid sign (AB // CD & AB = CD) vs trap (MN // QP & MQ = NP isosceles trapezium) */
   var picSigns = card([
     '<polygon points="62,74 162,74 132,154 32,154" fill="#dcfce7" fill-opacity="0.72" stroke="#15803d" stroke-width="2.2"/>',
     '<line x1="109" y1="68" x2="115" y2="80" stroke="#15803d" stroke-width="2.4"/>',
@@ -97,10 +97,10 @@
     '<line x1="241" y1="111" x2="253" y2="116" stroke="#dc2626" stroke-width="2.4"/>',
     '<line x1="341" y1="116" x2="353" y2="111" stroke="#dc2626" stroke-width="2.4"/>',
     '<text x="302" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#dc2626">✗ MN//QP, MQ=NP</text>',
-    biSvg(302, 198, 'Hình thang cân', 'Isosceles trapezoid', { size: 21, fill: '#dc2626' })
+    biSvg(302, 198, 'Hình thang cân', 'Isosceles trapezium', { size: 21, fill: '#dc2626' })
   ].join(''), 244);
 
-  /* Figure for m8pa-p2: concrete isosceles trapezoid EFGH with EF // HG, EF = 6 cm, HG = 10 cm, EH = FG = 5 cm */
+  /* Figure for m8pa-p2: concrete isosceles trapezium EFGH with EF // HG, EF = 6 cm, HG = 10 cm, EH = FG = 5 cm */
   /* Scale 20 px/cm: H(100,164), G(300,164) [200px = 10cm]; E(140,72.35), F(260,72.35) [120px = 6cm]; h=sqrt(100^2-40^2)=91.65 */
   var picP2 = card([
     '<polygon points="140,72.35 260,72.35 300,164 100,164" fill="#fef3c7" fill-opacity="0.7" stroke="#b45309" stroke-width="2.2"/>',
@@ -212,7 +212,7 @@
       explore: {
         intro: {
           vi: 'Kéo lệch cạnh trên AB để quan sát hai trung điểm đường chéo, rồi mở phản ví dụ hình thang cân và trường hợp góc vuông.',
-          en: 'Shear top side AB to watch the diagonal midpoints, then test the isosceles trapezoid trap and the right-angle case.'
+          en: 'Shear top side AB to watch the diagonal midpoints, then test the isosceles trapezium trap and the right-angle case.'
         },
         widget: 'm8-parallelogram/para-signs',
         tasks: [
@@ -223,7 +223,7 @@
           },
           {
             id: 'trap',
-            text: { vi: 'Mở mẫu "Hình thang cân (bẫy)" để thấy AB // CD và AD = BC nhưng trung điểm hai đường chéo tách rời.', en: 'Open "Isosceles trapezoid (trap)" to see AB // CD and AD = BC yet separate diagonal midpoints.' },
+            text: { vi: 'Mở mẫu "Hình thang cân (bẫy)" để thấy AB // CD và AD = BC nhưng trung điểm hai đường chéo tách rời.', en: 'Open "Isosceles trapezium (trap)" to see AB // CD and AD = BC yet separate diagonal midpoints.' },
             auto: true
           },
           {
@@ -257,10 +257,10 @@
               {
                 text: {
                   vi: 'Dấu hiệu một cặp cạnh đối cần cặp song song đó bằng nhau; khác cặp có thể là hình thang cân.',
-                  en: 'The one-pair test needs the parallel pair itself to be equal; mixing pairs can yield an isosceles trapezoid.'
+                  en: 'The one-pair test needs the parallel pair itself to be equal; mixing pairs can yield an isosceles trapezium.'
                 },
                 svg: picSigns,
-                alt: { vi: 'So sánh dấu hiệu đúng AB // CD, AB = CD với trường hợp bẫy hình thang cân', en: 'Comparing valid test AB // CD, AB = CD against the isosceles trapezoid trap' }
+                alt: { vi: 'So sánh dấu hiệu đúng AB // CD, AB = CD với trường hợp bẫy hình thang cân', en: 'Comparing valid test AB // CD, AB = CD against the isosceles trapezium trap' }
               }
             ]
           },
@@ -332,7 +332,7 @@
             lesson: 'm8-quadrilaterals',
             note: {
               vi: 'Ôn lại tổng bốn góc 360° của tứ giác và các tính chất của hình thang cân.',
-              en: 'Review the 360° angle sum of a quadrilateral and the properties of an isosceles trapezoid.'
+              en: 'Review the 360° angle sum of a quadrilateral and the properties of an isosceles trapezium.'
             }
           },
           {
@@ -391,7 +391,7 @@
             },
             explain: {
               vi: 'Cặp cạnh song song là EF = 6 cm và HG = 10 cm, không bằng nhau. EH = FG = 5 cm chỉ là hai cạnh bên, nên EFGH là hình thang cân, không phải hình bình hành.',
-              en: 'The parallel sides are EF = 6 cm and HG = 10 cm, which are not equal. EH = FG = 5 cm are only the legs, so EFGH is an isosceles trapezoid, not a parallelogram.'
+              en: 'The parallel sides are EF = 6 cm and HG = 10 cm, which are not equal. EH = FG = 5 cm are only the legs, so EFGH is an isosceles trapezium, not a parallelogram.'
             },
             options: [
               {
@@ -456,8 +456,8 @@
                 feedback: { vi: 'Đúng! Q̂ = 360° − 255° = 105° = N̂, nên các góc đối bằng nhau.', en: 'Correct! ∠Q = 360° − 255° = 105° = ∠N, so opposite angles are equal.' }
               },
               {
-                text: { vi: 'MNPQ là hình thang cân', en: 'MNPQ is an isosceles trapezoid' },
-                feedback: { vi: 'Hình thang cân cần hai góc kề một đáy bằng nhau; ở đây các góc bằng nhau lại đối nhau.', en: 'An isosceles trapezoid needs equal angles on one base; here the equal angles are opposite each other.' }
+                text: { vi: 'MNPQ là hình thang cân', en: 'MNPQ is an isosceles trapezium' },
+                feedback: { vi: 'Hình thang cân cần hai góc kề một đáy bằng nhau; ở đây các góc bằng nhau lại đối nhau.', en: 'An isosceles trapezium needs equal angles on one base; here the equal angles are opposite each other.' }
               },
               {
                 text: { vi: 'Chưa đủ dữ kiện để kết luận', en: 'There is not enough information' },
@@ -618,7 +618,7 @@
           {
             id: 'm8pa-r6',
             front: { vi: 'Vì sao AB // CD và AD = BC chưa đủ kết luận hình bình hành?', en: 'Why are AB // CD and AD = BC insufficient for a parallelogram?' },
-            back: { vi: 'Vì cặp song song khác cặp bằng nhau — hình thang cân cũng thoả mãn điều kiện đó.', en: 'The parallel pair differs from the equal pair — an isosceles trapezoid also satisfies that.' }
+            back: { vi: 'Vì cặp song song khác cặp bằng nhau — hình thang cân cũng thoả mãn điều kiện đó.', en: 'The parallel pair differs from the equal pair — an isosceles trapezium also satisfies that.' }
           }
         ]
       }

@@ -660,7 +660,7 @@
               { text: q('Đánh bóng hoàn thiện bức tranh khi đã đủ số lớp sơn', 'Polish the finished painting once all lacquer coats are done') }
             ],
             wrongFeedback: q('Con kiểm từng cặp bước: bước trước đã tạo ra điều kiện mà bước sau cần chưa?', 'Check each pair of steps: has the earlier step created what the next step needs?'),
-            hint: q('Chưa có tấm vóc phẳng thì đã quét sơn được chưa, và lớp sơn còn ướt có đem mài nước được không?', 'Before making a sealed board can you brush lacquer on it, and can you wet-sand a coat while still wet?'),
+            hint: q('Ở mỗi bước, tấm gỗ đang trong tình trạng nào, và bước ấy cần tình trạng nào?', 'At each step, what state is the board in, and what state does that step need?'),
             explain: q('Thợ phải bọc vải, trát kín mặt gỗ thành tấm vóc trước rồi mới quét lớp sơn mỏng. Mỗi lớp phải ủ cứng trong buồng ẩm xong mới mài phẳng dưới nước, đủ số lớp rồi mới đánh bóng hoàn thiện.',
               'Makers wrap and seal the wood into a base board before brushing a thin coat. Each coat must cure hard in a damp room before wet-sanding, and final polishing comes after all coats are complete.')
           },

@@ -639,12 +639,12 @@
    },
    {
     "vi": "Dùng phép chia 21 : 3 = 7 để tìm 1/3 của 21.",
-    "en": "Use division 21 : 3 = 7 to find 1/3 of 21."
+    "en": "Use division 21 ÷ 3 = 7 to find 1/3 of 21."
    }
   ],
   "model": {
    "vi": "Mỗi đĩa chiếm 1/3 số cam và có 7 quả cam. Muốn tìm 1/3 của 21, con dùng phép chia 21 : 3 = 7.",
-   "en": "Each plate holds 1/3 of the oranges, which is 7 oranges. To find 1/3 of 21, divide 21 : 3 = 7."
+   "en": "Each plate holds 1/3 of the oranges, which is 7 oranges. To find 1/3 of 21, divide 21 ÷ 3 = 7."
   },
   "explain": {
    "vi": "Tìm một phần mấy của một số chính là chia đều số đó thành các phần bằng nhau.",

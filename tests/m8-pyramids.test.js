@@ -489,7 +489,7 @@ test('m8-pyramids: p explained before it is used, conditions, links, wording', (
   [chain[2].text.vi, S.hook.reveal.vi, S.summary.keyPoints[2].text.vi, S.review.cards[4].back.vi].forEach((t) => assert.match(t, /cùng (diện tích )?đáy( và|,) cùng chiều cao/));
   [chain[2].text.en, S.hook.reveal.en, S.summary.keyPoints[2].text.en, S.review.cards[4].back.en].forEach((t) => assert.match(t, /same base/));
   assert.match(S.why.blocks[2].text.vi, /^Trong hình chóp tứ giác đều.*d² = h² \+ \(a\/2\)²/);
-  assert.doesNotMatch(JSON.stringify(S), /semi-perimeter|apothem|face altitude|centre/i);
+  assert.doesNotMatch(JSON.stringify(S), /semi-perimeter|apothem|face altitude|\bcenters?\b/i);
   ['m7-prisms', 'm8-pythagoras'].forEach((id) => assert.ok(S.summary.links.some((x) => x.lesson === id)));
   const con = S.practice.questions.concat(S.apply.questions).filter((q) => q.kind === 'connect');
   assert.ok(con.length >= 1 && con.every((q) => q.figure && q.figure.svg.includes('<svg')));

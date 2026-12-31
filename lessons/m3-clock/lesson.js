@@ -732,7 +732,7 @@
    }
   },
   "pm": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"174\" height=\"152\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2\"/><text x=\"101\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#854d0e\">14:00</text><g class=\"bi-svg\"><text class=\"vi\" x=\"101\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#854d0e\">2 giờ chiều</text><text class=\"en\" x=\"101\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" fill=\"#854d0e\">2 PM</text></g><rect x=\"212\" y=\"34\" width=\"174\" height=\"152\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"299\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">14 − 12 = 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"299\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Chiều: trừ 12</text><text class=\"en\" x=\"299\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">PM: minus 12</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"174\" height=\"152\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2\"/><text x=\"101\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#854d0e\">14:00</text><g class=\"bi-svg\"><text class=\"vi\" x=\"101\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#854d0e\">2 giờ chiều</text><text class=\"en\" x=\"101\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" fill=\"#854d0e\">2 PM</text></g><rect x=\"212\" y=\"34\" width=\"174\" height=\"152\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"299\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">2 + 12 = 14</text><g class=\"bi-svg\"><text class=\"vi\" x=\"299\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Cộng 12</text><text class=\"en\" x=\"299\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">PM: add 12</text></g></svg>",
    "alt": {
     "vi": "Đổi 2 giờ chiều thành 14:00 bằng cách cộng 12",
     "en": "Convert 2 PM to 14:00 by adding 12"
@@ -758,7 +758,7 @@
    },
    {
     "vi": "Kim dài ở số 9 là 45 phút (9 × 5 = 45).",
-    "en": "The long hand at 9 means 45 minutes (9 x 5 = 45)."
+    "en": "The long hand at 9 means 45 minutes (9 × 5 = 45)."
    }
   ],
   "model": {

@@ -544,7 +544,7 @@ test('step 2: three sizes with one that fits and one that does not; wrong sizes 
 });
 
 test('the explore step can be done by its texts; buttons are built once and keep the focus', () => {
-  const o = open(), before = o.w.buttons(); o.ball(15, 'ok').ball(28, 'ok').pick('step', 'room').room(16, 'ok').room(24, 'ok').room(28, 'ok'); same(o.done(), TASKS);
+  const o = open(), before = o.w.buttons(); same(o.w.calls, [], 'mounting reports nothing'); o.ball(15, 'ok').ball(28, 'ok').pick('step', 'room').room(16, 'ok').room(24, 'ok').room(28, 'ok'); same(o.done(), TASKS);
   o.w.buttons().forEach((b, i) => assert.strictEqual(b, before[i]));
 });
 
