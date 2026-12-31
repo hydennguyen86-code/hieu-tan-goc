@@ -62656,5 +62656,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M4 12H40V48H4ZM43 19H97V43H43Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 18H34V42H10ZM49 25H91V37H49Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3157",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-tides",
+  "title": {
+    "vi": "Cọc đo triều cho biết ngày nào nước dao động nhiều hơn?",
+    "en": "Which day has the larger tidal range?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-tides",
+        "tone": "gold",
+        "label": {
+          "vi": "Nước lớn và nước ròng",
+          "en": "High and low water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc hai đầu mỗi đoạn",
+          "en": "Read both ends of each segment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Lấy mức cao trừ mức thấp",
+          "en": "Subtract the low reading from the high"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở cùng một bến, đoạn xanh ghi ngày A từ −1 m đến 2 m. Đoạn cam ghi ngày B từ 0,5 m đến 1,5 m. Đường ngang là mốc 0.",
+        "en": "At one pier teal shows day A from −1 m to 2 m. Orange shows day B from 0.5 m to 1.5 m. The horizontal line is zero."
+      }
+    ],
+    [
+      {
+        "vi": "Độ chênh ngày A là 2 − (−1) = 3 m. Ngày B là 1,5 − 0,5 = 1 m.",
+        "en": "The range on A is 2 − (−1) = 3 m. On B it is 1.5 − 0.5 = 1 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số âm chỉ mức dưới mốc đo. Hai ngày mẫu chưa đủ xác định pha Mặt Trăng.",
+    "en": "A negative level lies below the reference. Two sample days cannot establish the lunar phase."
+  },
+  "check": {
+    "question": {
+      "vi": "Hạ mốc 0 xuống 1 m thì độ chênh ngày A bằng bao nhiêu?",
+      "en": "If zero moves down 1 m, what is the new range on A?"
+    },
+    "choices": [
+      {
+        "vi": "3 m",
+        "en": "3 m"
+      },
+      {
+        "vi": "4 m",
+        "en": "4 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai số đo cùng tăng 1 m, thành 0 và 3 m, nên hiệu giữ nguyên.",
+      "en": "Both readings rise by 1 m to 0 and 3 m, leaving the difference unchanged."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một ngày C có đỉnh cao hơn A nhưng độ chênh nhỏ hơn A. Ghi cả hai mức.",
+    "en": "Draw a day C with a higher peak but smaller range than A. Label both levels."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 32H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 8V44M18 8H34M18 44H34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M73 14V26M65 14H81M65 26H81\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3158",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-bubble",
+  "title": {
+    "vi": "Vì sao hai vùng trên cùng bong bóng khác màu?",
+    "en": "Why do two patches on one bubble look different?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-bubble",
+        "tone": "gold",
+        "label": {
+          "vi": "Ánh sáng phản xạ từ hai mặt",
+          "en": "Reflections from two surfaces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-interference",
+        "tone": "blue",
+        "label": {
+          "vi": "Giao thoa phụ thuộc bề dày",
+          "en": "Interference depends on thickness"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So hai kênh màu của ảnh",
+          "en": "Compare two image channels"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi ánh sáng trắng chiếu vào màng, hai sóng phản xạ có thể tăng cường một màu và làm yếu màu khác.",
+        "en": "Under white light the two reflected waves can reinforce one colour and weaken another."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng góc nhìn và thiết lập máy ảnh, kênh đỏ và lục lần lượt là 90 và 30 ở A bên trái, 20 và 80 ở B bên phải. Cột cam biểu diễn kênh đỏ.",
+        "en": "With fixed angle and camera settings, red and green readings are 90 and 30 at A on the left, 20 and 80 at B on the right. Orange represents red."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là số đọc minh họa. Chỉ hai kênh màu chưa cho biết duy nhất bề dày màng.",
+    "en": "These are example readings. Two channels alone do not uniquely determine thickness."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở vùng B, số đọc kênh lục gấp mấy lần kênh đỏ?",
+      "en": "At B how many times the red reading is the green reading?"
+    },
+    "choices": [
+      {
+        "vi": "3 lần",
+        "en": "3 times"
+      },
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ở B lấy 80 chia 20. Tỉ số 3 là đỏ so với lục ở A.",
+      "en": "At B divide 80 by 20. Three is the red to green ratio at A."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ảnh thứ hai chụp từ góc khác, vì sao màu đổi chưa chứng minh màng đã mỏng đi?",
+    "en": "If a second photo uses another angle, why does a colour change alone fail to prove thinning?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 50H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 49v-36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 49v-12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 49v-8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 49v-32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3159",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-laser",
+  "title": {
+    "vi": "Máy đo laser có tính cả đường về?",
+    "en": "Does a laser rangefinder count the return trip?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-laser",
+        "tone": "gold",
+        "label": {
+          "vi": "Một xung sáng tới tường",
+          "en": "A light pulse reaches a wall"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo thời gian như nghe tiếng vang",
+          "en": "Time the trip like an echo"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Chia quãng đường cho hai",
+          "en": "Halve the total path"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máy bên trái phát xung rồi nhận ánh sáng phản xạ. Giống tiếng vang, tín hiệu đi qua khoảng cách cần đo hai lần.",
+        "en": "The device on the left emits a pulse and receives reflected light. Like an echo, the signal crosses the gap twice."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử ánh sáng đi 0,30 m mỗi nano giây. Sau 40 nano giây, tổng hai mũi tên dài 12 m.",
+        "en": "Assume light travels 0.30 m per nanosecond. After 40 nanoseconds the two arrows total 12 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Máy trong ví dụ đo thời gian khứ hồi. Sóng âm và ánh sáng có tốc độ rất khác nhau.",
+    "en": "This example uses round-trip timing. Sound and light travel at very different speeds."
+  },
+  "check": {
+    "question": {
+      "vi": "Dời máy gần tường hơn, thời gian còn 30 nano giây. Tường cách máy bao xa?",
+      "en": "After moving closer, the time is 30 nanoseconds. How far away is the wall?"
+    },
+    "choices": [
+      {
+        "vi": "9 m",
+        "en": "9 m"
+      },
+      {
+        "vi": "4,5 m",
+        "en": "4.5 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đi và về dài 0,30 × 30 = 9 m nên một chiều dài 4,5 m.",
+      "en": "Both legs total 0.30 × 30 = 9 m, so one leg measures 4.5 m."
+    }
+  },
+  "apply": {
+    "vi": "Nếu khoảng cách tăng 3 m, dự đoán thời gian khứ hồi tăng bao nhiêu nano giây và giải thích.",
+    "en": "If the distance increases by 3 m, predict the extra round-trip time in nanoseconds and explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9V51M90 6V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 18H88L80 12M88 18L80 24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 42H11L19 36M11 42L19 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
