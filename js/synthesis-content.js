@@ -61600,5 +61600,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 15h12\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><path d=\"M44 15h12\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><path d=\"M76 15h12\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><path d=\"M50 23V35M45 30L50 35L55 30\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"29\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3145",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-vectors",
+  "title": {
+    "vi": "Hai robot ở hai kệ có dùng chung lệnh được không?",
+    "en": "Can robots at different shelves share a command?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-vectors",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai vectơ bằng nhau",
+          "en": "Two equal vectors"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ dịch chuyển giữa hai kệ",
+          "en": "Displacement between shelves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "green",
+        "label": {
+          "vi": "Tam giác có hai cạnh góc vuông 4 m và 3 m",
+          "en": "A right triangle with legs of 4 m and 3 m"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi robot đi sang phải 4 m rồi đi lên 3 m trên sơ đồ kho. Hai mũi tên xanh cùng hướng và cùng độ dài dù khác điểm đầu.",
+        "en": "Each robot goes 4 m right and 3 m up on the warehouse plan. The teal arrows share direction and length despite different starts."
+      }
+    ],
+    [
+      {
+        "vi": "Đường cam dài 7 m. Mũi tên nối đầu với cuối dài √(16 + 9) = 5 m.",
+        "en": "The orange route measures 7 m. The arrow joining start to finish measures √(16 + 9) = 5 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lệnh dịch chuyển chỉ xác định điểm đến. Kệ hàng có thể chắn đường chéo.",
+    "en": "A displacement command specifies the destination. Shelves may block the diagonal."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu robot thứ hai đi lên trước rồi mới sang phải cùng các khoảng trên, vectơ dịch chuyển có đổi không?",
+      "en": "If the second robot goes up first then right by the same amounts, does its displacement vector change?"
+    },
+    "choices": [
+      {
+        "vi": "Không đổi",
+        "en": "No"
+      },
+      {
+        "vi": "Có đổi",
+        "en": "Yes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đổi thứ tự hai chặng vẫn đến đúng điểm cuối cũ từ cùng điểm đầu.",
+      "en": "Reversing the order still reaches the original destination from the same start."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một lộ trình dài 9 m cũng cho vectơ ấy bằng cách thêm một đoạn đi rồi quay lại.",
+    "en": "Draw a 9 m route with the same displacement by adding an out-and-back detour."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 25H34V7M60 53H84V35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 25L34 7L26 8M34 7L31 15M60 53L84 35L76 36M84 35L81 43\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3146",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-dustfilter",
+  "title": {
+    "vi": "Hai tầng lọc cùng giữ một nửa thì còn bụi không?",
+    "en": "Do two filters that each trap half leave any dust?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-dustfilter",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai tầng lọc tĩnh điện",
+          "en": "Two electrostatic stages"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-coulomb",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực điện làm lệch đường hạt bụi",
+          "en": "Electric force deflects particles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Mỗi lần tính trên số hạt còn lại",
+          "en": "Each percentage uses the remaining count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hạt bụi tích điện có thể bị hút về bản thu trái dấu. Hai vạch xanh đánh dấu hai tầng thu bụi.",
+        "en": "Charged dust can be drawn to an oppositely charged plate. Teal lines mark the two collection stages."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, 16 hạt vào, 8 hạt qua tầng đầu và 4 hạt qua tầng sau. Tầng sau chỉ nhận 8 hạt.",
+        "en": "In this model 16 enter, 8 pass the first stage and 4 pass the second. Only 8 reach stage two."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đang đếm hạt. Các hạt có thể khác khối lượng.",
+    "en": "We count particles. Their masses may differ."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai tầng đã giữ bao nhiêu phần trăm số hạt ban đầu?",
+      "en": "What fraction of the original particles did both stages trap together?"
+    },
+    "choices": [
+      {
+        "vi": "100%",
+        "en": "100%"
+      },
+      {
+        "vi": "75%",
+        "en": "75%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Giữ 8 rồi thêm 4, tổng cộng 12 trong 16 hạt.",
+      "en": "They trap 8 then 4 more, making 12 out of 16."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tầng đầu vẫn giữ 8 hạt, tầng sau cần giữ bao nhiêu phần trăm số hạt đi vào nó để chỉ còn 2 hạt thoát ra?",
+    "en": "If the first stage still traps 8, what percentage must the second trap to let only 2 escape?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"6\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"13\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"6\" cy=\"23\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"13\" cy=\"23\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"23\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"23\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"6\" cy=\"34\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"13\" cy=\"34\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"34\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"34\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"6\" cy=\"45\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"13\" cy=\"45\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"45\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"45\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"51\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"23\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"51\" cy=\"23\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"23\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"23\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"77\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"84\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"91\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"98\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><path d=\"M35 5V54M72 5V54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3147",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-lotus",
+  "title": {
+    "vi": "Vải áo mưa nào làm giọt lăn đi dễ hơn?",
+    "en": "Which raincoat fabric sheds drops more easily?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-lotus",
+        "tone": "gold",
+        "label": {
+          "vi": "Bề mặt lấy ý tưởng từ lá sen",
+          "en": "A lotus-inspired surface"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-surface",
+        "tone": "blue",
+        "label": {
+          "vi": "Giọt tròn hay giọt trải rộng?",
+          "en": "Rounded or spread out?"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm giọt rời vải trong 5 giây",
+          "en": "Count drops leaving the fabric in 5 seconds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gò phủ sáp trên lá sen hạn chế nước tiếp xúc với lá. Sức căng bề mặt giúp giọt co tròn.",
+        "en": "Waxy bumps limit contact with the leaf. Surface tension helps round the drop."
+      }
+    ],
+    [
+      {
+        "vi": "Thử hai mẫu cùng độ nghiêng với các giọt bằng nhau. Chấm cam là giọt rời vải. Hàng trên là mẫu A, hàng dưới là B.",
+        "en": "Use equal drops and the same tilt. Orange dots left the fabric. The top row shows A and the bottom B."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình giọt chỉ minh họa hình dạng. Giọt tròn vẫn có thể bám chặt nên cần đo cả khả năng lăn.",
+    "en": "The sketches illustrate shape only. Round drops can still stick, so measure shedding too."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong thử nghiệm này, A có thêm bao nhiêu giọt rời vải so với B?",
+      "en": "How many more drops left A than B in this trial?"
+    },
+    "choices": [
+      {
+        "vi": "8 giọt",
+        "en": "8 drops"
+      },
+      {
+        "vi": "5 giọt",
+        "en": "5 drops"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có 8 giọt rời A và 3 giọt rời B trong cùng thời gian.",
+      "en": "Eight drops left A and three left B over the same time."
+    }
+  },
+  "apply": {
+    "vi": "Thiết kế phép thử sau 5 lần giặt để xem mẫu nào còn giữ khả năng làm nước lăn đi.",
+    "en": "Design a test after five washes to compare how well the fabrics still shed water."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 31H95\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"20\" r=\"11\" fill=\"#0f766e\"/><path d=\"M52 31Q72 19 92 31Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"37\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"55\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"41\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"41\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"91\" cy=\"41\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"10\" cy=\"51\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"51\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"51\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"37\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"46\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"55\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"64\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"73\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"82\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"91\" cy=\"51\" r=\"3\" fill=\"#94a3b8\"/></svg>"
+  }
 }
 ];
