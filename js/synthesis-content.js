@@ -85360,5 +85360,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 8h14v14h-14Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 8h14v14h-14Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 8h14v14h-14Z\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 8h14v14h-14Z\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 8h14v14h-14Z\" fill=\"#64748b\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 38h14v14h-14Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 38h14v14h-14Z\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 38h14v14h-14Z\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 38h14v14h-14Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 38h14v14h-14Z\" fill=\"#64748b\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3415",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-blood-pressure",
+  "title": {
+    "vi": "Hai thanh trên màn hình mô phỏng tim",
+    "en": "Two bars on a heart simulator"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-blood-pressure",
+        "tone": "gold",
+        "label": {
+          "vi": "Huyết áp",
+          "en": "Blood pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-fluid-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Áp suất chất lỏng",
+          "en": "Fluid pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Độ chênh",
+          "en": "Difference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Áp suất máu trong động mạch thay đổi theo nhịp tim. Số trên ứng với tâm thu, số dưới ứng với tâm trương.",
+        "en": "Arterial blood pressure varies through the heartbeat. The upper number is systolic and the lower is diastolic."
+      }
+    ],
+    [
+      {
+        "vi": "Hai thanh cùng gốc và cùng thang đo. Thanh xanh chỉ 120 mmHg, thanh cam chỉ 80 mmHg.",
+        "en": "The bars share an origin and scale. Teal represents 120 mmHg and orange 80 mmHg."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là bài đọc biểu đồ với số liệu giả định, không dùng để đánh giá sức khoẻ.",
+    "en": "This chart exercise uses fictional readings, not a health assessment."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần thanh xanh dài hơn thanh cam ứng với bao nhiêu?",
+      "en": "How much pressure does the extra teal length represent?"
+    },
+    "choices": [
+      {
+        "vi": "40 mmHg",
+        "en": "40 mmHg"
+      },
+      {
+        "vi": "200 mmHg",
+        "en": "200 mmHg"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ chênh là 120 trừ 80. Cộng hai giá trị không cho biết chúng cách nhau bao xa.",
+      "en": "The difference is 120 minus 80. Adding the readings does not measure their separation."
+    }
+  },
+  "apply": {
+    "vi": "Màn hình khác ghi 110 và 70 mmHg. Hai cặp có cùng độ chênh không? Vẽ để so sánh.",
+    "en": "Another display shows 110 and 70 mmHg. Do both pairs have the same gap? Draw them to compare."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V52\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 18H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42H58\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3416",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-sex-linked",
+  "title": {
+    "vi": "Theo dấu chiếc X màu cam trong trò rút thẻ",
+    "en": "Follow the orange X in a card game"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-sex-linked",
+        "tone": "gold",
+        "label": {
+          "vi": "Di truyền liên kết X",
+          "en": "X-linked inheritance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-genetics-intro",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguồn nhiễm sắc thể",
+          "en": "Chromosome origins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "green",
+        "label": {
+          "vi": "Bốn khả năng",
+          "en": "Four outcomes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình XX và XY, mẹ cho một X, bố cho X hoặc Y. Hai màu phân biệt hai thẻ X của mẹ.",
+        "en": "In this XX and XY model the mother contributes an X and the father an X or Y. Colours distinguish the two maternal X cards."
+      }
+    ],
+    [
+      {
+        "vi": "Hai cột ứng với X cam hoặc xanh của mẹ. Hàng trên nhận X của bố, hàng dưới nhận Y. Bốn ô có khả năng như nhau.",
+        "en": "Columns show the orange or teal maternal X. The upper row receives a paternal X and the lower a Y. All four cells are equally likely."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét các ô XY nghĩa là chỉ nhìn hàng dưới.",
+    "en": "Considering only XY outcomes means looking only at the lower row."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong các ô XY, phần nào có X cam?",
+      "en": "Among XY outcomes what fraction have the orange X?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trong hai ô XY có một ô nhận X cam. Mẫu số là hai khi đã biết hàng.",
+      "en": "One of the two XY cells has an orange X. The denominator is two once the row is known."
+    }
+  },
+  "apply": {
+    "vi": "Bỏ điều kiện về hàng. Xác suất vừa nhận X cam vừa nhận Y là bao nhiêu? Giải thích sự đổi mẫu số.",
+    "en": "Remove the row condition. What is the probability of both orange X and Y? Explain the new denominator."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M18 5H82V55H18ZM50 5V55M18 30H82\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 12l8 10m0 -10l-8 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 38l8 10m0 -10l-8 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 12l8 10m0 -10l-8 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 38l8 10m0 -10l-8 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 12L44 22M44 12L36 22M68 12L76 22M76 12L68 22M36 38L40 43L44 38M40 43V48M68 38L72 43L76 38M72 43V48\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3417",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-epigenetics",
+  "title": {
+    "vi": "Hai bản sách giống chữ nhưng khác dấu trang",
+    "en": "Same text, different bookmarks"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-epigenetics",
+        "tone": "gold",
+        "label": {
+          "vi": "Dấu biểu sinh",
+          "en": "Epigenetic marks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-dna-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Trình tự DNA",
+          "en": "DNA sequence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So vị trí",
+          "en": "Compare positions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một số dấu hoá học có thể ảnh hưởng đến cách tế bào đọc gene mà không thay đổi trình tự DNA.",
+        "en": "Some chemical marks can affect how cells read genes without changing the DNA sequence."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hàng có cùng năm ô màu theo cùng thứ tự. Chấm đen giống dấu trang, ở vị trí 1 và 3 phía trên, 2, 3 và 5 phía dưới.",
+        "en": "Both rows have the same five tiles in order. Dark bookmarks mark positions 1 and 3 above and 2, 3 and 5 below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dấu trang chỉ minh hoạ vị trí. Đếm dấu không đủ để kết luận gene được đọc nhiều hay ít.",
+    "en": "Bookmarks show positions only. Counts alone do not establish how much a gene is read."
+  },
+  "check": {
+    "question": {
+      "vi": "Có mấy vị trí mang dấu ở cả hai hàng?",
+      "en": "How many positions have a mark in both rows?"
+    },
+    "choices": [
+      {
+        "vi": "3 vị trí",
+        "en": "3 positions"
+      },
+      {
+        "vi": "1 vị trí",
+        "en": "1 position"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chỉ ô thứ ba có chấm ở cả hai hàng. Ô thứ tư không có chấm ở hàng nào.",
+      "en": "Only tile three is marked in both rows. Tile four has no mark in either row."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên các ô màu. Chuyển một dấu ở hàng dưới để có hai vị trí cùng được đánh dấu. Vẽ lại kết quả.",
+    "en": "Keep all tiles fixed. Move one lower bookmark to obtain two shared marked positions. Draw the result."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 15h13v10h-13Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 15h13v10h-13Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 15h13v10h-13Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 15h13v10h-13Z\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 15h13v10h-13Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 43h13v10h-13Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 43h13v10h-13Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 43h13v10h-13Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 43h13v10h-13Z\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 43h13v10h-13Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"8\" r=\"3\" fill=\"#334155\"/><circle cx=\"49\" cy=\"8\" r=\"3\" fill=\"#334155\"/><circle cx=\"32\" cy=\"36\" r=\"3\" fill=\"#334155\"/><circle cx=\"49\" cy=\"36\" r=\"3\" fill=\"#334155\"/><circle cx=\"83\" cy=\"36\" r=\"3\" fill=\"#334155\"/></svg>"
+  }
 }
 ];
