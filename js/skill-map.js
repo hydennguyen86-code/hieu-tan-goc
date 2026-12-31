@@ -1282,6 +1282,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-cb-why', 'b8-climbing-perch', 'vì sao cá rô đồng bò được trên đất ướt mà chưa chết ngạt', 'why a climbing perch can leave its pond and stay alive on wet ground', 'b8cb-c1 b8cb-p1 b8cb-p2 b8cb-p3 b8cb-a1'),
+    S('b8-cb-act', 'b8-climbing-perch', 'tính quãng đường cá rô bò, đọc bảng bốn cái ao và chọn ao hợp', 'working out how far a perch can crawl, reading a table of four ponds and choosing one', 'b8cb-c2 b8cb-p4 b8cb-p5 b8cb-p6 b8cb-a2 b8cb-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
