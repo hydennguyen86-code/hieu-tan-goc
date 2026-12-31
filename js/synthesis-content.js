@@ -66352,5 +66352,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 51V11M35 51V31M61 51V11M84 51V15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M4 52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3199",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-trig-values",
+  "title": {
+    "vi": "Kéo chếch lên có luôn giúp xe tiến tới?",
+    "en": "Does an upward pull always help a cart move forward?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-trig-values",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai góc 60° và 120°",
+          "en": "Angles of 60° and 120°"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "blue",
+        "label": {
+          "vi": "Chiếu lực lên chiều chuyển động",
+          "en": "Project force onto motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "green",
+        "label": {
+          "vi": "Dấu của công phụ thuộc cos",
+          "en": "The sign of work depends on cosine"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xe đi ngang sang phải. Hai phương án đều dùng lực 10 N. Lực xanh hợp với chiều đi góc 60°, lực cam tạo góc 120°.",
+        "en": "A cart moves right horizontally. Both options use 10 N. Teal makes a 60° angle with the motion and orange makes 120°."
+      }
+    ],
+    [
+      {
+        "vi": "Thành phần ngang bằng 10 nhân cos của góc, lần lượt là 5 N và −5 N. Thành phần đứng không sinh công khi xe chỉ đi ngang.",
+        "en": "Horizontal components equal 10 times the cosine, giving 5 N and −5 N. The vertical component does no work during horizontal motion."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ tính công của lực đang xét. Xe có thể chịu thêm các lực khác.",
+    "en": "Only the selected force is considered. Other forces may also act."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu xe đi sang phải 4 m, lực cam sinh công bao nhiêu?",
+      "en": "What work does orange do over 4 m to the right?"
+    },
+    "choices": [
+      {
+        "vi": "−20 J",
+        "en": "−20 J"
+      },
+      {
+        "vi": "20 J",
+        "en": "20 J"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thành phần ngang ngược chiều đi nên công bằng −5 × 4 = −20 J.",
+      "en": "The horizontal component opposes motion, giving −5 × 4 = −20 J."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lực 10 N hướng lên có công bằng 0 khi xe vẫn đi ngang. Ghi góc và giá trị cos.",
+    "en": "Draw an upward 10 N force doing zero work during horizontal travel. Label its angle and cosine."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H94L87 43M94 48L87 53\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 48L70 13.36L62 17M70 13.36L71 22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 48L30 13.36L29 22M30 13.36L38 17\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 23V46M70 23V46\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3200",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-lightningrod",
+  "title": {
+    "vi": "Vì sao camera ghi chớp trước tiếng sấm?",
+    "en": "Why does a camera record lightning before thunder?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-lightningrod",
+        "tone": "gold",
+        "label": {
+          "vi": "Kim thu sét dẫn dòng điện",
+          "en": "A lightning rod conducts current"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng đến trước âm thanh",
+          "en": "Light arrives before sound"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi độ trễ thành khoảng cách",
+          "en": "Convert delay to distance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Kim thu sét là một phần của hệ thống dẫn dòng xuống đất. Nó không làm tiếng sấm truyền nhanh hơn.",
+        "en": "A lightning rod is part of a system conducting current to ground. It does not speed up thunder."
+      }
+    ],
+    [
+      {
+        "vi": "Trong bản ghi, ánh sáng và âm từ cùng một điểm đi tới camera. Bỏ qua thời gian ánh sáng truyền. Chín khoảng trên đường cam mỗi khoảng ứng với một giây âm truyền.",
+        "en": "Light and sound travel from the same point to a camera. Neglect light travel time. Each of the nine orange intervals represents one second of sound travel."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình chỉ ước lượng khoảng cách tới nguồn âm trong bản ghi, không xác định vùng an toàn.",
+    "en": "The model only estimates distance to the recorded sound source. It does not establish a safe zone."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu âm đi 340 m mỗi giây, độ trễ 9 giây ứng với bao xa?",
+      "en": "At 340 metres per second, what distance corresponds to a nine-second delay?"
+    },
+    "choices": [
+      {
+        "vi": "1 530 m",
+        "en": "1,530 m"
+      },
+      {
+        "vi": "3 060 m",
+        "en": "3,060 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Âm đi một chiều từ nguồn tới máy nên lấy 340 × 9, không chia đôi như tiếng vang.",
+      "en": "Sound goes one way to the camera. Multiply 340 by 9 without halving as for an echo."
+    }
+  },
+  "apply": {
+    "vi": "Trong bản ghi khác, độ trễ là 6 giây. Tính chênh lệch hai khoảng cách với cùng vận tốc âm.",
+    "en": "A second recording has a six-second delay. Find the distance difference at the same sound speed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H90L82 5M90 10L82 15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 38H90L82 33M90 38L82 43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"36\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"81\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"38\" r=\"2.5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3201",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-aurora",
+  "title": {
+    "vi": "Trạm nào ghi cực quang thường xuyên hơn?",
+    "en": "Which station records auroras more often?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-aurora",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí phát sáng trên cao",
+          "en": "Glowing gas high above Earth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-magnetic-field",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ trường dẫn hướng hạt tích điện",
+          "en": "Magnetic fields guide charged particles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So số đêm trên cùng thang phần trăm",
+          "en": "Compare nightly rates as percentages"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các hạt tích điện chuyển động theo đường xoắn quanh đường sức. Gần vùng cực, va chạm có thể kích thích khí quyển phát sáng.",
+        "en": "Charged particles spiral around field lines. Near polar regions collisions can excite atmospheric gases to emit light."
+      }
+    ],
+    [
+      {
+        "vi": "Hai trạm có số đêm quan sát khác nhau. Xanh là thấy cực quang, cam là không thấy. Trạm A ở trên ghi 4 trong 5 đêm, B ở dưới ghi 6 trong 10.",
+        "en": "Stations have unequal observation counts. Teal means a sighting and orange none. A above recorded 4 of 5 nights and B below 6 of 10."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mây và thời điểm quan sát có thể khác nhau. Chưa thể từ bảng này suy ra trạm nào gần cực hơn.",
+    "en": "Cloud cover and observation times may differ. These counts cannot establish which station is nearer a pole."
+  },
+  "check": {
+    "question": {
+      "vi": "Trạm nào có tỉ lệ đêm ghi nhận cao hơn trong mẫu?",
+      "en": "Which station has a higher observed rate in this sample?"
+    },
+    "choices": [
+      {
+        "vi": "Trạm B",
+        "en": "Station B"
+      },
+      {
+        "vi": "Trạm A",
+        "en": "Station A"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "A đạt 80%, B đạt 60% dù B ghi nhận nhiều đêm hơn.",
+      "en": "A recorded 80% versus 60% for B despite more sightings at B."
+    }
+  },
+  "apply": {
+    "vi": "Nếu A quan sát thêm năm đêm, cần thấy cực quang đúng mấy đêm nữa để tỉ lệ bằng B hiện tại?",
+    "en": "Over five more nights at A, how many additional sightings would match the current rate at B?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
