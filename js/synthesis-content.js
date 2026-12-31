@@ -54736,5 +54736,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M25 15H75L67 9M75 15L67 21M75 45H25L33 39M25 45L33 51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H90L83 24M90 30L83 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3067",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-friction",
+  "title": {
+    "vi": "Tại sao tăng lực kéo mà thùng vẫn đứng yên?",
+    "en": "Why can a stronger pull leave a crate at rest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-friction",
+        "tone": "gold",
+        "label": {
+          "vi": "Kéo ngang thùng trên sàn",
+          "en": "Pull a crate horizontally"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-inequalities",
+        "tone": "blue",
+        "label": {
+          "vi": "Ma sát nghỉ tối đa 12 N",
+          "en": "Maximum static friction is 12 N"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Hai lực ngang cân bằng",
+          "en": "Horizontal forces balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Kéo 8 N sang phải. Nếu thùng vẫn đứng yên và chỉ có hai lực ngang, ma sát nghỉ hướng trái có độ lớn 8 N.",
+        "en": "Pull right with 8 N. If the crate stays still and only two horizontal forces act, static friction is 8 N leftward."
+      }
+    ],
+    [
+      {
+        "vi": "Độ lớn ma sát nghỉ có thể tăng theo lực kéo đến giới hạn 12 N. Hai mũi tên dài bằng nhau khi thùng cân bằng.",
+        "en": "Static friction can match the pull up to 12 N. Equal arrows show balance."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử thùng không bị lật. Giá trị tối đa là giới hạn, không phải lực luôn có sẵn.",
+    "en": "Assume no tipping. The maximum is a limit, not a constant force."
+  },
+  "check": {
+    "question": {
+      "vi": "Tăng lực kéo lên 10 N khi thùng vẫn đứng yên. Ma sát nghỉ bằng bao nhiêu?",
+      "en": "The pull rises to 10 N and the crate stays still. How large is static friction?"
+    },
+    "choices": [
+      {
+        "vi": "10 N",
+        "en": "10 N"
+      },
+      {
+        "vi": "12 N",
+        "en": "12 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lực 10 N chưa vượt giới hạn. Ma sát 12 N sẽ làm tổng lực ngang khác không.",
+      "en": "The 10 N pull is within the limit. A 12 N friction force would give a nonzero net horizontal force."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai mũi tên khi kéo 6 N rồi giải thích vì sao không thể cân bằng ở 13 N.",
+    "en": "Draw the arrows at 6 N and explain why balance is impossible at 13 N."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 49H95M35 49V19H65V49\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 29H89L83 24M89 29L83 34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 46H11L17 41M11 46L17 51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3068",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-radio",
+  "title": {
+    "vi": "Nhìn đường sóng, làm sao phân biệt đổi biên độ với đổi tần số?",
+    "en": "How can a trace reveal amplitude or frequency changes?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-radio",
+        "tone": "gold",
+        "label": {
+          "vi": "Chia mỗi hàng thành hai nửa thời gian bằng nhau",
+          "en": "Split each trace into equal time halves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Hàng xanh có hai chu kì ở mỗi nửa",
+          "en": "Green has two cycles in each half"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Hàng cam từ một lên hai chu kì",
+          "en": "Orange goes from one cycle to two"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hàng xanh tăng độ cao đỉnh so với đường giữa nhưng giữ số chu kì. Đó là cách minh họa điều biên.",
+        "en": "Green peaks grow farther from the midline while cycle count stays fixed. This illustrates amplitude modulation."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng cam giữ biên độ nhưng tăng số chu kì trong cùng thời gian. Đó là cách minh họa điều tần.",
+        "en": "Orange keeps its amplitude but fits more cycles in equal time. This illustrates frequency modulation."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai nét là mô hình giản lược của tín hiệu theo thời gian.",
+    "en": "These traces are simplified time-domain models."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong nửa sau của hàng cam, chu kì thay đổi thế nào so với nửa đầu?",
+      "en": "How does the orange period change in the second half?"
+    },
+    "choices": [
+      {
+        "vi": "Gấp đôi",
+        "en": "It doubles"
+      },
+      {
+        "vi": "Còn một nửa",
+        "en": "It halves"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai chu kì chiếm thời gian bằng một chu kì cũ, nên mỗi chu kì mới ngắn bằng nửa.",
+      "en": "Two cycles now fit the time of one old cycle, so each takes half as long."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một hàng thứ ba có bốn chu kì đều nhau và biên độ giảm dần.",
+    "en": "Sketch a third trace with four equally spaced cycles and decreasing amplitude."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q15 8 20 16T30 16T40 16T50 16Q55 0 60 16T70 16T80 16T90 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44Q20 28 30 44T50 44Q55 28 60 44T70 44T80 44T90 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3069",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-eddybrake",
+  "title": {
+    "vi": "Phanh từ làm tốc độ giảm một nửa, động năng đi đâu?",
+    "en": "Where does kinetic energy go when magnetic braking halves speed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-eddybrake",
+        "tone": "gold",
+        "label": {
+          "vi": "Xe mô hình giảm từ 8 xuống 4 m mỗi giây",
+          "en": "Model cart slows from 8 to 4 metres per second"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Động năng tỉ lệ với bình phương tốc độ",
+          "en": "Kinetic energy scales with speed squared"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Còn một phần tư động năng",
+          "en": "One quarter of the kinetic energy remains"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xe khối lượng 2 kg chạy ngang. Động năng ban đầu bằng 2 × 8² : 2 = 64 J, biểu diễn bằng thanh trên.",
+        "en": "A 2 kg cart moves horizontally. The upper bar shows its initial kinetic energy of 2 × 8² ÷ 2 = 64 J."
+      }
+    ],
+    [
+      {
+        "vi": "Sau khi giảm tốc, đoạn xanh dưới còn 16 J. Phần cam 48 J chuyển thành nhiệt do dòng điện xoáy trong mô hình.",
+        "en": "After slowing, the lower green segment represents 16 J. The orange 48 J becomes thermal energy through eddy currents in this model."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua mọi hao phí khác và chuyển động quay của bánh xe.",
+    "en": "Ignore other losses and wheel rotation."
+  },
+  "check": {
+    "question": {
+      "vi": "Xe giảm tiếp từ 4 xuống 2 m mỗi giây. Lần này động năng giảm bao nhiêu?",
+      "en": "The cart slows again from 4 to 2 metres per second. How much kinetic energy is lost this time?"
+    },
+    "choices": [
+      {
+        "vi": "48 J",
+        "en": "48 J"
+      },
+      {
+        "vi": "12 J",
+        "en": "12 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Động năng mới là 4 J. Lấy 16 − 4 được 12 J.",
+      "en": "The new kinetic energy is 4 J. Subtract 4 from 16 to obtain 12 J."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thanh thứ ba theo cùng tỉ lệ để biểu diễn 4 J còn lại.",
+    "en": "Draw a third bar to the same scale showing the remaining 4 J."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 43H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M30 43H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
