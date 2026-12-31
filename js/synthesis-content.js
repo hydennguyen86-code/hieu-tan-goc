@@ -63184,5 +63184,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 8V52M28 30H72\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"8\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"52\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><path d=\"M84 22V38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3163",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-argon",
+  "title": {
+    "vi": "Thay khí giữa hai lớp kính tiết kiệm bao nhiêu nhiệt?",
+    "en": "How much heat does changing the gas between panes save?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-argon",
+        "tone": "gold",
+        "label": {
+          "vi": "Argon ít phản ứng",
+          "en": "Argon is unreactive"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "So hai hộp kính kín",
+          "en": "Compare two sealed glazing units"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính mức giảm theo mẫu gốc",
+          "en": "Measure reduction against the original"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Argon ít phản ứng và dẫn nhiệt kém hơn không khí ở nhiệt độ phòng. Đây là hai tính chất khác nhau.",
+        "en": "Argon is unreactive and conducts heat less readily than air at room temperature. These are distinct properties."
+      }
+    ],
+    [
+      {
+        "vi": "Trong phép so sánh giả định cùng kích thước, thời gian và chênh lệch nhiệt độ, kính chứa không khí mất 80 kJ, kính chứa argon mất 60 kJ. Đoạn cam là phần giảm.",
+        "en": "For equal dimensions, duration and temperature difference, suppose air glazing loses 80 kJ and argon glazing 60 kJ. Orange marks the reduction."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mức giảm này chỉ áp dụng cho hai mẫu, chưa cho biết mức giảm tiền điện cả nhà.",
+    "en": "The reduction applies to these samples only. It does not predict the whole electricity bill."
+  },
+  "check": {
+    "question": {
+      "vi": "So với mẫu không khí, nhiệt thất thoát giảm bao nhiêu?",
+      "en": "Relative to the air sample, how much less heat escapes?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chênh 20 kJ trên mức gốc 80 kJ, tức một phần tư.",
+      "en": "The difference is 20 kJ out of the original 80 kJ, or one quarter."
+    }
+  },
+  "apply": {
+    "vi": "Nếu khung cửa còn làm mất 20 kJ ở cả hai mẫu, tính phần trăm giảm cho cả cửa.",
+    "en": "If each frame also loses 20 kJ, calculate the percentage reduction for the entire window."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 12H89M9 32H69\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 49H89\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3164",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-dried-fruit",
+  "title": {
+    "vi": "Vì sao một cân quả chỉ còn một túi nhỏ?",
+    "en": "Why does a kilogram of fruit shrink to a small bag?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-dried-fruit",
+        "tone": "gold",
+        "label": {
+          "vi": "Màu và độ ẩm là hai dấu hiệu khác nhau",
+          "en": "Colour and moisture are different clues"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Tách nước khỏi chất khô",
+          "en": "Separate water from dry matter"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm khối lượng túi quả sấy",
+          "en": "Find the dried fruit mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Màu quả còn phụ thuộc phản ứng hóa nâu. Để tính lượng nước mất đi, xét 1 000 g quả chứa 80% nước theo khối lượng.",
+        "en": "Browning reactions affect colour. To track water loss, start with 1,000 g of fruit that is 80% water by mass."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử chỉ nước bay hơi. Phần cam luôn là 200 g chất khô. Sau sấy, nước màu xanh chiếm 20% khối lượng mới x nên 0,8x = 200 g.",
+        "en": "Assume only water evaporates. Orange stays at 200 g dry matter. After drying, teal water is 20% of the new mass x, so 0.8x = 200 g."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai tỉ lệ nước dùng hai khối lượng tổng khác nhau.",
+    "en": "The two water percentages use different total masses."
+  },
+  "check": {
+    "question": {
+      "vi": "Túi quả sau sấy nặng bao nhiêu nếu bỏ qua bao bì?",
+      "en": "How much does the dried fruit weigh without packaging?"
+    },
+    "choices": [
+      {
+        "vi": "400 g",
+        "en": "400 g"
+      },
+      {
+        "vi": "250 g",
+        "en": "250 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "200 g chất khô cộng 50 g nước cho 250 g. Nước chiếm đúng một phần năm.",
+      "en": "200 g of solids plus 50 g of water gives 250 g. Water is exactly one fifth."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chia đều thành năm túi, tính lượng nước và chất khô trong từng túi.",
+    "en": "For five equal portions of uniform composition, find the water and dry mass per bag."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H26V23H10ZM10 36H26V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 9H90V23H26ZM26 36H30V50H26Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3165",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-corrosion",
+  "title": {
+    "vi": "Bốn đốm gỉ có nhiều hơn một mảng gỉ?",
+    "en": "Do four rust spots cover more than one patch?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-corrosion",
+        "tone": "gold",
+        "label": {
+          "vi": "Khảo sát hai tấm thép",
+          "en": "Inspect two steel sheets"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm ô thay vì đếm đốm",
+          "en": "Count squares rather than spots"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So phần diện tích bị gỉ",
+          "en": "Compare the rusted fractions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một lớp phủ bị hở có thể để nước và oxygen tiếp xúc với thép. Ô cam biểu diễn vùng gỉ nhìn thấy trên hai tấm bằng nhau.",
+        "en": "A coating gap can expose steel to water and oxygen. Orange marks visible rust on equal sheets."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi tấm có 16 ô bằng nhau. Bên trái bốn ô liền thành một mảng. Bên phải bốn ô phân tán.",
+        "en": "Each sheet has 16 equal squares. Four adjoining squares form one patch on the left. Four are scattered on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình nhìn từ trên chưa cho biết độ sâu vết ăn mòn hay lượng thép đã mất.",
+    "en": "A top view cannot show corrosion depth or steel mass lost."
+  },
+  "check": {
+    "question": {
+      "vi": "Tấm nào có tỉ lệ diện tích gỉ lớn hơn?",
+      "en": "Which sheet has a greater rusted fraction?"
+    },
+    "choices": [
+      {
+        "vi": "Tấm bên phải",
+        "en": "The right sheet"
+      },
+      {
+        "vi": "Bằng nhau",
+        "en": "They are equal"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai đều có 4 trong 16 ô bị gỉ, tức 25%.",
+      "en": "Each has four rusted squares out of sixteen, or 25%."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một tấm có đúng hai mảng rời nhau nhưng tổng diện tích gỉ chiếm một nửa tấm.",
+    "en": "Draw a sheet with exactly two separate patches covering half its area in total."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 10h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 19h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 10h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 19h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 10h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 28h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 19h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 37h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
