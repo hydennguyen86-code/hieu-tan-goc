@@ -20,7 +20,7 @@ function setup() {
 const GRADE_SPECS = [
   { grade: 6, course: 'sinhhoc6', expectedLessons: 13, expectedSkills: 29, minClusters: 3 },
   { grade: 7, course: 'sinhhoc7', expectedLessons: 24, expectedSkills: null, minClusters: 1 },
-  { grade: 8, course: 'sinhhoc8', expectedLessons: 21, expectedSkills: 61, minClusters: 19 },
+  { grade: 8, course: 'sinhhoc8', expectedLessons: 22, expectedSkills: 63, minClusters: 19 },
   { grade: 9, course: 'sinhhoc9', expectedLessons: 10, expectedSkills: 20, minClusters: 1 }
 ];
 
@@ -55,7 +55,7 @@ test('all 68 Biology lessons (Grades 6-9) have 100% skill coverage and separate 
     }
   }
 
-  assert.equal(totalLessons, 68, 'expected 68 total Biology lessons across Grades 6-9');
+  assert.equal(totalLessons, 69, 'expected 69 total Biology lessons across Grades 6-9');
 });
 
 test('all 68 Biology lessons (Grades 6-9) have visual connect SVG bridges and summary links', () => {
@@ -63,7 +63,7 @@ test('all 68 Biology lessons (Grades 6-9) have visual connect SVG bridges and su
   const bioLessons = KL.manifest.lessons
     .filter((m) => m.subject === 'biology')
     .map((m) => m.id);
-  assert.equal(bioLessons.length, 68, 'expected 68 total Biology lessons');
+  assert.equal(bioLessons.length, 69, 'expected 69 total Biology lessons');
 
   for (const id of bioLessons) {
     const st = KL.lessons[id].steps;
