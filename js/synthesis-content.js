@@ -60016,5 +60016,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"27\" cy=\"30\" r=\"22\" fill=\"#ccfbf1\"/><circle cx=\"27\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/><path d=\"M31 29L65 12M31 31L65 48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"24\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"24\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"36\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"36\" r=\"5\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3127",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-hourglass",
+  "title": {
+    "vi": "Nhìn lượng cát còn lại, biết đã qua mấy phút?",
+    "en": "Can the remaining sand tell us the elapsed time?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-hourglass",
+        "tone": "gold",
+        "label": {
+          "vi": "Bầu trên ban đầu chứa 120 g",
+          "en": "Upper bulb starts with 120 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi phút giảm 30 g",
+          "en": "Loses 30 g per minute"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc thời gian từ khối lượng còn lại",
+          "en": "Read time from remaining mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang chỉ phút, trục đứng chỉ gam cát ở bầu trên. Năm chấm lần lượt là 120, 90, 60, 30 và 0 g.",
+        "en": "Time in minutes runs horizontally and grams in the upper bulb vertically. The dots show 120, 90, 60, 30 and 0 g."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử cát chảy đều. Sau t phút, khối lượng còn lại là 120 − 30t gam cho đến khi hết cát.",
+        "en": "Assume steady flow. After t minutes the remaining mass is 120 − 30t grams until empty."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường thẳng kết thúc ở phút thứ tư. Kéo dài công thức sẽ cho khối lượng âm vô nghĩa.",
+    "en": "The line ends at minute four. Extending the formula would give a meaningless negative mass."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi bầu trên còn 45 g, bao nhiêu thời gian đã trôi qua?",
+      "en": "When 45 g remain above, how much time has elapsed?"
+    },
+    "choices": [
+      {
+        "vi": "2 phút 30 giây",
+        "en": "2 minutes 30 seconds"
+      },
+      {
+        "vi": "1 phút 30 giây",
+        "en": "1 minute 30 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đã chảy 75 g. Chia 75 cho 30 được 2,5 phút. Còn 1,5 phút mới hết.",
+      "en": "75 g have fallen. Dividing by 30 gives 2.5 minutes elapsed and 1.5 minutes left."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm đường biểu diễn khối lượng ở bầu dưới nếu ban đầu trống.",
+    "en": "Add the graph for the initially empty lower bulb."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 5V50H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L90 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"20\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3128",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-minerals",
+  "title": {
+    "vi": "Lá già và lá non đổi màu khác nhau gợi ý điều gì?",
+    "en": "What can differences between older and younger leaves suggest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-minerals",
+        "tone": "gold",
+        "label": {
+          "vi": "So hai nhóm cây giả định",
+          "en": "Compare two model groups"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "blue",
+        "label": {
+          "vi": "Cột xanh là lá già, cam là lá non",
+          "en": "Green bars show older leaves, orange younger ones"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Xem nhóm tuổi nào bị ảnh hưởng nhiều hơn",
+          "en": "Compare the affected age groups"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi nhóm quan sát 10 lá già và 10 lá non. Nhóm A có 8 lá già và 2 lá non đổi màu. Nhóm B có 1 lá già và 7 lá non đổi màu.",
+        "en": "Each group has ten older and ten younger leaves. Colour changes affect 8 older and 2 younger leaves in A, versus 1 older and 7 younger in B."
+      }
+    ],
+    [
+      {
+        "vi": "Ở A, lá già bị ảnh hưởng nhiều hơn. Điều này phù hợp với khả năng cây chuyển một chất khoáng từ lá già sang lá non khi thiếu chất đó.",
+        "en": "In A more older leaves are affected. This fits a plant moving a scarce mineral from older to younger leaves."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một lần đếm chưa xác định được nguyên nhân hay thời điểm lá bắt đầu đổi màu.",
+    "en": "One count cannot establish the cause or when colour changes began."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong số 10 lá non của nhóm B, bao nhiêu phần trăm đã đổi màu?",
+      "en": "What percentage of the ten younger leaves in B changed colour?"
+    },
+    "choices": [
+      {
+        "vi": "35%",
+        "en": "35%"
+      },
+      {
+        "vi": "70%",
+        "en": "70%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chia 7 cho 10 lá non, thay vì cho cả 20 lá của nhóm.",
+      "en": "Divide 7 by the ten younger leaves rather than all twenty leaves."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bảng theo dõi từng ngày để biết nhóm lá nào đổi màu trước.",
+    "en": "Draw a daily record table to find which age group changes first."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 49V9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M33 49V39\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M63 49V44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M78 49V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s3129",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-viscose",
+  "title": {
+    "vi": "Sáu tia sợi cùng chạy, chiều dài nào được cộng?",
+    "en": "Six filaments run together. Which lengths add up?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-viscose",
+        "tone": "gold",
+        "label": {
+          "vi": "Sáu lỗ tạo sáu sợi thành phần",
+          "en": "Six holes produce six filaments"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-materials",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi sợi dài 5 m sau một phút",
+          "en": "Each filament reaches 5 m in one minute"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng chiều dài từng sợi là 30 m",
+          "en": "Individual lengths total 30 m"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi nét cam tượng trưng một sợi cellulose tái sinh. Giả sử các sợi ra đều, không đứt và không co.",
+        "en": "Each orange line represents one regenerated cellulose filament. Assume uniform output without breaks or shrinkage."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu đo riêng rồi cộng, ta có 6 × 5 = 30 m. Khi đặt song song, bó sợi chỉ dài 5 m.",
+        "en": "Measuring separately gives 6 × 5 = 30 m. Side by side the bundle is only 5 m long."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cần phân biệt tổng chiều dài vật liệu với chiều dài bó sợi.",
+    "en": "Distinguish total material length from bundle length."
+  },
+  "check": {
+    "question": {
+      "vi": "Giữ tốc độ mỗi sợi, sau ba phút bó sáu sợi song song dài bao nhiêu?",
+      "en": "At the same speed, how long is the parallel bundle after three minutes?"
+    },
+    "choices": [
+      {
+        "vi": "90 m",
+        "en": "90 m"
+      },
+      {
+        "vi": "15 m",
+        "en": "15 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi sợi dài 3 × 5 = 15 m. Con số 90 m là tổng của sáu sợi.",
+      "en": "Each strand reaches 3 × 5 = 15 m. The 90 m total counts all six."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ có bốn sợi, hãy tính cả hai chiều dài sau ba phút.",
+    "en": "With only four filaments, calculate both lengths after three minutes."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 7H88V17H12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 17V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
