@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-kh-why', 'p8-stilts', 'áp suất dưới chân kheo phụ thuộc điều gì, và người đi kheo giữ thăng bằng bằng cách nào', 'why fishers on tall bamboo stilts do not get stuck in the sea bed, and why standing still is harder than walking', 'p8kh-c1 p8kh-p1 p8kh-p2 p8kh-p3 p8kh-a1'),
+    S('p8-kh-act', 'p8-stilts', 'tính áp suất dưới một chân kheo, đọc bảng bốn đôi kheo và chọn đôi hợp với đáy mềm', 'working out the pressure under one stilt, reading a table of four pairs of stilts and choosing the pair that suits a soft bed', 'p8kh-c2 p8kh-p4 p8kh-p5 p8kh-p6 p8kh-a2 p8kh-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
