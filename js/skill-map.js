@@ -1376,6 +1376,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-tx-why', 'c8-green-garlic', 'vì sao tép tỏi trắng ngâm trong giấm trong suốt lại tự hoá xanh', 'how white garlic turns green in clear vinegar without any dye', 'c8tx-c1 c8tx-p1 c8tx-p2 c8tx-p3 c8tx-a1'),
+    S('c8-tx-act', 'c8-green-garlic', 'tính lượng giấm đậm cần pha loãng, đọc bảng bốn hũ tỏi và chọn hũ dễ xanh nhất', 'working out how to dilute strong vinegar, reading a table of four jars and choosing one', 'c8tx-c2 c8tx-p4 c8tx-p5 c8tx-p6 c8tx-a2 c8tx-a3'),
     S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
     S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
