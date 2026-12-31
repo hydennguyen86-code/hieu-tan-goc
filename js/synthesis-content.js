@@ -65296,5 +65296,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H42M10 36H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 8H50M74 36H82\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 17H50M10 45H82\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3187",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cell",
+  "title": {
+    "vi": "Tế bào lớn có thêm đủ bề mặt trao đổi không?",
+    "en": "Does a larger cell gain enough exchange surface?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cell",
+        "tone": "gold",
+        "label": {
+          "vi": "Màng bao quanh tế bào",
+          "en": "The surrounding membrane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-prisms",
+        "tone": "blue",
+        "label": {
+          "vi": "Mô hình hai khối lập phương",
+          "en": "Two cube models"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So diện tích trên mỗi đơn vị thể tích",
+          "en": "Compare surface per unit volume"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xưởng mô hình làm hai tế bào hình lập phương cạnh 1 và 2 cm. Sáu mặt ngoài tượng trưng cho màng trao đổi với môi trường.",
+        "en": "A workshop makes model cells with cube edges of 1 and 2 cm. The six faces represent the exchange membrane."
+      }
+    ],
+    [
+      {
+        "vi": "Khối nhỏ có 6 cm² cho 1 cm³. Khối lớn có 24 cm² cho 8 cm³, tức chỉ 3 cm² mỗi cm³.",
+        "en": "The small cube has 6 cm² for 1 cm³. The large one has 24 cm² for 8 cm³, just 3 cm² per cm³."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là kích thước mô hình. Tế bào thật có nhiều hình dạng và màng có thể gấp nếp.",
+    "en": "These are model dimensions. Real cells vary in shape and membranes can fold."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi cạnh tăng gấp đôi, tỉ số diện tích trên thể tích thay đổi thế nào?",
+      "en": "When the edge doubles, how does the surface to volume ratio change?"
+    },
+    "choices": [
+      {
+        "vi": "Giảm một nửa",
+        "en": "It halves"
+      },
+      {
+        "vi": "Tăng gấp bốn",
+        "en": "It quadruples"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Diện tích gấp 4 nhưng thể tích gấp 8 nên tỉ số còn một nửa.",
+      "en": "Surface grows fourfold but volume grows eightfold, halving the ratio."
+    }
+  },
+  "apply": {
+    "vi": "Chia khối lớn thành tám khối nhỏ rồi tách rời. Tổng diện tích tiếp xúc với bên ngoài tăng bao nhiêu?",
+    "en": "Separate the large cube into eight unit cubes. How much external surface is gained?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 26H26V46H6ZM6 26L13 19H33V39L26 46M26 26L33 19\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 15H83V55H43ZM43 15L57 1H97V41L83 55M83 15L97 1\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3188",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-bamboo",
+  "title": {
+    "vi": "Hạt tre rơi cùng lúc có lợi gì?",
+    "en": "How can a simultaneous seed fall help?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-bamboo",
+        "tone": "gold",
+        "label": {
+          "vi": "Hạt rơi theo đợt",
+          "en": "Seeds fall in bursts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Giới hạn số hạt bị ăn",
+          "en": "A limit on seeds eaten"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ hạt còn lại",
+          "en": "Share of seeds remaining"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi mô phỏng, mỗi ngày thú ăn tối đa 20 hạt. Hai hàng đầu là hai ngày riêng, mỗi ngày rơi 20 hạt và bị ăn hết.",
+        "en": "In a game animals eat at most 20 seeds daily. The first two rows show separate days with 20 seeds falling and all eaten each day."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng cuối là một ngày khác có 80 hạt rơi. Cam là 20 hạt bị ăn, xanh là 60 hạt còn lại cuối ngày.",
+        "en": "The last row shows another day with 80 seeds falling. Orange marks 20 eaten and teal 60 left at day’s end."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hạt còn lại chưa chắc nảy mầm. Mô hình chỉ xét ngày hạt rơi.",
+    "en": "Remaining seeds may not germinate. The model considers only the day seeds fall."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong ngày rơi 80 hạt, bao nhiêu phần trăm còn lại?",
+      "en": "What percentage remains on the 80-seed day?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "75%",
+        "en": "75%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "60 trên 80 là ba phần tư. Một phần tư là phần bị ăn.",
+      "en": "60 out of 80 is three quarters. One quarter was eaten."
+    }
+  },
+  "apply": {
+    "vi": "So 80 hạt rơi cùng ngày với 20 hạt mỗi ngày trong bốn ngày. Giả sử thú luôn ăn hết mức có thể, hãy tính số hạt qua được ngày đầu của chúng.",
+    "en": "Compare 80 seeds at once with 20 daily for four days. Assuming maximum possible consumption, count seeds surviving their first day."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H30M10 28H30M10 46H30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3189",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-coral",
+  "title": {
+    "vi": "Rạn san hô trắng hơn có nghĩa là đã chết?",
+    "en": "Does a paler reef mean it is dead?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-coral",
+        "tone": "gold",
+        "label": {
+          "vi": "San hô và tảo cộng sinh",
+          "en": "Coral and symbiotic algae"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Mất nguồn sản phẩm quang hợp",
+          "en": "Losing photosynthetic products"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc ảnh theo ô bằng nhau",
+          "en": "Read equal grid cells"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi chịu nóng kéo dài, san hô có thể mất tảo cộng sinh. Mô trong hơn làm lộ bộ xương trắng và san hô nhận ít chất hữu cơ từ tảo hơn.",
+        "en": "Prolonged heat can cause coral to lose symbiotic algae. Its clearer tissue reveals the white skeleton and it receives less organic matter from algae."
+      }
+    ],
+    [
+      {
+        "vi": "Hai ảnh mô phỏng cùng vùng rạn. Ô trắng tăng từ 3 lên 6 trong 12 ô bằng nhau. Ô cam còn màu.",
+        "en": "Two model images show the same reef patch. White cells increase from 3 to 6 of 12 equal cells. Orange cells retain colour."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "San hô bị tẩy trắng vẫn có thể sống. Cần theo dõi thêm để biết khả năng phục hồi.",
+    "en": "Bleached coral may still be alive. Follow-up observations are needed to assess recovery."
+  },
+  "check": {
+    "question": {
+      "vi": "Diện tích trắng tăng bao nhiêu điểm phần trăm?",
+      "en": "How many percentage points did the white area gain?"
+    },
+    "choices": [
+      {
+        "vi": "50 điểm",
+        "en": "50 points"
+      },
+      {
+        "vi": "25 điểm",
+        "en": "25 points"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ 25% lên 50% là tăng 25 điểm phần trăm.",
+      "en": "Going from 25% to 50% adds 25 percentage points."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ảnh thứ ba khi hai trong sáu ô trắng lấy lại màu và các ô khác giữ nguyên. Tính phần diện tích vẫn trắng.",
+    "en": "Draw a third image with two white cells regaining colour and all others unchanged. Find the fraction still white."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 15h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 25h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 25h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
