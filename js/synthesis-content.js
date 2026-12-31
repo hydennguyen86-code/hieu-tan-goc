@@ -54208,5 +54208,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q20 -4 30 16T50 16T70 16T90 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44Q15 24 20 44T30 44T40 44T50 44T60 44T70 44T80 44T90 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3061",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-vector-sum",
+  "title": {
+    "vi": "Thuyền hướng bắc, vì sao bến đến lại ở phía đông bắc?",
+    "en": "Why does a northbound boat reach a point to the northeast?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "gold",
+        "label": {
+          "vi": "Thuyền đi về bắc so với nước",
+          "en": "Boat moves north relative to water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "blue",
+        "label": {
+          "vi": "Dòng nước trôi về đông",
+          "en": "Current flows east"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng hai vectơ vận tốc",
+          "en": "Add the two velocity vectors"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong một giây, thuyền đi 3 m về bắc so với nước. Cùng lúc, nước trôi 4 m về đông so với bờ.",
+        "en": "In a second the boat moves 3 m north relative to water while the water moves 4 m east relative to shore."
+      }
+    ],
+    [
+      {
+        "vi": "Đặt nối tiếp hai mũi tên để cộng. Vectơ xanh lam có độ dài ứng với 5 m vì 3² + 4² = 5².",
+        "en": "Place arrows head to tail. The blue resultant represents 5 m because 3² + 4² = 5²."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai chuyển động diễn ra đồng thời. Thuyền không rẽ ở góc vuông trên hình.",
+    "en": "The motions occur together. The boat does not turn at the corner in the drawing."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu hai vận tốc giữ nguyên trong 10 giây thì thuyền cách điểm đầu bao xa?",
+      "en": "At these constant velocities, how far from its start is the boat after 10 seconds?"
+    },
+    "choices": [
+      {
+        "vi": "50 m",
+        "en": "50 m"
+      },
+      {
+        "vi": "70 m",
+        "en": "70 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi giây thuyền dịch chuyển 5 m theo cùng hướng so với bờ, nên đi được 50 m.",
+      "en": "Each second the boat moves 5 m in the same direction relative to shore, giving 50 m."
+    }
+  },
+  "apply": {
+    "vi": "Đảo chiều dòng nước rồi vẽ lại vectơ tổng.",
+    "en": "Reverse the current and redraw the resultant."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 51V9L7 16M12 9L17 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 9H68L61 4M68 9L61 14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 51L68 9L64 19M68 9L57 10\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3062",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-formula",
+  "title": {
+    "vi": "Biết tỉ lệ nguyên tử đã biết phân tử lớn đến đâu chưa?",
+    "en": "Does an atom ratio tell us the size of a molecule?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "gold",
+        "label": {
+          "vi": "Đếm theo hàng C, H và O",
+          "en": "Count the C, H and O rows"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-gcd-lcm",
+        "tone": "blue",
+        "label": {
+          "vi": "Rút gọn 6 : 12 : 6 thành 1 : 2 : 1",
+          "en": "Reduce 6 : 12 : 6 to 1 : 2 : 1"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Công thức đơn giản nhất là CH₂O",
+          "en": "Empirical formula is CH₂O"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chấm biểu diễn một nguyên tử. Chia cả ba số đếm cho ước chung lớn nhất là 6.",
+        "en": "Each dot denotes one atom. Divide all counts by their greatest common divisor, 6."
+      }
+    ],
+    [
+      {
+        "vi": "Một đơn vị CH₂O có khối lượng xấp xỉ 12 + 2 + 16 = 30 u. Phân tử trong hình có sáu đơn vị như vậy.",
+        "en": "One CH₂O unit has mass about 12 + 2 + 16 = 30 u. The illustrated molecule contains six such units."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ biểu diễn số lượng, chưa cho biết cách liên kết các nguyên tử.",
+    "en": "The dots show counts without specifying bonds."
+  },
+  "check": {
+    "question": {
+      "vi": "Chất khác có cùng tỉ lệ và phân tử khối 60 u theo cách tính trên. Công thức phân tử là gì?",
+      "en": "Another compound has the same ratio and molecular mass 60 u in this model. What is its molecular formula?"
+    },
+    "choices": [
+      {
+        "vi": "CH₂O",
+        "en": "CH₂O"
+      },
+      {
+        "vi": "C₂H₄O₂",
+        "en": "C₂H₄O₂"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "60 : 30 = 2 nên nhân tất cả chỉ số với 2, kể cả chỉ số 1 ẩn của C và O.",
+      "en": "60 ÷ 30 = 2. Double every subscript, including the implicit ones on C and O."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ba hàng chấm cho phân tử khối 90 u có cùng tỉ lệ.",
+    "en": "Draw three rows for a 90 u molecule with the same ratio."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"29\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"11\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"39\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"53\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"81\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"48\" r=\"5\" fill=\"#4338ca\"/><circle cx=\"29\" cy=\"48\" r=\"5\" fill=\"#4338ca\"/><circle cx=\"43\" cy=\"48\" r=\"5\" fill=\"#4338ca\"/><circle cx=\"57\" cy=\"48\" r=\"5\" fill=\"#4338ca\"/><circle cx=\"71\" cy=\"48\" r=\"5\" fill=\"#4338ca\"/><circle cx=\"85\" cy=\"48\" r=\"5\" fill=\"#4338ca\"/></svg>"
+  }
+},
+{
+  "id": "s3063",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-community",
+  "title": {
+    "vi": "Hai ô cỏ có cùng số loài thì có đều như nhau không?",
+    "en": "Are two grass plots with equal species counts equally even?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-community",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi ô có ba loài cây",
+          "en": "Three plant species in each plot"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng đếm được chín cây",
+          "en": "Nine plants counted in each"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ từng loài khác nhau",
+          "en": "Species proportions differ"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba cột xanh biểu diễn 3, 3, 3 cây ở ô A. Ba cột cam là 7, 1, 1 cây ở ô B, theo cùng thứ tự loài.",
+        "en": "Green bars show 3, 3, 3 plants in plot A. Orange bars show 7, 1, 1 in plot B in the same species order."
+      }
+    ],
+    [
+      {
+        "vi": "Ở A mỗi loài chiếm một phần ba. Ở B loài đầu chiếm khoảng 78% số cây nên phân bố kém đồng đều hơn.",
+        "en": "In A each species accounts for a third. In B the first accounts for about 78%, so abundance is less even."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu giả định của hai ô mẫu, chưa đại diện cho cả đồng cỏ.",
+    "en": "These model samples do not necessarily represent the whole meadow."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu ô B có số đếm 5, 2, 2 thay cho 7, 1, 1 thì thay đổi gì?",
+      "en": "If plot B counts become 5, 2, 2 instead of 7, 1, 1, what changes?"
+    },
+    "choices": [
+      {
+        "vi": "Nhiều loài hơn",
+        "en": "More species"
+      },
+      {
+        "vi": "Đồng đều hơn, vẫn ba loài",
+        "en": "More even, still three species"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba loài vẫn hiện diện. Chênh lệch giữa số lớn nhất và nhỏ nhất giảm từ 6 xuống 3.",
+      "en": "All three species remain. The largest and smallest counts now differ by 3 instead of 6."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ba cột khác có tổng 9 cây và chỉ hai loài hiện diện.",
+    "en": "Draw three bars totalling nine plants with only two species present."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 50H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 49V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M25 49V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M37 49V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M63 49V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M75 49V44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M87 49V44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
