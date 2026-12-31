@@ -70312,5 +70312,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V21H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 39H50V51H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 39H90V51H50Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3244",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-entropy",
+  "title": {
+    "vi": "Vì sao hai hạt dễ tách ngăn hơn là cùng ở trên?",
+    "en": "Why are separate compartments more likely than both particles above?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-entropy",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai hạt phân biệt được",
+          "en": "Two distinguishable particles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "blue",
+        "label": {
+          "vi": "Bốn cách phân bố đồng khả năng",
+          "en": "Four equally likely arrangements"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Gom theo số hạt ở trên",
+          "en": "Group by upper particle count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi, hai hạt màu chọn độc lập ngăn trên hoặc dưới với xác suất bằng nhau. Mỗi khung là một cách xếp, không xét vị trí ngang.",
+        "en": "Two coloured particles independently choose upper or lower with equal chances. Each frame shows one arrangement, ignoring horizontal position."
+      }
+    ],
+    [
+      {
+        "vi": "Có hai cách để mỗi ngăn một hạt nhưng chỉ một cách để cả hai ở trên. Trong mô hình đồng xác suất, nhiều cách vi mô hơn ứng với entropy lớn hơn.",
+        "en": "Two arrangements give one per compartment but only one puts both above. In this equal-weight model more microstates correspond to greater entropy."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hạt vẫn có thể cùng ở trên. Nhiều khả năng hơn không có nghĩa là chắc chắn.",
+    "en": "Both can still be above. More likely does not mean certain."
+  },
+  "check": {
+    "question": {
+      "vi": "Xác suất mỗi ngăn có một hạt là bao nhiêu?",
+      "en": "What is the probability of one particle per compartment?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai khung giữa thỏa mãn trong tổng số bốn khung.",
+      "en": "The middle two of four frames qualify."
+    }
+  },
+  "apply": {
+    "vi": "Thêm hạt thứ ba khác màu. Liệt kê các cách để đúng một hạt ở trên và tính xác suất.",
+    "en": "Add a third colour. List arrangements with exactly one particle above and find their combined probability."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M3 8h19v44h-19ZM3 30h19\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"19\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"17\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><path d=\"M28 8h19v44h-19ZM28 30h19\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><path d=\"M53 8h19v44h-19ZM53 30h19\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"58\" cy=\"19\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><path d=\"M78 8h19v44h-19ZM78 30h19\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"83\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"92\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3245",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-agarwood",
+  "title": {
+    "vi": "Mẫu gỗ nặng hơn có chắc nhiều nhựa hơn?",
+    "en": "Does heavier wood prove a higher resin content?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-agarwood",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhựa tích tụ trong gỗ",
+          "en": "Resin accumulates in wood"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "blue",
+        "label": {
+          "vi": "So cùng thể tích",
+          "en": "Compare equal volumes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tính khối lượng riêng",
+          "en": "Calculate density"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gỗ dó có thể tích tụ nhựa thơm. Hai khối mẫu cùng thể tích 20 cm³ có khối lượng lần lượt 12 g và 18 g, biểu diễn bằng hai thanh cam.",
+        "en": "Aquilaria wood can accumulate fragrant resin. Two 20 cm³ blocks weigh 12 g and 18 g as shown by the orange bars."
+      }
+    ],
+    [
+      {
+        "vi": "Chia khối lượng cho thể tích, ta được 0,6 và 0,9 g mỗi cm³. So cùng thể tích giúp loại ảnh hưởng của kích thước.",
+        "en": "Dividing mass by volume gives 0.6 and 0.9 g per cubic centimetre. Equal volumes remove the size difference."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ ẩm và độ rỗng cũng ảnh hưởng kết quả. Chỉ cân chưa xác định được hàm lượng nhựa.",
+    "en": "Moisture and porosity also matter. Weighing alone cannot establish resin content."
+  },
+  "check": {
+    "question": {
+      "vi": "Khối lượng riêng mẫu bên phải gấp mấy lần mẫu trái?",
+      "en": "How many times as dense is the right sample as the left?"
+    },
+    "choices": [
+      {
+        "vi": "1,5 lần",
+        "en": "1.5 times"
+      },
+      {
+        "vi": "2 lần",
+        "en": "2 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai thể tích bằng nhau nên tỉ số bằng 18 chia 12.",
+      "en": "Equal volumes make the ratio 18 divided by 12."
+    }
+  },
+  "apply": {
+    "vi": "Một mẫu khác nặng 24 g nhưng thể tích 40 cm³. Mẫu này có khối lượng riêng bằng mẫu nào?",
+    "en": "A third sample weighs 24 g and occupies 40 cm³. Which sample matches its density?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9H39V29H9ZM59 9H89V29H59Z\" fill=\"#fed7aa\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 42H33M59 42H95\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3246",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-amber",
+  "title": {
+    "vi": "Bộ sưu tập hổ phách có đại diện cho cả khu rừng?",
+    "en": "Does an amber collection represent the whole forest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-amber",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhựa cây giữ lại dấu tích",
+          "en": "Tree resin preserves traces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-evidence",
+        "tone": "blue",
+        "label": {
+          "vi": "Bằng chứng hóa thạch có chọn lọc",
+          "en": "Fossil evidence is selective"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc tỉ lệ trong bộ mẫu",
+          "en": "Read proportions within a sample"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhựa cây có thể giữ sinh vật nhỏ trước khi hóa thành hổ phách. Sinh vật sống gần nơi nhựa chảy dễ được ghi lại hơn.",
+        "en": "Tree resin may trap small organisms before becoming amber. Organisms near resin flows are more likely to be recorded."
+      }
+    ],
+    [
+      {
+        "vi": "Trong bộ sưu tập giả định, mỗi chấm là một mẫu. Cam đánh dấu mẫu có côn trùng, lần lượt 8, 7 và 5 mẫu ở ba hàng.",
+        "en": "In a model collection each dot is one specimen. Orange marks specimens containing insects, with 8, 7 and 5 in successive rows."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số mẫu chứa côn trùng khác với số cá thể côn trùng. Một mẫu có thể chứa nhiều cá thể.",
+    "en": "Counting specimens with insects differs from counting individual insects. One specimen may hold several."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu phần số mẫu chứa côn trùng?",
+      "en": "What fraction of specimens contain insects?"
+    },
+    "choices": [
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có 20 trong 30 mẫu. Tỉ lệ này mô tả bộ sưu tập chứ chưa mô tả toàn bộ sinh vật rừng.",
+      "en": "Twenty of thirty specimens qualify. This describes the collection, not the entire forest community."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bảo tàng chỉ trưng bày mẫu có côn trùng, khách sẽ thấy tỉ lệ nào? Giải thích sai lệch do chọn mẫu.",
+    "en": "If only specimens with insects go on display, what fraction will visitors see? Explain the selection bias."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"14\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"86\" cy=\"14\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"14\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"86\" cy=\"30\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"14\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"62\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"70\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"78\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"86\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/></svg>"
+  }
 }
 ];
