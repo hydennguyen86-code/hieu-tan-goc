@@ -51040,5 +51040,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 48H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 48V18H40V48Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 48V15H82V48Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3025",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-sets",
+  "title": {
+    "vi": "Hai vườn có bao nhiêu loài riêng của từng vườn?",
+    "en": "How many species occur in just one garden?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi chấm là một loài",
+          "en": "Each dot represents a species"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-community",
+        "tone": "blue",
+        "label": {
+          "vi": "Vườn xanh có 5 loài, vườn cam có 3",
+          "en": "Green has 5 species and orange has 3"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Hai loài được ghi nhận ở cả hai",
+          "en": "Two species appear in both lists"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai khung biểu diễn danh sách loài quan sát được. Chấm nằm trong cả hai khung thuộc giao hai tập hợp.",
+        "en": "The frames show observed species lists. Dots inside both frames form their intersection."
+      }
+    ],
+    [
+      {
+        "vi": "Chỉ vườn xanh có 5 − 2 = 3 loài riêng. Vườn cam có 3 − 2 = 1 loài riêng.",
+        "en": "Green has 5 − 2 = 3 exclusive species. Orange has 3 − 2 = 1 exclusive species."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đếm được 6 loài khác nhau, trong đó 4 loài chỉ xuất hiện trong một danh sách. Đây là số loài, không phải số cá thể.",
+    "en": "Six distinct species were recorded. Four appear on just one list. We count species rather than individuals."
+  },
+  "check": {
+    "question": {
+      "vi": "Một loài trước chỉ thấy ở vườn xanh nay cũng thấy ở vườn cam. Số loài khác nhau trong cả hai danh sách thay đổi thế nào?",
+      "en": "One species previously seen only in green is now seen in orange too. How does the total number of distinct species change?"
+    },
+    "choices": [
+      {
+        "vi": "Vẫn là 6",
+        "en": "Still 6"
+      },
+      {
+        "vi": "Tăng lên 7",
+        "en": "Rises to 7"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chuyển một chấm vào vùng giao. Danh sách cam dài hơn nhưng không có loài mới trong hợp.",
+      "en": "Move a dot into the overlap. The orange list grows but the union gains no species."
+    }
+  },
+  "apply": {
+    "vi": "Đếm lại số chấm chỉ thuộc một khung sau khi chuyển.",
+    "en": "Recount the dots in just one frame after the move."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 9H61V51H6Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 5H94V55H39Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"29\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"39\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"39\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"29\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3026",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-resonance",
+  "title": {
+    "vi": "Vì sao khay trên máy rung mạnh nhất ở một tốc độ giữa chừng?",
+    "en": "Why does a tray vibrate most at an intermediate motor speed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-resonance",
+        "tone": "gold",
+        "label": {
+          "vi": "Thử năm tần số kích thích",
+          "en": "Test five driving frequencies"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "blue",
+        "label": {
+          "vi": "Giữ nguyên biên độ lực tác dụng",
+          "en": "Keep the driving force amplitude fixed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm cột biên độ cao nhất",
+          "en": "Find the tallest amplitude bar"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dữ liệu mô phỏng ở 2, 3, 4, 5 và 6 Hz. Đợi dao động ổn định rồi đo biên độ khay.",
+        "en": "Simulated trials use 2, 3, 4, 5 and 6 Hz. Measure tray amplitude after transients settle."
+      }
+    ],
+    [
+      {
+        "vi": "Các biên độ lần lượt là 5, 10, 20, 12 và 6 mm. Cột cam tại 4 Hz gợi ý vùng cộng hưởng.",
+        "en": "Amplitudes are 5, 10, 20, 12 and 6 mm. The orange bar at 4 Hz suggests a resonance region."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Năm phép đo chưa xác định chính xác vị trí đỉnh giữa các tần số đã thử.",
+    "en": "Five measurements cannot pinpoint a peak between sampled frequencies."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn tìm đỉnh gần 4 Hz rõ hơn, nên thêm cặp nào vào mô phỏng?",
+      "en": "Which extra pair would help locate the peak near 4 Hz?"
+    },
+    "choices": [
+      {
+        "vi": "1 và 7 Hz",
+        "en": "1 and 7 Hz"
+      },
+      {
+        "vi": "3,8 và 4,2 Hz",
+        "en": "3.8 and 4.2 Hz"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai điểm sát hai phía của 4 Hz giúp thấy đỉnh lệch về phía nào tốt hơn hai điểm xa.",
+      "en": "Closely spaced points on either side of 4 Hz reveal more about the nearby peak than distant points."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại biểu đồ nếu biên độ ở 4,2 Hz đạt 21 mm. Nêu kết luận mới.",
+    "en": "Redraw the chart if amplitude reaches 21 mm at 4.2 Hz. Update your conclusion."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 50V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M34 50V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M50 50V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M66 50V26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M82 50V38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s3027",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-foodweb",
+  "title": {
+    "vi": "Hai chuỗi thức ăn cùng độ dài có truyền năng lượng như nhau?",
+    "en": "Do equal-length food chains transfer equal energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-foodweb",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng khởi đầu với 1 000 kJ",
+          "en": "Both start with 1,000 kJ"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-ecosystem",
+        "tone": "blue",
+        "label": {
+          "vi": "Qua hai lần truyền",
+          "en": "Two transfers along each chain"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So năng lượng ở bậc cuối",
+          "en": "Compare energy at the last level"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình A truyền 20% rồi 10%. Mô hình B truyền 10% rồi 10%. Cả hai cùng khoảng thời gian và diện tích.",
+        "en": "Model A transfers 20% then 10%. Model B transfers 10% then 10%. Both cover equal areas and times."
+      }
+    ],
+    [
+      {
+        "vi": "A còn 200 × 0,10 = 20 kJ. B còn 100 × 0,10 = 10 kJ. Hai thanh cam so sánh kết quả A và B.",
+        "en": "A yields 200 × 0.10 = 20 kJ. B yields 100 × 0.10 = 10 kJ. Orange bars compare A and B."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh xanh là mốc 40 kJ để đọc hai thanh cam. Các tỉ lệ là giả định, không phải hằng số tự nhiên.",
+    "en": "The green bar is a 40 kJ scale reference for both orange bars. The rates are assumptions, not natural constants."
+  },
+  "check": {
+    "question": {
+      "vi": "Đảo thứ tự hai tỉ lệ của A thì bậc cuối nhận bao nhiêu?",
+      "en": "Reverse the two transfer rates in A. What reaches the last level?"
+    },
+    "choices": [
+      {
+        "vi": "30 kJ",
+        "en": "30 kJ"
+      },
+      {
+        "vi": "20 kJ",
+        "en": "20 kJ"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ 1 000 kJ lấy 10% được 100 kJ rồi lấy 20% được 20 kJ. Thứ tự nhân không đổi tích.",
+      "en": "Ten percent of 1,000 kJ is 100 kJ. Twenty percent of that is 20 kJ. Reordering factors preserves the product."
+    }
+  },
+  "apply": {
+    "vi": "Tìm hai tỉ lệ khác nhau mà khi nhân lại cho 1%.",
+    "en": "Find two different transfer rates whose product is 1%."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M8 30H48M8 50H28\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
