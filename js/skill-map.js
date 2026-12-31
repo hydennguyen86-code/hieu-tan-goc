@@ -1381,6 +1381,8 @@
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
+    S('c8-pc-why', 'c8-lemon-cell', 'vì sao trái chanh cắm hai miếng kim loại lại thắp được đèn nhỏ', 'why a lemon with two metal strips can run a tiny light', 'c8pc-c1 c8pc-p1 c8pc-p2 c8pc-p3 c8pc-a1'),
+    S('c8-pc-act', 'c8-lemon-cell', 'tính lượng khí hydrogen sinh ra từ phần kẽm đã tan, đọc bảng bốn bộ pin trái cây và chọn bộ thắp được đèn', 'working out how much hydrogen forms from the zinc that is used up, reading a table of four fruit batteries and choosing one', 'c8pc-c2 c8pc-p4 c8pc-p5 c8pc-p6 c8pc-a2 c8pc-a3'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
