@@ -84040,5 +84040,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H90M8 43H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 43L70 25\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"43\" r=\"5\" fill=\"#c2410c\"/><path d=\"M64 22H76\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3400",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-numb",
+  "title": {
+    "vi": "Vì sao bảng đèn nhận thiếu tín hiệu?",
+    "en": "Why are some signals missing on the display?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-numb",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm giác tê",
+          "en": "Numbness"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường truyền thần kinh",
+          "en": "Nerve signalling"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "So hai hàng đèn",
+          "en": "Compare the lights"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Áp lực lên dây thần kinh có thể làm gián đoạn tín hiệu cảm giác. Hãy hình dung hai bảng đèn ở hai đầu đường truyền.",
+        "en": "Pressure on a nerve can disrupt sensory signals. Imagine light panels at the ends of a link."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng trên có sáu lượt gửi. Hàng dưới ghi kết quả từng lượt. Xanh là nhận được, cam là thiếu.",
+        "en": "The top row shows six transmissions. Below, teal means received and orange means missing."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là trò chơi tín hiệu, không đo mức độ tê trên cơ thể.",
+    "en": "This is a signalling game. It does not measure numbness."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần tín hiệu nhận được là bao nhiêu?",
+      "en": "What fraction of signals arrived?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      },
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn trong sáu đèn dưới màu xanh. Rút gọn bằng cách chia cả hai số cho hai.",
+      "en": "Four of six lower lights are teal. Divide both numbers by two."
+    }
+  },
+  "apply": {
+    "vi": "Đổi vị trí hai đèn cam để chúng không cạnh nhau. Tỉ lệ nhận có đổi không? Khoảng mất liên tiếp dài nhất thì sao?",
+    "en": "Move the orange lights apart. Does the received fraction change? What about the longest gap?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"16\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"16\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"16\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"16\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"16\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3401",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-respiration",
+  "title": {
+    "vi": "Vì sao giữa đống nông sản có thể ấm hơn ngoài rìa?",
+    "en": "Why can stored produce be warmer in the centre?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-respiration",
+        "tone": "gold",
+        "label": {
+          "vi": "Hô hấp sau thu hoạch",
+          "en": "Postharvest respiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt thoát ra",
+          "en": "Heat loss"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So mức tăng",
+          "en": "Compare increases"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nông sản còn sống vẫn hô hấp và toả nhiệt. Nhiệt ở giữa đống có thể thoát chậm hơn ở rìa.",
+        "en": "Living produce continues to respire and release heat. Heat may escape more slowly from the centre."
+      }
+    ],
+    [
+      {
+        "vi": "Ba lần đo giả định cách đều nhau. Giữa đống màu cam là 20, 24, 28 °C. Rìa màu xanh là 20, 21, 22 °C.",
+        "en": "Three simulated readings are equally spaced. Orange centre readings are 20, 24, 28 °C. Teal edge readings are 20, 21, 22 °C."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nhiệt độ phụ thuộc cả nhiệt sinh ra lẫn nhiệt thoát đi. Trục đứng bắt đầu ở 18 °C.",
+    "en": "Temperature reflects both heat generation and heat loss. The vertical axis starts at 18 °C."
+  },
+  "check": {
+    "question": {
+      "vi": "Mức tăng ở giữa gấp mấy lần mức tăng ở rìa?",
+      "en": "How many times the edge increase is the centre increase?"
+    },
+    "choices": [
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      },
+      {
+        "vi": "6 lần",
+        "en": "6 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Giữa tăng 8 °C, rìa tăng 2 °C. Số 6 là chênh lệch nhiệt độ cuối tính theo độ C.",
+      "en": "The centre rises 8 °C and the edge 2 °C. Six is the final temperature gap in degrees Celsius."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường thứ ba luôn ở 20 °C. Vì sao nhiệt độ không đổi chưa chứng minh nông sản ngừng hô hấp?",
+    "en": "Draw a third line staying at 20 °C. Why does steady temperature not prove respiration has stopped?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H90M10 50V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42L50 26L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42L50 38L90 34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"42\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"26\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"34\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3402",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-transition",
+  "title": {
+    "vi": "Tìm thẻ sắt bị mất chữ ở bảo tàng",
+    "en": "Find the missing iron label at the museum"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-transition",
+        "tone": "gold",
+        "label": {
+          "vi": "Kim loại chuyển tiếp",
+          "en": "Transition metals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-periodic-table",
+        "tone": "blue",
+        "label": {
+          "vi": "Số hiệu nguyên tử",
+          "en": "Atomic number"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Dãy liên tiếp",
+          "en": "Consecutive sequence"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chromium, manganese, sắt, cobalt và nickel đều thuộc dãy chuyển tiếp thứ nhất. Mỗi nguyên tố có số proton riêng.",
+        "en": "Chromium, manganese, iron, cobalt and nickel belong to the first transition series. Each element has its own proton count."
+      }
+    ],
+    [
+      {
+        "vi": "Năm ô liên tiếp xếp theo số hiệu nguyên tử tăng dần. Ô đầu là Cr có 24 proton, ô cuối là Ni có 28 proton.",
+        "en": "Five consecutive tiles follow increasing atomic number. The first is Cr with 24 protons and the last is Ni with 28."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu cam chỉ thẻ Fe mất chữ, không biểu diễn màu của ion.",
+    "en": "Orange highlights the missing Fe label. It does not represent ion colour."
+  },
+  "check": {
+    "question": {
+      "vi": "Hạt nhân ở ô giữa có bao nhiêu proton?",
+      "en": "How many protons are in the middle nucleus?"
+    },
+    "choices": [
+      {
+        "vi": "26 proton",
+        "en": "26 protons"
+      },
+      {
+        "vi": "27 proton",
+        "en": "27 protons"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ Cr đến Fe đi hai bước. Mỗi bước tăng một proton nên được 26.",
+      "en": "Two steps lead from Cr to Fe. Each adds one proton, giving 26."
+    }
+  },
+  "apply": {
+    "vi": "Điền kí hiệu và số hiệu cả năm ô. Nếu Fe mất hai electron thì có phải chuyển thẻ sang trái không? Giải thích.",
+    "en": "Fill all five symbols and atomic numbers. If Fe loses two electrons should its card move left? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 14h14v32h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 14h14v32h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 14h14v32h-14Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 14h14v32h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 14h14v32h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
