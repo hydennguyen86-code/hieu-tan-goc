@@ -60366,7 +60366,7 @@ window.KL.synthesisContent = [
     "en": "Calculate consecutive differences and circle the sign change."
   },
   "art": {
-    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 31H92M50 6V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 31L32 20L50 10L68 16L86 25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"31\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"20\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"25\" r=\"3\" fill=\"#c2410c\"/></svg>"
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 31H92M10 6V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 31L32 20L50 10L68 16L86 25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"31\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"20\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"25\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
 },
 {
@@ -60472,8 +60472,8 @@ window.KL.synthesisContent = [
         "lesson": "c12-battery",
         "tone": "gold",
         "label": {
-          "vi": "Pin đang cấp điện cho mạch ngoài",
-          "en": "Cell supplies an external circuit"
+          "vi": "Pin cấp điện cho điện trở hình chữ nhật",
+          "en": "Cell powers the rectangular resistor"
         }
       }
     ],
@@ -60542,7 +60542,7 @@ window.KL.synthesisContent = [
     "en": "Mark the terminal signs from the electron drift direction."
   },
   "art": {
-    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 45V12H80V45\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 12H64L58 6M64 12L58 18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 29H35L41 23M35 29L41 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"45\" r=\"6\" fill=\"#c2410c\"/></svg>"
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 45V12H80V21M75 21H85V36H75ZM80 36V45\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 12H64L58 6M64 12L58 18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 29H35L41 23M35 29L41 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"45\" r=\"6\" fill=\"#c2410c\"/></svg>"
   }
 }
 ];
