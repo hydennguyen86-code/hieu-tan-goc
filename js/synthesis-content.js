@@ -50512,5 +50512,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M23 9H77V51H23Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 15H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 21H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 27H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 33H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 39H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 45H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M67 24H87\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M67 36H87\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3019",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-acceleration",
+  "title": {
+    "vi": "Băng chuyền đi được bao xa trong lúc khởi động?",
+    "en": "How far does a conveyor move as it starts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-acceleration",
+        "tone": "gold",
+        "label": {
+          "vi": "Tăng đều từ 0 đến 3 m mỗi giây",
+          "en": "Speed rises uniformly from 0 to 3 metres per second"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "blue",
+        "label": {
+          "vi": "Đạt tốc độ đó sau 4 giây",
+          "en": "It takes 4 seconds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Tam giác bằng nửa hình chữ nhật",
+          "en": "Triangle covers half the rectangle"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang là thời gian, trục đứng là tốc độ. Độ dốc lúc đầu cho gia tốc 0,75 m mỗi giây bình phương theo chiều chuyển động.",
+        "en": "Time is horizontal and speed vertical. The initial slope gives an acceleration of 0.75 metres per second squared along the motion."
+      }
+    ],
+    [
+      {
+        "vi": "Quãng đường bằng diện tích dưới đồ thị tốc độ theo thời gian. Chặng đầu dài 4 × 3 : 2 = 6 m.",
+        "en": "Distance is the area under the speed versus time graph. The first stage covers 4 × 3 ÷ 2 = 6 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai vạch cam chia ba chặng. Băng chạy đều 4 giây rồi chậm dần đều đến khi dừng trong 2 giây.",
+    "en": "Orange lines separate three stages. The belt runs steadily for 4 seconds then slows uniformly to rest over 2 seconds."
+  },
+  "check": {
+    "question": {
+      "vi": "Băng chuyền đi được tổng cộng bao xa?",
+      "en": "How far does the belt move in all?"
+    },
+    "choices": [
+      {
+        "vi": "21 m",
+        "en": "21 m"
+      },
+      {
+        "vi": "30 m",
+        "en": "30 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đoạn đều dài 12 m. Tam giác cuối cho 3 m. Cộng 6 + 12 + 3 được 21 m.",
+      "en": "The steady stage covers 12 m. The final triangle adds 3 m. Together 6 + 12 + 3 gives 21 m."
+    }
+  },
+  "apply": {
+    "vi": "Thêm 2 giây chạy đều vào giữa rồi tính lại diện tích.",
+    "en": "Extend the steady stage by 2 seconds and recalculate the area."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 7V50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L40 14H70L85 50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 14V50M70 14V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3020",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-waves",
+  "title": {
+    "vi": "Ba đỉnh sóng trên ảnh dài mấy bước sóng?",
+    "en": "How many wavelengths span three crests in a photo?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "gold",
+        "label": {
+          "vi": "Ba đỉnh liên tiếp",
+          "en": "Three consecutive crests"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-flag-gaps",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai khoảng bằng nhau",
+          "en": "Two equal gaps"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Từ đỉnh đầu đến đỉnh cuối là 8 m",
+          "en": "First to last crest spans 8 m"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chấm cam là một đỉnh. Hai đỉnh liên tiếp cách nhau đúng một bước sóng.",
+        "en": "Each orange dot marks a crest. Adjacent crests are one wavelength apart."
+      }
+    ],
+    [
+      {
+        "vi": "Chia 8 m cho hai khoảng được bước sóng 4 m.",
+        "en": "Divide 8 m by two gaps to get a 4 m wavelength."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một đỉnh đi được một bước sóng trong một chu kì khi sóng truyền đều.",
+    "en": "A crest moves one wavelength in one period for a steady travelling wave."
+  },
+  "check": {
+    "question": {
+      "vi": "Tại phao cố định, hai đỉnh liên tiếp đi qua cách nhau 2 giây. Tốc độ sóng là bao nhiêu?",
+      "en": "Successive crests pass a fixed buoy 2 seconds apart. What is the wave speed?"
+    },
+    "choices": [
+      {
+        "vi": "4 m mỗi giây",
+        "en": "4 metres per second"
+      },
+      {
+        "vi": "2 m mỗi giây",
+        "en": "2 metres per second"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sóng đi 4 m trong 2 giây. Khoảng 8 m trên ảnh ứng với hai chu kì truyền.",
+      "en": "The wave covers 4 m in 2 seconds. Travelling the full 8 m takes two periods."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm hai đỉnh rồi tính khoảng cách từ đỉnh đầu tới đỉnh thứ năm.",
+    "en": "Draw two more crests and find the span from the first to the fifth."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16Q20 16 20 30T30 44T40 30T50 16T60 30T70 44T80 30T90 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3021",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-temperature",
+  "title": {
+    "vi": "Hai nhiệt kế ghi số khác nhau có thể cùng đúng không?",
+    "en": "Can two different thermometer readings both be right?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai thang Celsius và Fahrenheit",
+          "en": "Celsius and Fahrenheit scales"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "label": {
+          "vi": "0 °C ứng với 32 °F và 10 °C ứng với 50 °F",
+          "en": "0 °C matches 32 °F and 10 °C matches 50 °F"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integers",
+        "tone": "green",
+        "label": {
+          "vi": "Trung điểm là 5 °C và 41 °F",
+          "en": "Midpoints are 5 °C and 41 °F"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai vạch ngoài đánh dấu hai cặp số tương ứng. Thang trên tăng 10 độ C thì thang dưới tăng 18 độ F.",
+        "en": "The outer marks pair the endpoints. A rise of 10 Celsius degrees on top means 18 Fahrenheit degrees below."
+      }
+    ],
+    [
+      {
+        "vi": "Hai thang liên hệ tuyến tính nên vạch giữa ứng với trung bình hai đầu trên mỗi thang.",
+        "en": "The scales are linearly related, so each midpoint is the average of its endpoints."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khi đổi số đo dùng F = 1,8C + 32. Khi đổi độ chênh lệch, số 32 triệt tiêu.",
+    "en": "For readings use F = 1.8C + 32. For differences the offset cancels."
+  },
+  "check": {
+    "question": {
+      "vi": "Kho lạnh từ 5 °C xuống −5 °C. Số đo Fahrenheit giảm bao nhiêu độ?",
+      "en": "A cold room cools from 5 °C to −5 °C. How far does its Fahrenheit reading fall?"
+    },
+    "choices": [
+      {
+        "vi": "50 °F",
+        "en": "50 °F"
+      },
+      {
+        "vi": "18 °F",
+        "en": "18 °F"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ 41 °F xuống 23 °F là giảm 18 °F.",
+      "en": "From 41 °F to 23 °F is a drop of 18 °F."
+    }
+  },
+  "apply": {
+    "vi": "Kéo dài hai thang sang trái để đánh dấu −10 °C và số đo tương ứng.",
+    "en": "Extend both scales left to mark −10 °C and its equivalent."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 46H85M15 14H85\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 8V52M85 8V52M50 10V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
