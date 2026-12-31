@@ -72952,5 +72952,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"16\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"16\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"16\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3274",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-saltedegg",
+  "title": {
+    "vi": "Cân trứng có đo riêng lượng nước mất không?",
+    "en": "Can a scale isolate water loss from an egg?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-saltedegg",
+        "tone": "gold",
+        "label": {
+          "vi": "Nước ra và muối vào",
+          "en": "Water exits and salt enters"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-membrane",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai dòng qua màng",
+          "en": "Two flows across a membrane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Tính thay đổi khối lượng ròng",
+          "en": "Calculate net mass change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình trứng muối chỉ xét nước đi ra và muối đi vào. Hộp trái tượng trưng cho trứng, độ dài mũi tên biểu diễn khối lượng.",
+        "en": "The model considers only water leaving and salt entering a salted egg. The left box represents the egg. Arrow length encodes mass."
+      }
+    ],
+    [
+      {
+        "vi": "Trứng ban đầu 60 g. Mũi tên dài chỉ 6 g nước ra, mũi tên cam chỉ 2 g muối vào. Cân ghi tổng tác động của cả hai dòng.",
+        "en": "The egg starts at 60 g. The long arrow represents 6 g of water leaving and orange shows 2 g of salt entering. The scale reflects both flows."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ biết số cân trước và sau chưa đủ để tách riêng hai lượng.",
+    "en": "Initial and final weights alone cannot separate the two amounts."
+  },
+  "check": {
+    "question": {
+      "vi": "Cân chỉ bao nhiêu sau hai thay đổi?",
+      "en": "What is the final scale reading?"
+    },
+    "choices": [
+      {
+        "vi": "54 g",
+        "en": "54 g"
+      },
+      {
+        "vi": "56 g",
+        "en": "56 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "60 − 6 + 2 = 56 g. Khối lượng giảm 4 g dù mất 6 g nước.",
+      "en": "60 − 6 + 2 = 56 g. The egg loses 4 g overall despite releasing 6 g of water."
+    }
+  },
+  "apply": {
+    "vi": "Tìm một cặp lượng nước ra và muối vào khác cũng làm trứng giảm 4 g. Vẽ lại hai mũi tên.",
+    "en": "Find another pair of water loss and salt gain giving a 4 g net loss. Redraw the arrows."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 10H36V50H12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 19H90L83 13M90 19L83 25\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 41H36L43 35M36 41L43 47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3275",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-animal-repro",
+  "title": {
+    "vi": "Đẻ trứng có đủ để biết nơi thụ tinh?",
+    "en": "Does egg laying tell us where fertilisation occurs?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-animal-repro",
+        "tone": "gold",
+        "label": {
+          "vi": "Thụ tinh và phát triển phôi",
+          "en": "Fertilisation and embryo development"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân loại theo hai tiêu chí",
+          "en": "Classify using two criteria"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc bảng theo hàng và cột",
+          "en": "Read rows and columns"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bảng thẻ động vật có cột trái thụ tinh ngoài, cột phải thụ tinh trong. Hàng trên đẻ trứng, hàng dưới đẻ con.",
+        "en": "Animal cards use the left column for external fertilisation and the right for internal. The upper row lays eggs and the lower bears live young."
+      }
+    ],
+    [
+      {
+        "vi": "Ba thẻ là cá chép ở trên trái, gà ở trên phải và mèo ở dưới phải. Màu cam đánh dấu gà.",
+        "en": "The three cards are carp at upper left, chicken at upper right and cat at lower right. Orange highlights the chicken."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ô trống chỉ cho biết bộ thẻ này không có ví dụ tương ứng.",
+    "en": "A blank cell means only that this set has no matching example."
+  },
+  "check": {
+    "question": {
+      "vi": "Thẻ nào cùng hàng với cá chép nhưng cùng cột với mèo?",
+      "en": "Which card shares a row with carp and a column with cats?"
+    },
+    "choices": [
+      {
+        "vi": "Gà",
+        "en": "Chicken"
+      },
+      {
+        "vi": "Mèo",
+        "en": "Cat"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Gà đẻ trứng như cá chép nhưng thụ tinh trong như mèo.",
+      "en": "Chickens lay eggs like carp but have internal fertilisation like cats."
+    }
+  },
+  "apply": {
+    "vi": "Thêm thẻ vịt vào bảng rồi giải thích vì sao chỉ biết một con vật đẻ trứng vẫn chưa xác định được cột.",
+    "en": "Add a duck card and explain why knowing only that an animal lays eggs cannot determine its column."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 4V56M8 30H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3276",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-livingfossil",
+  "title": {
+    "vi": "Khoảng trống trong hồ sơ có phải là tuyệt chủng?",
+    "en": "Does a gap in the record mean extinction?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-livingfossil",
+        "tone": "gold",
+        "label": {
+          "vi": "Dấu vết cá vây tay",
+          "en": "Coelacanth records"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-evidence",
+        "tone": "blue",
+        "label": {
+          "vi": "Đối chiếu các nguồn bằng chứng",
+          "en": "Compare sources of evidence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Phân biệt thiếu ghi nhận với vắng mặt",
+          "en": "Separate missing records from absence"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hóa thạch chỉ lưu lại một phần lịch sử sinh vật. Việc tìm thấy cá vây tay còn sống cho thấy cần thận trọng khi diễn giải khoảng trống.",
+        "en": "Fossils preserve only part of life history. Finding living coelacanths illustrates why gaps need careful interpretation."
+      }
+    ],
+    [
+      {
+        "vi": "Trục giả định từ cổ tới mới có chín khoảng thời gian. Xanh là có ghi nhận, xám là chưa có. Hai chấm xanh đầu là hóa thạch, chấm cuối là quan sát trực tiếp.",
+        "en": "A model timeline has nine periods from oldest to newest. Teal means recorded and grey unrecorded. The first two teal dots are fossils and the last a direct sighting."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sơ đồ không theo niên đại thật. Dáng giống nhau cũng không chứng minh mọi đặc điểm đều bất biến.",
+    "en": "The timeline is illustrative. Similar appearance cannot establish that every trait stayed unchanged."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu khoảng liên tiếp chưa ghi nhận ở giữa?",
+      "en": "How many consecutive periods lack records in the middle?"
+    },
+    "choices": [
+      {
+        "vi": "6",
+        "en": "6"
+      },
+      {
+        "vi": "7",
+        "en": "7"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ khoảng thứ ba đến thứ tám có sáu chấm xám. Khoảng thứ chín đã có ghi nhận.",
+      "en": "Periods three through eight contain six grey dots. Period nine has a record."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tìm được hóa thạch ở khoảng thứ năm, hãy tô lại và tính độ dài chuỗi xám dài nhất còn lại.",
+    "en": "Mark a fossil discovery in period five and count the longest remaining run of grey dots."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"3.6\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"30\" r=\"3.6\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"40\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"50\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"60\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"70\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"80\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"90\" cy=\"30\" r=\"3.6\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
