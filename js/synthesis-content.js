@@ -83248,5 +83248,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M30 12H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H27M73 12H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 30H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 30H27M73 30H85\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 48H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 48H27M73 48H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3391",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-milk",
+  "title": {
+    "vi": "Ba thẻ chú thích cho một bức tranh về sữa mẹ",
+    "en": "Three labels for a breast milk illustration"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-milk",
+        "tone": "gold",
+        "label": {
+          "vi": "Tạo và tiết sữa",
+          "en": "Milk production and release"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-immunity",
+        "tone": "blue",
+        "label": {
+          "vi": "Kháng thể trong sữa",
+          "en": "Antibodies in milk"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Phân loại theo vai trò",
+          "en": "Sort by role"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Prolactin hỗ trợ tạo sữa. Oxytocin giúp đẩy sữa ra. Kháng thể IgA trong sữa góp phần bảo vệ niêm mạc của bé.",
+        "en": "Prolactin supports milk production. Oxytocin helps release milk. IgA antibodies in milk help protect the lining of the baby’s digestive tract."
+      }
+    ],
+    [
+      {
+        "vi": "Hai chấm cam bên phải là hormone, lần lượt giúp tạo và đẩy sữa. Chấm xanh bên phải là kháng thể.",
+        "en": "The two orange dots on the right represent hormones for production and release respectively. The teal dot on the right represents an antibody."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba nhánh phân loại vai trò, không biểu diễn ba bước nối tiếp hay lượng chất.",
+    "en": "The branches classify roles, not consecutive steps or amounts."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu che hai thẻ hormone, thẻ nào bên phải còn lại?",
+      "en": "Which right-hand card remains if both hormone cards are hidden?"
+    },
+    "choices": [
+      {
+        "vi": "IgA",
+        "en": "IgA"
+      },
+      {
+        "vi": "Oxytocin",
+        "en": "Oxytocin"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "IgA là kháng thể. Oxytocin thuộc nhóm hormone dù cũng liên quan đến sữa mẹ.",
+      "en": "IgA is an antibody. Oxytocin is a hormone even though both relate to breast milk."
+    }
+  },
+  "apply": {
+    "vi": "Viết ba nhãn ngắn cho người xem triển lãm. Vì sao không nên dùng kích thước chấm để đo hàm lượng?",
+    "en": "Write three short exhibit labels. Why should viewers avoid inferring amounts from dot sizes?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30H36V10H82M36 30H82M36 30V50H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"10\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"50\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3392",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-chromosome",
+  "title": {
+    "vi": "Một sợi dây có thể nằm gọn trong ô vuông nào?",
+    "en": "How small a square can hold this folded cord?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-chromosome",
+        "tone": "gold",
+        "label": {
+          "vi": "DNA trong nhiễm sắc thể",
+          "en": "Chromosomal DNA"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-dna-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Sắp xếp sợi dài",
+          "en": "Packing a long strand"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Đo đường gấp khúc",
+          "en": "Measure a zigzag"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "DNA liên kết với protein và được đóng gói nhiều mức. Sợi dài có thể nằm trong một vùng nhỏ.",
+        "en": "DNA associates with proteins and is packed at several levels. A long strand can fit into a small region."
+      }
+    ],
+    [
+      {
+        "vi": "Trên giấy ô vuông, dây thẳng dài 8 cm. Đường cam có ba đoạn ngang dài 2 cm mỗi đoạn và hai đoạn đứng dài 1 cm mỗi đoạn.",
+        "en": "On grid paper the straight cord is 8 cm. The orange path has three horizontal segments of 2 cm each and two vertical ones of 1 cm each."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét đường tâm dây trên giấy. Hình không mô tả cách cuộn thật của DNA.",
+    "en": "Consider the centreline on paper. This is not the actual folding pattern of DNA."
+  },
+  "check": {
+    "question": {
+      "vi": "Hình vuông nhỏ nhất có cạnh song song lưới chứa đường cam có cạnh dài bao nhiêu?",
+      "en": "What side length does the smallest grid-aligned square enclosing the orange path have?"
+    },
+    "choices": [
+      {
+        "vi": "8 cm",
+        "en": "8 cm"
+      },
+      {
+        "vi": "2 cm",
+        "en": "2 cm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đường cam rộng 2 cm và cao 2 cm. Men theo đường vẫn được 6 cộng 2 bằng 8 cm.",
+      "en": "The path spans 2 cm across and 2 cm down. Its full length remains 6 plus 2 or 8 cm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một đường khác dài 8 cm trong ô chữ nhật 3 cm × 2 cm. Kiểm tra từng đoạn bằng thước.",
+    "en": "Draw another 8 cm path inside a 3 cm by 2 cm rectangle. Check each segment with a ruler."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 24H58V34H38V44H58\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"24\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3393",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-protein",
+  "title": {
+    "vi": "Hai hạt xa nhau trên chuỗi có thể thành hàng xóm?",
+    "en": "Can distant beads on a chain become neighbours?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "gold",
+        "label": {
+          "vi": "Protein gấp cuộn",
+          "en": "Protein folding"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "blue",
+        "label": {
+          "vi": "Vùng hoạt động của enzyme",
+          "en": "Enzyme active site"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Thứ tự và khoảng cách",
+          "en": "Order and distance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi protein gấp cuộn, các amino acid ở xa nhau trong chuỗi có thể nằm gần nhau và cùng tạo vùng hoạt động của enzyme.",
+        "en": "When a protein folds, amino acids far apart along its chain can come close and help form an enzyme active site."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hình dùng cùng sáu hạt nối theo thứ tự. Khoảng cách giữa tâm hai hạt nối trực tiếp là 1 cm. Hạt đầu và cuối màu cam.",
+        "en": "Both drawings use the same six beads in order. Directly linked centres are 1 cm apart. The first and last beads are orange."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hạt cam ở dưới gần nhau nhưng không có dây nối trực tiếp.",
+    "en": "The lower orange beads are close but have no direct link."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi gấp, đi theo dây từ đầu đến cuối vẫn qua mấy đoạn?",
+      "en": "After folding how many links still lead along the chain from start to finish?"
+    },
+    "choices": [
+      {
+        "vi": "1 đoạn",
+        "en": "1 link"
+      },
+      {
+        "vi": "5 đoạn",
+        "en": "5 links"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu hạt liên tiếp tạo năm đoạn dây. Khoảng cách thẳng giữa hai đầu chỉ còn 1 cm.",
+      "en": "Six consecutive beads make five links. The straight distance between ends is now just 1 cm."
+    }
+  },
+  "apply": {
+    "vi": "Xếp lại sáu hạt sao cho hai đầu cách nhau 3 cm mà không đổi thứ tự. Đánh dấu hai hạt gần nhau mới.",
+    "en": "Rearrange six beads so the ends are 3 cm apart without changing order. Mark two new neighbours."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M26 47V31H58V47H42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"31\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"31\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"31\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
