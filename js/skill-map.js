@@ -1382,6 +1382,8 @@
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
+    S('c8-gn-why', 'c8-board-marker', 'vì sao mực bút lông bảng khô rồi vẫn lau sạch, còn mực bút lông dầu thì bám luôn', 'why one marker wipes off a whiteboard and its twin does not', 'c8gn-c1 c8gn-p1 c8gn-p2 c8gn-p3 c8gn-a1'),
+    S('c8-gn-act', 'c8-board-marker', 'tính khối lượng mực lúc còn ướt từ phần còn lại sau khi khô, đọc bảng bốn cây bút và chọn cây hợp', 'working out how much ink there was from what stays after drying, reading a table of four pens and choosing one', 'c8gn-c2 c8gn-p4 c8gn-p5 c8gn-p6 c8gn-a2 c8gn-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
     S('c8-st-calc', 'c8-stoichiometry', 'tính lượng chất theo phương trình hoá học', 'calculating amounts from chemical equations', 'c8st-p1 c8st-p2 c8st-p4'),
