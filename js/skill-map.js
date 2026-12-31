@@ -1574,6 +1574,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-gt-why', 'c8-egg-ring', 'vì sao màu xanh xám chỉ hiện đúng ở vành ngoài lòng đỏ', 'where the grey-green ring around a boiled yolk comes from', 'c8gt-c1 c8gt-p1 c8gt-p2 c8gt-p3 c8gt-a1'),
+    S('c8-gt-act', 'c8-egg-ring', 'tính lượng chất tạo viền trong một mẻ trứng, đọc bảng bốn cách luộc và chọn cách hợp', 'working out how much ring substance forms in a kitchen batch, reading a table of four boiling plans and choosing one', 'c8gt-c2 c8gt-p4 c8gt-p5 c8gt-p6 c8gt-a2 c8gt-a3'),
     S('c8-dh-why', 'c8-dong-ho', 'vì sao màu trên cùng một bức tranh lại bền khác nhau', 'where the colours of a Dong Ho print come from and why some last longer than others', 'c8dh-c1 c8dh-p1 c8dh-p2 c8dh-p3 c8dh-a1'),
     S('c8-dh-act', 'c8-dong-ho', 'tính lượng vỏ điệp cho một mẻ giấy, đọc bảng bốn thứ màu và chọn thứ hợp', 'working out how much shell a batch of prints needs, reading a table of four colours and choosing one', 'c8dh-c2 c8dh-p4 c8dh-p5 c8dh-p6 c8dh-a2 c8dh-a3'),
     S('c8-mr-why', 'c8-salt-crackle', 'vì sao muối hột nổ lách tách khi rang mà muối tinh thì gần như im', 'why coarse sea salt crackles in a hot pot and whether it turns into something new', 'c8mr-c1 c8mr-p1 c8mr-p2 c8mr-p3 c8mr-a1'),
