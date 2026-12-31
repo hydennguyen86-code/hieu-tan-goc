@@ -49456,5 +49456,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12V51H42V12M58 12V51H90V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 42H37M63 42H85M63 32H85\" fill=\"none\" stroke=\"#075985\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 7H35M65 7H83\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3007",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-position-graph",
+  "title": {
+    "vi": "Đường màu cam đi xuống có nghĩa là xuống dốc?",
+    "en": "Does a falling orange line mean a downhill ride?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-position-graph",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồ thị vị trí theo thời gian",
+          "en": "Position against time"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ dốc cho biết vận tốc",
+          "en": "Slope gives velocity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "green",
+        "label": {
+          "vi": "Đoạn cam chỉ chiều quay lại",
+          "en": "Orange shows a return trip"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang là thời gian. Xe đi từ mốc 0 tới vị trí 40 m trong 4 giây rồi nghỉ 2 giây.",
+        "en": "Time runs horizontally. The cart moves from 0 to 40 m in 4 seconds and waits 2 seconds."
+      }
+    ],
+    [
+      {
+        "vi": "Trong 4 giây tiếp theo, vị trí giảm từ 40 m xuống 20 m. Vận tốc là −5 m mỗi giây.",
+        "en": "In the next 4 seconds position drops from 40 m to 20 m. Velocity is −5 metres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đồ thị mô tả vị trí trên đường thẳng, không cho biết độ cao mặt đường.",
+    "en": "The graph tracks position along a line. It gives no road elevation."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu xe tiếp tục với vận tốc đoạn cam, sau bao lâu nữa xe tới mốc 0?",
+      "en": "At the orange segment’s velocity, how much longer until the cart reaches zero?"
+    },
+    "choices": [
+      {
+        "vi": "4 giây",
+        "en": "4 seconds"
+      },
+      {
+        "vi": "8 giây",
+        "en": "8 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn 20 m tới mốc. Mỗi giây khoảng cách giảm 5 m.",
+      "en": "There are 20 metres left. The gap closes by 5 metres each second."
+    }
+  },
+  "apply": {
+    "vi": "Nối dài đoạn cam rồi đọc thời điểm xe trở về tính từ lúc xuất phát.",
+    "en": "Extend the orange line and read the total elapsed time at the return."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V51H95M41 48V54M57 48V54M89 48V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 51L41 11H57\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 11L89 31\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3008",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-standing",
+  "title": {
+    "vi": "Dây đàn có ba nút thì chứa mấy bước sóng?",
+    "en": "How many wavelengths fit a string with three nodes?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-standing",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai đầu cố định và một nút giữa",
+          "en": "Fixed ends and one middle node"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi bụng dài nửa bước sóng",
+          "en": "Each loop spans half a wavelength"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Hai bụng vừa một bước sóng",
+          "en": "Two loops span one wavelength"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai nét là hai dạng của cùng một dây cách nhau nửa chu kì. Ba chấm đứng yên.",
+        "en": "The curves show one string half a period apart. The three dots stay still."
+      }
+    ],
+    [
+      {
+        "vi": "Trên dây dài 60 cm, khoảng cách giữa hai nút kề nhau là 30 cm. Bước sóng là 60 cm.",
+        "en": "On a 60 cm string, adjacent nodes are 30 cm apart. The wavelength is 60 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giữ tốc độ truyền sóng không đổi thì tần số tỉ lệ nghịch với bước sóng.",
+    "en": "At fixed wave speed, frequency is inversely proportional to wavelength."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu dây đó chỉ có một bụng, tần số thay đổi thế nào khi tốc độ truyền không đổi?",
+      "en": "With just one loop on the same string at the same wave speed, how does frequency change?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng gấp đôi",
+        "en": "It doubles"
+      },
+      {
+        "vi": "Giảm một nửa",
+        "en": "It halves"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một bụng dài 60 cm ứng với bước sóng 120 cm. Bước sóng gấp đôi nên tần số giảm một nửa.",
+      "en": "One 60 cm loop means a 120 cm wavelength. Doubling wavelength halves frequency."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ dây có ba bụng và đánh dấu tất cả các nút.",
+    "en": "Draw three loops and mark every node."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30Q29 -6 50 30T92 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30Q29 66 50 30T92 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"92\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3009",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-boyle",
+  "title": {
+    "vi": "Nén khí còn nửa thể tích thì áp suất ra sao?",
+    "en": "What happens to pressure when gas volume halves?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-boyle",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng lượng khí trong hai trạng thái",
+          "en": "Same gas in two states"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "blue",
+        "label": {
+          "vi": "Tích áp suất và thể tích không đổi",
+          "en": "Pressure times volume stays constant"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-ideal-gas",
+        "tone": "green",
+        "label": {
+          "vi": "Áp suất tuyệt đối tăng gấp đôi",
+          "en": "Absolute pressure doubles"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai hình có cùng số chấm. Xét khí lí tưởng ở cùng nhiệt độ trước và sau khi nén.",
+        "en": "The dot counts match. Assume an ideal gas at the same initial and final temperature."
+      }
+    ],
+    [
+      {
+        "vi": "Từ 4 lít ở 100 kPa xuống 2 lít, áp suất mới là 400 chia 2, tức 200 kPa.",
+        "en": "From 4 litres at 100 kPa to 2 litres, the new pressure is 400 divided by 2, or 200 kPa."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nếu khí nóng lên khi nén nhanh, cần biết thêm nhiệt độ cuối.",
+    "en": "If rapid compression heats the gas, the final temperature also matters."
+  },
+  "check": {
+    "question": {
+      "vi": "Cho khí trên giãn tới 5 lít ở nhiệt độ ban đầu. Áp suất tuyệt đối bằng bao nhiêu?",
+      "en": "Let the same gas expand to 5 litres at its initial temperature. What is its absolute pressure?"
+    },
+    "choices": [
+      {
+        "vi": "125 kPa",
+        "en": "125 kPa"
+      },
+      {
+        "vi": "80 kPa",
+        "en": "80 kPa"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tích vẫn là 400 kPa·L. Thể tích tăng thì áp suất giảm.",
+      "en": "The product remains 400 kPa·L. Greater volume means lower pressure."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ các điểm ứng với 2, 4 và 5 lít trên đồ thị áp suất theo thể tích.",
+    "en": "Plot the pressures at 2, 4 and 5 litres against volume."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 9V51H42V9M58 9V51H94V9\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 11H42M58 31H94\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"23\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"40\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"23\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"40\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"33\" cy=\"23\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"33\" cy=\"40\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"37\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"45\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"37\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"45\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"37\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"45\" r=\"2.5\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
