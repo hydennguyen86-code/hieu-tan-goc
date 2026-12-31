@@ -1282,6 +1282,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-js-why', 'b8-jumping-spider', 'vì sao một con nhện nhỏ hơn hột đậu vẫn bắt được ruồi mà không cần lưới', 'how a jumping spider catches flies without spinning a web', 'b8js-c1 b8js-p1 b8js-p2 b8js-p3 b8js-a1'),
+    S('b8-js-act', 'b8-jumping-spider', 'tính số cú nhảy để qua một khe hở, đọc bảng bốn góc nhà và đoán góc nào dễ gặp nhện nhảy', 'working out how many leaps cross a gap, reading a table of four house corners and choosing one', 'b8js-c2 b8js-p4 b8js-p5 b8js-p6 b8js-a2 b8js-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
