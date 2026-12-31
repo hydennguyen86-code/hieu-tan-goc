@@ -342,7 +342,7 @@
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'Truyền Hình Đồng Tháp', verified: '2026-12-31', title: q('Rong nho, đặc sản Khánh Hoà', 'Sea grapes of Khanh Hoa (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=gJXWyDYa9tI' },
-      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tìm video nuôi rong nho (tiếng Anh)', 'Search: how sea grapes (Caulerpa lentillifera) are farmed'), url: 'https://www.youtube.com/results?search_query=Caulerpa+lentillifera+sea+grapes+farming' }
+      { kind: 'video', lang: 'en', source: 'Formosa English News', verified: '2026-12-31', title: q('Trại nuôi rong nho ở Bành Hồ, Đài Loan (tiếng Anh)', 'Sea grape farm in Penghu, Taiwan'), url: 'https://www.youtube.com/watch?v=I8vBGwMwTnc' }
     ],
     steps: {
       hook: {

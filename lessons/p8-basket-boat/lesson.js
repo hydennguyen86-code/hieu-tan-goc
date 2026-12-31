@@ -339,7 +339,7 @@
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'VTV4', verified: '2026-12-31', title: q('Nghề làm thuyền thúng ở Phú Yên', 'Making basket boats in Phu Yen (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=1UUEsSv8hys' },
-      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tìm video thuyền thúng Việt Nam (tiếng Anh)', 'Search: Vietnamese bamboo basket boat (thung chai)'), url: 'https://www.youtube.com/results?search_query=Vietnamese+bamboo+basket+boat+thung+chai' }
+      { kind: 'video', lang: 'en', source: 'Pepé Le Pauly', verified: '2026-12-31', title: q('Lịch sử và cách làm thuyền thúng Việt Nam (tiếng Anh)', 'Basket boats of Vietnam: history and making'), url: 'https://www.youtube.com/watch?v=q_fhiSuo1dM' }
     ],
     steps: {
       hook: {

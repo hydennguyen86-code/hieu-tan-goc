@@ -51,7 +51,8 @@ test(ID + ': version 1, valid, question ids and kinds, right options spread, sho
   assert.equal(lesson.videos[0].kind, 'video');
   assert.equal(lesson.videos[0].verified, '2026-12-31');
   assert.match(lesson.videos[0].url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
-  assert.equal(lesson.videos[1].kind, 'search');
+  assert.equal(lesson.videos[1].kind, 'video');
+  assert.match(lesson.videos[1].url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
   assert.equal(lesson.videos[1].lang, 'en');
   assert.deepEqual(S.summary.links.map((l) => l.lesson), ['p8-pressure', 'p8-buoyancy']);
 });

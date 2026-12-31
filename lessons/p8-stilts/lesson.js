@@ -310,7 +310,7 @@
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'Tin Tức Nam Định', verified: '2026-12-31', title: q('Đi cà kheo cào ngao ở Nam Định', 'Stilt clam raking in Nam Dinh (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=iKAyHbYh7h8' },
-      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tìm thêm video đi cà kheo bắt moi ở Nam Định', 'Search: Nam Dinh Vietnam bamboo stilt fishing'), url: 'https://www.youtube.com/results?search_query=Nam+Dinh+Vietnam+bamboo+stilt+fishing' }
+      { kind: 'video', lang: 'en', source: 'How-Does-It', verified: '2026-12-31', title: q('Giày đi tuyết: đế rộng để đỡ lún (tiếng Anh)', 'How do snowshoes work'), url: 'https://www.youtube.com/watch?v=W03rIcXmkkY' }
     ],
     steps: {
       hook: {
