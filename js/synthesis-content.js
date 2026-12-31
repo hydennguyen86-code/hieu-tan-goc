@@ -81664,5 +81664,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 30Q7 5 27 12T39 44Q16 54 7 30Z\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 19Q65 5 74 18T94 17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"26\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"23\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"61\" cy=\"34\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"89\" cy=\"32\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3373",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-enzyme-tech",
+  "title": {
+    "vi": "Dùng lại có nghĩa là lần nào cũng như nhau?",
+    "en": "Does reuse mean identical results every time?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-enzyme-tech",
+        "tone": "gold",
+        "label": {
+          "vi": "Enzyme gắn trên hạt",
+          "en": "Enzymes on beads"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "blue",
+        "label": {
+          "vi": "Hoạt tính xúc tác",
+          "en": "Catalytic activity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng qua ba lượt",
+          "en": "Total across three uses"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gắn enzyme lên vật mang giúp thu lại để dùng tiếp. Còn thu được hạt chưa chắc hoạt tính giữ nguyên.",
+        "en": "Attaching enzymes to a support makes recovery possible. Recovering beads does not guarantee unchanged activity."
+      }
+    ],
+    [
+      {
+        "vi": "Trong trò chơi tính chi phí, một bộ hạt giá 60 xu tạo ra 5, 4 rồi 3 thẻ sản phẩm trong ba lượt dài bằng nhau.",
+        "en": "In a costing game one set of beads costs 60 coins and earns 5, 4 then 3 product cards in equal rounds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc từ trên xuống. Mỗi chấm là một thẻ. Chỉ tính tiền mua bộ hạt một lần.",
+    "en": "Read downwards. Each dot is one card. Count only the single purchase of the set."
+  },
+  "check": {
+    "question": {
+      "vi": "Bình quân tiền mua hạt cho mỗi thẻ là bao nhiêu?",
+      "en": "What is the average bead cost per card?"
+    },
+    "choices": [
+      {
+        "vi": "5 xu",
+        "en": "5 coins"
+      },
+      {
+        "vi": "20 xu",
+        "en": "20 coins"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổng là 12 thẻ nên chia 60 cho 12. Chia cho 3 chỉ cho chi phí mỗi lượt.",
+      "en": "Divide 60 by the total of 12 cards. Dividing by three gives the cost per round."
+    }
+  },
+  "apply": {
+    "vi": "Một bộ khác giá 48 xu cho tổng 8 thẻ. Bộ nào tốn ít xu hơn trên mỗi thẻ? Giải thích.",
+    "en": "Another set costs 48 coins for eight cards in total. Which costs less per card? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 30H74M10 46H58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"14\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"14\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"14\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"14\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"14\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3374",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-disc",
+  "title": {
+    "vi": "Vì sao miếng đệm rộng giúp phân tán lực?",
+    "en": "How can a wide pad spread a load?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-disc",
+        "tone": "gold",
+        "label": {
+          "vi": "Đĩa đệm",
+          "en": "Spinal disc"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Áp suất trung bình",
+          "en": "Mean pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích tiếp xúc",
+          "en": "Contact area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đĩa đệm có vòng sợi bao quanh nhân giàu nước và giúp phân bố tải. Ta dùng hai miếng đệm phẳng để hiểu một phần cơ chế.",
+        "en": "A disc has a fibrous ring around a water-rich centre and distributes loads. Two flat pads illustrate one aspect."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi miếng chịu lực vuông góc 40 N phân bố đều. Diện tích tiếp xúc là 4 cm² bên trái và 8 cm² bên phải.",
+        "en": "Each pad carries a uniform perpendicular load of 40 N. Contact areas are 4 cm² on the left and 8 cm² on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một ô vuông là 4 cm². Hình chỉ mô tả miếng đệm phẳng, không tính áp suất thật trong cơ thể.",
+    "en": "Each square is 4 cm². This flat pad model does not calculate actual pressure inside the body."
+  },
+  "check": {
+    "question": {
+      "vi": "Mỗi centimét vuông bên phải chịu bao nhiêu lực?",
+      "en": "How much force acts on each square centimetre on the right?"
+    },
+    "choices": [
+      {
+        "vi": "10 N",
+        "en": "10 N"
+      },
+      {
+        "vi": "5 N",
+        "en": "5 N"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chia 40 N cho 8 phần bằng nhau được 5 N mỗi phần. Bên trái mỗi phần chịu 10 N.",
+      "en": "Dividing 40 N into eight equal shares gives 5 N each. Each share on the left is 10 N."
+    }
+  },
+  "apply": {
+    "vi": "Kẻ thêm hai ô để miếng bên phải có bốn ô. Giữ lực cũ rồi tính áp suất trung bình mới.",
+    "en": "Add two squares to give the right pad four squares. Keep the force fixed and find the new mean pressure."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10V24M6 20L10 24L14 20M64 10V24M60 20L64 24L68 20\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 32H25V52H5ZM44 32H84V52H44ZM64 32V52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3375",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-lacquer",
+  "title": {
+    "vi": "Vì sao tranh sơn mài có lớp màng liền?",
+    "en": "Why does lacquer form a continuous film?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-lacquer",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhựa cây sơn",
+          "en": "Lacquer sap"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "blue",
+        "label": {
+          "vi": "Enzyme laccase",
+          "en": "Laccase enzyme"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "green",
+        "label": {
+          "vi": "Mạng polymer",
+          "en": "Polymer network"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sơn ta, enzyme laccase xúc tác quá trình oxi hoá với sự tham gia của oxygen. Độ ẩm phù hợp giúp enzyme hoạt động.",
+        "en": "In natural lacquer, laccase catalyses oxidation involving oxygen. Suitable humidity supports enzyme activity."
+      }
+    ],
+    [
+      {
+        "vi": "Các phân tử có thể nối lại thành mạng. Việc tạo màng có cả biến đổi hoá học, không chỉ là nước bay hơi.",
+        "en": "Molecules can link into a network. Film formation involves chemical change as well as evaporation."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn chấm bên trái đứng riêng. Bên phải là mô hình liên kết, không phải công thức cấu tạo.",
+    "en": "Four dots stand alone on the left. The right panel models connections, not a structural formula."
+  },
+  "check": {
+    "question": {
+      "vi": "Bỏ nét chéo, có còn đường nối từ mỗi chấm tới mọi chấm khác bên phải không?",
+      "en": "If the diagonal is erased, can each right-hand dot still reach every other one?"
+    },
+    "choices": [
+      {
+        "vi": "Không, còn hai cặp rời",
+        "en": "No, two separate pairs remain"
+      },
+      {
+        "vi": "Có, đi theo đường viền",
+        "en": "Yes, around the perimeter"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn cạnh vẫn tạo vòng kín. Có thể đi qua chấm trung gian để tới góc đối diện.",
+      "en": "Four sides still form a closed loop. An intermediate dot provides a route to the opposite corner."
+    }
+  },
+  "apply": {
+    "vi": "Dùng bốn nút áo và ba sợi chỉ để nối tất cả thành một nhóm. So sánh với mô hình có năm đường nối.",
+    "en": "Use four buttons and three threads to connect all four. Compare with the five-link model."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M56 16H88V44H56ZM56 16L88 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
