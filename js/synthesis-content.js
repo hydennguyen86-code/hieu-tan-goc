@@ -85624,5 +85624,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 15h13v10h-13Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 15h13v10h-13Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 15h13v10h-13Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 15h13v10h-13Z\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 15h13v10h-13Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 43h13v10h-13Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 43h13v10h-13Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 43h13v10h-13Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 43h13v10h-13Z\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 43h13v10h-13Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"8\" r=\"3\" fill=\"#334155\"/><circle cx=\"49\" cy=\"8\" r=\"3\" fill=\"#334155\"/><circle cx=\"32\" cy=\"36\" r=\"3\" fill=\"#334155\"/><circle cx=\"49\" cy=\"36\" r=\"3\" fill=\"#334155\"/><circle cx=\"83\" cy=\"36\" r=\"3\" fill=\"#334155\"/></svg>"
   }
+},
+{
+  "id": "s3418",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-asthma",
+  "title": {
+    "vi": "Bán kính giảm một nửa, phần trống còn bao nhiêu?",
+    "en": "Half the radius, how much open space remains?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-asthma",
+        "tone": "gold",
+        "label": {
+          "vi": "Đường thở thu hẹp",
+          "en": "Airway narrowing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-breathing",
+        "tone": "blue",
+        "label": {
+          "vi": "Lòng ống",
+          "en": "Air passage"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích hình tròn",
+          "en": "Circle area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi cơ quanh phế quản co và niêm mạc sưng, khoảng trống cho không khí đi qua có thể nhỏ lại.",
+        "en": "When muscles around the bronchi tighten and the lining swells, the opening for air can narrow."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mặt cắt mô hình có bán kính phần trắng là 4 và 2 đơn vị. Đoạn cam đánh dấu bán kính.",
+        "en": "The white openings in the model have radii of 4 and 2 units. Orange marks the radius."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ta so diện tích hình học, không suy ra lượng khí thực tế từ hình này.",
+    "en": "Compare geometric areas only. The image does not determine actual airflow."
+  },
+  "check": {
+    "question": {
+      "vi": "Diện tích phần trắng bên phải bằng bao nhiêu phần bên trái?",
+      "en": "What fraction of the left opening remains on the right?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      },
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Diện tích bằng π nhân bình phương bán kính. Lấy 4π chia cho 16π được một phần tư.",
+      "en": "Area equals π times radius squared. Divide 4π by 16π to get one quarter."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một lỗ tròn bán kính 3 đơn vị. So diện tích của nó với lỗ bên trái.",
+    "en": "Draw a third opening with radius 3 units. Compare its area with the left opening."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"25\" cy=\"30\" r=\"22\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"30\" r=\"22\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"30\" r=\"16\" fill=\"#ffffff\"/><circle cx=\"75\" cy=\"30\" r=\"8\" fill=\"#ffffff\"/><path d=\"M25 30H41M75 30H83\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3419",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-allergy",
+  "title": {
+    "vi": "Hai biểu tượng trên cùng một nhãn",
+    "en": "Two icons on one label"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-allergy",
+        "tone": "gold",
+        "label": {
+          "vi": "Dị ứng thực phẩm",
+          "en": "Food allergy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-food-label",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc thành phần",
+          "en": "Read ingredients"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm không trùng",
+          "en": "Count once"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hệ miễn dịch có thể phản ứng với một số protein thực phẩm. Trong trò chơi đọc nhãn, mỗi biểu tượng chỉ một thành phần.",
+        "en": "The immune system can react to certain food proteins. In this label game each icon stands for an ingredient."
+      }
+    ],
+    [
+      {
+        "vi": "Ba thẻ là ba sản phẩm giả định. Xanh chỉ sữa, cam chỉ trứng. Thẻ giữa có cả hai.",
+        "en": "Three cards represent fictional products. Teal means milk and orange means egg. The middle card has both."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là kí hiệu riêng của trò chơi, không phải nhãn xác nhận an toàn.",
+    "en": "These game symbols are not safety certifications."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu sản phẩm ghi sữa hoặc trứng hoặc cả hai?",
+      "en": "How many products list milk or egg or both?"
+    },
+    "choices": [
+      {
+        "vi": "3 sản phẩm",
+        "en": "3 products"
+      },
+      {
+        "vi": "4 sản phẩm",
+        "en": "4 products"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai thẻ có sữa, hai thẻ có trứng. Thẻ giữa được tính hai lần nên phải trừ một.",
+      "en": "Two cards show milk and two show egg. Subtract one because the middle card was counted twice."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một thẻ có cả hai biểu tượng. Đếm lại số biểu tượng và số sản phẩm riêng biệt.",
+    "en": "Add a card with both icons. Recount the icons and distinct products."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 8h22v44h-22Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 8h22v44h-22Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 8h22v44h-22Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"20\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"40\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"40\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3420",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-hairdye",
+  "title": {
+    "vi": "Vạch màu dịch đi hay tóc mới mọc ra?",
+    "en": "Did the colour move or did new hair grow?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-hairdye",
+        "tone": "gold",
+        "label": {
+          "vi": "Màu trong sợi tóc",
+          "en": "Dye in the hair shaft"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-greyhair",
+        "tone": "blue",
+        "label": {
+          "vi": "Phần tóc mới",
+          "en": "New growth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng cách theo thời gian",
+          "en": "Distance over time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Màu nhuộm có thể hình thành trong phần tóc đã mọc. Tóc mới từ nang không tự mang màu nhuộm cũ.",
+        "en": "Dye colour can form inside the existing hair shaft. New growth from the follicle does not inherit that dye."
+      }
+    ],
+    [
+      {
+        "vi": "Vạch cam là vị trí da đầu. Hai ảnh cùng tỉ lệ cho thấy đoạn chưa nhuộm màu xám dài 1 cm sau một tháng và 2 cm sau hai tháng.",
+        "en": "Orange marks the scalp. At the same scale the grey undyed section measures 1 cm after one month and 2 cm after two months."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ vẽ 4 cm sát da đầu. Mô hình giả sử tóc mọc đều và không nhuộm lại.",
+    "en": "Only the nearest 4 cm are shown. Growth is assumed steady with no new dye."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau ba tháng, trong khung 4 cm còn bao nhiêu tóc màu tím?",
+      "en": "After three months how much purple hair remains in the 4 cm window?"
+    },
+    "choices": [
+      {
+        "vi": "1 cm",
+        "en": "1 cm"
+      },
+      {
+        "vi": "3 cm",
+        "en": "3 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đoạn mới dài 3 cm nên khung chỉ còn 4 trừ 3 bằng 1 cm màu tím.",
+      "en": "New growth spans 3 cm so the window contains 4 minus 3 or 1 cm of purple."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ khung ở tháng thứ tư. Vì sao không thấy tím trong khung vẫn chưa chứng minh màu đã phai?",
+    "en": "Draw the fourth month. Why does no purple in the window fail to prove that the dye faded?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 43H90\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 15H30M10 43H50\" fill=\"none\" stroke=\"#475569\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 5V54\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
