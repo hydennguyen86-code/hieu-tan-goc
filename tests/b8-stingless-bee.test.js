@@ -8,7 +8,7 @@ const ID = 'b8-stingless-bee';
 const H = require('./lesson-rules')(ID);
 
 const lesson = JSON.parse(JSON.stringify(H.readLesson()).replace(/\u00a0/g, ' ')), Q = H.questions(lesson), S = lesson.steps;
-const PLACES = { 'b8dg-c1': 2, 'b8dg-c2': 0, 'b8dg-p1': 2, 'b8dg-p2': 3, 'b8dg-p3': 0, 'b8dg-p6': 1, 'b8dg-a1': 3, 'b8dg-a2': 1 };
+const PLACES = { 'b8sb-c1': 2, 'b8sb-c2': 0, 'b8sb-p1': 2, 'b8sb-p2': 3, 'b8sb-p3': 0, 'b8sb-p6': 1, 'b8sb-a1': 3, 'b8sb-a2': 1 };
 const plainCopy = (x) => JSON.parse(JSON.stringify(x));
 const model = () => H.mount().model;
 const words = (o) => JSON.stringify(o, (k, v) => (k === 'svg' ? undefined : v));
@@ -19,8 +19,8 @@ test(ID + ': version 1, valid, question ids and kinds, right options spread, sho
   assert.equal(lesson.version, 1);
   const KL = load({ lessons: [ID] }).KL;
   assert.deepEqual(plainCopy(KL.validate.lesson(KL.lessons[ID])), []);
-  assert.deepEqual(Object.keys(Q), ['c1', 'c2', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'a1', 'a2', 'a3'].map((k) => 'b8dg-' + k));
-  assert.deepEqual(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'a3'].map((k) => Q['b8dg-' + k].type + '/' + Q['b8dg-' + k].kind),
+  assert.deepEqual(Object.keys(Q), ['c1', 'c2', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'a1', 'a2', 'a3'].map((k) => 'b8sb-' + k));
+  assert.deepEqual(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'a3'].map((k) => Q['b8sb-' + k].type + '/' + Q['b8sb-' + k].kind),
     ['mcq/connect', 'mcq/find-error', 'mcq/what-if', 'numeric/compute', 'order/explain', 'mcq/real-world', 'open/explain']);
   H.checkQuestions(lesson, PLACES);
   H.checkBalance(lesson);
@@ -36,19 +36,19 @@ test(ID + ': version 1, valid, question ids and kinds, right options spread, sho
   Object.values(Q).forEach((q) => {
     assert.ok(H.wordCount(q.prompt.vi) <= 40 && H.wordCount(q.prompt.en) <= 40, q.id + ' prompt <= 40 words');
   });
-  ['b8dg-c1', 'b8dg-c2'].forEach((id) => {
+  ['b8sb-c1', 'b8sb-c2'].forEach((id) => {
     assert.ok(H.wordCount(Q[id].prompt.vi) <= 35 && H.wordCount(Q[id].prompt.en) <= 35, id + ' prompt <= 35 words');
   });
   S.why.blocks.filter((b) => b.type === 'chain').forEach((b) => {
     assert.ok(b.items.length >= 2);
     b.items.forEach((it) => assert.ok(H.wordCount(it.text.vi) <= 22, it.text.vi));
   });
-  Q['b8dg-a3'].points.forEach((p) => assert.ok(p.vi.length <= 90 && p.en.length <= 90, p.vi));
-  assert.ok(Q['b8dg-a3'].model.vi.length <= 280 && Q['b8dg-a3'].model.en.length <= 280, 'a3 model length ' + Q['b8dg-a3'].model.vi.length);
+  Q['b8sb-a3'].points.forEach((p) => assert.ok(p.vi.length <= 90 && p.en.length <= 90, p.vi));
+  assert.ok(Q['b8sb-a3'].model.vi.length <= 280 && Q['b8sb-a3'].model.en.length <= 280, 'a3 model length ' + Q['b8sb-a3'].model.vi.length);
   assert.ok(S.why.blocks.filter((b) => b.kind === 'myth').length >= 2);
   assert.equal(S.why.blocks.filter((b) => b.kind === 'warning').length, 1);
   assert.equal(S.review.cards.length, 5);
-  assert.deepEqual(S.review.cards.map((c) => c.id), ['b8dg-r1', 'b8dg-r2', 'b8dg-r3', 'b8dg-r4', 'b8dg-r5']);
+  assert.deepEqual(S.review.cards.map((c) => c.id), ['b8sb-r1', 'b8sb-r2', 'b8sb-r3', 'b8sb-r4', 'b8sb-r5']);
   assert.deepEqual(S.summary.links.map((x) => x.lesson), ['b8-ecosystem', 'b8-populations-communities']);
   assert.equal(lesson.videos.length, 2);
   lesson.videos.forEach((v) => {
@@ -60,7 +60,7 @@ test(ID + ': version 1, valid, question ids and kinds, right options spread, sho
 
 test(ID + ': skills in the map name exactly these questions', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'skill-map.js'), 'utf8');
-  const ids = Array.from(src.matchAll(/'b8-stingless-bee'[^\n]*'(b8dg-[^']*)'/g), (m) => m[1].split(' ')).flat().sort();
+  const ids = Array.from(src.matchAll(/'b8-stingless-bee'[^\n]*'(b8sb-[^']*)'/g), (m) => m[1].split(' ')).flat().sort();
   assert.deepEqual(ids, Object.keys(Q).sort());
 });
 
@@ -75,7 +75,7 @@ test(ID + ': safety, extension, assumptions, clean style, verified sources named
   assert.match(lesson.summary.en, /extension/i);
   assert.match(S.explore.intro.vi, /giả sử/i);
   assert.match(S.apply.intro.vi, /giả sử/i);
-  ['b8dg-c1', 'b8dg-c2', 'b8dg-p3', 'b8dg-p4', 'b8dg-p6', 'b8dg-a1', 'b8dg-a2'].forEach((id) => {
+  ['b8sb-c1', 'b8sb-c2', 'b8sb-p3', 'b8sb-p4', 'b8sb-p6', 'b8sb-a1', 'b8sb-a2'].forEach((id) => {
     assert.match(Q[id].prompt.vi, /giả sử/i, id + ' supposed');
   });
   const VN = /[ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
@@ -102,7 +102,7 @@ test(ID + ': safety, extension, assumptions, clean style, verified sources named
 
 /* ===== Answers recomputed ===== */
 test(ID + ': p4 numeric answer and common errors recomputed from prompt', () => {
-  const p4 = Q['b8dg-p4'];
+  const p4 = Q['b8sb-p4'];
   const [flyMin, unloadMin] = nums(p4.prompt.vi, /(\d+) phút/gi);
   const [startH, endH] = nums(p4.prompt.vi, /(\d+) giờ/gi);
   const [perTrip] = nums(p4.prompt.vi, /(\d+) mg/gi);
@@ -119,32 +119,32 @@ test(ID + ': p4 numeric answer and common errors recomputed from prompt', () => 
 });
 
 test(ID + ': c1, c2, p1, p2, p3, p5 order items, p6 four-spot table, a1 and a2 verified against prompts', () => {
-  const c1 = Q['b8dg-c1'];
+  const c1 = Q['b8sb-c1'];
   assert.match(H.right(c1, 'vi'), /thùng b không đủ ong.*bu cắn/i);
 
-  const c2 = Q['b8dg-c2'];
+  const c2 = Q['b8sb-c2'];
   assert.match(H.right(c2, 'vi'), /thiếu vật liệu vá tổ.*keo giữ cửa/i);
 
-  const p1 = Q['b8dg-p1'];
+  const p1 = Q['b8sb-p1'];
   assert.match(H.right(p1, 'vi'), /\(a\) cùng có lợi; \(b\) vật ăn thịt với con mồi; \(c\) cạnh tranh/i);
   assert.doesNotMatch(p1.figure.svg, /#fef2f2|#dcfce7|#eff6ff/i);
 
-  const p2 = Q['b8dg-p2'];
+  const p2 = Q['b8sb-p2'];
   assert.match(p2.prompt.vi, /bạn na/i);
   assert.match(H.right(p2, 'vi'), /không ăn nhựa cây.*trộn sáp/i);
 
-  const p3 = Q['b8dg-p3'];
+  const p3 = Q['b8sb-p3'];
   assert.match(p3.prompt.vi, /2 km/i);
   assert.match(H.right(p3, 'vi'), /suy yếu.*bay gần/i);
 
   ['c1', 'c2', 'p1', 'p2', 'p3', 'p6', 'a1', 'a2'].forEach((k) => {
     ['vi', 'en'].forEach((l) => {
-      const sents = Q['b8dg-' + k].explain[l].split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
+      const sents = Q['b8sb-' + k].explain[l].split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
       assert.ok(sents.length <= 3, k + ' ' + l + ' explain sentences: ' + sents.length);
     });
   });
 
-  const p5 = Q['b8dg-p5'];
+  const p5 = Q['b8sb-p5'];
   assert.equal(p5.items.length, 5);
   p5.items.forEach((it) => {
     assert.ok(it.text && it.text.vi && it.text.en, 'order item has { text: Bi }');
@@ -157,7 +157,7 @@ test(ID + ': c1, c2, p1, p2, p3, p5 order items, p6 four-spot table, a1 and a2 v
   assert.match(p5.items[3].text.vi, /trộn cùng sáp/i);
   assert.match(p5.items[4].text.vi, /vách hũ mật/i);
 
-  const p6 = Q['b8dg-p6'];
+  const p6 = Q['b8sb-p6'];
   const spots = [
     { id: 'A', distM: 150, sprays: 4 },
     { id: 'B', distM: 200, sprays: 0 },
@@ -168,14 +168,14 @@ test(ID + ': c1, c2, p1, p2, p3, p5 order items, p6 four-spot table, a1 and a2 v
   assert.deepEqual(best.map((x) => x.id), ['B']);
   assert.match(H.right(p6, 'vi'), /chỗ b,/i);
   assert.doesNotMatch(p6.figure.svg, /#fee2e2|#fef2f2|#dcfce7/i);
-  const p4Nums = new Set(H.numbersIn(Q['b8dg-p4'].prompt.vi).concat([Q['b8dg-p4'].answer], Q['b8dg-p4'].commonErrors.map((e) => e.value)));
+  const p4Nums = new Set(H.numbersIn(Q['b8sb-p4'].prompt.vi).concat([Q['b8sb-p4'].answer], Q['b8sb-p4'].commonErrors.map((e) => e.value)));
   const p6Nums = H.numbersIn(p6.prompt.vi + ' ' + H.svgWords(p6.figure.svg, 'vi'));
   p6Nums.forEach((n) => assert.ok(!p4Nums.has(n), 'p6 number ' + n + ' collides with p4'));
 
-  const a1 = Q['b8dg-a1'];
+  const a1 = Q['b8sb-a1'];
   assert.match(H.right(a1, 'vi'), /chờ hoa tàn.*báo trước.*ong đã về tổ/i);
 
-  const a2 = Q['b8dg-a2'];
+  const a2 = Q['b8sb-a2'];
   assert.match(H.right(a2, 'vi'), /bôi nhựa tươi lên một que.*để nguyên que kia.*cùng đường kiến/i);
 });
 
@@ -190,9 +190,9 @@ test(ID + ': pictures match details, bar ratios, and hide answers', () => {
   assert.deepEqual(barWs, [260, 59]);
   assert.ok(barWs[0] > barWs[1] * 4);
 
-  const p4Svg = Q['b8dg-p4'].figure.svg;
+  const p4Svg = Q['b8sb-p4'].figure.svg;
   assert.equal((p4Svg.match(/class="p4-tile"/g) || []).length, 4);
-  const say = (k) => H.svgWords(Q['b8dg-' + k].figure.svg, 'vi');
+  const say = (k) => H.svgWords(Q['b8sb-' + k].figure.svg, 'vi');
   assert.match(say('p4'), /đi 23 phút/i);
   assert.match(say('p4'), /gỡ 7 phút/i);
   assert.match(say('p4'), /7 giờ–11 giờ/i);
@@ -201,8 +201,8 @@ test(ID + ': pictures match details, bar ratios, and hide answers', () => {
 
   ['c1', 'c2', 'p1', 'p2', 'p3', 'p4', 'p6', 'a1', 'a2'].forEach((k) => assert.ok(say(k).includes('?'), k));
   assert.match(say('a3'), /\?.*có nên bửng tổ rừng\?/i);
-  assert.doesNotMatch(Q['b8dg-a3'].figure.svg, /#dcfce7|#fee2e2|#2563eb/i);
-  assert.equal(H.svgWords(Q['b8dg-p5'].figure.svg, 'vi'), '1 · 2 · 3 · 4 · 5');
+  assert.doesNotMatch(Q['b8sb-a3'].figure.svg, /#dcfce7|#fee2e2|#2563eb/i);
+  assert.equal(H.svgWords(Q['b8sb-p5'].figure.svg, 'vi'), '1 · 2 · 3 · 4 · 5');
 });
 
 test(ID + ': wrong-option feedback does not print the right option; right feedback avoids "Đúng."/"Right."', () => {
@@ -224,7 +224,7 @@ test(ID + ': rule 91 on every figure', () => {
 });
 
 /* ===== Widget ===== */
-const TASKS = ['b8dg-t1', 'b8dg-t2'];
+const TASKS = ['b8sb-t1', 'b8sb-t2'];
 const find = (w, role, v) => w.role(role).all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0];
 const press = (w, role, v) => { const b = find(w, role, v); assert.ok(b && w.shown(b), role + ' ' + v); b.dispatch('click'); };
 const guess = (w, c, p) => { press(w, 'case', c); press(w, 'pick', p); };
@@ -343,7 +343,7 @@ test(ID + ': buttons are made once; negative: a widget that never locks is caugh
 });
 
 test(ID + ': no answer is shown before its question', () => {
-  H.checkSeenBefore(lesson, states(), 'b8dg-p2');
+  H.checkSeenBefore(lesson, states(), 'b8sb-p2');
   const beforeC1 = (words([S.hook, S.explore, S.why.blocks.slice(0, 3)]) + words(states())).toLowerCase();
   ['vài chục con', 'thùng b'].forEach((x) => assert.ok(!beforeC1.includes(x), 'leaked before c1: ' + x));
   const beforeC2 = (words([S.hook, S.explore, S.why.blocks.slice(0, 6)]) + words(states())).toLowerCase();

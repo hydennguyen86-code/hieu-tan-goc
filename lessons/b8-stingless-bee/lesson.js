@@ -18,8 +18,8 @@
  * ra xa và báo người lớn (bài mở rộng phần Quần xã và hệ sinh thái, KHTN 8).
  *
  * Kĩ năng đo:
- * - b8-dg-why: b8dg-c1 b8dg-p1 b8dg-p2 b8dg-p3 b8dg-a1
- * - b8-dg-act: b8dg-c2 b8dg-p4 b8dg-p5 b8dg-p6 b8dg-a2 b8dg-a3
+ * - b8-sb-why: b8sb-c1 b8sb-p1 b8sb-p2 b8sb-p3 b8sb-a1
+ * - b8-sb-act: b8sb-c2 b8sb-p4 b8sb-p5 b8sb-p6 b8sb-a2 b8sb-a3
  *
  * Nguồn tham khảo (đọc ngày 2026-12-31; các mục ghi [trích] chỉ đọc đoạn trích đã kiểm chứng):
  * - Tạp chí Khoa học Chăn nuôi và Thú y 2/7/2024, https://tapchivcn.vn/khcn/article/view/140
@@ -44,10 +44,10 @@
  *   sáp ngăn kiến vì mùi và độ dính, đêm đóng cửa.
  * - Kiến thức chung: thuốc trừ sâu phun lúc hoa nở làm chết ong đang đi lấy mật.
  *
- * Quy ước số liệu: hai thùng ong ở b8dg-c1, vườn nhãn không cây nhựa ở b8dg-c2, dời thùng cách hoa
- * 2 km ở b8dg-p3, bài toán chở nhựa 23 phút, 7 phút, 7 giờ tới 11 giờ và 5 mg ở b8dg-p4, bảng bốn
- * chỗ đặt thùng A–D ở b8dg-p6 (150 m, 200 m, 1 500 m, 1 100 m, 300 m), phun thuốc vườn xoài ở
- * b8dg-a1, hai que tre thử kiến ở b8dg-a2 và các ca trò 1 đều là giả sử (ghi rõ trên màn hình). */
+ * Quy ước số liệu: hai thùng ong ở b8sb-c1, vườn nhãn không cây nhựa ở b8sb-c2, dời thùng cách hoa
+ * 2 km ở b8sb-p3, bài toán chở nhựa 23 phút, 7 phút, 7 giờ tới 11 giờ và 5 mg ở b8sb-p4, bảng bốn
+ * chỗ đặt thùng A–D ở b8sb-p6 (150 m, 200 m, 1 500 m, 1 100 m, 300 m), phun thuốc vườn xoài ở
+ * b8sb-a1, hai que tre thử kiến ở b8sb-a2 và các ca trò 1 đều là giả sử (ghi rõ trên màn hình). */
 (function (root) {
   'use strict';
   var KL = root.KL, S = KL.svg, card = S.card, D = KL.widgets['b8-stingless-bee/lab'].model.draw;
@@ -428,9 +428,9 @@
           'The sample hive and cases in game 1 are supposed models. Pick a case, guess first, then see the result. Only your first guess of each case counts.'),
         widget: 'b8-stingless-bee/lab',
         tasks: [
-          { id: 'b8dg-t1', auto: true, text: q('Mở Kiến vào tổ dễ hơn hay khó hơn? Đoán đúng ngay lần đầu ở 4 câu.', 'Open Easier or harder for ants? Get 4 cases right on the first guess.') },
-          { id: 'b8dg-t2', auto: true, text: q('Mở Dấu này nói gì? Đoán đúng ngay lần đầu ở 4 câu.', 'Open What does this clue say? Get 4 cases right on the first guess.') },
-          { id: 'b8dg-t3', auto: false, text: q('Tự trả lời rồi đánh dấu: ở trò 1, thay đổi nào giúp cản kiến tốt hơn, kém hơn, hay gần như vẫn thế?', 'Answer for yourself, then tick: in game 1, which changes block ants better, worse, or about the same?') }
+          { id: 'b8sb-t1', auto: true, text: q('Mở Kiến vào tổ dễ hơn hay khó hơn? Đoán đúng ngay lần đầu ở 4 câu.', 'Open Easier or harder for ants? Get 4 cases right on the first guess.') },
+          { id: 'b8sb-t2', auto: true, text: q('Mở Dấu này nói gì? Đoán đúng ngay lần đầu ở 4 câu.', 'Open What does this clue say? Get 4 cases right on the first guess.') },
+          { id: 'b8sb-t3', auto: false, text: q('Tự trả lời rồi đánh dấu: ở trò 1, thay đổi nào giúp cản kiến tốt hơn, kém hơn, hay gần như vẫn thế?', 'Answer for yourself, then tick: in game 1, which changes block ants better, worse, or about the same?') }
         ]
       },
       why: {
@@ -453,7 +453,7 @@
           { type: 'callout', kind: 'myth', text: q('Ong nào cũng biết chích, còn không chích được thì chịu thua kiến? Không. Ong dú vẫn có cửa hẹp, nhựa dính và cả đàn bu cắn.', 'Do all bees sting, and are stingless ones helpless? No. Stingless bees still use a narrow gate, sticky resin and mass biting.') },
           {
             type: 'check',
-            question: mc('b8dg-c1', 'explain',
+            question: mc('b8sb-c1', 'explain',
               q('Giả sử thùng A có vài nghìn ong, thùng B mới tách chỉ vài chục con; cửa hẹp và nhựa dính như nhau. Kiến kéo tới, chỉ thùng B mất mật. Vì sao?', 'Suppose hive A has a few thousand bees and new hive B only a few dozen, with equally narrow, sticky gates. Ants arrive and only hive B loses honey. Why?'),
             [
               [q('Kiến chỉ thích mật của đàn mới tách vì mật ấy còn loãng', 'Ants only like honey from a new colony because it is thin'),
@@ -483,7 +483,7 @@
           { type: 'callout', kind: 'real', text: q('Khác với ong mật xây bánh tổ ô sáu cạnh, ong dú nặn chùm hũ tròn bằng sáp trộn nhựa cây để đựng mật và đựng phấn riêng.', 'Unlike honeybees building hexagonal comb, stingless bees shape clusters of round wax-and-resin pots for honey and pollen.') },
           {
             type: 'check',
-            question: mc('b8dg-c2', 'real-world',
+            question: mc('b8sb-c2', 'real-world',
               q('Giả sử quanh nhà có vườn nhãn đang nở rộ nhưng không còn cây nào rỉ nhựa trong tầm bay. Đàn ong dú sẽ thiếu thứ gì trước?',
                 'Suppose a blooming longan orchard surrounds a house, yet no resin-oozing trees grow within flight range. What will the stingless bee colony run short of first?'),
               [
@@ -519,7 +519,7 @@
       },
       practice: {
         questions: [
-          mc('b8dg-p1', 'connect',
+          mc('b8sb-p1', 'connect',
             q('Nối với bài Quần xã sinh vật. Xét ba cặp: (a) ong dú và hoa nhãn; (b) thằn lằn và ong dú; (c) hai đàn ong dú cùng lấy mật một bụi hoa nhỏ. Cách ghép đúng là gì?',
               'Link to Communities. Match three pairs: (a) stingless bee and longan bloom; (b) lizard and stingless bee; (c) two colonies foraging on one small flower clump. Which match is right?'),
             [
@@ -535,7 +535,7 @@
             q('Ong dú lấy mật, phấn và giúp hoa nhãn thụ phấn là quan hệ cùng có lợi. Thằn lằn ăn ong dú là vật ăn thịt với con mồi. Hai đàn ong cùng tranh một bụi hoa nhỏ là cạnh tranh.',
               'Bees take nectar and pollinate longan blooms (mutualism). Lizards eat bees (predator-prey). Two colonies sharing one small flower clump compete for limited food.'),
             { svg: figP1, alt: q('Khung trắng vẽ ba cặp sinh vật ghi a, b, c: ong với hoa, thằn lằn với ong, hai ong bên một bông hoa; bên phải là khung dấu hỏi.', 'A white frame with three lettered pairs a, b, c: bee and flower, lizard and bee, two bees at one flower; right is a question mark box.') }),
-          mc('b8dg-p2', 'find-error',
+          mc('b8sb-p2', 'find-error',
             q('Bạn Na thấy con ong dú bám ở vết xước thân cây mít, hai chân sau có cục vàng dính, liền nói: “Ong đang ăn nhựa cây cho no.” Bạn Na nhầm ở đâu?',
               'Na sees a stingless bee on a jackfruit bark scratch with sticky yellow lumps on its hind legs and says: “It is eating tree resin to get full.” Where is Na wrong?'),
             [
@@ -551,7 +551,7 @@
             q('Ong dú ăn mật và phấn hoa, không ăn nhựa cây. Cục vàng dính trên hai chân sau là nhựa cây ong gom về trộn với sáp để bịt kẽ hở, làm ống cửa và nặn hũ.',
               'Stingless bees eat nectar and pollen, not tree resin. The sticky lumps on both hind legs are carried home to mix with wax for sealing gaps, tubes and pots.'),
             { svg: figP2, alt: q('Khung trắng vẽ vết xước rỉ nhựa trên thân cây và con ong dú chân sau mang cục nhựa vàng cam, bên phải là khung dấu hỏi.', 'A white frame showing a resin drop on scratched bark and a stingless bee with orange-yellow lumps on its hind legs, beside a question mark box.') }),
-          mc('b8dg-p3', 'what-if',
+          mc('b8sb-p3', 'what-if',
             q('Giả sử người ta dời thùng ong dú từ mép vườn cây ăn quả ra giữa bãi đất trống, bụi hoa gần nhất cách 2 km. Đàn ong sẽ dễ ra sao?',
               'Suppose someone moves a stingless bee hive from an orchard edge to the middle of a bare field, with the nearest flowers 2 km away. What will likely happen?'),
             [
@@ -568,7 +568,7 @@
               'Studies on three close species show most bees return from 240–333 m, up to about 595–840 m. Flowers 2 km away lie beyond reach, so the colony runs short of food and weakens.'),
             { svg: figP3, alt: q('Thùng ong đặt trên bãi đất trống cách bông hoa ghi 2 km ở bên trái, khung dấu hỏi ở bên phải.', 'A hive on bare ground marked 2 km away from a flower on the left, beside a question mark box on the right.') }),
           {
-            id: 'b8dg-p4', type: 'numeric', kind: 'compute',
+            id: 'b8sb-p4', type: 'numeric', kind: 'compute',
             prompt: q('Giả sử một ong thợ chở nhựa: đi về 23 phút, gỡ nhựa 7 phút, làm từ 7 giờ tới 11 giờ. Mỗi chuyến chở 5 mg. Buổi sáng ấy ong mang về bao nhiêu mg?',
               'Suppose one worker hauls resin: 23 min round trip, 7 min unloading, working from 7:00 to 11:00. Each trip brings 5 mg. How many mg does it bring that morning?'),
             figure: { svg: figP4, alt: q('Bốn ô số liệu giả sử: đi về 23 phút, gỡ nhựa 7 phút, 7 giờ đến 11 giờ, 5 mg mỗi chuyến và ô dấu hỏi mang về bao nhiêu mg.', 'Four supposed data tiles: trip 23 min, unload 7 min, 7:00 to 11:00, 5 mg per trip, plus a question mark asking how many mg.') },
@@ -584,7 +584,7 @@
               'From 7:00 to 11:00 is 4 hours = 240 min. One full cycle takes 23 + 7 = 30 min, giving 240 / 30 = 8 trips. Total resin is 8 · 5 = 40 mg.')
           },
           {
-            id: 'b8dg-p5', type: 'order', kind: 'explain',
+            id: 'b8sb-p5', type: 'order', kind: 'explain',
             prompt: q('Con xếp năm chặng sau theo đúng thứ tự hành trình của một giọt nhựa từ thân cây vào vách hũ trong tổ ong dú.',
               'Put these five stages in the right order for a drop of resin travelling from tree bark into a pot wall inside the hive.'),
             figure: { svg: figP5, alt: q('Năm ô số trống đánh số 1, 2, 3, 4, 5 nối với nhau bằng mũi tên.', 'Five empty numbered boxes 1, 2, 3, 4, 5 joined by arrows.') },
@@ -600,7 +600,7 @@
             explain: q('Nhựa rỉ ra ở vết xước vỏ cây trước, được ong thợ gắn lên hai chân sau, bay qua ống cửa về tổ. Vào trong tổ, nhựa mới được trộn với sáp rồi đắp thành vách hũ.',
               'Resin oozes from scratched bark first, gets packed onto hind legs, and enters through the tube. Inside, bees blend it with wax before pressing it onto pot walls.')
           },
-          mc('b8dg-p6', 'real-world',
+          mc('b8sb-p6', 'real-world',
             q('Bảng ghi bốn chỗ đặt thùng giả sử: khoảng cách tới vườn hoa và số lần phun thuốc lúc hoa nở mỗi tháng. Cần hoa cách không quá 300 m và không phun lúc hoa nở. Chọn chỗ nào?',
               'The table lists four supposed hive spots: distance to blooms and monthly sprays during bloom. You need blooms within 300 m and zero bloom sprays. Which spot fits?'),
             [
@@ -622,7 +622,7 @@
         intro: q('Ba tình huống về phun thuốc cạnh thùng ong, bày thí nghiệm kiểm kiến và góp ý khi bạn định bắt tổ rừng. Các tình huống đều là giả sử.',
           'Three situations about spraying near hives, setting up a fair ant test and advising a friend on wild nests. All situations are made up.'),
         questions: [
-          mc('b8dg-a1', 'real-world',
+          mc('b8sb-a1', 'real-world',
             q('Giả sử nhà bên cần phun thuốc cho vườn xoài, sát đó có ba thùng ong dú. Hai nhà nên bàn cách nào để cả xoài lẫn ong đều ổn?',
               'Suppose a neighbor must spray a mango orchard right next to three stingless bee hives. How should both families plan so mangoes and bees stay safe?'),
             [
@@ -638,7 +638,7 @@
             q('Thuốc trừ sâu dính trên hoa làm chết ong đang lấy mật và giúp thụ phấn cho xoài. Chờ hoa tàn, báo trước cho nhà nuôi ong và phun lúc ong đã về tổ giữ an toàn cho cả hai.',
               'Pesticide on open blooms kills foraging bees that pollinate mangoes. Waiting until blooms drop, giving notice and spraying after bees return keeps both safe.'),
             { svg: figA1, alt: q('Thùng ong dú đặt cạnh hoa xoài đang nở và bình phun thuốc ở bên trái, khung dấu hỏi ở bên phải.', 'A stingless bee hive beside blooming mango flowers and a sprayer on the left, beside a question mark box on the right.') }),
-          mc('b8dg-a2', 'real-world',
+          mc('b8sb-a2', 'real-world',
             q('Giả sử con muốn kiểm xem kiến có thật tránh nhựa cây không, trong tay có hai que tre và một chỗ kiến hay đi. Bày thử thế nào cho công bằng?',
               'Suppose you want to test whether ants truly avoid tree resin, using two bamboo sticks and an ant trail. How do you make the test fair?'),
             [
@@ -655,7 +655,7 @@
               'A fair test changes only one factor: one stick with fresh resin and one bare control stick placed side by side on the same ant trail, counting ants crossing each.'),
             { svg: figA2, alt: q('Hai que tre đặt song song phía trên một hàng kiến bò ở bên trái, khung dấu hỏi ở bên phải.', 'Two parallel bamboo sticks above a line of ants on the left, beside a question mark box on the right.') }),
           {
-            id: 'b8dg-a3', type: 'open', kind: 'explain',
+            id: 'b8sb-a3', type: 'open', kind: 'explain',
             prompt: q('Một bạn định trèo cây bửng cả hốc tổ ong dú trong rừng đem về nuôi vì “nó đâu có chích”. Con sẽ nói với bạn điều gì?',
               'A friend plans to climb a tree and pry out a wild forest stingless bee hollow to bring home because “they cannot sting.” What will you tell your friend?'),
             figure: { svg: figA3, alt: q('Khung trung tính vẽ hốc cây trong rừng có vài con ong nhỏ bay quanh bên trái và khung dấu hỏi bên phải.', 'A neutral frame showing a forest tree hollow with tiny bees flying near it on the left and a question mark box on the right.') },
@@ -675,15 +675,15 @@
       },
       review: {
         cards: [
-          { id: 'b8dg-r1', front: q('Ong dú là loài ong thế nào và giữ tổ bằng ba lớp nào dù không chích được?', 'What are stingless bees like, and what three layers guard their nest without a stinger?'),
+          { id: 'b8sb-r1', front: q('Ong dú là loài ong thế nào và giữ tổ bằng ba lớp nào dù không chích được?', 'What are stingless bees like, and what three layers guard their nest without a stinger?'),
             back: q('Ong dú là ong bản địa nhỏ, thân đen, ngòi đã teo nhỏ nên không chích được. Đàn giữ tổ bằng một ống cửa hẹp có lính gác ngửi mùi, vòng nhựa cây dính quanh miệng ống làm kiến phần lớn phải tránh, và cả đàn túa ra bu cắn khi bị phá.', 'Tiny black native bees whose shrunk stingers cannot sting. They guard the nest with one narrow tube watched by guards, sticky tree resin around the rim that most ants avoid, and mass biting if attacked.') },
-          { id: 'b8dg-r2', front: q('Ong dú lấy nhựa cây để làm gì, và bên trong tổ khác bánh tổ ong mật ra sao?', 'What do stingless bees use tree resin for, and how does the inside differ from honeybee comb?'),
+          { id: 'b8sb-r2', front: q('Ong dú lấy nhựa cây để làm gì, và bên trong tổ khác bánh tổ ong mật ra sao?', 'What do stingless bees use tree resin for, and how does the inside differ from honeybee comb?'),
             back: q('Ong dú KHÔNG ăn nhựa cây mà chở nhựa trên hai chân sau về trộn với sáp để bịt kẽ hở, làm ống cửa và nặn chùm hũ tròn nâu đựng mật, đựng phấn riêng. Tổ không có bánh tổ ô sáu cạnh như ong mật.', 'They do NOT eat resin; they haul it on hind legs to mix with wax for sealing gaps, tubes and clusters of round brown honey and pollen pots instead of hexagonal comb.') },
-          { id: 'b8dg-r3', front: q('Quan hệ giữa ong dú với cây ra hoa, thằn lằn và kiến trong hệ sinh thái vườn là gì?', 'What roles and relationships link stingless bees with flowering trees, lizards and ants?'),
+          { id: 'b8sb-r3', front: q('Quan hệ giữa ong dú với cây ra hoa, thằn lằn và kiến trong hệ sinh thái vườn là gì?', 'What roles and relationships link stingless bees with flowering trees, lizards and ants?'),
             back: q('Cây ra hoa là sinh vật sản xuất, ong dú là sinh vật tiêu thụ. Ong lấy mật, phấn hoa và giúp cây thụ phấn (quan hệ cùng có lợi). Thằn lằn ăn ong (vật ăn thịt với con mồi), còn kiến tìm cách vào tổ lấy mật và con non.', 'Flowering trees are producers and stingless bees are consumers. Bees take nectar and pollen while pollinating blooms (mutualism). Lizards prey on bees, while ants try to raid honey and brood.') },
-          { id: 'b8dg-r4', front: q('Vì sao quanh thùng ong dú phải có hoa và cây rỉ nhựa ở gần, và không phun thuốc lúc hoa nở?', 'Why must blooms and resin trees sit close to the hive, and why avoid spraying during bloom?'),
+          { id: 'b8sb-r4', front: q('Vì sao quanh thùng ong dú phải có hoa và cây rỉ nhựa ở gần, và không phun thuốc lúc hoa nở?', 'Why must blooms and resin trees sit close to the hive, and why avoid spraying during bloom?'),
             back: q('Ong dú bay gần (phần lớn chỉ về tổ từ khoảng 240–333 m, xa nhất 595–840 m) nên cần hoa và cây nhựa ngay gần tổ. Thuốc trừ sâu phun lúc hoa nở dính lên hoa làm chết ong đang lấy mật dù cửa tổ có keo.', 'Stingless bees forage short distances (mostly 240–333 m, max 595–840 m), so food and resin must be nearby. Pesticides sprayed on blooms kill foragers regardless of hive resin.') },
-          { id: 'b8dg-r5', front: q('Vì sao không nên bắt tổ ong dú ngoài rừng về nuôi, và cần nhớ quy tắc an toàn nào?', 'Why avoid taking wild forest nests, and what safety rule matters around bees?'),
+          { id: 'b8sb-r5', front: q('Vì sao không nên bắt tổ ong dú ngoài rừng về nuôi, và cần nhớ quy tắc an toàn nào?', 'Why avoid taking wild forest nests, and what safety rule matters around bees?'),
             back: q('Khảo sát 566 đàn bắt từ rừng về nuôi chỉ còn 129 đàn; bắt tổ làm hao đàn ong và cây rừng mất loài thụ phấn. Nhìn xa không phân biệt được ong dú với ong biết chích: không chọc tổ, không thò tay vào hốc cây; bị ong bay theo thì đi ra xa và báo người lớn.', 'A survey found 566 wild hives brought home dropped to 129; taking nests harms colonies and forest pollination. From afar bees look alike: never poke nests or reach into hollows; walk away and tell an adult if followed.') }
         ]
       }

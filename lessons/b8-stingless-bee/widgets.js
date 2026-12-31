@@ -314,14 +314,14 @@
 
   var GAMES = [
     {
-      id: 'ants', task: 'b8dg-t1',
+      id: 'ants', task: 'b8sb-t1',
       name: q('Kiến vào tổ dễ hơn hay khó hơn?', 'Easier or harder for ants?'),
       rule: q('Mỗi câu giả sử đổi một chi tiết so với tổ mẫu (ống cửa hẹp, có nhựa ướt, vài lính gác). Con đoán kiến vào tổ ra sao.',
         'Each case changes one feature from a supposed sample hive (narrow tube, wet resin, guards). Guess how ants fare.'),
       cases: ANT_CASES
     },
     {
-      id: 'clue', task: 'b8dg-t2',
+      id: 'clue', task: 'b8sb-t2',
       name: q('Dấu này nói gì?', 'What does this clue say?'),
       rule: q('Đọc kĩ dấu hiệu thực tế quanh tổ ong dú rồi chọn ý A, B hoặc C giải thích đúng nhất.',
         'Read each real-world clue around stingless bee hives, then pick Choice A, B or C that explains it best.'),
@@ -464,11 +464,11 @@
 
   function mount(container, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
-    KL.ui.addStyle('b8-stingless-bee-w', '.b8dg .kl-svg{max-width:460px;display:block;margin:.6rem auto}.b8dg .wk-seg{flex-wrap:wrap}.b8dg .wk-seg button{min-height:46px;min-width:48px}.b8dg .wk-group{margin-top:.6rem}');
+    KL.ui.addStyle('b8-stingless-bee-w', '.b8sb .kl-svg{max-width:460px;display:block;margin:.6rem auto}.b8sb .wk-seg{flex-wrap:wrap}.b8sb .wk-seg button{min-height:46px;min-width:48px}.b8sb .wk-group{margin-top:.6rem}');
     var st = { game: 0, at: [0, 0], shown: [null, null] };
     var book = GAMES.map(function (g) { return marks(g.cases.map(function (c) { return c.id; })); });
     function now() { return GAMES[st.game].cases[st.at[st.game]]; }
-    var wrap = h('div.b8dg'), redraw = [];
+    var wrap = h('div.b8sb'), redraw = [];
     container.appendChild(wrap);
 
     function seg(role, label, values, look, press) {
