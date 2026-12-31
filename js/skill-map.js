@@ -1258,6 +1258,8 @@
     S('b8-pc-distinguish', 'b8-populations-communities', 'phân biệt quần thể và quần xã sinh vật', 'distinguishing populations and communities', 'b8-pc-c1 b8-pc-p1 b8-pc-p4 b8-pc-a2'),
     S('b8-pc-pop-traits', 'b8-populations-communities', 'đặc trưng mật độ, kích thước và tháp tuổi quần thể', 'population density, size and age pyramids', 'b8-pc-c2 b8-pc-p2 b8-pc-p5 b8-pc-a1 b8-pc-chk-rabbit-table b8-pc-whatif-cabbage-area b8-pc-apply-fish-season'),
     S('b8-pc-comm-traits', 'b8-populations-communities', 'độ đa dạng loài, loài ưu thế và loài đặc trưng trong quần xã', 'species diversity, dominant and characteristic species', 'b8-pc-p3 b8-pc-p6 b8-pc-a3 b8-pc-a4'),
+    S('b8-db-why', 'b8-durian-bat', 'vì sao cây sầu riêng cần khách ghé ban đêm mới đậu trái', 'why durian trees need night visitors to bear fruit', 'b8db-c1 b8db-p1 b8db-p2 b8db-p3 b8db-a1'),
+    S('b8-db-act', 'b8-durian-bat', 'tính số trái cả vườn giữ lại, đọc bảng bốn mảnh vườn và chọn chỗ hợp', 'working out how many fruits an orchard keeps, reading a table of four orchards and choosing one', 'b8db-c2 b8db-p4 b8db-p5 b8db-p6 b8db-a2 b8db-a3'),
     S('b8-ec-components', 'b8-ecosystem', 'quần thể, quần xã, hệ sinh thái và ba nhóm sinh vật', 'levels of organisation and ecosystem roles', 'p-roles p-ecosystem p-no-decomposers a-compost a-levels-link'),
     S('b8-ec-chains', 'b8-ecosystem', 'chuỗi thức ăn, chiều mũi tên và bậc tiêu thụ', 'food chains, arrow direction and consumer levels', 'c-arrow p-arrow-error p-pond-order p-level a-photosynthesis'),
     S('b8-ec-web-balance', 'b8-ecosystem', 'lưới thức ăn, cân bằng tự nhiên và đa dạng sinh học', 'food webs, natural balance and biodiversity', 'c-spray p-no-frogs a-natural-enemy a-diverse b8-eco-whatif-drought-rice'),
