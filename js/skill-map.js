@@ -1349,6 +1349,8 @@
     S('b8-fc-assume', 'b8-fish-count', 'các giả định của phương pháp: trộn đều, bắt ngang nhau, ao đóng, dấu bền', 'method assumptions: mixing, equal catchability, closed pond, lasting marks', 'b8fc-p1 b8fc-p3 b8fc-p6 b8fc-a3'),
     S('b8-fc-decide', 'b8-fish-count', 'dùng ước lượng và sai số để quyết định quản lí ao', 'using estimates and their error to manage a pond', 'b8fc-p5 b8fc-a1 b8fc-a2'),
     S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3'),
+    S('b8-gd-why', 'b8-vetiver-bank', 'vì sao một hàng cỏ lại giữ được bờ kênh khỏi lở', 'why a row of clumping grass can keep a canal bank from washing away', 'b8gd-c1 b8gd-p1 b8gd-p2 b8gd-p3 b8gd-a1'),
+    S('b8-gd-act', 'b8-vetiver-bank', 'tính số tấn đất hàng cỏ giữ lại, đọc bảng bốn loại cây và chọn cây hợp', 'working out how much soil a grass hedge keeps, reading a table of four plants and choosing one', 'b8gd-c2 b8gd-p4 b8gd-p5 b8gd-p6 b8gd-a2 b8gd-a3'),
     S('b8-mg-why', 'b8-mangrove', 'cây ngập mặn sống được ở bùn mặn, rễ làm yếu sóng và giữ bùn thế nào', 'how mangroves live in salty mud, and how roots weaken waves and hold mud', 'b8mg-c1 b8mg-p1 b8mg-p2 b8mg-p3 b8mg-a1'),
     S('b8-mg-act', 'b8-mangrove', 'chọn chỗ trồng, giữ rừng và cân nhắc lợi ích của cả vùng ven biển', 'choosing where to plant, keeping the forest and weighing the needs of a whole coast', 'b8mg-c2 b8mg-p4 b8mg-p5 b8mg-p6 b8mg-a2 b8mg-a3'),
     S('b8-iv-why', 'b8-invasive', 'vì sao một loài mang từ nơi khác tới có thể lấn át loài bản địa', 'why a species brought from elsewhere can push out native ones', 'b8iv-c1 b8iv-p1 b8iv-p2 b8iv-p3 b8iv-a1'),
