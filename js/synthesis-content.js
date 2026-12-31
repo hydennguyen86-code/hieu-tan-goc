@@ -64768,5 +64768,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 52V32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 52V28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 52V20\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 52V26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 52V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 52V24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3181",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-shapes",
+  "title": {
+    "vi": "Vì sao hai liên kết phân cực có thể triệt tiêu nhau?",
+    "en": "How can two polar bonds cancel out?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-shapes",
+        "tone": "gold",
+        "label": {
+          "vi": "CO₂ thẳng, H₂O gấp khúc",
+          "en": "Linear CO₂ and bent H₂O"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "So góc giữa hai liên kết",
+          "en": "Compare bond angles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng hai vectơ cùng độ dài",
+          "en": "Add two equal-length vectors"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình lắp ghép, góc ở C bên trái là 180°. Góc ở O bên phải khoảng 104,5° do cách sắp xếp các cặp electron.",
+        "en": "In the model the angle at carbon on the left is 180°. At oxygen on the right it is about 104.5° because of electron pair geometry."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi liên kết có một vectơ biểu diễn độ phân cực. Trong CO₂ hai vectơ bằng độ dài và ngược chiều. Trong nước chúng tạo góc nên tổng khác không.",
+        "en": "Each bond has a polarity vector. In CO₂ these vectors have equal lengths and opposite directions. In water they meet at an angle and give a nonzero sum."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các que chỉ hướng liên kết. Độ dài que không dùng để so độ phân cực giữa hai phân tử.",
+    "en": "Sticks show bond directions. Their lengths do not compare polarities between molecules."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu xoay cả mô hình CO₂ đi 90°, tổng hai vectơ có đổi không?",
+      "en": "Does rotating the whole CO₂ model by 90° change the vector sum?"
+    },
+    "choices": [
+      {
+        "vi": "Không, tổng vẫn bằng vectơ không",
+        "en": "No, the sum remains zero"
+      },
+      {
+        "vi": "Có, vì cả hai đổi hướng",
+        "en": "Yes, both directions change"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Góc giữa hai vectơ vẫn là 180° và độ dài vẫn bằng nhau.",
+      "en": "The vectors stay 180° apart and equal in length."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai vectơ bằng nhau tạo góc vuông. Dùng hình bình hành để chỉ hướng tổng của chúng.",
+    "en": "Draw equal vectors at right angles. Use a parallelogram to show their resultant."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H42M58 17L76 31L94 17\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"6\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"17\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"94\" cy=\"17\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"31\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3182",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-ink",
+  "title": {
+    "vi": "Vì sao hai trang ở cùng nhiệt độ lại khác màu?",
+    "en": "Why can pages at the same temperature look different?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-ink",
+        "tone": "gold",
+        "label": {
+          "vi": "Mực nhạy nhiệt",
+          "en": "Thermochromic ink"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-thermal-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Theo dõi cả quá trình nóng và lạnh",
+          "en": "Track the heating and cooling history"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc các mốc theo thứ tự",
+          "en": "Read observations in order"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một nét mực ban đầu đậm ở nhiệt độ phòng, nhạt khi nóng lên và vẫn nhạt khi về nhiệt độ phòng. Sau khi làm lạnh đủ sâu, màu trở lại.",
+        "en": "A dark stroke at room temperature fades on heating and stays pale on returning to room temperature. Sufficient cooling restores its colour."
+      }
+    ],
+    [
+      {
+        "vi": "Bốn chấm từ trái sang phải biểu diễn bốn lần quan sát. Chấm cao nghĩa là nét đậm hơn. Trục ngang là thứ tự quan sát.",
+        "en": "The four dots show successive observations. Higher dots mean darker ink. The horizontal axis shows observation order."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường nối chỉ dẫn mắt giữa các mốc, không cho biết tốc độ đổi màu.",
+    "en": "The line guides the eye between readings and does not indicate the speed of colour change."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai mốc nào có cùng nhiệt độ nhưng khác độ đậm?",
+      "en": "Which observations have equal temperature but different darkness?"
+    },
+    "choices": [
+      {
+        "vi": "Mốc 2 và 3",
+        "en": "Readings 2 and 3"
+      },
+      {
+        "vi": "Mốc 1 và 3",
+        "en": "Readings 1 and 3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai lần ở nhiệt độ phòng, nhưng lần thứ ba nét mực đã trải qua giai đoạn nóng.",
+      "en": "Both are at room temperature, but by the third reading the ink has been heated."
+    }
+  },
+  "apply": {
+    "vi": "Thiết kế bảng ghi cho hai trang có lịch sử nhiệt khác nhau. Ngoài nhiệt độ hiện tại cần ghi gì?",
+    "en": "Design a log for pages with different thermal histories. What should it record besides current temperature?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 49V9H34V45H60V45H86V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"9\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3183",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-pearl",
+  "title": {
+    "vi": "Sáu phiến xà cừ cần mấy lớp keo?",
+    "en": "How many seams join six nacre tablets?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-pearl",
+        "tone": "gold",
+        "label": {
+          "vi": "Phiến khoáng xen lớp hữu cơ",
+          "en": "Mineral tablets and organic seams"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-interference",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng phản xạ ở nhiều mặt",
+          "en": "Light reflects at multiple interfaces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm phiến và khe riêng",
+          "en": "Count tablets and gaps separately"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các phiến calcium carbonate và lớp hữu cơ tạo nhiều mặt phản xạ. Sóng phản xạ giao thoa góp phần tạo ánh sắc của xà cừ.",
+        "en": "Calcium carbonate tablets and organic layers create many reflecting interfaces. Interference contributes to the iridescence of nacre."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình phóng đại gồm sáu phiến xanh dày 400 nm mỗi phiến. Chỉ các khe bên trong có lớp cam dày 20 nm. Hình không theo tỉ lệ bề dày.",
+        "en": "The enlarged model has six teal tablets each 400 nm thick. Only internal gaps contain orange layers of 20 nm each. Thicknesses are not drawn to scale."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số đo giả định dùng để tính bề dày, chưa đủ dự đoán màu quan sát.",
+    "en": "These assumed dimensions give total thickness but cannot alone predict observed colour."
+  },
+  "check": {
+    "question": {
+      "vi": "Chồng phiến này dày bao nhiêu?",
+      "en": "How thick is this stack?"
+    },
+    "choices": [
+      {
+        "vi": "2 520 nm",
+        "en": "2,520 nm"
+      },
+      {
+        "vi": "2 500 nm",
+        "en": "2,500 nm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu phiến có năm khe nên tổng là 6 × 400 + 5 × 20 = 2 500 nm.",
+      "en": "Six tablets have five gaps, giving 6 × 400 + 5 × 20 = 2,500 nm."
+    }
+  },
+  "apply": {
+    "vi": "Ghép hai chồng như hình bằng một lớp cam nữa. Tính tổng bề dày và giải thích vì sao lớn hơn gấp đôi một chồng.",
+    "en": "Join two such stacks with one extra orange seam. Find the thickness and explain why it exceeds twice one stack."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 32H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 40H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 28H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
