@@ -51,7 +51,7 @@
   var figP6 = card(beam(100, 200, 24) + cord(150, 28, 90) + box(110, 90, 80, 50) + same(150, 122, 'm = ?', RED, 21) + go(230, 130, 230, 60, GREEN) + same(300, 104, '5 m/s²', GREEN) + lab(290, 34, 'tối đa 90 N', '90 N at most'), 158);
   var figA1 = card(path('M30,30 V150 M370,30 V150', '#92400e', 8) + path('M34,40 L200,56 L366,40', GREY, 4) + path('M34,86 L200,150 L366,86', GREY, 4) + box(180, 56, 40, 26, '#a5b4fc') + box(180, 150, 40, 26, '#a5b4fc') + same(290, 30, 'A', BLUE, 24) + same(290, 156, 'B', BLUE, 24), 190);
   var figA2 = card(box(140, 60, 120, 90, '#e2e8f0') + path('M200,58 V14', INK, 5) + same(200, 112, '500 kg') + go(300, 140, 300, 60, GREEN) + same(348, 106, '3 m/s', GREEN) + same(250, 34, 'T = ?', RED), 166);
-  var figA3 = card(ground(130) + box(30, 80, 100, 38, '#93c5fd') + dot(54, 124, 11, '#475569') + dot(108, 124, 11, '#475569') + box(270, 80, 100, 38, '#fca5a5') + dot(292, 124, 11, '#475569') + dot(346, 124, 11, '#475569') + path('M132,104 Q200,124 268,104', GREY, 4) + go(268, 50, 330, 50, GREEN) + same(200, 90, '?', RED, 30), 146);
+  var figA3 = card(ground(130) + box(30, 80, 100, 38, '#93c5fd') + dot(54, 124, 11, '#475569') + dot(108, 124, 11, '#475569') + box(270, 80, 100, 38, '#fca5a5') + dot(292, 124, 11, '#475569') + dot(346, 124, 11, '#475569') + path('M132,104 Q200,124 268,104', GREY, 4) + go(268, 50, 330, 50, GREEN) + same(200, 90, '?', RED, 30), 146);
   var figSummary = card(beam(60, 160, 24) + cord(110, 28, 80) + load(110, 80, 4) + pull(230, 90, 40, 40) + same(284, 66, 'T', BLUE, 28) + same(284, 130, 'P', ORANGE, 28) + same(200, 180, 'T − P = m·a'), 204);
 
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
