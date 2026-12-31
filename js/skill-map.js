@@ -1673,6 +1673,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-tk-why', 'p8-open-freezer', 'vì sao tủ kem nằm ở siêu thị mở toang phía trên mà kem vẫn cứng ngắc', 'why ice cream stays frozen in a supermarket chest freezer with no lid', 'p8tk-c1 p8tk-p1 p8tk-p2 p8tk-p3 p8tk-a1'),
+    S('p8-tk-act', 'p8-open-freezer', 'tính tiền điện bớt được nhờ đậy tủ ban đêm, đọc bảng bốn cái tủ và chọn tủ hợp với tiệm', 'working out the money saved by covering the freezer at night, reading a table of four freezers and choosing one', 'p8tk-c2 p8tk-p4 p8tk-p5 p8tk-p6 p8tk-a2 p8tk-a3'),
     S('p8-sl-why', 'p8-rice-dryer', 'vì sao lò sấy lúa có cây quạt thật lớn chứ không chỉ có lửa', 'why a rice dryer has to blow air and not only heat the grain', 'p8sl-c1 p8sl-p1 p8sl-p2 p8sl-p3 p8sl-a1'),
     S('p8-sl-act', 'p8-rice-dryer', 'tính lượng trấu cần đốt để làm bay nước trong lúa, đọc bảng bốn lò sấy và chọn lò hợp cho lúa giống', 'working out how much husk a dryer burns to drive off water, reading a table of four dryers and choosing one', 'p8sl-c2 p8sl-p4 p8sl-p5 p8sl-p6 p8sl-a2 p8sl-a3'),
     S('p8-xh-why', 'p8-steamer', 'vì sao hơi nước đọng lại trên bánh làm bánh chín mau', 'why buns cook in a steamer without touching fire or boiling water', 'p8xh-c1 p8xh-p1 p8xh-p2 p8xh-p3 p8xh-a1'),
