@@ -70,13 +70,13 @@ test('b8-movement and b8-reproduction have cross-lesson visual bridges and summa
   }
 });
 
-test('sinhhoc8 now has 66 lessons and 151 skills; new skills support placement, practice, reload and re-check', () => {
+test('sinhhoc8 now has 69 lessons and 157 skills; new skills support placement, practice, reload and re-check', () => {
   const { KL } = setup();
   const T = KL.today;
   const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith('b8-'));
   const skills = T.SKILLS.filter((s) => s.course === 'sinhhoc8');
-  assert.equal(lessons.length, 66, 'expected 66 Grade 8 Biology lessons');
-  assert.equal(skills.length, 151, 'expected 151 sinhhoc8 skills');
+  assert.equal(lessons.length, 69, 'expected 69 Grade 8 Biology lessons');
+  assert.equal(skills.length, 157, 'expected 157 sinhhoc8 skills');
 
   const plan = T.placementPlan('sinhhoc8');
   for (const prefix of ['b8-mv-', 'b8-rp-']) {
