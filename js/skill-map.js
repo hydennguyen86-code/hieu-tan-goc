@@ -1388,6 +1388,8 @@
     S('c8-st-yield', 'c8-stoichiometry', 'hiệu suất phản ứng', 'reaction yield', 'c8st-chk1 c8st-p3 c8st-a1 c8st-a2 c8st-a3'),
     S('c8-rr-factors', 'c8-reaction-rate', 'các yếu tố ảnh hưởng tốc độ phản ứng', 'factors affecting reaction rate', 'c8rr-p1 c8rr-p2 c8rr-p3 c8rr-a1 c8rr-a3'),
     S('c8-rr-catalyst', 'c8-reaction-rate', 'chất xúc tác', 'catalysts', 'c8rr-chk1 c8rr-p4 c8rr-a2'),
+    S('c8-nq-why', 'c8-aged-tap-water', 'vì sao nước máy mới hứng làm hại cá mà để thoáng một thời gian thì bớt', 'why fish keepers let tap water stand before using it', 'c8nq-c1 c8nq-p1 c8nq-p2 c8nq-p3 c8nq-a1'),
+    S('c8-nq-act', 'c8-aged-tap-water', 'tính thời gian chờ cho chlorine giảm, đọc bảng bốn thùng nước và chọn thùng châm được vào hồ', 'working out how long chlorine takes to fall, reading a table of four buckets and choosing one', 'c8nq-c2 c8nq-p4 c8nq-p5 c8nq-p6 c8nq-a2 c8nq-a3'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
