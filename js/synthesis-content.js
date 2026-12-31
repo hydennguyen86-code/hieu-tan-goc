@@ -83776,5 +83776,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12V48H90V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 16h14v24h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 16h14v24h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 16h14v24h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 16H86V40H68Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3397",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-scoliosis",
+  "title": {
+    "vi": "Khi hai thanh nghiêng về hai phía",
+    "en": "Opposite slopes on a model"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-scoliosis",
+        "tone": "gold",
+        "label": {
+          "vi": "Độ nghiêng",
+          "en": "Tilt"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường chuẩn ngang",
+          "en": "Horizontal reference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-angles",
+        "tone": "green",
+        "label": {
+          "vi": "Góc giữa hai đường",
+          "en": "Angle between lines"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi mô tả độ cong cột sống, hướng nghiêng của các đốt sống có ý nghĩa. Ta tách riêng phần hình học bằng hai thanh giấy.",
+        "en": "Vertebral orientation matters when describing spinal curvature. Two paper strips isolate the geometry."
+      }
+    ],
+    [
+      {
+        "vi": "Nhìn từ giao điểm về bên phải, một thanh nghiêng lên 20° và thanh kia nghiêng xuống 10° so với đường ngang.",
+        "en": "Looking right from the intersection, one strip rises 20° and the other falls 10° from horizontal."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cung cam chỉ góc nhọn trên mô hình. Đây không phải cách tự đo cột sống.",
+    "en": "The orange arc marks the acute angle on the model. This is not a method for measuring your spine."
+  },
+  "check": {
+    "question": {
+      "vi": "Góc có cung cam bằng bao nhiêu?",
+      "en": "How large is the orange angle?"
+    },
+    "choices": [
+      {
+        "vi": "30°",
+        "en": "30°"
+      },
+      {
+        "vi": "10°",
+        "en": "10°"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đường ngang nằm trong góc nên cộng hai phần 20° và 10°.",
+      "en": "The horizontal lies inside the angle so add 20° and 10°."
+    }
+  },
+  "apply": {
+    "vi": "Xoay thanh dưới để nó cũng nghiêng lên 10°. Vẽ lại và giải thích khi nào phải lấy hiệu.",
+    "en": "Turn the lower strip so it also rises 10°. Redraw and explain when to subtract."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44.56L90 15.44M10 22.95L90 37.05\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69.73 22.82A21 21 0 0 1 70.68 33.65\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3398",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-pug",
+  "title": {
+    "vi": "Bốn vị trí trên phả hệ có luôn là bốn cá thể?",
+    "en": "Do four pedigree slots always mean four individuals?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-pug",
+        "tone": "gold",
+        "label": {
+          "vi": "Chó mặt ngắn",
+          "en": "Short-faced dogs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-evolution",
+        "tone": "blue",
+        "label": {
+          "vi": "Chọn lọc nhân tạo",
+          "en": "Artificial selection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm cá thể riêng biệt",
+          "en": "Count distinct individuals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chọn lặp lại một số ít chó giống vì ngoại hình có thể làm hẹp nguồn gene. Phả hệ giúp nhìn ra tổ tiên xuất hiện nhiều lần.",
+        "en": "Repeated selection of a few dogs for appearance can narrow the gene pool. Pedigrees reveal recurring ancestors."
+      }
+    ],
+    [
+      {
+        "vi": "Trong hai phả hệ thu nhỏ, mỗi chấm dưới là một chó con. Hai chấm trên là bố mẹ. Hai chấm xanh cùng chỉ một cá thể.",
+        "en": "In two miniature pedigrees each lower dot is a puppy and the upper pair are parents. The two teal dots denote the same individual."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc bốn vị trí trên từ trái sang phải là A, B, A, C. Chữ trùng chỉ cùng một cá thể.",
+    "en": "Read the four upper positions as A, B, A, C. Repeated letters mean the same individual."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu cá thể bố mẹ khác nhau?",
+      "en": "How many distinct parents are shown?"
+    },
+    "choices": [
+      {
+        "vi": "4 cá thể",
+        "en": "4 individuals"
+      },
+      {
+        "vi": "3 cá thể",
+        "en": "3 individuals"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "A xuất hiện hai lần nhưng chỉ tính một lần. Còn lại là B và C.",
+      "en": "A appears twice but counts once. The others are B and C."
+    }
+  },
+  "apply": {
+    "vi": "Thay A thứ hai bằng D. Số cá thể thay đổi thế nào? Vì sao chỉ đếm bố mẹ chưa đo được đa dạng gene?",
+    "en": "Replace the second A with D. How does the count change? Why is parent count alone not a measure of genetic diversity?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M17 12L26 43L35 12M65 12L74 43L83 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"12\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"12\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"12\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"12\" r=\"6\" fill=\"#7c3aed\"/><circle cx=\"26\" cy=\"43\" r=\"6\" fill=\"#475569\"/><circle cx=\"74\" cy=\"43\" r=\"6\" fill=\"#475569\"/></svg>"
+  }
+},
+{
+  "id": "s3399",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-smokealarm",
+  "title": {
+    "vi": "Vì sao cảm biến nhìn lệch khỏi chùm sáng?",
+    "en": "Why does the sensor sit off the beam?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-smokealarm",
+        "tone": "gold",
+        "label": {
+          "vi": "Báo khói quang điện",
+          "en": "Optical smoke detection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng tán xạ",
+          "en": "Scattered light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc tín hiệu",
+          "en": "Read a signal"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong một kiểu đầu báo quang điện, ánh sáng đi thẳng không chiếu trực tiếp vào cảm biến. Hạt khói có thể hắt một phần ánh sáng sang đó.",
+        "en": "In one optical detector design the direct beam misses the sensor. Smoke particles can scatter some light towards it."
+      }
+    ],
+    [
+      {
+        "vi": "Đường xanh dưới là chùm tới. Nét cam chỉ ánh sáng lệch hướng tới thanh cảm biến. Đường xanh trên minh hoạ đường đi thẳng khi chưa gặp hạt.",
+        "en": "The lower teal line is the incident beam. Orange shows light redirected to the sensor bar. The upper line illustrates an unobstructed path."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màn hình mô phỏng ghi 2 đơn vị trước và 9 đơn vị sau. Đây là số minh hoạ, không phải ngưỡng báo động.",
+    "en": "The simulation reads 2 units before and 9 after. These are example values, not alarm thresholds."
+  },
+  "check": {
+    "question": {
+      "vi": "Tín hiệu tăng thêm bao nhiêu đơn vị?",
+      "en": "How many units does the signal gain?"
+    },
+    "choices": [
+      {
+        "vi": "9 đơn vị",
+        "en": "9 units"
+      },
+      {
+        "vi": "7 đơn vị",
+        "en": "7 units"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Giá trị cuối là 9 nhưng ban đầu đã có 2. Phần tăng là 9 trừ 2.",
+      "en": "The final value is 9 but the starting value was 2. The gain is 9 minus 2."
+    }
+  },
+  "apply": {
+    "vi": "Trên giấy, che riêng tia cam. Chỉ ra đường nào vẫn đi thẳng và giải thích vì sao cảm biến nhận ít ánh sáng hơn.",
+    "en": "On paper cover only the orange ray. Trace the remaining straight path and explain why the sensor gets less light."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H90M8 43H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 43L70 25\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"43\" r=\"5\" fill=\"#c2410c\"/><path d=\"M64 22H76\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
