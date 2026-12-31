@@ -80872,5 +80872,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 10V30M50 10V30M80 10V30M35 30V50M65 30V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3364",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cleanup",
+  "title": {
+    "vi": "Carbon trong lá rụng có biến mất?",
+    "en": "Does carbon in fallen leaves vanish?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cleanup",
+        "tone": "gold",
+        "label": {
+          "vi": "Lá phân huỷ",
+          "en": "Leaf decay"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-conservation",
+        "tone": "blue",
+        "label": {
+          "vi": "Bảo toàn nguyên tử",
+          "en": "Atoms are conserved"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Theo dấu carbon",
+          "en": "Tracking carbon"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi vi sinh vật phân giải lá, một phần carbon có thể đi vào khí CO₂. Phần khác còn trong xác lá hoặc sinh khối.",
+        "en": "As microbes decompose leaves, some carbon can enter CO₂. Some stays in leaf litter or biomass."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình kín, 5 chấm carbon ban đầu được chia lại. Nhánh trên có 3 chấm trong CO₂, nhánh dưới giữ 2 chấm.",
+        "en": "In a closed model five initial carbon dots are redistributed. Three enter CO₂ above and two remain below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm ứng với cùng một lượng carbon. Hình không biểu diễn toàn bộ khối lượng lá.",
+    "en": "Each dot represents equal carbon mass. The diagram does not track total leaf mass."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm carbon ban đầu nằm trong CO₂ ở cuối mô hình?",
+      "en": "What percentage of initial carbon ends up in CO₂ in the model?"
+    },
+    "choices": [
+      {
+        "vi": "40%",
+        "en": "40%"
+      },
+      {
+        "vi": "60%",
+        "en": "60%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba trong năm phần bằng 60%. Cả hai nhánh cộng lại vẫn đủ năm phần.",
+      "en": "Three of five parts make 60%. The two branches still sum to five parts."
+    }
+  },
+  "apply": {
+    "vi": "Với 20 g carbon ban đầu, ghi số gam carbon lên từng nhánh. Vì sao khối lượng khí CO₂ còn gồm cả oxygen?",
+    "en": "For 20 g of initial carbon, label both branches in grams of carbon. Why does CO₂ mass include oxygen too?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30H40L60 13H88M40 30L60 47H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"7\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"7\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"81\" cy=\"7\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3365",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-digestion",
+  "title": {
+    "vi": "Nhai nhỏ làm lộ thêm phần nào của thức ăn?",
+    "en": "What does chewing expose?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-digestion",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhai nhỏ",
+          "en": "Chewing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "blue",
+        "label": {
+          "vi": "Bề mặt tiếp xúc",
+          "en": "Contact surface"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Chu vi mô hình",
+          "en": "Model perimeter"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhai chia thức ăn thành mảnh nhỏ. Dịch chứa enzyme có thể tiếp xúc với các bề mặt vừa lộ ra.",
+        "en": "Chewing breaks food into pieces. Enzyme-containing fluids can reach newly exposed surfaces."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình phẳng dùng một hình vuông cạnh 4 cm và bốn mảnh tách rời cạnh 2 cm. Đường viền tượng trưng cho nơi tiếp xúc.",
+        "en": "A flat model uses one 4 cm square and four separated 2 cm squares. Outlines represent exposed edges."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ta đo chu vi trên giấy. Thức ăn thật có bề mặt ba chiều.",
+    "en": "We measure perimeter on paper. Real food has a three-dimensional surface."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng chu vi bốn mảnh bằng bao nhiêu?",
+      "en": "What is the total perimeter of the four pieces?"
+    },
+    "choices": [
+      {
+        "vi": "32 cm",
+        "en": "32 cm"
+      },
+      {
+        "vi": "16 cm",
+        "en": "16 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi mảnh có bốn cạnh dài 2 cm nên chu vi là 8 cm. Bốn mảnh có tổng chu vi 32 cm.",
+      "en": "Each piece has four sides of 2 cm for a perimeter of 8 cm. Four pieces total 32 cm."
+    }
+  },
+  "apply": {
+    "vi": "Ghép các mảnh thành hình chữ nhật 2 cm × 8 cm. Đo viền ngoài và giải thích phần viền bị che.",
+    "en": "Join the pieces into a 2 cm by 8 cm rectangle. Measure its outer edge and explain which edges are hidden."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 14H38V46H6Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 11h16v16h-16Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 33h16v16h-16Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 11h16v16h-16Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 33h16v16h-16Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3366",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-maillard",
+  "title": {
+    "vi": "Vì sao bánh mì có vỏ nâu mà ruột nhạt?",
+    "en": "Why is bread brown outside and pale inside?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-maillard",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản ứng Maillard",
+          "en": "Maillard reaction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt và độ ẩm",
+          "en": "Heat and moisture"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Hai điểm đo",
+          "en": "Two readings"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường khử và nhóm amino có thể phản ứng tạo màu và mùi. Bề mặt khô dần và nóng hơn thường nâu nhanh hơn.",
+        "en": "Reducing sugars and amino groups can react to form colour and aroma. A drying hotter surface often browns faster."
+      }
+    ],
+    [
+      {
+        "vi": "Trong ảnh nhiệt giả định, điểm cam trên vỏ là 155 °C, điểm xanh trong ruột ẩm là 95 °C. Nước bay hơi mang theo năng lượng.",
+        "en": "In a simulated heat image the orange crust point is 155 °C and the green moist centre is 95 °C. Evaporating water carries energy away."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai số đo cùng lúc chỉ mô tả chiếc bánh này. Chúng không phải ngưỡng phản ứng cố định.",
+    "en": "These simultaneous readings describe this loaf only. They are not fixed reaction thresholds."
+  },
+  "check": {
+    "question": {
+      "vi": "Chênh lệch nhiệt độ giữa hai điểm là bao nhiêu?",
+      "en": "What is the temperature difference?"
+    },
+    "choices": [
+      {
+        "vi": "60 °C",
+        "en": "60 °C"
+      },
+      {
+        "vi": "250 °C",
+        "en": "250 °C"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy nhiệt độ vỏ trừ nhiệt độ ruột, 155 trừ 95 bằng 60.",
+      "en": "Subtract the centre temperature from the crust temperature. 155 minus 95 is 60."
+    }
+  },
+  "apply": {
+    "vi": "Một ảnh khác ghi 145 °C và 98 °C. So hai độ chênh. Vì sao cần biết thêm thời gian để so màu vỏ?",
+    "en": "Another image reads 145 °C and 98 °C. Compare the gaps. Why does time matter when comparing crust colour?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 42V25C8 3 92 3 92 25V42Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"11\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
