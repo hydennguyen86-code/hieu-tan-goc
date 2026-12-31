@@ -81136,5 +81136,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 42V25C8 3 92 3 92 25V42Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"11\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3367",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-gut",
+  "title": {
+    "vi": "Nửa gói ngũ cốc có bao nhiêu chất xơ?",
+    "en": "How much fibre is in half a cereal pack?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-gut",
+        "tone": "gold",
+        "label": {
+          "vi": "Vi sinh vật đường ruột",
+          "en": "Gut microbes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-food-label",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhãn chất xơ",
+          "en": "Fibre label"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tính theo khẩu phần",
+          "en": "Scale by portion"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một số vi khuẩn ở ruột già sử dụng được một phần chất xơ. Nhãn cho biết lượng xơ trong thức ăn.",
+        "en": "Some bacteria in the large intestine can use some dietary fibre. The label reports fibre in the food."
+      }
+    ],
+    [
+      {
+        "vi": "Gói ngũ cốc trộn đều nặng 80 g có 4 g chất xơ. Thanh dưới biểu diễn phần 40 g. Mỗi chấm là 1 g xơ.",
+        "en": "An evenly mixed 80 g pack contains 4 g of fibre. The lower bar shows a 40 g portion. Each dot is 1 g of fibre."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lượng xơ ăn vào không cho biết chính xác lượng được vi khuẩn sử dụng.",
+    "en": "Fibre intake does not tell us exactly how much bacteria use."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu lấy 60 g thì có bao nhiêu chất xơ?",
+      "en": "How much fibre is in 60 g?"
+    },
+    "choices": [
+      {
+        "vi": "3 g",
+        "en": "3 g"
+      },
+      {
+        "vi": "4 g",
+        "en": "4 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi 20 g ngũ cốc có 1 g xơ. Ba phần như thế có 3 g xơ.",
+      "en": "Every 20 g of cereal contains 1 g of fibre. Three such portions contain 3 g."
+    }
+  },
+  "apply": {
+    "vi": "Một nhãn khác ghi 5 g xơ trong 100 g. So hai loại theo cùng khẩu phần 40 g.",
+    "en": "Another label lists 5 g of fibre per 100 g. Compare both cereals using 40 g portions."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90V26H10ZM10 36H50V50H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3368",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-exchange",
+  "title": {
+    "vi": "Cây vẫn hút nước, vì sao lượng nước trong cây ít thay đổi?",
+    "en": "Why can plant water content stay nearly steady during uptake?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-exchange",
+        "tone": "gold",
+        "label": {
+          "vi": "Trao đổi chất",
+          "en": "Matter exchange"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-leaf-water",
+        "tone": "blue",
+        "label": {
+          "vi": "Thoát hơi nước",
+          "en": "Transpiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối vào và ra",
+          "en": "Balance inputs and outputs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước đi vào qua rễ và thoát ra chủ yếu qua lá. Hai dòng có thể diễn ra đồng thời.",
+        "en": "Water enters through roots and leaves mainly through foliage. Both flows can occur at once."
+      }
+    ],
+    [
+      {
+        "vi": "Trong một giờ mô phỏng, cây nhận 34 g nước theo mũi tên xanh và mất 30 g theo mũi tên cam.",
+        "en": "In one simulated hour the plant takes in 34 g of water along the teal arrow and loses 30 g along the orange arrow."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét hai dòng nước này. Chiều dài từ đuôi tới đầu mũi tên tỉ lệ với lượng nước.",
+    "en": "Consider only these two flows. Arrow lengths from tail to tip scale with water mass."
+  },
+  "check": {
+    "question": {
+      "vi": "Lượng nước trong cây thay đổi thế nào?",
+      "en": "How does water content change?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng 64 g",
+        "en": "Gains 64 g"
+      },
+      {
+        "vi": "Tăng 4 g",
+        "en": "Gains 4 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nước thoát ra phải trừ đi. Lấy 34 trừ 30 còn 4 g.",
+      "en": "Subtract outgoing water. 34 minus 30 leaves 4 g."
+    }
+  },
+  "apply": {
+    "vi": "Giờ sau cây nhận 25 g và mất 29 g. Tính thay đổi sau cả hai giờ rồi giải thích vì sao cây vẫn cần rễ.",
+    "en": "Next hour the plant gains 25 g and loses 29 g. Find the net change over both hours and explain why roots still matter."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H42M34 23L42 30L34 37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 30H88M80 23L88 30L80 37\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 49V18Q34 18 35 6Q50 5 50 18Q51 5 65 6Q66 18 50 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3369",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-sweetener",
+  "title": {
+    "vi": "Cùng điểm ngọt có nghĩa là cùng khối lượng?",
+    "en": "Do equal sweetness scores mean equal masses?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-sweetener",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân tử tạo vị ngọt",
+          "en": "Sweet molecules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-nerves-senses",
+        "tone": "blue",
+        "label": {
+          "vi": "Thụ thể vị giác",
+          "en": "Taste receptors"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Gam và miligam",
+          "en": "Grams and milligrams"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các phân tử khác nhau có thể kích hoạt thụ thể vị ngọt ở những nồng độ khác nhau.",
+        "en": "Different molecules can activate sweet taste receptors at different concentrations."
+      }
+    ],
+    [
+      {
+        "vi": "Trong bảng giả định với cùng thể tích nước, 4 g đường và 20 mg chất X đều đạt bốn chấm vị ngọt.",
+        "en": "In a fictional chart with equal water volumes, 4 g of sugar and 20 mg of X both score four sweetness dots."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm biểu diễn điểm cảm nhận, không đếm phân tử. Chỉ so sánh hai mẫu trong bảng.",
+    "en": "Dots represent sensory scores, not molecule counts. Compare only these two samples."
+  },
+  "check": {
+    "question": {
+      "vi": "Khối lượng đường gấp mấy lần khối lượng X?",
+      "en": "How many times the mass of X is the sugar mass?"
+    },
+    "choices": [
+      {
+        "vi": "5 lần",
+        "en": "5 times"
+      },
+      {
+        "vi": "200 lần",
+        "en": "200 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đổi 4 g thành 4 000 mg rồi chia cho 20 mg được 200.",
+      "en": "Convert 4 g to 4,000 mg and divide by 20 mg to get 200."
+    }
+  },
+  "apply": {
+    "vi": "Viết cả hai khối lượng bằng gam. Có thể suy ra năng lượng chỉ từ bốn chấm không? Giải thích.",
+    "en": "Express both masses in grams. Can four dots alone tell you the energy content? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 43H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"43\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
