@@ -66616,5 +66616,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3202",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-diving-bell",
+  "title": {
+    "vi": "Chuông khí nhỏ đi thì lực đẩy đổi thế nào?",
+    "en": "What happens to buoyancy as an air bell shrinks?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-diving-bell",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhện nước giữ khí dưới nước",
+          "en": "A spider holds air underwater"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-buoyancy",
+        "tone": "blue",
+        "label": {
+          "vi": "Túi khí chiếm chỗ của nước",
+          "en": "Air displaces water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "So lực đẩy theo thể tích",
+          "en": "Compare buoyancy by volume"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhện nước dùng tơ neo chuông khí. Mô hình bên trái chứa 3 mL khí, bên phải còn 2 mL. Hai ngăn có cùng tiết diện.",
+        "en": "A water spider anchors its air bell with silk. The left model holds 3 mL of air and the right holds 2 mL. Both chambers have equal cross sections."
+      }
+    ],
+    [
+      {
+        "vi": "Trong cùng loại nước, lực đẩy do túi khí tỉ lệ với thể tích nước bị chiếm chỗ. Còn hai phần ba thể tích thì còn hai phần ba lực đẩy.",
+        "en": "In the same water the buoyancy due to trapped air scales with displaced volume. Two thirds of the volume means two thirds of the buoyancy."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét phần lực đẩy ứng với khí, chưa xét trọng lượng nhện và tơ.",
+    "en": "Only the air contribution is considered. Spider and silk weights are excluded."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu lực đẩy ban đầu là 30 mN thì sau đó còn bao nhiêu?",
+      "en": "If the initial buoyancy is 30 mN, what remains?"
+    },
+    "choices": [
+      {
+        "vi": "10 mN",
+        "en": "10 mN"
+      },
+      {
+        "vi": "20 mN",
+        "en": "20 mN"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi mL ứng với 10 mN. Mất 10 mN nên còn 20 mN.",
+      "en": "Each mL contributes 10 mN. Losing 10 mN leaves 20 mN."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ngăn thứ ba chứa 1,5 mL khí. So chiều cao cột khí và lực đẩy với ngăn đầu.",
+    "en": "Sketch a third chamber holding 1.5 mL of air. Compare air height and buoyancy with the first."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 47V15H47V47M58 47V25H98V47\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 17H45V47H9ZM60 27H96V47H60Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 46H49M56 46H99\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3203",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-whale",
+  "title": {
+    "vi": "Tính nhịp tim trung bình trong một bản ghi lặn",
+    "en": "Find mean heart rate in a dive record"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-whale",
+        "tone": "gold",
+        "label": {
+          "vi": "Cá voi tiết kiệm oxygen",
+          "en": "Whales conserve oxygen"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-circulation",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhịp tim thay đổi theo giai đoạn",
+          "en": "Heart rate varies by phase"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Tính tổng số nhịp trước khi chia",
+          "en": "Count all beats before dividing"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi lặn, tim cá voi có thể đập chậm lại. Bản ghi mô phỏng có 1 phút ở mặt nước với 24 nhịp mỗi phút rồi 3 phút lặn với 6 nhịp mỗi phút.",
+        "en": "Whale heart rate can slow during dives. A model record has one surface minute at 24 beats per minute then three submerged minutes at 6 beats per minute."
+      }
+    ],
+    [
+      {
+        "vi": "Chiều rộng biểu diễn thời gian, chiều cao biểu diễn nhịp mỗi phút. Hai phần diện tích ứng với 24 và 18 nhịp.",
+        "en": "Width shows time and height shows beats per minute. The two areas represent 24 and 18 beats."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai giai đoạn dài khác nhau nên không lấy trung bình cộng đơn giản của hai mức nhịp.",
+    "en": "Unequal durations mean a simple average of the two rates would mislead."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung bình mỗi phút trong cả bốn phút là bao nhiêu nhịp?",
+      "en": "What is the mean rate over all four minutes?"
+    },
+    "choices": [
+      {
+        "vi": "10,5 nhịp mỗi phút",
+        "en": "10.5 beats per minute"
+      },
+      {
+        "vi": "15 nhịp mỗi phút",
+        "en": "15 beats per minute"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có 42 nhịp trong 4 phút nên trung bình là 10,5 nhịp mỗi phút.",
+      "en": "There are 42 beats in four minutes, giving 10.5 beats per minute."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai giai đoạn đều kéo dài 2 phút, hãy vẽ lại hình và tính nhịp trung bình mới.",
+    "en": "Redraw the chart for two minutes in each phase and find the new average rate."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50V10H30V40H90V50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 40V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3204",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-metal-detector",
+  "title": {
+    "vi": "Máy dò báo ba lần có phải ba đồng xu?",
+    "en": "Do three detector alerts mean three coins?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-metal-detector",
+        "tone": "gold",
+        "label": {
+          "vi": "Quét khay cát trong bảo tàng",
+          "en": "Scan a museum sand tray"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "blue",
+        "label": {
+          "vi": "Dòng điện cảm ứng và tín hiệu",
+          "en": "Induced currents and signals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc ngưỡng báo trên biểu đồ",
+          "en": "Read a chart threshold"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Từ trường biến thiên có thể gây dòng điện xoáy trong đồng xu. Cuộn thu có thể nhận tín hiệu từ cùng một đồng xu ở nhiều vị trí gần nhau.",
+        "en": "A changing field can induce eddy currents in a coin. The receiver can sense the same coin from nearby positions."
+      }
+    ],
+    [
+      {
+        "vi": "Bảy số đo liên tiếp là 2, 3, 7, 10, 6, 4, 2 theo đơn vị quy ước. Máy báo khi số đo từ 6 trở lên, kể cả đúng 6.",
+        "en": "Seven consecutive readings are 2, 3, 7, 10, 6, 4, 2 in arbitrary units. The alert threshold is 6 inclusive."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số vị trí báo không cho biết chính xác số vật kim loại.",
+    "en": "Alert positions do not give an exact count of metal objects."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu nâng ngưỡng lên 7, còn bao nhiêu vị trí báo?",
+      "en": "How many positions trigger at a threshold of 7?"
+    },
+    "choices": [
+      {
+        "vi": "2 vị trí",
+        "en": "2 positions"
+      },
+      {
+        "vi": "3 vị trí",
+        "en": "3 positions"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chỉ vị trí thứ ba và thứ tư đạt ít nhất 7.",
+      "en": "Only positions three and four reach at least 7."
+    }
+  },
+  "apply": {
+    "vi": "Trên sơ đồ khay cát, đánh dấu ba vị trí báo ban đầu. Đề xuất một đường quét vuông góc để tìm hiểu vùng tín hiệu mạnh nhất.",
+    "en": "Mark the original three alerts on a tray plan. Propose a perpendicular scan to explore the strongest signal region."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 26H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 49V42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 49V38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 49V22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 49V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 49V26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 49V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 49V42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
