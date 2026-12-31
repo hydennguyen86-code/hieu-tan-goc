@@ -83512,5 +83512,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M26 47V31H58V47H42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"31\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"31\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"31\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"47\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3394",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-sleepwalk",
+  "title": {
+    "vi": "Hai mốc nhật ký nằm ở hai ngày khác nhau",
+    "en": "Two diary entries on different dates"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-sleepwalk",
+        "tone": "gold",
+        "label": {
+          "vi": "Mộng du",
+          "en": "Sleepwalking"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Vận động và nhận biết",
+          "en": "Movement and awareness"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Qua nửa đêm",
+          "en": "Across midnight"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mộng du, một người có thể cử động mà chưa tỉnh hẳn. Nhật ký chuyển động chỉ ghi được một phần câu chuyện.",
+        "en": "During sleepwalking someone can move without fully waking. A motion log captures only part of the story."
+      }
+    ],
+    [
+      {
+        "vi": "Trục thời gian từ 23 giờ 40 đến 0 giờ 20. Vạch giữa là nửa đêm. Hai chấm cam ghi chuyển động lúc 23 giờ 50 và 0 giờ 10.",
+        "en": "The timeline runs from 23:40 to 00:20 with midnight in the middle. Orange dots mark movement at 23:50 and 00:10."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai dấu rời nhau không cho biết có chuyển động liên tục hay có mộng du hay không.",
+    "en": "Two isolated marks cannot establish continuous movement or sleepwalking."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai dấu cách nhau bao lâu?",
+      "en": "How far apart are the marks?"
+    },
+    "choices": [
+      {
+        "vi": "40 phút",
+        "en": "40 minutes"
+      },
+      {
+        "vi": "20 phút",
+        "en": "20 minutes"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ dấu đầu đến nửa đêm là 10 phút. Thêm 10 phút nữa đến dấu sau.",
+      "en": "The first mark is ten minutes before midnight. The next is ten minutes after it."
+    }
+  },
+  "apply": {
+    "vi": "Thêm dấu lúc 0 giờ 15. So sánh hai khoảng liên tiếp và giải thích vì sao không thể cộng chúng thành thời gian vận động.",
+    "en": "Add a mark at 00:15. Compare successive gaps and explain why their sum cannot tell us time spent moving."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M10 24V36M50 19V41M90 24V36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3395",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-tickle",
+  "title": {
+    "vi": "Tiếng gõ nào dễ đoán hơn?",
+    "en": "Which beat is easier to predict?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-tickle",
+        "tone": "gold",
+        "label": {
+          "vi": "Dự đoán cảm giác",
+          "en": "Sensory prediction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Tiếng gõ",
+          "en": "Beats"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng giữa các tiếng",
+          "en": "Gaps between beats"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Não thường dự đoán được cảm giác từ động tác của chính mình nên tự cù ít gây nhột. Ta thử ý tưởng dự đoán bằng nhịp gõ.",
+        "en": "The brain often predicts sensations from our own actions, making self-tickling less intense. Try the idea of prediction with beats."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng có năm tiếng trong bốn giây. Hàng trên cách đều. Hàng dưới có các khoảng 0,5 rồi 1,75 rồi 0,5 rồi 1,25 giây.",
+        "en": "Each row has five beats spanning four seconds. The top is regular. The lower gaps are 0.5, 1.75, 0.5 and 1.25 seconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là ví dụ về dự đoán thời điểm, không đo cảm giác nhột.",
+    "en": "This models timing predictions, not ticklishness."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng trung bình của hai hàng có khác nhau không?",
+      "en": "Do the two rows have different mean gaps?"
+    },
+    "choices": [
+      {
+        "vi": "Không, đều là 1 giây",
+        "en": "No, both average 1 second"
+      },
+      {
+        "vi": "Có, hàng dưới dài hơn",
+        "en": "Yes, the lower one is longer"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai có bốn khoảng trong bốn giây. Trung bình bằng nhau vẫn có thể khác độ đều.",
+      "en": "Both span four gaps in four seconds. Equal averages can hide different rhythms."
+    }
+  },
+  "apply": {
+    "vi": "Che dấu cuối. Nếu cứ sau một giây lại đoán có tiếng gõ, dự đoán nào sai ở hàng dưới?",
+    "en": "Cover the last mark. If you predict a beat every second, which predictions miss in the lower row?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"55\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3396",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-wisdom",
+  "title": {
+    "vi": "Mô hình cung hàm còn đủ chỗ không?",
+    "en": "Is there space in the jaw model?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-wisdom",
+        "tone": "gold",
+        "label": {
+          "vi": "Răng khôn",
+          "en": "Wisdom teeth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-genetics-intro",
+        "tone": "blue",
+        "label": {
+          "vi": "Khác biệt cá thể",
+          "en": "Individual variation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Đo trên bản vẽ",
+          "en": "Measure a drawing"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Không phải ai cũng có đủ bốn răng khôn. Việc có mầm răng và việc còn chỗ cho răng mọc là hai câu hỏi khác nhau.",
+        "en": "Not everyone develops four wisdom teeth. Having a tooth germ and having room for eruption are different questions."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình thẳng, khoảng từ mép phải ô xanh cuối đến vạch cuối rộng 26 mm trên giấy. Ô cam rộng 18 mm. Hình phóng to gấp đôi.",
+        "en": "In this straight model the space after the last teal box measures 26 mm on paper. The orange box spans 18 mm. The drawing is twice actual scale."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các ô chỉ là mô hình hình học, không dùng để đánh giá hàm thật.",
+    "en": "The boxes model geometry only and cannot assess a real jaw."
+  },
+  "check": {
+    "question": {
+      "vi": "Trừ bề rộng ô cam, phần trống còn lại quy về kích thước gốc là bao nhiêu?",
+      "en": "After subtracting the orange width, how much space remains at original scale?"
+    },
+    "choices": [
+      {
+        "vi": "4 mm",
+        "en": "4 mm"
+      },
+      {
+        "vi": "8 mm",
+        "en": "8 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trên giấy còn 26 trừ 18 bằng 8 mm. Chia đôi được 4 mm ở kích thước gốc.",
+      "en": "The paper shows 26 minus 18 or 8 mm left. Halving gives 4 mm at original scale."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại ở kích thước gốc. Đánh dấu phần trống ở cả hai phía ô cam và kiểm tra tổng.",
+    "en": "Redraw at original size. Mark gaps on both sides of the orange box and check their sum."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12V48H90V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 16h14v24h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 16h14v24h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 16h14v24h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 16H86V40H68Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
