@@ -71104,5 +71104,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 14h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 22h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 30h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 38h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 14h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 22h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 30h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 38h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 14h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 22h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 30h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 38h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 14h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 22h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 30h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 38h7v7h-7Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 14h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 22h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 30h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 38h7v7h-7Z\" fill=\"#cbd5e1\" stroke=\"#075985\" stroke-width=\"0.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3253",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-intermolecular",
+  "title": {
+    "vi": "Vạch nước cắt khối băng ở đâu?",
+    "en": "Where does the waterline cross an ice block?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-intermolecular",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạng liên kết hydrogen",
+          "en": "Hydrogen bond network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-buoyancy",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực đẩy cân bằng trọng lượng",
+          "en": "Buoyancy balances weight"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Từ phần thể tích sang chiều cao",
+          "en": "From volume fraction to height"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong băng thông thường, liên kết hydrogen giữ các phân tử nước trong cấu trúc thưa hơn nước lỏng nên băng nổi.",
+        "en": "In ordinary ice hydrogen bonds hold water molecules in a more open arrangement than in liquid water, so ice floats."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình làm tròn khối lượng riêng của băng bằng 90% của nước. Khi nổi cân bằng, 90% thể tích chìm. Khối hộp đứng có tiết diện ngang không đổi.",
+        "en": "Assume ice density is 90% of water density. At floating equilibrium 90% of the volume is submerged. The upright block has constant cross section."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch cam là mặt nước. Với tảng băng hình dạng bất kì, phần trăm chiều cao và thể tích có thể khác nhau.",
+    "en": "Orange marks the waterline. For irregular icebergs, height and volume fractions may differ."
+  },
+  "check": {
+    "question": {
+      "vi": "Khối hộp cao 20 cm thì phần nhô lên cao bao nhiêu?",
+      "en": "How much of a 20 cm block is above water?"
+    },
+    "choices": [
+      {
+        "vi": "2 cm",
+        "en": "2 cm"
+      },
+      {
+        "vi": "18 cm",
+        "en": "18 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "10% chiều cao ở trên nước, tức 2 cm. Phần chìm cao 18 cm.",
+      "en": "Ten percent lies above water, or 2 cm. The submerged height is 18 cm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ khối cùng chất cao 30 cm và đánh dấu vạch nước theo cùng mô hình.",
+    "en": "Draw a 30 cm block of the same material and mark its waterline using the same model."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M30 5H70V55H30Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 10H95V57H5Z\" fill=\"#bae6fd\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 10V55H70V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 10H70\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3254",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-onion",
+  "title": {
+    "vi": "Một bộ bi ghép được mấy phân tử chất gây cay mắt?",
+    "en": "How many onion irritant models can a bead kit make?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-onion",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất bay hơi từ hành",
+          "en": "Volatile compound from onion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc chỉ số C₃H₆OS",
+          "en": "Read the subscripts in C₃H₆OS"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm màu bi hết trước",
+          "en": "Find the limiting bead colour"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi tế bào hành bị phá vỡ, các chất vốn tách biệt có thể gặp nhau và tạo chất gây cay mắt. Mỗi hàng biểu diễn thành phần một phân tử.",
+        "en": "Damage to onion cells brings separated components together and can produce a tear irritant. Each row gives the composition of one molecule."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng dùng 3 bi xanh cho C, 6 xám cho H, 1 cam cho O và 1 tím cho S. Hai hàng cần 22 bi.",
+        "en": "Each row uses 3 teal C beads, 6 grey H beads, 1 orange O and 1 purple S. Two rows need 22 beads."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thứ tự các bi dùng để đếm nguyên tử, không biểu diễn cách liên kết.",
+    "en": "Bead order counts atoms and does not show bonds."
+  },
+  "check": {
+    "question": {
+      "vi": "Có 9 bi C, 12 bi H, 3 bi O và 3 bi S. Ghép tối đa mấy phân tử hoàn chỉnh?",
+      "en": "With 9 C, 12 H, 3 O and 3 S beads, how many complete molecules fit?"
+    },
+    "choices": [
+      {
+        "vi": "3",
+        "en": "3"
+      },
+      {
+        "vi": "2",
+        "en": "2"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "12 bi H chỉ đủ hai hàng. Ba màu khác đều đủ ba hàng.",
+      "en": "Twelve H beads fill only two rows. Each other colour could fill three."
+    }
+  },
+  "apply": {
+    "vi": "Liệt kê số bi còn lại từng màu và số bi phải thêm để ghép hàng thứ ba.",
+    "en": "List the remaining beads by colour and what to add to build a third row."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"16\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"16\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"42\" cy=\"16\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"50\" cy=\"16\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"58\" cy=\"16\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"66\" cy=\"16\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"74\" cy=\"16\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"82\" cy=\"16\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"16\" r=\"3.3\" fill=\"#9333ea\"/><circle cx=\"10\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"3.3\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"44\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"42\" cy=\"44\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"50\" cy=\"44\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"58\" cy=\"44\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"66\" cy=\"44\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"74\" cy=\"44\" r=\"3.3\" fill=\"#64748b\"/><circle cx=\"82\" cy=\"44\" r=\"3.3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"3.3\" fill=\"#9333ea\"/></svg>"
+  }
+},
+{
+  "id": "s3255",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-ruby",
+  "title": {
+    "vi": "Một chấm khác màu trong mô hình hồng ngọc",
+    "en": "One different dot in a ruby model"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-ruby",
+        "tone": "gold",
+        "label": {
+          "vi": "Ion chromium thay ion aluminium",
+          "en": "Chromium ions replace aluminium ions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Hấp thụ ánh sáng có chọn lọc",
+          "en": "Selective absorption of light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm đúng tập vị trí",
+          "en": "Count the correct set of sites"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong tinh thể aluminium oxide, một số ion Cr³⁺ thay Al³⁺. Chúng hấp thụ một số vùng ánh sáng nhìn thấy, góp phần tạo sắc đỏ.",
+        "en": "In aluminium oxide some Cr³⁺ ions replace Al³⁺. They absorb selected parts of visible light, contributing to the red colour."
+      }
+    ],
+    [
+      {
+        "vi": "Lưới có 10 hàng mỗi hàng 10 vị trí dành cho ion kim loại. Cam là một vị trí Cr³⁺, xanh là Al³⁺. Các ion oxide không vẽ.",
+        "en": "The grid shows ten rows of ten metal sites. Orange marks one Cr³⁺ site and teal marks Al³⁺. Oxide ions are omitted."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là tỉ lệ số vị trí trong mô hình, không phải phần trăm khối lượng chromium.",
+    "en": "This fraction of model sites is not the mass percentage of chromium."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong hình, Cr³⁺ chiếm bao nhiêu phần trăm vị trí kim loại?",
+      "en": "What percentage of the metal sites are Cr³⁺?"
+    },
+    "choices": [
+      {
+        "vi": "10%",
+        "en": "10%"
+      },
+      {
+        "vi": "1%",
+        "en": "1%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một chấm trong 100 chấm, không phải một trong 10 hàng.",
+      "en": "Count one dot among 100 dots rather than one among ten rows."
+    }
+  },
+  "apply": {
+    "vi": "Nếu giữ tỉ lệ này trong mô hình 500 vị trí, tính số ion mỗi loại trên các vị trí kim loại.",
+    "en": "For 500 metal sites at the same fraction, calculate the count of each metal ion."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"27.2\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
