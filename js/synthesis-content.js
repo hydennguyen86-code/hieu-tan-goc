@@ -79552,5 +79552,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 51H88\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 46V6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 46V26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3349",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-match",
+  "title": {
+    "vi": "Tìm lỗi trên nhãn hộp diêm minh hoạ",
+    "en": "Spot the error on a matchbox label"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-match",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai phần tách biệt",
+          "en": "Two separate parts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Ma sát",
+          "en": "Friction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Chuyển hoá năng lượng",
+          "en": "Energy transfer"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đầu diêm an toàn và dải nhám có thành phần khác nhau. Ma sát khi tiếp xúc có thể sinh nhiệt.",
+        "en": "A safety match head and its striking strip have different compositions. Friction during contact can generate heat."
+      }
+    ],
+    [
+      {
+        "vi": "Cơ năng chuyển một phần thành nội năng. Năng lượng duy trì ngọn lửa đến từ phản ứng hoá học.",
+        "en": "Some mechanical energy becomes internal energy. The flame is sustained by energy from a chemical reaction."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trong trò tìm lỗi, cam chỉ nơi có phosphorus đỏ. Chỉ quan sát tranh.",
+    "en": "In this puzzle orange marks red phosphorus. Use the picture only."
+  },
+  "check": {
+    "question": {
+      "vi": "Hình nào đặt phosphorus đỏ đúng ở dải nhám và không ở đầu diêm an toàn?",
+      "en": "Which picture marks red phosphorus on the strip alone for a safety match?"
+    },
+    "choices": [
+      {
+        "vi": "Hình phải",
+        "en": "Right picture"
+      },
+      {
+        "vi": "Hình trái",
+        "en": "Left picture"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hình trái tô cam cả đầu que. Hình phải chỉ tô dải nhám.",
+      "en": "The left marks the head too. The right marks only the strip."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai mũi tên năng lượng riêng cho ma sát và phản ứng. Vì sao không thể gộp hai nguồn?",
+    "en": "Draw separate energy arrows for friction and reaction. Why distinguish the sources?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H45V49H9ZM55 10H91V49H55Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 39H40M60 39H86\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 29H36M63 29H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"29\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3350",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-goosebumps",
+  "title": {
+    "vi": "Vì sao áo lông ép xẹp lại kém ấm?",
+    "en": "Why is a flattened fluffy coat less warm?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-goosebumps",
+        "tone": "gold",
+        "label": {
+          "vi": "Cơ dựng lông",
+          "en": "Hair erector muscles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Lớp khí sát da",
+          "en": "Air near the skin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "green",
+        "label": {
+          "vi": "Truyền nhiệt",
+          "en": "Heat transfer"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi lạnh, cơ nhỏ co làm lông dựng. Ở thú có lông dày, lớp lông có thể giữ thêm không khí.",
+        "en": "In the cold tiny muscles raise hairs. Dense fur can then trap more air."
+      }
+    ],
+    [
+      {
+        "vi": "Không khí ít chuyển động dẫn nhiệt kém. Áo bông phồng cũng giữ những túi khí nhỏ.",
+        "en": "Still air conducts heat poorly. A puffy jacket also traps small air pockets."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình trái là lông nằm, bên phải là lông dựng. Người có lông thưa nên hiệu quả này nhỏ.",
+    "en": "Hairs lie flat on the left and stand on the right. Sparse human body hair offers little of this benefit."
+  },
+  "check": {
+    "question": {
+      "vi": "Áo phồng giúp giữ ấm chủ yếu bằng cách nào?",
+      "en": "How does a puffy jacket help keep us warm?"
+    },
+    "choices": [
+      {
+        "vi": "Tự sinh nhiệt như cơ bắp",
+        "en": "Generating heat like muscle"
+      },
+      {
+        "vi": "Làm chậm mất nhiệt",
+        "en": "Slowing heat loss"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lớp khí bị giữ lại cản truyền nhiệt từ cơ thể ra ngoài khi trời lạnh.",
+      "en": "Trapped air slows heat transfer from the body to colder surroundings."
+    }
+  },
+  "apply": {
+    "vi": "So sánh hai áo cùng vật liệu và khối lượng nhưng khác độ phồng. Cần giữ điều kiện gió thế nào?",
+    "en": "Compare two jackets of equal material and mass but different loft. How should you control wind?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 48H44M56 48H94\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 45L22 38M20 45L32 38M30 45L42 38M60 45L63 10M70 45L73 10M80 45L83 10M90 45L93 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3351",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-gum",
+  "title": {
+    "vi": "Đọc biểu đồ thành phần một viên kẹo cao su",
+    "en": "Read a chewing gum composition chart"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-gum",
+        "tone": "gold",
+        "label": {
+          "vi": "Phần còn lại",
+          "en": "What remains"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Nền polymer",
+          "en": "Polymer base"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ khối lượng",
+          "en": "Mass percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường hoà tan vào nước bọt còn nền polymer kị nước vẫn kết thành khối.",
+        "en": "Sugar dissolves in saliva while the water-repelling polymer base stays together."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình chỉ có 5 g kẹo gồm 3 g đường và 2 g nền. So từng phần với cả viên.",
+        "en": "A simplified 5 g piece contains 3 g of sugar and 2 g of base. Compare each to the whole."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc thanh xanh từ trên xuống theo thứ tự cả viên, đường, nền. Cam là phần bù.",
+    "en": "Read green bars from top to bottom as whole piece, sugar and base. Orange marks the remainder."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu toàn bộ đường tan, phần nền chiếm bao nhiêu khối lượng ban đầu?",
+      "en": "If all sugar dissolves, what share of the original mass is base?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "40%",
+        "en": "40%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nền chiếm 2 trong 5 phần. Mỗi phần là 20%.",
+      "en": "The base accounts for two of five parts. Each part is 20%."
+    }
+  },
+  "apply": {
+    "vi": "Thiết kế biểu đồ cho viên 4 g có 1 g nền. Thanh nào sẽ ngắn hơn khi chuẩn hoá cả viên thành 100%?",
+    "en": "Chart a 4 g piece with 1 g of base. Which bar gets shorter when the whole is scaled to 100%?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H58M10 48H42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 30H90M46 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
