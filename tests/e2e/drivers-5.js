@@ -175,4 +175,85 @@ D['m5-mixed-numbers'] = async function (page) {
   await waitAll(page, 'm5-mixed-numbers', ['t-pack', 't-more', 't-predict']);
 };
 
+// The lid forgotten at the first check, then a tray with no lid, then a wrong guess in Predict
+D['m5-box-surface'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['face-bot', 'face-front', 'face-back', 'face-left', 'face-right', 'check-btn', 'face-top', 'check-btn']);
+  await waitTask(page, 't-wrap-all');
+  await go(['prob-p-chalk', 'face-bot', 'face-front', 'face-back', 'face-left', 'face-right', 'check-btn']);
+  await waitTask(page, 't-wrap-part');
+  await go(['tab-predict', 'pred-2', 'pred-reveal']);
+  await waitAll(page, 'm5-box-surface', ['t-wrap-all', 't-wrap-part', 't-predict']);
+};
+
+// Random runs: count the drawn tallies, tap one wrong ratio, then the right one; then a wrong guess in Predict
+D['m5-repeat-count'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  for (const [tab, task] of [['tab-coin', 't-coin'], ['tab-spinner', 't-spin']]) {
+    await go([tab, 'toss-10', 'toss-1', 'toss-10']);
+    const [hit, miss] = await page.$$eval('.tally-hit, .tally-miss', (rows) => rows.map((r) => r.querySelectorAll('.obj-tally').length));
+    const texts = await page.$$eval('[data-role^="choice-"]', (bs) => bs.map((b) => b.textContent.trim()));
+    const at = texts.indexOf(hit + '/' + (hit + miss));
+    if (hit + miss !== 21 || at < 0) throw new Error('tallies ' + hit + ', ' + miss + ' do not match ' + texts);
+    await go(['choice-' + (at + 1) % 3, 'choice-' + at]);
+    await waitTask(page, task);
+  }
+  await go(['tab-predict', 'pred-same', 'pred-reveal']);
+  await waitAll(page, 'm5-repeat-count', ['t-coin', 't-spin', 't-predict']);
+};
+
+// 2.6 m first (the zero forgotten), then 2.06 m; a decimal split back into two units; then a wrong guess
+D['m5-measure-decimals'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const times = (r, n) => Array(n).fill(r);
+  await go([...times('col-inc-0', 2), ...times('col-inc-1', 6), 'col-zero-2', 'check-btn', 'col-zero-1', ...times('col-inc-2', 6), 'check-btn']);
+  await waitTask(page, 't-forward');
+  await go(['prob-4', 'col-inc-0', ...times('col-inc-1', 8), 'col-zero-2', 'check-btn', 'small-8', 'small-80']);
+  await waitTask(page, 't-reverse');
+  await go(['tab-predict', 'pred-equal', 'pred-reveal']);
+  await waitAll(page, 'm5-measure-decimals', ['t-forward', 't-reverse', 't-predict']);
+};
+
+// A wrong flag first, then all three levels; a number that rounds elsewhere; then a wrong guess
+D['m5-round-decimals'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['check-zoom', 'flag-high', 'check-zoom', 'flag-low', 'check-zoom', 'level-1', 'flag-high', 'check-zoom', 'level-2', 'flag-high', 'check-zoom']);
+  await waitTask(page, 't-zoom');
+  await go(['tab-find', 'save-cand', 'step-p5', 'save-cand', 'step-p1', 'save-cand', 'step-p5', 'save-cand']);
+  await waitTask(page, 't-find');
+  await go(['tab-predict', 'pred-always', 'pred-reveal']);
+  await waitAll(page, 'm5-round-decimals', ['t-zoom', 't-find', 't-predict']);
+};
+
+// A card that overlaps, then two real nets; a neighbour picked before the opposite face; then a wrong guess
+D['m5-nets'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const cells = (list) => list.map((c) => 'cell-' + c);
+  await go(cells(['0-1', '0-2', '1-0', '1-1', '1-2', '1-3']).concat(['check-net', 'cell-0-2', 'cell-2-1', 'check-net', 'clear-grid']));
+  await go(cells(['0-0', '0-1', '1-1', '1-2', '2-2', '2-3']).concat(['check-net']));
+  await waitTask(page, 't-two-nets');
+  await go(['tab-opposite', 'opp-face-0', 'fold-check', 'opp-face-3', 'fold-check', 'opp-net-1', 'opp-face-5', 'fold-check']);
+  await waitTask(page, 't-opposite');
+  await go(['tab-predict', 'pred-opt-0', 'pred-reveal']);
+  await waitAll(page, 'm5-nets', ['t-two-nets', 't-opposite', 't-predict']);
+};
+
+// Checks empty, then right total with the wrong ratio, then both beds; then a wrong guess
+D['m5-sum-ratio'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const fill = async (key, a, b) => {
+    await page.locator('[data-role="' + key + '-ans-a"]').first().fill(String(a));
+    await page.locator('[data-role="' + key + '-ans-b"]').first().fill(String(b));
+    await go([key + '-check']);
+  };
+  await go(['ab-check', 'ab-a-p1', 'ab-b-p1', 'ab-b-p1'].concat(Array(7).fill('ab-deal')));
+  await fill('ab', 15, 20); await fill('ab', 14, 21);
+  await waitTask(page, 't-ratio-ab');
+  await go(['tab-frac', 'frac-b-p1', 'frac-b-p1', 'frac-deal', 'frac-reset']);
+  await fill('frac', 8, 16); await fill('frac', 6, 18);
+  await waitTask(page, 't-ratio-frac');
+  await go(['tab-pred', 'run-pred', 'pred-same', 'run-pred']);
+  await waitAll(page, 'm5-sum-ratio', ['t-ratio-ab', 't-ratio-frac', 't-predict']);
+};
+
 module.exports = D;

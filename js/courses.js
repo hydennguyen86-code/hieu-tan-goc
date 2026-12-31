@@ -62,23 +62,25 @@
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 4', en: 'Grade 4 maths' },
       chapters: [
-        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-expressions', 'm4-flag-gaps'] },
+        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-even-odd', 'm4-expressions', 'm4-flag-gaps'] },
         { title: { vi: 'Góc và đơn vị đo góc', en: 'Angles' }, ids: ['m4-angles'] },
         { title: { vi: 'Đường thẳng vuông góc, song song', en: 'Perpendicular and parallel lines' }, ids: ['m4-parallel-lines'] },
         { title: { vi: 'Số có nhiều chữ số', en: 'Large numbers' }, ids: ['m4-big-numbers', 'm4-compare-round'] },
         { title: { vi: 'Phép cộng và phép trừ', en: 'Addition and subtraction' }, ids: ['m4-sum-difference'] },
-        { title: { vi: 'Một số đại lượng', en: 'Some quantities' }, ids: ['m4-mass-units', 'm4-century'] },
-        { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-multiply-2digit', 'm4-divide-2digit'] },
+        { title: { vi: 'Một số đại lượng', en: 'Some quantities' }, ids: ['m4-mass-units', 'm4-area-units', 'm4-seconds', 'm4-century'] },
+        { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-smart-calc', 'm4-multiply-2digit', 'm4-divide-2digit'] },
+        { title: { vi: 'Dãy số liệu và biểu đồ cột', en: 'Data series and bar charts' }, ids: ['m4-data-series', 'm4-bar-charts'] },
         { title: { vi: 'Số trung bình cộng', en: 'The mean' }, ids: ['m4-average'] },
-        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-add-fractions', 'm4-multiply-fractions'] }
+        { title: { vi: 'Bài toán rút về đơn vị', en: 'Finding one first' }, ids: ['m4-unit-rate'] },
+        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-compare-fractions', 'm4-add-fractions', 'm4-multiply-fractions'] }
       ] },
     { id: 'khoahoc4', grade: 4, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 4', en: 'Grade 4 science' },
       chapters: [
         { title: { vi: 'Chất: nước và không khí', en: 'Matter: water and air' }, ids: ['s4-water', 's4-water-cycle', 's4-air', 's4-wind'] },
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car', 's4-sound', 's4-light', 's4-keep-heat'] },
-        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s4-food-chains', 's4-fungi'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s4-nutrition-diseases', 's4-food-label', 's4-drowning-safety'] }
+        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s4-body-exchange', 's4-food-chains', 's4-fungi'] },
+        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s4-nutrition-diseases', 's4-balanced-meals', 's4-food-label', 's4-drowning-safety'] }
       ] },
     { id: 'toan8', grade: 8, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math8',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 8', en: 'Grade 8 maths' },
@@ -122,26 +124,29 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
       chapters: [
         { title: { vi: 'Hỗn số', en: 'Mixed numbers' }, ids: ['m5-mixed-numbers'] },
-        { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals', 'm5-decimal-ops'] },
+        { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals', 'm5-round-decimals', 'm5-measure-decimals', 'm5-decimal-ops'] },
         { title: { vi: 'Phần trăm', en: 'Percentages' }, ids: ['m5-percent'] },
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
         { title: { vi: 'Hình tam giác, hình thang', en: 'Triangles and trapeziums' }, ids: ['m5-triangle-area'] },
         { title: { vi: 'Hình tròn', en: 'Circles' }, ids: ['m5-circle'] },
+        { title: { vi: 'Hình khai triển và diện tích mặt hộp', en: 'Nets and surface area of boxes' }, ids: ['m5-nets', 'm5-box-surface'] },
         { title: { vi: 'Thể tích', en: 'Volume' }, ids: ['m5-volume'] },
-        { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-difference-ratio', 'm5-map-scale'] },
+        { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-sum-ratio', 'm5-difference-ratio', 'm5-map-scale'] },
         { title: { vi: 'Sử dụng máy tính cầm tay', en: 'Using a calculator' }, ids: ['m5-calculator'] },
         { title: { vi: 'Số đo thời gian', en: 'Measures of time' }, ids: ['m5-time-calc'] },
         { title: { vi: 'Biểu đồ hình quạt tròn', en: 'Pie charts' }, ids: ['m5-pie-charts'] },
+        { title: { vi: 'Số lần lặp lại của một kết quả', en: 'How often a result comes up' }, ids: ['m5-repeat-count'] },
         { title: { vi: 'Chuyển động đều', en: 'Steady motion' }, ids: ['m5-speed'] }
       ] },
     { id: 'khoahoc5', grade: 5, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 5', en: 'Grade 5 science' },
       chapters: [
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures', 's5-new-substance'] },
-        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit'] },
-        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] },
+        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit', 's5-fuels', 's5-clean-energy'] },
+        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-new-plants', 's5-animal-young', 's5-life-cycles'] },
         { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] }
+        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] },
+        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s5-environment'] }
       ] },
     { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math6',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 6', en: 'Grade 6 maths' },
