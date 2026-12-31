@@ -70048,5 +70048,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V22H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38H38V50H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 38H90V50H38Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3241",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-bonding",
+  "title": {
+    "vi": "Vì sao xô lệch một lớp muối lại dễ làm vỡ tinh thể?",
+    "en": "Why can shifting a salt layer crack a crystal?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-bonding",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai lớp ion kề nhau",
+          "en": "Two neighbouring ion layers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-coulomb",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng dấu đẩy nhau",
+          "en": "Like charges repel"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm cặp đối diện",
+          "en": "Count facing pairs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình nhìn nghiêng dùng cam cho ion dương và xanh cho ion âm. Bên trái mỗi cặp dọc trái dấu nên hút nhau.",
+        "en": "The side view uses orange for positive ions and teal for negative ions. Each vertical pair on the left has opposite charges and attracts."
+      }
+    ],
+    [
+      {
+        "vi": "Bên phải mô phỏng hàng dưới dịch một khoảng giữa hai ion kề nhau trong mạng dài. Bốn cặp dọc cùng dấu đẩy nhau, góp phần làm tinh thể nứt.",
+        "en": "On the right the lower row of a long lattice shifts by one ion spacing. Four vertical pairs now repel, helping the crystal crack."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ xét các cặp dọc trong một cửa sổ nhỏ, không tính tổng lực toàn mạng.",
+    "en": "Only vertical pairs in a small window are shown, not the net lattice force."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu dịch hàng dưới thêm một khoảng như cũ thì có mấy cặp dọc trái dấu trong cửa sổ?",
+      "en": "After one more equal shift, how many vertical pairs have opposite signs?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "0",
+        "en": "0"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Màu xen kẽ lặp sau hai vị trí nên cả bốn cặp trở lại trái dấu.",
+      "en": "The two-position pattern repeats and all four pairs regain opposite signs."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai hàng sáu cột trước và sau khi dịch ba khoảng. Đếm cặp cùng dấu.",
+    "en": "Draw six columns before and after a three-space shift. Count like-charge pairs."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"8\" cy=\"22\" r=\"4.5\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"22\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"22\" r=\"4.5\" fill=\"#c2410c\"/><circle cx=\"41\" cy=\"22\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"8\" cy=\"37\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"19\" cy=\"37\" r=\"4.5\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"37\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"41\" cy=\"37\" r=\"4.5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"22\" r=\"4.5\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"22\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"22\" r=\"4.5\" fill=\"#c2410c\"/><circle cx=\"91\" cy=\"22\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"37\" r=\"4.5\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"37\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"37\" r=\"4.5\" fill=\"#c2410c\"/><circle cx=\"91\" cy=\"37\" r=\"4.5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3242",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-vaseline",
+  "title": {
+    "vi": "Lớp phủ thêm nước hay giữ nước?",
+    "en": "Does the coating add water or retain it?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-vaseline",
+        "tone": "gold",
+        "label": {
+          "vi": "Hydrocarbon khó hòa vào nước",
+          "en": "Hydrocarbons mix poorly with water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "So hai miếng xốp ẩm",
+          "en": "Compare two damp sponges"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính mức giảm lượng nước mất",
+          "en": "Find the reduction in water loss"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình dùng hai miếng xốp giống nhau, mỗi miếng chứa 10 g nước. Miếng dưới có lớp vaseline hạn chế nước bay hơi.",
+        "en": "Two identical model sponges start with 10 g of water each. Petroleum jelly on the lower one slows evaporation."
+      }
+    ],
+    [
+      {
+        "vi": "Sau cùng một thời gian, phần xanh là nước còn lại và cam là nước mất. Miếng trên mất 3 g, miếng dưới mất 1 g.",
+        "en": "After equal time teal shows retained water and orange shows lost water. The upper sponge loses 3 g and the lower loses 1 g."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ so lượng nước, đã loại khối lượng xốp và lớp phủ khỏi số đo.",
+    "en": "Water readings exclude the mass of the sponge and coating."
+  },
+  "check": {
+    "question": {
+      "vi": "Miếng có phủ còn nhiều hơn bao nhiêu gam nước?",
+      "en": "How much more water remains in the coated sponge?"
+    },
+    "choices": [
+      {
+        "vi": "9 g",
+        "en": "9 g"
+      },
+      {
+        "vi": "2 g",
+        "en": "2 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lượng còn lại là 9 g và 7 g. Chênh 2 g vì nước thoát chậm hơn.",
+      "en": "The amounts left are 9 g and 7 g. Slower loss accounts for the 2 g difference."
+    }
+  },
+  "apply": {
+    "vi": "Lấy 3 g mất ở mẫu không phủ làm mốc. Lượng mất giảm bao nhiêu phần trăm khi có lớp phủ?",
+    "en": "Using the uncoated loss of 3 g as baseline, find the percentage reduction with coating."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H90M10 40H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 13H90M82 40H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3243",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-paint",
+  "title": {
+    "vi": "Sơn hai lớp thì phủ được bao nhiêu tường?",
+    "en": "How much wall can two coats cover?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-paint",
+        "tone": "gold",
+        "label": {
+          "vi": "Hạt polymer tạo màng",
+          "en": "Polymer particles form a film"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo diện tích cần phủ",
+          "en": "Measure the area to coat"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Tính theo số lớp",
+          "en": "Account for the coat count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi nước bay hơi, các hạt polymer tiến sát và tạo màng. Mỗi lượt sơn lại cần thêm vật liệu cho cùng mặt tường.",
+        "en": "As water evaporates polymer particles come together into a film. Each new coat needs more material over the same wall."
+      }
+    ],
+    [
+      {
+        "vi": "Một hộp đủ cho 8 m² một lớp. Thanh dưới chia lượng sơn thành hai phần bằng nhau, mỗi phần phủ 4 m² trên cùng vị trí.",
+        "en": "One can covers 8 m² once. The lower bar divides the paint equally between two coats covering the same 4 m²."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử hai lớp cần lượng sơn như nhau trên mỗi mét vuông và không hao hụt.",
+    "en": "Assume equal paint per square metre for both coats and no waste."
+  },
+  "check": {
+    "question": {
+      "vi": "Tường dài 4 m cao 2 m cần mấy hộp để sơn hai lớp?",
+      "en": "How many cans cover a 4 m by 2 m wall twice?"
+    },
+    "choices": [
+      {
+        "vi": "1 hộp",
+        "en": "1 can"
+      },
+      {
+        "vi": "2 hộp",
+        "en": "2 cans"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Diện tích tường là 8 m². Hai lượt cần lượng sơn tương ứng 16 m² một lớp.",
+      "en": "The wall area is 8 m². Two passes require the equivalent of 16 m² of single coverage."
+    }
+  },
+  "apply": {
+    "vi": "Nếu có cửa rộng 2 m² không sơn, tính lượng sơn còn lại trong hai hộp theo phần hộp.",
+    "en": "With a 2 m² doorway left unpainted, how much of the two cans remains in can units?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V21H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 39H50V51H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 39H90V51H50Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
