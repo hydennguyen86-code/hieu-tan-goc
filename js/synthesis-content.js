@@ -109193,5 +109193,2469 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path fill=\"#0369a1\" d=\"M5 40H13V50H5Z M16 40H24V50H16Z M27 40H35V50H27Z M38 40H46V50H38Z\"/><path fill=\"#ea580c\" d=\"M87 10H95V50H87Z\"/><path stroke=\"#334155\" d=\"M3 50H48M52 50H97M9 50V55M20 50V55M31 50V55M42 50V55M58 50V55M69 50V55M80 50V55M91 50V55\"/></svg>"
   }
+},
+{
+  "id": "s1227",
+  "grade": 1,
+  "course": "toan1",
+  "home": "m1-make-shapes",
+  "title": {
+    "vi": "Hai mảnh nào ghép kín hình vuông?",
+    "en": "Which pieces fill a square?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m1-make-shapes",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhìn đường chéo",
+          "en": "Look at the diagonal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m1-shapes",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai mảnh tam giác",
+          "en": "Two triangles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m1-part-whole",
+        "tone": "green",
+        "label": {
+          "vi": "Một hình vuông",
+          "en": "One square"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường chéo chia hình làm hai.",
+        "en": "The diagonal splits the square in two."
+      }
+    ],
+    [
+      {
+        "vi": "Ghép sát hai cạnh dài nhất.",
+        "en": "Join the longest sides."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mảnh vừa khít, không chồng nhau.",
+    "en": "The pieces fit without overlap."
+  },
+  "check": {
+    "question": {
+      "vi": "Cất một mảnh, còn hình gì?",
+      "en": "Remove one piece. What remains?"
+    },
+    "choices": [
+      {
+        "vi": "Tam giác",
+        "en": "Triangle"
+      },
+      {
+        "vi": "Hình vuông",
+        "en": "Square"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mảnh còn lại có ba cạnh.",
+      "en": "The remaining piece has three sides."
+    }
+  },
+  "apply": {
+    "vi": "Gấp giấy vuông theo đường màu cam.",
+    "en": "Fold a square along the orange line."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M28 8H72V52H28Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 8L72 52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1228",
+  "grade": 1,
+  "course": "toan1",
+  "home": "m1-make-shapes",
+  "title": {
+    "vi": "Xoay cả hình có đổi tên không?",
+    "en": "Does turning a shape change its name?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m1-make-shapes",
+        "tone": "gold",
+        "label": {
+          "vi": "Ghép hai ô vuông bằng nhau",
+          "en": "Join two equal squares"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m1-position",
+        "tone": "blue",
+        "label": {
+          "vi": "Xoay từ ngang sang dọc",
+          "en": "Turn sideways to upright"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m1-shapes",
+        "tone": "green",
+        "label": {
+          "vi": "Vẫn là hình chữ nhật",
+          "en": "Still a rectangle"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai ô chung cả một cạnh.",
+        "en": "The squares share a whole side."
+      }
+    ],
+    [
+      {
+        "vi": "Cạnh dài giờ đứng dọc.",
+        "en": "The long side now stands upright."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xoay hình không làm cạnh dài ra.",
+    "en": "Turning does not stretch a side."
+  },
+  "check": {
+    "question": {
+      "vi": "Xoay lại, có mấy ô vuông?",
+      "en": "Turn it back. How many squares?"
+    },
+    "choices": [
+      {
+        "vi": "Ba ô",
+        "en": "Three"
+      },
+      {
+        "vi": "Hai ô",
+        "en": "Two"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Không thêm ô nào khi xoay.",
+      "en": "Turning adds no squares."
+    }
+  },
+  "apply": {
+    "vi": "Ghép hai tờ giấy vuông rồi xoay.",
+    "en": "Join two paper squares and turn them."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 22H40V38H8ZM24 22V38 M64 14H80V46H64ZM64 30H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 30H57M53 26L57 30L53 34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1229",
+  "grade": 1,
+  "course": "cross",
+  "home": "s1-senses-care",
+  "title": {
+    "vi": "Loa quá to, con đứng đâu?",
+    "en": "Where can you stand if a speaker is too loud?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s1-senses-care",
+        "tone": "gold",
+        "label": {
+          "vi": "Loa phát nhạc",
+          "en": "Music plays"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s1-senses",
+        "tone": "blue",
+        "label": {
+          "vi": "Tai nghe âm thanh",
+          "en": "Ears hear sound"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m1-position",
+        "tone": "green",
+        "label": {
+          "vi": "Ra xa loa hơn",
+          "en": "Move farther away"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đứng gần, con thấy chói tai.",
+        "en": "It sounds too loud nearby."
+      }
+    ],
+    [
+      {
+        "vi": "Ra xa thường nghe nhỏ hơn.",
+        "en": "It usually sounds quieter farther away."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nhờ người lớn giảm âm lượng.",
+    "en": "Ask an adult to turn it down."
+  },
+  "check": {
+    "question": {
+      "vi": "Loa còn to, con làm gì?",
+      "en": "Still too loud. What now?"
+    },
+    "choices": [
+      {
+        "vi": "Ghé tai sát loa",
+        "en": "Lean closer"
+      },
+      {
+        "vi": "Đi xa loa hơn",
+        "en": "Move away"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Xa loa thường giúp tai dễ chịu hơn.",
+      "en": "More distance usually makes listening easier."
+    }
+  },
+  "apply": {
+    "vi": "Chỉ chỗ xa loa trên hình.",
+    "en": "Point to a spot far from the speaker."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M30 12L8 22V38L30 48Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 22Q46 30 38 38M46 16Q60 30 46 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"30\" r=\"8\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s1230",
+  "grade": 1,
+  "course": "cross",
+  "home": "s1-senses-care",
+  "title": {
+    "vi": "Vì sao cần kính chắn bụi?",
+    "en": "Why wear protective goggles?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s1-senses-care",
+        "tone": "gold",
+        "label": {
+          "vi": "Bụi bay tới",
+          "en": "Dust blows in"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s1-healthy-body",
+        "tone": "blue",
+        "label": {
+          "vi": "Kính ở trước mắt",
+          "en": "Goggles in front of eyes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m1-position",
+        "tone": "green",
+        "label": {
+          "vi": "Bụi gặp kính trước",
+          "en": "Dust hits the lens first"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mắt cần được che.",
+        "en": "Eyes need cover."
+      }
+    ],
+    [
+      {
+        "vi": "Kính nằm giữa bụi và mắt.",
+        "en": "The lens sits between dust and eyes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch cam là tấm chắn.",
+    "en": "Orange shows the shield."
+  },
+  "check": {
+    "question": {
+      "vi": "Che sau đầu có chắn bụi phía trước?",
+      "en": "Can a shield behind you block dust from the front?"
+    },
+    "choices": [
+      {
+        "vi": "Không",
+        "en": "No"
+      },
+      {
+        "vi": "Có",
+        "en": "Yes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bụi tới mắt trước tấm chắn đó.",
+      "en": "Dust reaches the eyes before that shield."
+    }
+  },
+  "apply": {
+    "vi": "Dùng bìa che mắt hình vẽ.",
+    "en": "Cover the drawn eye with a card."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30Q28 7 48 30Q28 53 8 30Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/><path d=\"M56 10V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"77\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"37\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s1231",
+  "grade": 2,
+  "course": "toan2",
+  "home": "m2-estimate-tens",
+  "title": {
+    "vi": "23 gần chục nào hơn?",
+    "en": "Which ten is closer to 23?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m2-estimate-tens",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai hàng đủ chục",
+          "en": "Two full tens"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m2-numbers-1000",
+        "tone": "blue",
+        "label": {
+          "vi": "Thêm ba chấm",
+          "en": "Three more dots"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m2-number-line",
+        "tone": "green",
+        "label": {
+          "vi": "Gần 20 hơn",
+          "en": "Nearer 20"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi hàng đầy có mười chấm.",
+        "en": "Each full row has ten dots."
+      }
+    ],
+    [
+      {
+        "vi": "Bớt 3 về 20, thêm 7 mới tới 30.",
+        "en": "Go back 3 to 20 or forward 7 to 30."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ước lượng giúp con nói số gần đúng.",
+    "en": "An estimate gives a nearby number."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu thêm 4 chấm, gần chục nào hơn?",
+      "en": "Add four dots. Which ten is nearer?"
+    },
+    "choices": [
+      {
+        "vi": "20",
+        "en": "20"
+      },
+      {
+        "vi": "30",
+        "en": "30"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "27 cách 30 ba bước, cách 20 bảy bước.",
+      "en": "27 is three steps from 30 and seven from 20."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ chấm cho đủ ba chục.",
+    "en": "Complete three rows of ten."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"9\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"63\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"81\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"9\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"63\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"81\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"9\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s1232",
+  "grade": 2,
+  "course": "toan2",
+  "home": "m2-estimate-tens",
+  "title": {
+    "vi": "Đếm nhanh một khay gần đầy thế nào?",
+    "en": "How can you count a nearly full tray?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m2-estimate-tens",
+        "tone": "gold",
+        "label": {
+          "vi": "Ba hàng mười chỗ",
+          "en": "Three rows of ten spaces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m2-pictograph",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai chỗ còn trống",
+          "en": "Two empty spaces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m2-add-sub-100",
+        "tone": "green",
+        "label": {
+          "vi": "30 − 2 = 28",
+          "en": "30 − 2 = 28"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chấm là một viên bi.",
+        "en": "Each dot stands for one marble."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy số chỗ trừ số ô trống.",
+        "en": "Subtract empty spaces from capacity."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ước chừng 30 viên, đếm đúng 28 viên.",
+    "en": "About 30 marbles, exactly 28."
+  },
+  "check": {
+    "question": {
+      "vi": "Khay như vậy trống 6 chỗ thì sao?",
+      "en": "What if six spaces are empty?"
+    },
+    "choices": [
+      {
+        "vi": "24 viên",
+        "en": "24 marbles"
+      },
+      {
+        "vi": "36 viên",
+        "en": "36 marbles"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có 30 chỗ, trong đó 6 chỗ trống.",
+      "en": "Six of the 30 spaces are empty."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ khay 20 chỗ còn trống 3 chỗ.",
+    "en": "Draw a tray of 20 with three empty spots."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"9\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"63\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"81\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"9\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"63\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"81\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"9\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"36\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><path d=\"M78 40H95\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1233",
+  "grade": 2,
+  "course": "toan2",
+  "home": "m2-left-to-right",
+  "title": {
+    "vi": "Đi rồi lùi thì dừng ở đâu?",
+    "en": "Where do you land after going back?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m2-left-to-right",
+        "tone": "gold",
+        "label": {
+          "vi": "8 + 8 − 4",
+          "en": "8 + 8 − 4"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m2-number-line",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ 8 tiến tới 16",
+          "en": "Move from 8 to 16"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m2-add-sub-20",
+        "tone": "green",
+        "label": {
+          "vi": "Từ 16 lùi về 12",
+          "en": "Go back from 16 to 12"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dấu cộng cho biết bước tiến.",
+        "en": "Plus tells you to move forward."
+      }
+    ],
+    [
+      {
+        "vi": "Bắt đầu bước lùi ở điểm vừa tới.",
+        "en": "Start going back where you landed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai dấu cộng, trừ tính từ trái sang phải.",
+    "en": "Work through addition and subtraction from left to right."
+  },
+  "check": {
+    "question": {
+      "vi": "Lùi 8 thay vì 4 thì sao?",
+      "en": "Go back 8 instead of 4. Where now?"
+    },
+    "choices": [
+      {
+        "vi": "Về 8",
+        "en": "Back to 8"
+      },
+      {
+        "vi": "Tới 24",
+        "en": "At 24"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tiến 8 rồi lùi 8 về chỗ cũ.",
+      "en": "Eight forward and eight back cancel."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai bước cho 9 + 6 − 2.",
+    "en": "Draw the moves for 9 + 6 − 2."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 42H94M18 38V46M50 38V46M82 38V46\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 34Q50 0 82 34L73 32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 36Q66 19 50 36L58 34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1234",
+  "grade": 2,
+  "course": "toan2",
+  "home": "m2-left-to-right",
+  "title": {
+    "vi": "Cho hai lần, còn bao nhiêu?",
+    "en": "How much remains after two gifts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m2-left-to-right",
+        "tone": "gold",
+        "label": {
+          "vi": "Có 12 nhãn dán",
+          "en": "Start with 12 stickers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m2-sum-parts",
+        "tone": "blue",
+        "label": {
+          "vi": "Cho 3 rồi cho 3",
+          "en": "Give away 3 twice"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m2-more-less",
+        "tone": "green",
+        "label": {
+          "vi": "Còn 6 nhãn",
+          "en": "6 stickers left"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi phần cam là ba nhãn.",
+        "en": "Each orange part means three stickers."
+      }
+    ],
+    [
+      {
+        "vi": "12 − 3 = 9, rồi 9 − 3 = 6.",
+        "en": "12 − 3 = 9, then 9 − 3 = 6."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cả hai lần đều làm số nhãn giảm.",
+    "en": "Both gifts reduce the count."
+  },
+  "check": {
+    "question": {
+      "vi": "Lần hai được nhận 3 thì còn mấy nhãn?",
+      "en": "What if you get 3 back the second time?"
+    },
+    "choices": [
+      {
+        "vi": "6 nhãn",
+        "en": "6 stickers"
+      },
+      {
+        "vi": "12 nhãn",
+        "en": "12 stickers"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhận lại thì cộng. 9 + 3 = 12.",
+      "en": "Getting some back means adding. 9 + 3 = 12."
+    }
+  },
+  "apply": {
+    "vi": "Kể chuyện cho phép tính 15 − 4 + 2.",
+    "en": "Tell a story for 15 − 4 + 2."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H92V43H8ZM50 15V43\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 15H92V43H50Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 15V43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1235",
+  "grade": 4,
+  "course": "toan4",
+  "home": "m4-add-fractions",
+  "title": {
+    "vi": "Nửa thanh cộng một phần tư bằng bao nhiêu?",
+    "en": "What is half a bar plus a quarter?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m4-add-fractions",
+        "tone": "gold",
+        "label": {
+          "vi": "Nửa thanh màu xanh",
+          "en": "Green half"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-fractions",
+        "tone": "blue",
+        "label": {
+          "vi": "Đổi thành hai phần tư",
+          "en": "Rewrite as two quarters"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-expressions",
+        "tone": "green",
+        "label": {
+          "vi": "Thêm một phần tư màu cam",
+          "en": "Add one orange quarter"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bốn ô bằng nhau tạo một thanh.",
+        "en": "Four equal cells make one bar."
+      }
+    ],
+    [
+      {
+        "vi": "Đếm được ba ô trong bốn ô.",
+        "en": "Three of four cells are filled."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cộng số phần khi mỗi phần lớn như nhau.",
+    "en": "Add counts when pieces are the same size."
+  },
+  "check": {
+    "question": {
+      "vi": "Thêm một phần tư nữa được bao nhiêu?",
+      "en": "Add another quarter. How much now?"
+    },
+    "choices": [
+      {
+        "vi": "Một thanh",
+        "en": "One bar"
+      },
+      {
+        "vi": "Bốn phần tám",
+        "en": "Four eighths"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn phần tư vừa kín thanh ban đầu.",
+      "en": "Four quarters fill the original bar."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một nửa cộng một phần tám.",
+    "en": "Draw a half plus an eighth."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H70.0V44H10Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H90V44H10ZM30.0 16V44M50.0 16V44M70.0 16V44\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 16H70V44H50Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1236",
+  "grade": 4,
+  "course": "toan4",
+  "home": "m4-add-fractions",
+  "title": {
+    "vi": "Dùng bớt một phần ba ki-lô-gam thì còn gì?",
+    "en": "What remains after using a third of a kilogram?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m4-add-fractions",
+        "tone": "gold",
+        "label": {
+          "vi": "Có năm phần sáu ki-lô-gam",
+          "en": "Start with five sixths of a kilogram"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-fractions",
+        "tone": "blue",
+        "label": {
+          "vi": "Một phần ba bằng hai phần sáu",
+          "en": "One third is two sixths"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Còn nửa ki-lô-gam",
+          "en": "Half a kilogram remains"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi ô là một phần sáu ki-lô-gam.",
+        "en": "Each cell represents one sixth of a kilogram."
+      }
+    ],
+    [
+      {
+        "vi": "Gạch hai ô, còn ba ô xanh.",
+        "en": "Cross out two cells to leave three."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đơn vị vẫn là ki-lô-gam.",
+    "en": "The unit stays the kilogram."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần còn lại nặng bao nhiêu gam?",
+      "en": "How many grams remain?"
+    },
+    "choices": [
+      {
+        "vi": "300 g",
+        "en": "300 g"
+      },
+      {
+        "vi": "500 g",
+        "en": "500 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một ki-lô-gam là 1 000 g. Một nửa là 500 g.",
+      "en": "A kilogram is 1,000 g. Half is 500 g."
+    }
+  },
+  "apply": {
+    "vi": "Tính số gam còn lại nếu dùng thêm một phần tư ki-lô-gam.",
+    "en": "Find the grams left after using another quarter kilogram."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H76.66666666666667V44H10Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H90V44H10ZM23.333333333333336 16V44M36.66666666666667 16V44M50.0 16V44M63.333333333333336 16V44M76.66666666666667 16V44\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 18L75 42M51 42L75 18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1237",
+  "grade": 4,
+  "course": "toan4",
+  "home": "m4-parallel-lines",
+  "title": {
+    "vi": "Vì sao các thanh ngang vừa khít cùng một khung?",
+    "en": "Why do equal rungs fit a ladder?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m4-parallel-lines",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai thanh dài song song",
+          "en": "Two parallel rails"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "Bậc vuông góc với hai thanh",
+          "en": "Perpendicular rungs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-flag-gaps",
+        "tone": "green",
+        "label": {
+          "vi": "Các bậc cách đều nhau trong hình",
+          "en": "Evenly spaced rungs here"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khoảng cách giữa hai đường song song không đổi.",
+        "en": "Parallel lines stay the same distance apart."
+      }
+    ],
+    [
+      {
+        "vi": "Trong hình, ba bậc tạo hai khoảng giữa các bậc.",
+        "en": "Here three rungs make two gaps between rungs."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài bậc và khoảng cách giữa các bậc là hai số đo khác nhau.",
+    "en": "Rung length and rung spacing measure different things."
+  },
+  "check": {
+    "question": {
+      "vi": "Thêm một bậc ở giữa thì có mấy khoảng?",
+      "en": "Insert one rung between two others. How many gaps now?"
+    },
+    "choices": [
+      {
+        "vi": "Bốn khoảng",
+        "en": "Four gaps"
+      },
+      {
+        "vi": "Ba khoảng",
+        "en": "Three gaps"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một khoảng tách thành hai, tăng một khoảng.",
+      "en": "One gap splits into two, adding one gap."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bốn bậc dài bằng nhau nhưng cách nhau không đều.",
+    "en": "Draw four equal rungs with uneven spacing."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H92M8 50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 10V50M50 10V50M79 10V50M21 18H29V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1238",
+  "grade": 4,
+  "course": "toan4",
+  "home": "m4-parallel-lines",
+  "title": {
+    "vi": "Hai đường chéo chia hình thoi ra sao?",
+    "en": "How do diagonals split a rhombus?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m4-parallel-lines",
+        "tone": "gold",
+        "label": {
+          "vi": "Bốn cạnh bằng nhau",
+          "en": "Four equal sides"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đường chéo vuông góc",
+          "en": "Perpendicular diagonals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Bốn tam giác bằng nhau",
+          "en": "Four matching triangles"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai đường chéo cắt nhau tại trung điểm mỗi đường.",
+        "en": "The diagonals bisect each other."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi tam giác chiếm một phần tư hình thoi.",
+        "en": "Each triangle covers one quarter."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai đường chéo hình thoi có thể dài khác nhau.",
+    "en": "The diagonals can have different lengths."
+  },
+  "check": {
+    "question": {
+      "vi": "Tô hai tam giác đối diện được phần nào?",
+      "en": "Shade two opposite triangles. How much is shaded?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "Half"
+      },
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai trong bốn phần bằng nhau là một nửa.",
+      "en": "Two out of four equal parts make half."
+    }
+  },
+  "apply": {
+    "vi": "Gấp hình thoi giấy theo từng đường chéo để kiểm tra.",
+    "en": "Fold a paper rhombus along each diagonal to check."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30L50 5L88 30L50 55Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30H88M50 5V55M50 23H57V30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1239",
+  "grade": 4,
+  "course": "cross",
+  "home": "s4-light",
+  "title": {
+    "vi": "Vì sao nhìn thấy gương dù gương không phát sáng?",
+    "en": "Why can we see a mirror that emits no light?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s4-light",
+        "tone": "gold",
+        "label": {
+          "vi": "Đèn chiếu đến gương",
+          "en": "Light reaches the mirror"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-be-seen",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng hắt vào mắt",
+          "en": "Reflected light enters the eye"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-angles",
+        "tone": "green",
+        "label": {
+          "vi": "Hướng đi thay đổi",
+          "en": "The direction changes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gương đổi hướng tia sáng từ đèn.",
+        "en": "The mirror redirects light from the lamp."
+      }
+    ],
+    [
+      {
+        "vi": "Góc đặt gương quyết định tia đi về đâu.",
+        "en": "Mirror tilt determines where the ray goes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch xanh là gương. Đường cam chỉ đường đi của ánh sáng.",
+    "en": "Green marks the mirror. Orange traces light."
+  },
+  "check": {
+    "question": {
+      "vi": "Xoay gương, vệt sáng trên tường có thể dịch không?",
+      "en": "Can turning the mirror move a light spot on a wall?"
+    },
+    "choices": [
+      {
+        "vi": "Có",
+        "en": "Yes"
+      },
+      {
+        "vi": "Không",
+        "en": "No"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đổi hướng gương có thể đổi hướng tia phản xạ.",
+      "en": "Turning the mirror can redirect the reflected ray."
+    }
+  },
+  "apply": {
+    "vi": "Dùng ngón tay lần đường tia từ đèn đến mắt trên hình.",
+    "en": "Trace the ray from lamp to eye on the drawing."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"12\" cy=\"12\" r=\"7\" fill=\"#eab308\"/><path d=\"M20 16L50 45L80 16M70 17L80 16L79 26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 46H78\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 10Q82 1 92 10Q82 19 72 10Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s1240",
+  "grade": 4,
+  "course": "cross",
+  "home": "s4-light",
+  "title": {
+    "vi": "Vật nhỏ có thể tạo bóng lớn không?",
+    "en": "Can a small object cast a large shadow?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s4-light",
+        "tone": "gold",
+        "label": {
+          "vi": "Nguồn sáng nhỏ ở bên trái",
+          "en": "Small light source at left"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-be-seen",
+        "tone": "blue",
+        "label": {
+          "vi": "Vật chắn một phần ánh sáng",
+          "en": "Object blocks some light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-parallel-lines",
+        "tone": "green",
+        "label": {
+          "vi": "Bóng trên màn phía sau",
+          "en": "Shadow on a screen behind"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai tia sát mép vật tiếp tục đi thẳng.",
+        "en": "Two rays grazing the edges continue straight."
+      }
+    ],
+    [
+      {
+        "vi": "Vật và màn song song. Khoảng giữa hai tia rộng dần.",
+        "en": "Object and screen are parallel. The rays spread apart."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình dùng một nguồn sáng coi như một điểm.",
+    "en": "The drawing assumes a point source."
+  },
+  "check": {
+    "question": {
+      "vi": "Giữ đèn và màn cố định, đưa vật sát màn thì bóng ra sao?",
+      "en": "Keep lamp and screen fixed. Move the object near the screen. What happens?"
+    },
+    "choices": [
+      {
+        "vi": "Bóng lớn thêm",
+        "en": "Shadow grows"
+      },
+      {
+        "vi": "Bóng nhỏ lại",
+        "en": "Shadow shrinks"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Vật ở xa đèn hơn nên chắn một góc hẹp hơn.",
+      "en": "Farther from the lamp, the object blocks a narrower angle."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai tia khi vật ở gần màn hơn.",
+    "en": "Redraw the rays with the object closer to the screen."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"8\" cy=\"30\" r=\"4\" fill=\"#eab308\"/><path d=\"M8 30L88 6M8 30L88 54\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 18V42M88 4V56\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 6V54\" fill=\"none\" stroke=\"#475569\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1241",
+  "grade": 4,
+  "course": "cross",
+  "home": "s4-sound",
+  "title": {
+    "vi": "Vì sao gảy thước lại nghe tiếng?",
+    "en": "Why does a plucked ruler make a sound?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s4-sound",
+        "tone": "gold",
+        "label": {
+          "vi": "Đầu thước rung",
+          "en": "Free end vibrates"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-air",
+        "tone": "blue",
+        "label": {
+          "vi": "Không khí truyền âm",
+          "en": "Air carries sound"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Đo thời gian còn nghe tiếng",
+          "en": "Time the audible sound"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thước rung làm không khí gần nó dao động.",
+        "en": "The ruler makes nearby air vibrate."
+      }
+    ],
+    [
+      {
+        "vi": "Ba lần nghe được 2, 3 và 4 giây. Trung bình là 3 giây.",
+        "en": "Trials last 2, 3 and 4 seconds, averaging 3 seconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thời gian nghe được khác với độ to của âm.",
+    "en": "Duration and loudness are different."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cả ba lần đều kéo dài 4 giây thì trung bình là bao lâu?",
+      "en": "What if all three trials last 4 seconds?"
+    },
+    "choices": [
+      {
+        "vi": "4 giây",
+        "en": "4 seconds"
+      },
+      {
+        "vi": "12 giây",
+        "en": "12 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chia tổng 12 giây cho ba lần đo.",
+      "en": "Divide the 12 seconds by three trials."
+    }
+  },
+  "apply": {
+    "vi": "So sánh hai bộ số 2, 3, 4 và 3, 3, 3.",
+    "en": "Compare the sets 2, 3, 4 and 3, 3, 3."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10V50M8 30Q40 6 70 30M8 30Q40 54 70 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 20Q85 30 76 40M84 14Q98 30 84 46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1242",
+  "grade": 4,
+  "course": "cross",
+  "home": "s4-sound",
+  "title": {
+    "vi": "Tiếng gõ truyền qua đâu?",
+    "en": "What carries a tapping sound?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s4-sound",
+        "tone": "gold",
+        "label": {
+          "vi": "Gõ nhẹ lên bàn",
+          "en": "Tap a table gently"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-air",
+        "tone": "blue",
+        "label": {
+          "vi": "Mặt bàn và không khí rung",
+          "en": "Table and air vibrate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-expressions",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm tiếng theo nhóm",
+          "en": "Count taps in groups"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Âm có thể truyền qua chất rắn và chất khí.",
+        "en": "Sound can travel through solids and gases."
+      }
+    ],
+    [
+      {
+        "vi": "Gõ 3 nhóm, mỗi nhóm 2 tiếng, rồi thêm 1 tiếng.",
+        "en": "Tap 3 pairs, then one extra tap."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đếm lần gõ, không đếm đường truyền âm.",
+    "en": "Count taps, not sound paths."
+  },
+  "check": {
+    "question": {
+      "vi": "Có mấy lần gõ trong nhịp trên?",
+      "en": "How many taps in that rhythm?"
+    },
+    "choices": [
+      {
+        "vi": "14 lần",
+        "en": "14 taps"
+      },
+      {
+        "vi": "7 lần",
+        "en": "7 taps"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba nhóm hai tiếng và một tiếng lẻ là 3 × 2 + 1.",
+      "en": "Three pairs and a single give 3 × 2 + 1."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ nhịp gõ bằng chấm rồi nhờ bạn đọc.",
+    "en": "Draw a rhythm in dots for a friend to read."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 38H92M14 38V53M86 38V53M20 13L30 29\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 17Q51 24 40 31M49 11Q67 21 49 33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1243",
+  "grade": 5,
+  "course": "toan5",
+  "home": "m5-circle",
+  "title": {
+    "vi": "Một vòng bánh xe đi được bao xa?",
+    "en": "How far does one wheel turn take you?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-circle",
+        "tone": "gold",
+        "label": {
+          "vi": "Đường kính 0,6 m",
+          "en": "Diameter 0.6 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimals",
+        "tone": "blue",
+        "label": {
+          "vi": "Chu vi khoảng 1,884 m",
+          "en": "Circumference about 1.884 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Mười vòng đi khoảng 18,84 m",
+          "en": "Ten turns cover about 18.84 m"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lấy 0,6 nhân với 3,14.",
+        "en": "Multiply 0.6 by 3.14."
+      }
+    ],
+    [
+      {
+        "vi": "Bánh lăn thẳng, không trượt. Mỗi vòng đi một chu vi.",
+        "en": "Rolling straight without slipping covers one circumference per turn."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Quãng đường chưa cho biết tốc độ nếu thiếu thời gian.",
+    "en": "Distance alone does not give speed without time."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng mười vòng, bạn nào có tốc độ trung bình cao hơn?",
+      "en": "For the same ten turns, who is faster on average?"
+    },
+    "choices": [
+      {
+        "vi": "Bạn đi hết 8 giây",
+        "en": "The rider taking 8 seconds"
+      },
+      {
+        "vi": "Bạn đi hết 5 giây",
+        "en": "The rider taking 5 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng quãng đường, thời gian ngắn hơn cho tốc độ lớn hơn.",
+      "en": "Less time for the same distance means greater speed."
+    }
+  },
+  "apply": {
+    "vi": "Lăn một nắp tròn đúng một vòng trên giấy rồi đo.",
+    "en": "Roll a round lid one turn on paper and measure."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"23\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\"/><path d=\"M27 30H73\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s1244",
+  "grade": 5,
+  "course": "toan5",
+  "home": "m5-circle",
+  "title": {
+    "vi": "Gấp đôi bán kính, diện tích tăng mấy lần?",
+    "en": "Double the radius. How does area change?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-circle",
+        "tone": "gold",
+        "label": {
+          "vi": "Bán kính từ 1 lên 2 cm",
+          "en": "Radius grows from 1 to 2 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-area-units",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích tính bằng xăng-ti-mét vuông",
+          "en": "Measure in square centimetres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimal-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích gấp bốn",
+          "en": "Area quadruples"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Diện tích hình tròn bằng bán kính nhân bán kính rồi nhân với số pi.",
+        "en": "Multiply the radius by itself and then by pi."
+      }
+    ],
+    [
+      {
+        "vi": "Hai thừa số cùng gấp đôi nên tích gấp 2 × 2 lần.",
+        "en": "Two factors double, so the product grows by 2 × 2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Với pi gần bằng 3,14, diện tích tăng từ 3,14 lên 12,56 cm².",
+    "en": "Using 3.14 for pi gives 3.14 and 12.56 cm²."
+  },
+  "check": {
+    "question": {
+      "vi": "Còn chu vi tăng mấy lần?",
+      "en": "What happens to the circumference?"
+    },
+    "choices": [
+      {
+        "vi": "Gấp đôi",
+        "en": "It doubles"
+      },
+      {
+        "vi": "Gấp bốn",
+        "en": "It quadruples"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chu vi bằng đường kính nhân với số pi. Đường kính chỉ gấp đôi.",
+      "en": "Circumference is diameter times pi. The diameter only doubles."
+    }
+  },
+  "apply": {
+    "vi": "Thử thay bán kính 2 cm bằng 4 cm.",
+    "en": "Try changing the radius from 2 cm to 4 cm."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"30\" r=\"12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\"/><path d=\"M50 30H74\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1245",
+  "grade": 5,
+  "course": "toan5",
+  "home": "m5-decimal-ops",
+  "title": {
+    "vi": "Vì sao 0,5 cộng 0,3 bằng 0,8?",
+    "en": "Why is 0.5 plus 0.3 equal to 0.8?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-decimal-ops",
+        "tone": "gold",
+        "label": {
+          "vi": "Một thanh dài 1 m",
+          "en": "One metre strip"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimals",
+        "tone": "blue",
+        "label": {
+          "vi": "Năm phần mười và ba phần mười",
+          "en": "Five tenths and three tenths"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-calculator",
+        "tone": "green",
+        "label": {
+          "vi": "Tám phần mười mét",
+          "en": "Eight tenths of a metre"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi ô dài 0,1 m.",
+        "en": "Each cell is 0.1 m long."
+      }
+    ],
+    [
+      {
+        "vi": "Cộng các chữ số cùng hàng rồi kiểm tra bằng máy tính.",
+        "en": "Add matching place values and check with a calculator."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "0,8 m cũng là 0,80 m.",
+    "en": "0.8 m is also 0.80 m."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu phần cam chỉ dài 0,03 m thì tổng là bao nhiêu?",
+      "en": "If orange measures only 0.03 m, what is the total?"
+    },
+    "choices": [
+      {
+        "vi": "0,8 m",
+        "en": "0.8 m"
+      },
+      {
+        "vi": "0,53 m",
+        "en": "0.53 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Viết 0,5 thành 0,50 rồi cộng ba phần trăm mét.",
+      "en": "Write 0.5 as 0.50 and add three hundredths of a metre."
+    }
+  },
+  "apply": {
+    "vi": "Đổi cả hai đoạn mới sang xăng-ti-mét để kiểm tra.",
+    "en": "Check by converting both new lengths to centimetres."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H74.0V44H10Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H90V44H10ZM18.0 16V44M26.0 16V44M34.0 16V44M42.0 16V44M50.0 16V44M58.0 16V44M66.0 16V44M74.0 16V44M82.0 16V44\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 16H74V44H50Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1246",
+  "grade": 5,
+  "course": "toan5",
+  "home": "m5-decimal-ops",
+  "title": {
+    "vi": "Chia cho số bé hơn 1 có làm kết quả nhỏ đi?",
+    "en": "Does dividing by a number below one make the result smaller?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-decimal-ops",
+        "tone": "gold",
+        "label": {
+          "vi": "Có 1,5 lít nước",
+          "en": "Start with 1.5 litres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimals",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi cốc chứa 0,25 lít",
+          "en": "Each cup holds 0.25 litres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Mỗi cốc bằng 25% của một lít",
+          "en": "Each cup holds 25% of one litre"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sáu ô bằng nhau biểu diễn sáu cốc đầy.",
+        "en": "Six equal cells stand for six full cups."
+      }
+    ],
+    [
+      {
+        "vi": "Bốn cốc đầy được một lít. Nửa lít thêm được hai cốc.",
+        "en": "Four cups make one litre. Half a litre adds two cups."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Phép chia ở đây đếm số cốc, không đo số lít.",
+    "en": "The quotient counts cups, not litres."
+  },
+  "check": {
+    "question": {
+      "vi": "Đổi sang cốc 0,5 lít thì cần mấy cốc đầy?",
+      "en": "How many full 0.5 litre cups instead?"
+    },
+    "choices": [
+      {
+        "vi": "3 cốc",
+        "en": "3 cups"
+      },
+      {
+        "vi": "12 cốc",
+        "en": "12 cups"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi cốc lớn gấp đôi nên số cốc giảm một nửa.",
+      "en": "Twice the capacity means half as many cups."
+    }
+  },
+  "apply": {
+    "vi": "Ghép từng cặp ô để kiểm tra.",
+    "en": "Pair the cells to check."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90.0V44H10Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H90V44H10ZM23.333333333333336 16V44M36.66666666666667 16V44M50.0 16V44M63.333333333333336 16V44M76.66666666666667 16V44\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1247",
+  "grade": 5,
+  "course": "toan5",
+  "home": "m5-percent",
+  "title": {
+    "vi": "Cùng giảm 20%, số tiền bớt có bằng nhau?",
+    "en": "Does 20% off always save the same amount?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-percent",
+        "tone": "gold",
+        "label": {
+          "vi": "Giảm một trong năm phần",
+          "en": "Save one fifth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimals",
+        "tone": "blue",
+        "label": {
+          "vi": "20% bằng 0,2",
+          "en": "20% equals 0.2"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimal-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Nhân với giá ban đầu",
+          "en": "Multiply by the original price"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chia giá gốc thành năm phần bằng nhau.",
+        "en": "Split the starting price into five equal parts."
+      }
+    ],
+    [
+      {
+        "vi": "Giá 50 000 đồng bớt 10 000 đồng. Giá 80 000 đồng bớt 16 000 đồng.",
+        "en": "Save 10,000 on 50,000 dong or 16,000 on 80,000 dong."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Phần trăm bằng nhau nhưng giá gốc khác nhau.",
+    "en": "The rates match but the starting prices differ."
+  },
+  "check": {
+    "question": {
+      "vi": "Món 80 000 đồng còn phải trả bao nhiêu?",
+      "en": "What do you pay for the 80,000 dong item?"
+    },
+    "choices": [
+      {
+        "vi": "64 000 đồng",
+        "en": "64,000 dong"
+      },
+      {
+        "vi": "16 000 đồng",
+        "en": "16,000 dong"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy giá gốc trừ tiền được giảm.",
+      "en": "Subtract the saving from the original price."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bốn phần còn phải trả.",
+    "en": "Draw the four fifths still payable."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H26.0V44H10Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H90V44H10ZM26.0 16V44M42.0 16V44M58.0 16V44M74.0 16V44\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1248",
+  "grade": 5,
+  "course": "toan5",
+  "home": "m5-percent",
+  "title": {
+    "vi": "Vì sao tăng 25% rồi giảm 20% lại về số cũ?",
+    "en": "Why does a 20% decrease undo a 25% increase?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-percent",
+        "tone": "gold",
+        "label": {
+          "vi": "Từ 100 hạt tăng 25%",
+          "en": "Increase 100 seeds by 25%"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimal-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Có 125 hạt",
+          "en": "Now there are 125 seeds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-calculator",
+        "tone": "green",
+        "label": {
+          "vi": "Bớt 20% thì còn 100",
+          "en": "Remove 20% to return to 100"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thanh dưới là 125 hạt. Đoạn cam phía trên là 25 hạt thêm vào.",
+        "en": "The bottom bar shows 125 seeds. Orange above shows the extra 25."
+      }
+    ],
+    [
+      {
+        "vi": "25 hạt là một phần năm của 125 hạt.",
+        "en": "25 seeds make one fifth of 125."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi lần tính cần chọn đúng số làm gốc.",
+    "en": "Choose the correct starting amount each time."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ 80 lên 100 là tăng bao nhiêu phần trăm?",
+      "en": "What is the increase from 80 to 100?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tăng 20 trên nền 80. Lấy 20 chia 80 được 0,25.",
+      "en": "The increase is 20 on a base of 80. Divide 20 by 80 to get 0.25."
+    }
+  },
+  "apply": {
+    "vi": "Dùng máy tính thử tăng 20% rồi giảm 20% từ 100.",
+    "en": "Use a calculator to increase 100 by 20% then decrease by 20%."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 44H90M10 25H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M74 25H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s1249",
+  "grade": 5,
+  "course": "toan5",
+  "home": "m5-triangle-area",
+  "title": {
+    "vi": "Chiều cao nằm ở đâu khi đỉnh lệch sang bên?",
+    "en": "Where is the height when the apex shifts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-triangle-area",
+        "tone": "gold",
+        "label": {
+          "vi": "Đáy dài 8 cm",
+          "en": "Base of 8 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-area-units",
+        "tone": "blue",
+        "label": {
+          "vi": "Chiều cao vuông góc dài 4 cm",
+          "en": "Perpendicular height of 4 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimal-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích 16 cm²",
+          "en": "Area of 16 cm²"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đo từ đỉnh tới đường thẳng chứa đáy theo phương vuông góc.",
+        "en": "Measure perpendicularly from the apex to the base line."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 8 × 4 rồi chia 2.",
+        "en": "Multiply 8 by 4 and halve it."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cạnh xiên không thay được chiều cao trong hình này.",
+    "en": "A sloping side cannot replace this height."
+  },
+  "check": {
+    "question": {
+      "vi": "Dịch đỉnh ngang sang trái, giữ nguyên đáy và độ cao thì sao?",
+      "en": "Slide the apex left at the same height over the same base. What changes?"
+    },
+    "choices": [
+      {
+        "vi": "Diện tích không đổi",
+        "en": "Area stays the same"
+      },
+      {
+        "vi": "Diện tích giảm",
+        "en": "Area shrinks"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai số đo trong công thức đều giữ nguyên.",
+      "en": "Neither measurement in the formula changes."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai tam giác chung đáy trên giấy ô vuông.",
+    "en": "Draw two triangles sharing a base on grid paper."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H90L66 10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 10V50H58V42H66\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1250",
+  "grade": 5,
+  "course": "cross",
+  "home": "m5-triangle-area",
+  "title": {
+    "vi": "Vì sao cộng hai đáy hình thang?",
+    "en": "Why add the two bases of a trapezium?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-triangle-area",
+        "tone": "gold",
+        "label": {
+          "vi": "Kẻ một đường chéo",
+          "en": "Draw a diagonal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-parallel-lines",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đáy song song",
+          "en": "Two parallel bases"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-area-units",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng diện tích hai tam giác",
+          "en": "Add the triangle areas"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường chéo chia hình thành hai tam giác có đáy 4 cm và 8 cm.",
+        "en": "The diagonal makes triangles with bases of 4 cm and 8 cm."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng chiều cao 4 cm nên diện tích là 8 cm² và 16 cm².",
+        "en": "Both heights are 4 cm, so the areas are 8 and 16 cm²."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tổng là 24 cm². Hai tam giác không chồng nhau.",
+    "en": "The total is 24 cm². The triangles do not overlap."
+  },
+  "check": {
+    "question": {
+      "vi": "Kẻ đường chéo kia thì tổng diện tích thế nào?",
+      "en": "Use the other diagonal. What is the total area?"
+    },
+    "choices": [
+      {
+        "vi": "48 cm²",
+        "en": "48 cm²"
+      },
+      {
+        "vi": "24 cm²",
+        "en": "24 cm²"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cách chia thay đổi nhưng phần mặt giấy giữ nguyên.",
+      "en": "The cut changes but the paper covers the same space."
+    }
+  },
+  "apply": {
+    "vi": "Cắt hình thang giấy theo đường cam rồi ghép lại.",
+    "en": "Cut a paper trapezium along the orange line and reassemble it."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H90L70 10H30Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 10L90 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1251",
+  "grade": 5,
+  "course": "cross",
+  "home": "m5-volume",
+  "title": {
+    "vi": "Đếm khối bị che bằng cách nào?",
+    "en": "How can you count hidden cubes?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-volume",
+        "tone": "gold",
+        "label": {
+          "vi": "Một lớp gồm 2 hàng, mỗi hàng 3 khối",
+          "en": "Two rows of three per layer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-area-units",
+        "tone": "blue",
+        "label": {
+          "vi": "Đáy phủ 6 ô vuông",
+          "en": "Six squares cover the base"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-expressions",
+        "tone": "green",
+        "label": {
+          "vi": "Ba lớp có 18 khối",
+          "en": "Three layers hold 18 cubes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi khối cạnh 1 cm phủ một ô 1 cm².",
+        "en": "Each cube of side 1 cm covers 1 cm²."
+      }
+    ],
+    [
+      {
+        "vi": "Xếp kín ba lớp. Thể tích là 3 × 2 × 3 = 18 cm³.",
+        "en": "Stack three full layers. Volume is 3 × 2 × 3 = 18 cm³."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình tách các lớp ra để con thấy cả khối phía sau.",
+    "en": "The layers are shown apart to reveal the back cubes."
+  },
+  "check": {
+    "question": {
+      "vi": "Bỏ một khối ở mỗi lớp, còn bao nhiêu?",
+      "en": "Remove one cube per layer. How many remain?"
+    },
+    "choices": [
+      {
+        "vi": "17 khối",
+        "en": "17 cubes"
+      },
+      {
+        "vi": "15 khối",
+        "en": "15 cubes"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba lớp mất ba khối. Còn 18 − 3 = 15.",
+      "en": "Three layers lose three cubes, leaving 18 − 3 = 15."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ba lớp và đánh dấu chỗ trống.",
+    "en": "Draw three layers and mark the gaps."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 18h60l12 -10h-60Z M40 18l12 -10M60 18l12 -10M26 13h60\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 36h60l12 -10h-60Z M40 36l12 -10M60 36l12 -10M26 31h60\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 54h60l12 -10h-60Z M40 54l12 -10M60 54l12 -10M26 49h60\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1252",
+  "grade": 5,
+  "course": "toan5",
+  "home": "m5-volume",
+  "title": {
+    "vi": "Vì sao biết chiều cao nước lại tính được số lít?",
+    "en": "How does water height tell us the litres?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-volume",
+        "tone": "gold",
+        "label": {
+          "vi": "Bể hộp chữ nhật đáy 4 dm × 2 dm",
+          "en": "Tank base of 4 dm by 2 dm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimal-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước sâu 3 dm",
+          "en": "Water depth of 3 dm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đầy 75% nếu bể cao 4 dm",
+          "en": "75% full in a 4 dm high tank"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dùng kích thước bên trong. Mỗi lớp dày 1 dm chứa 8 lít.",
+        "en": "Use inside dimensions. Each layer 1 dm deep holds 8 litres."
+      }
+    ],
+    [
+      {
+        "vi": "Ba lớp có 24 lít trên sức chứa 32 lít.",
+        "en": "Three layers hold 24 of the 32 litres."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bể đáy phẳng, thành đứng, không có vật bên trong.",
+    "en": "The tank has a flat base, vertical walls and no other contents."
+  },
+  "check": {
+    "question": {
+      "vi": "Thêm 4 lít, nước dâng bao nhiêu?",
+      "en": "Add 4 litres. How far does the water rise?"
+    },
+    "choices": [
+      {
+        "vi": "0,5 dm",
+        "en": "0.5 dm"
+      },
+      {
+        "vi": "1 dm",
+        "en": "1 dm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn lít bằng nửa lớp 8 lít.",
+      "en": "Four litres make half an eight-litre layer."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bể theo chiều đứng và đánh dấu mực nước mới.",
+    "en": "Draw the tank upright and mark the new level."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H70.0V44H10Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H90V44H10ZM30.0 16V44M50.0 16V44M70.0 16V44\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1253",
+  "grade": 5,
+  "course": "cross",
+  "home": "s5-circuit",
+  "title": {
+    "vi": "Đèn sáng trong bao nhiêu phần thời gian?",
+    "en": "What fraction of the time is the lamp on?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s5-circuit",
+        "tone": "gold",
+        "label": {
+          "vi": "Đóng công tắc",
+          "en": "Close the switch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "blue",
+        "label": {
+          "vi": "Sáng 3 phút, tắt 2 phút",
+          "en": "On for 3 minutes, off for 2"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Sáng 60% thời gian",
+          "en": "On for 60% of the time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Pin còn điện, bóng tốt và mạch kín nên đèn sáng.",
+        "en": "With a working cell and bulb, the closed loop lights the lamp."
+      }
+    ],
+    [
+      {
+        "vi": "Trong 5 phút có 3 phút sáng. Lấy 3 chia 5 được 0,6.",
+        "en": "The lamp is on for 3 of 5 minutes. Three divided by five is 0.6."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tỉ lệ này đo thời gian, không đo độ sáng.",
+    "en": "This percentage measures time, not brightness."
+  },
+  "check": {
+    "question": {
+      "vi": "Lặp đúng nhịp đó hai lần thì đèn sáng bao lâu?",
+      "en": "Repeat that cycle twice. How long is the lamp on in total?"
+    },
+    "choices": [
+      {
+        "vi": "6 phút",
+        "en": "6 minutes"
+      },
+      {
+        "vi": "10 phút",
+        "en": "10 minutes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai lượt, mỗi lượt sáng 3 phút.",
+      "en": "Each of two cycles has three minutes of light."
+    }
+  },
+  "apply": {
+    "vi": "Tô ba ô trong mỗi nhóm năm ô trên trục thời gian.",
+    "en": "Shade three cells in each group of five on a timeline."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M42 48H12V12H32M58 12H82V48H51M42 38V56M51 42V54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 12H58\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"29\" r=\"10\" fill=\"#fbbf24\"/><path d=\"M76 23L88 35M76 35L88 23\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s1254",
+  "grade": 5,
+  "course": "cross",
+  "home": "s5-circuit",
+  "title": {
+    "vi": "Mạch hở thì còn nhìn thấy bóng đèn không?",
+    "en": "Can you see a bulb in an open circuit?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s5-circuit",
+        "tone": "gold",
+        "label": {
+          "vi": "Công tắc đang mở",
+          "en": "Switch open"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-light",
+        "tone": "blue",
+        "label": {
+          "vi": "Bóng không tự phát sáng",
+          "en": "Bulb emits no light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-be-seen",
+        "tone": "green",
+        "label": {
+          "vi": "Vẫn thấy bóng dưới ánh ban ngày",
+          "en": "Daylight can still reveal it"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chỗ hở làm dòng điện không chạy qua bóng trong mạch này.",
+        "en": "The gap stops current through this bulb."
+      }
+    ],
+    [
+      {
+        "vi": "Ánh sáng từ ngoài chiếu lên bóng rồi hắt vào mắt.",
+        "en": "Outside light hits the bulb and reflects into your eyes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nhìn thấy một vật chưa chứng tỏ vật đang phát sáng.",
+    "en": "Seeing an object does not prove it is emitting light."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong phòng tối hoàn toàn, mạch vẫn hở. Có thấy bóng không?",
+      "en": "In total darkness with the switch still open, can you see the bulb?"
+    },
+    "choices": [
+      {
+        "vi": "Có",
+        "en": "Yes"
+      },
+      {
+        "vi": "Không",
+        "en": "No"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Không có ánh sáng từ bóng tới mắt.",
+      "en": "No light reaches your eyes from the bulb."
+    }
+  },
+  "apply": {
+    "vi": "Chỉ chỗ hở rồi vẽ đường đi của ánh sáng ban ngày.",
+    "en": "Point to the gap and sketch the daylight path."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M42 48H12V12H32M58 12H82V48H51M42 38V56M51 42V54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 12L55 3\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"29\" r=\"10\" fill=\"#cbd5e1\"/><path d=\"M76 23L88 35M76 35L88 23\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
