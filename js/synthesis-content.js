@@ -58439,8 +58439,8 @@ window.KL.synthesisContent = [
   "course": "cross",
   "home": "m10-linear-inequality",
   "title": {
-    "vi": "Hai thiết bị dùng chung pin được bao lâu?",
-    "en": "How long can two devices share one battery?"
+    "vi": "Khi nào hai tấm pin đạt mục tiêu nạp điện?",
+    "en": "When do two solar panels reach a charging target?"
   },
   "rows": [
     [
@@ -58448,8 +58448,8 @@ window.KL.synthesisContent = [
         "lesson": "m10-linear-inequality",
         "tone": "gold",
         "label": {
-          "vi": "Pin cung cấp 40 Wh",
-          "en": "Battery supplies 40 Wh"
+          "vi": "Cần thu ít nhất 40 Wh",
+          "en": "Collect at least 40 Wh"
         }
       }
     ],
@@ -58458,8 +58458,8 @@ window.KL.synthesisContent = [
         "lesson": "p10-power",
         "tone": "blue",
         "label": {
-          "vi": "Đèn 5 W và quạt 10 W",
-          "en": "A 5 W lamp and a 10 W fan"
+          "vi": "Tấm A cho 5 W, tấm B cho 10 W",
+          "en": "Panel A supplies 5 W and B supplies 10 W"
         }
       }
     ],
@@ -58468,8 +58468,8 @@ window.KL.synthesisContent = [
         "lesson": "m5-time-calc",
         "tone": "green",
         "label": {
-          "vi": "5x + 10y ≤ 40",
-          "en": "5x + 10y ≤ 40"
+          "vi": "5x + 10y ≥ 40",
+          "en": "5x + 10y ≥ 40"
         }
       }
     ]
@@ -58477,40 +58477,40 @@ window.KL.synthesisContent = [
   "captions": [
     [
       {
-        "vi": "Gọi x là số giờ dùng đèn trên trục ngang, y là số giờ dùng quạt trên trục đứng. Mỗi đơn vị dài bằng một giờ trên cả hai trục.",
-        "en": "Let x be lamp hours horizontally and y fan hours vertically. Both axes use the same scale in hours."
+        "vi": "Gọi x là số giờ tấm A phát điện trên trục ngang, y là số giờ tấm B phát điện trên trục đứng. Mỗi đơn vị dài bằng một giờ trên cả hai trục.",
+        "en": "Let x be panel A hours horizontally and y panel B hours vertically. Both axes use the same scale in hours."
       }
     ],
     [
       {
-        "vi": "Miền xanh gồm các cặp thời gian không âm dùng tối đa 40 Wh. Điểm cam (4, 2) dùng hết pin, điểm xanh (2, 1) dùng một nửa.",
-        "en": "The shaded region contains nonnegative pairs using at most 40 Wh. Orange (4, 2) uses all of it and green (2, 1) uses half."
+        "vi": "Trong khung hình, miền xanh kể cả cạnh nghiêng cho các cặp đạt mục tiêu. Điểm cam (4, 2) vừa đủ, điểm xanh (6, 3) cho 60 Wh.",
+        "en": "Within the frame the shaded region including the diagonal meets the target. Orange (4, 2) gives exactly 40 Wh, green (6, 3) gives 60 Wh."
       }
     ]
   ],
   "note": {
-    "vi": "Mô hình bỏ qua hao phí và coi công suất mỗi thiết bị không đổi.",
-    "en": "Ignore losses and assume constant power for each device."
+    "vi": "Mô hình coi công suất hữu ích không đổi khi có nắng. Miền nghiệm còn kéo dài ra ngoài khung.",
+    "en": "Assume constant useful power in sunlight. The solution region extends beyond the frame."
   },
   "check": {
     "question": {
-      "vi": "Nếu cả đèn và quạt cùng chạy 3 giờ thì có đủ năng lượng không?",
-      "en": "Can both devices run for three hours each?"
+      "vi": "Cả hai cùng phát điện trong 3 giờ thì đạt mục tiêu chưa?",
+      "en": "If both panels generate for three hours each, is the target met?"
     },
     "choices": [
       {
-        "vi": "Không, thiếu 5 Wh",
-        "en": "No, short by 5 Wh"
+        "vi": "Có, vượt 5 Wh",
+        "en": "Yes, by 5 Wh"
       },
       {
-        "vi": "Có, còn 5 Wh",
-        "en": "Yes, 5 Wh left"
+        "vi": "Chưa, thiếu 5 Wh",
+        "en": "No, short by 5 Wh"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Hai thiết bị cùng dùng 15 W. Trong 3 giờ cần 45 Wh, vượt mức 40 Wh.",
-      "en": "Together they draw 15 W. Three hours require 45 Wh, exceeding 40 Wh."
+      "vi": "Mỗi giờ hai tấm thu 15 Wh. Sau 3 giờ được 45 Wh, vượt 40 Wh.",
+      "en": "Together they deliver 15 Wh each hour. After 3 hours they reach 45 Wh, exceeding 40 Wh."
     }
   },
   "apply": {
@@ -58518,7 +58518,7 @@ window.KL.synthesisContent = [
     "en": "Find where x = y meets the sloping edge and convert that time to minutes."
   },
   "art": {
-    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50V10L90 50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/></svg>"
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H90V50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
 },
 {
