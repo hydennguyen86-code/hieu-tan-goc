@@ -66088,5 +66088,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"30\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"20\" fill=\"#0f766e\"/><path d=\"M10 30H30M50 30H90\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3196",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-cloudseed",
+  "title": {
+    "vi": "Mưa sau khi gieo mây có chứng minh hiệu quả?",
+    "en": "Does rain after cloud seeding prove success?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-cloudseed",
+        "tone": "gold",
+        "label": {
+          "vi": "Mây có giọt nước siêu lạnh",
+          "en": "Clouds with supercooled droplets"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "So với mây tương tự",
+          "en": "Compare similar clouds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm trường hợp có mưa",
+          "en": "Count cases with rain"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tinh thể có thể giúp băng hình thành trong mây phù hợp. Nhưng mây cũng có thể tự tạo mưa.",
+        "en": "Crystals can help ice form in suitable clouds. But clouds can also produce rain naturally."
+      }
+    ],
+    [
+      {
+        "vi": "Sổ quan sát giả định có 10 trường hợp gieo mây ở hàng trên và 10 trường hợp đối chứng bên dưới. Chấm xanh là có mưa.",
+        "en": "A fictional log shows ten seeded cases above and ten comparison cases below. Teal means rain."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ hai nhóm nhỏ chưa loại trừ ngẫu nhiên hoặc khác biệt thời tiết ban đầu.",
+    "en": "Two small groups cannot rule out chance or initial weather differences."
+  },
+  "check": {
+    "question": {
+      "vi": "Tỉ lệ có mưa của hai nhóm chênh nhau bao nhiêu điểm phần trăm?",
+      "en": "How many percentage points separate the rain rates?"
+    },
+    "choices": [
+      {
+        "vi": "60 điểm",
+        "en": "60 points"
+      },
+      {
+        "vi": "10 điểm",
+        "en": "10 points"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "6 trên 10 so với 5 trên 10 cho 60% − 50% = 10 điểm phần trăm.",
+      "en": "Six out of ten versus five out of ten gives 60% − 50% = 10 percentage points."
+    }
+  },
+  "apply": {
+    "vi": "Nêu hai điều kiện khí tượng cần đối chiếu trước khi so hai nhóm. Muốn biết lượng mưa cần thêm số đo gì?",
+    "en": "Name two weather conditions to match. What additional measurement would tell you how much rain fell?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"17\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"17\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"70\" cy=\"17\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"78\" cy=\"17\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"86\" cy=\"17\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"14\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"43\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"62\" cy=\"43\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"70\" cy=\"43\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"78\" cy=\"43\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"86\" cy=\"43\" r=\"3\" fill=\"#94a3b8\"/></svg>"
+  }
+},
+{
+  "id": "s3197",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-nitrogen",
+  "title": {
+    "vi": "Bao ghi 20% N có luôn chứa nhiều nitrogen hơn?",
+    "en": "Does a bag marked 20% N always contain more nitrogen?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-nitrogen",
+        "tone": "gold",
+        "label": {
+          "vi": "Cây cần dạng nitrogen thích hợp",
+          "en": "Plants need usable nitrogen"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-water-nutrients",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc hàm lượng N trên nhãn",
+          "en": "Read the nitrogen label"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Nhân tỉ lệ với khối lượng",
+          "en": "Multiply fraction by mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phần lớn cây không trực tiếp dùng được N₂ trong không khí. Trên nhãn phân bón, phần trăm N cho biết tỉ lệ khối lượng nguyên tố nitrogen.",
+        "en": "Most plants cannot directly use atmospheric N₂. On fertiliser labels the N percentage gives the mass fraction of nitrogen."
+      }
+    ],
+    [
+      {
+        "vi": "Bao trên nặng 8 kg với 10% N. Bao dưới nặng 4 kg với 20% N. Chiều dài cả thanh chỉ khối lượng bao, phần cam chỉ khối lượng N.",
+        "en": "The upper bag holds 8 kg at 10% N and the lower 4 kg at 20% N. Full lengths show contents and orange shows nitrogen mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cùng lượng N chưa có nghĩa là cây hấp thụ được như nhau.",
+    "en": "Equal nitrogen content does not imply equal uptake by plants."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nào chứa nhiều N hơn?",
+      "en": "Which bag contains more nitrogen?"
+    },
+    "choices": [
+      {
+        "vi": "Hai bao bằng nhau",
+        "en": "They contain equal amounts"
+      },
+      {
+        "vi": "Bao dưới",
+        "en": "The lower bag"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "8 × 0,10 và 4 × 0,20 đều bằng 0,8 kg N.",
+      "en": "Both 8 × 0.10 and 4 × 0.20 give 0.8 kg of nitrogen."
+    }
+  },
+  "apply": {
+    "vi": "Một nhãn thứ ba ghi 16% N. Tính khối lượng sản phẩm chứa cùng lượng N như một bao trong hình.",
+    "en": "A third label reads 16% N. Find the product mass containing as much nitrogen as one pictured bag."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 37H50V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H18V23H10ZM10 37H18V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3198",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-bioplastic",
+  "title": {
+    "vi": "Bao bì nhẹ đi có nghĩa là đã phân hủy hết?",
+    "en": "Does a lighter wrapper mean complete decomposition?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-bioplastic",
+        "tone": "gold",
+        "label": {
+          "vi": "Vật liệu và môi trường",
+          "en": "Material and environment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "So cùng vật liệu trong hai điều kiện",
+          "en": "Compare one material in two settings"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc khối lượng khô còn lại",
+          "en": "Read remaining dry mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cùng một loại nhựa có thể biến đổi khác nhau tùy độ ẩm và nhiệt độ. Nguồn gốc thực vật chưa đủ dự đoán tốc độ phân hủy.",
+        "en": "The same plastic can change differently with humidity and temperature. Plant origin alone cannot predict decomposition rate."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi cặp cột ghi khối lượng khô trước và sau cùng một khoảng thời gian. Mẫu A từ 10 xuống 5 g, mẫu B từ 10 xuống 9 g.",
+        "en": "Each pair shows dry mass before and after equal periods. Sample A falls from 10 to 5 g and B from 10 to 9 g."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mảnh vụn bị thất lạc cũng làm số cân giảm. Cân mẫu còn lại chưa chứng minh vật liệu đã phân hủy sinh học hoàn toàn.",
+    "en": "Lost fragments also lower the reading. Weighing the residue cannot establish complete biodegradation."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu A mất nhiều hơn mẫu B bao nhiêu gam?",
+      "en": "How many more grams did A lose than B?"
+    },
+    "choices": [
+      {
+        "vi": "4 g",
+        "en": "4 g"
+      },
+      {
+        "vi": "5 g",
+        "en": "5 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "A mất 5 g, B mất 1 g. Chênh lệch là 4 g.",
+      "en": "A lost 5 g and B lost 1 g. The difference is 4 g."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tìm lại 2 g mảnh khô của A, tính lại phần khối lượng chưa thu hồi và giải thích vì sao kết quả đổi.",
+    "en": "If 2 g of dry fragments from A are recovered, recalculate its missing mass and explain the change."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 51V11M35 51V31M61 51V11M84 51V15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M4 52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
