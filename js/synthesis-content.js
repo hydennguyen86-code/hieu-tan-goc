@@ -66880,5 +66880,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 26H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 49V42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 49V38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 49V22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 49V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 49V26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 49V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 49V42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3205",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-rainsmell",
+  "title": {
+    "vi": "Sân còn khô, sao đã ngửi thấy mùi mưa?",
+    "en": "Why smell rain before the yard gets wet?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-rainsmell",
+        "tone": "gold",
+        "label": {
+          "vi": "Giọt mưa làm tung hạt li ti",
+          "en": "Raindrops eject tiny particles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Gió đưa hạt từ xa tới",
+          "en": "Wind carries particles from afar"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Quãng đường tăng theo thời gian",
+          "en": "Distance grows with time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi mưa rơi trên đất ở vườn bên, bọt khí vỡ có thể đưa những hạt mang geosmin vào không khí. Gió đưa chúng tới sân.",
+        "en": "Rain in a nearby garden can burst bubbles and release particles carrying geosmin. Wind can carry them to the yard."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình cho hạt đi theo gió đều 2 m mỗi giây. Năm chấm cam ghi vị trí từ lúc bắt đầu, cách nhau 3 giây mỗi lần.",
+        "en": "Model a particle moving with steady wind at 2 metres per second. Five orange dots mark its positions from the start at three-second intervals."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thời điểm ngửi thấy còn phụ thuộc độ pha loãng và hướng gió.",
+    "en": "When the smell becomes noticeable also depends on dilution and wind direction."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ chấm đầu tới chấm cuối, hạt đi bao xa?",
+      "en": "How far does the particle travel from first dot to last?"
+    },
+    "choices": [
+      {
+        "vi": "24 m",
+        "en": "24 m"
+      },
+      {
+        "vi": "30 m",
+        "en": "30 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Năm chấm tạo bốn khoảng. Trong 4 × 3 = 12 giây, hạt đi 2 × 12 = 24 m.",
+      "en": "Five dots make four intervals. In 4 × 3 = 12 seconds it travels 2 × 12 = 24 m."
+    }
+  },
+  "apply": {
+    "vi": "Giữ khoảng cách 24 m nhưng giảm tốc độ gió còn một nửa. Vẽ vị trí hạt sau mỗi 3 giây.",
+    "en": "Halve the wind speed over the same 24 m. Mark positions every three seconds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 40H90L82 33M90 40L82 47\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><path d=\"M7 9L4 19M16 9L13 19M25 9L22 19\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3206",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-cateye",
+  "title": {
+    "vi": "Hai lượt qua võng mạc có thu được gấp đôi ánh sáng?",
+    "en": "Do two retinal passes double light capture?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-cateye",
+        "tone": "gold",
+        "label": {
+          "vi": "Ánh sáng đi qua võng mạc",
+          "en": "Light passes through the retina"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Lớp phản xạ đưa phần còn lại quay về",
+          "en": "A reflector returns the remainder"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Lượt sau có lượng ban đầu nhỏ hơn",
+          "en": "The second pass starts with less"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vạch trái là võng mạc, vạch phải là lớp phản xạ. Hai mũi tên được tách ra để thấy chiều đi và về.",
+        "en": "The left line is the retina and the right line is the reflector. Arrows are separated to show the two directions."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử võng mạc thu một nửa mỗi lượt và lớp sau phản xạ toàn bộ phần còn lại. Trong 100 đơn vị tới, lượt đầu thu 50, còn 50 trở về.",
+        "en": "Suppose the retina captures half per pass and the reflector returns all remaining light. Of 100 incoming units, 50 are captured and 50 return."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các tỉ lệ chỉ dùng để minh họa. Mắt mèo cần ánh sáng từ bên ngoài.",
+    "en": "These fractions are illustrative. Cat eyes require outside light."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai lượt thu được tổng cộng bao nhiêu đơn vị?",
+      "en": "How many units are captured across both passes?"
+    },
+    "choices": [
+      {
+        "vi": "100",
+        "en": "100"
+      },
+      {
+        "vi": "75",
+        "en": "75"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lượt sau thu một nửa của 50, tức 25. Tổng là 50 + 25 = 75.",
+      "en": "The second pass captures half of 50, or 25. Total capture is 50 + 25 = 75."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lớp sau chỉ trả lại 40 trong 50 đơn vị còn dư, hãy tính lại tổng hai lượt.",
+    "en": "If only 40 of the remaining 50 units return, recalculate total capture."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M40 5V55M88 5V55\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 16H84L76 10M84 16L76 22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 41H12L20 35M12 41L20 47\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3207",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-zebra",
+  "title": {
+    "vi": "Ít lần đậu hơn có nghĩa là khó đậu hơn?",
+    "en": "Do fewer landings mean landing is harder?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-zebra",
+        "tone": "gold",
+        "label": {
+          "vi": "So mẫu sọc và mẫu trơn",
+          "en": "Compare striped and plain targets"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm cả lượt bay tới",
+          "en": "Count approaches too"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính tỉ lệ đậu thành công",
+          "en": "Find landing success rates"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một video giả định ghi 40 lượt bay tới mẫu sọc và 20 lượt tới mẫu trơn. Mỗi thanh biểu diễn tổng số lượt tới.",
+        "en": "A fictional video shows 40 approaches to stripes and 20 to a plain target. Each full bar shows total approaches."
+      }
+    ],
+    [
+      {
+        "vi": "Đoạn cam ghi 8 lượt đậu trên sọc ở trên và 6 lượt trên mẫu trơn ở dưới. Cần chia cho số lượt tới từng mẫu.",
+        "en": "Orange marks 8 landings on stripes above and 6 on plain fabric below. Divide by approaches to each target."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một video chưa đủ để xác định nguyên nhân. Cần đổi vị trí hai mẫu và lặp lại.",
+    "en": "One video cannot establish causation. Swap target positions and repeat."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào có tỉ lệ đậu thấp hơn trong video?",
+      "en": "Which target has the lower landing rate in the video?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu trơn",
+        "en": "Plain"
+      },
+      {
+        "vi": "Mẫu sọc",
+        "en": "Striped"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "8 trong 40 là 20%, thấp hơn 6 trong 20 là 30% dù số lần đậu lớn hơn.",
+      "en": "8 of 40 is 20%, below 6 of 20 or 30%, despite more landings."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mỗi mẫu có 60 lượt tới và giữ nguyên tỉ lệ trên, dự đoán số lượt đậu từng mẫu.",
+    "en": "Predict landings for 60 approaches per target if the rates stay the same."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 40H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H26M10 40H22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
