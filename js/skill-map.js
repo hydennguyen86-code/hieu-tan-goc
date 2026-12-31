@@ -1353,6 +1353,8 @@
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
+    S('p8-bn-why', 'p8-water-alarm', 'vì sao hai đầu dây treo trong bồn không có công tắc mà nước vừa dâng tới là còi tự kêu', 'how rising water closes a gap in a circuit and makes a buzzer sound', 'p8bn-c1 p8bn-p1 p8bn-p2 p8bn-p3 p8bn-a1'),
+    S('p8-bn-act', 'p8-water-alarm', 'tính còn mấy phút thì nước tràn, đọc bảng bốn bộ chuông và chọn bộ hợp', 'working out how long before a tank overflows, reading a table of four alarms and choosing one', 'p8bn-c2 p8bn-p4 p8bn-p5 p8bn-p6 p8bn-a2 p8bn-a3'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
     S('p8-ch-force', 'p8-charges', 'hút, đẩy giữa các vật nhiễm điện', 'attraction and repulsion between charged objects', 'p8ch-p2 p8ch-p3 p8ch-p4'),
     S('p8-ce-effects', 'p8-current-effects', 'các tác dụng nhiệt, phát sáng, hoá học, sinh lí của dòng điện', 'heating, light, chemical and physiological effects of current', 'p8ce-chk1 p8ce-p1 p8ce-p3 p8ce-a2'),
