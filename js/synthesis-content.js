@@ -64504,5 +64504,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 11H70M10 37H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H25M10 48H30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3178",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bladeless",
+  "title": {
+    "vi": "Gió trước quạt đến từ đâu?",
+    "en": "Where does the air in front of a fan come from?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bladeless",
+        "tone": "gold",
+        "label": {
+          "vi": "Luồng khí qua khe",
+          "en": "Air through the slit"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng phần khí bị cuốn theo",
+          "en": "Add entrained room air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm tỉ lệ trong tổng lưu lượng",
+          "en": "Find each share of the total flow"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình dòng ổn định với mật độ khí coi như không đổi, khe quạt cấp 12 lít mỗi giây. Không khí quanh quạt cũng bị kéo vào luồng.",
+        "en": "In steady flow with nearly constant density, the slit supplies 12 litres per second. Surrounding air is drawn into the stream too."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh cam là tổng 60 lít mỗi giây ở phía trước. Hai thanh xanh là khí qua khe và khí cuốn theo. Từ 12 + x = 60 suy ra x = 48.",
+        "en": "Orange is the total of 60 litres per second downstream. Teal bars show slit air and entrained air. Solving 12 + x = 60 gives x = 48."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lưu lượng tăng do thêm không khí trong phòng. Không thể suy ra tốc độ gió chỉ từ lưu lượng.",
+    "en": "Room air increases flow. Flow rate alone cannot determine air speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Khí cuốn theo chiếm bao nhiêu phần trăm tổng luồng phía trước?",
+      "en": "What percentage of the downstream flow is entrained air?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "80%",
+        "en": "80%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "48 trong 60 lít là 80%. Phần qua khe chỉ chiếm 20%.",
+      "en": "48 out of 60 litres is 80%. The slit supplies just 20%."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tổng lưu lượng giảm còn 40 lít mỗi giây mà khe vẫn cấp 12, hãy vẽ lại ba thanh theo cùng tỉ lệ.",
+    "en": "If total flow falls to 40 litres per second while the slit still supplies 12, redraw the bars to scale."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H26M10 30H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3179",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-plasmaball",
+  "title": {
+    "vi": "Một bức ảnh có đo được dòng điện trong cầu plasma?",
+    "en": "Can a photo measure current in a plasma globe?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-plasmaball",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí phát sáng theo từng tia",
+          "en": "Gas glows along streamers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm đầu tia theo nửa ảnh",
+          "en": "Count endpoints by image half"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tách tỉ lệ đếm khỏi cường độ",
+          "en": "Separate counts from intensity"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Điện trường làm các hạt mang điện chuyển động. Va chạm có thể kích thích các nguyên tử khí phát sáng.",
+        "en": "An electric field moves charged particles. Collisions can excite gas atoms that then emit light."
+      }
+    ],
+    [
+      {
+        "vi": "Trên hình minh họa, đếm mỗi tia một lần theo đầu ngoài. Có hai đầu bên trái và sáu đầu bên phải.",
+        "en": "In the sketch count each streamer once by its outer end. Two end on the left and six on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu chỉ phân nhóm để đếm. Ảnh không cho biết dòng điện qua từng tia.",
+    "en": "Colours group the counts only. The image gives no current reading per streamer."
+  },
+  "check": {
+    "question": {
+      "vi": "Kết luận nào có căn cứ từ hình?",
+      "en": "Which conclusion does the sketch support?"
+    },
+    "choices": [
+      {
+        "vi": "75% đầu tia ở bên phải",
+        "en": "75% of endpoints are on the right"
+      },
+      {
+        "vi": "75% dòng điện ở bên phải",
+        "en": "75% of the current is on the right"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Sáu trong tám đầu tia ở bên phải. Chưa có dữ liệu để coi các tia mang dòng bằng nhau.",
+      "en": "Six of eight endpoints lie on the right. No data show that streamers carry equal currents."
+    }
+  },
+  "apply": {
+    "vi": "Ảnh sau có 2 trong 4 đầu tia ở bên phải. Gộp cả hai ảnh, tính tỉ lệ đầu tia bên phải trên tổng số đầu tia.",
+    "en": "In the next image two of four endpoints are on the right. Pool both images and find the right-hand share of all endpoints."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"27\" fill=\"#e0f2fe\"/><path d=\"M50 30L30 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30L29 43\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30L56 6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30L68 14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30L74 25\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30L73 39\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30L65 49\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30L56 54\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><path d=\"M50 3V57\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3180",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-mpemba",
+  "title": {
+    "vi": "Một lần đông trước có đủ để dự đoán lần sau?",
+    "en": "Does freezing first once predict the next trial?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-mpemba",
+        "tone": "gold",
+        "label": {
+          "vi": "So thời điểm xuất hiện tinh thể đầu tiên",
+          "en": "Compare first crystal times"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Lặp lại theo từng cặp",
+          "en": "Repeat paired trials"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "So trung bình và từng lần",
+          "en": "Compare means and individual runs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi cặp dùng cùng loại cốc và khối lượng nước ban đầu, đổi chỗ cốc giữa các lần. Cam là nước ban đầu nóng hơn, xanh là nước mát hơn.",
+        "en": "Each pair uses matching cups and initial water masses. Swap positions between trials. Orange starts hotter and teal cooler."
+      }
+    ],
+    [
+      {
+        "vi": "Số phút tới tinh thể đầu tiên lần lượt là 20 và 24, 32 và 26, 38 và 28. Cột thấp hơn nghĩa là xuất hiện sớm hơn.",
+        "en": "Minutes to first crystal are 20 and 24, 32 and 26, then 38 and 28. Shorter bars mean earlier appearance."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu giả định đo lúc bắt đầu kết tinh. Đông hết là một mốc khác.",
+    "en": "These example times measure the start of crystallisation. Complete freezing is a different endpoint."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhóm ban đầu nóng hơn có thời gian trung bình bao nhiêu?",
+      "en": "What is the mean time for the initially hotter group?"
+    },
+    "choices": [
+      {
+        "vi": "30 phút",
+        "en": "30 minutes"
+      },
+      {
+        "vi": "26 phút",
+        "en": "26 minutes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba cột cam cộng lại là 90 phút. Chia 3 được 30 phút dù lần đầu nhóm này kết tinh trước.",
+      "en": "Orange totals 90 minutes. Dividing by three gives 30 minutes despite crystallising first in trial one."
+    }
+  },
+  "apply": {
+    "vi": "Tính trung bình nhóm xanh. Dùng cả kết quả từng cặp để phản biện câu “Nước mát luôn kết tinh trước”.",
+    "en": "Find the teal mean. Use the paired results to challenge the claim that cooler water always crystallises first."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 52V32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 52V28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 52V20\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 52V26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 52V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 52V24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
