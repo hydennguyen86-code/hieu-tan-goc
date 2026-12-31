@@ -86152,5 +86152,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 50v-8h10v8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/><path d=\"M45 50v-32h10v32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"18\" r=\"3\" fill=\"#c2410c\"/><path d=\"M75 50v-40h10v40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3424",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-clotting",
+  "title": {
+    "vi": "Lưới trên tranh có bao nhiêu mắt?",
+    "en": "How many openings are in the illustrated net?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-clotting",
+        "tone": "gold",
+        "label": {
+          "vi": "Nút tiểu cầu",
+          "en": "Platelet plug"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Sợi protein fibrin",
+          "en": "Fibrin strands"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm ô lưới",
+          "en": "Count grid cells"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tiểu cầu tập hợp tại chỗ mạch bị tổn thương. Các sợi fibrin tạo mạng giúp củng cố nút tiểu cầu.",
+        "en": "Platelets gather at a damaged vessel wall. Fibrin strands form a network that reinforces the platelet plug."
+      }
+    ],
+    [
+      {
+        "vi": "Trên bảng đan dây, bốn sợi dọc và ba sợi ngang tạo các ô vuông. Hạt cam tượng trưng cho vật được lưới giữ lại.",
+        "en": "On a weaving board four vertical and three horizontal threads form squares. Orange beads represent material held by the net."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lưới thật không đều như bàn cờ. Chỉ đếm ô vuông nhỏ nhất trên tranh.",
+    "en": "Real networks are irregular. Count only the smallest squares in the drawing."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu ô nhỏ, kể cả ô có hạt?",
+      "en": "How many small cells are there, including those with beads?"
+    },
+    "choices": [
+      {
+        "vi": "12 ô",
+        "en": "12 cells"
+      },
+      {
+        "vi": "6 ô",
+        "en": "6 cells"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn sợi dọc tạo ba cột. Ba sợi ngang tạo hai hàng. Ba nhân hai bằng sáu.",
+      "en": "Four vertical threads bound three columns. Three horizontal threads bound two rows. Three times two is six."
+    }
+  },
+  "apply": {
+    "vi": "Kéo dài ba sợi ngang thêm một ô và thêm một sợi dọc ngoài cùng. Vẽ lại rồi đếm số ô mới.",
+    "en": "Extend the horizontal threads by one cell and add a vertical thread at the edge. Redraw and count the extra cells."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 6V54M38 6V54M62 6V54M86 6V54M14 6H86M14 30H86M14 54H86\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"18\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"42\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"18\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3425",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-nosebleed",
+  "title": {
+    "vi": "Không khí ấm lên đều trên đường qua mũi không?",
+    "en": "Does air warm evenly along a nasal passage?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-nosebleed",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạch máu ở niêm mạc",
+          "en": "Nasal blood vessels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Truyền nhiệt",
+          "en": "Heat transfer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So hai đoạn đường",
+          "en": "Compare two sections"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhiều mạch máu nhỏ gần bề mặt niêm mạc giúp làm ấm không khí lạnh đi qua. Các mạch nông cũng dễ bị tổn thương.",
+        "en": "Small vessels near the nasal surface help warm incoming cold air. Superficial vessels are also vulnerable to damage."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình ống ấm ghi nhiệt độ không khí ở đầu, giữa và cuối lần lượt là 18, 24 và 26 °C. Hai đoạn dài bằng nhau.",
+        "en": "A warm tube model shows air temperatures of 18, 24 and 26 °C at the start, middle and end. Both sections have equal length."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường ngang ứng với 17 °C. Số liệu của ống mô phỏng không phải số đo trên người.",
+    "en": "The baseline represents 17 °C. The tube readings are not human measurements."
+  },
+  "check": {
+    "question": {
+      "vi": "Đoạn đầu làm nhiệt độ tăng gấp mấy lần đoạn sau?",
+      "en": "How many times the second temperature gain is the first?"
+    },
+    "choices": [
+      {
+        "vi": "3 lần",
+        "en": "3 times"
+      },
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đoạn đầu tăng 6 °C, đoạn sau tăng 2 °C. Chia 6 cho 2 được 3.",
+      "en": "The first increase is 6 °C and the second is 2 °C. Six divided by two is three."
+    }
+  },
+  "apply": {
+    "vi": "Giữ hai đầu ở 18 và 26 °C. Nếu nhiệt độ tăng đều, điểm giữa phải ghi bao nhiêu? Đặt điểm đó lên hình.",
+    "en": "Keep the ends at 18 and 26 °C. What midpoint would give equal gains? Mark it on the plot."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42L50 18L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"42\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3426",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-dna",
+  "title": {
+    "vi": "Hai bản sao giữ lại những dải giấy nào?",
+    "en": "Which paper strips do the copies retain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-dna",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai mạch DNA",
+          "en": "Two DNA strands"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-dna-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạch cũ và mạch mới",
+          "en": "Old and new strands"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ phần mạch cũ",
+          "en": "Share of original strands"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình nhân đôi bán bảo tồn, mỗi DNA con có một mạch ban đầu và một mạch mới.",
+        "en": "In the semiconservative replication model each daughter DNA molecule contains one original and one new strand."
+      }
+    ],
+    [
+      {
+        "vi": "Bên trái là hai dải xanh ban đầu. Bên phải là hai cặp giấy sau một lần nhân đôi. Cam đánh dấu mạch mới.",
+        "en": "The left shows two original teal strips. The right shows two paper pairs after one round of copying. Orange marks new strands."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đếm các dải bên phải. Hình trái là ảnh trước đó, không cộng thêm vào tổng sau cùng.",
+    "en": "Count strips on the right. The left is an earlier snapshot and does not add to the final total."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong bốn dải bên phải, mạch ban đầu chiếm phần nào?",
+      "en": "What fraction of the four strips on the right are original strands?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      },
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai cặp đều có một dải xanh nên có hai dải ban đầu trong bốn dải.",
+      "en": "Each pair has one teal strip so two of the four are original."
+    }
+  },
+  "apply": {
+    "vi": "Dùng màu thứ ba cho mạch mới ở lượt tiếp theo. Vẽ bốn cặp rồi đếm số cặp còn dải xanh ban đầu.",
+    "en": "Use a third colour for new strands in the next round. Draw four pairs and count those retaining an original teal strip."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 23H30M8 35H30M62 9H90M62 39H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 21H90M62 51H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 29L54 15M36 29L54 45\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
