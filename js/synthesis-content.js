@@ -53944,5 +53944,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9h32v42h-32Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 9h32v42h-32Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30H38M62 30H88\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3058",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bridge",
+  "title": {
+    "vi": "Hai dây cáp đối xứng kéo đỉnh tháp cầu theo hướng nào?",
+    "en": "Which way do two symmetric cables pull the tower top?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bridge",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi dây vươn ngang 4 m và hạ 3 m",
+          "en": "Each cable spans 4 m and drops 3 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ dài mỗi dây là 5 m",
+          "en": "Each cable is 5 m long"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Lực ngang triệt tiêu, lực đứng cộng lại",
+          "en": "Horizontal forces cancel and vertical forces add"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tam giác vuông có hai cạnh góc vuông 3 và 4 m nên cạnh huyền dài 5 m.",
+        "en": "A right triangle with legs of 3 and 4 m has a 5 m hypotenuse."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi dây căng 10 kN kéo điểm neo trên tháp xuống 6 kN và sang bên 8 kN theo tỉ lệ 3 : 4 : 5.",
+        "en": "Each 10 kN cable pulls the tower anchor down with 6 kN and sideways with 8 kN in the 3 to 4 to 5 ratio."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét hai lực do dây tác dụng lên điểm neo, chưa tính lực đỡ của tháp.",
+    "en": "Consider only the cable forces on the anchor, excluding the tower support."
+  },
+  "check": {
+    "question": {
+      "vi": "Hợp lực của hai dây có độ lớn bao nhiêu?",
+      "en": "What is the magnitude of the combined cable force?"
+    },
+    "choices": [
+      {
+        "vi": "20 kN",
+        "en": "20 kN"
+      },
+      {
+        "vi": "12 kN",
+        "en": "12 kN"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai lực ngang 8 kN ngược chiều. Hai thành phần hướng xuống cùng chiều, tổng là 6 + 6 = 12 kN.",
+      "en": "The 8 kN horizontal components oppose each other. Both downward components add to 6 + 6 = 12 kN."
+    }
+  },
+  "apply": {
+    "vi": "Nếu dây bên phải căng hơn, hợp lực nghiêng về phía nào? Vẽ hai vectơ để kiểm tra.",
+    "en": "If the right cable is tighter, which way does the resultant tilt? Draw both vectors to check."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 46H95M50 46V6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L50 16L90 46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3059",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-danbau",
+  "title": {
+    "vi": "Chạm dây đàn bầu ở một phần ba hay hai phần ba có gì chung?",
+    "en": "What do touches at one third and two thirds of a đàn bầu string share?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-danbau",
+        "tone": "gold",
+        "label": {
+          "vi": "Dây dài 90 cm giữa hai đầu cố định",
+          "en": "A 90 cm string between fixed ends"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "blue",
+        "label": {
+          "vi": "Chia dây thành ba đoạn bằng nhau",
+          "en": "Divide it into three equal spans"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-standing",
+        "tone": "green",
+        "label": {
+          "vi": "Hai nút bên trong ở 30 và 60 cm",
+          "en": "Interior nodes at 30 and 60 cm"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đo từ cùng một đầu dây. Một phần ba của 90 là 30, hai phần ba là 60.",
+        "en": "Measure from the same end. One third of 90 is 30 and two thirds is 60."
+      }
+    ],
+    [
+      {
+        "vi": "Trong dạng sóng dừng có ba bụng, cả hai điểm đều đứng yên. Chạm nhẹ ở một trong hai vị trí đều cho phép dạng này tồn tại.",
+        "en": "Both points stay still in the three-loop mode. A light touch at either point allows that mode to persist."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình biểu diễn một dạng dao động có thể có, không phải mọi thành phần âm phát ra.",
+    "en": "The drawing shows one possible mode, not every component of the sound."
+  },
+  "check": {
+    "question": {
+      "vi": "Chạm nhẹ tại 45 cm có giữ được dạng ba bụng như hình không?",
+      "en": "Would a light touch at 45 cm preserve the three-loop mode shown?"
+    },
+    "choices": [
+      {
+        "vi": "Không, đó là bụng giữa",
+        "en": "No, that is the middle antinode"
+      },
+      {
+        "vi": "Có, đó là nút giữa",
+        "en": "Yes, that is a central node"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Điểm 45 cm nằm giữa hai nút 30 và 60 cm, nơi biên độ của bụng giữa lớn nhất.",
+      "en": "The 45 cm point lies halfway between the 30 and 60 cm nodes, at maximum amplitude for the middle loop."
+    }
+  },
+  "apply": {
+    "vi": "Đánh dấu hai nút bên trong nếu dây dài 75 cm vẫn có ba bụng.",
+    "en": "Mark the two interior nodes on a 75 cm string with three loops."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 30H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 30Q20 0 35 30T65 30T95 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"5\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"95\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3060",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-em-waves",
+  "title": {
+    "vi": "Đổi tần số vô tuyến, khoảng cách giữa các đỉnh sóng đổi ra sao?",
+    "en": "How does radio frequency change the distance between crests?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-em-waves",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai sóng truyền trong chân không",
+          "en": "Two waves travel in vacuum"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng chiều dài hình vẽ, hai và bốn chu kì không gian",
+          "en": "Two and four spatial cycles over the same distance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tần số gấp đôi thì bước sóng còn một nửa",
+          "en": "Double frequency means half the wavelength"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hình chụp tại một thời điểm trên đoạn dài 6 m. Sóng xanh có bước sóng 3 m, sóng cam 1,5 m.",
+        "en": "The snapshot spans 6 m. Green has a wavelength of 3 m and orange 1.5 m."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy tốc độ truyền gần bằng 300 triệu mét mỗi giây. Chia cho bước sóng được 100 MHz và 200 MHz.",
+        "en": "Use a speed of about 300 million metres per second. Dividing by wavelength gives 100 MHz and 200 MHz."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai sóng có cùng tốc độ truyền dù số đỉnh trên một mét khác nhau.",
+    "en": "Both travel at the same speed despite having different crest densities."
+  },
+  "check": {
+    "question": {
+      "vi": "Sóng 300 MHz trong chân không có bước sóng gần bằng bao nhiêu?",
+      "en": "What is the approximate wavelength of a 300 MHz wave in vacuum?"
+    },
+    "choices": [
+      {
+        "vi": "1 m",
+        "en": "1 m"
+      },
+      {
+        "vi": "9 m",
+        "en": "9 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tần số 300 MHz là 300 triệu chu kì mỗi giây. Trong một chu kì sóng đi được khoảng 1 m.",
+      "en": "At 300 million cycles per second the wave travels about one metre per cycle."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ sóng 300 MHz trên cùng đoạn 6 m và đếm số chu kì không gian.",
+    "en": "Draw the 300 MHz wave over the same 6 m and count the spatial cycles."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q20 -4 30 16T50 16T70 16T90 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44Q15 24 20 44T30 44T40 44T50 44T60 44T70 44T80 44T90 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
