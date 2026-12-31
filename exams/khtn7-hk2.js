@@ -252,7 +252,7 @@
           'Why can water dissolve many minerals and nutrients for transport inside organisms?',
           [
             o('Vì phân tử nước có tính phân cực', 'Because water molecules are polar', 'Tính phân cực giúp phân tử nước liên kết và hoà tan được nhiều chất.', 'Polarity allows water molecules to attract and dissolve many substances.', true),
-            o('Vì nước không màu và không mùi', 'Because water is colourless and odourless', 'Không màu, không mùi không quyết định khả năng hoà tan của nước.', 'Being colourless and odorless does not cause water’s dissolving power.'),
+            o('Vì nước không màu và không mùi', 'Because water is colourless and odourless', 'Không màu, không mùi không quyết định khả năng hoà tan của nước.', 'Being colourless and odourless does not cause water’s dissolving power.'),
             o('Vì nước chỉ cấu tạo từ nguyên tố oxygen', 'Because water contains only oxygen', 'Nước được cấu tạo từ hai nguyên tố là hydrogen và oxygen.', 'Water is made of two elements: hydrogen and oxygen.'),
             o('Vì nước luôn ở thể rắn trong tế bào', 'Because water stays solid inside cells', 'Trong cơ thể sống, nước chủ yếu ở thể lỏng để hoà tan và vận chuyển chất.', 'Water stays liquid in living cells so it can transport dissolved substances.')
           ],
