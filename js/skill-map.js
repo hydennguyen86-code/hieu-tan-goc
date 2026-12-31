@@ -1367,6 +1367,8 @@
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
     S('p8-tx-rule', 'p8-thermal-expansion', 'chất rắn, lỏng, khí nở ra khi nóng, co lại khi lạnh', 'solids, liquids and gases expand when heated', 'p8tx-chk1 p8tx-p1 p8tx-p4'),
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
+    S('p8-dc-why', 'p8-bell-casting', 'vì sao quả chuông nguội xong lại nhỏ hơn lòng khuôn', 'why a bronze bell comes out of its mould a little smaller than the hollow it filled', 'p8dc-c1 p8dc-p1 p8dc-p2 p8dc-p3 p8dc-a1'),
+    S('p8-dc-act', 'p8-bell-casting', 'tính bề rộng miệng chuông sau khi nguội và mài, đọc bảng bốn cách để nguội và chọn cách hợp', 'working out the final width of a bell after cooling and polishing, reading a table of four cooling plans and choosing one', 'p8dc-c2 p8dc-p4 p8dc-p5 p8dc-p6 p8dc-a2 p8dc-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
