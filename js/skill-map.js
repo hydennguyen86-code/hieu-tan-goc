@@ -1496,6 +1496,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-nh-why', 'b8-water-mimosa', 'vì sao thân rau nhút có lớp xốp trắng bọc quanh như mặc áo phao', 'what the white spongy float around a water mimosa stem does for the plant', 'b8nh-c1 b8nh-p1 b8nh-p2 b8nh-p3 b8nh-a1'),
+    S('b8-nh-act', 'b8-water-mimosa', 'tính số rau cắt được qua nhiều lứa, đọc bảng bốn mương nước và chọn chỗ thả rau', 'working out the harvest over several cuttings, reading a table of four ponds and choosing one', 'b8nh-c2 b8nh-p4 b8nh-p5 b8nh-p6 b8nh-a2 b8nh-a3'),
     S('b8-tc-why', 'b8-quail-egg', 'vì sao trứng cút có đốm mà mỗi trứng một kiểu', 'why quail eggs are speckled', 'b8tc-c1 b8tc-p1 b8tc-p2 b8tc-p3 b8tc-a1'),
     S('b8-tc-act', 'b8-quail-egg', 'tính nhóm trứng khó thấy nở thêm được bao nhiêu cút con, đọc bảng bốn chỗ đẻ và chọn chỗ an toàn cho trứng', 'working out how many more chicks hatch from hidden nests, reading a table of four laying places and choosing one', 'b8tc-c2 b8tc-p4 b8tc-p5 b8tc-p6 b8tc-a2 b8tc-a3'),
     S('b8-cl-why', 'b8-creeper-snail', 'vì sao ốc len leo lên thân đước trước khi nước lớn tới', 'why creeper snails climb mangrove trunks before the tide comes in', 'b8cl-c1 b8cl-p1 b8cl-p2 b8cl-p3 b8cl-a1'),
