@@ -56320,5 +56320,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 43H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 15H50M10 43H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M50 15H90M50 43H74\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3085",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-lab",
+  "title": {
+    "vi": "Hai đồng hồ trong mô phỏng đo hai đại lượng nào?",
+    "en": "What do the two simulated meters measure?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-lab",
+        "tone": "gold",
+        "label": {
+          "vi": "Đoạn cam là điện trở",
+          "en": "Orange marks a resistor"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-current",
+        "tone": "blue",
+        "label": {
+          "vi": "Chấm tím đo dòng trên đường chính",
+          "en": "Purple measures current on the main path"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Chấm xanh đo hiệu điện thế hai đầu",
+          "en": "Green measures voltage across the ends"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ampe kế lí tưởng nằm trên đường dòng điện đi qua. Vôn kế lí tưởng nối hai đầu điện trở và không lấy dòng.",
+        "en": "An ideal ammeter sits in the current path. An ideal voltmeter spans the resistor and draws no current."
+      }
+    ],
+    [
+      {
+        "vi": "Khi hai số đo là 0,2 A và 4 V, tỉ số điện áp trên dòng điện là 20 Ω.",
+        "en": "For readings of 0.2 A and 4 V, voltage divided by current is 20 Ω."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là một phần của mạch mô phỏng. Giả sử điện trở thuần có nhiệt độ không đổi.",
+    "en": "This is part of a simulated circuit. Assume an ohmic resistor at constant temperature."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu mô phỏng tăng điện áp hai đầu lên 6 V, dòng qua điện trở là bao nhiêu?",
+      "en": "If the simulated voltage rises to 6 V, what current passes through the resistor?"
+    },
+    "choices": [
+      {
+        "vi": "0,3 A",
+        "en": "0.3 A"
+      },
+      {
+        "vi": "0,2 A",
+        "en": "0.2 A"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Điện trở giữ ở 20 Ω. Chia 6 cho 20 được 0,3 A.",
+      "en": "Resistance stays at 20 Ω. Dividing 6 by 20 gives 0.3 A."
+    }
+  },
+  "apply": {
+    "vi": "Trên hình, lần theo hai nhánh giữa hai chấm nối để tìm nhánh không có dòng.",
+    "en": "Trace the two paths between the junction dots to identify the path with zero current."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 31H88M30 31V10H70V31\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"31\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"31\" r=\"3\" fill=\"#0f766e\"/><path d=\"M36 31H64\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"10\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"16\" cy=\"31\" r=\"7\" fill=\"#4338ca\"/></svg>"
+  }
+},
+{
+  "id": "s3086",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-sensors",
+  "title": {
+    "vi": "Đúng ngưỡng thì đèn có bật không?",
+    "en": "Does the lamp turn on exactly at the threshold?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-sensors",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạch mô phỏng đọc năm lần",
+          "en": "Five simulated sensor readings"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-inequalities",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường cam đánh dấu 2 V",
+          "en": "Orange marks 2 V"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Chỉ bật nếu U lớn hơn 2 V",
+          "en": "Switch on only if U exceeds 2 V"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đọc từ trái sang phải được 1, 2, 3, 2 và 4 V. Mỗi lần mạch quyết định lại theo số đo mới.",
+        "en": "Left to right the readings are 1, 2, 3, 2 and 4 V. Each reading determines a fresh decision."
+      }
+    ],
+    [
+      {
+        "vi": "Chỉ cột thứ ba và thứ năm vượt vạch. Hai cột chạm vạch chưa thỏa điều kiện.",
+        "en": "Only bars three and five exceed the line. Merely reaching it does not qualify."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dấu lớn hơn và dấu lớn hơn hoặc bằng cho kết quả khác nhau ở đúng ngưỡng.",
+    "en": "Strict and inclusive comparisons differ at the threshold."
+  },
+  "check": {
+    "question": {
+      "vi": "Đổi luật thành U ≥ 2 V. Đèn sáng ở mấy lần đọc?",
+      "en": "Change the rule to U ≥ 2 V. How many readings turn the lamp on?"
+    },
+    "choices": [
+      {
+        "vi": "2 lần",
+        "en": "Two"
+      },
+      {
+        "vi": "4 lần",
+        "en": "Four"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thêm lần thứ hai và thứ tư vì cả hai đều bằng 2 V.",
+      "en": "The second and fourth readings now count because both equal 2 V."
+    }
+  },
+  "apply": {
+    "vi": "Viết dãy bật và tắt nếu ngưỡng mới là U > 3 V.",
+    "en": "Write the on and off sequence for U > 3 V."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 52V42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M36 52V32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M54 52V22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M72 52V32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M90 52V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M9 32H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3087",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-spectra",
+  "title": {
+    "vi": "Hai bộ ba vạch ghép lại vì sao chỉ thấy năm vị trí?",
+    "en": "Why do two sets of three spectral lines yield only five positions?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-spectra",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi hàng dùng cùng trục bước sóng",
+          "en": "Rows share a wavelength axis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai bộ có một vị trí chung",
+          "en": "One line position is shared"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-orbitals",
+        "tone": "green",
+        "label": {
+          "vi": "Hàng dưới là hợp hai tập",
+          "en": "The bottom row is the union"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, mỗi hàng trên gồm ba vạch. Vạch giữa của chúng nằm thẳng cột.",
+        "en": "Each upper model spectrum contains three lines. Their middle lines align."
+      }
+    ],
+    [
+      {
+        "vi": "Đếm các vị trí khác nhau được 3 + 3 − 1 = 5. Vị trí chung chỉ tính một lần.",
+        "en": "Counting distinct positions gives 3 + 3 − 1 = 5. The shared position counts once."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu phân biệt các hàng. Hình không mô tả màu thật hay độ sáng của vạch.",
+    "en": "Colours distinguish rows. They do not represent actual line colours or brightness."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu mỗi bộ vẫn có ba vạch nhưng hai vị trí trùng nhau thì hợp có mấy vị trí?",
+      "en": "If each set still has three lines but two positions coincide, how many distinct positions remain?"
+    },
+    "choices": [
+      {
+        "vi": "6 vị trí",
+        "en": "Six"
+      },
+      {
+        "vi": "4 vị trí",
+        "en": "Four"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trừ hai lần đếm trùng khỏi tổng sáu vị trí ban đầu.",
+      "en": "Subtract two duplicate counts from six."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai bộ vạch khác nhau cùng cho hợp năm vị trí như hình.",
+    "en": "Draw two different sets of lines giving the same five-position union."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 6v10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 6v10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 6v10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 25v10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 25v10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 25v10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 44v10\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
