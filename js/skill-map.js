@@ -1376,6 +1376,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-gt-why', 'c8-egg-ring', 'vì sao màu xanh xám chỉ hiện đúng ở vành ngoài lòng đỏ', 'where the grey-green ring around a boiled yolk comes from', 'c8gt-c1 c8gt-p1 c8gt-p2 c8gt-p3 c8gt-a1'),
+    S('c8-gt-act', 'c8-egg-ring', 'tính lượng chất tạo viền trong một mẻ trứng, đọc bảng bốn cách luộc và chọn cách hợp', 'working out how much ring substance forms in a kitchen batch, reading a table of four boiling plans and choosing one', 'c8gt-c2 c8gt-p4 c8gt-p5 c8gt-p6 c8gt-a2 c8gt-a3'),
     S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
     S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
