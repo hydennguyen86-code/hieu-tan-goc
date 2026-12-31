@@ -82192,5 +82192,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M23 12V25L10 46M23 25L36 46M62 12V46M88 12V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"12\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"12\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"12\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"36\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3379",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-virus",
+  "title": {
+    "vi": "Hai hình tròn cùng cỡ trên tường bảo tàng",
+    "en": "Two equal circles on a museum wall"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-virus",
+        "tone": "gold",
+        "label": {
+          "vi": "Virus",
+          "en": "Virus"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-cells",
+        "tone": "blue",
+        "label": {
+          "vi": "Tế bào",
+          "en": "Cell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Hai thước khác nhau",
+          "en": "Two scales"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Virus cần tế bào chủ để nhân lên. Trên bảng trưng bày, hình virus và hình tế bào có thể được phóng to khác nhau.",
+        "en": "Viruses rely on host cells to replicate. A display can enlarge a virus and a cell by different factors."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hình có đường kính bằng ba vạch chuẩn. Vạch trái ứng với 0,05 micromét, vạch phải ứng với 5 micromét.",
+        "en": "Each diameter spans three scale bars. The left bar represents 0.05 micrometres and the right one 5 micrometres."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là biểu tượng virus, phải là tế bào. Các màu chỉ để minh hoạ hình dáng.",
+    "en": "The left icon represents a virus and the right a cell. Colours are illustrative."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong ví dụ này đường kính tế bào gấp mấy lần đường kính virus?",
+      "en": "In this example how many times as wide is the cell as the virus?"
+    },
+    "choices": [
+      {
+        "vi": "100 lần",
+        "en": "100 times"
+      },
+      {
+        "vi": "3 lần",
+        "en": "3 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đường kính thật là 0,15 và 15 micromét. Chia 15 cho 0,15 được 100.",
+      "en": "Actual diameters are 0.15 and 15 micrometres. Dividing 15 by 0.15 gives 100."
+    }
+  },
+  "apply": {
+    "vi": "Nếu dùng chung tỉ lệ và vẽ tế bào rộng 30 cm, hình virus rộng mấy milimét?",
+    "en": "At one shared scale with the cell drawn 30 cm across, how many millimetres wide is the virus icon?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"24\" cy=\"30\" r=\"15\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"30\" r=\"15\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><path d=\"M9 51H19M59 51H69\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3380",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-blister",
+  "title": {
+    "vi": "Gót giày trở về chỗ cũ, sao vẫn có cọ xát?",
+    "en": "Why can a heel rub despite returning to its starting point?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-blister",
+        "tone": "gold",
+        "label": {
+          "vi": "Da chịu lực kéo",
+          "en": "Skin under shear"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Ma sát",
+          "en": "Friction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Quãng đường trượt",
+          "en": "Sliding distance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi giày cọ vào gót, ma sát có thể kéo các lớp da lệch nhau nhiều lần. Sự biến dạng lặp lại có thể gây phồng rộp.",
+        "en": "As a shoe rubs a heel, friction can repeatedly shear layers of skin. Repeated deformation can cause a blister."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình dùng hai dải vật liệu. Dải trên trượt sang phải 3 mm rồi sang trái 3 mm so với dải dưới.",
+        "en": "A model uses two strips. The top slides 3 mm right and then 3 mm left relative to the bottom."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên cam chỉ hai lượt nối tiếp. Mô hình không dự đoán khi nào da bị tổn thương.",
+    "en": "Orange arrows show successive movements. The model does not predict when skin damage occurs."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau một lượt đi và một lượt về, tổng quãng đường trượt là bao nhiêu?",
+      "en": "What is the total sliding distance after one outward and one return movement?"
+    },
+    "choices": [
+      {
+        "vi": "0 mm",
+        "en": "0 mm"
+      },
+      {
+        "vi": "6 mm",
+        "en": "6 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Vị trí cuối trùng vị trí đầu nhưng hai quãng đường cộng lại thành 6 mm.",
+      "en": "The final position matches the start but the two distances add to 6 mm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ba vòng đi về trên giấy. Tính tổng quãng đường và đánh dấu vị trí cuối.",
+    "en": "Draw three round trips on paper. Find the total distance and mark the final position."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 36H90M10 47H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 12H80L74 6M80 22H20L26 28\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3381",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-greyhair",
+  "title": {
+    "vi": "Đọc lịch sử màu tóc từ đầu nào?",
+    "en": "Which end tells the latest hair colour story?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-greyhair",
+        "tone": "gold",
+        "label": {
+          "vi": "Melanin",
+          "en": "Melanin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Nang tóc",
+          "en": "Hair follicle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Độ dài và thời gian",
+          "en": "Length and time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tế bào sắc tố trong nang cung cấp melanin khi tóc hình thành. Phần sát da đầu là phần mới nhất của sợi đang mọc.",
+        "en": "Pigment cells in the follicle supply melanin as hair forms. The part closest to the scalp is the newest on a growing strand."
+      }
+    ],
+    [
+      {
+        "vi": "Chấm cam đánh dấu phía da đầu. Mỗi khoảng thước dài 1 cm. Giả sử tóc mọc đều 1 cm mỗi tháng.",
+        "en": "Orange marks the scalp end. Each scale interval is 1 cm. Assume steady growth of 1 cm per month."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình một sợi tóc có đoạn nhạt sát gốc và đoạn sẫm ở xa. Tốc độ thật có thể khác.",
+    "en": "This model strand is pale near the root and darker farther away. Actual growth rates vary."
+  },
+  "check": {
+    "question": {
+      "vi": "Đoạn nào hình thành trong tháng gần nhất theo mô hình?",
+      "en": "Which part formed during the latest month in this model?"
+    },
+    "choices": [
+      {
+        "vi": "Đoạn sẫm ngoài cùng bên phải",
+        "en": "The dark far right segment"
+      },
+      {
+        "vi": "Đoạn nhạt bên trái",
+        "en": "The pale left segment"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một khoảng sát da đầu dài 1 cm ứng với tháng mới nhất.",
+      "en": "The 1 cm interval next to the scalp represents the most recent month."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên màu mới và tốc độ giả định thêm một tháng. Vẽ lại sợi tóc nếu không cắt và đánh dấu ranh giới hai màu.",
+    "en": "Keep the new colour and assumed speed for another month. Redraw the uncut strand and mark the colour boundary."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H36\" fill=\"none\" stroke=\"#f1f5f9\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 30H92\" fill=\"none\" stroke=\"#422006\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 12V18M36 12V18M64 12V18M92 12V18M8 15H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
