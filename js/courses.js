@@ -104,7 +104,7 @@
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 8', en: 'Grade 8 chemistry' },
       chapters: [
         { title: { vi: 'Mở đầu · Hoá chất, thiết bị và an toàn', en: 'Introduction · Lab chemicals, equipment and safety' }, ids: ['c8-lab-safety'] },
-        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-coffee-roast', 'c8-palm-sap', 'c8-charcoal', 'c8-ink-stick', 'c8-firefly', 'c8-pottery', 'c8-indigo', 'c8-rust', 'c8-fire', 'c8-mole', 'c8-balloon-lift', 'c8-solutions', 'c8-jackfruit-sap', 'c8-rock-sugar', 'c8-salt-field', 'c8-salt-water', 'c8-conservation', 'c8-plaster', 'c8-stoichiometry', 'c8-green-glass', 'c8-reaction-rate', 'c8-lacquer', 'c8-malt-candy'] },
+        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-coffee-roast', 'c8-palm-sap', 'c8-charcoal', 'c8-ink-stick', 'c8-firefly', 'c8-pottery', 'c8-indigo', 'c8-rust', 'c8-fire', 'c8-mole', 'c8-balloon-lift', 'c8-solutions', 'c8-jackfruit-sap', 'c8-rock-sugar', 'c8-salt-field', 'c8-salt-water', 'c8-conservation', 'c8-plaster', 'c8-stoichiometry', 'c8-green-glass', 'c8-reaction-rate', 'c8-vinegar-jar', 'c8-lacquer', 'c8-malt-candy'] },
         { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-rubber-latex', 'c8-ash-cake', 'c8-do-paper', 'c8-soil-ph', 'c8-oxides', 'c8-laterite', 'c8-acid-rain', 'c8-salts', 'c8-bordeaux-mix', 'c8-baking-powder', 'c8-lime-mortar', 'c8-iron-water', 'c8-wastewater', 'c8-limescale', 'c8-fertilizers'] }
       ] },
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science8',
