@@ -75856,5 +75856,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H30V22H10ZM10 38H30V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 10H90V22H30ZM30 38H70V50H30Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3307",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-loop",
+  "title": {
+    "vi": "Vì sao cùng một người lại thấy lúc nặng lúc nhẹ?",
+    "en": "Why can one rider feel heavier or lighter?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-loop",
+        "tone": "gold",
+        "label": {
+          "vi": "Đáy và đỉnh đoạn đường cong",
+          "en": "Bottom and crest of a curved track"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai lực ngược chiều",
+          "en": "Two opposing forces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Chọn chiều lên là dương",
+          "en": "Take upward as positive"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, người ngồi thẳng trên ghế. Mũi cam là trọng lực 500 N ở cả hai vị trí. Ghế đẩy lên 600 N ở đáy bên trái và 400 N ở đỉnh bên phải.",
+        "en": "In a simulation an upright rider weighs 500 N at both points, shown in orange. The seat pushes up with 600 N at the bottom on the left and 400 N at the crest on the right."
+      }
+    ],
+    [
+      {
+        "vi": "Ở đáy, tổng lực theo phương đứng là 600 − 500 = 100 N. Ở đỉnh, tổng lực là 400 − 500 = −100 N.",
+        "en": "At the bottom the vertical net force is 600 − 500 = 100 N. At the crest it is 400 − 500 = −100 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cảm giác nặng nhẹ thay đổi theo lực ghế đỡ dù khối lượng không đổi.",
+    "en": "The changing seat force changes apparent weight while mass stays constant."
+  },
+  "check": {
+    "question": {
+      "vi": "Tại đỉnh, hợp lực thẳng đứng hướng nào?",
+      "en": "Which way does the vertical net force point at the crest?"
+    },
+    "choices": [
+      {
+        "vi": "Xuống dưới",
+        "en": "Downward"
+      },
+      {
+        "vi": "Lên trên",
+        "en": "Upward"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mũi cam dài hơn mũi xanh ở bên phải, chênh 100 N.",
+      "en": "The right orange arrow exceeds the teal one by 100 N."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ cặp mũi tên khi ghế đẩy 500 N. Tìm hợp lực theo phương đứng.",
+    "en": "Draw the arrows for a 500 N seat force. Find the vertical net force."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 30V6L16 10M20 6L24 10M76 30V14L72 18M76 14L80 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 30V50L16 46M20 50L24 46M76 30V50L72 46M76 50L80 46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3308",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-seacucumber",
+  "title": {
+    "vi": "Hai lượt hải sâm đi qua có xới hai vùng riêng không?",
+    "en": "Do two sea cucumber passes cover separate patches?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-seacucumber",
+        "tone": "gold",
+        "label": {
+          "vi": "Hải sâm xới cát đáy biển",
+          "en": "Sea cucumbers turn seabed sediment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi ô rộng một mét vuông",
+          "en": "One square metre per cell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm phần giao một lần",
+          "en": "Count overlap once"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bản đồ mô phỏng ghi vùng cát bị xới. Lượt đầu phủ cột xanh và cam. Lượt sau phủ cột cam và xám.",
+        "en": "A model map tracks disturbed sand. The first pass covers teal and orange columns. The next covers orange and grey."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi lượt phủ sáu ô. Ba ô cam thuộc cả hai lượt nên diện tích đã xới ít nhất một lần là 6 + 6 − 3 = 9 m².",
+        "en": "Each pass covers six cells. Three orange cells belong to both, giving 6 + 6 − 3 = 9 m² covered at least once."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ô trắng chưa có dấu vết trong hai lượt này. Bản đồ không đo lượng cát bị xới sâu đến đâu.",
+    "en": "White cells show no tracks during these passes. The map does not measure disturbance depth."
+  },
+  "check": {
+    "question": {
+      "vi": "Còn bao nhiêu mét vuông chưa được xới?",
+      "en": "How many square metres remain untouched?"
+    },
+    "choices": [
+      {
+        "vi": "3 m²",
+        "en": "3 m²"
+      },
+      {
+        "vi": "6 m²",
+        "en": "6 m²"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả vùng có 15 ô. Trừ 9 ô đã xới còn hai cột trắng, mỗi cột ba ô.",
+      "en": "The site has 15 cells. Removing nine leaves two white columns of three cells each."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lượt thứ ba phủ sáu ô nhưng chỉ thêm ba ô mới. Tính diện tích đã xới sau cả ba lượt.",
+    "en": "Draw a third six-cell pass adding just three new cells. Find the combined area."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6h14v14h-14Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 6h14v14h-14Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 6h14v14h-14Z\" fill=\"#9ca3af\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 6h14v14h-14Z\" fill=\"#ffffff\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 6h14v14h-14Z\" fill=\"#ffffff\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 22h14v14h-14Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 22h14v14h-14Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 22h14v14h-14Z\" fill=\"#9ca3af\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 22h14v14h-14Z\" fill=\"#ffffff\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 22h14v14h-14Z\" fill=\"#ffffff\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38h14v14h-14Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 38h14v14h-14Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 38h14v14h-14Z\" fill=\"#9ca3af\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 38h14v14h-14Z\" fill=\"#ffffff\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 38h14v14h-14Z\" fill=\"#ffffff\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3309",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-patina",
+  "title": {
+    "vi": "Mái đồng xanh gấp đôi có mất gấp đôi kim loại?",
+    "en": "Does twice the green area mean twice the copper loss?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-patina",
+        "tone": "gold",
+        "label": {
+          "vi": "Màng trên bề mặt đồng",
+          "en": "Surface film on copper"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-corrosion",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân biệt bề mặt và chiều sâu",
+          "en": "Distinguish area from depth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So tỉ lệ diện tích",
+          "en": "Compare area fractions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đồng tiếp xúc không khí ẩm có thể tạo lớp sản phẩm ăn mòn màu xanh. Lớp bám chặt có thể làm chậm ăn mòn tiếp theo.",
+        "en": "Copper in humid air can form green corrosion products. An adherent layer can slow further corrosion."
+      }
+    ],
+    [
+      {
+        "vi": "Hai ảnh cùng mảng mái được chia thành mười ô bằng nhau. Diện tích xanh tăng từ ba ô ở ảnh trên lên sáu ô ở ảnh dưới.",
+        "en": "Two images of the same roof patch use ten equal cells. Green coverage grows from three cells above to six below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ảnh chỉ cho diện tích phủ, chưa cho độ dày màng hay khối lượng đồng đã phản ứng.",
+    "en": "Coverage alone gives neither film thickness nor mass of copper reacted."
+  },
+  "check": {
+    "question": {
+      "vi": "Diện tích xanh tăng bao nhiêu phần trăm so với diện tích xanh ban đầu?",
+      "en": "What is the percentage increase relative to the original green area?"
+    },
+    "choices": [
+      {
+        "vi": "30%",
+        "en": "30%"
+      },
+      {
+        "vi": "100%",
+        "en": "100%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tăng ba ô trên ba ô ban đầu là tăng 100%. Tỉ lệ phủ tăng 30 điểm phần trăm.",
+      "en": "Gaining three cells on an original three is a 100% increase. Coverage rises by 30 percentage points."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mảng mái rộng 20 m², tính diện tích xanh ở mỗi ảnh và phần tăng thêm.",
+    "en": "For a 20 m² patch, find green area in each image and the gain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 8h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 8h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 8h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 8h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 36h8v14h-8Z\" fill=\"#0f766e\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 36h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 36h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 36h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 36h8v14h-8Z\" fill=\"#c2410c\" stroke=\"#075985\" stroke-width=\"0.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
