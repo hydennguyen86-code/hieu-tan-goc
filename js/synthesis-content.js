@@ -60544,5 +60544,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 45V12H80V21M75 21H85V36H75ZM80 36V45\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 12H64L58 6M64 12L58 18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 29H35L41 23M35 29L41 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"45\" r=\"6\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3133",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-abs",
+  "title": {
+    "vi": "Bánh xe ngừng quay có nghĩa là xe đã dừng chưa?",
+    "en": "Does a wheel stopping its rotation mean the car has stopped?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-abs",
+        "tone": "gold",
+        "label": {
+          "vi": "Xe mô phỏng tiến 10 m trong một giây",
+          "en": "Simulated car travels 10 m in one second"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Vành bánh quay được bốn vòng",
+          "en": "Wheel completes four turns"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Chu vi bánh bằng 2 m",
+          "en": "Wheel circumference is 2 m"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thanh trên chỉ quãng đường xe đi. Phần xanh hàng giữa là 4 × 2 = 8 m nếu quy số vòng quay ra chiều dài.",
+        "en": "The top bar shows vehicle travel. Green in the middle represents 4 × 2 = 8 m of circumference travel."
+      }
+    ],
+    [
+      {
+        "vi": "Phần cam còn lại dài 2 m, bằng 20% quãng đường xe đi. Đây là mô hình đơn giản về trượt khi phanh.",
+        "en": "The orange gap is 2 m, or 20% of vehicle travel. This is a simplified braking slip model."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng cuối minh họa bánh bị khóa trong lúc xe vẫn trượt đủ 10 m. Không thể suy ra tốc độ xe chỉ từ bánh đó.",
+    "en": "The last row shows a locked wheel while the car still slides 10 m. That wheel alone cannot tell us vehicle speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu bánh lăn không trượt trên cùng quãng đường, nó quay mấy vòng?",
+      "en": "How many turns cover the same distance without slip?"
+    },
+    "choices": [
+      {
+        "vi": "5 vòng",
+        "en": "5 turns"
+      },
+      {
+        "vi": "4 vòng",
+        "en": "4 turns"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy 10 m chia cho 2 m mỗi vòng được 5 vòng.",
+      "en": "Divide 10 m by 2 m per turn to get five turns."
+    }
+  },
+  "apply": {
+    "vi": "Trên giấy, tô lại hàng giữa cho trường hợp bánh chỉ quay ba vòng.",
+    "en": "Redraw the middle bar for three wheel turns."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 31H74M10 48H11\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M74 31H90M10 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s3134",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-black-hole",
+  "title": {
+    "vi": "Cùng khối lượng, thiên thể nhỏ hơn có dễ rời khỏi hơn không?",
+    "en": "Is it easier to escape a smaller body of the same mass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-black-hole",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai thiên thể hình cầu cùng khối lượng",
+          "en": "Two spherical bodies of equal mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-gravity-field",
+        "tone": "blue",
+        "label": {
+          "vi": "Bán kính bên phải bằng một phần tư",
+          "en": "Right radius is one quarter as large"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-square-roots",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ thoát bên phải lớn gấp đôi",
+          "en": "Escape speed on the right is twice as high"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai vạch trắng chỉ bán kính. Mô hình Newton bỏ qua khí quyển và sự tự quay.",
+        "en": "White lines mark radii. The Newtonian model neglects atmosphere and rotation."
+      }
+    ],
+    [
+      {
+        "vi": "Với khối lượng cố định, bình phương tốc độ thoát từ bề mặt tỉ lệ nghịch với bán kính. Chia bán kính cho 4 làm tốc độ thoát nhân √4.",
+        "en": "At fixed mass the squared escape speed from the surface varies inversely with radius. Dividing radius by 4 multiplies escape speed by √4."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình này xét thiên thể có trường hấp dẫn yếu. Không dùng nó để mô tả chuyển động ánh sáng sát lỗ đen.",
+    "en": "This model treats weak gravity. It does not describe light near a black hole."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu một thiên thể thứ ba có cùng khối lượng và bán kính bằng một phần chín bên trái, tốc độ thoát gấp mấy lần bên trái?",
+      "en": "At the same mass and one ninth the left radius, how many times the left escape speed is needed?"
+    },
+    "choices": [
+      {
+        "vi": "9 lần",
+        "en": "9 times"
+      },
+      {
+        "vi": "3 lần",
+        "en": "3 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bình phương tốc độ tăng gấp chín nên tốc độ tăng gấp ba.",
+      "en": "Squared speed increases ninefold, so speed triples."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bảng bán kính tương đối 1, 4, 9 và tính tốc độ thoát tương đối.",
+    "en": "Tabulate relative radii 1, 4 and 9 with corresponding relative escape speeds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"28\" cy=\"30\" r=\"24\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><path d=\"M28 30H52M78 30H84\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3135",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-quantum",
+  "title": {
+    "vi": "Ba photon yếu có thay được một photon đủ năng lượng không?",
+    "en": "Can three low-energy photons replace one energetic photon?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-quantum",
+        "tone": "gold",
+        "label": {
+          "vi": "Công thoát giả định là 3 eV",
+          "en": "Model work function is 3 eV"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-inequalities",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi cột xanh là một photon 2 eV",
+          "en": "Each green bar is a 2 eV photon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-spectra",
+        "tone": "green",
+        "label": {
+          "vi": "Cột cam là một photon 4 eV",
+          "en": "Orange represents a 4 eV photon"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vạch ngang trên đánh dấu ngưỡng. Trong mô hình quang điện một photon, mỗi electron nhận năng lượng từ một photon riêng.",
+        "en": "The upper line marks the threshold. In the single-photon model each electron receives energy from one photon."
+      }
+    ],
+    [
+      {
+        "vi": "Từng photon xanh đều dưới ngưỡng dù tổng là 6 eV. Photon cam vượt ngưỡng 1 eV.",
+        "en": "Each green photon is below threshold despite their total of 6 eV. Orange exceeds the threshold by 1 eV."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua các quá trình nhiều photon. Động năng cực đại bằng năng lượng photon trừ công thoát khi đủ ngưỡng.",
+    "en": "Ignore multiphoton processes. Above threshold the maximum kinetic energy is photon energy minus work function."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu photon tới có năng lượng 5 eV, động năng cực đại là bao nhiêu?",
+      "en": "For a 5 eV incident photon, what is the maximum kinetic energy?"
+    },
+    "choices": [
+      {
+        "vi": "5 eV",
+        "en": "5 eV"
+      },
+      {
+        "vi": "2 eV",
+        "en": "2 eV"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cần 3 eV để thoát, còn tối đa 5 − 3 = 2 eV.",
+      "en": "Escape requires 3 eV, leaving at most 5 − 3 = 2 eV."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một cột photon đúng ngưỡng và tính phần năng lượng còn lại.",
+    "en": "Add a photon bar exactly at threshold and calculate the energy left over."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 50V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M30 50V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M44 50V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M78 50V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M6 20H96\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
