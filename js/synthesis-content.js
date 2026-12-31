@@ -53416,5 +53416,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L30 10H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 10L90 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3052",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-deform",
+  "title": {
+    "vi": "Lò xo dài 14 cm có dãn 14 cm không?",
+    "en": "Does a 14 cm spring stretch by 14 cm?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-deform",
+        "tone": "gold",
+        "label": {
+          "vi": "Chiều dài tự nhiên 12 cm",
+          "en": "Natural length 12 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "label": {
+          "vi": "Kéo bằng lực 4 N, dài 14 cm",
+          "en": "Length under a 4 N pull is 14 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Độ dãn 2 cm",
+          "en": "Extension 2 cm"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hình vẽ cùng một lò xo ở hai trạng thái. Lấy chiều dài mới trừ chiều dài tự nhiên.",
+        "en": "The drawings show one spring in two states. Subtract its natural length from its stretched length."
+      }
+    ],
+    [
+      {
+        "vi": "Trong giới hạn tỉ lệ, mỗi 2 N tăng thêm làm lò xo dãn thêm 1 cm.",
+        "en": "Within the proportional range each extra 2 N adds 1 cm of extension."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dãn tỉ lệ thuận với lực kéo lúc cân bằng. Chiều dài còn có phần ban đầu.",
+    "en": "At equilibrium extension is proportional to the pull. Total length includes the initial length."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu lực kéo là 8 N và vẫn trong giới hạn tỉ lệ, lò xo dài bao nhiêu?",
+      "en": "At 8 N within this range, how long is the spring?"
+    },
+    "choices": [
+      {
+        "vi": "28 cm",
+        "en": "28 cm"
+      },
+      {
+        "vi": "16 cm",
+        "en": "16 cm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lực gấp đôi nên độ dãn tăng từ 2 lên 4 cm. Cộng với 12 cm được 16 cm.",
+      "en": "Doubling the pull doubles extension from 2 to 4 cm. Add 12 cm to get 16 cm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đồ thị chiều dài theo lực kéo và chỉ ra điểm ứng với lực bằng 0.",
+    "en": "Plot length against pull and mark the zero-force point."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 12L26 6L32 18L38 6L44 18L50 6L56 18L62 6L68 18L74 6L80 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 42L27 36L34 48L41 36L48 48L55 36L62 48L69 36L76 48L83 36L90 42\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3053",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-emf",
+  "title": {
+    "vi": "Vì sao điện áp hai cực pin giảm khi dòng điện tăng?",
+    "en": "Why does terminal voltage drop as current increases?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-emf",
+        "tone": "gold",
+        "label": {
+          "vi": "Nguồn có suất điện động 2 V",
+          "en": "Source emf of 2 V"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện trở trong 0,5 Ω",
+          "en": "Internal resistance of 0.5 Ω"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "green",
+        "label": {
+          "vi": "Điện áp giảm đều theo dòng điện",
+          "en": "Voltage drops linearly with current"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình nguồn đang cấp điện có U = 2 − 0,5I với I tính bằng ampe và U tính bằng vôn.",
+        "en": "For this model source supplying current, U = 2 − 0.5I with I in amperes and U in volts."
+      }
+    ],
+    [
+      {
+        "vi": "Ba chấm từ trái sang phải ứng với dòng 0, 1 và 2 A. Điện áp tương ứng là 2, 1,5 và 1 V.",
+        "en": "Left to right the dots represent 0, 1 and 2 A. The voltages are 2, 1.5 and 1 V."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dốc âm cho thấy mỗi khi dòng tăng 1 A thì điện áp giảm 0,5 V trong mô hình.",
+    "en": "The negative slope shows a 0.5 V drop for every extra ampere in the model."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi dòng điện là 0,5 A thì điện áp hai cực bằng bao nhiêu?",
+      "en": "What is the terminal voltage at 0.5 A?"
+    },
+    "choices": [
+      {
+        "vi": "1,75 V",
+        "en": "1.75 V"
+      },
+      {
+        "vi": "1,5 V",
+        "en": "1.5 V"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ giảm là 0,5 × 0,5 = 0,25 V. Điện áp còn 2 − 0,25 = 1,75 V.",
+      "en": "The drop is 0.5 × 0.5 = 0.25 V. Subtract it from 2 V to get 1.75 V."
+    }
+  },
+  "apply": {
+    "vi": "Đặt điểm vừa tính vào giữa hai chấm đầu trên hình.",
+    "en": "Plot your result halfway between the first two points."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5V50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"20\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3054",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-magnetic-force",
+  "title": {
+    "vi": "Xoay dây dẫn một góc, lực từ thay đổi thế nào?",
+    "en": "How does turning a wire change magnetic force?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-magnetic-force",
+        "tone": "gold",
+        "label": {
+          "vi": "Từ trường đều hướng sang phải",
+          "en": "Uniform field points right"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-trig-ratios",
+        "tone": "blue",
+        "label": {
+          "vi": "Dây dài 60 cm nghiêng 30°",
+          "en": "A 60 cm wire at 30°"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Thành phần chiều dài vuông góc là 30 cm",
+          "en": "Perpendicular length component is 30 cm"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cạnh huyền màu cam là đoạn dây mang dòng điện. Góc giữa dòng điện và từ trường là 30°.",
+        "en": "The orange hypotenuse represents the straight current-carrying wire. Current makes a 30° angle with the field."
+      }
+    ],
+    [
+      {
+        "vi": "Cạnh đối dài 60 × sin 30° = 30 cm. Với cùng dòng điện và từ trường, lực chỉ bằng nửa khi dây đặt vuông góc.",
+        "en": "The opposite side is 60 × sin 30° = 30 cm. For fixed current and field the force is half its perpendicular value."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tam giác minh họa phép chiếu. Hai cạnh góc vuông là đường phụ.",
+    "en": "The triangle shows a projection. The two legs are construction lines."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi đặt vuông góc lực là 0,12 N. Ở góc 30° lực có độ lớn bao nhiêu?",
+      "en": "The perpendicular force is 0.12 N. What is its magnitude at 30°?"
+    },
+    "choices": [
+      {
+        "vi": "0,06 N",
+        "en": "0.06 N"
+      },
+      {
+        "vi": "0,04 N",
+        "en": "0.04 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ lớn lực tỉ lệ với sin của góc, không tỉ lệ trực tiếp với số đo góc. Lấy 0,12 nhân 0,5.",
+      "en": "Force magnitude scales with the sine of the angle rather than the angle itself. Multiply 0.12 by 0.5."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ trường hợp dây song song với từ trường và dự đoán độ lớn lực.",
+    "en": "Sketch a wire parallel to the field and predict the force magnitude."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H92L85 7M8 48H92L85 43\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 42L71.962 12M20 42H71.962V12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
