@@ -58960,5 +58960,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 43H45V51H9ZM18 43V35H36V43\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 30V10H76M70 5L76 10L70 15\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"55\" cy=\"26\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"39\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"89\" cy=\"49\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3115",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-action-reaction",
+  "title": {
+    "vi": "Hai xe đẩy nhau mạnh như nhau, xe nào tăng tốc nhanh hơn?",
+    "en": "Two carts push equally. Which accelerates more?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-action-reaction",
+        "tone": "gold",
+        "label": {
+          "vi": "Xe trái 1 kg, xe phải 2 kg",
+          "en": "Left cart 1 kg, right cart 2 kg"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-newton-laws",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai nam châm đẩy nhau",
+          "en": "Two magnets repel each other"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Lực bằng nhau, gia tốc khác nhau",
+          "en": "Equal forces, different accelerations"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi mũi tên cam là lực 6 N tại cùng một thời điểm. Chúng tác dụng lên hai xe khác nhau.",
+        "en": "Each orange arrow represents 6 N at the same instant. The forces act on different carts."
+      }
+    ],
+    [
+      {
+        "vi": "Bỏ qua ma sát trên đường ngang. Chia lực cho khối lượng được độ lớn gia tốc 6 và 3 m mỗi giây bình phương.",
+        "en": "Neglect friction on a level track. Dividing force by mass gives acceleration magnitudes of 6 and 3 metres per second squared."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai lực triệt tiêu khi tính tổng nội lực của cả hệ, nhưng không triệt tiêu trên từng xe.",
+    "en": "The forces cancel in the total internal force of the pair but not on either cart alone."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu tăng khối lượng xe trái lên 2 kg mà lực vẫn như cũ, hai gia tốc có giống hệt nhau không?",
+      "en": "If the left mass becomes 2 kg at the same force, are the accelerations identical?"
+    },
+    "choices": [
+      {
+        "vi": "Không, chúng ngược chiều",
+        "en": "No, they point opposite ways"
+      },
+      {
+        "vi": "Có, cùng vectơ",
+        "en": "Yes, the same vector"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ lớn đều là 3 m mỗi giây bình phương nhưng mỗi xe tăng tốc về một phía.",
+      "en": "Both magnitudes are 3 metres per second squared but the directions differ."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ riêng hai vectơ gia tốc lúc đầu theo cùng tỉ lệ.",
+    "en": "Draw the initial acceleration vectors to a common scale."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M30 18H45V42H30ZM55 18H85V42H55Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 30H8L14 24M8 30L14 36M62 30H92L86 24M92 30L86 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3116",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-ph",
+  "title": {
+    "vi": "Hai bước trên thang pH có phải chỉ gấp đôi?",
+    "en": "Do two pH steps mean a factor of two?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-ph",
+        "tone": "gold",
+        "label": {
+          "vi": "Ba mẫu có pH 4, 5 và 6",
+          "en": "Three samples at pH 4, 5 and 6"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỗi bước tăng pH là một lần chia 10",
+          "en": "Each upward step divides by ten"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-decimals",
+        "tone": "green",
+        "label": {
+          "vi": "Hai bước là chia cho 100",
+          "en": "Two steps divide by one hundred"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình dung dịch loãng, nồng độ H⁺ gần bằng 0,0001 rồi 0,00001 rồi 0,000001 mol mỗi lít.",
+        "en": "In a dilute solution model the respective hydrogen ion concentrations are approximately 0.0001, 0.00001 and 0.000001 moles per litre."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi đoạn giữa hai chấm đánh dấu một bậc mười. Hai đoạn liên tiếp cho hệ số 10 × 10 = 100.",
+        "en": "Each interval between dots marks a factor of ten. Two successive intervals give 10 × 10 = 100."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên, giữa và dưới lần lượt chỉ số bước từ pH 4, 5 và 6 đến pH 6. Chấm không biểu diễn số ion.",
+    "en": "Rows show steps from pH 4, 5 and 6 respectively to pH 6. Dots do not count ions."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu pH 5 có nồng độ H⁺ gần gấp mấy lần mẫu pH 6 trong mô hình?",
+      "en": "In this model, how many times as concentrated in hydrogen ions is pH 5 as pH 6?"
+    },
+    "choices": [
+      {
+        "vi": "100 lần",
+        "en": "100 times"
+      },
+      {
+        "vi": "10 lần",
+        "en": "10 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai mẫu cách nhau một đơn vị pH nên chỉ nhân một lần với 10.",
+      "en": "The samples differ by one pH unit, giving just one factor of ten."
+    }
+  },
+  "apply": {
+    "vi": "Viết tỉ số nồng độ của ba mẫu theo thứ tự pH tăng dần.",
+    "en": "Write the ratio of the three concentrations in increasing pH order."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 30H50M10 50H10\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"50\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3117",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-materials",
+  "title": {
+    "vi": "Dải vật liệu dài ra rồi có trở về như cũ?",
+    "en": "Does a stretched strip return to its original length?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-materials",
+        "tone": "gold",
+        "label": {
+          "vi": "Ban đầu dài 10 cm",
+          "en": "Original length 10 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-deform",
+        "tone": "blue",
+        "label": {
+          "vi": "Khi kéo dài 15 cm",
+          "en": "Length under tension 15 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Sau khi thả đo được 11 cm",
+          "en": "Length after release 11 cm"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba thanh vẽ theo cùng tỉ lệ. Vạch cam đánh dấu đầu mút ban đầu. Độ dãn lúc kéo là 5 cm.",
+        "en": "All bars share one scale. Orange marks the original endpoint. Extension under load is 5 cm."
+      }
+    ],
+    [
+      {
+        "vi": "Khi đo lại, dải đã co 4 cm nhưng vẫn dài hơn ban đầu 1 cm. Nó đã phục hồi 4 trong 5 cm bị kéo dãn.",
+        "en": "At measurement the strip has contracted 4 cm but remains 1 cm longer. It has recovered 4 of the 5 cm extension."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dữ liệu giả định tại một thời điểm sau khi thả. Chưa thể kết luận biến dạng còn lại là vĩnh viễn.",
+    "en": "Model readings are taken at one time after release. We cannot yet call the residual deformation permanent."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần độ dãn đã phục hồi chiếm bao nhiêu phần trăm độ dãn lúc kéo?",
+      "en": "What percentage of the extension has been recovered?"
+    },
+    "choices": [
+      {
+        "vi": "40%",
+        "en": "40%"
+      },
+      {
+        "vi": "80%",
+        "en": "80%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chia 4 cm cho 5 cm, không chia cho chiều dài ban đầu 10 cm.",
+      "en": "Divide 4 cm by the 5 cm extension rather than the original 10 cm length."
+    }
+  },
+  "apply": {
+    "vi": "Tính lại tỉ lệ nếu sau một phút dải còn dài 10,5 cm.",
+    "en": "Recalculate if the strip measures 10.5 cm after one minute."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H60M10 30H85M10 50H65\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M60 5V55\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
