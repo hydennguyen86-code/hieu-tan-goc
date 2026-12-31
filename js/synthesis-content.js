@@ -64240,5 +64240,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M3 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><path d=\"M23 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/><path d=\"M43 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><path d=\"M63 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"24\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><path d=\"M83 16h14v28h-14Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"24\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3175",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-drag",
+  "title": {
+    "vi": "Đạp nhanh gấp đôi cần công suất gấp mấy lần?",
+    "en": "How much more power does doubling cycling speed take?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-drag",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực cản trong hầm gió",
+          "en": "Wind tunnel drag"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Công suất thắng lực cản",
+          "en": "Power against drag"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Nhân ba thừa số bằng nhau",
+          "en": "Multiply three equal factors"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình xe đạp ở không khí đứng yên, giữ nguyên tư thế và coi lực cản tỉ lệ với bình phương tốc độ.",
+        "en": "For a cyclist in still air, keep posture fixed and assume drag scales with speed squared."
+      }
+    ],
+    [
+      {
+        "vi": "Khi tốc độ tăng gấp đôi, lực cản gấp 4. Công suất bằng lực cản nhân tốc độ nên gấp 8. Ba thanh biểu diễn các hệ số 1, 4 và 8.",
+        "en": "Doubling speed quadruples drag. Power equals drag times speed, so it rises eightfold. Bars show factors of 1, 4 and 8."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét công suất chống lực cản không khí, bỏ qua ma sát lăn và độ dốc.",
+    "en": "Only aerodynamic power is included. Rolling resistance and slope are excluded."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở 5 m mỗi giây cần 15 W để thắng lực cản. Ở 10 m mỗi giây cần bao nhiêu?",
+      "en": "At 5 metres per second drag takes 15 W. What about 10 metres per second?"
+    },
+    "choices": [
+      {
+        "vi": "120 W",
+        "en": "120 W"
+      },
+      {
+        "vi": "60 W",
+        "en": "60 W"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "15 × 2³ = 120 W. Nhân 4 mới chỉ tính sự thay đổi của lực.",
+      "en": "15 × 2³ = 120 W. A factor of four accounts only for the force change."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tốc độ tăng gấp ba trong cùng mô hình, tìm hai hệ số tăng của lực và công suất.",
+    "en": "Triple speed in the same model and find the factors for force and power."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H20M10 30H50M10 50H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3176",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-hologram",
+  "title": {
+    "vi": "Che bớt tấm toàn ảnh có cắt mất góc cảnh?",
+    "en": "Does masking a hologram crop the scene?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-hologram",
+        "tone": "gold",
+        "label": {
+          "vi": "Tấm ghi nhận ánh sáng từ nhiều điểm",
+          "en": "Light from many points reaches the plate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-interference",
+        "tone": "blue",
+        "label": {
+          "vi": "Vân ghi thông tin về sóng",
+          "en": "Fringes encode wave information"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Tính phần diện tích còn mở",
+          "en": "Find the exposed fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở mô hình này ánh sáng từ mỗi điểm vật đến khắp tấm ghi và giao thoa với sóng tham chiếu. Các nét dọc chỉ minh họa vân.",
+        "en": "In this model light from every object point reaches the entire plate and interferes with a reference wave. Vertical lines symbolise fringes."
+      }
+    ],
+    [
+      {
+        "vi": "Tấm 8 cm × 4 cm chỉ để hở ô cam 4 cm × 2 cm. Ô đó vẫn chứa thông tin về mọi điểm vật, nhưng góc nhìn có thể hẹp hơn.",
+        "en": "Only a 4 cm by 2 cm orange window remains open on an 8 cm by 4 cm plate. It still encodes every object point, but the viewing range may narrow."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Phần diện tích mở không cho biết trực tiếp phần cảnh nhìn thấy.",
+    "en": "The open area fraction does not directly specify the visible scene fraction."
+  },
+  "check": {
+    "question": {
+      "vi": "Ô cam chiếm bao nhiêu diện tích tấm ghi?",
+      "en": "What fraction of the plate is orange?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      },
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi chiều giảm một nửa nên diện tích còn 8 trong 32 cm².",
+      "en": "Halving both dimensions leaves 8 out of 32 square centimetres."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một cửa sổ khác cùng diện tích ô cam nhưng dài bằng cả tấm. Chiều rộng còn bao nhiêu?",
+    "en": "Draw a window of equal area spanning the full plate length. How wide is it?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H50V30H10Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 12V48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 10V50M10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3177",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-electron-microscope",
+  "title": {
+    "vi": "Ảnh phóng to có làm hạt bụi lớn lên?",
+    "en": "Does enlarging a micrograph make the particle grow?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-electron-microscope",
+        "tone": "gold",
+        "label": {
+          "vi": "Đọc ảnh hiển vi điện tử",
+          "en": "Read an electron micrograph"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "blue",
+        "label": {
+          "vi": "Thanh chuẩn đi cùng ảnh",
+          "en": "Scale bars resize with images"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So độ dài bằng tỉ số",
+          "en": "Compare lengths by ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai hàng là cùng một hạt bụi ở hai cỡ in. Mỗi thanh cam biểu diễn 100 nm. Thanh xanh là đường kính trên ảnh.",
+        "en": "Both rows show one dust particle at two print sizes. Each orange bar stands for 100 nm. Teal marks image diameter."
+      }
+    ],
+    [
+      {
+        "vi": "Bản trên đo được 60 và 15 mm, bản dưới 80 và 20 mm. Đường kính luôn gấp bốn lần thanh chuẩn.",
+        "en": "The upper print measures 60 and 15 mm, the lower 80 and 20 mm. Diameter is four scale bars in both."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Phóng to bản in không tạo thêm chi tiết mà máy chưa phân giải được.",
+    "en": "Enlarging a print cannot reveal detail unresolved by the instrument."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường kính thật của hạt trong bản dưới là bao nhiêu?",
+      "en": "What is the actual diameter in the lower print?"
+    },
+    "choices": [
+      {
+        "vi": "800 nm",
+        "en": "800 nm"
+      },
+      {
+        "vi": "400 nm",
+        "en": "400 nm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "80 chia 20 bằng 4 nên đường kính là 4 × 100 nm.",
+      "en": "80 divided by 20 is 4, so the diameter is 4 × 100 nm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ảnh được in lại với thanh chuẩn dài 12 mm, đường kính trên giấy phải dài bao nhiêu để giữ đúng tỉ lệ?",
+    "en": "If the scale bar prints at 12 mm, what printed diameter preserves the ratio?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 11H70M10 37H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H25M10 48H30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
