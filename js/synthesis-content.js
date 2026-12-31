@@ -56056,5 +56056,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 5V51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 47L31 23H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 23L84 9\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3082",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-steelyard",
+  "title": {
+    "vi": "Quả cân nhỏ cân bằng được món hàng lớn thế nào?",
+    "en": "How can a small counterweight balance a heavier load?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-steelyard",
+        "tone": "gold",
+        "label": {
+          "vi": "Điểm treo hàng cách trục 6 cm",
+          "en": "Load hangs 6 cm from the pivot"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "blue",
+        "label": {
+          "vi": "Quả cân 0,5 kg cách trục 24 cm",
+          "en": "A 0.5 kg weight hangs 24 cm out"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Hai moment cân bằng",
+          "en": "The torques balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dấu chấm là trục. Bỏ qua khối lượng thanh và dây. Khi thanh nằm ngang, hai cánh tay đòn có tỉ lệ 1 : 4.",
+        "en": "The dot is the pivot. Ignore beam and string masses. On the horizontal beam the lever arms have ratio 1 to 4."
+      }
+    ],
+    [
+      {
+        "vi": "Ở cùng nơi, trọng lượng tỉ lệ với khối lượng. Khối lượng hàng là 0,5 × 24 : 6 = 2 kg.",
+        "en": "At one location weight scales with mass. The load mass is 0.5 × 24 ÷ 6 = 2 kg."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giữ nguyên quả cân và điểm treo hàng, số chỉ khối lượng tỉ lệ với khoảng cách từ trục đến quả cân.",
+    "en": "For the same weight and load hook, the mass reading scales with the counterweight distance from the pivot."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cân bằng khi quả cân cách trục 18 cm thì hàng nặng bao nhiêu?",
+      "en": "If balance occurs at 18 cm, what is the load mass?"
+    },
+    "choices": [
+      {
+        "vi": "2,5 kg",
+        "en": "2.5 kg"
+      },
+      {
+        "vi": "1,5 kg",
+        "en": "1.5 kg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Quả cân ở xa trục gấp ba lần hàng. Khối lượng hàng bằng ba lần 0,5 kg.",
+      "en": "The counterweight is three times as far from the pivot. The load is three times 0.5 kg."
+    }
+  },
+  "apply": {
+    "vi": "Đánh dấu vị trí quả cân cho món hàng 1 kg.",
+    "en": "Mark the counterweight position for a 1 kg load."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 21H94M26 21L20 10H32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 21V36M74 21V36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 36H22V52H6ZM70 36H78V44H70Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"21\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3083",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-diffraction",
+  "title": {
+    "vi": "Vì sao âm trầm dễ vòng qua cửa hơn âm cao?",
+    "en": "Why does low sound spread around a doorway more readily?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-diffraction",
+        "tone": "gold",
+        "label": {
+          "vi": "Cửa rộng 1 m",
+          "en": "A doorway 1 metre wide"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Âm trầm có bước sóng dài hơn",
+          "en": "Lower pitch means longer wavelength"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So bước sóng với bề rộng cửa",
+          "en": "Compare wavelength with doorway width"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Giả sử âm truyền với tốc độ 340 m mỗi giây. Ở 340 Hz bước sóng là 1 m. Ở 3 400 Hz bước sóng là 0,1 m.",
+        "en": "Assume sound travels at 340 metres per second. Wavelength is 1 m at 340 Hz and 0.1 m at 3,400 Hz."
+      }
+    ],
+    [
+      {
+        "vi": "Khi bước sóng gần bằng bề rộng cửa, sự lan rộng sau cửa rõ hơn so với khi bước sóng rất ngắn.",
+        "en": "Spreading beyond the opening is more pronounced when wavelength is comparable to its width than when it is much shorter."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các cung cam phác mặt sóng sau khe. Mô hình bỏ qua phản xạ từ tường.",
+    "en": "Orange arcs sketch wavefronts beyond the gap. The model ignores wall reflections."
+  },
+  "check": {
+    "question": {
+      "vi": "Giữ tốc độ truyền, giảm tần số từ 340 Hz xuống 170 Hz. Bước sóng mới là bao nhiêu?",
+      "en": "At fixed speed lower the frequency from 340 Hz to 170 Hz. What is the new wavelength?"
+    },
+    "choices": [
+      {
+        "vi": "2 m",
+        "en": "2 m"
+      },
+      {
+        "vi": "0,5 m",
+        "en": "0.5 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tần số giảm một nửa nên bước sóng tăng gấp đôi. Lấy 340 chia 170 được 2.",
+      "en": "Halving frequency doubles wavelength. Dividing 340 by 170 gives 2."
+    }
+  },
+  "apply": {
+    "vi": "Tính tỉ số bước sóng trên bề rộng cửa cho cả ba tần số.",
+    "en": "Calculate wavelength divided by doorway width for all three frequencies."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M32 5V24M32 36V55\" fill=\"none\" stroke=\"#075985\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 8V52M20 8V52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 19Q50 30 38 41M46 10Q68 30 46 50M57 4Q85 30 57 56\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3084",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-airfryer",
+  "title": {
+    "vi": "Mất 20% khối lượng thì đã mất bao nhiêu phần trăm nước?",
+    "en": "If mass drops by 20%, what percentage of the water is gone?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-airfryer",
+        "tone": "gold",
+        "label": {
+          "vi": "Mẫu ban đầu nặng 100 g",
+          "en": "A sample initially weighs 100 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Có 50 g nước và 50 g chất khô",
+          "en": "It has 50 g water and 50 g dry matter"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Sau khi sấy còn 80 g",
+          "en": "After drying it weighs 80 g"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Không khí chuyển động cuốn hơi nước đi. Trong mô hình chỉ nước thoát ra. Màu cam là chất khô, xanh là nước.",
+        "en": "Moving air carries vapour away. Only water leaves in this model. Orange is dry matter and blue is water."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu mất 20 g trong 100 g ban đầu. So với 50 g nước ban đầu, lượng mất là 20 : 50 = 40%.",
+        "en": "The sample loses 20 g out of 100 g. Relative to the initial 50 g of water, the loss is 20 ÷ 50 = 40%."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Phần xám biểu diễn nước đã mất. Đổi mẫu số thì ý nghĩa phần trăm cũng đổi.",
+    "en": "Grey marks water lost. Changing the denominator changes what the percentage means."
+  },
+  "check": {
+    "question": {
+      "vi": "Nước chiếm bao nhiêu phần trăm khối lượng mẫu sau sấy?",
+      "en": "What percentage of the remaining sample is water?"
+    },
+    "choices": [
+      {
+        "vi": "37,5%",
+        "en": "37.5%"
+      },
+      {
+        "vi": "60%",
+        "en": "60%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn 30 g nước trong 80 g mẫu. Tỉ lệ 60% chỉ so lượng nước còn lại với lượng nước ban đầu.",
+      "en": "There are 30 g of water in 80 g of sample. The 60% figure compares remaining water with initial water."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thanh thứ ba nếu mẫu mất thêm 10 g nước.",
+    "en": "Draw a third bar for a further loss of 10 g of water."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 43H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 15H50M10 43H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M50 15H90M50 43H74\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
