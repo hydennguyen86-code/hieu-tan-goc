@@ -89056,5 +89056,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 8V50H40V8M60 8V50H88V8\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 45H36M16 35H36M16 25H36\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 45H84\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3457",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-power",
+  "title": {
+    "vi": "Bơm nước lên bồn vườn trường cần bao nhiêu công suất có ích?",
+    "en": "How much useful power lifts water to the school garden tank?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "gold",
+        "label": {
+          "vi": "Công suất có ích",
+          "en": "Useful power"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-weight-tension",
+        "tone": "blue",
+        "label": {
+          "vi": "Trọng lượng nước",
+          "en": "Water weight"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi phút thành giây",
+          "en": "Convert minutes to seconds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong 2 phút, bơm đưa 60 kg nước lên cao thêm 6 m. Lấy trọng lượng mỗi kilôgam là 10 N. Cả lượng nước nặng 600 N.",
+        "en": "In 2 minutes a pump lifts 60 kg of water by 6 m. Take each kilogram to weigh 10 N. The full load weighs 600 N."
+      }
+    ],
+    [
+      {
+        "vi": "Đoạn cam là độ cao tăng thêm. Công nâng nước bằng trọng lượng nhân độ cao. Chia công đó cho thời gian tính bằng giây.",
+        "en": "Orange marks the vertical rise. Multiply weight by height to find lifting work. Divide that work by time in seconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ tính phần tăng thế năng. Điện năng cấp cho bơm còn phải bù hao phí.",
+    "en": "Count only the gain in potential energy. Electrical input must also cover losses."
+  },
+  "check": {
+    "question": {
+      "vi": "Công suất nâng nước trung bình là bao nhiêu?",
+      "en": "What is the mean lifting power?"
+    },
+    "choices": [
+      {
+        "vi": "30 W",
+        "en": "30 W"
+      },
+      {
+        "vi": "60 W",
+        "en": "60 W"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Công có ích là 600 × 6 = 3 600 J. Hai phút là 120 giây nên công suất là 3 600 chia 120 bằng 30 W.",
+      "en": "Useful work is 600 × 6 = 3,600 J. Two minutes is 120 seconds so dividing 3,600 by 120 gives 30 W."
+    }
+  },
+  "apply": {
+    "vi": "Nếu vẫn nâng lượng nước ấy lên cùng độ cao trong một phút, công và công suất thay đổi thế nào?",
+    "en": "Lift the same water to the same height in one minute. How do work and power change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 50H34V38H6ZM65 8H93V20H65Z\" fill=\"#bae6fd\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 42H48V14H77L72 10M77 14L72 18\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 14V42M53 14H59M53 42H59\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3458",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-electric-power",
+  "title": {
+    "vi": "Bơm nâng nước với 30 W, sao đồng hồ điện báo 50 W?",
+    "en": "Why does a pump delivering 30 W draw 50 W?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "gold",
+        "label": {
+          "vi": "Công suất điện",
+          "en": "Electrical power"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-rooftop-solar",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguồn điện mặt trời",
+          "en": "Solar supply"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu suất bơm",
+          "en": "Pump efficiency"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nguồn điện mặt trời qua bộ điều khiển cấp cho bơm dòng điện một chiều 2 A ở hiệu điện thế 25 V. Tích hai số là công suất điện vào.",
+        "en": "A solar supply through a controller delivers 2 A of direct current at 25 V to the pump. Their product gives input power."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh xanh lá là 50 W điện vào. Thanh xanh dương là 30 W nâng nước. Cam là phần còn lại, gồm cả nhiệt và chuyển động rối của nước.",
+        "en": "Teal shows 50 W input. Blue shows 30 W lifting water. Orange is the rest, including heating and turbulent water motion."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tính từ đầu điện vào của bơm, không tính hiệu suất của tấm pin.",
+    "en": "Start at the electrical input of the pump. Panel efficiency is outside this calculation."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm công suất điện dùng để tăng thế năng nước?",
+      "en": "What percentage of electrical power increases water potential energy?"
+    },
+    "choices": [
+      {
+        "vi": "40%",
+        "en": "40%"
+      },
+      {
+        "vi": "60%",
+        "en": "60%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy 30 chia 50 được 0,6. Phần còn lại là 20 W, chiếm 40% điện vào.",
+      "en": "Dividing 30 by 50 gives 0.6. The remaining 20 W is 40% of input."
+    }
+  },
+  "apply": {
+    "vi": "Trong 120 giây chạy ổn định, tính điện năng vào và phần tăng thế năng theo joule. Đối chiếu với bài bơm nước lớp 10.",
+    "en": "For 120 seconds of steady operation calculate electrical input and potential energy gained in joules. Compare with the grade 10 pump problem."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 32H58\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 49H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3459",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-states",
+  "title": {
+    "vi": "Nắp bồn khô lúc đóng, vì sao mặt dưới lại có giọt nước?",
+    "en": "Why do drops appear under a tank lid that started dry?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-states",
+        "tone": "gold",
+        "label": {
+          "vi": "Chuyển thể của nước",
+          "en": "Water changing state"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Vòng tuần hoàn nhỏ",
+          "en": "A miniature water cycle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-latent",
+        "tone": "green",
+        "label": {
+          "vi": "Nhiệt khi ngưng tụ",
+          "en": "Heat of condensation"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong bồn kín, một phần nước mặt thoáng bay hơi. Khi hơi nước gặp mặt dưới nắp đủ lạnh, nó có thể ngưng tụ thành giọt.",
+        "en": "In a closed tank some surface water evaporates. Water vapour can condense into drops against a sufficiently cool lid."
+      }
+    ],
+    [
+      {
+        "vi": "Mũi tên lên biểu diễn bay hơi, mũi tên xuống là giọt rơi lại. Khi ngưng tụ, nước truyền nhiệt cho môi trường xung quanh.",
+        "en": "The upward arrow represents evaporation and the downward one a returning drop. Condensing water releases heat to its surroundings."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử 5 g nước bay hơi, sau đó 3 g trong số này ngưng tụ trên nắp và chưa rơi xuống. Không có nước ra ngoài.",
+    "en": "Suppose 5 g evaporate and 3 g of that vapour condense on the lid before any drops fall. No water escapes."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong 5 g vừa bay hơi, bao nhiêu còn ở thể khí?",
+      "en": "Of the 5 g that evaporated, how much is still vapour?"
+    },
+    "choices": [
+      {
+        "vi": "5 g",
+        "en": "5 g"
+      },
+      {
+        "vi": "2 g",
+        "en": "2 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba gam đã trở lại thể lỏng trên nắp. Hai gam còn ở thể khí. Tổng khối lượng nước trong bồn không đổi.",
+      "en": "Three grams are liquid again on the lid. Two remain vapour. Total water mass in the tank stays constant."
+    }
+  },
+  "apply": {
+    "vi": "Nếu 1 g từ nắp rơi xuống, ghi lại lượng nước của nhóm 5 g ở ba nơi gồm nắp, không khí và đáy bồn.",
+    "en": "If 1 g drops from the lid, account for the original 5 g on the lid, in the air and at the bottom."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 14V52H88V14M8 14L92 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 42H86V50H14Z\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 38V21L26 26M30 21L34 26M65 20V36L61 31M65 36L69 31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"65\" cy=\"14\" r=\"3\" fill=\"#0369a1\"/><circle cx=\"77\" cy=\"12\" r=\"3\" fill=\"#0369a1\"/></svg>"
+  }
 }
 ];
