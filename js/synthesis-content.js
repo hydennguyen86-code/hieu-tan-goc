@@ -59488,5 +59488,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 50V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M23 50V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M33 50V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M43 50V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M58 50V8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M68 50V38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M78 50V47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M88 50V47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3121",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-spin",
+  "title": {
+    "vi": "Giọt nước vừa rời lồng giặt đi theo hướng nào?",
+    "en": "Which way does a droplet leave a spinning drum?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-spin",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhìn dọc theo trục quay",
+          "en": "View along the rotation axis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Giọt nước ở mép phải",
+          "en": "Drop at the right edge"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-line-circle",
+        "tone": "green",
+        "label": {
+          "vi": "Vận tốc tiếp tuyến với đường tròn",
+          "en": "Velocity is tangent to the circle"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lồng quay ngược chiều kim đồng hồ trong hình. Trước khi rời lỗ, giọt nước chuyển động cùng lồng.",
+        "en": "The drum turns anticlockwise in this view. Just before release the drop moves with the drum."
+      }
+    ],
+    [
+      {
+        "vi": "Bán kính hướng sang phải. Tiếp tuyến vuông góc với bán kính nên vận tốc ban đầu hướng lên trên hình.",
+        "en": "The radius points right. The tangent is perpendicular to it, so the initial velocity points up on the page."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình mô tả hướng ngay lúc rời lồng. Quỹ đạo sau đó còn phụ thuộc trọng lực và lực cản.",
+    "en": "This is the direction at release. Gravity and drag can affect the subsequent path."
+  },
+  "check": {
+    "question": {
+      "vi": "Giữ chiều quay. Nếu giọt rời ở điểm cao nhất trên hình, vận tốc ban đầu hướng đâu?",
+      "en": "With the same rotation, which way does a drop leave at the top of the diagram?"
+    },
+    "choices": [
+      {
+        "vi": "Sang trái",
+        "en": "Left"
+      },
+      {
+        "vi": "Lên trên",
+        "en": "Up"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ở đỉnh, bán kính thẳng đứng nên tiếp tuyến nằm ngang. Chiều quay chọn hướng trái.",
+      "en": "At the top the radius is vertical and the tangent horizontal. The rotation selects leftward motion."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ tiếp tuyến và mũi tên vận tốc ở điểm thấp nhất.",
+    "en": "Draw the tangent and velocity arrow at the lowest point."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"36\" cy=\"30\" r=\"24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M36 30H60M53 30V23H60\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 30V5L55 10M60 5L65 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3122",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-oneway",
+  "title": {
+    "vi": "Đổi bên bật đèn, hiệu ứng kính một chiều có đổi không?",
+    "en": "Does swapping the brighter room reverse the one-way mirror effect?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-oneway",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính vừa phản xạ vừa truyền sáng",
+          "en": "Glass both reflects and transmits"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Mô hình phản xạ 60%, truyền 40%",
+          "en": "Model reflects 60% and transmits 40%"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So hai phần ánh sáng tới mắt",
+          "en": "Compare the two contributions reaching the eye"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mũi tên xanh mô tả tia phản xạ, cam là tia truyền qua. Giả sử kính như nhau ở hai phía, không hấp thụ.",
+        "en": "Green shows reflection and orange transmission. Assume identical behaviour on both sides with no absorption."
+      }
+    ],
+    [
+      {
+        "vi": "Phòng trái có mức sáng 100 đơn vị, phòng phải 10. Bên trái nhận 60 đơn vị phản xạ từ phòng mình và 4 đơn vị truyền từ phòng kia.",
+        "en": "Left brightness is 100 units and right brightness 10. On the left, 60 reflected units compete with 4 transmitted units."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trong mô hình, hình ảnh nào sáng hơn thường dễ thấy hơn. Tỉ lệ này chỉ để minh họa.",
+    "en": "In this model the brighter image tends to dominate. These fractions are illustrative."
+  },
+  "check": {
+    "question": {
+      "vi": "Đổi mức sáng hai phòng. Bên trái bây giờ nhận bao nhiêu đơn vị truyền từ bên phải?",
+      "en": "Swap the brightness levels. How many units now reach the left by transmission from the right?"
+    },
+    "choices": [
+      {
+        "vi": "60 đơn vị",
+        "en": "60 units"
+      },
+      {
+        "vi": "40 đơn vị",
+        "en": "40 units"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bên phải nay có 100 đơn vị. Phần truyền qua bằng 40% của 100.",
+      "en": "The right now has 100 units. The transmitted portion is 40% of 100."
+    }
+  },
+  "apply": {
+    "vi": "Tính phần phản xạ bên trái sau khi đổi rồi so hai hình.",
+    "en": "Calculate the new left reflection and compare the two images."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 6V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 42L50 20L12 7M18 6L12 7L15 13\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 20L90 7L85 14M90 7L82 5\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3123",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-bands",
+  "title": {
+    "vi": "Vì sao hai LED có thể phát hai màu khác nhau?",
+    "en": "Why can two LEDs emit different colours?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-bands",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai khe năng lượng khác nhau",
+          "en": "Two different energy gaps"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-quantum",
+        "tone": "blue",
+        "label": {
+          "vi": "Photon mang năng lượng chuyển mức",
+          "en": "Photon carries the transition energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tần số tăng theo năng lượng photon",
+          "en": "Frequency scales with photon energy"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai mũi tên biểu diễn mức giảm năng lượng 2 eV và 3 eV. Giả sử mỗi lần chuyển mức phát một photon mang trọn phần năng lượng đó.",
+        "en": "Arrows show energy drops of 2 eV and 3 eV. Assume each transition emits one photon carrying the full drop."
+      }
+    ],
+    [
+      {
+        "vi": "Theo E = hf, photon bên phải có tần số bằng 3 : 2 = 1,5 lần bên trái.",
+        "en": "By E = hf the right photon has 3 ÷ 2 = 1.5 times the frequency of the left one."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sơ đồ giản lược chỉ so năng lượng mỗi photon. Độ sáng còn phụ thuộc số photon phát ra.",
+    "en": "This simplified diagram compares individual photon energies. Brightness also depends on photon output."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong chân không, photon bên nào có bước sóng ngắn hơn?",
+      "en": "Which side has the shorter wavelength in vacuum?"
+    },
+    "choices": [
+      {
+        "vi": "Bên trái",
+        "en": "Left"
+      },
+      {
+        "vi": "Bên phải",
+        "en": "Right"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng tốc độ truyền, tần số lớn hơn ứng với bước sóng ngắn hơn.",
+      "en": "At equal propagation speed a higher frequency means a shorter wavelength."
+    }
+  },
+  "apply": {
+    "vi": "Tìm tỉ số bước sóng bên phải so với bên trái.",
+    "en": "Find the ratio of the right wavelength to the left wavelength."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H43M57 48H92M8 28H43M57 18H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 28V48M20 43L25 48L30 43M75 18V48M70 43L75 48L80 43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
