@@ -62920,5 +62920,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9V51M90 6V54\" fill=\"none\" stroke=\"#075985\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 18H88L80 12M88 18L80 24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 42H11L19 36M11 42L19 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3160",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bow",
+  "title": {
+    "vi": "Phần năng lượng còn lại đi đâu khi cung bật lại?",
+    "en": "Where does the remaining energy go when a bow springs back?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bow",
+        "tone": "gold",
+        "label": {
+          "vi": "Cánh cung tích trữ năng lượng",
+          "en": "Bow limbs store energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiều vật cùng chuyển động",
+          "en": "Several parts move"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc phần trăm năng lượng",
+          "en": "Read the energy shares"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, thanh trên là 20 J thế năng đàn hồi. Khi tên rời dây, tên mang 15 J động năng.",
+        "en": "In a simulation the top bar represents 20 J of elastic energy. The arrow carries 15 J of kinetic energy as it leaves the string."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh dưới có phần xanh chiếm 75%. Phần cam gồm năng lượng còn trong cung và dây cùng năng lượng truyền ra môi trường.",
+        "en": "Teal covers 75% of the lower bar. Orange includes energy left in the bow and string and energy transferred to the surroundings."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Không thể quy hết phần cam cho âm thanh vì dây và cánh cung vẫn rung.",
+    "en": "Sound alone cannot account for the orange share because the string and limbs still vibrate."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chỉ tính 15 J của tên, ta bỏ sót bao nhiêu năng lượng?",
+      "en": "How much energy is missed if we count only the 15 J in the arrow?"
+    },
+    "choices": [
+      {
+        "vi": "25 J",
+        "en": "25 J"
+      },
+      {
+        "vi": "5 J",
+        "en": "5 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Phần còn lại là 20 − 15 = 5 J, tức 25% của 20 J.",
+      "en": "The remainder is 20 − 15 = 5 J, or 25% of 20 J."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại thanh dưới nếu mô phỏng ghi nhận tên mang 16 J trong cùng tổng 20 J. Ghi tỉ lệ mới.",
+    "en": "Redraw the lower bar for an arrow carrying 16 J out of the same 20 J. Label the new shares."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V22H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36H70V48H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 36H90V48H70Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3161",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-stethoscope",
+  "title": {
+    "vi": "Ống nghe dài hơn có làm nhịp chậm lại?",
+    "en": "Does a longer listening tube slow the beat?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-stethoscope",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai ống dẫn cùng tiếng gõ",
+          "en": "Two tubes carry the same taps"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Sóng âm cần thời gian truyền",
+          "en": "Sound propagation takes time"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Độ trễ khác khoảng giữa hai nhịp",
+          "en": "Delay differs from beat spacing"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình dùng ống dài 34 cm và 68 cm. Coi vận tốc âm trong cả hai là 340 m mỗi giây.",
+        "en": "The model uses 34 cm and 68 cm tubes. Assume sound travels at 340 metres per second in both."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi tiếng gõ đến sau 1 mili giây qua ống ngắn và 2 mili giây qua ống dài. Mọi tiếng qua cùng ống đều trễ như nhau.",
+        "en": "Each tap arrives after 1 millisecond in the short tube and 2 in the long tube. All taps in one tube have the same delay."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình bỏ qua phản xạ trong ống và chỉ xét thời điểm âm đến lần đầu.",
+    "en": "The model ignores internal reflections and considers only first arrivals."
+  },
+  "check": {
+    "question": {
+      "vi": "Gõ ở mốc 0 và 500 mili giây. Hai âm qua ống dài đến cách nhau bao lâu?",
+      "en": "Tap at 0 and 500 milliseconds. How far apart are arrivals through the long tube?"
+    },
+    "choices": [
+      {
+        "vi": "500 mili giây",
+        "en": "500 milliseconds"
+      },
+      {
+        "vi": "502 mili giây",
+        "en": "502 milliseconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai mốc đến là 2 và 502 mili giây. Hiệu vẫn là 500 mili giây.",
+      "en": "Arrivals are at 2 and 502 milliseconds. Their difference remains 500 milliseconds."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng thời điểm nhận ba tiếng gõ cách đều 200 mili giây qua từng ống, bắt đầu gõ ở mốc 0.",
+    "en": "Tabulate arrival times in each tube for three taps spaced 200 milliseconds apart starting at zero."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"42\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"42\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3162",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-runlantern",
+  "title": {
+    "vi": "Một bóng đi qua có phải đèn quay trọn vòng?",
+    "en": "Does one passing shadow mean a full turn?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-runlantern",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí nóng làm quay cánh đèn",
+          "en": "Rising warm air turns the vanes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Bốn hình chia đều một vòng",
+          "en": "Four figures evenly spaced"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-gcd-lcm",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm lần trùng hai nhịp",
+          "en": "Find when two rhythms coincide"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình đèn kéo quân, bốn hình giống nhau cách nhau 90°. Trục quay đều một vòng trong 12 giây.",
+        "en": "In the lantern model four identical figures are 90° apart. The shaft turns steadily once every 12 seconds."
+      }
+    ],
+    [
+      {
+        "vi": "Cứ 3 giây một hình qua vạch xanh. Máy ảnh chụp mỗi 4 giây. Lúc đầu máy chụp đúng một hình ở vạch.",
+        "en": "A figure crosses the teal mark every 3 seconds. A camera shoots every 4 seconds, starting with a figure exactly at the mark."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một hình cụ thể trở lại sau 12 giây dù bóng giống nhau xuất hiện thường xuyên hơn.",
+    "en": "One specific figure returns after 12 seconds even though identical shadows appear more often."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau bao lâu máy chụp đúng lúc một hình ở vạch lần tiếp theo?",
+      "en": "When will the camera next catch a figure exactly at the mark?"
+    },
+    "choices": [
+      {
+        "vi": "12 giây",
+        "en": "12 seconds"
+      },
+      {
+        "vi": "4 giây",
+        "en": "4 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bội chung nhỏ nhất của 3 và 4 là 12. Ảnh ở giây 4 và 8 đều lệch nhịp.",
+      "en": "The least common multiple of 3 and 4 is 12. Frames at seconds 4 and 8 miss the crossing."
+    }
+  },
+  "apply": {
+    "vi": "Đổi sang sáu hình cách đều và giữ tốc độ quay. Ảnh ở giây 4 có bắt được hình ở vạch không? Có phải hình ban đầu không?",
+    "en": "Switch to six evenly spaced figures at the same speed. Will the frame at second 4 catch a figure at the mark? Is it the original one?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 8V52M28 30H72\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"8\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"52\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><path d=\"M84 22V38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
