@@ -88264,5 +88264,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"20\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"40\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"60\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"70\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"80\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"10\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3448",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-epidemic",
+  "title": {
+    "vi": "Bản tin ghi số mới hay tổng từ đầu?",
+    "en": "New reports or the total so far?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-epidemic",
+        "tone": "gold",
+        "label": {
+          "vi": "Theo dõi dịch bệnh",
+          "en": "Outbreak reporting"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Số mới từng tuần",
+          "en": "Weekly counts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần trăm thay đổi",
+          "en": "Percentage change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bản tin có thể ghi số ca mới được báo cáo trong tuần hoặc số cộng dồn từ đầu đợt. Hai số trả lời hai câu hỏi khác nhau.",
+        "en": "A bulletin can report new cases for the week or a running total. The two figures answer different questions."
+      }
+    ],
+    [
+      {
+        "vi": "Ba cột giả định từ trái qua phải là 20, 15 và 10 báo cáo mới. Mỗi báo cáo chỉ tính một lần.",
+        "en": "The three fictional bars show 20, 15 and 10 new reports from left to right. Each report is counted once."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số báo cáo không cho biết chính xác số người đang mắc bệnh.",
+    "en": "Report counts do not tell us exactly how many people are currently ill."
+  },
+  "check": {
+    "question": {
+      "vi": "Tuần cuối có ít hơn tuần đầu bao nhiêu phần trăm báo cáo mới?",
+      "en": "What is the percentage decrease in new reports from the first to the last week?"
+    },
+    "choices": [
+      {
+        "vi": "10%",
+        "en": "10%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Giảm 10 trên nền 20, tức một nửa. Mười là số báo cáo giảm, không phải số phần trăm.",
+      "en": "The drop is ten out of twenty, or half. Ten is the count difference, not the percentage."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ba điểm cộng dồn bắt đầu từ 0 trước tuần đầu. Vì sao đường này đi lên khi các cột thấp dần?",
+    "en": "Plot cumulative totals starting at zero before week one. Why does this line rise as the bars shrink?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 50v-40h14v40Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 50v-30h14v30Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 50v-20h14v20Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3449",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-ulcer",
+  "title": {
+    "vi": "Một hàng gạch che được bao nhiêu bề mặt?",
+    "en": "How much surface does a row of tiles cover?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-ulcer",
+        "tone": "gold",
+        "label": {
+          "vi": "Niêm mạc dạ dày",
+          "en": "Stomach lining"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-digestion",
+        "tone": "blue",
+        "label": {
+          "vi": "Lớp nhầy bảo vệ",
+          "en": "Protective mucus"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Phần bề mặt được che",
+          "en": "Covered fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dạ dày chứa dịch có tính acid. Lớp nhầy góp phần bảo vệ niêm mạc bên dưới.",
+        "en": "The stomach contains acidic fluid. Mucus helps protect the lining beneath it."
+      }
+    ],
+    [
+      {
+        "vi": "Trên tranh, chấm xám tượng trưng cho dịch vị và thanh cam là bề mặt. Sáu miếng xanh che sáu trong tám ô bằng nhau.",
+        "en": "Grey dots represent gastric fluid and the orange strip is the surface. Six teal tiles cover six of eight equal spaces."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là hình ví von về lớp chắn, không dùng để đo hay dự đoán vết loét.",
+    "en": "This barrier analogy does not measure or predict ulcers."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần bề mặt chưa có miếng che chiếm bao nhiêu?",
+      "en": "What fraction of the surface is uncovered?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      },
+      {
+        "vi": "Ba phần tư",
+        "en": "Three quarters"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn hai ô trống trong tám ô. Hai phần tám bằng một phần tư.",
+      "en": "Two of eight spaces are open. Two eighths equals one quarter."
+    }
+  },
+  "apply": {
+    "vi": "Dời một miếng ở đầu hàng vào giữa khoảng trống. Tổng phần được che có đổi không? Khoảng trống dài nhất thì sao?",
+    "en": "Move an end tile into one empty space in the middle. Does total coverage change? What about the longest gap?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 42H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 30h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 30h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 30h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 30h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 30h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M81 30h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"13\" r=\"3\" fill=\"#475569\"/><circle cx=\"35\" cy=\"13\" r=\"3\" fill=\"#475569\"/><circle cx=\"55\" cy=\"13\" r=\"3\" fill=\"#475569\"/><circle cx=\"75\" cy=\"13\" r=\"3\" fill=\"#475569\"/></svg>"
+  }
+},
+{
+  "id": "s3450",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-crispr",
+  "title": {
+    "vi": "Phiếu khảo sát sau triển lãm chỉnh sửa gene",
+    "en": "Survey after a gene editing exhibit"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-crispr",
+        "tone": "gold",
+        "label": {
+          "vi": "Chỉnh sửa gene",
+          "en": "Gene editing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc phiếu phản hồi",
+          "en": "Read feedback"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So tỉ lệ",
+          "en": "Compare proportions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Triển lãm giới thiệu CRISPR và đặt câu hỏi về trách nhiệm khi ứng dụng công nghệ. Hai lớp bỏ phiếu chọn chủ đề thảo luận tiếp.",
+        "en": "An exhibit introduces CRISPR and asks about responsible use. Two classes vote on the next discussion topic."
+      }
+    ],
+    [
+      {
+        "vi": "Xanh là phiếu chọn quyền riêng tư. Lớp trên có 12 trong 20 phiếu, lớp dưới có 8 trong 10. Phần xám là lựa chọn khác.",
+        "en": "Teal marks privacy votes. The upper class has 12 of 20 votes and the lower has 8 of 10. Grey represents other choices."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Kết quả phản ánh sở thích thảo luận của hai lớp, không đánh giá hiệu quả công nghệ.",
+    "en": "Votes reflect discussion preferences, not technology performance."
+  },
+  "check": {
+    "question": {
+      "vi": "Lớp nào có tỉ lệ chọn quyền riêng tư cao hơn?",
+      "en": "Which class has a higher share of privacy votes?"
+    },
+    "choices": [
+      {
+        "vi": "Lớp dưới",
+        "en": "Lower class"
+      },
+      {
+        "vi": "Lớp trên",
+        "en": "Upper class"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tám trên mười là 80%, cao hơn 60% của lớp trên dù có ít phiếu xanh hơn.",
+      "en": "Eight out of ten is 80%, above the upper class at 60% despite fewer teal votes."
+    }
+  },
+  "apply": {
+    "vi": "Gộp hai lớp và tính tỉ lệ phiếu xanh. Vì sao không thể lấy trung bình đơn giản của 60% và 80%?",
+    "en": "Pool the votes and find the teal share. Why not just average 60% and 80%?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H50\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H58M10 44H42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
