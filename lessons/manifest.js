@@ -305,6 +305,10 @@ KL.defineManifest({
       title: { vi: 'Áp suất trên một bề mặt', en: 'Pressure on a surface' },
       ref: { vi: 'KHTN 8 · Chương III Khối lượng riêng và áp suất', en: 'Science 8 · Chapter III Density and pressure' },
       prerequisites: [], related: ['p8-density', 'p7-friction'] },
+    { id: 'p8-mud-piles', grade: 8, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cừ tràm dưới móng: sao cọc nhỏ đỡ nổi cả căn nhà?', en: 'Little wooden piles: how do they hold a house up on mud?' },
+      ref: { vi: 'KHTN 8 · Chương III, áp suất trên một bề mặt (mở rộng)', en: 'Science 8 · Chapter III, pressure on a surface (extension)' },
+      prerequisites: ['p8-pressure'], related: ['p8-fluid-pressure'] },
     /* ---------- Grade 7 · Sinh học (docs/DOT3-SINH.md) ---------- */
     { id: 'b7-photosynthesis', grade: 7, subject: 'biology', owner: 'Opus',
       title: { vi: 'Quang hợp ở thực vật', en: 'Photosynthesis in plants' },
