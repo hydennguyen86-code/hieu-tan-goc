@@ -1368,6 +1368,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-dy-why', 'b8-cricket-song', 'vì sao đêm ấm dế gáy dồn dập, còn đêm mát tiếng gáy lại thưa hẳn', 'why a cricket chirps faster on a warm night and slows down when the air cools', 'b8dy-c1 b8dy-p1 b8dy-p2 b8dy-p3 b8dy-a1'),
+    S('b8-dy-act', 'b8-cricket-song', 'tính nhiệt độ từ số tiếng dế đếm được, đọc bảng bốn chỗ ngồi nghe và chọn chỗ hợp', 'working out the air temperature from a chirp count, reading a table of four listening spots and choosing one', 'b8dy-c2 b8dy-p4 b8dy-p5 b8dy-p6 b8dy-a2 b8dy-a3'),
     S('b8-dl-why', 'b8-forest-vine', 'vì sao cây gỗ to cao lại chết dưới một tấm lá của dây leo', 'how a thin vine with no trunk can bring down a tall tree', 'b8dl-c1 b8dl-p1 b8dl-p2 b8dl-p3 b8dl-a1'),
     S('b8-dl-act', 'b8-forest-vine', 'tính số ngày dây leo bò tới ngọn cây, đọc bảng bốn cách chăm rừng và chọn cách hợp', 'working out how many days a vine needs to reach the treetop, reading a table of four forest plans and choosing one', 'b8dl-c2 b8dl-p4 b8dl-p5 b8dl-p6 b8dl-a2 b8dl-a3'),
     S('b8-rn-why', 'b8-sea-grape', 'rong nho cần ánh sáng, nước mặn và hơi ấm trong những khoảng nào, và vì sao chỉ một thứ lệch là cả ao hỏng', 'why a seaweed that lives by light is grown under shade nets, and why one heavy rain can ruin a pond of it', 'b8rn-c1 b8rn-p1 b8rn-p2 b8rn-p3 b8rn-a1'),
