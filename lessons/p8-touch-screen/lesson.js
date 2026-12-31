@@ -443,7 +443,7 @@
                   feedback: q('Màn hình cảm ứng đâu dùng camera chụp đầu ngón tay; dưới lớp kính có lưới gì?', 'Touchscreens do not photograph your tip; what kind of grid sits under the glass?')
                 },
                 {
-                  text: q('Vì bột than làm đầu bút dẫn điện nên điện tích đi qua được tới tay cầm', 'Because carbon makes the tip conduct, so charge can pass through it to your hand'),
+                  text: q('Vì bột than làm đầu bút dẫn điện nên điện tích đi qua được sang tay người cầm', 'Because carbon makes the tip conduct, so charge can pass through it to your hand'),
                   correct: true,
                   feedback: q('Cao su thường cách điện, còn thêm bột than tạo đường dẫn điện nối lưới màn hình sang tay người cầm.', 'Plain rubber insulates, while carbon powder creates a conducting path from the screen grid to your hand.')
                 },
