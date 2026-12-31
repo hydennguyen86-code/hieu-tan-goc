@@ -72424,5 +72424,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><path d=\"M10 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3268",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-redox",
+  "title": {
+    "vi": "Vì sao tổng thay đổi số oxi hóa bằng không?",
+    "en": "Why do oxidation changes balance out?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-redox",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai nguyên tố trong MgO",
+          "en": "Two elements in MgO"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng số nguyên có dấu",
+          "en": "Add signed integers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-reactions",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm tra hệ số phản ứng",
+          "en": "Check equation coefficients"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường ngang là mức 0 của đơn chất. Trong MgO, Mg tăng từ 0 lên +2 và O giảm từ 0 xuống −2. Mỗi mũi tên tính cho một nguyên tử.",
+        "en": "The line marks zero for free elements. In MgO, Mg rises from 0 to +2 and O falls from 0 to −2. Each arrow is per atom."
+      }
+    ],
+    [
+      {
+        "vi": "Phương trình 2Mg + O₂ → 2MgO có hai nguyên tử mỗi loại. Tổng tăng là +4, tổng giảm là −4.",
+        "en": "The equation 2Mg + O₂ → 2MgO has two atoms of each element. The total rise is +4 and the total fall is −4."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên biểu diễn thay đổi số oxi hóa, không phải hướng chuyển động của nguyên tử.",
+    "en": "Arrows represent oxidation number changes rather than atomic motion."
+  },
+  "check": {
+    "question": {
+      "vi": "Theo phương trình trên, một phân tử O₂ nhận tổng cộng bao nhiêu electron?",
+      "en": "How many electrons does one O₂ molecule gain in this equation?"
+    },
+    "choices": [
+      {
+        "vi": "2",
+        "en": "2"
+      },
+      {
+        "vi": "4",
+        "en": "4"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai nguyên tử O mỗi nguyên tử nhận hai electron.",
+      "en": "Each of two oxygen atoms gains two electrons."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại sơ đồ cho bốn nguyên tử Mg tạo MgO. Ghi số phân tử O₂ cần và tổng số electron trao đổi.",
+    "en": "Redraw for four Mg atoms forming MgO. Label the number of O₂ molecules and total electrons exchanged."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 30L45 10H39M45 10V16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 30L80 50H74M80 50V44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3269",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-alcohol",
+  "title": {
+    "vi": "Cùng khung ba carbon, khác bao nhiêu nhóm OH?",
+    "en": "Same three-carbon chain, how many OH groups?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-alcohol",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhóm OH trong alcohol",
+          "en": "OH groups in alcohols"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc ba thẻ cấu tạo",
+          "en": "Read three structure cards"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Phân loại theo số nhóm OH",
+          "en": "Classify by OH count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chấm là một carbon trong mạch no. Cam đánh dấu carbon gắn một nhóm OH. Xanh là carbon không gắn OH.",
+        "en": "Each dot is a carbon in a saturated chain. Orange marks a carbon bearing one OH group. Teal means no OH group."
+      }
+    ],
+    [
+      {
+        "vi": "Từ trên xuống có một, hai và ba nhóm OH. Thẻ cuối là glycerol với mỗi carbon gắn một nhóm OH.",
+        "en": "From top to bottom the counts are one, two and three. The last card shows glycerol with one OH on each carbon."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu cam đánh dấu vị trí nhóm chức. Nó không thay carbon bằng oxygen.",
+    "en": "Orange identifies a functional group position. It does not replace carbon with oxygen."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn chọn thẻ có hai OH không gắn trên hai carbon liền nhau, lấy hàng nào?",
+      "en": "Which row has two OH groups on nonadjacent carbons?"
+    },
+    "choices": [
+      {
+        "vi": "Hàng giữa",
+        "en": "Middle row"
+      },
+      {
+        "vi": "Hàng đầu",
+        "en": "Top row"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai đầu hàng giữa có màu cam và được ngăn bởi một carbon xanh.",
+      "en": "The middle row has orange ends separated by a teal carbon."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một thẻ khác cũng có hai OH nhưng trên hai carbon liền nhau. Kiểm tra xem lật ngược thẻ có biến nó thành hàng giữa không.",
+    "en": "Draw a card with two OH groups on neighbouring carbons. Can reversing the card turn it into the middle row?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 13H87M12 30H87M12 47H87\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"47\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3270",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-ester",
+  "title": {
+    "vi": "Một phân tử chất béo có mấy chỗ nối ester?",
+    "en": "How many ester links are in one fat molecule?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-ester",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhóm chức ester",
+          "en": "Ester group"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "blue",
+        "label": {
+          "vi": "Ba nhánh trên khung glycerol",
+          "en": "Three branches on glycerol"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Từ số chỗ nối suy ra số phân tử",
+          "en": "Infer molecules from link counts"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hình lược đồ một triglyceride. Nét dọc là phần khung glycerol. Ba chấm cam biểu diễn ba nhóm ester nối với các gốc acid béo.",
+        "en": "The diagram shows a triglyceride. The vertical line is the glycerol backbone. Three orange dots represent ester groups connecting fatty acid residues."
+      }
+    ],
+    [
+      {
+        "vi": "Trong trò chơi đếm thẻ, mỗi triglyceride góp ba chấm, mỗi ester đơn chức góp một. Có x thẻ triglyceride và hai thẻ đơn chức thì tổng là 3x + 2.",
+        "en": "In a card game each triglyceride adds three dots and each monofunctional ester adds one. With x triglycerides and two single esters the total is 3x + 2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các nhánh vẽ bằng nhau để dễ đếm. Gốc acid béo trong cùng phân tử có thể khác nhau.",
+    "en": "Equal branch lengths aid counting. The fatty acid residues in a molecule may differ."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu đếm được 14 chấm với hai thẻ đơn chức thì có bao nhiêu thẻ triglyceride?",
+      "en": "With fourteen dots and two single ester cards, how many triglyceride cards are present?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "6",
+        "en": "6"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bỏ hai chấm của hai thẻ đơn chức, còn 12 chấm chia thành bốn nhóm ba.",
+      "en": "Remove two single dots and the twelve remaining dots form four triples."
+    }
+  },
+  "apply": {
+    "vi": "Giữ 14 chấm nhưng tăng số thẻ đơn chức lên năm. Vẽ lại cách chia nhóm.",
+    "en": "Keep fourteen dots but use five single ester cards. Redraw the groups."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 12V48M12 12H90M12 30H90M12 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"48\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
