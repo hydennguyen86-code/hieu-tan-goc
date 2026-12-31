@@ -88792,5 +88792,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H88M8 30H88M8 48H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 30H88M8 48H88\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3454",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-vector-sum",
+  "title": {
+    "vi": "Dây thứ ba giữ vòng trang trí theo hướng nào?",
+    "en": "Which way should the third cord pull the decoration ring?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "gold",
+        "label": {
+          "vi": "Cộng vectơ",
+          "en": "Vector addition"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Cân bằng lực",
+          "en": "Force balance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "green",
+        "label": {
+          "vi": "Đường chéo hình chữ nhật",
+          "en": "Rectangle diagonal"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình cổng hội nhìn từ trên, hai dây xanh kéo cùng một vòng sang phải 4 N và lên trên 3 N. Đường chéo cam là tổng hai vectơ lực.",
+        "en": "In a top view of a festival arch, teal cords pull one ring right with 4 N and up with 3 N. The orange diagonal is their vector sum."
+      }
+    ],
+    [
+      {
+        "vi": "Để vòng cân bằng trong mặt phẳng, lực tím phải ngược hướng và có cùng độ lớn với vectơ cam. Hai cạnh vuông góc cho phép dùng định lí Pythagore.",
+        "en": "For balance in the plane the purple force must oppose and match the orange vector. The right angle lets us use the Pythagorean theorem."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là kết quả cộng hai lực xanh, không phải một dây nữa.",
+    "en": "Orange represents the two teal forces combined, not another cord."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ lớn lực tím bằng bao nhiêu?",
+      "en": "What is the magnitude of the purple force?"
+    },
+    "choices": [
+      {
+        "vi": "7 N",
+        "en": "7 N"
+      },
+      {
+        "vi": "5 N",
+        "en": "5 N"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bình phương độ lớn là 4² + 3² = 25. Lấy căn được 5 N. Chỉ cộng thẳng độ lớn khi hai lực cùng hướng.",
+      "en": "The squared magnitude is 4² + 3² = 25. Its square root gives 5 N. Direct addition of magnitudes assumes the same direction."
+    }
+  },
+  "apply": {
+    "vi": "Đảo chiều lực 3 N, giữ lực 4 N. Vẽ lại dây tím và giải thích vì sao độ lớn vẫn thế.",
+    "en": "Reverse the 3 N force but keep the 4 N force. Redraw purple and explain why its magnitude stays the same."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M48 29H80L75 25M80 29L75 33M48 29V5L44 10M48 5L52 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 29V5H48\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 29L80 5L73 6M80 5L77 12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 29L16 53L23 52M16 53L19 46\" fill=\"none\" stroke=\"#673ab7\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"29\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3455",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-waves",
+  "title": {
+    "vi": "Vì sao loa gần khán giả lại phát muộn hơn?",
+    "en": "Why delay the speaker closer to the audience?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "gold",
+        "label": {
+          "vi": "Sóng âm",
+          "en": "Sound waves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai loa cùng phát một tiếng",
+          "en": "Two speakers playing one sound"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian truyền",
+          "en": "Travel time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một bạn đứng cuối sân cách loa chính 68 m và loa phụ 17 m. Nếu hai loa phát cùng lúc, âm từ loa phụ đến trước.",
+        "en": "A listener at the back is 68 m from the main speaker and 17 m from the secondary one. If both start together the nearer sound arrives first."
+      }
+    ],
+    [
+      {
+        "vi": "Hai đoạn xanh biểu diễn hai quãng đường tới cùng người nghe. Lấy tốc độ âm là 340 m mỗi giây. Chia từng quãng đường cho tốc độ.",
+        "en": "Teal lines show distances to the same listener. Assume sound travels at 340 metres per second. Divide each distance by speed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét âm trực tiếp tại một vị trí. Hai chấm cam là hai loa.",
+    "en": "Consider direct sound at one position only. Orange dots mark speakers."
+  },
+  "check": {
+    "question": {
+      "vi": "Loa phụ cần phát muộn bao lâu để hai tiếng đến cùng lúc?",
+      "en": "How long should the secondary speaker wait for both sounds to arrive together?"
+    },
+    "choices": [
+      {
+        "vi": "0,15 giây",
+        "en": "0.15 seconds"
+      },
+      {
+        "vi": "0,25 giây",
+        "en": "0.25 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Âm chính mất 0,20 giây và âm phụ mất 0,05 giây. Phát muộn bằng hiệu hai thời gian, không phải tổng.",
+      "en": "Travel takes 0.20 and 0.05 seconds. The delay is the difference, not the sum."
+    }
+  },
+  "apply": {
+    "vi": "Một bạn khác cách hai loa lần lượt 51 m và 17 m. Độ trễ cũ còn phù hợp không? Tính lại.",
+    "en": "Another listener is 51 m and 17 m from the speakers. Does the old delay still work? Recalculate."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M70 43H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 7V51\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"43\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3456",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-heat-capacity",
+  "title": {
+    "vi": "Pha nước cho quầy hội chợ có lấy trung bình hai nhiệt độ?",
+    "en": "Can the fair stall average two water temperatures?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-heat-capacity",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt dung riêng",
+          "en": "Specific heat capacity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Cân bằng nhiệt",
+          "en": "Thermal equilibrium"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ khối lượng",
+          "en": "Mass ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba phần nước 20 °C màu xanh được trộn với một phần nước 40 °C màu cam. Mỗi vạch là 100 g. Cả hai có cùng nhiệt dung riêng.",
+        "en": "Three blue portions at 20 °C mix with one orange portion at 40 °C. Each bar is 100 g. Both have the same specific heat capacity."
+      }
+    ],
+    [
+      {
+        "vi": "Nhiệt nước nóng mất bằng nhiệt nước lạnh nhận. Khối lượng nước lạnh gấp ba nên mức tăng nhiệt của nó chỉ bằng một phần ba mức giảm của nước nóng.",
+        "en": "Heat lost equals heat gained. The cooler water has three times the mass so its temperature rises by a third of the warmer water’s drop."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua trao đổi nhiệt với bình và môi trường.",
+    "en": "Ignore heat exchange with the jug and surroundings."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhiệt độ khi trộn đều là bao nhiêu?",
+      "en": "What is the final uniform temperature?"
+    },
+    "choices": [
+      {
+        "vi": "25 °C",
+        "en": "25 °C"
+      },
+      {
+        "vi": "30 °C",
+        "en": "30 °C"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba phần lạnh tăng mỗi phần 5 °C, một phần nóng giảm 15 °C. Hai lượng nhiệt cân bằng vì 3 × 5 = 1 × 15.",
+      "en": "Three cool portions gain 5 °C each and one warm portion loses 15 °C. Heat balances because 3 × 5 = 1 × 15."
+    }
+  },
+  "apply": {
+    "vi": "Đổi chỗ hai lượng nước, giữ hai nhiệt độ ban đầu. Dự đoán rồi kiểm tra bằng cân bằng nhiệt.",
+    "en": "Swap the masses while keeping the initial temperatures. Predict and check by balancing heat."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 8V50H40V8M60 8V50H88V8\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 45H36M16 35H36M16 25H36\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 45H84\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
