@@ -1351,6 +1351,8 @@
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
+    S('p8-cu-why', 'p8-roller-door', 'vì sao lò xo xoắn trên trục đỡ được tấm cửa nặng, và vì sao phần cửa nặng bớt đúng lúc lò xo yếu bớt', 'how a wound-up spring inside the roller lets one hand lift a heavy steel door', 'p8cu-c1 p8cu-p1 p8cu-p2 p8cu-p3 p8cu-a1'),
+    S('p8-cu-act', 'p8-roller-door', 'tính lực tay cần đẩy từ trọng lượng cửa, lực lò xo và ma sát, đọc bảng bốn bộ cửa và chọn bộ hợp', 'working out the push a hand needs from the door weight, the springs and the rubbing, reading a table of four doors and choosing one', 'p8cu-c2 p8cu-p4 p8cu-p5 p8cu-p6 p8cu-a2 p8cu-a3'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
