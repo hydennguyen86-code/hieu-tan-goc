@@ -65824,5 +65824,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 18H94V42H6Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 50L88 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3193",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-catalyst",
+  "title": {
+    "vi": "Đổi xúc tác có đổi mức năng lượng cuối?",
+    "en": "Does changing the catalyst change the final energy level?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-catalyst",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai đường phản ứng",
+          "en": "Two reaction paths"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc độ cao hai đầu",
+          "en": "Read the endpoint heights"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Tính độ thay đổi năng lượng",
+          "en": "Find the energy change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sơ đồ năng lượng của cùng phản ứng, đường xanh có đỉnh thấp hơn đường cam nên rào cản năng lượng nhỏ hơn.",
+        "en": "In this energy diagram for one reaction the teal peak is lower than the orange one, so the energy barrier is smaller."
+      }
+    ],
+    [
+      {
+        "vi": "Cả hai bắt đầu ở 40 kJ và kết thúc ở 20 kJ. Trục ngang biểu diễn tiến trình phản ứng, không đo thời gian.",
+        "en": "Both start at 40 kJ and finish at 20 kJ. Horizontal position represents reaction progress, not time."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xúc tác thay đổi con đường phản ứng. Độ cao đỉnh không phải mức năng lượng của sản phẩm.",
+    "en": "A catalyst changes the pathway. Peak height is not the energy of the products."
+  },
+  "check": {
+    "question": {
+      "vi": "Mức cuối trừ mức đầu của đường xanh là bao nhiêu?",
+      "en": "What is final minus initial energy on the teal path?"
+    },
+    "choices": [
+      {
+        "vi": "−20 kJ",
+        "en": "−20 kJ"
+      },
+      {
+        "vi": "+20 kJ",
+        "en": "+20 kJ"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "20 − 40 = −20 kJ cho cả hai đường.",
+      "en": "20 − 40 = −20 kJ on both paths."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường thứ ba có đỉnh ở giữa hai đỉnh cũ. Đánh dấu hai điểm phải giữ nguyên.",
+    "en": "Draw a third path peaking between the two original peaks. Mark both points that must stay fixed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 36H18Q46 -12 82 48H94\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 36H18Q46 0 82 48H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3194",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-essential-oil",
+  "title": {
+    "vi": "Đọc lượng tinh dầu bằng chiều cao được không?",
+    "en": "Can layer height tell us the oil volume?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-essential-oil",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai lớp chất lỏng",
+          "en": "Two liquid layers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-separation",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc ranh giới giữa hai lớp",
+          "en": "Locate the interface"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Thể tích tỉ lệ với chiều cao",
+          "en": "Volume scales with height"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong hình, tinh dầu nhẹ hơn nước và tách thành lớp vàng phía trên. Bình hình trụ thẳng đứng có tiết diện trong không đổi.",
+        "en": "Here the oil is less dense than water and forms a yellow upper layer. The upright cylinder has constant internal cross section."
+      }
+    ],
+    [
+      {
+        "vi": "Lớp nước cao 3 cm, lớp dầu cao 1 cm. Tổng thể tích 80 mL chia đều cho 4 cm chiều cao.",
+        "en": "Water is 3 cm deep and oil 1 cm deep. The total 80 mL spans 4 cm evenly."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nếu bình loe rộng về phía trên, mỗi centimet chiều cao sẽ không còn ứng với cùng thể tích.",
+    "en": "In a flared vessel each centimetre would no longer represent the same volume."
+  },
+  "check": {
+    "question": {
+      "vi": "Lớp dầu trong bình trụ có thể tích bao nhiêu?",
+      "en": "What volume of oil is in the cylinder?"
+    },
+    "choices": [
+      {
+        "vi": "60 mL",
+        "en": "60 mL"
+      },
+      {
+        "vi": "20 mL",
+        "en": "20 mL"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Dầu chiếm một phần tư chiều cao nên cũng chiếm một phần tư thể tích.",
+      "en": "Oil occupies one quarter of both height and volume."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai lớp khi chuyển sang bình trụ có tiết diện gấp đôi. Ghi chiều cao mới của mỗi lớp.",
+    "en": "Redraw both layers in a cylinder with twice the cross section. Label their new heights."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M26 6V54H74V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 22H72V52H28Z\" fill=\"#bae6fd\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 12H72V22H28Z\" fill=\"#fde68a\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3195",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-boba",
+  "title": {
+    "vi": "Viên trân châu nở gấp đôi đường kính thì sao?",
+    "en": "What if a tapioca pearl doubles in diameter?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-boba",
+        "tone": "gold",
+        "label": {
+          "vi": "Tinh bột hút nước",
+          "en": "Starch absorbs water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-sphere",
+        "tone": "blue",
+        "label": {
+          "vi": "Mô hình viên hình cầu",
+          "en": "Model each pearl as a sphere"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So thể tích bằng lập phương tỉ số",
+          "en": "Compare volumes by cubing the ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tinh bột ngậm nước khi nấu. Trong ví dụ giả định, đường kính một viên tăng từ 4 mm lên 8 mm.",
+        "en": "Starch absorbs water during cooking. In this hypothetical example one pearl grows from 4 mm to 8 mm across."
+      }
+    ],
+    [
+      {
+        "vi": "Hai vạch trắng là đường kính. Bán kính tăng từ 2 lên 4 mm. Thể tích hình cầu tỉ lệ với lập phương bán kính.",
+        "en": "White lines show diameters. Radius rises from 2 to 4 mm. Sphere volume scales with radius cubed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thể tích tăng chưa cho biết chính xác khối lượng nước hút vào.",
+    "en": "Volume growth alone does not reveal the exact mass of water absorbed."
+  },
+  "check": {
+    "question": {
+      "vi": "Thể tích viên sau khi nở gấp mấy lần ban đầu?",
+      "en": "How many times its original volume is the swollen pearl?"
+    },
+    "choices": [
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      },
+      {
+        "vi": "8 lần",
+        "en": "8 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tỉ số thể tích bằng 2 × 2 × 2 = 8. Hệ số 4 chỉ đúng cho diện tích hình tròn ở giữa.",
+      "en": "The volume ratio is 2 × 2 × 2 = 8. Four is the ratio of central cross-sectional areas."
+    }
+  },
+  "apply": {
+    "vi": "Bỏ qua khe hở, bao nhiêu viên nhỏ có tổng thể tích bằng ba viên lớn? Giải thích bằng hình.",
+    "en": "Ignoring gaps, how many small pearls equal three large ones in total volume? Explain with a sketch."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"30\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"20\" fill=\"#0f766e\"/><path d=\"M10 30H30M50 30H90\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
