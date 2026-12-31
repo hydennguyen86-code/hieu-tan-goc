@@ -78496,5 +78496,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"8\" cy=\"12\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"12\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"12\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"12\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"74\" cy=\"12\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"8\" cy=\"30\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"30\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"30\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"74\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"80\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"86\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"92\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"8\" cy=\"48\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"48\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"48\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"48\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"48\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"48\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"48\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"48\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"74\" cy=\"48\" r=\"2.5\" fill=\"#7c3aed\"/></svg>"
   }
+},
+{
+  "id": "s3337",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-fireworks",
+  "title": {
+    "vi": "Một vạch sáng có đủ nhận ra nguồn phát?",
+    "en": "Can one bright line identify a light source?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-fireworks",
+        "tone": "gold",
+        "label": {
+          "vi": "Ánh sáng phát ra khi electron hạ mức",
+          "en": "Light from electron transitions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-em-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Xếp vạch theo bước sóng",
+          "en": "Arrange lines by wavelength"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm vạch chung và riêng",
+          "en": "Find shared and unique lines"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi phân tích ảnh lễ hội, các vạch sáng biểu diễn ánh sáng phát ra khi electron chuyển xuống mức năng lượng thấp hơn.",
+        "en": "In a festival image game bright lines represent light emitted as electrons drop to lower energy levels."
+      }
+    ],
+    [
+      {
+        "vi": "Ba hàng cùng thang bước sóng. Mẫu A có vạch trái và giữa, B có vạch giữa và phải. Ảnh dưới có cả ba vạch.",
+        "en": "All rows share a wavelength scale. A has left and middle lines, B middle and right. The lower image has all three."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vị trí vạch là giả định. Màu cam đánh dấu vị trí chung, không biểu diễn màu thật.",
+    "en": "Positions are fictional. Orange marks the common position rather than actual colour."
+  },
+  "check": {
+    "question": {
+      "vi": "Chỉ thấy vạch giữa thì phân biệt được A với B không?",
+      "en": "Can the middle line alone distinguish A from B?"
+    },
+    "choices": [
+      {
+        "vi": "Không",
+        "en": "No"
+      },
+      {
+        "vi": "Có",
+        "en": "Yes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai mẫu đều có vạch giữa trên cùng thang đo.",
+      "en": "Both samples have the middle line on the same scale."
+    }
+  },
+  "apply": {
+    "vi": "Nếu trò chơi chỉ có hai nguồn A và B và không mất vạch, cần những nguồn nào để tạo hàng dưới? Giải thích.",
+    "en": "If only A and B are available and no lines are lost, which sources produce the bottom row? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H91\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 4v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 4v12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 30H91\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 24v12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 24v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 50H91\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 44v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 44v12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 44v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3338",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-secretink",
+  "title": {
+    "vi": "Khung hình nào dễ đọc chữ ẩn nhất?",
+    "en": "Which frame makes the hidden text clearest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-secretink",
+        "tone": "gold",
+        "label": {
+          "vi": "Giấy và nét chữ đổi màu",
+          "en": "Paper and letters change colour"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc độ sáng của ảnh",
+          "en": "Read image brightness"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Tính độ chênh giữa nền và chữ",
+          "en": "Find the background-letter gap"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong phim mô phỏng mực chanh, vùng có mực ngả nâu trước nền giấy. Khi cả nền cũng sẫm, chữ có thể khó đọc hơn.",
+        "en": "In a lemon ink simulation the letters brown before the paper. As the background darkens too, text may become harder to read."
+      }
+    ],
+    [
+      {
+        "vi": "Ba cặp cột ghi độ sáng nền xanh và chữ cam trên cùng thang. Các cặp số lần lượt là 80 và 76, 72 và 32, 24 và 12.",
+        "en": "Three pairs compare background in teal and letters in orange on one brightness scale. Readings are 80 and 76, 72 and 32, then 24 and 12."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trò chơi dùng hiệu độ sáng làm chỉ số tương phản đơn giản.",
+    "en": "This game uses the brightness difference as a simple contrast score."
+  },
+  "check": {
+    "question": {
+      "vi": "Khung nào có hiệu độ sáng lớn nhất?",
+      "en": "Which frame has the largest brightness gap?"
+    },
+    "choices": [
+      {
+        "vi": "Khung 3",
+        "en": "Frame 3"
+      },
+      {
+        "vi": "Khung 2",
+        "en": "Frame 2"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba hiệu là 4, 40 và 12. Chữ tối nhất ở khung cuối nhưng nền cũng tối.",
+      "en": "The gaps are 4, 40 and 12. The last letters are darkest but so is the background."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một cặp cột có nền 65 và chữ 25. So điểm tương phản với khung 2.",
+    "en": "Add bars for a background of 65 and letters of 25. Compare the score with frame two."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 52V12.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 52V14.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 52V16.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 52V36.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 52V40.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 52V46.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3339",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-glaze",
+  "title": {
+    "vi": "So hai viên gạch nào để tìm nguyên nhân đổi màu?",
+    "en": "Which tiles isolate a colour change?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-glaze",
+        "tone": "gold",
+        "label": {
+          "vi": "Men gốm chứa ion kim loại",
+          "en": "Glaze contains metal ions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Chỉ đổi một điều kiện",
+          "en": "Change one condition"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc bảng mẫu theo hàng",
+          "en": "Compare samples across a row"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Môi trường lò có thể làm đổi trạng thái oxi hóa của ion kim loại và màu men. Bảng mô phỏng dùng hai công thức men, mỗi hàng một công thức.",
+        "en": "Kiln atmosphere can alter metal ion oxidation states and glaze colour. Each row of the model chart uses one glaze formula."
+      }
+    ],
+    [
+      {
+        "vi": "Cột trái và phải là hai môi trường lò khác nhau. Các điều kiện khác giữ nguyên. Màu chỉ minh họa kết quả của bốn mẫu.",
+        "en": "Columns represent two kiln atmospheres. Other conditions are fixed. Colours illustrate the four sample outcomes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "So chéo hai góc sẽ làm đổi cả công thức lẫn môi trường lò.",
+    "en": "Comparing opposite corners changes both formula and atmosphere."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn xét ảnh hưởng môi trường lò với công thức hàng trên, chọn cặp nào?",
+      "en": "Which pair tests atmosphere for the upper formula?"
+    },
+    "choices": [
+      {
+        "vi": "Hai ô cột trái",
+        "en": "Both left tiles"
+      },
+      {
+        "vi": "Hai ô hàng trên",
+        "en": "Both top tiles"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai ô trên có cùng công thức nhưng khác môi trường lò.",
+      "en": "The upper tiles share a formula but differ in atmosphere."
+    }
+  },
+  "apply": {
+    "vi": "Chọn một cặp để xét riêng ảnh hưởng của công thức và nêu điều kiện được giữ nguyên.",
+    "en": "Select a pair to isolate the formula effect and state what stays fixed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 7h32v18h-32Z\" fill=\"#86c9a5\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 7h32v18h-32Z\" fill=\"#cb795b\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 35h32v18h-32Z\" fill=\"#6e9cb7\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 35h32v18h-32Z\" fill=\"#7e91ab\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
