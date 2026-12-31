@@ -1527,6 +1527,8 @@
     S('p8-sb-wind', 'p8-sea-breeze', 'gió biển, gió đất và khí hậu ven biển; dùng nước để giữ nhiệt hay làm mát', 'sea and land breezes, coastal climate, and using water to store heat or cool', 'p8sb-c2 p8sb-p4 p8sb-p5 p8sb-p6 p8sb-a2 p8sb-a3'),
     S('p8-tx-rule', 'p8-thermal-expansion', 'chất rắn, lỏng, khí nở ra khi nóng, co lại khi lạnh', 'solids, liquids and gases expand when heated', 'p8tx-chk1 p8tx-p1 p8tx-p4'),
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
+    S('p8-at-why', 'p8-kettle-click', 'vì sao ấm biết nước sôi dù chỗ báo không hề chạm vào nước', 'how an electric kettle knows the water is boiling without measuring the water', 'p8at-c1 p8at-p1 p8at-p2 p8at-p3 p8at-a1'),
+    S('p8-at-act', 'p8-kettle-click', 'tính thời gian tới lúc ấm tự ngắt, đọc bảng bốn cái ấm và chọn cái hợp', 'working out how long a kettle takes until it clicks off, reading a table of four kettles and choosing one', 'p8at-c2 p8at-p4 p8at-p5 p8at-p6 p8at-a2 p8at-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-tg-why', 'p8-tide-flap', 'vì sao một tấm nắp treo bản lề tự mở khi nước ròng và tự đóng khi nước lớn', 'how a hinged flap on a field culvert opens and shuts with the tide, with no motor', 'p8tg-c1 p8tg-p1 p8tg-p2 p8tg-p3 p8tg-a1'),
