@@ -80080,5 +80080,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10V50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 46V34M52 46V22M76 46V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3355",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-ferment",
+  "title": {
+    "vi": "Điện trên bảng tin trang trại đi đâu?",
+    "en": "Where does the farm electricity go?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-ferment",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí sinh học",
+          "en": "Biogas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-energy-sources",
+        "tone": "blue",
+        "label": {
+          "vi": "Máy phát điện",
+          "en": "Generator"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Điện dùng tại chỗ",
+          "en": "On-site electricity"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vi sinh vật phân giải chất hữu cơ có thể tạo khí sinh học chứa methane. Khí này là một nguồn nhiên liệu.",
+        "en": "Microbial breakdown of organic matter can produce methane-containing biogas, a fuel source."
+      }
+    ],
+    [
+      {
+        "vi": "Máy phát dùng nhiên liệu ấy tạo 50 kWh điện. Trang trại dùng 15 kWh và bán phần còn lại.",
+        "en": "A generator using that fuel produces 50 kWh of electricity. The farm uses 15 kWh and sells the rest."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô là 5 kWh điện đã phát. Xanh là dùng tại chỗ, cam là bán đi.",
+    "en": "Each block is 5 kWh generated. Green is local use and orange is sold."
+  },
+  "check": {
+    "question": {
+      "vi": "Trang trại bán bao nhiêu phần trăm điện đã phát?",
+      "en": "What percentage of generated electricity is sold?"
+    },
+    "choices": [
+      {
+        "vi": "70%",
+        "en": "70%"
+      },
+      {
+        "vi": "30%",
+        "en": "30%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bảy ô cam là 35 kWh trong tổng 50 kWh. Đây là tỉ lệ bán điện, không phải hiệu suất máy.",
+      "en": "Seven orange blocks mean 35 out of 50 kWh. This is the share sold, not generator efficiency."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên sản lượng nhưng dùng thêm 10 kWh tại chỗ. Đổi màu các ô rồi tính lại phần bán đi.",
+    "en": "Keep output fixed and use 10 more kWh locally. Recolour the blocks and find the new share sold."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 17v26h6V17Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 17v26h6V17Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 17v26h6V17Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 17v26h6V17Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 17v26h6V17Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M53 17v26h6V17Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 17v26h6V17Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 17v26h6V17Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 17v26h6V17Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M89 17v26h6V17Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3356",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-circulation",
+  "title": {
+    "vi": "Tại sao dòng máu chậm lại trong nhiều nhánh nhỏ?",
+    "en": "Why does blood slow down in many tiny branches?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-circulation",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạng mao mạch",
+          "en": "Capillary network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Quãng đường mỗi giây",
+          "en": "Distance per second"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng tiết diện",
+          "en": "Total cross section"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máu chảy chậm qua mạng mao mạch giúp trao đổi chất. Hãy hình dung một ống chia thành bốn nhánh bằng nhau.",
+        "en": "Slow capillary flow helps exchange. Picture a tube splitting into four equal branches."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi giây có 8 cm³ đi qua ống chính rộng 2 cm². Mỗi nhánh rộng 1 cm² nhận 2 cm³ mỗi giây.",
+        "en": "Each second 8 cm³ crosses a 2 cm² main tube. Each 1 cm² branch receives 2 cm³ per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bề dày nét biểu diễn diện tích tiết diện, không phải đường kính. Mô hình chia đều dòng chảy.",
+    "en": "Line thickness represents area, not diameter. The model splits flow equally."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong một giây, dòng ở mỗi nhánh đi được bao xa theo tốc độ trung bình?",
+      "en": "How far does flow in each branch travel in one second at its mean speed?"
+    },
+    "choices": [
+      {
+        "vi": "8 cm",
+        "en": "8 cm"
+      },
+      {
+        "vi": "2 cm",
+        "en": "2 cm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thể tích bằng tiết diện nhân chiều dài. Mỗi nhánh có 2 cm³ chia cho 1 cm² được 2 cm.",
+      "en": "Volume equals area times length. In each branch 2 cm³ divided by 1 cm² gives 2 cm."
+    }
+  },
+  "apply": {
+    "vi": "Giữ tổng lưu lượng, đổi thành tám nhánh bằng nhau mỗi nhánh 1 cm². Dự đoán tốc độ mới.",
+    "en": "Keep total flow fixed and use eight equal branches of 1 cm² each. Predict the new speed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 30L57 9H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 30L57 23H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 30L57 37H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 30L57 51H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3357",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-contactlens",
+  "title": {
+    "vi": "Đếm chấm trên phim mô phỏng kính áp tròng",
+    "en": "Counting dots in a contact lens animation"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-contactlens",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính mềm",
+          "en": "Soft lens"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-breathing",
+        "tone": "blue",
+        "label": {
+          "vi": "Oxygen khuếch tán",
+          "en": "Oxygen diffusion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm theo thời gian",
+          "en": "Count over time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Kính mềm có thể cho oxygen đi qua tới giác mạc. Khuếch tán cũng góp phần trao đổi khí ở phổi.",
+        "en": "Soft lenses can let oxygen reach the cornea. Diffusion also contributes to lung gas exchange."
+      }
+    ],
+    [
+      {
+        "vi": "Phim theo dõi 6 chấm ban đầu ở phía trên kính. Sau 2 giây có 2 chấm sang dưới và 4 chấm còn trên.",
+        "en": "The film tracks six dots initially above the lens. After two seconds two are below and four remain above."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai đường cong là hai mặt kính. Mỗi chấm chỉ được tính một lần khi sang dưới trong mô hình.",
+    "en": "The curves mark lens surfaces. Each dot is counted once when it crosses in this model."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung bình mỗi giây có mấy chấm sang dưới trong hai giây đầu?",
+      "en": "How many dots cross per second on average in the first two seconds?"
+    },
+    "choices": [
+      {
+        "vi": "2 chấm",
+        "en": "2 dots"
+      },
+      {
+        "vi": "1 chấm",
+        "en": "1 dot"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai chấm trong hai giây cho trung bình một chấm mỗi giây. Hình không cho biết thời điểm từng chấm qua.",
+      "en": "Two dots in two seconds average one per second. The image does not show individual crossing times."
+    }
+  },
+  "apply": {
+    "vi": "Phim khác có 3 chấm qua trong 6 giây. So sánh hai tốc độ trung bình và giải thích vì sao chỉ đếm tổng dễ nhầm.",
+    "en": "Another film shows three crossings in six seconds. Compare average rates and explain why totals alone can mislead."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15Q50 35 90 15M10 35Q50 55 90 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"52\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"52\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
