@@ -67672,5 +67672,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 30H74M10 50H34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3214",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-halogenlamp",
+  "title": {
+    "vi": "Giảm số đèn có luôn giảm điện năng buổi diễn?",
+    "en": "Do fewer stage lamps always use less energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-halogenlamp",
+        "tone": "gold",
+        "label": {
+          "vi": "Đèn halogen vẫn cần điện",
+          "en": "Halogen lamps still need electricity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng công suất các đèn",
+          "en": "Add lamp powers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Tính cả thời gian chiếu",
+          "en": "Include lighting time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chu trình halogen giúp hạn chế wolfram bám vỏ. Để tính điện năng, xét các đèn giống nhau dùng 50 W mỗi chiếc khi sáng.",
+        "en": "The halogen cycle limits tungsten deposits on the bulb wall. For energy accounting each lit lamp uses 50 W."
+      }
+    ],
+    [
+      {
+        "vi": "Buổi A bật 8 đèn trong một giờ. Buổi B bật 4 đèn trong hai giờ. Mỗi thanh là điện năng dùng trong một giờ, thanh trên thuộc A, hai thanh dưới thuộc B.",
+        "en": "Show A uses eight lamps for one hour. B uses four for two hours. Each bar represents one hour of energy use, the top for A and the other two for B."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ tính đèn ở công suất đã cho, chưa tính thiết bị khác của sân khấu.",
+    "en": "Only the lamps at the stated power are counted, excluding other stage equipment."
+  },
+  "check": {
+    "question": {
+      "vi": "Buổi B dùng bao nhiêu điện năng cho đèn?",
+      "en": "How much lighting energy does B use?"
+    },
+    "choices": [
+      {
+        "vi": "200 Wh",
+        "en": "200 Wh"
+      },
+      {
+        "vi": "400 Wh",
+        "en": "400 Wh"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "B dùng 4 × 50 = 200 W trong 2 giờ nên tiêu thụ 400 Wh, bằng A.",
+      "en": "B draws 4 × 50 = 200 W for two hours, using 400 Wh just like A."
+    }
+  },
+  "apply": {
+    "vi": "Nếu buổi diễn kéo dài 4 giờ, có thể bật liên tục bao nhiêu đèn như vậy để dùng đúng 400 Wh?",
+    "en": "How many such lamps can run for a four-hour show using exactly 400 Wh?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H90M10 30H50M10 47H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3215",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-mirror",
+  "title": {
+    "vi": "Xoay tấm thẻ có trùng với ảnh gương không?",
+    "en": "Can rotating a card match its mirror image?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-mirror",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình thuận tay trái và phải",
+          "en": "A model of handedness"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Phản xạ qua đường thẳng đứng",
+          "en": "Reflect across a vertical line"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "green",
+        "label": {
+          "vi": "Theo dõi thứ tự màu",
+          "en": "Track colour order"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai thẻ phẳng minh họa tính thuận tay của phân tử. Đường giữa là gương. Chấm cam bên trái đổi sang phía phải của thẻ ảnh.",
+        "en": "Two flat cards model molecular handedness. The centre line is a mirror. Orange moves from the left side of one card to the right side of its image."
+      }
+    ],
+    [
+      {
+        "vi": "Đặt gốc trên đường gương, trục ngang hướng phải. Phản xạ biến điểm (x, y) thành (−x, y). Thứ tự màu theo chiều kim đồng hồ bị đảo.",
+        "en": "With the origin on the mirror and the horizontal axis pointing right, reflection maps (x, y) to (−x, y). Clockwise colour order reverses."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thẻ là phép tương tự hai chiều. Muốn xét phân tử thật phải so cấu trúc trong không gian ba chiều.",
+    "en": "Cards are a two-dimensional analogy. Real molecules require a three-dimensional comparison."
+  },
+  "check": {
+    "question": {
+      "vi": "Chỉ di chuyển và xoay thẻ trên mặt bàn, không lật, có thể chồng khít cả ba màu không?",
+      "en": "Can sliding and rotating without flipping align all three colours?"
+    },
+    "choices": [
+      {
+        "vi": "Không",
+        "en": "No"
+      },
+      {
+        "vi": "Có",
+        "en": "Yes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Xoay giữ nguyên thứ tự vòng quanh tâm, còn phản xạ đảo thứ tự đó.",
+      "en": "Rotation preserves cyclic order while reflection reverses it."
+    }
+  },
+  "apply": {
+    "vi": "Chọn chấm có tọa độ (−4, 2). Ghi tọa độ ảnh và tính khoảng cách giữa hai chấm.",
+    "en": "Choose a dot at (−4, 2). Give its image coordinates and the distance between the dots."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 4V56\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 31V10M25 31L11 44M25 31L39 44\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"11\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"39\" cy=\"44\" r=\"4\" fill=\"#7c3aed\"/><path d=\"M75 31V10M75 31L61 44M75 31L89 44\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"75\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"89\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"61\" cy=\"44\" r=\"4\" fill=\"#7c3aed\"/></svg>"
+  }
+},
+{
+  "id": "s3216",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-nitinol",
+  "title": {
+    "vi": "Dây trở lại dáng thẳng có dài thêm không?",
+    "en": "Does straightening make a wire longer?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-nitinol",
+        "tone": "gold",
+        "label": {
+          "vi": "Hợp kim nhớ hình",
+          "en": "Shape memory alloy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-thermal-expansion",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân biệt đổi dáng và giãn nở",
+          "en": "Distinguish reshaping from expansion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đo khoảng cách hai đầu",
+          "en": "Measure the end gap"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình dây Nitinol dài 10 cm có dáng ghi nhớ là đoạn thẳng. Khi nguội dây bị uốn thành hai đoạn 5 cm, hai đầu cách nhau 8 cm.",
+        "en": "A 10 cm model Nitinol wire remembers a straight shape. When cool it bends into two 5 cm segments with endpoints 8 cm apart."
+      }
+    ],
+    [
+      {
+        "vi": "Khi trở lại dáng ban đầu, hai đầu cách nhau 10 cm. Bỏ qua giãn nở nhiệt nhỏ, chiều dài dọc dây vẫn là 10 cm.",
+        "en": "On recovery the endpoints are 10 cm apart. Neglecting small thermal expansion, length along the wire stays 10 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường cam đo dọc theo dây, còn khoảng cách hai đầu đo theo đường thẳng nối chúng.",
+    "en": "The orange path follows the wire. Endpoint distance follows the straight line between its ends."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng cách hai đầu tăng bao nhiêu phần trăm so với khi uốn?",
+      "en": "How much does endpoint distance increase relative to the bent state?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tăng 2 cm trên khoảng cách ban đầu 8 cm nên tăng 25%.",
+      "en": "The increase is 2 cm relative to 8 cm, giving 25%."
+    }
+  },
+  "apply": {
+    "vi": "Nếu khoảng cách lúc uốn là 5 cm rồi trở về 10 cm, đại lượng nào tăng gấp đôi và đại lượng nào giữ nguyên?",
+    "en": "If the gap changes from 5 cm to 10 cm, which quantity doubles and which stays fixed?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5H90M10 54H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 40L50 16L82 40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"5\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"5\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"54\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"54\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
