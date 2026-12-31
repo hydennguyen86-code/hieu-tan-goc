@@ -1282,6 +1282,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-bs-why', 'b8-pigeon-milk', 'vì sao bồ câu cha mẹ chỉ ăn hạt mà vẫn có thức ăn mềm, giàu đạm cho con mới nở', 'how pigeon parents make their own baby food in the crop', 'b8bs-c1 b8bs-p1 b8bs-p2 b8bs-p3 b8bs-a1'),
+    S('b8-bs-act', 'b8-pigeon-milk', 'tính chim non lớn bao nhiêu phần trăm mỗi ngày, đọc bảng bốn chỗ làm tổ và chọn chỗ hợp', 'working out a chick growth rate, reading a table of four nesting spots and choosing one', 'b8bs-c2 b8bs-p4 b8bs-p5 b8bs-p6 b8bs-a2 b8bs-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
