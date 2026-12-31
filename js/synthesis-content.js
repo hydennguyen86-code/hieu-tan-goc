@@ -72160,5 +72160,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 52H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 51V27\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 51V41\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 51V11\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3265",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-electron-balance",
+  "title": {
+    "vi": "Chia sáu thẻ electron thành hai cách",
+    "en": "Grouping six electron tokens two ways"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-electron-balance",
+        "tone": "gold",
+        "label": {
+          "vi": "Đếm electron nhường và nhận",
+          "en": "Count electrons lost and gained"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-gcd-lcm",
+        "tone": "blue",
+        "label": {
+          "vi": "Chọn bội chung nhỏ nhất",
+          "en": "Find the least common multiple"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-redox",
+        "tone": "green",
+        "label": {
+          "vi": "Ghép các quá trình oxi hóa và khử",
+          "en": "Match oxidation and reduction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi cân bằng, mỗi nguyên tử Al thành Al³⁺ nhường 3 electron. Mỗi ion Cu²⁺ thành Cu nhận 2 electron.",
+        "en": "In a balancing game each Al atom becoming Al³⁺ loses three electrons. Each Cu²⁺ ion becoming Cu gains two."
+      }
+    ],
+    [
+      {
+        "vi": "Sáu thẻ hàng trên chia thành hai nhóm ba. Cùng sáu thẻ ấy ở hàng dưới chia thành ba nhóm hai.",
+        "en": "The six upper tokens form two triples. The same six tokens below form three pairs."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hàng ghi lại cùng một lần chuyển, không cộng thành 12 electron.",
+    "en": "Both rows record the same transfer. Do not add them to get twelve electrons."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu 4 nguyên tử Al đều thành Al³⁺ thì cần bao nhiêu ion Cu²⁺ để nhận hết electron?",
+      "en": "If four Al atoms become Al³⁺, how many Cu²⁺ ions take all the electrons?"
+    },
+    "choices": [
+      {
+        "vi": "6",
+        "en": "6"
+      },
+      {
+        "vi": "4",
+        "en": "4"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn nguyên tử nhường 12 electron, mỗi ion nhận 2 nên cần 6 ion.",
+      "en": "Four atoms lose twelve electrons. Each ion takes two, so six ions are needed."
+    }
+  },
+  "apply": {
+    "vi": "Viết phương trình ion tối giản rồi kiểm tra tổng điện tích hai vế.",
+    "en": "Write the simplest ionic equation and check the total charge on each side."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 6h45v18h-45Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 6h45v18h-45Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 36h30v18h-30Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 36h30v18h-30Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 36h30v18h-30Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12.5\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"27.5\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"42.5\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"57.5\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"72.5\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"87.5\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"12.5\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"27.5\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"42.5\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"57.5\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"72.5\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"87.5\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3266",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-carboxylic",
+  "title": {
+    "vi": "Hai phân tử cùng ba carbon có mấy nhóm acid?",
+    "en": "How many acid groups can three-carbon molecules have?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-carboxylic",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhận diện nhóm COOH",
+          "en": "Recognise COOH"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm cả carbon của nhóm chức",
+          "en": "Include the functional group carbon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Phân loại theo số nhóm",
+          "en": "Group by functional group count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên thẻ mô hình, mỗi chấm là một carbon. Cam là carbon trong COOH. Hàng trên là CH₃CH₂COOH, hàng dưới là HOOCCH₂COOH.",
+        "en": "Each dot represents one carbon. Orange marks a COOH carbon. The upper card shows CH₃CH₂COOH and the lower HOOCCH₂COOH."
+      }
+    ],
+    [
+      {
+        "vi": "Hai thẻ đều có ba carbon nhưng hàng trên có một nhóm COOH và hàng dưới có hai. Mỗi nhóm có thể nhường một proton.",
+        "en": "Both cards have three carbons but the upper one has one COOH group and the lower two. Each group can donate one proton."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ đếm proton thuộc nhóm carboxyl, không đếm mọi H trong phân tử.",
+    "en": "Count only carboxyl protons, not every hydrogen in the molecule."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai thẻ trên và một thẻ dưới có tổng cộng mấy nhóm COOH?",
+      "en": "How many COOH groups are on two copies of the upper card and one of the lower?"
+    },
+    "choices": [
+      {
+        "vi": "9",
+        "en": "9"
+      },
+      {
+        "vi": "4",
+        "en": "4"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai thẻ đầu góp hai nhóm, thẻ còn lại góp hai. Chín là tổng số carbon.",
+      "en": "The two upper cards contribute two groups and the lower contributes two more. Nine counts carbons."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thẻ cho HOOCCH₂CH₂COOH. Đếm số chấm mỗi màu và giải thích.",
+    "en": "Draw a card for HOOCCH₂CH₂COOH. Count each colour and explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3267",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-glucose",
+  "title": {
+    "vi": "Hai thẻ C₆H₁₂O₆ khác nhau ở đâu?",
+    "en": "Where do two C₆H₁₂O₆ cards differ?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-glucose",
+        "tone": "gold",
+        "label": {
+          "vi": "So dạng mạch hở",
+          "en": "Compare open chains"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-carbonyl",
+        "tone": "blue",
+        "label": {
+          "vi": "Định vị carbon của C=O",
+          "en": "Locate the carbonyl carbon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc thứ tự thay vì chỉ đếm",
+          "en": "Read position as well as count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi hàng có sáu carbon, đánh số từ trái sang phải. Chấm cam là carbon của nhóm C=O. Các nhóm khác được lược bỏ.",
+        "en": "Each row has six carbons numbered from left to right. Orange marks the carbonyl carbon. Other groups are omitted."
+      }
+    ],
+    [
+      {
+        "vi": "Ở dạng mạch hở, glucose có nhóm aldehyde ở C1, fructose có nhóm ketone ở C2. Cả hai hàng đều chỉ có một chấm cam.",
+        "en": "In open chains glucose has an aldehyde at C1 and fructose a ketone at C2. Both rows contain one orange dot."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trong dung dịch nước, hai đường chủ yếu ở dạng vòng. Thẻ chỉ so hai dạng mạch hở.",
+    "en": "In water both sugars are mainly cyclic. The cards compare only their open chains."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong hai thẻ này, thẻ nào minh họa fructose?",
+      "en": "Which of these cards represents fructose?"
+    },
+    "choices": [
+      {
+        "vi": "Thẻ trên",
+        "en": "Upper card"
+      },
+      {
+        "vi": "Thẻ dưới",
+        "en": "Lower card"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chấm cam hàng dưới ở vị trí thứ hai, có carbon ở cả hai bên.",
+      "en": "The lower orange dot is second, with carbon on both sides."
+    }
+  },
+  "apply": {
+    "vi": "Xoay cả hai thẻ 180°. Hãy phân biệt lại hai thẻ bằng số carbon kề chấm cam.",
+    "en": "Rotate both cards by 180°. Identify them again by counting carbon neighbours of the orange dot."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><path d=\"M10 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"58\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
