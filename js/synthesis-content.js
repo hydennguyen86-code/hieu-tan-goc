@@ -55528,5 +55528,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H92M8 50H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q20 -6 30 16T50 16T70 16T90 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50Q20 28 30 50Q40 28 50 50Q60 28 70 50Q80 28 90 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3076",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-elevator",
+  "title": {
+    "vi": "Đối trọng giúp thang máy tiết kiệm công bằng cách nào?",
+    "en": "How does a counterweight reduce elevator work?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-elevator",
+        "tone": "gold",
+        "label": {
+          "vi": "Cabin và tải nặng 600 kg",
+          "en": "Cabin and load total 600 kg"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Đối trọng 500 kg đi xuống",
+          "en": "A 500 kg counterweight descends"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Chỉ còn chênh lệch 100 kg",
+          "en": "Mass difference is 100 kg"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cabin lên 5 m thì đối trọng xuống 5 m. Lấy g xấp xỉ 10 m mỗi giây bình phương.",
+        "en": "As the cabin rises 5 m the counterweight falls 5 m. Use gravity of about 10 metres per second squared."
+      }
+    ],
+    [
+      {
+        "vi": "Thế năng cabin tăng 30 000 J, thế năng đối trọng giảm 25 000 J. Tổng tăng 5 000 J.",
+        "en": "Cabin potential energy rises by 30,000 J and counterweight potential energy falls by 25,000 J. Net gain is 5,000 J."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua ma sát và khối lượng dây. Hệ bắt đầu và kết thúc ở trạng thái nghỉ.",
+    "en": "Neglect friction and cable mass. The system starts and ends at rest."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cabin và tải chỉ còn 500 kg thì tổng thế năng thay đổi bao nhiêu trong cùng hành trình?",
+      "en": "If cabin and load total only 500 kg, how much does total potential energy change over the same trip?"
+    },
+    "choices": [
+      {
+        "vi": "25 000 J",
+        "en": "25,000 J"
+      },
+      {
+        "vi": "0 J",
+        "en": "0 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai khối lượng bằng nhau đi ngược chiều cùng độ cao nên phần tăng bù phần giảm.",
+      "en": "Equal masses move equal vertical distances in opposite directions, so the changes cancel."
+    }
+  },
+  "apply": {
+    "vi": "Tính lại độ biến thiên thế năng của hệ khi cabin và tải chỉ nặng 400 kg.",
+    "en": "Find the net potential energy change for a cabin and load of 400 kg."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M32 35V21A18 18 0 0 1 68 21V29\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19 35H45V55H19ZM61 29H75V44H61Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 50V25L4 30M9 25L14 30M86 20V45L81 40M86 45L91 40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3077",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-polarised",
+  "title": {
+    "vi": "Xoay kính lọc 30° thì còn bao nhiêu ánh sáng?",
+    "en": "How much light passes a filter turned by 30°?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-polarised",
+        "tone": "gold",
+        "label": {
+          "vi": "Ánh sáng tới đã phân cực thẳng",
+          "en": "Incoming light is linearly polarised"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-trig-ratios",
+        "tone": "blue",
+        "label": {
+          "vi": "Trục lọc nằm ngang",
+          "en": "Filter axis is horizontal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Cường độ tỉ lệ với bình phương biên độ",
+          "en": "Intensity scales with amplitude squared"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đoạn xanh biểu diễn biên độ điện trường tới, nghiêng 30° với trục lọc. Đoạn cam ngang là hình chiếu.",
+        "en": "Green represents the incident electric field amplitude at 30° to the filter axis. Horizontal orange is its projection."
+      }
+    ],
+    [
+      {
+        "vi": "Kính lí tưởng cho qua thành phần có biên độ bằng cos 30° lần ban đầu. Bình phương tỉ số này được 0,75.",
+        "en": "An ideal filter transmits a component with amplitude scaled by cos 30°. Squaring this ratio gives 0.75."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mốc 100% ở đây là cường độ chùm đã phân cực ngay trước kính lọc.",
+    "en": "Here 100% means the intensity of the polarised beam immediately before the filter."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu góc tăng thành 60° thì còn bao nhiêu phần trăm cường độ ban đầu?",
+      "en": "At 60°, what percentage of the original intensity remains?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cos 60° bằng 0,5. Đó là tỉ số biên độ. Cường độ còn 0,5² = 0,25 lần.",
+      "en": "Cos 60° is 0.5, the amplitude ratio. The intensity ratio is 0.5² = 0.25."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hình chiếu khi hai hướng vuông góc và dự đoán cường độ truyền qua.",
+    "en": "Sketch the projection for perpendicular directions and predict transmitted intensity."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M18 48V8M18 48H88\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 48L69.962 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 48H69.962M69.962 48V18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3078",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-wireless",
+  "title": {
+    "vi": "Đặt lệch điện thoại, vì sao sạc có thể chậm hơn?",
+    "en": "Why can an off-centre phone charge more slowly?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-wireless",
+        "tone": "gold",
+        "label": {
+          "vi": "Cuộn phát màu xanh, cuộn thu màu cam",
+          "en": "Green transmitter and orange receiver"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ thông biến thiên qua cuộn thu thay đổi",
+          "en": "Changing flux through the receiver depends on alignment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So năng lượng nhận được với đầu vào",
+          "en": "Compare received energy with input"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi lệch tâm, phần từ trường biến thiên xuyên qua cuộn thu có thể giảm. Hình nhìn từ trên xuống.",
+        "en": "Offset can reduce the changing magnetic flux through the receiver. The view is from above."
+      }
+    ],
+    [
+      {
+        "vi": "Ví dụ giả định trong cùng thời gian, mỗi lần đế nhận 100 J. Điện thoại nhận 80 J khi đặt giữa và 60 J khi lệch.",
+        "en": "In equal model intervals the pad takes 100 J each time. The phone receives 80 J centred and 60 J offset."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là số liệu minh họa. Không thể suy hiệu suất chỉ từ diện tích hai vòng chồng nhau.",
+    "en": "The numbers are illustrative. Overlap area alone cannot determine efficiency."
+  },
+  "check": {
+    "question": {
+      "vi": "So với 80 J ban đầu, năng lượng điện thoại nhận giảm bao nhiêu phần trăm?",
+      "en": "Relative to the original 80 J, by what percentage does received energy drop?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Giảm 20 J trên nền 80 J là 25%. Hiệu suất từ 80% xuống 60% là giảm 20 điểm phần trăm.",
+      "en": "A 20 J drop from 80 J is 25%. Efficiency falls from 80% to 60%, a drop of 20 percentage points."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai thanh 100 J, tô phần điện thoại nhận và phần còn lại.",
+    "en": "Draw two 100 J bars and shade the portions received and remaining."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"21\" cy=\"30\" r=\"15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"21\" cy=\"30\" r=\"13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"29\" r=\"15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"79\" cy=\"29\" r=\"13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/></svg>"
+  }
 }
 ];
