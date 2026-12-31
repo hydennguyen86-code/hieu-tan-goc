@@ -88000,5 +88000,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 10L38 26L64 38L90 34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"26\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"38\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"34\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3445",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-lighter",
+  "title": {
+    "vi": "Hai pha trong cửa sổ hoạt hình",
+    "en": "Two phases in an animation window"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-lighter",
+        "tone": "gold",
+        "label": {
+          "vi": "Butane lỏng và hơi",
+          "en": "Liquid and gaseous butane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-conservation",
+        "tone": "blue",
+        "label": {
+          "vi": "Bảo toàn số hạt",
+          "en": "Particle conservation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Phần hạt ở pha hơi",
+          "en": "Vapour fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong bình kín, cùng một chất có thể tồn tại ở cả pha lỏng và pha hơi. Đổi pha không tạo thêm phân tử.",
+        "en": "In a closed container one substance can exist as liquid and vapour. A phase change does not create molecules."
+      }
+    ],
+    [
+      {
+        "vi": "Tranh có tám chấm mỗi khung. Bên trái sáu chấm xếp sát đáy, hai chấm phía trên. Bên phải có bốn chấm mỗi pha.",
+        "en": "Each frame has eight dots. Six cluster at the bottom on the left and two sit above. The right frame has four in each phase."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là trò đếm trên tranh, không thao tác với bật lửa. Vị trí hạt chỉ mang tính minh hoạ.",
+    "en": "This is a picture puzzle only. Do not handle a lighter. Particle positions are illustrative."
+  },
+  "check": {
+    "question": {
+      "vi": "Tỉ phần hạt ở pha hơi đổi từ một phần tư thành bao nhiêu?",
+      "en": "The vapour fraction changes from one quarter to what?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      },
+      {
+        "vi": "Ba phần tư",
+        "en": "Three quarters"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có bốn trong tám hạt ở pha hơi bên phải. Tổng số hạt không đổi.",
+      "en": "Four of eight dots are in the vapour phase on the right. The total stays constant."
+    }
+  },
+  "apply": {
+    "vi": "Dùng tám đồng xu trên giấy chia thành hai nhóm để biểu diễn ba phần tám ở pha hơi. Còn mấy đồng ở pha lỏng?",
+    "en": "Use eight coins on paper to represent three eighths in the vapour group. How many remain in the liquid group?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 6H43V54H7ZM57 6H93V54H57Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"17\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"23\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"84\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"25\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"29\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3446",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-regulation",
+  "title": {
+    "vi": "Hai phòng cùng thư viện, khác sách đang mở",
+    "en": "Two rooms with identical libraries but different books open"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-regulation",
+        "tone": "gold",
+        "label": {
+          "vi": "Điều hoà gene",
+          "en": "Gene regulation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Thông tin được đọc",
+          "en": "Information in use"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So từng cột",
+          "en": "Compare columns"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai loại tế bào có thể mang cùng bộ gene nhưng sử dụng những phần khác nhau. Hãy tưởng tượng hai phòng có cùng năm cuốn sách.",
+        "en": "Two cell types can carry the same genes but use different subsets. Imagine two rooms with the same five books."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi cột là một cuốn. Chấm xanh nghĩa là đang mở, xám là đang đóng. Mỗi hàng là một phòng.",
+        "en": "Each column is a book. Teal means open and grey means closed. Each row represents a room."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình chỉ có hai trạng thái. Mức biểu hiện gene thực tế có thể thay đổi liên tục.",
+    "en": "This model uses two states. Actual gene expression can vary over a range."
+  },
+  "check": {
+    "question": {
+      "vi": "Có mấy cuốn đang mở ở cả hai phòng?",
+      "en": "How many books are open in both rooms?"
+    },
+    "choices": [
+      {
+        "vi": "Ba cuốn",
+        "en": "Three books"
+      },
+      {
+        "vi": "Hai cuốn",
+        "en": "Two books"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi phòng mở ba cuốn nhưng chỉ cột thứ hai và thứ tư cùng xanh.",
+      "en": "Each room has three books open but only columns two and four are teal in both."
+    }
+  },
+  "apply": {
+    "vi": "Đổi hai đèn ở hàng dưới để khớp hàng trên mà vẫn có ba đèn xanh. Cần đổi cột nào?",
+    "en": "Change two lower lights to match the upper row while keeping three teal lights. Which columns change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"15\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"15\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"6\" fill=\"#cbd5e1\"/><circle cx=\"68\" cy=\"15\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"15\" r=\"6\" fill=\"#cbd5e1\"/><circle cx=\"14\" cy=\"45\" r=\"6\" fill=\"#cbd5e1\"/><circle cx=\"32\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"45\" r=\"6\" fill=\"#cbd5e1\"/></svg>"
+  }
+},
+{
+  "id": "s3447",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-aspirin",
+  "title": {
+    "vi": "Kiểm kê hộp mô hình aspirin",
+    "en": "Inventory of an aspirin model kit"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-aspirin",
+        "tone": "gold",
+        "label": {
+          "vi": "Công thức aspirin",
+          "en": "Aspirin formula"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm nguyên tử",
+          "en": "Count atoms"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ theo số hạt",
+          "en": "Share by count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Công thức phân tử aspirin là C₉H₈O₄. Mỗi chỉ số cho biết số nguyên tử của nguyên tố đứng ngay trước nó.",
+        "en": "Aspirin has molecular formula C₉H₈O₄. Each subscript counts atoms of the preceding element."
+      }
+    ],
+    [
+      {
+        "vi": "Hộp mô hình có chín viên xanh cho carbon, tám viên xám cho hydrogen và bốn viên cam cho oxygen.",
+        "en": "The kit contains nine teal carbon beads, eight grey hydrogen beads and four orange oxygen beads."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng hạt cho biết thành phần, không cho biết cách liên kết. Phần trăm số hạt khác phần trăm khối lượng.",
+    "en": "Rows show composition, not bonding. Percentage by count differs from percentage by mass."
+  },
+  "check": {
+    "question": {
+      "vi": "Làm tròn đến phần trăm gần nhất, oxygen chiếm bao nhiêu số nguyên tử?",
+      "en": "To the nearest percent, what share of the atoms are oxygen?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "19%",
+        "en": "19%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng số là 9 cộng 8 cộng 4 bằng 21. Bốn chia 21 rồi nhân 100 xấp xỉ 19.",
+      "en": "Nine plus eight plus four makes 21. Four divided by 21 times 100 is about 19."
+    }
+  },
+  "apply": {
+    "vi": "Nếu làm hai mô hình giống hệt nhau, cần bao nhiêu viên cam? Tỉ lệ theo số hạt có đổi không?",
+    "en": "For two identical models how many orange beads are needed? Does their share change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"20\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"40\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"60\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"70\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"80\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"10\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
