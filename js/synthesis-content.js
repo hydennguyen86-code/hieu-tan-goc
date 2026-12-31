@@ -63448,5 +63448,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 10h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 19h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 10h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 19h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 10h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 28h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 19h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 37h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 10h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 19h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 28h8v8h-8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 37h8v8h-8Z\" fill=\"#c2410c\" stroke=\"#0f766e\" stroke-width=\"0.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3166",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-pencil",
+  "title": {
+    "vi": "Nét chì dài gấp đôi có cản dòng điện gấp đôi?",
+    "en": "Does twice the pencil length mean twice the resistance?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-pencil",
+        "tone": "gold",
+        "label": {
+          "vi": "Các lớp than chì bám lên giấy",
+          "en": "Graphite layers stick to paper"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-resistance",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường dẫn giữa hai điểm đo",
+          "en": "Conducting path between contacts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm tra giả thiết tỉ lệ thuận",
+          "en": "Test direct proportionality"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các mảnh than chì tiếp xúc nhau tạo đường dẫn điện. Chấm cam là vị trí đo trên hai nét dài 4 cm và 8 cm.",
+        "en": "Touching graphite flakes form a conducting path. Orange dots mark contacts on 4 cm and 8 cm traces."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu vật liệu và tiết diện đồng đều như nhau, bỏ qua điện trở tiếp xúc, tăng chiều dài gấp đôi sẽ làm điện trở tăng gấp đôi.",
+        "en": "For identical uniform material and cross section with negligible contact resistance, doubling length doubles resistance."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét chì thật có thể dày mỏng khác nhau dù nhìn rộng bằng nhau.",
+    "en": "Real pencil traces can differ in thickness even when equally wide."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu nét 4 cm có điện trở 300 Ω, mô hình dự đoán gì cho nét 8 cm?",
+      "en": "If the 4 cm trace measures 300 Ω, what does the model predict for 8 cm?"
+    },
+    "choices": [
+      {
+        "vi": "150 Ω",
+        "en": "150 Ω"
+      },
+      {
+        "vi": "600 Ω",
+        "en": "600 Ω"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi đoạn 4 cm thêm 300 Ω vì hai đoạn nối tiếp nhau.",
+      "en": "Each 4 cm section adds 300 Ω because the sections are in series."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đo được 900 Ω ở nét dài, hãy nêu hai đặc điểm của nét cần kiểm tra trước khi bác bỏ mô hình.",
+    "en": "If the longer trace measures 900 Ω, name two trace properties to check before rejecting the model."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H50M10 42H90\" fill=\"none\" stroke=\"#475569\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"42\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"42\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3167",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-highlighter",
+  "title": {
+    "vi": "Mực dạ quang có tạo thêm năng lượng?",
+    "en": "Does highlighter ink create extra energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-highlighter",
+        "tone": "gold",
+        "label": {
+          "vi": "Mực hấp thụ ánh sáng",
+          "en": "Ink absorbs light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Phát sáng và truyền nhiệt",
+          "en": "Light emission and heat transfer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Chia năng lượng thành hai phần",
+          "en": "Split the energy into two shares"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phân tử mực nhận năng lượng, truyền một phần cho môi trường qua dao động rồi phát ánh sáng có bước sóng dài hơn.",
+        "en": "Ink molecules absorb energy, pass some to their surroundings through vibrations and emit longer-wavelength light."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình hai phần, thanh tím là 100 đơn vị đã hấp thụ. Màu xanh biểu diễn 70 đơn vị phát sáng, màu cam là phần còn lại.",
+        "en": "In this two-part model purple is 100 absorbed units. Teal represents 70 units emitted as light. Orange is the remainder."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là tỉ lệ năng lượng giả định, không phải tỉ lệ số photon.",
+    "en": "These illustrative shares refer to energy, not photon counts."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu hấp thụ 200 đơn vị với cùng tỉ lệ, bao nhiêu đơn vị chuyển thành nhiệt?",
+      "en": "At the same shares, how much of 200 absorbed units becomes heat?"
+    },
+    "choices": [
+      {
+        "vi": "60 đơn vị",
+        "en": "60 units"
+      },
+      {
+        "vi": "30 đơn vị",
+        "en": "30 units"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Phần nhiệt chiếm 30% nên tăng gấp đôi từ 30 lên 60 đơn vị.",
+      "en": "Heat takes 30%, doubling from 30 to 60 units."
+    }
+  },
+  "apply": {
+    "vi": "Một loại mực khác phát sáng 80 đơn vị từ 160 đơn vị hấp thụ. Mực nào chuyển phần lớn hơn thành ánh sáng?",
+    "en": "Another ink emits 80 light units from 160 absorbed units. Which converts a larger fraction into light?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V21H10Z\" fill=\"#6d28d9\" stroke=\"#6d28d9\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36H66V47H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 36H90V47H66Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3168",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-chocolate",
+  "title": {
+    "vi": "Thanh chocolate nào khó bẻ hơn?",
+    "en": "Which chocolate bar is harder to snap?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-chocolate",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng công thức, khác cách làm nguội",
+          "en": "Same recipe, different cooling"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "blue",
+        "label": {
+          "vi": "Cách chất béo kết tinh",
+          "en": "Fat crystallisation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "So lực bẻ gãy trung bình",
+          "en": "Compare mean breaking forces"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bơ ca cao có thể kết tinh theo nhiều cách. Hai lô cùng công thức được làm nguội khác nhau rồi thử ở cùng nhiệt độ.",
+        "en": "Cocoa butter can crystallise in different ways. Two batches with the same recipe cool differently and are tested at the same temperature."
+      }
+    ],
+    [
+      {
+        "vi": "Ba thanh xanh gãy ở 6, 7, 8 N. Ba thanh cam gãy ở 4, 5, 6 N. Các thanh cùng kích thước, cùng khoảng cách giữa hai giá đỡ và đều được ép ở giữa.",
+        "en": "Teal bars break at 6, 7, 8 N and orange bars at 4, 5, 6 N. Dimensions and support spacing match. All are pressed at the centre."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lực bẻ gãy chưa đủ để xác định dạng tinh thể cụ thể.",
+    "en": "Breaking force alone cannot identify a particular crystal form."
+  },
+  "check": {
+    "question": {
+      "vi": "Mọi thanh xanh có cần lực lớn hơn mọi thanh cam không?",
+      "en": "Does every teal bar require more force than every orange bar?"
+    },
+    "choices": [
+      {
+        "vi": "Không, có hai thanh cùng gãy ở 6 N",
+        "en": "No, two bars break at 6 N"
+      },
+      {
+        "vi": "Có, vì trung bình nhóm xanh cao hơn",
+        "en": "Yes, because teal has a higher mean"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trung bình là 7 N và 5 N nhưng giá trị nhỏ nhất nhóm xanh bằng giá trị lớn nhất nhóm cam.",
+      "en": "The means are 7 N and 5 N, yet the teal minimum equals the orange maximum."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm một thanh xanh gãy ở 3 N, tính trung bình mới và xem kết luận về hai trung bình có đảo chiều không.",
+    "en": "Add a teal bar breaking at 3 N. Compute the new mean and check whether the ranking reverses."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 52V22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 52V17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 52V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 52V32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 52V27\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 52V22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
