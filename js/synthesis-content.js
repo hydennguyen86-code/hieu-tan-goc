@@ -57904,5 +57904,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 42H42\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M42 42H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3103",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-screw",
+  "title": {
+    "vi": "Nửa vòng núm chỉnh làm bàn máy dịch bao xa?",
+    "en": "How far does half a turn move a positioning stage?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-screw",
+        "tone": "gold",
+        "label": {
+          "vi": "Vít một đầu mối",
+          "en": "Single-start screw"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "blue",
+        "label": {
+          "vi": "Bước ren 1,6 mm",
+          "en": "Thread pitch of 1.6 mm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-decimals",
+        "tone": "green",
+        "label": {
+          "vi": "Nửa vòng tiến 0,8 mm",
+          "en": "Half a turn advances 0.8 mm"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vạch cam nối hai đỉnh ren liên tiếp theo hướng trục. Một vòng quay làm bàn tiến đúng một bước ren.",
+        "en": "Orange spans adjacent thread crests along the axis. One turn moves the stage by one pitch."
+      }
+    ],
+    [
+      {
+        "vi": "Khi quay cùng chiều và không trượt, quãng dịch chuyển bằng số vòng nhân với 1,6 mm.",
+        "en": "For turns in one direction without slipping, multiply the turn count by 1.6 mm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các nét xiên minh họa ren, không biểu diễn đường đi của bàn máy.",
+    "en": "Slanted lines represent threads, not the path of the stage."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn tiến 4 mm trong mô hình cần quay bao nhiêu vòng?",
+      "en": "How many turns advance the model by 4 mm?"
+    },
+    "choices": [
+      {
+        "vi": "2,5 vòng",
+        "en": "2.5 turns"
+      },
+      {
+        "vi": "4 vòng",
+        "en": "4 turns"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai vòng tiến 3,2 mm. Nửa vòng nữa thêm 0,8 mm là đủ.",
+      "en": "Two turns give 3.2 mm. Another half turn adds the remaining 0.8 mm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bốn vạch chia đều một vòng và tìm mức dịch chuyển ứng với mỗi khoảng.",
+    "en": "Mark four equal divisions around a turn and find the advance per division."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 45H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 15L26 45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 15L42 45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 15L58 45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 15L74 45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 15L90 45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 8H26M10 5V11M26 5V11\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3104",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-alkane",
+  "title": {
+    "vi": "Vì sao thêm một carbon vào dãy alkane chỉ thêm hai hydrogen?",
+    "en": "Why does one more carbon in the alkane series add only two hydrogens?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-alkane",
+        "tone": "gold",
+        "label": {
+          "vi": "Bốn chấm xanh tạo mạch carbon",
+          "en": "Four green dots form a carbon chain"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đầu có ba hydrogen mỗi đầu",
+          "en": "Each end has three hydrogens"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-isomers",
+        "tone": "green",
+        "label": {
+          "vi": "Hai carbon giữa có hai hydrogen mỗi carbon",
+          "en": "Each inner carbon has two hydrogens"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi carbon có bốn liên kết đơn. Đếm chấm cam được 3 + 2 + 2 + 3 = 10.",
+        "en": "Each carbon makes four single bonds. Orange dots total 3 + 2 + 2 + 3 = 10."
+      }
+    ],
+    [
+      {
+        "vi": "Chèn một carbon giữa mạch tạo thêm một nhóm CH₂. Công thức alkane mạch hở là CₙH₂ₙ₊₂.",
+        "en": "Inserting one carbon into the chain adds a CH₂ unit. Open-chain alkanes have formula CₙH₂ₙ₊₂."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ biểu diễn cách nối, không mô tả góc liên kết thật.",
+    "en": "The drawing shows connectivity, not actual bond angles."
+  },
+  "check": {
+    "question": {
+      "vi": "Một alkane mạch hở có 14 nguyên tử hydrogen. Có bao nhiêu carbon?",
+      "en": "An open-chain alkane contains 14 hydrogens. How many carbons?"
+    },
+    "choices": [
+      {
+        "vi": "7",
+        "en": "7"
+      },
+      {
+        "vi": "6",
+        "en": "6"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Giải 2n + 2 = 14 được 2n = 12 nên n = 6.",
+      "en": "Solving 2n + 2 = 14 gives 2n = 12, so n = 6."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ mạch thẳng năm carbon và kiểm tra số hydrogen ở từng vị trí.",
+    "en": "Draw a straight chain of five carbons and check the hydrogen count at each position."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 30H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 30H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"6\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"94\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3105",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-pet",
+  "title": {
+    "vi": "Thu gom 100 kg chai có thu được 100 kg nhựa tái chế?",
+    "en": "Will 100 kg of collected bottles yield 100 kg of recycled plastic?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-pet",
+        "tone": "gold",
+        "label": {
+          "vi": "Lô chai nặng 100 kg",
+          "en": "A 100 kg batch of bottles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Sau phân loại còn 80 kg PET",
+          "en": "Sorting leaves 80 kg of PET"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Thu hồi 75% phần đã phân loại",
+          "en": "Recover 75% of the sorted material"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Số liệu giả định. Thanh giữa biểu diễn phần PET sau khi loại nắp, nhãn và tạp chất.",
+        "en": "In this model the middle bar shows PET after caps, labels and impurities are removed."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh cuối dài bằng ba phần tư thanh giữa. Lượng nhựa thu được là 80 × 0,75 = 60 kg.",
+        "en": "The last bar is three quarters of the middle one. Recovered plastic totals 80 × 0.75 = 60 kg."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tỉ lệ thu hồi tính trên lô ban đầu là 60%. Phép tính khối lượng không cho biết chất lượng mạch polymer.",
+    "en": "Overall recovery is 60%. Mass alone does not reveal polymer chain quality."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu giữ nguyên khâu phân loại nhưng thu hồi 90% phần PET, lượng thu được tăng bao nhiêu?",
+      "en": "With sorting unchanged and PET recovery raised to 90%, how much extra plastic is obtained?"
+    },
+    "choices": [
+      {
+        "vi": "15 kg",
+        "en": "15 kg"
+      },
+      {
+        "vi": "12 kg",
+        "en": "12 kg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mức mới là 80 × 0,9 = 72 kg. So với 60 kg, tăng 12 kg.",
+      "en": "The new yield is 80 × 0.9 = 72 kg, up 12 kg from 60 kg."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thanh thứ tư cho 72 kg trên cùng thang đo.",
+    "en": "Draw a fourth bar for 72 kg on the same scale."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 30H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 48H58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
