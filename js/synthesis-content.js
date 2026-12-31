@@ -86680,5 +86680,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 10h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 38h6v12h-6Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M87 38h6v12h-6Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3430",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-betel",
+  "title": {
+    "vi": "Album trầu cau kể được điều gì qua màu sắc?",
+    "en": "What can colours tell us in a betel album?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-betel",
+        "tone": "gold",
+        "label": {
+          "vi": "Trầu cau trong tranh",
+          "en": "Betel in pictures"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-redox",
+        "tone": "blue",
+        "label": {
+          "vi": "Oxi hoá polyphenol",
+          "en": "Polyphenol oxidation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Giới hạn của dữ liệu",
+          "en": "Limits of data"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong miếng trầu, môi trường kiềm do vôi tạo ra có thể giúp polyphenol trong cau dễ bị oxi hoá. Các sản phẩm góp phần tạo màu đỏ nâu.",
+        "en": "In a betel quid the alkaline conditions from lime can favour oxidation of areca polyphenols. Products contribute to a reddish brown colour."
+      }
+    ],
+    [
+      {
+        "vi": "Ba ô màu minh hoạ ba khung phim theo thứ tự từ trái sang phải. Khoảng cách giữa các ô là cách dàn trang.",
+        "en": "Three swatches illustrate film frames ordered from left to right. Their spacing is a layout choice."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tranh chỉ cho biết thứ tự, không ghi thời điểm. Chỉ quan sát tranh.",
+    "en": "The pictures show order without timestamps. Use the pictures only."
+  },
+  "check": {
+    "question": {
+      "vi": "Có thể kết luận hai khoảng thời gian bằng nhau không?",
+      "en": "Can we conclude the two time intervals are equal?"
+    },
+    "choices": [
+      {
+        "vi": "Có, vì các ô cách đều",
+        "en": "Yes, the swatches are evenly spaced"
+      },
+      {
+        "vi": "Chưa đủ dữ liệu",
+        "en": "Not enough data"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Muốn so thời gian cần mốc đồng hồ. Khoảng cách trên trang không thay cho thời gian.",
+      "en": "Comparing durations requires timestamps. Page spacing cannot substitute for time."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ba ảnh mang mốc giây 0, 5 và 15 trên phim, hãy đặt chúng trên trục thời gian đúng tỉ lệ.",
+    "en": "If the film frames are at seconds 0, 5 and 15, place them on a scaled timeline."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"18\" cy=\"28\" r=\"13\" fill=\"#e7c28d\"/><circle cx=\"50\" cy=\"28\" r=\"13\" fill=\"#c87853\"/><circle cx=\"82\" cy=\"28\" r=\"13\" fill=\"#8b392b\"/><path d=\"M12 49H88L82 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3431",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-pidan",
+  "title": {
+    "vi": "Vì sao gel trong trứng bắc thảo vẫn chứa nước?",
+    "en": "Why does century egg gel still contain water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-pidan",
+        "tone": "gold",
+        "label": {
+          "vi": "Lòng trắng dạng gel",
+          "en": "Gelled egg white"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạng protein",
+          "en": "Protein network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hình đại diện",
+          "en": "Reading a model"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong môi trường kiềm, protein lòng trắng có thể đổi hình dạng rồi liên kết thành mạng giữ nước.",
+        "en": "Under alkaline conditions egg white proteins can change shape and form a network that retains water."
+      }
+    ],
+    [
+      {
+        "vi": "Tấm lưới minh hoạ có tám ô. Sáu ô chứa chấm xanh dương tượng trưng cho nước được giữ trong mạng.",
+        "en": "The illustration has eight spaces. Six contain blue dots representing water held in the network."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đếm ô có chấm không cho biết phần trăm khối lượng nước trong trứng thật.",
+    "en": "Counting occupied spaces cannot give the water mass percentage of a real egg."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần nào của số ô trên hình có chấm?",
+      "en": "What fraction of the spaces contain a dot?"
+    },
+    "choices": [
+      {
+        "vi": "Ba phần tư",
+        "en": "Three quarters"
+      },
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai hàng mỗi hàng bốn ô. Sáu trong tám ô có chấm, rút gọn thành ba phần tư.",
+      "en": "Two rows of four make eight spaces. Six out of eight simplifies to three quarters."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một chấm vào ô đã có chấm. Số chấm và số ô có chấm thay đổi khác nhau thế nào?",
+    "en": "Add a dot to an occupied space. How do the dot count and occupied space count change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 50H90M10 10V50M90 10V50M10 30H90M30 10V50M50 10V50M70 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"20\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"40\" cy=\"20\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"60\" cy=\"20\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"20\" cy=\"40\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"60\" cy=\"40\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"80\" cy=\"40\" r=\"5\" fill=\"#2563eb\"/></svg>"
+  }
+},
+{
+  "id": "s3432",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-alkali",
+  "title": {
+    "vi": "Ba ion khác kích thước bảng đếm, cùng điện tích",
+    "en": "Three different particle counts, one charge"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-alkali",
+        "tone": "gold",
+        "label": {
+          "vi": "Ion kim loại kiềm",
+          "en": "Alkali metal ions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Proton và electron",
+          "en": "Protons and electrons"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu hai số đếm",
+          "en": "Difference in counts"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nguyên tử Li, Na và K đều có một electron ngoài cùng. Mất một electron, mỗi nguyên tử trở thành ion mang điện tích dương một.",
+        "en": "Li, Na and K atoms each have one outer electron. Losing one leaves each with a single positive charge."
+      }
+    ],
+    [
+      {
+        "vi": "Ba cặp thanh từ trên xuống là Li⁺, Na⁺, K⁺. Xanh đếm proton 3, 11, 19. Cam đếm electron 2, 10, 18.",
+        "en": "From top to bottom the pairs show Li⁺, Na⁺ and K⁺. Teal counts 3, 11, 19 protons. Orange counts 2, 10, 18 electrons."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các thanh cùng thang đo và biểu diễn số hạt, không phải bán kính ion.",
+    "en": "The bars share a scale and show particle counts, not ionic radii."
+  },
+  "check": {
+    "question": {
+      "vi": "Ion nào có nhiều electron nhất trong hình?",
+      "en": "Which ion has the most electrons here?"
+    },
+    "choices": [
+      {
+        "vi": "K⁺",
+        "en": "K⁺"
+      },
+      {
+        "vi": "Cả ba bằng nhau",
+        "en": "All three are equal"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thanh cam cuối dài nhất với 18 electron. Ba hiệu đều bằng một dù tổng số hạt khác nhau.",
+      "en": "The last orange bar is longest at 18 electrons. All three differences are one despite different totals."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại cặp thanh cho nguyên tử Na trung hoà. Thanh nào cần dài thêm một đơn vị?",
+    "en": "Redraw the bars for neutral sodium. Which bar needs one more unit?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 15H18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 26H54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 33H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44H86\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 51H82\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
