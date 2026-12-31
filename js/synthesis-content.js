@@ -73744,5 +73744,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 17H92V51H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 11H92V17H8Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 42H45\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3283",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cell-cycle",
+  "title": {
+    "vi": "Phim một vòng tế bào dành mấy phút cho pha S?",
+    "en": "How many minutes of a cell cycle film show S phase?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cell-cycle",
+        "tone": "gold",
+        "label": {
+          "vi": "Các pha G₁, S, G₂ và M",
+          "en": "Phases G₁, S, G₂ and M"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-clock",
+        "tone": "blue",
+        "label": {
+          "vi": "Tua nhanh cùng một tỉ lệ",
+          "en": "Use uniform time compression"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi thời lượng sang phần trăm",
+          "en": "Convert duration to percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phim giả lập kéo dài 20 phút. Bốn đoạn từ trái sang phải lần lượt là G₁ trong 9 phút, S trong 6 phút, G₂ trong 4 phút và M trong 1 phút.",
+        "en": "A 20-minute simulation shows G₁ for nine minutes, S for six, G₂ for four and M for one from left to right."
+      }
+    ],
+    [
+      {
+        "vi": "Đoạn cam là pha S khi DNA được nhân đôi. Tua nhanh đều giữ nguyên tỉ lệ thời gian của mỗi pha.",
+        "en": "Orange marks S phase when DNA is copied. Uniform playback speed preserves the time fraction of each phase."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài pha là dữ liệu phim minh họa, không phải lịch cố định của mọi tế bào.",
+    "en": "Phase lengths are illustrative film data, not a fixed timetable for every cell."
+  },
+  "check": {
+    "question": {
+      "vi": "Pha S chiếm bao nhiêu phần trăm phim?",
+      "en": "What percentage of the film is S phase?"
+    },
+    "choices": [
+      {
+        "vi": "30%",
+        "en": "30%"
+      },
+      {
+        "vi": "45%",
+        "en": "45%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "6 trong 20 phút là 30%. Đoạn 9 phút thuộc G₁.",
+      "en": "Six of twenty minutes is 30%. The nine-minute segment is G₁."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phim bắt đầu lúc 8 giờ 15 và chạy liên tục, ghi giờ bắt đầu và kết thúc pha S.",
+    "en": "For uninterrupted playback starting at 08:15, give the start and end times of S phase."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 18h36v24h-36Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 18h24v24h-24Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 18h16v24h-16Z\" fill=\"#475569\" stroke=\"#475569\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 18h4v24h-4Z\" fill=\"#9333ea\" stroke=\"#9333ea\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3284",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-mantis",
+  "title": {
+    "vi": "Tôm tít có thể nhả năng lượng nhanh hơn lúc tích trữ?",
+    "en": "Can a mantis shrimp release energy faster than it stores it?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-mantis",
+        "tone": "gold",
+        "label": {
+          "vi": "Phần vỏ đàn hồi tích năng lượng",
+          "en": "Elastic shell stores energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Công suất là năng lượng mỗi giây",
+          "en": "Power is energy per second"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So hai hình cùng diện tích",
+          "en": "Compare equal areas"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tôm tít tích năng lượng rồi nhả chốt. Mô hình lí tưởng bỏ qua hao phí, dùng 0,1 J cho cả lúc nạp và lúc nhả.",
+        "en": "A mantis shrimp stores energy then releases a latch. An ideal model neglects losses and transfers 0.1 J in each phase."
+      }
+    ],
+    [
+      {
+        "vi": "Chiều rộng biểu diễn thời gian, chiều cao là công suất trung bình. Nạp trong 50 ms ở 2 W, nhả trong 10 ms ở 10 W.",
+        "en": "Width shows time and height shows mean power. Loading takes 50 ms at 2 W and release takes 10 ms at 10 W."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Diện tích bằng nhau vì 2 × 0,05 và 10 × 0,01 đều bằng 0,1 J.",
+    "en": "Areas match because 2 × 0.05 and 10 × 0.01 both equal 0.1 J."
+  },
+  "check": {
+    "question": {
+      "vi": "Công suất trung bình khi nhả gấp mấy lần khi nạp?",
+      "en": "How many times the loading power is the mean release power?"
+    },
+    "choices": [
+      {
+        "vi": "10 lần",
+        "en": "Ten times"
+      },
+      {
+        "vi": "5 lần",
+        "en": "Five times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng năng lượng nhưng thời gian nhả chỉ bằng một phần năm nên công suất gấp năm.",
+      "en": "Equal energy in one fifth of the time requires five times the power."
+    }
+  },
+  "apply": {
+    "vi": "Nếu vẫn nhả 0,1 J trong 5 ms, hãy vẽ lại hình cam và tính công suất mới.",
+    "en": "Redraw orange for 0.1 J released in 5 ms and calculate the new power."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 52V44H72V52Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 52V12H92V52Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3285",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-darwin",
+  "title": {
+    "vi": "Đàn bọ đổi màu hay tỉ lệ màu thay đổi?",
+    "en": "Did beetles change colour or did the colour mix shift?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-darwin",
+        "tone": "gold",
+        "label": {
+          "vi": "Biến dị giữa cá thể",
+          "en": "Variation among individuals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-population",
+        "tone": "blue",
+        "label": {
+          "vi": "Theo dõi hai thế hệ",
+          "en": "Compare two generations"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm tỉ lệ từng kiểu hình",
+          "en": "Count phenotype frequencies"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, màu vỏ di truyền và mỗi chấm là một cá thể. Hàng trên là thế hệ bố mẹ, hàng dưới là thế hệ con.",
+        "en": "In this model shell colour is inherited and each dot is one individual. Parents are above and offspring below."
+      }
+    ],
+    [
+      {
+        "vi": "Bốn trong mười con ở hàng đầu có màu xanh, so với bảy trong mười ở hàng sau. Hai hàng không theo dõi cùng các cá thể.",
+        "en": "Four of ten parents are teal compared with seven of ten offspring. The rows do not track the same individuals."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Để kiểm tra vai trò của chọn lọc, cần thêm số con sống sót mà mỗi nhóm bố mẹ để lại.",
+    "en": "To assess selection, also compare surviving offspring produced by each parental group."
+  },
+  "check": {
+    "question": {
+      "vi": "Tỉ lệ bọ xanh tăng bao nhiêu điểm phần trăm?",
+      "en": "By how many percentage points did the teal share rise?"
+    },
+    "choices": [
+      {
+        "vi": "70 điểm",
+        "en": "70 points"
+      },
+      {
+        "vi": "30 điểm",
+        "en": "30 points"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tỉ lệ tăng từ 40% lên 70%. Không cần cá thể nào đổi màu để có kết quả này.",
+      "en": "The share rose from 40% to 70%. No individual had to change colour."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thế hệ có 20 cá thể và cùng tỉ lệ màu như hàng dưới. Giải thích vì sao số lượng có thể tăng mà tỉ lệ giữ nguyên.",
+    "en": "Draw twenty individuals in the lower colour proportions. Explain how counts can rise without a change in share."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"15\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"15\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"15\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"15\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"15\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"44\" r=\"3.4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"44\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"44\" r=\"3.4\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"44\" r=\"3.4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
