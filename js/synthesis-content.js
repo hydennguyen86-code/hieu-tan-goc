@@ -67144,5 +67144,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 40H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H26M10 40H22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3208",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-chemosynthesis",
+  "title": {
+    "vi": "Không có nắng, carbon trong chất hữu cơ đến từ đâu?",
+    "en": "Without sunlight, where does organic carbon come from?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-chemosynthesis",
+        "tone": "gold",
+        "label": {
+          "vi": "Hóa tổng hợp ở đáy biển",
+          "en": "Chemosynthesis on the seafloor"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Đối chiếu với cây xanh",
+          "en": "Compare green plants"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Tách nguồn carbon và nguồn năng lượng",
+          "en": "Separate carbon and energy sources"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường trên là cây dùng ánh sáng. Đường dưới là vi khuẩn tự dưỡng dùng năng lượng từ oxi hóa chất vô cơ như H₂S.",
+        "en": "The upper route shows plants using light. The lower shows autotrophic bacteria using energy from oxidation of inorganic substances such as H₂S."
+      }
+    ],
+    [
+      {
+        "vi": "Chấm giữa là bước cố định carbon. Cả hai ví dụ đều lấy carbon từ CO₂ để tạo chất hữu cơ ở bên phải.",
+        "en": "The centre dot is carbon fixation. In both examples carbon from CO₂ becomes part of the organic matter on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai nhánh là hai cách cung cấp năng lượng khác nhau. Chúng không bắt buộc phải diễn ra cùng nhau.",
+    "en": "The branches represent alternative energy sources. They need not operate together."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong ví dụ dưới, chất nào cung cấp nguyên tử carbon cho đường?",
+      "en": "In the lower example, which substance supplies carbon atoms for sugar?"
+    },
+    "choices": [
+      {
+        "vi": "H₂S",
+        "en": "H₂S"
+      },
+      {
+        "vi": "CO₂",
+        "en": "CO₂"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "CO₂ chứa carbon. H₂S chỉ chứa hydrogen và sulfur, dù quá trình oxi hóa nó cung cấp năng lượng.",
+      "en": "CO₂ contains carbon. H₂S contains only hydrogen and sulfur even though its oxidation supplies energy."
+    }
+  },
+  "apply": {
+    "vi": "Thêm vào hình một mũi tên CO₂ đi đến bước chung. Giải thích vì sao mũi tên ấy cần cho cả hai nhánh.",
+    "en": "Add a CO₂ arrow to the shared step. Explain why both routes need it."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"16\" cy=\"12\" r=\"8\" fill=\"#c2410c\"/><path d=\"M8 42H24V54H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 12H47V23L43 19M47 23L51 19M27 48H47V37L43 41M47 37L51 41\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 30H90L83 24M90 30L83 36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"47\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3209",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-eel",
+  "title": {
+    "vi": "Điện áp nhỏ cộng lại thế nào trong cơ quan điện?",
+    "en": "How do small voltages add in an electric organ?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-eel",
+        "tone": "gold",
+        "label": {
+          "vi": "Tế bào điện hoạt động cùng lúc",
+          "en": "Electric cells activate together"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-circuits",
+        "tone": "blue",
+        "label": {
+          "vi": "Mô hình bốn nguồn nối tiếp",
+          "en": "Four model sources in series"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng điện áp theo cùng chiều",
+          "en": "Add voltages in the same direction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi nhận tín hiệu thần kinh, nhiều tế bào điện có thể tạo chênh lệch điện thế cùng lúc. Mỗi cặp vạch là một nguồn mô hình.",
+        "en": "Many electric cells can produce potential differences together after a nerve signal. Each pair of lines represents one model source."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử mỗi nguồn cho 0,12 V và cả bốn cùng chiều. Tổng điện áp hai đầu là 4 × 0,12 = 0,48 V.",
+        "en": "Assume each source provides 0.12 V and all four align. The end-to-end voltage is 4 × 0.12 = 0.48 V."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ biểu diễn cách cộng điện áp. Không thể suy ra dòng điện nếu chưa biết mạch ngoài và điện trở trong.",
+    "en": "This diagram models voltage addition. Current also depends on the external circuit and internal resistance."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu một nguồn vẫn nối thông nhưng góp 0 V, ba nguồn còn lại cho tổng bao nhiêu?",
+      "en": "If one source stays connected but contributes zero, what do the other three provide?"
+    },
+    "choices": [
+      {
+        "vi": "0,36 V",
+        "en": "0.36 V"
+      },
+      {
+        "vi": "0,48 V",
+        "en": "0.48 V"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chỉ ba nguồn góp điện áp nên tổng là 3 × 0,12 V.",
+      "en": "Only three contribute voltage, giving 3 × 0.12 V."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm hai nguồn cùng chiều vào hình ban đầu. Tính điện áp khi cả sáu cùng hoạt động.",
+    "en": "Add two aligned sources to the original drawing. Find the voltage when all six are active."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 15v30M18 23v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 15v30M38 23v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 15v30M58 23v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 15v30M78 23v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3210",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-flamingo",
+  "title": {
+    "vi": "Chỉ nhìn lông hồng có biết chim đã ăn gì?",
+    "en": "Can pink feathers reveal exactly what a bird ate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-flamingo",
+        "tone": "gold",
+        "label": {
+          "vi": "Sắc tố đến từ thức ăn",
+          "en": "Pigments come from food"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-ecosystem",
+        "tone": "blue",
+        "label": {
+          "vi": "Sắc tố đi qua lưới thức ăn",
+          "en": "Pigments move through food webs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đối chiếu hai nhóm quan sát",
+          "en": "Compare two observed groups"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hồng hạc có thể nhận sắc tố từ tảo hoặc qua động vật nhỏ ăn tảo. Cơ thể còn phải hấp thụ và đưa sắc tố vào lông.",
+        "en": "Flamingos can obtain pigments from algae directly or through small animals that eat algae. The body must also absorb and deposit pigments in feathers."
+      }
+    ],
+    [
+      {
+        "vi": "Ba cặp cột giả định ghi điểm màu lông ở ba mức sắc tố thức ăn tăng dần. Nhóm ăn tảo màu xanh đạt 2, 5, 7 điểm. Nhóm ăn giáp xác màu cam đạt 3, 6, 8 điểm.",
+        "en": "Three model pairs show feather colour scores at increasing dietary pigment levels. Teal bars for algae give 2, 5, 7. Orange bars for crustaceans give 3, 6, 8."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Điểm màu là thang minh họa. Hai con đường đều có thể cung cấp sắc tố.",
+    "en": "Scores are illustrative. Both routes can supply pigment."
+  },
+  "check": {
+    "question": {
+      "vi": "Kết luận nào phù hợp với cả hai nhóm trong hình?",
+      "en": "Which conclusion fits both plotted groups?"
+    },
+    "choices": [
+      {
+        "vi": "Điểm màu tăng theo mức sắc tố thức ăn",
+        "en": "Scores rise with dietary pigment level"
+      },
+      {
+        "vi": "Chỉ chim ăn giáp xác mới có màu",
+        "en": "Only crustacean eaters show colour"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai dãy điểm đều tăng từ trái sang phải và đều có giá trị lớn hơn 0.",
+      "en": "Both series rise from left to right and both have positive scores."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai đường đi của sắc tố từ tảo tới lông. Khoanh sinh vật trung gian chỉ có ở một đường.",
+    "en": "Draw both routes from algae to feathers. Circle the organism present only on the indirect route."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 49V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 49V34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 49V24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 49V19\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 49V14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M83 49V9\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
