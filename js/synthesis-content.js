@@ -84832,5 +84832,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 8V18H22V29M50 18H78V29M22 29V51M78 29V51\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 8V18H22V51M50 18H78V29\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"8\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"29\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"29\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"51\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"51\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3409",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-stress",
+  "title": {
+    "vi": "Hai tín hiệu trong phim hoạt hình trước giờ diễn",
+    "en": "Two signals in a backstage cartoon"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-stress",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản ứng căng thẳng",
+          "en": "Stress response"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-hormones",
+        "tone": "blue",
+        "label": {
+          "vi": "Hormone và thời gian",
+          "en": "Hormones and timing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi phút ra giây",
+          "en": "Minutes to seconds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi hồi hộp, phản ứng liên quan đến adrenaline có thể xuất hiện nhanh. Sự thay đổi cortisol thường diễn ra chậm hơn.",
+        "en": "When someone feels nervous, an adrenaline response can be rapid. Cortisol changes typically unfold more slowly."
+      }
+    ],
+    [
+      {
+        "vi": "Phim giới thiệu adrenaline ở giây 30 và cortisol ở phút 3 giây 30. Ba vạch lần lượt là phút 0, 2 và 4.",
+        "en": "The film introduces adrenaline at 30 seconds and cortisol at 3 minutes 30 seconds. Ticks mark minutes 0, 2 and 4."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm cam là lúc lời thoại bắt đầu, không phải mốc sinh lý cố định.",
+    "en": "Orange dots mark narration cues, not fixed biological timings."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai lời giới thiệu cách nhau bao nhiêu giây?",
+      "en": "How many seconds separate the introductions?"
+    },
+    "choices": [
+      {
+        "vi": "180 giây",
+        "en": "180 seconds"
+      },
+      {
+        "vi": "210 giây",
+        "en": "210 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mốc sau là giây 210. Trừ 30 giây đầu được 180 giây.",
+      "en": "The later cue is at second 210. Subtract 30 to get 180 seconds."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cắt 10 giây mở đầu, viết hai mốc mới. Khoảng cách giữa chúng có thay đổi không?",
+    "en": "Cut ten seconds from the opening. Write both new timestamps. Does their gap change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M10 24V36M50 24V36M90 24V36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3410",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-linkage",
+  "title": {
+    "vi": "Đọc bốn thanh trên bảng trò chơi liên kết gene",
+    "en": "Reading four bars in a gene linkage game"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-linkage",
+        "tone": "gold",
+        "label": {
+          "vi": "Gene liên kết",
+          "en": "Linked genes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-chromosome",
+        "tone": "blue",
+        "label": {
+          "vi": "Tổ hợp trên nhiễm sắc thể",
+          "en": "Chromosome combinations"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tần số tương đối",
+          "en": "Relative frequency"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các gene gần nhau trên cùng nhiễm sắc thể thường được di truyền cùng nhau. Trao đổi chéo có thể tạo tổ hợp mới.",
+        "en": "Nearby genes on one chromosome tend to travel together. Crossing over can create new combinations."
+      }
+    ],
+    [
+      {
+        "vi": "Bảng thẻ minh hoạ có hai kiểu giống bố mẹ màu xanh với 9 và 7 thẻ. Hai kiểu tái tổ hợp màu cam có 3 và 1 thẻ.",
+        "en": "An illustrative deck has two teal parental classes with 9 and 7 cards. Orange recombinant classes have 3 and 1 cards."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đếm từng thẻ, không chỉ đếm số màu. Đây là một bộ thẻ giả định.",
+    "en": "Count individual cards, not just colours. This is a fictional deck."
+  },
+  "check": {
+    "question": {
+      "vi": "Các thẻ tái tổ hợp chiếm bao nhiêu phần trăm?",
+      "en": "What percentage of the cards are recombinant?"
+    },
+    "choices": [
+      {
+        "vi": "50%",
+        "en": "50%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có 4 thẻ cam trong 20 thẻ. Hai trong bốn kiểu không có nghĩa là một nửa số thẻ.",
+      "en": "Four out of twenty cards are orange. Two of four classes need not mean half the cards."
+    }
+  },
+  "apply": {
+    "vi": "Gộp thêm một bộ giống hệt. Tính số thẻ cam và tỉ lệ mới. Đại lượng nào tăng gấp đôi?",
+    "en": "Add an identical deck. Find the orange count and new percentage. Which quantity doubles?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 9H84\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 23H68\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 37H36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 51H20\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3411",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-human-genetics",
+  "title": {
+    "vi": "Cùng sở thích có chứng minh do gene?",
+    "en": "Do shared preferences prove a genetic cause?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-human-genetics",
+        "tone": "gold",
+        "label": {
+          "vi": "Di truyền và môi trường",
+          "en": "Heredity and environment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-twins",
+        "tone": "blue",
+        "label": {
+          "vi": "So sánh cặp sinh đôi",
+          "en": "Twin comparisons"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đơn vị đếm là cặp",
+          "en": "Count pairs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sinh đôi cùng trứng có DNA gần như giống nhau. Hai người cũng có thể cùng trải nghiệm âm nhạc trong gia đình.",
+        "en": "Identical twins have nearly identical DNA. A pair may also share musical experiences at home."
+      }
+    ],
+    [
+      {
+        "vi": "Khảo sát giả định về hai thể loại nhạc có bốn cặp cùng trứng ở trên và bốn cặp khác trứng ở dưới. Mỗi màu là một lựa chọn.",
+        "en": "A fictional two-genre poll shows four identical pairs above and four fraternal pairs below. Each colour marks a choice."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nối hai người cùng cặp bằng một nét. Mẫu nhỏ này không xác định nguyên nhân sở thích.",
+    "en": "A line joins each pair. This small sample cannot identify what causes a preference."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu cặp chọn giống nhau trong cả hai hàng?",
+      "en": "How many pairs agree across both rows?"
+    },
+    "choices": [
+      {
+        "vi": "10 cặp",
+        "en": "10 pairs"
+      },
+      {
+        "vi": "5 cặp",
+        "en": "5 pairs"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hàng trên có ba cặp cùng màu và hàng dưới có hai. Mười người tạo thành năm cặp đồng ý.",
+      "en": "Three pairs match above and two below. Ten people make five agreeing pairs."
+    }
+  },
+  "apply": {
+    "vi": "Nêu một yếu tố môi trường cần hỏi thêm. Vì sao không thể từ bảng này kết luận gene quyết định gu nhạc?",
+    "en": "Name one environmental factor to ask about. Why can this chart not establish that genes determine musical taste?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 16h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"19\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><path d=\"M33 16h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><path d=\"M57 16h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"57\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><path d=\"M81 16h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><path d=\"M9 44h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"19\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><path d=\"M33 44h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><path d=\"M57 44h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"57\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><path d=\"M81 44h10\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
