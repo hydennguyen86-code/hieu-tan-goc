@@ -78760,5 +78760,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 7h32v18h-32Z\" fill=\"#86c9a5\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 7h32v18h-32Z\" fill=\"#cb795b\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 35h32v18h-32Z\" fill=\"#6e9cb7\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 35h32v18h-32Z\" fill=\"#7e91ab\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3340",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-whitening",
+  "title": {
+    "vi": "Ảnh sáng hơn có chứng minh chất màu bị oxi hóa?",
+    "en": "Does a brighter image prove pigment oxidation?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-whitening",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất màu và ánh sáng",
+          "en": "Pigments and light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Đặt thẻ chuẩn cạnh mẫu",
+          "en": "Place a reference beside the sample"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So tỉ số độ sáng",
+          "en": "Compare brightness ratios"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Oxi hóa có thể làm thay đổi cách chất màu hấp thụ ánh sáng. Nhưng ảnh mô phỏng mẫu men răng cũng sáng hơn nếu máy ảnh tăng phơi sáng.",
+        "en": "Oxidation can change light absorption by pigments. A model enamel image can also brighten when camera exposure increases."
+      }
+    ],
+    [
+      {
+        "vi": "Hai cặp cột là hai ảnh. Mẫu xanh tăng từ 60 lên 72 đơn vị. Thẻ chuẩn cam tăng từ 70 lên 84. Giả sử cảm biến tuyến tính.",
+        "en": "Each pair is one photo. Teal sample readings rise from 60 to 72 units. The orange reference rises from 70 to 84. Assume a linear sensor."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là bài đọc dữ liệu hình ảnh, không đánh giá hiệu quả điều trị.",
+    "en": "This image-reading exercise does not assess treatment effectiveness."
+  },
+  "check": {
+    "question": {
+      "vi": "Tỉ số độ sáng mẫu so với thẻ chuẩn thay đổi thế nào?",
+      "en": "How does the sample-to-reference brightness ratio change?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng 20%",
+        "en": "Increases by 20%"
+      },
+      {
+        "vi": "Giữ nguyên",
+        "en": "Unchanged"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "60 chia 70 và 72 chia 84 đều bằng sáu phần bảy. Cả hai cùng sáng thêm 20%.",
+      "en": "Both 60 over 70 and 72 over 84 equal six sevenths. Both readings rose by 20%."
+    }
+  },
+  "apply": {
+    "vi": "Đề xuất hai cài đặt chụp cần giữ cố định để so ảnh màu công bằng hơn.",
+    "en": "Name two camera settings to hold fixed for a fairer colour comparison."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 53H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 52V22.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 52V17.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 52V16.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 52V10.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3341",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-sulfur",
+  "title": {
+    "vi": "Cùng lượng chất tan, nhãn nào ghi phần trăm lớn hơn?",
+    "en": "Same solute mass, which label shows a larger percentage?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-sulfur",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân biệt chất tan và dung dịch",
+          "en": "Distinguish solute from solution"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-solutions",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc khối lượng toàn mẫu",
+          "en": "Read total sample mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Chọn mẫu số khi tính phần trăm",
+          "en": "Choose the percentage denominator"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong bài đọc nhãn giả định, hai thẻ đều ghi lượng H₂SO₄ tương đương 10 g. Phần cam biểu diễn lượng này, phần xanh biểu diễn nước.",
+        "en": "Two fictional labels each specify the equivalent of 10 g of H₂SO₄. Orange represents this amount and teal represents water."
+      }
+    ],
+    [
+      {
+        "vi": "Toàn mẫu trên là 100 g, mẫu dưới là 50 g. Đoạn cam dài bằng nhau nhưng chiếm phần khác nhau trong mỗi thanh.",
+        "en": "Total mass is 100 g above and 50 g below. Equal orange lengths occupy different fractions of the bars."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ so nhãn trên giấy. Phần trăm khối lượng không phải phần trăm thể tích.",
+    "en": "Compare paper labels only. Mass percentage differs from volume percentage."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhãn dưới ghi nồng độ phần trăm khối lượng nào?",
+      "en": "What mass percentage goes on the lower label?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "10%",
+        "en": "10%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "10 g trong 50 g bằng một phần năm, tức 20%.",
+      "en": "Ten grams out of fifty is one fifth, or 20%."
+    }
+  },
+  "apply": {
+    "vi": "Một bạn chia 10 cho 40 ở thẻ dưới. Hãy chỉ ra bạn ấy đã chọn nhầm đại lượng nào.",
+    "en": "Someone divides 10 by 40 for the lower card. Identify the mistaken denominator."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V24H10ZM10 36H50V51H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 9H18V24H10ZM10 36H18V51H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3342",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-quinine",
+  "title": {
+    "vi": "Đọc thẻ phân tử trong bảo tàng thực vật",
+    "en": "Reading a molecule card in a botanical museum"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-quinine",
+        "tone": "gold",
+        "label": {
+          "vi": "Quinine trong cây canh ki na",
+          "en": "Quinine from cinchona"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc công thức C₂₀H₂₄N₂O₂",
+          "en": "Read C₂₀H₂₄N₂O₂"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So số nguyên tử theo tỉ lệ",
+          "en": "Compare atom counts by ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thẻ trưng bày ghi công thức quinine ở dạng base. Bốn thanh từ trên xuống lần lượt biểu diễn carbon, hydrogen, nitrogen và oxygen.",
+        "en": "The display shows quinine in its base form. Bars from top to bottom represent carbon, hydrogen, nitrogen and oxygen."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng thang đo, bốn thanh có số nguyên tử lần lượt 20, 24, 2 và 2. Hai thanh cuối bằng nhau vì chỉ số bằng nhau.",
+        "en": "On a common scale the bars count 20, 24, 2 and 2 atoms. The final bars match because their subscripts match."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài biểu diễn số nguyên tử, không phải phần khối lượng của mỗi nguyên tố.",
+    "en": "Length represents atom count, not the mass share of each element."
+  },
+  "check": {
+    "question": {
+      "vi": "Số nguyên tử carbon gấp mấy lần số nguyên tử nitrogen?",
+      "en": "How many times as many carbon atoms as nitrogen atoms are there?"
+    },
+    "choices": [
+      {
+        "vi": "10 lần",
+        "en": "Ten times"
+      },
+      {
+        "vi": "20 lần",
+        "en": "Twenty times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "20 nguyên tử carbon chia cho 2 nguyên tử nitrogen được 10.",
+      "en": "Twenty carbon atoms divided by two nitrogen atoms gives ten."
+    }
+  },
+  "apply": {
+    "vi": "Dùng bốn màu để vẽ bảng đếm cho hai phân tử. Tỉ số nào giữa hai thanh đầu được giữ nguyên?",
+    "en": "Draw a four-colour count chart for two molecules. What ratio between the first two bars stays fixed?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 9h70.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 23h84.0\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 37h7.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 51h7.0\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
