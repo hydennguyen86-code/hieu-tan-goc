@@ -77968,5 +77968,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 52H94M8 52V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L34 28H66L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"28\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"28\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3331",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-signals",
+  "title": {
+    "vi": "Tín hiệu tới cả sáu tế bào, vì sao chỉ hai đáp ứng?",
+    "en": "Why do only two of six cells respond?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-signals",
+        "tone": "gold",
+        "label": {
+          "vi": "Tiếp nhận và truyền tin",
+          "en": "Reception and relay"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Giao của hai tập hợp",
+          "en": "Intersection of two sets"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc theo cột",
+          "en": "Read by column"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi, mỗi cột là một tế bào. Chấm xanh trên cho biết có thụ thể phù hợp, chấm xanh dưới cho biết đường truyền tin bên trong hoạt động.",
+        "en": "Each game column is a cell. Teal above means a matching receptor and teal below means a working internal relay."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình quy định phải có cả hai điều kiện. Cột 2 và 4 có hai chấm xanh nên hai tế bào này đáp ứng.",
+        "en": "The model requires both conditions. Columns 2 and 4 have two teal dots and therefore respond."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu xám đánh dấu điều kiện còn thiếu. Đây là mô hình logic đơn giản của trò chơi.",
+    "en": "Grey marks a missing condition in this simplified logic game."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu thêm thụ thể phù hợp ở cột 3, có bao nhiêu tế bào đáp ứng?",
+      "en": "If column 3 gains a matching receptor, how many cells respond?"
+    },
+    "choices": [
+      {
+        "vi": "3",
+        "en": "3"
+      },
+      {
+        "vi": "4",
+        "en": "4"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cột 3 đã có đường truyền tin nên tham gia cùng cột 2 và 4.",
+      "en": "Column 3 already has the relay and joins columns 2 and 4."
+    }
+  },
+  "apply": {
+    "vi": "Chọn một cột có thụ thể nhưng chưa đáp ứng. Đánh dấu điều kiện còn thiếu.",
+    "en": "Choose a column with a receptor but no response. Mark its missing condition."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"15\" r=\"5\" fill=\"#cbd5e1\"/><circle cx=\"56\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"15\" r=\"5\" fill=\"#cbd5e1\"/><circle cx=\"84\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"45\" r=\"5\" fill=\"#cbd5e1\"/><circle cx=\"28\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"45\" r=\"5\" fill=\"#cbd5e1\"/></svg>"
+  }
+},
+{
+  "id": "s3332",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-sleep",
+  "title": {
+    "vi": "Nhật ký ngủ qua nửa đêm",
+    "en": "Reading a sleep log across midnight"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-sleep",
+        "tone": "gold",
+        "label": {
+          "vi": "Giấc ngủ và đồng hồ sinh học",
+          "en": "Sleep and the body clock"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-clock",
+        "tone": "blue",
+        "label": {
+          "vi": "Chia khoảng tại nửa đêm",
+          "en": "Split at midnight"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Tính trung bình hai đêm",
+          "en": "Average two nights"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhật ký giả định ghi hai giấc ngủ liên tục cùng bắt đầu lúc 22 giờ. Đêm đầu kết thúc lúc 7 giờ, đêm sau lúc 8 giờ sáng.",
+        "en": "A fictional log shows two uninterrupted sleeps starting at 22:00. The first ends at 07:00 and the second at 08:00 the next day."
+      }
+    ],
+    [
+      {
+        "vi": "Vạch cam là nửa đêm. Mỗi thanh gồm 2 giờ trước nửa đêm cộng với 7 hoặc 8 giờ sau đó.",
+        "en": "Orange marks midnight. Each bar includes two hours before midnight plus seven or eight after it."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài thanh cho biết thời lượng, chưa cho biết chất lượng giấc ngủ hay thời điểm đồng hồ sinh học phát tín hiệu.",
+    "en": "Bar length measures duration, not sleep quality or the timing of internal clock signals."
+  },
+  "check": {
+    "question": {
+      "vi": "Thời lượng trung bình mỗi đêm là bao lâu?",
+      "en": "What is the mean sleep duration?"
+    },
+    "choices": [
+      {
+        "vi": "7 giờ 30 phút",
+        "en": "7 hours 30 minutes"
+      },
+      {
+        "vi": "9 giờ 30 phút",
+        "en": "9 hours 30 minutes"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai đêm dài 9 và 10 giờ. Nửa của 19 giờ là 9 giờ 30 phút.",
+      "en": "The nights last nine and ten hours. Half of nineteen hours is nine hours thirty minutes."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đêm thứ ba ngủ từ 23 giờ tới 7 giờ, hãy vẽ thêm thanh và tính trung bình ba đêm.",
+    "en": "Add a third bar from 23:00 to 07:00 and calculate the three-night mean."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H82M10 42H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 5V52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3333",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-beyond-mendel",
+  "title": {
+    "vi": "Hai cây có hoa màu hồng có luôn cho hoa màu hồng?",
+    "en": "Do two pink-flowered parents always give pink flowers?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-beyond-mendel",
+        "tone": "gold",
+        "label": {
+          "vi": "Trội không hoàn toàn",
+          "en": "Incomplete dominance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "blue",
+        "label": {
+          "vi": "Bốn khả năng đồng xác suất",
+          "en": "Four equally likely outcomes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi xác suất sang phần trăm",
+          "en": "Convert probability to percent"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình một gene, RR cho hoa đỏ, RW cho hoa hồng và WW cho hoa trắng. Hai cây RW đều truyền R hoặc W với xác suất bằng nhau.",
+        "en": "In a single-gene model RR is red, RW pink and WW white. Each RW parent passes R or W with equal probability."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hàng và hai cột đều theo thứ tự R rồi W. Bốn ô là RR, RW, WR và WW. Chấm xám đại diện hoa trắng.",
+        "en": "Rows and columns both use R then W. The cells are RR, RW, WR and WW. Grey represents white flowers."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn ô là bốn khả năng, không phải kết quả bắt buộc của bốn cây con.",
+    "en": "Four cells represent possibilities rather than guaranteed results for four offspring."
+  },
+  "check": {
+    "question": {
+      "vi": "Xác suất một cây con có hoa hồng là bao nhiêu?",
+      "en": "What is the probability of pink flowers in one offspring?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "RW và WR có cùng cặp allele nên hai trong bốn ô cho hoa hồng.",
+      "en": "RW and WR contain the same allele pair, so two of four cells give pink."
+    }
+  },
+  "apply": {
+    "vi": "Thay một cây bố mẹ bằng cây WW. Vẽ lại bảng và tìm màu hoa không còn xuất hiện.",
+    "en": "Replace one parent with WW. Redraw the table and identify the colour no longer possible."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"35\" cy=\"16\" r=\"10\" fill=\"#be123c\"/><circle cx=\"65\" cy=\"16\" r=\"10\" fill=\"#f9a8d4\"/><circle cx=\"35\" cy=\"44\" r=\"10\" fill=\"#f9a8d4\"/><circle cx=\"65\" cy=\"44\" r=\"10\" fill=\"#94a3b8\"/></svg>"
+  }
 }
 ];
