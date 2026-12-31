@@ -1667,6 +1667,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-sl-why', 'p8-rice-dryer', 'vì sao lò sấy lúa có cây quạt thật lớn chứ không chỉ có lửa', 'why a rice dryer has to blow air and not only heat the grain', 'p8sl-c1 p8sl-p1 p8sl-p2 p8sl-p3 p8sl-a1'),
+    S('p8-sl-act', 'p8-rice-dryer', 'tính lượng trấu cần đốt để làm bay nước trong lúa, đọc bảng bốn lò sấy và chọn lò hợp cho lúa giống', 'working out how much husk a dryer burns to drive off water, reading a table of four dryers and choosing one', 'p8sl-c2 p8sl-p4 p8sl-p5 p8sl-p6 p8sl-a2 p8sl-a3'),
     S('p8-xh-why', 'p8-steamer', 'vì sao hơi nước đọng lại trên bánh làm bánh chín mau', 'why buns cook in a steamer without touching fire or boiling water', 'p8xh-c1 p8xh-p1 p8xh-p2 p8xh-p3 p8xh-a1'),
     S('p8-xh-act', 'p8-steamer', 'tính lượng hơi nước cần cho một mẻ bánh, đọc bảng bốn cái xửng và chọn cái dùng được', 'working out how much steam a batch of buns needs, reading a table of four steamers and choosing one', 'p8xh-c2 p8xh-p4 p8xh-p5 p8xh-p6 p8xh-a2 p8xh-a3'),
     S('p8-cz-why', 'p8-chick-lamp', 'vì sao bóng đèn không chạm vào mà gà con vẫn ấm, và vì sao cách gà đứng cho biết ấm hay lạnh', 'why chicks crowd under a lamp or scatter from it, though the lamp never touches them', 'p8cz-c1 p8cz-p1 p8cz-p2 p8cz-p3 p8cz-a1'),
