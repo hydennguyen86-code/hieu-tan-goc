@@ -59752,5 +59752,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H43M57 48H92M8 28H43M57 18H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 28V48M20 43L25 48L30 43M75 18V48M70 43L75 48L80 43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3124",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-skate",
+  "title": {
+    "vi": "Cùng tốc độ đầu, vì sao hai lượt trượt dừng ở hai nơi?",
+    "en": "Why do two glides at the same initial speed stop in different places?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-skate",
+        "tone": "gold",
+        "label": {
+          "vi": "Tốc độ đầu 4 m mỗi giây",
+          "en": "Initial speed 4 metres per second"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-acceleration",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai lượt chậm dần đều",
+          "en": "Two uniform slowdowns"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "So diện tích dưới đường tốc độ",
+          "en": "Compare areas under the speed traces"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang chỉ thời gian. Đường cam về 0 sau 4 giây, đường xanh sau 8 giây.",
+        "en": "Time runs horizontally. Orange reaches zero after 4 seconds and green after 8."
+      }
+    ],
+    [
+      {
+        "vi": "Quãng đường là diện tích tam giác. Lượt cam đi 8 m, lượt xanh đi 16 m.",
+        "en": "Distance is the triangular area. Orange covers 8 m and green 16 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình giả sử lực cản không đổi trong từng lượt trên mặt ngang.",
+    "en": "Assume constant resistance within each run on level ice."
+  },
+  "check": {
+    "question": {
+      "vi": "Với cùng khối lượng, lượt nào có lực cản lớn hơn?",
+      "en": "For the same mass, which run has greater resistance?"
+    },
+    "choices": [
+      {
+        "vi": "Lượt xanh",
+        "en": "Green"
+      },
+      {
+        "vi": "Lượt cam",
+        "en": "Orange"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng mức giảm tốc độ trong nửa thời gian nên độ lớn gia tốc và lực cản gấp đôi.",
+      "en": "The same speed drop in half the time doubles deceleration magnitude and resistance."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường thứ ba cho lượt trượt dừng sau 6 giây.",
+    "en": "Sketch a third run stopping after 6 seconds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5V50H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L90 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3125",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-fingerprint",
+  "title": {
+    "vi": "Vì sao cảm biến thấy gờ nổi mà không cần ánh sáng?",
+    "en": "How can a sensor detect ridges without light?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-fingerprint",
+        "tone": "gold",
+        "label": {
+          "vi": "Bốn ô đo điện dung",
+          "en": "Four capacitance cells"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-capacitor",
+        "tone": "blue",
+        "label": {
+          "vi": "Gờ gần hơn rãnh",
+          "en": "Ridges are closer than valleys"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng cách nhỏ cho điện dung lớn",
+          "en": "A smaller gap gives greater capacitance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường dưới là mặt cảm biến, đường trên phác bề mặt da. Các đoạn cam chỉ khoảng cách ở bốn vị trí.",
+        "en": "The lower line is the sensor and the upper outline represents skin. Orange marks four gaps."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình tụ phẳng cùng diện tích và điện môi, điện dung tỉ lệ nghịch với khoảng cách. Ô thứ hai và thứ tư gần da hơn.",
+        "en": "For ideal parallel plates of equal area and dielectric, capacitance varies inversely with distance. Cells two and four are closer to the skin."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ minh họa nguyên lí, không theo kích thước thật.",
+    "en": "The diagram illustrates the principle and is not life-size."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu khoảng cách giảm một nửa trong mô hình, điện dung thay đổi ra sao?",
+      "en": "If the model gap halves, what happens to capacitance?"
+    },
+    "choices": [
+      {
+        "vi": "Gấp đôi",
+        "en": "It doubles"
+      },
+      {
+        "vi": "Giảm một nửa",
+        "en": "It halves"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Khoảng cách ở mẫu số nên chia đôi khoảng cách làm điện dung nhân hai.",
+      "en": "Distance is in the denominator, so halving it doubles capacitance."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ biểu đồ bốn cột cho các khoảng cách 2, 1, 2, 1 theo cùng đơn vị.",
+    "en": "Draw four relative capacitance bars for gaps of 2, 1, 2, 1 in common units."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 49H92M8 11H28V29H48V11H68V29H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 12V48M38 30V48M58 12V48M78 30V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3126",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-nucleus",
+  "title": {
+    "vi": "Nếu phóng to nguyên tử bằng sân vận động, hạt nhân lớn cỡ nào?",
+    "en": "If an atom were stadium-sized, how big would its nucleus be?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-nucleus",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình đường kính nguyên tử 10⁻¹⁰ m",
+          "en": "Model atom diameter 10⁻¹⁰ m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-isotopes",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường kính hạt nhân 10⁻¹⁵ m",
+          "en": "Nuclear diameter 10⁻¹⁵ m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Hai kích thước chênh 100 000 lần",
+          "en": "A factor of 100,000 in diameter"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chia hai lũy thừa cùng cơ số, lấy −10 trừ −15 được 5. Tỉ số bằng 10⁵.",
+        "en": "Divide powers of ten by subtracting exponents. Negative ten minus negative fifteen gives five, so the ratio is 10⁵."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu nguyên tử rộng 100 m thì hạt nhân rộng 0,001 m, tức 1 mm.",
+        "en": "For a 100 m wide atom the nucleus would span 0.001 m, or 1 mm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình phóng đại hạt nhân để thấy proton và neutron. Tỉ lệ thực thay đổi theo nguyên tử.",
+    "en": "The inset enlarges the nucleus to show protons and neutrons. Actual ratios vary by atom."
+  },
+  "check": {
+    "question": {
+      "vi": "Giữ tỉ lệ giả định, nếu nguyên tử rộng 200 m thì hạt nhân rộng bao nhiêu?",
+      "en": "At the same assumed ratio, how wide is the nucleus for a 200 m atom?"
+    },
+    "choices": [
+      {
+        "vi": "2 mm",
+        "en": "2 mm"
+      },
+      {
+        "vi": "2 cm",
+        "en": "2 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "200 chia 100 000 được 0,002 m, bằng 2 mm.",
+      "en": "200 divided by 100,000 gives 0.002 m or 2 mm."
+    }
+  },
+  "apply": {
+    "vi": "Tính đường kính nguyên tử mô hình khi hạt nhân rộng 1 cm.",
+    "en": "Find the model atom diameter for a 1 cm nucleus."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"27\" cy=\"30\" r=\"22\" fill=\"#ccfbf1\"/><circle cx=\"27\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/><path d=\"M31 29L65 12M31 31L65 48\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"24\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"24\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"36\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"36\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
