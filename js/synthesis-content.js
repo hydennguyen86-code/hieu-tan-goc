@@ -55264,5 +55264,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"13\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"30\" r=\"23\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><path d=\"M73 43V17L68 23M73 17L78 23M63 7H37L43 2M37 7L43 12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3073",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-collision",
+  "title": {
+    "vi": "Hai xe dính vào nhau, vì sao tốc độ chỉ còn một phần ba?",
+    "en": "Why do two carts stick together at one third of the initial speed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-collision",
+        "tone": "gold",
+        "label": {
+          "vi": "Xe 1 kg tới với tốc độ 6 m mỗi giây",
+          "en": "A 1 kg cart approaches at 6 metres per second"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-momentum",
+        "tone": "blue",
+        "label": {
+          "vi": "Xe 2 kg ban đầu đứng yên",
+          "en": "A 2 kg cart starts at rest"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Cả hai cùng đi với vận tốc v",
+          "en": "Both move together at velocity v"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hàng trên là trước va chạm, hàng dưới là sau. Mũi tên cam chỉ vận tốc. Bỏ qua xung lượng ngoại lực theo phương ngang.",
+        "en": "Top shows before impact and bottom after. Orange arrows show velocity. Neglect external horizontal impulse."
+      }
+    ],
+    [
+      {
+        "vi": "Chọn chiều sang phải là dương. Bảo toàn động lượng cho 1 × 6 + 2 × 0 = 3v, nên v bằng 2 m mỗi giây.",
+        "en": "Take right as positive. Momentum conservation gives 1 × 6 + 2 × 0 = 3v, so v is 2 metres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là va chạm mềm. Một phần động năng chuyển thành dạng năng lượng khác.",
+    "en": "This is a perfectly inelastic collision. Some kinetic energy changes into other forms."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu thay xe đứng yên bằng xe 1 kg, vận tốc chung là bao nhiêu?",
+      "en": "Replace the stationary cart with a 1 kg cart. What is the shared velocity?"
+    },
+    "choices": [
+      {
+        "vi": "3 m mỗi giây sang phải",
+        "en": "3 metres per second rightward"
+      },
+      {
+        "vi": "6 m mỗi giây sang phải",
+        "en": "6 metres per second rightward"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổng động lượng ban đầu không đổi. Chia 6 cho tổng khối lượng mới là 2 kg được 3 m mỗi giây.",
+      "en": "Initial momentum is unchanged. Dividing 6 by the new total mass of 2 kg gives 3 metres per second."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ mũi tên sau va chạm cho xe đứng yên nặng 5 kg.",
+    "en": "Draw the final velocity arrow for a 5 kg stationary cart."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 10H22V24H6ZM66 10H94V24H66ZM25 36H41V50H25ZM41 36H69V50H41Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 17H61L56 12M61 17L56 22M72 43H84L79 38M84 43L79 48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3074",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-loadcell",
+  "title": {
+    "vi": "Chưa đặt gì mà cảm biến cân đã báo 1 mV thì sao?",
+    "en": "What if an unloaded scale sensor already reads 1 mV?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-loadcell",
+        "tone": "gold",
+        "label": {
+          "vi": "Đo tín hiệu khi cân trống",
+          "en": "Measure the unloaded signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "label": {
+          "vi": "Đặt 2 kg được 3 mV, 4 kg được 5 mV",
+          "en": "2 kg gives 3 mV and 4 kg gives 5 mV"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "green",
+        "label": {
+          "vi": "Trừ tín hiệu ban đầu trước khi quy đổi",
+          "en": "Subtract the initial reading before converting"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang là khối lượng, trục đứng là điện áp. Chấm đầu cho thấy điện áp nền 1 mV.",
+        "en": "Mass runs horizontally and voltage vertically. The first dot shows a 1 mV offset."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình tuyến tính, thêm 2 kg làm điện áp tăng 2 mV. Mỗi 1 mV tăng thêm ứng với 1 kg.",
+        "en": "In the linear model adding 2 kg raises voltage by 2 mV. Each extra millivolt represents one kilogram."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ áp dụng đường chuẩn này trong khoảng đã kiểm tra từ 0 đến 4 kg.",
+    "en": "Use this calibration only within the tested range of 0 to 4 kg."
+  },
+  "check": {
+    "question": {
+      "vi": "Cảm biến báo 3,5 mV. Vật có khối lượng bao nhiêu?",
+      "en": "The sensor reads 3.5 mV. What is the mass?"
+    },
+    "choices": [
+      {
+        "vi": "3,5 kg",
+        "en": "3.5 kg"
+      },
+      {
+        "vi": "2,5 kg",
+        "en": "2.5 kg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Phần tín hiệu do vật tạo ra là 3,5 − 1 = 2,5 mV, ứng với 2,5 kg.",
+      "en": "The load contributes 3.5 − 1 = 2.5 mV, corresponding to 2.5 kg."
+    }
+  },
+  "apply": {
+    "vi": "Đánh dấu điểm ứng với 1,5 kg trên đường chuẩn.",
+    "en": "Mark the point corresponding to 1.5 kg on the calibration line."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5V51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"26\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3075",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-rectifier",
+  "title": {
+    "vi": "Vì sao sau chỉnh lưu lại có gấp đôi số đỉnh dương?",
+    "en": "Why does rectification double the positive peak count?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-rectifier",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai chu kì điện áp xoay chiều",
+          "en": "Two cycles of alternating voltage"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-ac",
+        "tone": "blue",
+        "label": {
+          "vi": "Cầu diode lí tưởng đảo phần âm",
+          "en": "An ideal bridge flips negative halves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integers",
+        "tone": "green",
+        "label": {
+          "vi": "Bốn xung dương trong cùng thời gian",
+          "en": "Four positive pulses in the same time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hàng trên có hai phần dương và hai phần âm. Mỗi đường ngang là mốc 0 của hàng đó.",
+        "en": "The upper trace has two positive and two negative halves. Each horizontal line marks its own zero."
+      }
+    ],
+    [
+      {
+        "vi": "Với tải thuần trở và chưa có tụ lọc, điện áp ra bằng giá trị tuyệt đối của điện áp vào.",
+        "en": "With a resistive load and no smoothing capacitor the output voltage is the absolute value of the input."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dòng qua tải không đảo chiều nhưng độ lớn vẫn thay đổi.",
+    "en": "Current through the load keeps its direction but varies in magnitude."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong mô phỏng, tín hiệu vào có tần số 50 Hz. Mỗi giây có bao nhiêu đỉnh dương ở đầu ra?",
+      "en": "For a simulated 50 Hz input, how many positive output peaks occur per second?"
+    },
+    "choices": [
+      {
+        "vi": "50 đỉnh",
+        "en": "50 peaks"
+      },
+      {
+        "vi": "100 đỉnh",
+        "en": "100 peaks"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi chu kì tạo hai đỉnh dương nên 50 chu kì tạo 100 đỉnh.",
+      "en": "Each cycle gives two positive peaks, so 50 cycles give 100 peaks."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đầu ra nếu chỉ giữ phần dương và thay phần âm bằng 0.",
+    "en": "Sketch the output if negative halves are replaced by zero instead."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H92M8 50H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q20 -6 30 16T50 16T70 16T90 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50Q20 28 30 50Q40 28 50 50Q60 28 70 50Q80 28 90 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
