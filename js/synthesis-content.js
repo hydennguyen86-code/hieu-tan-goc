@@ -65560,5 +65560,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 15h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 15h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 25h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 25h9v9h-9Z\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 25h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 35h9v9h-9Z\" fill=\"#fb923c\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3190",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-biomolecules",
+  "title": {
+    "vi": "Cùng một hộp hạt có xâu được hai chuỗi khác nhau?",
+    "en": "Can one bead kit make two different chains?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-biomolecules",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi hạt tượng trưng cho một đơn phân",
+          "en": "Each bead represents a monomer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng tập loại hạt, khác thứ tự",
+          "en": "Same bead types, different order"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm cặp kề nhau khác màu",
+          "en": "Count unlike neighbours"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình chuỗi protein, xanh là amino acid A và cam là loại B. Cả hai cách xâu đều dùng ba A và ba B.",
+        "en": "In a protein model teal represents amino acid type A and orange type B. Each arrangement uses three of each."
+      }
+    ],
+    [
+      {
+        "vi": "Đọc từ trái sang phải, hàng trên là AAABBB và hàng dưới là ABABAB. Thứ tự amino acid có thể ảnh hưởng cách protein gấp cuộn.",
+        "en": "Read left to right, the top is AAABBB and the bottom ABABAB. Amino acid order can affect protein folding."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số lần đổi màu chỉ mô tả thứ tự, không đủ để dự đoán chức năng protein.",
+    "en": "Colour changes describe order alone and cannot predict protein function."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng dưới có bao nhiêu cặp kề nhau khác màu?",
+      "en": "How many adjacent pairs have different colours in the lower row?"
+    },
+    "choices": [
+      {
+        "vi": "6 cặp",
+        "en": "6 pairs"
+      },
+      {
+        "vi": "5 cặp",
+        "en": "5 pairs"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu hạt tạo năm khoảng nối và mỗi khoảng đều nối hai màu khác nhau.",
+      "en": "Six beads make five links and every link joins different colours."
+    }
+  },
+  "apply": {
+    "vi": "Xếp lại ba hạt mỗi màu để chuỗi có đúng hai lần đổi màu. Ghi thứ tự mới.",
+    "en": "Rearrange three beads of each colour to make exactly two colour changes. Write the new order."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 15H85M15 44H85\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"29\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"29\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"43\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3191",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-behavior",
+  "title": {
+    "vi": "Chim nhớ màu hay nhớ vị trí khay?",
+    "en": "Do birds remember tray colour or position?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-behavior",
+        "tone": "gold",
+        "label": {
+          "vi": "Tập tính học được",
+          "en": "Learned behaviour"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Đổi chỗ để kiểm tra",
+          "en": "Swap positions to test"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm lượt chọn màu xanh",
+          "en": "Count choices of teal"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, chim chọn giữa khay xanh và cam. Ban đầu chim chọn xanh 5 trong 10 lượt. Sau khi khay xanh bên trái thường có thức ăn, con số lên 9.",
+        "en": "In a simulation a bird chooses between teal and orange trays. It picks teal 5 times out of 10 initially and 9 times after the left teal tray often holds food."
+      }
+    ],
+    [
+      {
+        "vi": "Đổi khay xanh sang phải và giấu phần thưởng ở cả hai bên. Hàng cuối cho thấy chim vẫn chọn xanh 8 trong 10 lượt.",
+        "en": "Move teal to the right and keep rewards out of sight on both sides. The bottom row shows 8 teal choices in 10 trials."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng tóm tắt số lượt theo màu, không ghi thứ tự chọn. Một cá thể chưa đại diện cho cả loài.",
+    "en": "Rows group choices by colour rather than time. One bird cannot represent its entire species."
+  },
+  "check": {
+    "question": {
+      "vi": "Kết quả nào giúp phân biệt việc nhớ màu với thói quen luôn rẽ trái?",
+      "en": "Which result helps distinguish colour memory from always turning left?"
+    },
+    "choices": [
+      {
+        "vi": "8 lần chọn xanh sau đổi chỗ",
+        "en": "8 teal choices after the swap"
+      },
+      {
+        "vi": "9 lần chọn xanh trước đổi chỗ",
+        "en": "9 teal choices before the swap"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trước khi đổi, chọn xanh cũng là rẽ trái. Sau khi đổi, hai dự đoán khác nhau.",
+      "en": "Before the swap teal also meant left. Afterwards the predictions differ."
+    }
+  },
+  "apply": {
+    "vi": "Thiết kế mười lượt mới để khay xanh ở mỗi bên số lần bằng nhau và tránh lặp một quy luật dễ đoán.",
+    "en": "Plan ten trials with teal on each side equally often and no obvious repeating pattern."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"12\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"12\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"12\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"12\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"12\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"12\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"12\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"12\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"12\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"30\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"30\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"48\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"48\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"48\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"48\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"48\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"48\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"48\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"48\" r=\"3.2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"48\" r=\"3.2\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"48\" r=\"3.2\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3192",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-ecofactors",
+  "title": {
+    "vi": "Hai ao cùng nhiệt độ trung bình có phù hợp như nhau?",
+    "en": "Are ponds with equal mean temperatures equally suitable?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-ecofactors",
+        "tone": "gold",
+        "label": {
+          "vi": "Khoảng nhiệt độ thuận lợi",
+          "en": "Favourable temperature range"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "blue",
+        "label": {
+          "vi": "Trung bình hai lần đo",
+          "en": "Mean of two readings"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm tra từng thời điểm",
+          "en": "Check individual observations"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một loài giả định sinh trưởng tốt từ 22 đến 28 °C, ứng với dải xanh nhạt. Hai đầu mỗi đường là số đo sáng và chiều.",
+        "en": "A fictional species grows well from 22 to 28 °C, shown by the pale band. Line endpoints mark morning and afternoon readings."
+      }
+    ],
+    [
+      {
+        "vi": "Ao xanh đo được 25 và 25 °C. Ao cam đo được 20 và 30 °C. Trung bình hai số đo của mỗi ao đều là 25 °C.",
+        "en": "The teal pond reads 25 and 25 °C. The orange pond reads 20 and 30 °C. Each pair averages 25 °C."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét nối không thay cho số đo giữa hai mốc. Ngoài khoảng thuận lợi chưa có nghĩa là sinh vật chết.",
+    "en": "Connecting lines do not replace intermediate readings. Outside the favourable range does not mean lethal."
+  },
+  "check": {
+    "question": {
+      "vi": "Ao cam có mấy lần đo nằm trong khoảng thuận lợi?",
+      "en": "How many orange pond readings lie in the favourable range?"
+    },
+    "choices": [
+      {
+        "vi": "0 lần",
+        "en": "None"
+      },
+      {
+        "vi": "2 lần",
+        "en": "Both"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "20 thấp hơn 22 còn 30 cao hơn 28. Chỉ trung bình nằm trong dải.",
+      "en": "20 is below 22 and 30 exceeds 28. Only the mean lies within the band."
+    }
+  },
+  "apply": {
+    "vi": "Đề xuất hai số đo khác nhau cùng nằm trong dải và vẫn có trung bình 25 °C. Vẽ hai điểm lên hình.",
+    "en": "Choose two different readings inside the band that still average 25 °C. Plot them."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 18H94V42H6Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 50L88 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
