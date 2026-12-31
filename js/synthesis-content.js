@@ -70576,5 +70576,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"14\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"86\" cy=\"14\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"14\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"86\" cy=\"30\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"14\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"62\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"70\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"78\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/><circle cx=\"86\" cy=\"46\" r=\"3\" fill=\"#94a3b8\"/></svg>"
   }
+},
+{
+  "id": "s3247",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-membrane",
+  "title": {
+    "vi": "Chất đi cả hai chiều thì bên nào nhận thêm?",
+    "en": "Which side gains when particles cross both ways?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-membrane",
+        "tone": "gold",
+        "label": {
+          "vi": "Qua màng tế bào",
+          "en": "Crossing a membrane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm lượt theo chiều",
+          "en": "Count crossings by direction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "green",
+        "label": {
+          "vi": "Lấy lượng vào trừ lượng ra",
+          "en": "Subtract exits from entries"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong phim mô phỏng khuếch tán, bên phải là trong tế bào. Vạch xanh lá là màng cho chất đang xét đi qua.",
+        "en": "In a diffusion animation the right side is inside the cell. The teal line is permeable to the substance shown."
+      }
+    ],
+    [
+      {
+        "vi": "Ba mũi tên sang phải và hai mũi sang trái. Mỗi mũi tên ghi một lượt qua màng trong cùng một giây.",
+        "en": "Three arrows point right and two left. Each marks one crossing in the same second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Một hạt có thể đi qua rồi quay lại. Số lượt khác số hạt riêng biệt.",
+    "en": "A particle may cross and return. Crossings need not count distinct particles."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chất chỉ thay đổi do qua màng, bên trong tăng bao nhiêu hạt?",
+      "en": "If only crossings change the count, how many particles does the inside gain?"
+    },
+    "choices": [
+      {
+        "vi": "1 hạt",
+        "en": "1 particle"
+      },
+      {
+        "vi": "5 hạt",
+        "en": "5 particles"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba lượt vào trừ hai lượt ra cho mức tăng một hạt.",
+      "en": "Three entries minus two exits give a gain of one."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ sáu lượt qua màng sao cho lượng bên trong không đổi. Vì sao vẫn có chuyển động?",
+    "en": "Draw six crossings leaving the inside count unchanged. Why is there still motion?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V55\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 8H80l-5 -4M80 8l-5 4\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 17H80l-5 -4M80 17l-5 4\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 26H80l-5 -4M80 26l-5 4\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 38H20l5 -4M20 38l5 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 49H20l5 -4M20 49l5 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3248",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-octopus",
+  "title": {
+    "vi": "Da bạch tuộc đổi màu mà không cần thêm túi sắc tố?",
+    "en": "Can octopus skin change colour without adding pigment sacs?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-octopus",
+        "tone": "gold",
+        "label": {
+          "vi": "Cơ kéo rộng túi màu",
+          "en": "Muscles spread pigment sacs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "blue",
+        "label": {
+          "vi": "Mô hình đĩa tròn",
+          "en": "Circular disc model"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích theo bình phương bán kính",
+          "en": "Area scales with radius squared"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi cơ quanh túi co, túi sắc tố trải rộng. Hai đĩa cam mô phỏng cùng một túi ở hai thời điểm.",
+        "en": "When surrounding muscles contract the pigment sac spreads. Orange discs represent the same sac at two times."
+      }
+    ],
+    [
+      {
+        "vi": "Vạch trắng là bán kính. Trên bản vẽ bán kính tăng từ 1 lên 2 cm. Diện tích đĩa bằng π nhân bình phương bán kính.",
+        "en": "White lines mark radii. On paper the radius grows from 1 to 2 cm. Disc area is π times radius squared."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là diện tích nhìn từ trên, không phải lượng sắc tố tăng thêm.",
+    "en": "This measures area seen from above, not an increase in pigment quantity."
+  },
+  "check": {
+    "question": {
+      "vi": "Diện tích màu trên hình tăng lên gấp mấy lần?",
+      "en": "By what factor does the coloured area grow?"
+    },
+    "choices": [
+      {
+        "vi": "2 lần",
+        "en": "Twofold"
+      },
+      {
+        "vi": "4 lần",
+        "en": "Fourfold"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tỉ số là 2² chia 1² bằng 4.",
+      "en": "The ratio is 2² divided by 1², or four."
+    }
+  },
+  "apply": {
+    "vi": "Cần bao nhiêu đĩa nhỏ không chồng nhau để có tổng diện tích bằng ba đĩa lớn?",
+    "en": "How many non-overlapping small discs equal the combined area of three large ones?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"30\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"30\" r=\"20\" fill=\"#c2410c\"/><path d=\"M20 30H30M69 30H89\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3249",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-environment",
+  "title": {
+    "vi": "Giống nào hợp với luống ít nắng?",
+    "en": "Which variety suits a shaded bed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-environment",
+        "tone": "gold",
+        "label": {
+          "vi": "Kiểu hình phụ thuộc môi trường",
+          "en": "Phenotype depends on environment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "So hai giống trong từng điều kiện",
+          "en": "Compare varieties within each setting"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hai cặp cột",
+          "en": "Read paired bars"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vườn trường trồng giống A màu xanh và B màu cam với cùng lượng nước và đất như nhau. Các cột ghi số quả trung bình mỗi cây.",
+        "en": "A school garden grows A in teal and B in orange with equal water and matching soil. Bars show mean fruit count per plant."
+      }
+    ],
+    [
+      {
+        "vi": "Ít nắng ở trái, A cho 12 quả và B cho 16. Nhiều nắng ở phải, A cho 20 và B cho 18.",
+        "en": "In shade on the left A yields 12 and B 16. In brighter light on the right A yields 20 and B 18."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thứ hạng đổi theo ánh sáng trong bộ số liệu giả định này. Cần thử thêm trước khi áp dụng ở vườn khác.",
+    "en": "Rankings change with light in these example data. Test further before applying elsewhere."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chỉ trồng ở luống ít nắng, giống nào cho nhiều quả hơn trong thử nghiệm?",
+      "en": "Which yielded more in the shaded bed alone?"
+    },
+    "choices": [
+      {
+        "vi": "Giống A",
+        "en": "Variety A"
+      },
+      {
+        "vi": "Giống B",
+        "en": "Variety B"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ở cặp trái, B hơn A bốn quả mỗi cây dù A dẫn đầu ở cặp phải.",
+      "en": "In the left pair B leads by four fruits per plant although A leads on the right."
+    }
+  },
+  "apply": {
+    "vi": "Mỗi luống có 10 cây. Tính tổng số quả dự kiến nếu chọn riêng giống tốt hơn cho từng luống rồi so với trồng toàn A.",
+    "en": "With ten plants per bed, compare the expected total from choosing the better variety per bed with growing only A."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 50V26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 50V18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 50V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 50V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
