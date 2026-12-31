@@ -68728,5 +68728,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H26M42 44H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3226",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-trends",
+  "title": {
+    "vi": "Ba thẻ nguyên tử bị đảo tên",
+    "en": "Three atomic cards lost their labels"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-trends",
+        "tone": "gold",
+        "label": {
+          "vi": "Bán kính trong một chu kì",
+          "en": "Radius across a period"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-periodic-table",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc thứ tự số hiệu nguyên tử",
+          "en": "Read atomic number order"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Xếp hạng thay vì đo giá trị",
+          "en": "Rank rather than measure"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba thẻ minh họa Na, Mg và Al thuộc chu kì 3. Số proton lần lượt là 11, 12 và 13. Electron ngoài cùng vẫn thuộc lớp thứ ba.",
+        "en": "The cards show Na, Mg and Al in period 3. Proton counts are 11, 12 and 13. Outermost electrons remain in shell three."
+      }
+    ],
+    [
+      {
+        "vi": "Trong dãy này lực hút hiệu dụng lên electron ngoài cùng tăng, bán kính nguyên tử giảm. Hình xếp từ lớn đến nhỏ.",
+        "en": "Across this sequence effective attraction on outer electrons increases and atomic radius decreases. The diagram orders radii from largest to smallest."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các đĩa chỉ minh họa thứ hạng. Không dùng thước để suy ra bán kính thật.",
+    "en": "Discs illustrate rank only. Their dimensions do not give actual radii."
+  },
+  "check": {
+    "question": {
+      "vi": "Thẻ nhỏ nhất bên phải mang kí hiệu gì?",
+      "en": "Which symbol belongs on the smallest card at right?"
+    },
+    "choices": [
+      {
+        "vi": "Na",
+        "en": "Na"
+      },
+      {
+        "vi": "Al",
+        "en": "Al"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Al đứng sau Mg và Na trong chu kì này, có bán kính nguyên tử nhỏ nhất trong ba thẻ.",
+      "en": "Al follows Mg and Na in this period and has the smallest atomic radius of the three."
+    }
+  },
+  "apply": {
+    "vi": "Thêm thẻ K cùng nhóm với Na nhưng có thêm một lớp electron. Đặt thẻ ở đầu nào của dãy và giải thích.",
+    "en": "Add K in the same group as Na with an extra electron shell. Choose an end of the row and explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"30\" r=\"17\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"30\" r=\"14\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"30\" r=\"11\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3227",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-carbonyl",
+  "title": {
+    "vi": "Cùng có C=O, sao hai thẻ thuộc hai nhóm?",
+    "en": "Both contain C=O, so why different families?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-carbonyl",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhìn hai bên carbon của C=O",
+          "en": "Inspect both neighbours of the carbonyl carbon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc khung carbon",
+          "en": "Read the carbon skeleton"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Phân nhóm theo liên kết",
+          "en": "Classify by connectivity"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cam là O, xanh là C, xám là H. Mỗi chấm xanh ngoài cùng ở hai bên tượng trưng cho nhóm CH₃. Hai nét đứng biểu diễn liên kết đôi.",
+        "en": "Orange is O, teal C and grey H. Each outer teal dot on either side stands for CH₃. Twin vertical lines show a double bond."
+      }
+    ],
+    [
+      {
+        "vi": "Bên trái là CH₃CHO, bên phải là CH₃COCH₃. Cả hai có C=O nhưng chỉ bên trái có H gắn trực tiếp với carbon của nhóm này.",
+        "en": "Left is CH₃CHO and right is CH₃COCH₃. Both contain C=O but only the left has H directly bonded to its carbon."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hãy xét nguyên tử gắn trực tiếp, không chỉ đếm tổng số H.",
+    "en": "Check direct neighbours rather than the total H count."
+  },
+  "check": {
+    "question": {
+      "vi": "Thẻ nào biểu diễn ketone?",
+      "en": "Which card shows a ketone?"
+    },
+    "choices": [
+      {
+        "vi": "Thẻ phải",
+        "en": "Right card"
+      },
+      {
+        "vi": "Thẻ trái",
+        "en": "Left card"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Carbon của C=O bên phải nối trực tiếp với hai carbon khác.",
+      "en": "The right carbonyl carbon bonds directly to two other carbons."
+    }
+  },
+  "apply": {
+    "vi": "Thay nhóm CH₃ bên trái của CH₃CHO bằng CH₃CH₂. Viết công thức phân tử mới rồi so với ketone trên.",
+    "en": "Replace the CH₃ in CH₃CHO with CH₃CH₂. Write the new molecular formula and compare it with the ketone above."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 37h32M23 37V14M27 37V14\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"9\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"41\" cy=\"37\" r=\"5\" fill=\"#64748b\"/><path d=\"M59 37h32M73 37V14M77 37V14\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"75\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"59\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3228",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-metals",
+  "title": {
+    "vi": "Dây dài gấp đôi có nhất thiết cản điện hơn?",
+    "en": "Must a wire twice as long have greater resistance?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-metals",
+        "tone": "gold",
+        "label": {
+          "vi": "Electron dẫn trong kim loại",
+          "en": "Conduction electrons in metals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-resistance",
+        "tone": "blue",
+        "label": {
+          "vi": "Chiều dài và tiết diện",
+          "en": "Length and cross section"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So tỉ số chiều dài trên tiết diện",
+          "en": "Compare length divided by area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai dây bằng cùng kim loại ở cùng nhiệt độ. Dây trên dài 1 m, tiết diện 1 mm². Dây dưới dài 2 m, tiết diện 2 mm².",
+        "en": "Two wires share a metal and temperature. The upper wire is 1 m long with area 1 mm². The lower is 2 m long with area 2 mm²."
+      }
+    ],
+    [
+      {
+        "vi": "Điện trở tỉ lệ thuận với chiều dài và tỉ lệ nghịch với diện tích tiết diện. Hai thay đổi trong hình bù nhau.",
+        "en": "Resistance scales with length and inversely with cross-sectional area. The two changes cancel."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bề dày thanh vẽ mã hóa diện tích tiết diện, không phải đường kính dây.",
+    "en": "Bar thickness encodes cross-sectional area rather than wire diameter."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu điện trở dây trên là 0,03 Ω, dây dưới có điện trở bao nhiêu?",
+      "en": "If the upper resistance is 0.03 Ω, what is the lower resistance?"
+    },
+    "choices": [
+      {
+        "vi": "0,03 Ω",
+        "en": "0.03 Ω"
+      },
+      {
+        "vi": "0,06 Ω",
+        "en": "0.06 Ω"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tỉ số chiều dài trên diện tích đều có cùng giá trị vì 2 chia 2 bằng 1 chia 1.",
+      "en": "The length to area ratios match because two divided by two equals one divided by one."
+    }
+  },
+  "apply": {
+    "vi": "Dây thứ ba cùng vật liệu và nhiệt độ dài 3 m, tiết diện 1 mm². Tính điện trở rồi vẽ thanh tương ứng.",
+    "en": "A third wire of the same metal and temperature is 3 m long with area 1 mm². Find its resistance and sketch its bar."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H50V17H10ZM10 31H90V47H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 39H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
