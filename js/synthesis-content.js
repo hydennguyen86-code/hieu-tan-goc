@@ -52360,5 +52360,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5V50H40V5M60 5V50H90V5\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H40M60 14H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"29\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"41\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"29\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"41\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"29\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"41\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"29\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"41\" r=\"2.5\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3040",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-isotopes",
+  "title": {
+    "vi": "Vì sao số trung bình không trùng với hạt nào trong mẫu?",
+    "en": "Why does the average match no atom in the sample?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-isotopes",
+        "tone": "gold",
+        "label": {
+          "vi": "Mười nguyên tử của cùng một nguyên tố",
+          "en": "Ten atoms of one element"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Tám hạt nhẹ và hai hạt nặng",
+          "en": "Eight lighter and two heavier atoms"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng trung bình là 10,2 u",
+          "en": "Mean mass is 10.2 u"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình làm tròn khối lượng hai đồng vị thành 10 u và 11 u. Chấm cam chiếm 20% số nguyên tử.",
+        "en": "The model rounds the isotope masses to 10 u and 11 u. Orange dots account for 20% of the atoms."
+      }
+    ],
+    [
+      {
+        "vi": "Tổng khối lượng là 8 × 10 + 2 × 11 = 102 u. Chia cho 10 nguyên tử được 10,2 u.",
+        "en": "The total is 8 × 10 + 2 × 11 = 102 u. Divide by ten atoms to get 10.2 u."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là mẫu giả định. Tỉ lệ số nguyên tử quyết định trọng số của mỗi giá trị.",
+    "en": "This is a model sample. Atom counts determine how much each value contributes."
+  },
+  "check": {
+    "question": {
+      "vi": "Thay một chấm xanh bằng một chấm cam thì trung bình mới bằng bao nhiêu?",
+      "en": "Replace one green dot with an orange dot. What is the new mean?"
+    },
+    "choices": [
+      {
+        "vi": "10,5 u",
+        "en": "10.5 u"
+      },
+      {
+        "vi": "10,3 u",
+        "en": "10.3 u"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng tăng 1 u nhưng vẫn có 10 hạt. Trung bình tăng 0,1 u.",
+      "en": "The total rises by 1 u across ten atoms. The mean rises by 0.1 u."
+    }
+  },
+  "apply": {
+    "vi": "Tô lại mười chấm sao cho trung bình là 10,6 u.",
+    "en": "Recolour the ten dots to give a mean of 10.6 u."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"17\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"17\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"17\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"17\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"17\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"43\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"43\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"43\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"43\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"43\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3041",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-efield",
+  "title": {
+    "vi": "Vì sao mũi tên lực lại ngược mũi tên điện trường?",
+    "en": "Why does the force arrow oppose the field arrow?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-efield",
+        "tone": "gold",
+        "label": {
+          "vi": "Điện trường đều hướng sang phải",
+          "en": "Uniform field points right"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-scalar",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện tích thử mang dấu âm",
+          "en": "Test charge is negative"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Lực điện hướng sang trái",
+          "en": "Electric force points left"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mũi tên xanh lam chỉ hướng lực lên điện tích dương. Vectơ lực điện bằng vectơ điện trường nhân với điện tích q.",
+        "en": "Blue arrows give the force direction for a positive charge. Multiply the electric field vector by charge q to get electric force."
+      }
+    ],
+    [
+      {
+        "vi": "Nhân vectơ với số âm làm đảo chiều. Mũi tên cam biểu diễn lực lên hạt âm.",
+        "en": "A negative scalar reverses a vector. Orange shows the force on a negative particle."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lực cho biết chiều biến đổi vận tốc khi chỉ có lực điện tác dụng. Hạt có thể đang chuyển động sang phải.",
+    "en": "With only electric force acting, force indicates the direction of velocity change. The particle can still be moving right."
+  },
+  "check": {
+    "question": {
+      "vi": "Hạt âm đang bay sang phải, chỉ chịu lực điện như hình. Ngay lúc đầu tốc độ thay đổi thế nào?",
+      "en": "A negative particle moves right under only the force shown. What happens to its speed initially?"
+    },
+    "choices": [
+      {
+        "vi": "Giảm",
+        "en": "It decreases"
+      },
+      {
+        "vi": "Tăng",
+        "en": "It increases"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ biến thiên vận tốc hướng trái, ngược vận tốc ban đầu nên hạt chậm dần.",
+      "en": "Velocity changes leftward, opposite the initial velocity, so the particle slows down."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại vectơ lực nếu đổi dấu điện tích nhưng giữ nguyên độ lớn.",
+    "en": "Redraw the force after reversing the charge sign without changing its magnitude."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 6V54M88 6V54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 14H80L74 9M80 14L74 19M20 46H80L74 41M80 46L74 51\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><path d=\"M46 30H24M30 25L24 30L30 35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3042",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-ac",
+  "title": {
+    "vi": "Vì sao điện áp hiệu dụng nhỏ hơn điện áp đỉnh?",
+    "en": "Why is RMS voltage smaller than peak voltage?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-ac",
+        "tone": "gold",
+        "label": {
+          "vi": "Điện áp hình sin đổi dấu",
+          "en": "Sinusoidal voltage changes sign"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-resistance",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện trở vẫn tỏa nhiệt ở cả hai chiều",
+          "en": "A resistor heats in both directions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-square-roots",
+        "tone": "green",
+        "label": {
+          "vi": "Lấy căn của trung bình bình phương",
+          "en": "Take the root of the mean square"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Công suất tức thời trên điện trở thuần bằng bình phương điện áp tức thời chia cho điện trở.",
+        "en": "Instantaneous power in a pure resistor is the squared instantaneous voltage divided by resistance."
+      }
+    ],
+    [
+      {
+        "vi": "Trong một chu kì hình sin, trung bình bình phương điện áp bằng nửa bình phương giá trị đỉnh. Vì vậy giá trị hiệu dụng bằng đỉnh chia căn hai.",
+        "en": "Over a sinusoidal cycle the mean square voltage is half the squared peak. RMS therefore equals peak divided by the square root of two."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch cam là mức điện áp một chiều tạo cùng công suất trung bình trên cùng điện trở.",
+    "en": "Orange marks the DC voltage producing the same average power in the same resistor."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong mô phỏng, điện áp đỉnh là 10 V. Giá trị hiệu dụng gần bằng bao nhiêu?",
+      "en": "A simulation has a 10 V peak. Approximately what is the RMS voltage?"
+    },
+    "choices": [
+      {
+        "vi": "7,07 V",
+        "en": "7.07 V"
+      },
+      {
+        "vi": "5 V",
+        "en": "5 V"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bình phương 10 được 100, lấy một nửa được 50. Căn bậc hai của 50 gần bằng 7,07.",
+      "en": "Square 10 to get 100, halve to get 50, then take the square root to get about 7.07."
+    }
+  },
+  "apply": {
+    "vi": "Tính công suất trung bình trên điện trở 10 Ω trong mô phỏng.",
+    "en": "Calculate the average power in a 10 Ω resistor in the simulation."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30C23.333 0 36.667 0 50 30S76.667 60 90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14.09H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
