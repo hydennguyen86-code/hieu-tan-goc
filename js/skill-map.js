@@ -1862,6 +1862,8 @@
     S('c8-ls-remove', 'c8-limescale', 'tẩy cặn bằng acid yếu an toàn, tính lượng cặn và chọn cách phòng', 'removing the crust safely with a weak acid, working out amounts and preventing it', 'c8ls-c2 c8ls-p4 c8ls-p5 c8ls-p6 c8ls-a2 c8ls-a3'),
     S('c8-fe-npk', 'c8-fertilizers', 'vai trò N, P, K và đọc nhãn phân bón', 'roles of N, P, K and reading fertilizer labels', 'c8fe-chk1 c8fe-p2 c8fe-p4 c8fe-a2'),
     S('c8-fe-safe', 'c8-fertilizers', 'bón phân đúng cách và bảo vệ môi trường', 'using fertilizers safely for the environment', 'c8fe-p1 c8fe-p3 c8fe-a1 c8fe-a3'),
+    S('c8-lv-why', 'c8-phosphate-lime', 'vì sao trộn supe lân với vôi thì cây hút được ít lân hơn', 'why superphosphate loses its use when it is mixed with lime', 'c8lv-c1 c8lv-p1 c8lv-p2 c8lv-p3 c8lv-a1'),
+    S('c8-lv-act', 'c8-phosphate-lime', 'tính phần lân tan còn lại, đọc bảng bốn luống đất và chọn luống bón lân được', 'working out how much soluble phosphate is left, reading a table of four plots and choosing one', 'c8lv-c2 c8lv-p4 c8lv-p5 c8lv-p6 c8lv-a2 c8lv-a3'),
     S('c8-ud-why', 'c8-urea-loss', 'vì sao rải phân urê lên mặt đất rồi bỏ đó thì một phần đạm bay mất', 'why urea left on top of the soil smells sharp and feeds the plants less', 'c8ud-c1 c8ud-p1 c8ud-p2 c8ud-p3 c8ud-a1'),
     S('c8-ud-act', 'c8-urea-loss', 'tính khối lượng nitrogen mất đi từ một bao urê, đọc bảng bốn cách rải và chọn cách hợp', 'working out how much nitrogen is lost from a bag of urea, reading a table of four ways to spread it and choosing one', 'c8ud-c2 c8ud-p4 c8ud-p5 c8ud-p6 c8ud-a2 c8ud-a3'),
     S('c8-ls-chem', 'c8-lab-safety', 'đọc nhãn và dùng hoá chất, dụng cụ an toàn', 'reading labels and handling chemicals and glassware safely', 'c8ls-c1 c8ls-p1 c8ls-p2 c8ls-p3 c8ls-p4'),
