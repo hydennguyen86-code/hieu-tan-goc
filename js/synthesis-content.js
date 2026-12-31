@@ -53680,5 +53680,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H92L85 7M8 48H92L85 43\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 42L71.962 12M20 42H71.962V12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3055",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bikegears",
+  "title": {
+    "vi": "Đạp mấy vòng để xe đi được 20 m?",
+    "en": "How many pedal turns move the bike 20 m?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bikegears",
+        "tone": "gold",
+        "label": {
+          "vi": "Đĩa trước 40 răng, líp sau 20 răng",
+          "en": "40 front teeth and 20 rear teeth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "blue",
+        "label": {
+          "vi": "Một vòng đạp kéo qua 40 mắt xích",
+          "en": "One pedal turn advances 40 chain pitches"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "green",
+        "label": {
+          "vi": "Bánh sau quay hai vòng",
+          "en": "Rear wheel makes two turns"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai vòng tròn minh họa tỉ lệ số răng. Chấm cam đánh dấu điểm bắt đầu trên mỗi vòng.",
+        "en": "Circle sizes illustrate the tooth ratio. Orange marks a starting point on each circle."
+      }
+    ],
+    [
+      {
+        "vi": "Líp sau cần 20 mắt xích cho một vòng. Khi đang truyền lực, bánh sau quay cùng líp nên quay 40 : 20 = 2 vòng.",
+        "en": "The rear cog needs 20 chain pitches per turn. While engaged, the wheel turns with it, making 40 ÷ 20 = 2 turns."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử bánh lăn không trượt, chu vi 2 m. Một vòng đạp đưa xe đi 4 m.",
+    "en": "Assume rolling without slipping and a wheel circumference of 2 m. One pedal turn covers 4 m."
+  },
+  "check": {
+    "question": {
+      "vi": "Để đi 20 m với bộ số này cần mấy vòng đạp?",
+      "en": "How many pedal turns cover 20 m in this gear?"
+    },
+    "choices": [
+      {
+        "vi": "5 vòng",
+        "en": "5 turns"
+      },
+      {
+        "vi": "10 vòng",
+        "en": "10 turns"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bánh xe quay 10 vòng nhưng mỗi vòng đạp đã làm bánh quay hai vòng.",
+      "en": "The wheel turns ten times but each pedal turn produces two wheel turns."
+    }
+  },
+  "apply": {
+    "vi": "Đổi sang líp 40 răng rồi tính lại số vòng đạp cho cùng quãng đường.",
+    "en": "Change to a 40-tooth rear cog and recalculate for the same distance."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"28\" cy=\"30\" r=\"24\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"78\" cy=\"30\" r=\"12\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"6\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"18\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3056",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-gps",
+  "title": {
+    "vi": "Vì sao biết hai khoảng cách vẫn có thể lạc đường?",
+    "en": "Why can two ranges still leave your position uncertain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-gps",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai trạm phát cách nhau 6 km",
+          "en": "Two transmitters 6 km apart"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Máy thu cách mỗi trạm 5 km",
+          "en": "Receiver 5 km from each"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-two-circles",
+        "tone": "green",
+        "label": {
+          "vi": "Có hai vị trí đối xứng",
+          "en": "Two mirror positions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình phẳng, mỗi trạm là tâm một đường tròn bán kính 5 km. Giả sử đồng hồ đã đồng bộ.",
+        "en": "In this flat model each transmitter centres a circle of radius 5 km. Assume synchronised clocks."
+      }
+    ],
+    [
+      {
+        "vi": "Hai giao điểm cùng cách mỗi trạm 5 km. Khoảng cách tính từ thời gian truyền tín hiệu không cho biết máy ở phía nào.",
+        "en": "Both intersections are 5 km from each transmitter. Travel time gives range without telling us which side the receiver occupies."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là mô hình hai chiều. GPS thực còn phải xác định độ cao và hiệu chỉnh sai lệch đồng hồ máy thu.",
+    "en": "This model has two dimensions. Real GPS also solves for altitude and receiver clock offset."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường nối hai trạm chạy đông tây. Máy thu ở phía bắc và bản đồ có hướng bắc ở trên. Chọn điểm nào?",
+      "en": "The stations lie east to west. The receiver is north of them on a north-up map. Which point fits?"
+    },
+    "choices": [
+      {
+        "vi": "Giao điểm dưới",
+        "en": "Lower intersection"
+      },
+      {
+        "vi": "Giao điểm trên",
+        "en": "Upper intersection"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thông tin về phía bắc loại điểm đối xứng bên dưới.",
+      "en": "The north-side clue rules out the lower mirror point."
+    }
+  },
+  "apply": {
+    "vi": "Dùng định lí Pythagore để tính khoảng cách giữa hai giao điểm.",
+    "en": "Use Pythagoras to find the distance between the two intersections."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"35\" cy=\"30\" r=\"25\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"30\" r=\"25\" stroke=\"#c2410c\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"65\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3057",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-thermalcam",
+  "title": {
+    "vi": "Hai ảnh nhiệt cùng màu có chắc cùng nhiệt độ?",
+    "en": "Does the same colour on two thermal images mean the same temperature?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-thermalcam",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai ảnh dùng hai thang màu",
+          "en": "Two images use different colour scales"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "blue",
+        "label": {
+          "vi": "Ảnh trái từ 20 đến 40 °C",
+          "en": "Left scale from 20 to 40 °C"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "green",
+        "label": {
+          "vi": "Ảnh phải từ 30 đến 70 °C",
+          "en": "Right scale from 30 to 70 °C"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vạch trắng chỉ giữa mỗi thang tuyến tính. Cả hai ảnh đều quy ước màu xanh ở mức giữa.",
+        "en": "White marks the midpoint of each linear scale. Both images assign green to the midpoint."
+      }
+    ],
+    [
+      {
+        "vi": "Ở ảnh trái, màu xanh ứng với 30 °C. Ở ảnh phải, nó ứng với 50 °C.",
+        "en": "Green means 30 °C on the left and 50 °C on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là màu do phần mềm gán cho nhiệt độ bề mặt ước tính.",
+    "en": "Software assigns these colours to estimated surface temperatures."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai mức giữa chênh nhau bao nhiêu độ?",
+      "en": "How far apart are the two midpoint temperatures?"
+    },
+    "choices": [
+      {
+        "vi": "0 °C",
+        "en": "0 °C"
+      },
+      {
+        "vi": "20 °C",
+        "en": "20 °C"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng màu nhưng hai thang khác nhau. Lấy 50 − 30 = 20.",
+      "en": "The scales differ despite the shared colour. Subtract 30 from 50 to get 20."
+    }
+  },
+  "apply": {
+    "vi": "Chọn một thang chung bao trùm cả hai ảnh rồi đánh dấu 30 °C và 50 °C.",
+    "en": "Choose one scale covering both images and mark 30 °C and 50 °C."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9h32v42h-32Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 9h32v42h-32Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30H38M62 30H88\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
