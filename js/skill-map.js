@@ -1355,6 +1355,8 @@
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
     S('p8-ch-force', 'p8-charges', 'hút, đẩy giữa các vật nhiễm điện', 'attraction and repulsion between charged objects', 'p8ch-p2 p8ch-p3 p8ch-p4'),
+    S('p8-mh-why', 'p8-touch-screen', 'vì sao màn hình điện thoại nhận ngón tay trần mà không nhận ngón tay đeo găng len', 'why a phone screen answers a bare finger but not a woollen glove', 'p8mh-c1 p8mh-p1 p8mh-p2 p8mh-p3 p8mh-a1'),
+    S('p8-mh-act', 'p8-touch-screen', 'tính số lần đo của màn hình trong hai giây, đọc bảng bốn đôi găng và chọn đôi hợp túi tiền', 'working out how many spots a screen checks in two seconds, reading a table of four gloves and choosing one', 'p8mh-c2 p8mh-p4 p8mh-p5 p8mh-p6 p8mh-a2 p8mh-a3'),
     S('p8-ce-effects', 'p8-current-effects', 'các tác dụng nhiệt, phát sáng, hoá học, sinh lí của dòng điện', 'heating, light, chemical and physiological effects of current', 'p8ce-chk1 p8ce-p1 p8ce-p3 p8ce-a2'),
     S('p8-ce-use', 'p8-current-effects', 'lợi ích, tác hại và an toàn khi dùng điện', 'benefits, harms and electrical safety', 'p8ce-p2 p8ce-p4 p8ce-a1 p8ce-a3'),
     S('p8-me-connect', 'p8-meters', 'mắc ampe kế nối tiếp, vôn kế song song', 'connecting ammeters in series and voltmeters in parallel', 'p8me-chk1 p8me-p1 p8me-p3 p8me-p4'),
