@@ -89584,5 +89584,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 48H91M24 29H76V42H24Z\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><path d=\"M50 10H88L82 5M88 10L82 15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 21H12L18 16M12 21L18 26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3463",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-uncertainty",
+  "title": {
+    "vi": "Hai nhóm đo cây con, nhóm nào đo ổn định hơn?",
+    "en": "Which team measures a seedling more consistently?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-uncertainty",
+        "tone": "gold",
+        "label": {
+          "vi": "Độ phân tán",
+          "en": "Spread"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-plant-growth",
+        "tone": "blue",
+        "label": {
+          "vi": "Chiều cao cây",
+          "en": "Seedling height"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Trung bình và khoảng biến thiên",
+          "en": "Mean and range"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai nhóm đo cùng cây trong nhà kính vào cùng thời điểm. Mỗi nhóm đọc chiều cao ba lần từ mặt đất tới ngọn.",
+        "en": "Two teams measure the same greenhouse seedling at the same time. Each takes three readings from the soil to the tip."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng xanh ghi 9,9 rồi 10,0 rồi 10,1 cm. Hàng cam ghi 9,3 rồi 10,0 rồi 10,7 cm. Vạch đứng là 10 cm.",
+        "en": "Teal readings are 9.9, 10.0 and 10.1 cm. Orange readings are 9.3, 10.0 and 10.7 cm. The vertical mark is 10 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cả hai nhóm đều có trung bình 10 cm. Chưa có phép đo chuẩn để biết giá trị thật.",
+    "en": "Both means are 10 cm. No reference reading establishes the true value."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhóm nào có khoảng biến thiên nhỏ hơn?",
+      "en": "Which team has the smaller range?"
+    },
+    "choices": [
+      {
+        "vi": "Nhóm xanh",
+        "en": "Teal team"
+      },
+      {
+        "vi": "Hai nhóm bằng nhau",
+        "en": "Both are equal"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hiệu lớn nhất trừ nhỏ nhất của nhóm xanh là 0,2 cm. Nhóm cam là 1,4 cm. Trung bình bằng nhau không đảm bảo độ phân tán bằng nhau.",
+      "en": "Maximum minus minimum is 0.2 cm for teal and 1.4 cm for orange. Equal means need not imply equal spread."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cộng nhầm 1 cm vào mọi số đo xanh, trung bình và khoảng biến thiên thay đổi ra sao?",
+    "en": "If 1 cm is mistakenly added to every teal reading, how do the mean and range change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M50 10V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3464",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-sensors",
+  "title": {
+    "vi": "Cùng 29 °C, sao lúc quạt chạy lúc quạt nghỉ?",
+    "en": "Why can the fan be on or off at 29 °C?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-sensors",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm biến nhà kính",
+          "en": "Greenhouse sensor"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-plant-water",
+        "tone": "blue",
+        "label": {
+          "vi": "Không khí quanh lá",
+          "en": "Air around leaves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc trạng thái trước đó",
+          "en": "Read the previous state"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Quạt làm không khí quanh lá chuyển động và có thể ảnh hưởng đến thoát hơi nước. Bộ điều khiển dùng hai ngưỡng để tránh bật tắt liên tục.",
+        "en": "A fan moves air around leaves and can affect transpiration. Two thresholds reduce rapid switching."
+      }
+    ],
+    [
+      {
+        "vi": "Ban đầu quạt tắt. Từ 30 °C trở lên quạt bật, từ 28 °C trở xuống quạt tắt. Ở giữa, quạt giữ trạng thái cũ.",
+        "en": "The fan starts off. It switches on at 30 °C or above and off at 28 °C or below. Between these limits it keeps its previous state."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc từ trái sang phải lần lượt 29, 30, 29, 28, 29 °C. Cam là bật, xanh là tắt. Đây là mô hình minh hoạ.",
+    "en": "Read 29, 30, 29, 28 and 29 °C from left to right. Orange is on and teal is off. This is a teaching model."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở lần đo thứ ba vì sao quạt vẫn chạy?",
+      "en": "Why is the fan still running at the third reading?"
+    },
+    "choices": [
+      {
+        "vi": "Cứ 29 °C là quạt bật",
+        "en": "It always switches on at 29 °C"
+      },
+      {
+        "vi": "Đã bật và chưa giảm tới 28 °C",
+        "en": "It switched on and has not cooled to 28 °C"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mốc thứ hai đã bật quạt. Mốc thứ ba chưa chạm ngưỡng tắt. Sau mốc thứ tư quạt lại tắt dù lần cuối cũng là 29 °C.",
+      "en": "The second reading starts the fan. The third has not reached the off threshold. After the fourth it stays off even at the final 29 °C."
+    }
+  },
+  "apply": {
+    "vi": "Nối thêm ba mốc 31, 29 và 27 °C. Tô màu từng mốc rồi đếm số lần đổi trạng thái trong ba mốc mới.",
+    "en": "Append 31, 29 and 27 °C. Colour the points and count state changes over these three new readings."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 38H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 26L30 14L50 26L70 38L90 26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"26\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"26\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"38\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"26\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3465",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-temperature",
+  "title": {
+    "vi": "Vừa mang nhiệt kế vào nhà kính, đọc ngay được chưa?",
+    "en": "Can you read a thermometer just after entering the greenhouse?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "gold",
+        "label": {
+          "vi": "Cân bằng nhiệt",
+          "en": "Thermal equilibrium"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi nhiệt",
+          "en": "Heat exchange"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-uncertainty",
+        "tone": "green",
+        "label": {
+          "vi": "Giới hạn phép đo",
+          "en": "Measurement limits"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhiệt kế mát hơn không khí trong nhà kính nên nhận nhiệt. Ban đầu số chỉ phản ánh nhiệt độ của chính nhiệt kế khi nó đang ấm lên.",
+        "en": "A cooler thermometer gains heat from the greenhouse air. Its first readings reflect its own temperature as it warms."
+      }
+    ],
+    [
+      {
+        "vi": "Cứ 30 giây đọc một lần, bắt đầu ở giây 0. Năm số chỉ lần lượt là 22, 26, 28, 29 và 29 °C. Trục đứng bắt đầu tại 22 °C.",
+        "en": "Read every 30 seconds starting at zero. The five readings are 22, 26, 28, 29 and 29 °C. The vertical axis starts at 22 °C."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai số cuối giống nhau ở độ phân giải đang dùng. Chưa thể kết luận nhiệt độ không khí chính xác tuyệt đối.",
+    "en": "The last two readings agree at the displayed resolution. They do not establish the exact air temperature."
+  },
+  "check": {
+    "question": {
+      "vi": "Mất bao lâu từ lần đầu tới lần cuối?",
+      "en": "How long elapsed from first to last?"
+    },
+    "choices": [
+      {
+        "vi": "150 giây",
+        "en": "150 seconds"
+      },
+      {
+        "vi": "120 giây",
+        "en": "120 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Năm lần đo có bốn khoảng chờ. Bốn lần 30 giây là 120 giây.",
+      "en": "Five readings span four waiting intervals. Four times 30 seconds is 120 seconds."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ghi ngay số đầu thay cho số cuối, nhật ký lệch bao nhiêu độ? Nêu một điều cần giữ giống nhau khi so hai ngày.",
+    "en": "How far apart are the first and last readings? Name one condition to keep the same when comparing two days."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L30 26L50 14L70 8H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"26\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
