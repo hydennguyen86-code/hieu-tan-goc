@@ -1353,6 +1353,8 @@
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
+    S('p8-kx-why', 'p8-fuel-gauge', 'vì sao cây kim trên mặt đồng hồ biết được trong bình còn nhiều hay ít xăng', 'how the fuel needle knows how much petrol is left in a closed tank', 'p8kx-c1 p8kx-p1 p8kx-p2 p8kx-p3 p8kx-a1'),
+    S('p8-kx-act', 'p8-fuel-gauge', 'tính xe đã đi bao xa từ độ hạ của mực xăng, đọc bảng bốn cái phao và chọn phao dùng được lâu', 'working out how far a bike has gone from how far the float dropped, reading a table of four floats and choosing one', 'p8kx-c2 p8kx-p4 p8kx-p5 p8kx-p6 p8kx-a2 p8kx-a3'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
     S('p8-ch-force', 'p8-charges', 'hút, đẩy giữa các vật nhiễm điện', 'attraction and repulsion between charged objects', 'p8ch-p2 p8ch-p3 p8ch-p4'),
     S('p8-ce-effects', 'p8-current-effects', 'các tác dụng nhiệt, phát sáng, hoá học, sinh lí của dòng điện', 'heating, light, chemical and physiological effects of current', 'p8ce-chk1 p8ce-p1 p8ce-p3 p8ce-a2'),
