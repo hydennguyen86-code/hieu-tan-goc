@@ -73216,5 +73216,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"3.6\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"30\" r=\"3.6\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"40\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"50\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"60\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"70\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"80\" cy=\"30\" r=\"3.6\" fill=\"#94a3b8\"/><circle cx=\"90\" cy=\"30\" r=\"3.6\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3277",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-curveball",
+  "title": {
+    "vi": "Bóng lệch nhiều nhất ở chặng nào?",
+    "en": "Where does the ball gain the most sideways displacement?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-curveball",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực ngang lên bóng xoáy",
+          "en": "Side force on a spinning ball"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc tọa độ nhìn từ trên",
+          "en": "Read overhead coordinates"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So mức tăng liên tiếp",
+          "en": "Compare successive increases"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên sơ đồ sân nhìn từ trên, chiều sang phải là hướng sút ban đầu. Lực do không khí có thể làm bóng xoáy lệch khỏi đường thẳng.",
+        "en": "On the overhead pitch diagram right is the initial kick direction. Air forces can deflect a spinning ball from a straight path."
+      }
+    ],
+    [
+      {
+        "vi": "Cứ tiến thêm 2 m, camera ghi độ lệch ngang. Năm mốc lần lượt là 0, 0,25, 1, 2,25 và 4 m.",
+        "en": "Every 2 m forward the camera records lateral displacement. The five readings are 0, 0.25, 1, 2.25 and 4 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường cong là mô hình một cú sút. Hai trục đều biểu diễn khoảng cách trên sân.",
+    "en": "The curve models one kick. Both axes measure distances on the pitch."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ mốc thứ tư đến thứ năm, độ lệch tăng bao nhiêu?",
+      "en": "How much does lateral displacement grow between marks four and five?"
+    },
+    "choices": [
+      {
+        "vi": "1,75 m",
+        "en": "1.75 m"
+      },
+      {
+        "vi": "4 m",
+        "en": "4 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "4 − 2,25 = 1,75 m. Đây là mức tăng lớn nhất trong bốn chặng.",
+      "en": "4 − 2.25 = 1.75 m. This is the largest of the four increases."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường bóng đối xứng qua hướng sút ban đầu. Nếu phía trên mang dấu dương, ghi tọa độ điểm cuối mới.",
+    "en": "Reflect the path across the initial direction. With upward positive, give the new endpoint coordinates."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H92M10 50V6\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50Q50 50 90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"50.0\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"47.5\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"40.0\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"27.5\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"10.0\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3278",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-airbag",
+  "title": {
+    "vi": "Túi khí thay đổi lực hay độ biến thiên động lượng?",
+    "en": "Does an airbag change force or momentum change?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-airbag",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí làm túi phồng lên",
+          "en": "Gas inflates a cushion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-momentum",
+        "tone": "blue",
+        "label": {
+          "vi": "Kéo dài thời gian dừng",
+          "en": "Extend stopping time"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc diện tích trên đồ thị lực",
+          "en": "Read area on a force graph"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Túi phồng rồi thoát khí dần. Trong mô phỏng, cùng một vật đang chuyển động dừng hẳn từ cùng vận tốc ban đầu trong hai trường hợp.",
+        "en": "The bag inflates then vents. In both simulations the same object stops from the same initial velocity."
+      }
+    ],
+    [
+      {
+        "vi": "Chiều rộng là thời gian dừng, chiều cao là độ lớn lực hãm trung bình. Cam ứng với 3 ms và 400 N. Xanh ứng với 10 ms và 120 N.",
+        "en": "Width shows stopping time and height shows mean braking force magnitude. Orange represents 3 ms at 400 N and teal 10 ms at 120 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các hình chữ nhật biểu diễn lực trung bình, không cho biết lực cực đại.",
+    "en": "Rectangles represent mean force and cannot determine peak force."
+  },
+  "check": {
+    "question": {
+      "vi": "Trường hợp nào có độ lớn xung lượng lớn hơn?",
+      "en": "Which case has greater impulse magnitude?"
+    },
+    "choices": [
+      {
+        "vi": "Trường hợp cam",
+        "en": "Orange"
+      },
+      {
+        "vi": "Hai trường hợp bằng nhau",
+        "en": "Both are equal"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "400 × 0,003 và 120 × 0,010 đều bằng 1,2 N·s.",
+      "en": "400 × 0.003 and 120 × 0.010 both give 1.2 N·s."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thời gian dừng là 6 ms với cùng xung lượng, tính lực trung bình và vẽ hình thứ ba.",
+    "en": "For a 6 ms stop with the same impulse, calculate mean force and draw a third rectangle."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 51V11H27V51Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 51V39H92V51Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3279",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-oldpaper",
+  "title": {
+    "vi": "Giấy vàng hơn có chắc dễ rách hơn?",
+    "en": "Is yellower paper necessarily more fragile?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-oldpaper",
+        "tone": "gold",
+        "label": {
+          "vi": "Lignin và cellulose",
+          "en": "Lignin and cellulose"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Tách màu khỏi độ bền",
+          "en": "Separate colour from strength"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So cùng chỉ số giữa hai mẫu",
+          "en": "Compare like measurements across samples"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Biến đổi lignin có thể làm giấy vàng. Mạch cellulose bị cắt có thể làm giấy kém bền. Hai dấu hiệu không nhất thiết đi cùng mức.",
+        "en": "Changes in lignin can yellow paper. Broken cellulose chains can weaken it. The effects need not track each other."
+      }
+    ],
+    [
+      {
+        "vi": "Hồ sơ mô phỏng dùng hai thang riêng từ 0 tới 8. Cam là độ vàng, xanh là độ bền. Mẫu A bên trái đạt 7 và 6, mẫu B bên phải đạt 3 và 2.",
+        "en": "Mock records use separate scales from 0 to 8. Orange means yellowness and teal strength. A on the left scores 7 and 6, B on the right 3 and 2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "So các cột cùng màu. Không lấy điểm vàng trừ điểm bền.",
+    "en": "Compare bars of the same colour. Do not subtract strength from yellowness."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào ít vàng hơn nhưng kém bền hơn?",
+      "en": "Which sample is less yellow yet weaker?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu A",
+        "en": "Sample A"
+      },
+      {
+        "vi": "Mẫu B",
+        "en": "Sample B"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "B có điểm vàng 3 thấp hơn 7 và điểm bền 2 thấp hơn 6.",
+      "en": "B has lower yellowness at 3 versus 7 and lower strength at 2 versus 6."
+    }
+  },
+  "apply": {
+    "vi": "Đề xuất cách so hai bản sao giấy để khảo sát tác động của ánh sáng mà vẫn giữ nguyên bản gốc trong kho.",
+    "en": "Design a comparison of two paper copies to study light exposure while leaving the original in storage."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 51H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 50V15\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 50V20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 50V35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 50V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
