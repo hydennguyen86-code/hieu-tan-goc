@@ -57640,5 +57640,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3100",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-stability",
+  "title": {
+    "vi": "Hai chiếc hộp giống hình, chiếc nào dễ lật hơn?",
+    "en": "Which of two identical-looking boxes tips more easily?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-stability",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai đáy cùng rộng 30 cm",
+          "en": "Both bases are 30 cm wide"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "blue",
+        "label": {
+          "vi": "Trọng tâm cao 15 cm và 30 cm",
+          "en": "Centres of gravity at 15 and 30 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-trig-ratios",
+        "tone": "green",
+        "label": {
+          "vi": "So góc nghiêng tới hạn",
+          "en": "Compare critical tilt angles"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chấm xanh là trọng tâm nằm trên trục giữa. Xét hộp nghiêng chậm quanh mép phải, không trượt.",
+        "en": "Green marks each centre of gravity on the midline. Assume slow tilting about the right edge without sliding."
+      }
+    ],
+    [
+      {
+        "vi": "Khi trọng tâm ở thẳng trên mép phải, moment trọng lực quanh mép bằng 0. Tang của góc nghiêng đó bằng nửa bề rộng chia cho chiều cao trọng tâm ban đầu.",
+        "en": "When the centre is directly above the edge, gravity gives zero torque about it. The tangent of that tilt is half the width divided by the initial centre height."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hộp trái có tỉ số 15 : 15 = 1, hộp phải có tỉ số 15 : 30 = 0,5.",
+    "en": "The left ratio is 15 ÷ 15 = 1 and the right is 15 ÷ 30 = 0.5."
+  },
+  "check": {
+    "question": {
+      "vi": "Hộp nào tới ngưỡng lật trước khi tăng dần góc nghiêng như nhau?",
+      "en": "Which reaches the tipping threshold first as tilt increases equally?"
+    },
+    "choices": [
+      {
+        "vi": "Hộp trái",
+        "en": "Left box"
+      },
+      {
+        "vi": "Hộp phải",
+        "en": "Right box"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Góc nhọn có tang nhỏ hơn thì nhỏ hơn. Trọng tâm cao khiến hộp phải tới ngưỡng sớm hơn.",
+      "en": "A smaller tangent means a smaller acute angle. The higher centre makes the right box reach its limit earlier."
+    }
+  },
+  "apply": {
+    "vi": "Trên giấy, tìm bề rộng đáy để hộp phải cũng có tỉ số bằng 1.",
+    "en": "On paper find a base width giving the right box a ratio of 1."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 52H94M10 52V12H40V52M60 52V12H90V52\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"37\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"22\" r=\"4\" fill=\"#0f766e\"/><path d=\"M25 37V52H40ZM75 22V52H90Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3101",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-decaf",
+  "title": {
+    "vi": "Hai lần tách một nửa có hết caffeine không?",
+    "en": "Do two half-removals eliminate all caffeine?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-decaf",
+        "tone": "gold",
+        "label": {
+          "vi": "Mẫu giả định chứa 80 mg caffeine",
+          "en": "Model sample starts with 80 mg of caffeine"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-separation",
+        "tone": "blue",
+        "label": {
+          "vi": "Lần đầu còn 40 mg",
+          "en": "First pass leaves 40 mg"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Lần sau còn 20 mg",
+          "en": "Second pass leaves 20 mg"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình chiết này mỗi lượt lấy đi 50% lượng đang có. Ba thanh biểu diễn lượng còn lại trước và sau từng lượt.",
+        "en": "Each model extraction removes 50% of what is present. The bars show the amounts before and after each pass."
+      }
+    ],
+    [
+      {
+        "vi": "Lượt hai chỉ lấy 50% của 40 mg, tức 20 mg. Tổng hai lượt lấy đi 60 mg, bằng 75% ban đầu.",
+        "en": "Pass two removes half of 40 mg, or 20 mg. Together the passes remove 60 mg, or 75% of the original."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các con số minh họa cách tính, không phải hàm lượng của một loại đồ uống cụ thể.",
+    "en": "The numbers illustrate the calculation, not the content of a particular drink."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau lượt thứ ba theo cùng quy tắc, còn bao nhiêu phần trăm ban đầu?",
+      "en": "After a third identical pass, what percentage of the original remains?"
+    },
+    "choices": [
+      {
+        "vi": "12,5%",
+        "en": "12.5%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn 10 mg trên 80 mg ban đầu, tức một phần tám.",
+      "en": "The remaining 10 mg out of 80 mg is one eighth."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thanh thứ tư rồi ghi lượng đã lấy đi sau cả ba lượt.",
+    "en": "Draw the fourth bar and record the total removed over three passes."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H50M10 48H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s3102",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-desalination",
+  "title": {
+    "vi": "Tách nước ngọt ra thì muối tập trung ở đâu?",
+    "en": "Where does the salt go when fresh water is removed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-desalination",
+        "tone": "gold",
+        "label": {
+          "vi": "1 000 g dung dịch chứa 30 g muối",
+          "en": "1,000 g of solution contains 30 g of salt"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Thu 400 g nước cất",
+          "en": "Collect 400 g of distilled water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Còn 600 g dung dịch đậm đặc hơn",
+          "en": "600 g of more concentrated solution remains"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thanh trên là toàn bộ dung dịch. Trong mô hình chưng cất lí tưởng, phần xanh lam là nước ngưng tụ không mang theo muối.",
+        "en": "The upper bar is the starting solution. In ideal distillation the blue segment is condensed water carrying no salt."
+      }
+    ],
+    [
+      {
+        "vi": "Phần cam còn đủ 30 g muối hòa tan trong 600 g dung dịch. Nồng độ khối lượng tăng từ 3% lên 5%.",
+        "en": "The orange portion retains 30 g of dissolved salt in 600 g of solution. Mass percentage rises from 3% to 5%."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai đoạn dưới biểu diễn khối lượng hai phần thu được, không phải lượng nước và lượng muối riêng rẽ.",
+    "en": "The lower segments show the two output masses, not separate water and salt masses."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu thu thêm 100 g nước cất mà muối vẫn tan hết, nồng độ còn lại là bao nhiêu?",
+      "en": "If another 100 g of distilled water is collected and all salt remains dissolved, what is the new mass percentage?"
+    },
+    "choices": [
+      {
+        "vi": "6%",
+        "en": "6%"
+      },
+      {
+        "vi": "10%",
+        "en": "10%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn 500 g dung dịch. Lấy 30 chia 500 được 0,06.",
+      "en": "There are 500 g of solution left. Dividing 30 by 500 gives 0.06."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai thanh đầu ra mới và kiểm tra tổng khối lượng.",
+    "en": "Draw the new output bars and check their total mass."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 42H42\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M42 42H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
