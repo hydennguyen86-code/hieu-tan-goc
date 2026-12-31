@@ -52888,5 +52888,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H89M9 29H73M9 48H25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3046",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-dot-product",
+  "title": {
+    "vi": "Lực khác không mà công trên xe trượt lại bằng 0?",
+    "en": "Can a nonzero force do zero work on a slider?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-dot-product",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình xe trượt trên mặt phẳng",
+          "en": "Planar slider model"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ dịch chuyển (4, 3) m",
+          "en": "Displacement (4, 3) m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "green",
+        "label": {
+          "vi": "Lực không đổi (−3, 4) N",
+          "en": "Constant force (−3, 4) N"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chọn chiều dương sang phải và lên trên. Mũi tên xanh là độ dịch chuyển, mũi tên cam là lực, dùng hai tỉ lệ vẽ riêng.",
+        "en": "Right and up are positive. Green shows displacement and orange shows force on separate scales."
+      }
+    ],
+    [
+      {
+        "vi": "Công bằng tích vô hướng. Ta có 4 × (−3) + 3 × 4 = 0 J.",
+        "en": "Work is the dot product. Here 4 × (−3) + 3 × 4 = 0 J."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai vectơ khác không vuông góc với nhau. Hai phần công theo hai trục triệt tiêu.",
+    "en": "The two nonzero vectors are perpendicular. The two coordinate contributions to work cancel."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu giữ nguyên lực và xe dịch chuyển (4, 0) m thì công của lực là bao nhiêu?",
+      "en": "With the same force and a displacement of (4, 0) m, what is its work?"
+    },
+    "choices": [
+      {
+        "vi": "12 J",
+        "en": "12 J"
+      },
+      {
+        "vi": "−12 J",
+        "en": "−12 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thành phần ngang ngược chiều chuyển động, còn độ dịch chuyển dọc bằng 0.",
+      "en": "The horizontal component opposes motion and vertical displacement is zero."
+    }
+  },
+  "apply": {
+    "vi": "Tìm một độ dịch chuyển khác có công bằng 0.",
+    "en": "Find another displacement giving zero work."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M28 44L76 8M66 9L76 8L72 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 44L10 20M10 30V20L20 23\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3047",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-coulomb",
+  "title": {
+    "vi": "Tách hai điện tích ra xa gấp ba, lực còn bao nhiêu?",
+    "en": "What happens to the force when two charges move three times farther apart?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-coulomb",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai điện tích điểm giữ nguyên",
+          "en": "Two unchanged point charges"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "blue",
+        "label": {
+          "vi": "Khoảng cách từ 2 cm lên 6 cm",
+          "en": "Separation grows from 2 cm to 6 cm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Độ lớn lực còn một phần chín",
+          "en": "Force magnitude falls to one ninth"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đo từ tâm đến tâm các chấm. Cả hai trạng thái đều trong cùng môi trường đồng nhất.",
+        "en": "Measure dot centres. Both states use the same uniform medium."
+      }
+    ],
+    [
+      {
+        "vi": "Theo định luật Coulomb, khoảng cách ở mẫu số được bình phương. Tăng gấp ba làm mẫu số gấp chín.",
+        "en": "In Coulomb’s law the denominator contains distance squared. Tripling distance multiplies it by nine."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "So độ lớn lực, chưa xét hút hay đẩy.",
+    "en": "Compare magnitudes without deciding attraction or repulsion."
+  },
+  "check": {
+    "question": {
+      "vi": "Ban đầu lực là 18 mN. Sau khi tách ra 6 cm, tăng gấp đôi độ lớn một điện tích. Lực mới là bao nhiêu?",
+      "en": "Initially the force is 18 mN. At 6 cm double the magnitude of one charge. What is the new force magnitude?"
+    },
+    "choices": [
+      {
+        "vi": "4 mN",
+        "en": "4 mN"
+      },
+      {
+        "vi": "12 mN",
+        "en": "12 mN"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tại 6 cm lực còn 18 : 9 = 2 mN. Nhân đôi một điện tích làm lực gấp đôi.",
+      "en": "At 6 cm the force falls to 18 ÷ 9 = 2 mN. Doubling one charge doubles the force."
+    }
+  },
+  "apply": {
+    "vi": "Tìm hệ số cần nhân với một điện tích để giữ nguyên lực ban đầu ở khoảng cách 6 cm.",
+    "en": "Find the factor for one charge that restores the original force at 6 cm."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M18 15H42M18 44H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"15\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"15\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3048",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-internal",
+  "title": {
+    "vi": "Khí nhận nhiệt rồi đẩy pít-tông, còn giữ lại bao nhiêu năng lượng?",
+    "en": "How much energy stays in gas that takes in heat and pushes a piston?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-internal",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí nhận 60 J nhiệt",
+          "en": "Gas takes in 60 J of heat"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Khí sinh công 40 J",
+          "en": "Gas does 40 J of work"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "green",
+        "label": {
+          "vi": "Nội năng tăng 20 J",
+          "en": "Internal energy rises by 20 J"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chọn khí làm hệ. Mũi tên xanh chỉ năng lượng vào, mũi tên cam chỉ năng lượng ra. Độ dài theo tỉ lệ 3 : 2.",
+        "en": "Take the gas as the system. Green shows energy entering and orange shows energy leaving. Arrow lengths are in a 3 to 2 ratio."
+      }
+    ],
+    [
+      {
+        "vi": "Quy ước năng lượng vào mang dấu dương. Độ biến thiên nội năng là 60 + (−40) = 20 J.",
+        "en": "Count energy entering as positive. The change in internal energy is 60 + (−40) = 20 J."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Công do khí thực hiện mang dấu ngược với công khí nhận.",
+    "en": "Work done by the gas has the opposite sign to work done on it."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau đó khí tỏa 30 J và không nhận hay sinh công. So với lúc ban đầu, nội năng thay đổi thế nào?",
+      "en": "Next the gas releases 30 J with no work transfer. What is the net change from the start?"
+    },
+    "choices": [
+      {
+        "vi": "Giảm 10 J",
+        "en": "Down 10 J"
+      },
+      {
+        "vi": "Giảm 30 J",
+        "en": "Down 30 J"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cộng cả hai giai đoạn được 20 − 30 = −10 J.",
+      "en": "Combine both stages to get 20 − 30 = −10 J."
+    }
+  },
+  "apply": {
+    "vi": "Thay 30 J bằng một số để nội năng cuối bằng ban đầu.",
+    "en": "Replace 30 J with a value that restores the initial internal energy."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 20H70M62 12L70 20L62 28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 43H30M38 35L30 43L38 51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
