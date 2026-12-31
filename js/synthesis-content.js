@@ -71368,5 +71368,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"27.2\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"6.0\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"11.3\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16.6\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"21.9\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"27.2\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"32.5\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"37.8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"43.1\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"48.4\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"53.699999999999996\" r=\"2\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3256",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-enthalpy",
+  "title": {
+    "vi": "Nước nóng lên ít hơn có nghĩa phản ứng tỏa ít nhiệt hơn?",
+    "en": "Does a smaller temperature rise mean less heat released?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-enthalpy",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản ứng tỏa nhiệt",
+          "en": "Exothermic reaction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-heat-capacity",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước nhận nhiệt",
+          "en": "Water absorbs heat"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "So tích khối lượng và độ tăng nhiệt độ",
+          "en": "Compare mass times temperature rise"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai nhiệt lượng kế mô phỏng truyền toàn bộ nhiệt phản ứng cho nước. Thanh xanh chỉ khối lượng nước, thanh cam chỉ độ tăng nhiệt độ theo thang riêng.",
+        "en": "Two simulated calorimeters transfer all reaction heat to water. Teal bars show water mass and orange bars show temperature rise on a separate scale."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu trên có 200 g nước tăng 3 °C. Mẫu dưới có 100 g nước tăng 6 °C. Mỗi gam nước cần khoảng 4,2 J để tăng 1 °C.",
+        "en": "The upper sample has 200 g warming by 3 °C. The lower has 100 g warming by 6 °C. Each gram needs about 4.2 J per degree Celsius."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua nhiệt mà bình nhận và nhiệt thất thoát ra ngoài.",
+    "en": "Ignore heat absorbed by the vessel or lost outside."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào nhận nhiều nhiệt hơn?",
+      "en": "Which water sample absorbs more heat?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu dưới",
+        "en": "The lower one"
+      },
+      {
+        "vi": "Hai mẫu bằng nhau",
+        "en": "Equal amounts"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai có tích khối lượng và độ tăng nhiệt độ bằng 600 g·°C, nên mỗi mẫu nhận 2 520 J.",
+      "en": "Both products equal 600 g·°C, so each absorbs 2,520 J."
+    }
+  },
+  "apply": {
+    "vi": "Dự đoán độ tăng nhiệt độ của 300 g nước nhận cùng lượng nhiệt. Vẽ thêm hai thanh tương ứng.",
+    "en": "Predict the rise for 300 g of water receiving the same heat. Add the corresponding bars."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24H46M10 54H82\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3257",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-nailpolish",
+  "title": {
+    "vi": "Màng sơn đang khô có thêm polymer không?",
+    "en": "Does drying add polymer to nail polish?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-nailpolish",
+        "tone": "gold",
+        "label": {
+          "vi": "Dung môi bay hơi",
+          "en": "Solvent evaporates"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-solutions",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng polymer giữ nguyên",
+          "en": "Polymer mass stays fixed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tính lại phần trăm khối lượng",
+          "en": "Recalculate mass percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình sơn chỉ có polymer màu cam và dung môi màu xanh. Ban đầu có 2 g polymer trong 8 g hỗn hợp.",
+        "en": "A model polish contains only orange polymer and teal solvent. It starts with 2 g of polymer in 8 g of mixture."
+      }
+    ],
+    [
+      {
+        "vi": "Khi 4 g dung môi bay hơi, còn 4 g hỗn hợp. Đoạn cam vẫn dài như cũ nhưng chiếm phần lớn hơn của thanh.",
+        "en": "After 4 g of solvent evaporate, 4 g of mixture remain. The orange segment stays the same length but occupies a larger fraction."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình dưới là một thời điểm trước khi khô hoàn toàn.",
+    "en": "The lower bar shows an intermediate stage before complete drying."
+  },
+  "check": {
+    "question": {
+      "vi": "Lúc này polymer chiếm bao nhiêu phần trăm khối lượng còn lại?",
+      "en": "What percentage of the remaining mass is now polymer?"
+    },
+    "choices": [
+      {
+        "vi": "50%",
+        "en": "50%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "2 g trên 4 g là 50%. Mức 25% ứng với hỗn hợp ban đầu.",
+      "en": "2 g out of 4 g is 50%. The original mixture was 25% polymer."
+    }
+  },
+  "apply": {
+    "vi": "Trong mô hình, nếu chỉ còn 1 g dung môi, tính khối lượng hỗn hợp và phần trăm polymer.",
+    "en": "If just 1 g of solvent remains in the model, calculate total mass and polymer percentage."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V22H10ZM10 38H50V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H30V22H10ZM10 38H30V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3258",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-jelly",
+  "title": {
+    "vi": "Vì sao cùng thêm dứa mà hai loại thạch khác nhau?",
+    "en": "Why does pineapple affect two jellies differently?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-jelly",
+        "tone": "gold",
+        "label": {
+          "vi": "Gelatin và agar tạo lưới",
+          "en": "Gelatin and agar form networks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "blue",
+        "label": {
+          "vi": "Enzyme có tính đặc hiệu",
+          "en": "Enzymes act selectively"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc bảng hai hàng hai cột",
+          "en": "Read a two-by-two comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hàng trên là gelatin có bản chất protein, hàng dưới là agar có bản chất polysaccharide. Cột trái không thêm dứa, cột phải thêm dứa tươi.",
+        "en": "The top row is gelatin, a protein material. The bottom is agar, a polysaccharide material. The left column has no pineapple and the right has fresh pineapple."
+      }
+    ],
+    [
+      {
+        "vi": "Enzyme phân giải protein trong dứa có thể cắt gelatin nhưng không cắt mạch agar. Lưới xanh còn liền, nét cam minh họa đoạn bị cắt.",
+        "en": "Pineapple proteases can cut gelatin but not agar chains. Teal grids remain intact and orange strokes represent cut fragments."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Để so sánh, mỗi loại cần có mẫu không dứa vẫn tạo được gel và cùng điều kiện làm nguội.",
+    "en": "Each type needs a pineapple-free control that sets, with matching cooling conditions."
+  },
+  "check": {
+    "question": {
+      "vi": "Ô nào trong hình có lưới bị cắt?",
+      "en": "Which square shows a disrupted network?"
+    },
+    "choices": [
+      {
+        "vi": "Trên bên phải",
+        "en": "Upper right"
+      },
+      {
+        "vi": "Dưới bên phải",
+        "en": "Lower right"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chỉ ô trên bên phải kết hợp gelatin với dứa tươi.",
+      "en": "Only the upper right combines gelatin and fresh pineapple."
+    }
+  },
+  "apply": {
+    "vi": "Thêm cột dùng dứa đã xử lý nhiệt để enzyme mất hoạt tính. Dự đoán hai ô mới nếu các yếu tố khác giữ nguyên.",
+    "en": "Add a column using pineapple heated enough to inactivate the enzyme. Predict both new squares with other factors fixed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 7h32v18h-32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 12h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 16h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 20h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 10v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 10v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 10v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 7h32v18h-32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 13h8M74 13h8M62 19h11M79 18h4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 35h32v18h-32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 40h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 48h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 35h32v18h-32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 40h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 44h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 48h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M63 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
