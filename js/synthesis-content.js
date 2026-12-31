@@ -50248,5 +50248,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 5V52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44L26 31H70L90 9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 31H70\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3016",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-moment",
+  "title": {
+    "vi": "Vì sao cửa thường có tay nắm xa bản lề?",
+    "en": "Why are handles far from the hinge?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhìn cánh cửa từ trên xuống",
+          "en": "View the door from above"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-trig-ratios",
+        "tone": "blue",
+        "label": {
+          "vi": "Đẩy vuông góc ở hai vị trí",
+          "en": "Push perpendicularly at two points"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Xa trục gấp đôi, cần nửa lực",
+          "en": "Double the distance, halve the force"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chấm tròn là trục. Hai lực bằng nhau đặt cách trục 40 cm và 80 cm.",
+        "en": "The dot marks the axis. Equal forces act at 40 cm and 80 cm from it."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng lực 10 N cho moment lần lượt 4 và 8 N·m. Để đạt 4 N·m tại tay nắm ngoài chỉ cần 5 N.",
+        "en": "A 10 N push gives 4 and 8 N·m respectively. At the outer handle only 5 N gives 4 N·m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khi đẩy xiên, chỉ thành phần vuông góc với cánh cửa tạo moment quanh bản lề trong mặt phẳng hình vẽ.",
+    "en": "For an angled push in this plane only the component perpendicular to the door produces torque about the hinge."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở tay nắm ngoài, lực 10 N hợp với cánh cửa góc 30°. Độ lớn moment là bao nhiêu?",
+      "en": "At the outer handle a 10 N force makes 30° with the door. What is the torque magnitude?"
+    },
+    "choices": [
+      {
+        "vi": "8 N·m",
+        "en": "8 N·m"
+      },
+      {
+        "vi": "4 N·m",
+        "en": "4 N·m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thành phần vuông góc bằng 10 × sin 30° = 5 N. Nhân với 0,8 m được 4 N·m.",
+      "en": "The perpendicular component is 10 × sin 30° = 5 N. Multiply by 0.8 m for 4 N·m."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ mũi tên lực đi qua bản lề. Giải thích vì sao moment bằng không.",
+    "en": "Draw a force whose line passes through the hinge. Explain the zero torque."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/><path d=\"M90 46V6L85 13M50 46V6L45 13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3017",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-resistance",
+  "title": {
+    "vi": "Dây tròn to gấp đôi đường kính, điện trở giảm bao nhiêu?",
+    "en": "What happens to resistance when wire diameter doubles?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-resistance",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai dây cùng chiều dài",
+          "en": "Same wire length"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "blue",
+        "label": {
+          "vi": "Bán kính tăng gấp đôi",
+          "en": "Radius doubles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Tiết diện tăng gấp bốn",
+          "en": "Area quadruples"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai vạch trắng là đường kính. Mỗi bán kính bằng nửa đường kính tương ứng.",
+        "en": "White lines show diameters. Each radius is half its diameter."
+      }
+    ],
+    [
+      {
+        "vi": "Diện tích tiết diện bằng πr². Với cùng vật liệu và nhiệt độ, điện trở tỉ lệ nghịch với diện tích này.",
+        "en": "Cross-sectional area is πr². At the same temperature and material, resistance varies inversely with this area."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dây lớn có điện trở bằng một phần tư dây nhỏ nếu cả hai là dây đặc đồng chất.",
+    "en": "The thicker wire has a quarter of the resistance for uniform solid wires."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu dây lớn còn dài gấp đôi dây nhỏ thì điện trở của nó bằng bao nhiêu so với dây nhỏ?",
+      "en": "If the thicker wire is also twice as long, what fraction of the thin wire’s resistance does it have?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      },
+      {
+        "vi": "Một phần tám",
+        "en": "One eighth"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chiều dài nhân đôi làm điện trở nhân đôi. Tiết diện gấp bốn làm điện trở chia bốn.",
+      "en": "Double length doubles resistance. Four times the area divides it by four."
+    }
+  },
+  "apply": {
+    "vi": "Tìm chiều dài dây lớn để hai dây có cùng điện trở nếu dây nhỏ dài 3 m.",
+    "en": "Find the thick wire length for equal resistance if the thin wire is 3 m long."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"22\" cy=\"30\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"30\" r=\"20\" fill=\"#0f766e\"/><path d=\"M12 30H32M46 30H86\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3018",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-transformer",
+  "title": {
+    "vi": "Hạ điện áp có làm mất công suất không?",
+    "en": "Does stepping down voltage lose power?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-transformer",
+        "tone": "gold",
+        "label": {
+          "vi": "Máy biến áp lí tưởng",
+          "en": "Ideal transformer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "blue",
+        "label": {
+          "vi": "Số vòng sơ cấp gấp ba thứ cấp",
+          "en": "Three primary turns per secondary turn"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "green",
+        "label": {
+          "vi": "Điện áp giảm, dòng điện tăng",
+          "en": "Voltage falls and current rises"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sáu vạch cam và hai vạch xanh minh họa tỉ lệ vòng dây 3 : 1.",
+        "en": "Six orange and two green marks illustrate a 3 to 1 turns ratio."
+      }
+    ],
+    [
+      {
+        "vi": "Điện áp xoay chiều hiệu dụng 12 V giảm còn 4 V. Với tải thuần trở nhận 8 W, dòng thứ cấp là 2 A.",
+        "en": "An RMS input of 12 V gives 4 V. A resistive load drawing 8 W takes 2 A on the secondary side."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Máy lí tưởng bảo toàn công suất. Máy thật có tổn hao.",
+    "en": "An ideal transformer conserves power. Real transformers have losses."
+  },
+  "check": {
+    "question": {
+      "vi": "Tải thuần trở vẫn nhận 8 W. Dòng hiệu dụng phía 12 V của máy lí tưởng là bao nhiêu?",
+      "en": "The resistive load still receives 8 W. What RMS current flows on the ideal 12 V side?"
+    },
+    "choices": [
+      {
+        "vi": "Khoảng 0,67 A",
+        "en": "About 0.67 A"
+      },
+      {
+        "vi": "6 A",
+        "en": "6 A"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Công suất vào bằng 8 W. Chia cho 12 V được hai phần ba ampe.",
+      "en": "Input power is 8 W. Dividing by 12 V gives two thirds of an ampere."
+    }
+  },
+  "apply": {
+    "vi": "Trên giấy, đổi tỉ lệ vòng dây thành 2 : 1 rồi tính điện áp ra nếu đầu vào vẫn là 12 V.",
+    "en": "On paper change the turns ratio to 2 to 1 and find the output voltage for the same 12 V input."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M23 9H77V51H23Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 15H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 21H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 27H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 33H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 39H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 45H33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M67 24H87\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M67 36H87\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
