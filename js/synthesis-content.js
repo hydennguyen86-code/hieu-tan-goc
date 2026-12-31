@@ -84304,5 +84304,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 14h14v32h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 14h14v32h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 14h14v32h-14Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 14h14v32h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 14h14v32h-14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3403",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-whole-body",
+  "title": {
+    "vi": "Khi chạy, tim và nhịp thở có tăng cùng tỉ lệ?",
+    "en": "Do heart and breathing rates rise in the same proportion on a run?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-whole-body",
+        "tone": "gold",
+        "label": {
+          "vi": "Cơ đang hoạt động",
+          "en": "Working muscles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-circulation",
+        "tone": "blue",
+        "label": {
+          "vi": "Tim và phổi",
+          "en": "Heart and lungs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So hệ số tăng",
+          "en": "Compare growth factors"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi chạy, cơ cần thêm oxygen để hô hấp hiếu khí. Phổi trao đổi khí còn máu vận chuyển oxygen đến cơ.",
+        "en": "Running muscles need more oxygen for aerobic respiration. Lungs exchange gases and blood carries oxygen to muscles."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi cặp thanh so lúc nghỉ với lúc chạy. Xanh là nhịp tim từ 70 lên 140, cam là nhịp thở từ 12 lên 30 lần mỗi phút.",
+        "en": "Each pair compares rest with running. Teal shows heart rate rising from 70 to 140 and orange shows breathing from 12 to 30 per minute."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu giả định. Hai cặp dùng thang riêng nên chỉ so chiều dài trong từng cặp.",
+    "en": "These example pairs use separate scales. Compare lengths only within each pair."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhịp nào có tỉ số lúc chạy so với lúc nghỉ lớn hơn?",
+      "en": "Which has the larger running-to-rest ratio?"
+    },
+    "choices": [
+      {
+        "vi": "Nhịp thở",
+        "en": "Breathing rate"
+      },
+      {
+        "vi": "Nhịp tim",
+        "en": "Heart rate"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhịp thở gấp 2,5 lần còn nhịp tim gấp 2 lần. Tăng nhiều nhịp hơn chưa chắc tăng theo tỉ lệ lớn hơn.",
+      "en": "Breathing rises by a factor of 2.5 and heart rate by 2. A larger absolute gain need not mean a larger ratio."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai thanh lúc nghỉ cùng dài 2 cm. Tính chiều dài hai thanh lúc chạy để so tỉ lệ trực tiếp.",
+    "en": "Redraw both resting bars at 2 cm. Find the running lengths so the ratios can be compared directly."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H40M10 24H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38H30M10 50H60\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3404",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-complex",
+  "title": {
+    "vi": "Hai chiếc kẹp giữ tâm bằng mấy đầu?",
+    "en": "How many tips hold the centre with two clips?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-complex",
+        "tone": "gold",
+        "label": {
+          "vi": "Phức chất",
+          "en": "Coordination complex"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-transition",
+        "tone": "blue",
+        "label": {
+          "vi": "Ion kim loại",
+          "en": "Metal ion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm điểm liên kết",
+          "en": "Count attachment points"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một ion kim loại có thể nhận cặp electron từ nguyên tử cho của phối tử. Một phối tử có thể gắn bằng nhiều nguyên tử cho.",
+        "en": "A metal ion can accept electron pairs from ligand donor atoms. One ligand may attach through several donor atoms."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình kẹp giấy, chấm cam là ion trung tâm. Mỗi cung xanh nối hai đầu của cùng một phối tử hai càng.",
+        "en": "In this clip model orange marks the central ion. Each teal arc joins both tips of one bidentate ligand."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn nét xám biểu diễn liên kết tới tâm. Cung xanh chỉ giúp nhận ra hai đầu cùng thuộc một phối tử.",
+    "en": "Four grey lines show bonds to the centre. Teal arcs group tips belonging to the same ligand."
+  },
+  "check": {
+    "question": {
+      "vi": "Mô hình có bao nhiêu phối tử riêng biệt?",
+      "en": "How many separate ligands are shown?"
+    },
+    "choices": [
+      {
+        "vi": "4 phối tử",
+        "en": "4 ligands"
+      },
+      {
+        "vi": "2 phối tử",
+        "en": "2 ligands"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn đầu cho thuộc hai chiếc kẹp. Số phối trí ở đây là 4 dù chỉ có hai phối tử.",
+      "en": "Four donor tips belong to two clips. The coordination number is four although there are only two ligands."
+    }
+  },
+  "apply": {
+    "vi": "Thay một chiếc kẹp hai đầu bằng hai kẹp một đầu trên tranh. Đếm lại phối tử và số đầu gắn vào tâm.",
+    "en": "Replace one double clip with two single clips in the drawing. Recount ligands and attached tips."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 30L32 12M50 30L68 12M50 30L32 48M50 30L68 48\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 12Q50 2 68 12M32 48Q50 58 68 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3405",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-extraction",
+  "title": {
+    "vi": "Vì sao 30 kg kim loại lại là thu hồi 75%?",
+    "en": "How can 30 kg of metal mean 75% recovery?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-extraction",
+        "tone": "gold",
+        "label": {
+          "vi": "Kim loại trong quặng",
+          "en": "Metal in ore"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-conservation",
+        "tone": "blue",
+        "label": {
+          "vi": "Bảo toàn nguyên tố",
+          "en": "Element balance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ thu hồi",
+          "en": "Recovery percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong quặng, nguyên tố kim loại có thể nằm trong hợp chất. Khi tính thu hồi, chỉ theo dõi khối lượng nguyên tố cần lấy.",
+        "en": "In ore a metal can occur in compounds. Recovery tracks the mass of the target element alone."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh trên là 100 kg quặng chứa 40 kg nguyên tố kim loại màu xanh. Thanh giữa là 30 kg thu được. Đoạn cam là 10 kg còn trong phần dư.",
+        "en": "The top bar is 100 kg of ore containing 40 kg of target metal in teal. The middle shows 30 kg recovered. Orange shows 10 kg remaining in residues."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các thanh cùng tỉ lệ. Giả sử đã tính đủ mọi phần chứa nguyên tố này.",
+    "en": "All bars use one scale. Assume every portion containing the element is accounted for."
+  },
+  "check": {
+    "question": {
+      "vi": "Để tính tỉ lệ thu hồi, phải chia 30 kg cho số nào?",
+      "en": "What should divide the recovered 30 kg to calculate recovery?"
+    },
+    "choices": [
+      {
+        "vi": "100 kg",
+        "en": "100 kg"
+      },
+      {
+        "vi": "40 kg",
+        "en": "40 kg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có 40 kg kim loại ban đầu. Lấy 30 chia 40 được 75%. Chia cho 100 là so với toàn bộ quặng.",
+      "en": "Initially there are 40 kg of metal. Dividing 30 by 40 gives 75%. Dividing by 100 compares with the entire ore mass."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thu được 36 kg từ cùng lượng quặng đó, tính tỉ lệ thu hồi mới và lượng kim loại còn trong phần dư.",
+    "en": "If 36 kg is recovered from the same ore batch, find the new recovery percentage and metal mass in the residues."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H42M10 32H34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 48H42\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
