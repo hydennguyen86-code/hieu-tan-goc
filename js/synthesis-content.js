@@ -54472,5 +54472,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 50H95\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 49V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M25 49V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M37 49V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M63 49V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M75 49V44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M87 49V44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
   }
+},
+{
+  "id": "s3064",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-vector-coordinates",
+  "title": {
+    "vi": "Hai bản đồ khác gốc có cho cùng hướng đi không?",
+    "en": "Do maps with different origins give the same displacement?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "gold",
+        "label": {
+          "vi": "Đi từ A(−3, −1) đến B(3, 1)",
+          "en": "Move from A(−3, −1) to B(3, 1)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "blue",
+        "label": {
+          "vi": "Lấy tọa độ cuối trừ tọa độ đầu",
+          "en": "Subtract initial coordinates from final ones"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "green",
+        "label": {
+          "vi": "Dịch sang phải 6 ô và lên 2 ô",
+          "en": "Shift 6 squares right and 2 up"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hình dùng cùng đơn vị trên hai trục. Tọa độ vectơ AB là (3 − (−3), 1 − (−1)) = (6, 2).",
+        "en": "Both axes share a scale. Vector AB has coordinates (3 − (−3), 1 − (−1)) = (6, 2)."
+      }
+    ],
+    [
+      {
+        "vi": "Đặt gốc mới tại A nhưng giữ hướng và tỉ lệ hai trục. Khi đó A thành (0, 0) và B thành (6, 2).",
+        "en": "Move the origin to A without rotating or rescaling. A becomes (0, 0) and B becomes (6, 2)."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường cam dài √40 đơn vị vì 6² + 2² = 40. Dời gốc không làm đổi độ dài này.",
+    "en": "The orange segment measures √40 units since 6² + 2² = 40. Moving the origin preserves that length."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu đặt gốc tại B và giữ nguyên hướng trục, tọa độ A là gì?",
+      "en": "With B as origin and axes unchanged, what are the coordinates of A?"
+    },
+    "choices": [
+      {
+        "vi": "(6, 2)",
+        "en": "(6, 2)"
+      },
+      {
+        "vi": "(−6, −2)",
+        "en": "(−6, −2)"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ B về A phải đi trái 6 và xuống 2. Vectơ BA ngược hướng và cùng độ dài với vectơ AB.",
+      "en": "Returning from B to A means left 6 and down 2. BA is the negative of AB."
+    }
+  },
+  "apply": {
+    "vi": "Dời gốc sang phải một ô rồi tính lại hiệu tọa độ.",
+    "en": "Shift the origin one square right and recalculate the coordinate differences."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H94M50 5V55\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 38H74V22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 38L74 22L65 20M74 22L68 29\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"22\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3065",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-isomers",
+  "title": {
+    "vi": "Xoay sơ đồ hay đổi cách nối nguyên tử?",
+    "en": "Did we rotate a drawing or change the bonds?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-isomers",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi chấm là một nguyên tử carbon",
+          "en": "Each dot is a carbon atom"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm số láng giềng carbon",
+          "en": "Count carbon neighbours"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh hai kiểu khung",
+          "en": "Compare two skeletons"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chỉ vẽ các liên kết đơn giữa carbon. Hydrogen được thêm cho đủ hóa trị bốn của carbon.",
+        "en": "Only single bonds between carbons are drawn. Hydrogens complete four bonds for each carbon."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hình trên đều là chuỗi bốn carbon. Hình dưới có một carbon nối trực tiếp ba carbon khác.",
+        "en": "Both top drawings are chains of four carbons. The bottom one has a carbon bonded directly to three others."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cả hai kiểu khung đều có công thức C₄H₁₀. Đổi hướng vẽ không đổi danh sách láng giềng.",
+    "en": "Both skeletons have formula C₄H₁₀. Rotating a drawing preserves each neighbour list."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong ba hình có bao nhiêu kiểu liên kết carbon khác nhau nếu chỉ xét cách nối?",
+      "en": "How many distinct carbon connectivities appear across the three drawings?"
+    },
+    "choices": [
+      {
+        "vi": "Hai",
+        "en": "Two"
+      },
+      {
+        "vi": "Ba",
+        "en": "Three"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chuỗi thẳng và chuỗi gấp đều có số láng giềng 1, 2, 2, 1 theo thứ tự dọc chuỗi. Khung nhánh có một điểm nối ba.",
+      "en": "Both chain drawings have neighbour counts 1, 2, 2, 1 along the chain. The branched skeleton has a three-way junction."
+    }
+  },
+  "apply": {
+    "vi": "Ghi số hydrogen gắn với từng carbon ở hình dưới rồi cộng lại.",
+    "en": "Label the hydrogen count on each carbon in the lower drawing and add them."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 18H38M56 18L68 9L80 18L92 9M31 47H69M50 47V31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"9\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"92\" cy=\"9\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"31\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"31\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3066",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-ecosystem",
+  "title": {
+    "vi": "Bình cây kín có thể dùng lại ánh sáng đã nhận không?",
+    "en": "Can a sealed terrarium reuse the light it received?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-ecosystem",
+        "tone": "gold",
+        "label": {
+          "vi": "Cây hấp thụ ánh sáng",
+          "en": "Plants absorb light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Carbon đi vào chất hữu cơ",
+          "en": "Carbon enters organic matter"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-respiration",
+        "tone": "green",
+        "label": {
+          "vi": "Hô hấp đưa carbon trở lại CO₂",
+          "en": "Respiration returns carbon to CO₂"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Quang hợp dùng năng lượng ánh sáng để tạo chất hữu cơ từ CO₂ và nước.",
+        "en": "Photosynthesis uses light energy to form organic matter from carbon dioxide and water."
+      }
+    ],
+    [
+      {
+        "vi": "Cây và sinh vật phân giải hô hấp, giải phóng CO₂. Cây có thể dùng lại CO₂ này khi có ánh sáng.",
+        "en": "Plants and decomposers respire and release carbon dioxide. Plants can use it again in light."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mũi tên xanh chỉ carbon qua lại giữa hai dạng. Mũi tên cam biểu diễn năng lượng đi vào dưới dạng ánh sáng và thoát dần dưới dạng nhiệt.",
+    "en": "Green arrows show carbon moving between forms. Orange represents energy entering as light and eventually leaving as heat."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong tối, quang hợp ngừng nhưng cây vẫn hô hấp. Lượng CO₂ trong bình có xu hướng thế nào nếu bỏ qua các quá trình khác?",
+      "en": "In darkness photosynthesis stops but respiration continues. Ignoring other processes, what happens to carbon dioxide?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng",
+        "en": "Increases"
+      },
+      {
+        "vi": "Giảm",
+        "en": "Decreases"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hô hấp vẫn giải phóng CO₂ trong khi quang hợp không còn lấy CO₂ ra.",
+      "en": "Respiration still releases carbon dioxide while photosynthesis no longer removes it."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ranh giới bình rồi ghi dạng năng lượng đi qua mỗi phía.",
+    "en": "Draw the container boundary and label the energy entering and leaving."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M25 15H75L67 9M75 15L67 21M75 45H25L33 39M25 45L33 51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H90L83 24M90 30L83 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
