@@ -231,7 +231,7 @@
       'Why is 3x + 4x = 7x, but 3x + 6y is not 9xy? Use algebra tiles to gather like terms, simplify, and find the degree.'),
 
     terms: [
-      { vi: 'đơn thức', en: 'monomial', note: q('một số, một biến, hoặc tích của các số và các biến, như 5, x, −3x²y', 'a number, a variable, or a product of numbers and variables, like 5, x, -3x²y') },
+      { vi: 'đơn thức', en: 'monomial', note: q('một số, một biến, hoặc tích của các số và các biến, như 5, x, −3x²y', 'a number, a variable, or a product of numbers and variables, like 5, x, −3x²y') },
       { vi: 'đơn thức thu gọn', en: 'monomial in simplest form', note: q('một số nhân với các biến, mỗi biến chỉ viết một lần', 'one number times the variables, each variable written once') },
       { vi: 'hệ số', en: 'coefficient', note: q('phần số của đơn thức thu gọn, như số 6 trong 6x²y', 'the number part: 6 in 6x²y') },
       { vi: 'phần biến', en: 'variable part', note: q('phần chữ của đơn thức thu gọn, như x²y trong 6x²y', 'the letter part: x²y in 6x²y') },
@@ -294,7 +294,7 @@
       why: {
         blocks: [
           { type: 'text', text: q('**Đơn thức** là một số, một biến, hoặc một tích các số và các biến, như 7, x, −3x²y. Nhiều đơn thức vẽ được bằng thẻ hình.',
-            'A **monomial** is a number, a variable, or a product of numbers and variables, like 7, x, -3x²y. Many monomials can be drawn as tiles.') },
+            'A **monomial** is a number, a variable, or a product of numbers and variables, like 7, x, −3x²y. Many monomials can be drawn as tiles.') },
           { type: 'chain', title: q('Mỗi thẻ là một đơn thức', 'Each tile is a monomial'), items: [
             { svg: picTiles1, alt: q('Thẻ x² là hình vuông cạnh x. Thẻ x dài x, rộng 1. Thẻ 1 là ô vuông cạnh 1.', 'The x² tile is a square of side x. The x tile is x long and 1 wide. The 1 tile is a square of side 1.'),
               text: q('Thẻ x² là hình vuông cạnh x, thẻ x dài x rộng 1, thẻ 1 là ô vuông cạnh 1.', 'The x² tile is a square of side x, the x tile is x by 1, the 1 tile is a 1 by 1 square.') },
@@ -380,7 +380,7 @@
           { svg: picValue, alt: q('P = 16 + 12 − 9 = 19 khi x = 4, y = 3.', 'P = 16 + 12 − 9 = 19 when x = 4, y = 3.'), text: q('Muốn tính giá trị, con thay số vào từng hạng tử rồi tính.', 'To find the value, put the numbers into each term.') }
         ],
         links: [
-          { lesson: 'm7-rational', note: q('Ở lớp 7 con đã làm quen với số hữu tỉ. Hệ số của đơn thức và số thay cho x, y có thể là số hữu tỉ bất kì, như −3 hay 0,5.', 'In grade 7 you worked with rational numbers. Coefficients and the values put in for x, y can be any rational number, like -3 or 0.5.') },
+          { lesson: 'm7-rational', note: q('Ở lớp 7 con đã làm quen với số hữu tỉ. Hệ số của đơn thức và số thay cho x, y có thể là số hữu tỉ bất kì, như −3 hay 0,5.', 'In grade 7 you worked with rational numbers. Coefficients and the values put in for x, y can be any rational number, like −3 or 0.5.') },
           { lesson: 'm8-identities', note: q('Ở bài sau, con sẽ ghép 1 thẻ x², 2 thẻ xy và 1 thẻ y² thành hình vuông cạnh x + y để thấy vì sao (x + y)² = x² + 2xy + y².', 'Next lesson puts 1 x² tile, 2 xy tiles and 1 y² tile into a square of side x + y, to see why (x + y)² = x² + 2xy + y².') }
         ]
       },

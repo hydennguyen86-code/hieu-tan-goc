@@ -130,7 +130,7 @@
           [
             o('x = 6', 'x = 6', 'Từ x/10 = 3/5 suy ra x = (10 · 3) : 5 = 6.', 'From x/10 = 3/5 we get x = (10 · 3) / 5 = 6.', true),
             o('x = 15', 'x = 15', 'Con lấy 5 · 3 mà chưa chia cho 5 theo tích chéo 5x = 10 · 3.', 'You multiplied 5 · 3 instead of computing (10 · 3) / 5.'),
-            o('x = 2', 'x = 2', 'Con mới tính 10 : 5 = 2 mà quên nhân thêm với 3 ở tử.', 'You computed 10 / 5 = 2 and forgot to multiply by 3.'),
+            o('x = 2', 'x = 2', 'Con mới tính 10 : 5 = 2 mà quên nhân thêm với 3 ở tử.', 'You computed 10 ÷ 5 = 2 and forgot to multiply by 3.'),
             o('x = 8', 'x = 8', 'Tỉ lệ thức dùng tích chéo, không cộng trừ 10 − 5 + 3 con nhé.', 'Proportions use cross multiplication, not adding or subtracting terms.')
           ],
           'Từ x/10 = 3/5 suy ra 5x = 10 · 3 = 30, do đó x = 6.',
@@ -140,7 +140,7 @@
           'Con pha nước chanh theo tỉ lệ 2 phần nước cốt : 5 phần nước lọc. Dùng 60 ml nước cốt thì cần bao nhiêu ml nước lọc?',
           'Lemonade is mixed at 2 parts juice to 5 parts water. With 60 ml of juice, how much water is needed?',
           [
-            o('150 ml', '150 ml', '1 phần bằng 60 : 2 = 30 ml, nên 5 phần nước lọc là 150 ml.', '1 part equals 60 / 2 = 30 ml, so 5 parts of water is 150 ml.', true),
+            o('150 ml', '150 ml', '1 phần bằng 60 : 2 = 30 ml, nên 5 phần nước lọc là 150 ml.', '1 part equals 60 ÷ 2 = 30 ml, so 5 parts of water is 150 ml.', true),
             o('120 ml', '120 ml', 'Con nhân 60 · 2 = 120, chưa chia cho 2 phần nước cốt.', 'You multiplied 60 · 2 instead of finding 1 part first.'),
             o('24 ml', '24 ml', 'Con đảo ngược tỉ lệ thành 60 · 2 : 5 = 24, làm nước lọc ít hơn nước cốt.', 'You inverted the ratio to 60 · 2 / 5 = 24.'),
             o('300 ml', '300 ml', 'Con lấy 60 · 5 = 300 mà quên chia cho 2 phần nước cốt.', 'You computed 60 · 5 = 300 and forgot to divide by 2.')
@@ -214,7 +214,7 @@
           'Biết y tỉ lệ nghịch với x theo công thức y = 36/x. Khi x = 9 thì giá trị của y bằng bao nhiêu?',
           'Given y is inversely proportional to x by y = 36/x, what is y when x = 9?',
           [
-            o('4', '4', 'Thay x = 9 vào công thức ta được y = 36 : 9 = 4.', 'Substituting x = 9 gives y = 36 / 9 = 4.', true),
+            o('4', '4', 'Thay x = 9 vào công thức ta được y = 36 : 9 = 4.', 'Substituting x = 9 gives y = 36 ÷ 9 = 4.', true),
             o('324', '324', 'Con đã nhân 36 · 9 thay vì chia 36 cho 9.', 'You multiplied 36 · 9 instead of dividing 36 by 9.'),
             o('27', '27', 'Con lấy 36 − 9; công thức là phép chia 36/x con nhé.', 'You subtracted 36 − 9; the formula uses division 36/x.'),
             o('1/4', '1/4', 'Con đã đảo ngược phép chia thành 9/36 = 1/4.', 'You reversed the division to 9/36 = 1/4.')
@@ -245,7 +245,7 @@
             o('224 000 đồng', '224,000 VND', 'Con nhân 32 000 · 7 mà quên chia cho 4 quyển trước.', 'You multiplied 32,000 · 7 without dividing by 4 first.')
           ],
           'Số tiền tỉ lệ thuận với số quyển vở: giá 1 quyển là 32 000 : 4 = 8 000 đồng; 7 quyển là 56 000 đồng.',
-          'Cost is directly proportional to quantity: 32,000 / 4 = 8,000 VND each; 7 cost 56,000 VND.'
+          'Cost is directly proportional to quantity: 32,000 ÷ 4 = 8,000 VND each; 7 cost 56,000 VND.'
         ),
         q('t7g2-11', 'real-world', 'm7-proportional',
           'Xe máy đi từ Cần Thơ về Mỹ Tho với vận tốc 40 km/h mất 3 giờ. Nếu đi với vận tốc 60 km/h thì mất mấy giờ?',
@@ -270,7 +270,7 @@
             o('6 công nhân', '6 workers', 'Thêm 6 thành 14 người thì 14 · 4 = 56 công, nhiều hơn mức cần thiết.', 'Adding 6 gives 14 workers, and 14 · 4 = 56 exceeds 48 worker-days.')
           ],
           'Số công nhân và số ngày tỉ lệ nghịch: tổng cần 8 · 6 : 4 = 12 người, nên cần thêm 12 − 8 = 4 người.',
-          'Workers and days are inversely proportional: total = 48 / 4 = 12 workers, so 4 more are needed.'
+          'Workers and days are inversely proportional: total = 48 ÷ 4 = 12 workers, so 4 more are needed.'
         )
       ]
     },

@@ -72,6 +72,16 @@ html[data-lang="en"] .brand-name > .en { display: inline !important; }
 .btn-small { min-height: 34px; padding: .25rem .7rem; font-size: .8rem; }
 .btn-danger { color: var(--no); border-color: var(--no-soft); }
 .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+/* Buttons that lesson widgets make themselves (lessons/<id>/widgets.js): same look as .btn, never lower than 44px. */
+.kl-btn, .widget-btn, .w-btn { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; padding: .5rem 1rem; border-radius: 999px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 800; line-height: 1.35; cursor: pointer; min-height: 46px; min-width: 44px; justify-content: center; text-align: center; }
+.kl-btn:hover, .widget-btn:hover, .w-btn:hover { border-color: var(--muted); }
+.kl-btn--sm { min-height: 44px; padding: .25rem .7rem; font-size: .88rem; }
+.kl-btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+:is(.kl-btn, .widget-btn, .w-btn):is(.is-on, .is-active, [aria-pressed="true"]) { border-color: var(--subj, var(--primary)); background: var(--subj-soft, var(--info-soft)); color: var(--ink); }
+:is(.kl-btn, .widget-btn, .w-btn):disabled { opacity: .5; cursor: not-allowed; }
+:is(.kl-row, .kl-q, .kl-w-row) > .kl-btn { margin: .25rem .2rem; }
+.kl-btn-row, .w-btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+html[data-lang="both"] :is(.kl-btn, .widget-btn, .w-btn) .bi > .en { color: inherit; opacity: .8; }
 .icon-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; color: var(--ink); }
 .icon-btn:disabled { opacity: .35; }
 .chip { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .6rem; border-radius: 999px; background: var(--soft); font-size: .76rem; font-weight: 800; white-space: nowrap; }

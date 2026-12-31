@@ -62,13 +62,20 @@
     var x = 12, op = 'mul', n = 3;
     var big = 21, small = 7;   // not 18 and 3: that is practice p1 (dog 18 kg, chicken 3 kg)
     var log = [];
+    var reported = {};
+
+    /* ctx.done(id) là cách app tích việc; mỗi việc báo một lần, chỉ sau thao tác của bé */
+    function report(done) {
+      Object.keys(done).forEach(function (tid) {
+        if (reported[tid]) return;
+        reported[tid] = true;
+        if (ctx && typeof ctx.done === 'function') ctx.done(tid);
+      });
+    }
 
     function record(ev) {
       log.push(ev);
-      if (ctx && ctx.onTask) {
-        var done = tasksDone(log);
-        Object.keys(done).forEach(function (tid) { ctx.onTask(tid); });
-      }
+      report(tasksDone(log));
     }
 
     function renderBar(label, val, maxVal, color, bg) {

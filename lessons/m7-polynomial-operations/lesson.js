@@ -64,7 +64,7 @@
     s += F(x0 + small / 2, y0 + small + strip / 2 + 7, '2(x−1)', 18, GREEN);
     s += F(x0 + big / 2, y0 - 12, 'x + 1', 20, PURPLE) + side(x0 - 12, y0 + big / 2, 'x + 1', 20, PURPLE);
     s += F(310, 74, 'x = 12', 22, PURPLE) + F(310, 112, '13² − 11²', 22, INK) + F(310, 150, '= 169 − 121', 20, INK) + F(310, 190, '= 48', 26, GREEN);
-    s += F(200, 256, '2(x + 1) + 2(x − 1) = 4x', 22, RED);
+    s += F(200, 256, '2(x + 1) + 2(x − 1) = ?', 22, RED);
     return card(s + L(200, 292, 'hai dải màu là phần hơn nhau', 'the two coloured strips are the difference', 18, MUTED), 326);
   })();
 
@@ -221,12 +221,12 @@
     return card(s + L(200, y + rows.length * rowH + 26, 'cả bốn giá trị đều khớp', 'all four values agree', 20, GREEN), y + rows.length * rowH + 56);
   })();
 
-  /* ---------- column figure for the subtraction question: P, then −Q (every sign of Q flipped), then P − Q ---------- */
+  /* ---------- column figure for the find-the-error question: Hoa's own (wrong) row for −Q, last sign not flipped ---------- */
   var picSubCols = (function () {
-    var P = [-2, 3, 1], Q = [4, 5, -1];
-    var t = colTable([{ P: P, label: 'P', fill: INK }, { P: M.neg(Q), label: '+ (−Q)', fill: RED }, { P: M.sub(P, Q), label: 'P − Q', fill: GREEN }], 3, 84, { x0: 150, colW: 76 });
+    var P = [-2, 3, 1], HOA = [4, -5, 1];
+    var t = colTable([{ P: P, label: 'P', fill: INK }, { P: HOA, label: '+ (−Q)?', fill: RED }, { P: M.add(P, HOA), label: 'Hoa', fill: MUTED }], 3, 84, { x0: 150, colW: 76 });
     var s = F(200, 40, '(x² + 3x − 2) − (−x² + 5x + 4)', 22) + t.s;
-    return card(s + L(200, t.bottom + 34, 'dòng đỏ là Q đã đổi dấu cả ba hạng tử', 'the red row is Q with all three signs flipped', 20, RED), t.bottom + 70);
+    return card(s + L(200, t.bottom + 34, 'dòng đỏ của Hoa đổi dấu đủ chưa?', 'did Hoa flip every sign in red?', 20, RED), t.bottom + 70);
   })();
 
   /* ---------- summary map ---------- */
@@ -353,8 +353,8 @@
       hook: {
         scenario: q('Anh Pi đố con: "Lấy tuổi của con cộng 1 rồi bình phương, trừ đi bình phương của tuổi trừ 1, đọc anh kết quả." Con nói 48. Anh đáp ngay: 12 tuổi.',
           'Your brother sets a trick: "Add 1 to your age and square it, then subtract the square of your age minus 1, and tell me the result." You say 48. He answers at once: 12 years old.'),
-        figure: { svg: picHook, alt: q('Hình vuông cạnh x + 1 chứa hình vuông xám cạnh x − 1 ở góc trên trái; phần còn lại là dải xanh dương rộng 2, diện tích 2(x + 1), và dải xanh lá rộng 2, diện tích 2(x − 1). Bên phải: với x = 12 thì 13² − 11² = 169 − 121 = 48. Dưới: 2(x + 1) + 2(x − 1) = 4x.',
-          'A square of side x + 1 holding a grey square of side x − 1 in the top-left corner; the rest is a blue strip 2 wide, area 2(x + 1), and a green strip 2 wide, area 2(x − 1). At right: for x = 12, 13² − 11² = 169 − 121 = 48. Below: 2(x + 1) + 2(x − 1) = 4x.') },
+        figure: { svg: picHook, alt: q('Hình vuông cạnh x + 1 chứa hình vuông xám cạnh x − 1 ở góc trên trái; phần còn lại là dải xanh dương rộng 2, diện tích 2(x + 1), và dải xanh lá rộng 2, diện tích 2(x − 1). Bên phải: với x = 12 thì 13² − 11² = 169 − 121 = 48. Dưới: 2(x + 1) + 2(x − 1) = ?',
+          'A square of side x + 1 holding a grey square of side x − 1 in the top-left corner; the rest is a blue strip 2 wide, area 2(x + 1), and a green strip 2 wide, area 2(x − 1). At right: for x = 12, 13² − 11² = 169 − 121 = 48. Below: 2(x + 1) + 2(x − 1) = ?') },
         prompt: q('Vì sao anh chỉ cần nghe kết quả cuối là đoán đúng tuổi?', 'Why is the final result alone enough to tell the age?'),
         options: [
           { text: q('Kết quả luôn gấp 4 lần tuổi', 'It is always four times the age') },
@@ -496,7 +496,7 @@
         questions: [
           { id: 'p-sub-sign', type: 'mcq', kind: 'find-error',
             prompt: q('Hoa tính (x² + 3x − 2) − (−x² + 5x + 4) = x² + 3x − 2 + x² − 5x + 4 = 2x² − 2x + 2. Hoa sai ở đâu?', 'Hoa works out (x² + 3x − 2) − (−x² + 5x + 4) = x² + 3x − 2 + x² − 5x + 4 = 2x² − 2x + 2. Where is her mistake?'),
-            figure: { svg: picSubCols, alt: q('Đặt tính P − Q: dòng P = x² + 3x − 2, dòng đỏ −Q = x² − 5x − 4, kết quả 2x² − 2x − 6.', 'The layout of P − Q: row P = x² + 3x − 2, red row −Q = x² − 5x − 4, result 2x² − 2x − 6.') },
+            figure: { svg: picSubCols, alt: q('Bài đặt tính của Hoa: dòng P là x² + 3x − 2, dòng đỏ Hoa ghi x² − 5x + 4, kết quả 2x² − 2x + 2.', 'Hoa’s layout: row P is x² + 3x − 2, Hoa’s red row is x² − 5x + 4, result 2x² − 2x + 2.') },
             options: [
               { text: q('Quên đổi dấu hạng tử cuối thành −4', 'Forgot to flip the last term to −4'), correct: true, feedback: q('Đúng. −(+4) = −4, nên hạng tử tự do là −2 − 4 = −6. Kết quả là 2x² − 2x − 6.', 'Right. −(+4) = −4, so the constant is −2 − 4 = −6. The answer is 2x² − 2x − 6.') },
               { text: q('Hoa tính sai phép trừ 3x − 5x = −2x', 'Hoa got the middle step 3x − 5x = −2x wrong'), feedback: q('Phần đó đúng: 3x − 5x = −2x. Lỗi nằm ở dấu của hạng tử tự do.', 'That part is fine: 3x − 5x = −2x. The error is in the constant term sign.') },
@@ -691,7 +691,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"34\" y=\"18\" width=\"332\" height=\"122\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1)  18 000x</text><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">2)  12 000(x + 5)</text><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">3)  15 000(x + 3)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"120\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Phần theo x</text><text class=\"en\" x=\"120\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">x-term</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Hệ số tự do = ?</text><text class=\"en\" x=\"284\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Constant = ?</text></g></svg>",
    "alt": {
     "vi": "Hoá đơn ba món 18 000x, 12 000(x+5) và 15 000(x+3) chỉ xuống tổng tiền.",
-    "en": "Receipt of three items 18,000x, 12,000(x+5), and 15,000(x+3) totaling below."
+    "en": "Receipt of three items 18,000x, 12,000(x+5), and 15,000(x+3) totalling below."
    }
   }
  },
@@ -701,12 +701,12 @@
   "kind": "connect",
   "prompt": {
    "vi": "Hà rút gọn (2x + 5) − (x − 3) thành x + 2. Con hãy thử một số x nhỏ (nối bài giá trị đa thức) để chứng tỏ Hà sai và chỉ rõ chỗ nhầm dấu.",
-   "en": "Ha simplifies (2x + 5) - (x - 3) to x + 2. Without redoing it first, test one small x value to prove Ha is wrong and spot the sign error."
+   "en": "Ha simplifies (2x + 5) − (x − 3) to x + 2. Without redoing it first, test one small x value to prove Ha is wrong and spot the sign error."
   },
   "points": [
    {
     "vi": "Thử x = 1: đề bài cho (2 + 5) − (1 − 3) = 7 − (−2) = 9, còn x + 2 = 3",
-    "en": "At x = 1: original gives 7 - (-2) = 9, while x + 2 gives 3"
+    "en": "At x = 1: original gives 7 − (−2) = 9, while x + 2 gives 3"
    },
    {
     "vi": "Hai kết quả 9 và 3 khác nhau nên Hà rút gọn sai",
@@ -714,12 +714,12 @@
    },
    {
     "vi": "Hà quên đổi dấu −3 thành +3 khi phá ngoặc có dấu trừ đằng trước (đúng là x + 8)",
-    "en": "Ha forgot to flip -3 to +3 when removing parentheses after minus (correct is x + 8)"
+    "en": "Ha forgot to flip −3 to +3 when removing parentheses after minus (correct is x + 8)"
    }
   ],
   "model": {
    "vi": "Thử x = 1: biểu thức đầu cho (2 + 5) − (1 − 3) = 7 − (−2) = 9, còn đáp số x + 2 của Hà chỉ ra 3. Vậy Hà sai vì phá ngoặc −(x − 3) quên đổi −3 thành +3; kết quả đúng là x + 8.",
-   "en": "At x = 1, the original gives 7 - (-2) = 9, while Ha's x + 2 gives 3. Ha forgot to flip -3 to +3 when distributing the minus sign; the right result is x + 8."
+   "en": "At x = 1, the original gives 7 − (−2) = 9, while Ha's x + 2 gives 3. Ha forgot to flip −3 to +3 when distributing the minus sign; the right result is x + 8."
   },
   "explain": {
    "vi": "Thay một số nhỏ như x = 1 vào đề và đáp số là cách cực nhanh để phát hiện lỗi phá ngoặc hay nhầm dấu.",

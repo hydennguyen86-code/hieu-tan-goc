@@ -75,7 +75,7 @@
       id: "toan8-tl-tu-giac-hinh-binh-hanh", title: {"vi":"Toán 8 · Tìm chỗ nhầm, thử đổi: tứ giác và hình bình hành","en":"Maths 8 · Spot the slip, try a change: quadrilaterals and parallelograms"}, goal: GOAL,
       levels: [
         lv("m8-qu-angles", "Dùng tổng các góc của tứ giác", "Using the angle sum of a quadrilateral"),
-        lv("m8-qu-isotrap", "Dùng tính chất hình thang cân", "Using properties of an isosceles trapezoid"),
+        lv("m8-qu-isotrap", "Dùng tính chất hình thang cân", "Using properties of an isosceles trapezium"),
         lv("m8-pa-props", "Dùng tính chất hình bình hành", "Using properties of a parallelogram"),
         lv("m8-pa-signs", "Nhận biết hình bình hành", "Recognising a parallelogram")
       ],

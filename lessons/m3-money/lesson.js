@@ -544,7 +544,7 @@
  "optionPics": {
   "a-compare": [
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"20\" y=\"28\" width=\"160\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 × 20 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nhiều tiền hơn</text><text class=\"en en-swap\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">More money</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"20\" y=\"28\" width=\"160\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bằng nhau</text><text class=\"en en-swap\" x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Equal</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cùng số tiền</text><text class=\"en en-swap\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Same amount</text></g></svg>",
     "alt": {
      "vi": "2 tờ 20 000 bằng 8 tờ 5 000",
      "en": "Two 20 000 equal eight 5 000"
@@ -558,7 +558,7 @@
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"20\" y=\"28\" width=\"160\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bằng nhau</text><text class=\"en en-swap\" x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Equal</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cùng số tiền</text><text class=\"en en-swap\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Same amount</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"20\" y=\"28\" width=\"160\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 × 20 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nhiều tiền hơn</text><text class=\"en en-swap\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">More money</text></g></svg>",
     "alt": {
      "vi": "2 tờ 20 000 lớn hơn 8 tờ 5 000",
      "en": "Two 20 000 greater than eight 5 000"
@@ -600,16 +600,16 @@
   "points": [
    {
     "vi": "Bước 1 tính tiền vở: 5 000 × 3 = 15 000 đồng.",
-    "en": "Step 1 find notebook cost: 5 000 x 3 = 15 000 dong."
+    "en": "Step 1 find notebook cost: 5 000 × 3 = 15 000 dong."
    },
    {
     "vi": "Bước 2 tính tiền thối: 20 000 − 15 000 = 5 000 đồng.",
-    "en": "Step 2 find change: 20 000 - 15 000 = 5 000 dong."
+    "en": "Step 2 find change: 20 000 − 15 000 = 5 000 dong."
    }
   ],
   "model": {
    "vi": "Bước 1 tính tiền vở: 5 000 × 3 = 15 000 đồng. Bước 2 tính tiền thối: 20 000 − 15 000 = 5 000 đồng.",
-   "en": "Step 1 multiply for 3 notebooks: 5 000 x 3 = 15 000 dong. Step 2 subtract cost from paid bill: 20 000 - 15 000 = 5 000 dong."
+   "en": "Step 1 multiply for 3 notebooks: 5 000 × 3 = 15 000 dong. Step 2 subtract cost from paid bill: 20 000 − 15 000 = 5 000 dong."
   },
   "explain": {
    "vi": "Phép nhân giúp tính nhanh tổng tiền nhiều món giống nhau trước khi trừ để tìm tiền thối.",

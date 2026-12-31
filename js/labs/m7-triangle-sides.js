@@ -166,7 +166,7 @@
             unit: B('cm', 'cm'),
             range: B('số nguyên từ 1 đến 8 cm', 'whole numbers 1 to 8 cm'),
             keep: B('que trái a = 3 cm, que phải b và tỉ lệ vẽ', 'left stick a = 3 cm, right stick b, and drawing scale'),
-            rule: B('chỉ ghép được tam giác khi |a − b| < c < a + b', 'a triangle forms only when |a - b| < c < a + b')
+            rule: B('chỉ ghép được tam giác khi |a − b| < c < a + b', 'a triangle forms only when |a − b| < c < a + b')
           }
         },
         {
@@ -179,7 +179,7 @@
             unit: B('cm', 'cm'),
             range: B('4 cm hoặc 5 cm', '4 cm or 5 cm'),
             keep: B('que trái a = 3 cm và que đáy c', 'left stick a = 3 cm and base stick c'),
-            rule: B('đổi b làm dịch chuyển cả hai mốc hiệu |a − b| và tổng a + b', 'changing b shifts both bounds |a - b| and a + b')
+            rule: B('đổi b làm dịch chuyển cả hai mốc hiệu |a − b| và tổng a + b', 'changing b shifts both bounds |a − b| and a + b')
           }
         }
       ],
@@ -217,7 +217,7 @@
         B('Ngay cả khi tổng vừa bằng cạnh thứ ba (3 + 4 = 7), ba điểm vẫn nằm thẳng hàng chứ không tạo thành tam giác.',
           'Even when the sum equals the third side (3 + 4 = 7), the sticks lie in a flat line instead of a triangle.'),
         B('Điều kiện đủ và cần cho cạnh thứ ba c là |a − b| < c < a + b (cả hai dấu đều chặt, không có dấu bằng).',
-          'The third side c must satisfy |a - b| < c < a + b, with strict inequalities on both ends.')
+          'The third side c must satisfy |a − b| < c < a + b, with strict inequalities on both ends.')
       ],
       limit: B('Bất đẳng thức tam giác chỉ xét ba đoạn thẳng trên mặt phẳng; khi độ dài đúng bằng tổng hoặc hiệu thì ba đỉnh thẳng hàng.',
         'The triangle inequality applies to straight segments in a plane; equality at either bound produces three collinear points.')
@@ -261,7 +261,7 @@
         ],
         correct: 0,
         proof: B('Cạnh thứ ba phải thỏa 9 − 4 < c < 9 + 4, tức 5 < c < 13. Trong bốn số chỉ có 8 nằm trong khoảng này.',
-          'The third side must satisfy 9 - 4 < c < 9 + 4, so 5 < c < 13. Only 8 lies in this interval.')
+          'The third side must satisfy 9 − 4 < c < 9 + 4, so 5 < c < 13. Only 8 lies in this interval.')
       },
       {
         id: 'xp-ti-counter',
@@ -285,6 +285,6 @@
       }
     ],
     done: B('Ba đoạn a, b, c ghép thành tam giác khi và chỉ khi |a − b| < c < a + b; khi có dấu bằng, ba đỉnh thẳng hàng.',
-      'Three segments a, b, c form a triangle if and only if |a - b| < c < a + b; equality only makes a flat line.')
+      'Three segments a, b, c form a triangle if and only if |a − b| < c < a + b; equality only makes a flat line.')
   });
 })((typeof window !== 'undefined' ? window : globalThis).KL);

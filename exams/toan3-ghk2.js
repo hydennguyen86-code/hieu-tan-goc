@@ -357,26 +357,26 @@
           'Multiply digit by digit from right to left: 1 408 × 6 = 8 448.'),
         q('m3g-17', 'compute', 'm3-ops-10000',
           'Trong phép chia 4 827 : 6, thương và số dư lần lượt là bao nhiêu?',
-          'In 4 827 : 6, what are the quotient and remainder?',
+          'In 4 827 ÷ 6, what are the quotient and remainder?',
           [
-            o('804 (dư 3)', '804 (remainder 3)', '48 : 6 = 8; hạ 2 chia 6 được 0; hạ 7 được 27 : 6 = 4 dư 3.', '48 : 6 = 8; 2 : 6 = 0; 27 : 6 = 4 remainder 3.', true),
+            o('804 (dư 3)', '804 (remainder 3)', '48 : 6 = 8; hạ 2 chia 6 được 0; hạ 7 được 27 : 6 = 4 dư 3.', '48 ÷ 6 = 8; 2 ÷ 6 = 0; 27 ÷ 6 = 4 remainder 3.', true),
             o('84 (dư 3)', '84 (remainder 3)', 'Hạ 2 không chia đủ cho 6 phải viết 0 ở thương. 84 × 6 chỉ bằng 504.', 'Write 0 in the quotient when 2 cannot divide by 6. 84 × 6 is only 504.'),
             o('804 (dư 0)', '804 (remainder 0)', '804 × 6 = 4 824, còn thiếu 3 đơn vị so với 4 827 nên dư 3.', '804 × 6 = 4 824, which leaves a remainder of 3.'),
             o('803 (dư 9)', '803 (remainder 9)', 'Số dư phải luôn bé hơn số chia 6. Vì 9 > 6 nên chia tiếp được.', 'A remainder must be less than 6; 9 can still be divided by 6.')
           ],
           '48 : 6 = 8; 2 : 6 = 0; 27 : 6 = 4 dư 3. Thử lại: 804 × 6 + 3 = 4 827.',
-          '48 : 6 = 8; 2 : 6 = 0; 27 : 6 = 4 remainder 3. Check: 804 × 6 + 3 = 4 827.'),
+          '48 ÷ 6 = 8; 2 ÷ 6 = 0; 27 ÷ 6 = 4 remainder 3. Check: 804 × 6 + 3 = 4 827.'),
         q('m3g-18', 'compute', 'm3-find-unknown',
           'Tìm số thích hợp thay vào ô dấu hỏi trong hình.',
           'Find the missing number in the question-mark box.',
           [
-            o('906', '906', 'Lấy tích chia thừa số đã biết: 3 624 : 4 = 906.', 'Divide the product by the known factor: 3 624 : 4 = 906.', true),
-            o('96', '96', 'Hạ 2 chia 4 được 0, con quên viết 0 ở hàng chục. 96 × 4 chỉ là 384.', '2 : 4 is 0 in the tens place; 96 × 4 is only 384.'),
+            o('906', '906', 'Lấy tích chia thừa số đã biết: 3 624 : 4 = 906.', 'Divide the product by the known factor: 3 624 ÷ 4 = 906.', true),
+            o('96', '96', 'Hạ 2 chia 4 được 0, con quên viết 0 ở hàng chục. 96 × 4 chỉ là 384.', '2 ÷ 4 is 0 in the tens place; 96 × 4 is only 384.'),
             o('916', '916', 'Thử lại: 916 × 4 = 3 664, lớn hơn 3 624. Đúng là 906.', 'Check: 916 × 4 = 3 664, not 3 624. The answer is 906.'),
             o('3 620', '3 620', 'Đây là phép nhân, muốn tìm thừa số phải chia cho 4 chứ không trừ 4.', 'This is multiplication, so divide by 4 instead of subtracting 4.')
           ],
           'Muốn tìm thừa số chưa biết, lấy tích chia cho thừa số kia: 3 624 : 4 = 906.',
-          'Divide the product by the known factor: 3 624 : 4 = 906.',
+          'Divide the product by the known factor: 3 624 ÷ 4 = 906.',
           figUnknownMul),
         q('m3g-19', 'real-world', 'm3-two-step',
           'Cửa hàng bán 1 350 kg gạo buổi sáng, chiều bán gấp 3 lần. Cả ngày bán mấy kg?',
@@ -393,13 +393,13 @@
           'Xe chở 4 800 quyển vở chia đều cho 4 trường. Hỏi 3 trường nhận mấy quyển vở?',
           'A truck splits 4 800 notebooks equally among 4 schools. How many notebooks do 3 schools get?',
           [
-            o('3 600 quyển', '3 600 notebooks', 'Mỗi trường nhận 4 800 : 4 = 1 200 quyển. 3 trường nhận 1 200 × 3 = 3 600 quyển.', 'Each school gets 4 800 : 4 = 1 200. Three schools get 1 200 × 3 = 3 600.', true),
+            o('3 600 quyển', '3 600 notebooks', 'Mỗi trường nhận 4 800 : 4 = 1 200 quyển. 3 trường nhận 1 200 × 3 = 3 600 quyển.', 'Each school gets 4 800 ÷ 4 = 1 200. Three schools get 1 200 × 3 = 3 600.', true),
             o('1 200 quyển', '1 200 notebooks', '1 200 quyển là của 1 trường. Đề hỏi 3 trường nên phải nhân 3.', '1 200 is for 1 school. Multiply by 3 for 3 schools.'),
             o('1 600 quyển', '1 600 notebooks', 'Không chia 4 800 cho 3. Phải chia 4 để tìm 1 trường rồi nhân 3.', 'Do not divide by 3. Divide by 4 for 1 school, then multiply by 3.'),
             o('4 800 quyển', '4 800 notebooks', '4 800 quyển là của cả 4 trường, còn 3 trường chỉ nhận 3 600 quyển.', '4 800 is for all 4 schools; 3 schools receive 3 600 notebooks.')
           ],
           'Mỗi trường nhận 4 800 : 4 = 1 200 (quyển). 3 trường nhận 1 200 × 3 = 3 600 (quyển).',
-          'One school: 4 800 : 4 = 1 200 notebooks. Three schools: 1 200 × 3 = 3 600 notebooks.')
+          'One school: 4 800 ÷ 4 = 1 200 notebooks. Three schools: 1 200 × 3 = 3 600 notebooks.')
       ]
     }
   ];

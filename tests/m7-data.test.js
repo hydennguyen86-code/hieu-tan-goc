@@ -130,7 +130,9 @@ test('figures: angle rows, hook and number format', () => {
   const ang = blocks[4].items[2].svg;
   ['55% × 3,6° = 198°', '20% × 3,6° = 72°', '15% × 3,6° = 54°', '10% × 3,6° = 36°'].forEach((t) => assert.ok(textsOf(ang).includes(t), t));
   ['55% × 3.6° = 198°', '10% × 3.6° = 36°'].forEach((t) => assert.ok(textsOf(ang).includes(t), t));
-  assert.ok(textsOf(steps.hook.figure.svg).includes('40% của 40 = 16'));
+  /* the hook asks how many students 40% is: the picture must not give 16 */
+  assert.ok(textsOf(steps.hook.figure.svg).includes('40% là mấy bạn?'));
+  assert.doesNotMatch(steps.hook.figure.svg, />[^<]*\b16\b[^<]*</);
   assert.equal(40 * 40 / 100, 16);
   allFigures().forEach(({ where, svg }) => {
     textsOf(svg, 'en').forEach((t) => assert.doesNotMatch(t, /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i, where + ' en text: ' + t));

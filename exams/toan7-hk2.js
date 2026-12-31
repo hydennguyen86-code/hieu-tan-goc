@@ -165,10 +165,10 @@
       // q01 · từng bước: x = (6 · 5) : 15 = 30 : 15 = 2. Thử lại: 2/6 = 1/3 = 5/15.
       q('q01', 'compute', 'm7-proportion', 'Tìm x trong tỉ lệ thức x/6 = 5/15.', 'Find x in the proportion x/6 = 5/15.', [
         o('2', '2', 'Theo tính chất tỉ lệ thức, x = (6 · 5) : 15 = 30 : 15 = 2.', 'By the proportion property, x = (6 · 5) : 15 = 30 : 15 = 2.', true),
-        o('18', '18', 'Tích chéo là x · 15 = 6 · 5, nên x = 30 : 15 = 2, không phải 6 · 15 : 5.', 'Cross-multiplying gives x · 15 = 6 · 5, so x = 30 : 15 = 2, not 6 · 15 : 5.'),   // lỗi: nhân nhầm hai số cùng vế rồi chia cho 5
-        o('3', '3', '5/15 = 1/3, nên x/6 = 1/3 ⇒ x = 6 : 3 = 2, không phải 3.', '5/15 = 1/3, so x/6 = 1/3 ⇒ x = 6 : 3 = 2, not 3.'),   // lỗi: lấy 15 : 5 mà quên nhân với 6
+        o('18', '18', 'Tích chéo là x · 15 = 6 · 5, nên x = 30 : 15 = 2, không phải 6 · 15 : 5.', 'Cross-multiplying gives x · 15 = 6 · 5, so x = 30 ÷ 15 = 2, not 6 · 15 ÷ 5.'),   // lỗi: nhân nhầm hai số cùng vế rồi chia cho 5
+        o('3', '3', '5/15 = 1/3, nên x/6 = 1/3 ⇒ x = 6 : 3 = 2, không phải 3.', '5/15 = 1/3, so x/6 = 1/3 ⇒ x = 6 ÷ 3 = 2, not 3.'),   // lỗi: lấy 15 : 5 mà quên nhân với 6
         o('1', '1', 'x/6 = 1/3 thì x = 6 · 1/3 = 2, không phải 1.', 'If x/6 = 1/3, then x = 6 · 1/3 = 2, not 1.')   // lỗi: rút gọn 5/15 = 1/3 rồi lấy luôn tử số
-      ], 'Từ x/6 = 5/15 suy ra x · 15 = 6 · 5 = 30, nên x = 30 : 15 = 2.', 'From x/6 = 5/15, we get x · 15 = 6 · 5 = 30, so x = 30 : 15 = 2.'),
+      ], 'Từ x/6 = 5/15 suy ra x · 15 = 6 · 5 = 30, nên x = 30 : 15 = 2.', 'From x/6 = 5/15, we get x · 15 = 6 · 5 = 30, so x = 30 ÷ 15 = 2.'),
       // q02 · từng bước: y = kx với k = −3 ⇒ y = −3x.
       q('q02', 'explain', 'm7-proportional', 'Đại lượng y tỉ lệ thuận với đại lượng x theo hệ số tỉ lệ k = −3. Công thức liên hệ đúng là gì?', 'Quantity y is directly proportional to x with constant k = −3. Which formula is right?', [
         o('y = −3x', 'y = −3x', 'Nếu y tỉ lệ thuận với x theo hệ số k thì y = kx, nên y = −3x.', 'Direct proportion with constant k gives y = kx, so y = −3x.', true),
@@ -185,17 +185,17 @@
       ], 'x/3 = y/5 = (x + y)/(3 + 5) = 32/8 = 4. Suy ra x = 3 · 4 = 12 và y = 5 · 4 = 20.', 'x/3 = y/5 = (x + y)/(3 + 5) = 32/8 = 4. Hence x = 12 and y = 20.'),
       // q04 · từng bước: a = 4 · 6 = 24. Với x = 8 ⇒ y = 24 : 8 = 3.
       q('q04', 'find-error', 'm7-proportional', 'Biết x và y tỉ lệ nghịch; khi x = 4 thì y = 6. Nam tính khi x = 8 thì y = 12. Nam sai ở đâu?', 'x and y are inversely proportional; when x = 4, y = 6. Nam says when x = 8, y = 12. Where is Nam wrong?', [
-        o('x tăng 2 lần thì y phải giảm 2 lần, nên y = 3', 'When x doubles, y must halve, so y = 3', 'Hai đại lượng tỉ lệ nghịch có tích x · y = 24 không đổi, nên x = 8 thì y = 24 : 8 = 3.', 'Inverse proportion keeps x · y = 24 constant, so when x = 8, y = 24 : 8 = 3.', true),
+        o('x tăng 2 lần thì y phải giảm 2 lần, nên y = 3', 'When x doubles, y must halve, so y = 3', 'Hai đại lượng tỉ lệ nghịch có tích x · y = 24 không đổi, nên x = 8 thì y = 24 : 8 = 3.', 'Inverse proportion keeps x · y = 24 constant, so when x = 8, y = 24 ÷ 8 = 3.', true),
         o('Khi x tăng thêm 4 thì y cũng tăng thêm 4 thành 10', 'Adding 4 to x should add 4 to y, giving 10', 'Tỉ lệ nghịch giữ tích x · y không đổi (4 · 6 = 24), không giữ hiệu hay tổng không đổi.', 'Inverse proportion keeps the product x · y = 24 constant, not the difference.'),   // lỗi: dùng quy tắc cộng thêm bằng nhau
         o('Tích x · y phải bằng 10 nên y = 10/8', 'The product x · y should be 10, so y = 10/8', 'Hệ số tỉ lệ nghịch là tích a = x · y = 4 · 6 = 24, không phải tổng 4 + 6.', 'The constant is the product a = 4 · 6 = 24, not the sum 4 + 6.'),   // lỗi: tính nhầm hệ số tỉ lệ bằng tổng 4 + 6
         o('Nam tính đúng vì x tăng 2 lần thì y tăng 2 lần', 'Nam is right since doubling x doubles y', 'x tăng 2 lần, y tăng 2 lần là tỉ lệ thuận. Với tỉ lệ nghịch thì y giảm 2 lần: y = 3.', 'Doubling both is direct proportion. For inverse proportion, y halves to 3.')   // lỗi: nhầm đại lượng tỉ lệ nghịch với tỉ lệ thuận
-      ], 'Vì x và y tỉ lệ nghịch nên x · y = 4 · 6 = 24. Khi x = 8 thì y = 24 : 8 = 3.', 'Since x and y are inversely proportional, x · y = 24. When x = 8, y = 24 : 8 = 3.'),
+      ], 'Vì x và y tỉ lệ nghịch nên x · y = 4 · 6 = 24. Khi x = 8 thì y = 24 : 8 = 3.', 'Since x and y are inversely proportional, x · y = 24. When x = 8, y = 24 ÷ 8 = 3.'),
       // q05 · từng bước: 4 · t = 6 · 8 = 48 ⇒ t = 48 : 4 = 12 (giờ).
       q('q05', 'real-world', 'm7-proportional', '6 máy bơm cùng năng suất bơm đầy hồ trong 8 giờ. Nếu dùng 4 máy như thế thì cần mấy giờ?', '6 identical pumps fill a pond in 8 hours. How many hours do 4 such pumps take?', [
         o('12 giờ', '12 hours', 'Xuất sắc! Số máy và thời gian tỉ lệ nghịch nên thời gian là (6 · 8) : 4 = 12 giờ.', 'Great! Pumps and time are inversely proportional, so time = (6 · 8) : 4 = 12 hours.', true),
         o('10 giờ', '10 hours', 'Không cộng trừ số chênh lệch. Hai đại lượng tỉ lệ nghịch nên tích số máy và số giờ bằng 48.', 'Do not add the difference of 2. The two quantities are inversely proportional, so the product of pumps and hours stays 48.'),   // lỗi: thấy giảm 2 máy nên cộng thêm 2 giờ
         o('6 giờ', '6 hours', 'Ít máy hơn thì phải bơm lâu hơn 8 giờ, không thể nhanh hơn thành 6 giờ.', 'Fewer pumps must take longer than 8 hours, not less time.'),   // lỗi: thấy giảm 2 máy nên trừ 2 giờ
-        o('16 giờ', '16 hours', '3 máy mới là một nửa của 6 máy. Với 4 máy, thời gian là 48 : 4 = 12 giờ.', '3 pumps is half of 6, not 4. With 4 pumps, time is 48 : 4 = 12 hours.')   // lỗi: nhầm 4 máy là một nửa của 6 máy nên nhân đôi thời gian
+        o('16 giờ', '16 hours', '3 máy mới là một nửa của 6 máy. Với 4 máy, thời gian là 48 : 4 = 12 giờ.', '3 pumps is half of 6, not 4. With 4 pumps, time is 48 ÷ 4 = 12 hours.')   // lỗi: nhầm 4 máy là một nửa của 6 máy nên nhân đôi thời gian
       ], 'Số máy bơm và thời gian bơm đầy hồ tỉ lệ nghịch: t = (6 · 8) : 4 = 12 (giờ).', 'Number of pumps and filling time are inversely proportional: t = (6 · 8) : 4 = 12 hours.')
     ] },
     { title: { vi: 'Phần 2 · Biểu thức đại số và đa thức một biến (Chương VII)', en: 'Part 2 · Algebraic expressions and polynomials in one variable (Chapter VII)' }, items: [
@@ -232,7 +232,7 @@
         o('2x² − 3x + 1', '2x² − 3x + 1', 'Chia từng hạng tử cho 3x: 6x³ : 3x = 2x², −9x² : 3x = −3x, 3x : 3x = 1.', 'Divide each term by 3x: 2x², −3x, and +1.', true),
         o('2x² − 3x', '2x² − 3x', '3x chia cho 3x bằng 1, không bằng 0. Con không được bỏ số hạng +1.', '3x divided by 3x is 1, not 0. Do not drop the +1 term.'),   // lỗi: bỏ quên kết quả 3x : 3x = 1
         o('2x³ − 3x² + x', '2x³ − 3x² + x', 'Khi chia cho 3x, số mũ của biến x ở mỗi hạng tử đều giảm đi 1 đơn vị.', 'Dividing by 3x reduces the exponent of x in every term by 1.'),   // lỗi: chỉ chia hệ số mà quên trừ số mũ của x
-        o('2x² + 3x + 1', '2x² + 3x + 1', '−9x² : (3x) = −3x, dấu trừ vẫn giữ nguyên.', '−9x² : (3x) = −3x; keep the minus sign.')   // lỗi: chia −9x² cho 3x quên giữ dấu trừ
+        o('2x² + 3x + 1', '2x² + 3x + 1', '−9x² : (3x) = −3x, dấu trừ vẫn giữ nguyên.', '−9x² ÷ (3x) = −3x; keep the minus sign.')   // lỗi: chia −9x² cho 3x quên giữ dấu trừ
       ], 'Chia từng hạng tử của đa thức cho đơn thức 3x, ta được 2x² − 3x + 1.', 'Dividing each term by 3x gives 2x² − 3x + 1.'),
       // q11 · từng bước: −2x · (3x − 5) = −6x² + 10x.
       q('q11', 'find-error', 'm7-polynomial-operations', 'Mai tính −2x · (3x − 5) = −6x² − 10x. Mai sai ở chỗ nào?', 'Mai calculates −2x · (3x − 5) = −6x² − 10x. Where is Mai\'s mistake?', [
@@ -351,7 +351,7 @@
         o('36 l', '36 l', 'Xuất sắc! Phần trống cao 50 − 35 = 15 cm, thể tích cần thêm là 60 · 40 · 15 = 36 000 cm³ = 36 l.', 'Great! Empty height is 50 − 35 = 15 cm; volume needed is 60 · 40 · 15 = 36 000 cm³ = 36 l.', true),
         o('84 l', '84 l', '84 l là lượng nước hiện có trong bể (cao 35 cm). Phần cần đổ thêm cao 15 cm, tức 36 l.', '84 l is the water already in the tank (35 cm). The remaining 15 cm takes 36 l.'),   // lỗi: tính lượng nước đang có thay vì lượng cần đổ thêm
         o('120 l', '120 l', '120 l là sức chứa cả bể. Trong bể đã có sẵn 84 l nước nên chỉ cần thêm 36 l.', '120 l is the full tank capacity. With 84 l already inside, only 36 l more is needed.'),   // lỗi: tính thể tích cả bể mà quên trừ nước đang có
-        o('3,6 l', '3.6 l', 'Vì 1 l = 1000 cm³ nên 36 000 cm³ = 36 000 : 1000 = 36 l, không phải 3,6 l.', 'Since 1 l = 1000 cm³, 36 000 cm³ = 36 000 : 1000 = 36 l, not 3.6 l.')   // lỗi: đổi sai đơn vị, chia cho 10 000 thay vì 1000
+        o('3,6 l', '3.6 l', 'Vì 1 l = 1000 cm³ nên 36 000 cm³ = 36 000 : 1000 = 36 l, không phải 3,6 l.', 'Since 1 l = 1000 cm³, 36 000 cm³ = 36 000 ÷ 1000 = 36 l, not 3.6 l.')   // lỗi: đổi sai đơn vị, chia cho 10 000 thay vì 1000
       ], 'Chiều cao phần trống là 50 − 35 = 15 (cm). Thể tích nước cần thêm: 60 · 40 · 15 = 36 000 (cm³) = 36 (l).', 'Empty height: 50 − 35 = 15 cm. Extra water volume: 60 · 40 · 15 = 36 000 cm³ = 36 l.')
     ] }
   ];
@@ -367,7 +367,7 @@
     { id: 'tl2', points: 1, review: 'm7-polynomial-operations',
       prompt: { vi: '**Bài 2** (1 điểm). Cho hai đa thức P(x) = 3x² − 2x + 5 và Q(x) = −3x² + 6x − 13. Tính M(x) = P(x) + Q(x) rồi tìm nghiệm của M(x).', en: '**Problem 2** (1 point). Given P(x) = 3x² − 2x + 5 and Q(x) = −3x² + 6x − 13, find M(x) = P(x) + Q(x) and then find the root of M(x).' },
       solution: { vi: '• Viết tổng hai đa thức: M(x) = (3x² − 2x + 5) + (−3x² + 6x − 13) (0,25 điểm)\n• Nhóm các hạng tử cùng bậc và rút gọn: M(x) = (3 − 3)x² + (−2 + 6)x + (5 − 13) = 4x − 8 (0,25 điểm)\n• Để tìm nghiệm, đặt M(x) = 0 ta được 4x − 8 = 0 ⇒ 4x = 8 (0,25 điểm)\n• Suy ra x = 8 : 4 = 2. Vậy nghiệm của đa thức M(x) là x = 2 (0,25 điểm)',
-        en: '• Write the sum: M(x) = (3x² − 2x + 5) + (−3x² + 6x − 13) (0.25 pts)\n• Group like terms and simplify: M(x) = (3 − 3)x² + (−2 + 6)x + (5 − 13) = 4x − 8 (0.25 pts)\n• Set M(x) = 0 to find the root: 4x − 8 = 0 ⇒ 4x = 8 (0.25 pts)\n• Thus x = 8 : 4 = 2. The root of M(x) is x = 2 (0.25 pts)' } },
+        en: '• Write the sum: M(x) = (3x² − 2x + 5) + (−3x² + 6x − 13) (0.25 pts)\n• Group like terms and simplify: M(x) = (3 − 3)x² + (−2 + 6)x + (5 − 13) = 4x − 8 (0.25 pts)\n• Set M(x) = 0 to find the root: 4x − 8 = 0 ⇒ 4x = 8 (0.25 pts)\n• Thus x = 8 ÷ 4 = 2. The root of M(x) is x = 2 (0.25 pts)' } },
     // tl3 · chương IX · đáp số: AB < BC < AC; D nằm giữa A và C vì AD = AB < AC
     { id: 'tl3', points: 1, review: 'm7-triangle-sides',
       prompt: { vi: '**Bài 3** (1 điểm). Quan sát ΔABC trên hình. So sánh độ dài ba cạnh AB, AC, BC. Trên cạnh AC lấy điểm D sao cho AD = AB. Giải thích vì sao D nằm giữa A và C.', en: '**Problem 3** (1 point). Look at ΔABC in the picture. Order the side lengths AB, AC, and BC. Take point D on side AC so that AD = AB. Explain why D lies between A and C.' },

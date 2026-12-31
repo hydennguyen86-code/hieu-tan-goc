@@ -91,7 +91,7 @@
     skill: 'ms-convert',
     minutes: [1, 3, 2],
     use: B('Thử rót nhiều cốc nước với cỡ cốc khác nhau vào chai 1 lít để thấy 1 lít = 1 000 ml và khi nào chai tràn.',
-      'Pour cups of different sizes into a 1-liter bottle to see that 1 l = 1,000 ml and when the bottle overflows.'),
+      'Pour cups of different sizes into a 1-litre bottle to see that 1 l = 1,000 ml and when the bottle overflows.'),
     hero: {
       tag: B('Rót nước vào chai 1 lít', 'Filling a 1-liter bottle'),
       question: B('Rót 5 cốc nước, mỗi cốc 250 ml, vào chai 1 lít: chai có tràn không?',
@@ -202,13 +202,13 @@
           { text: B('10 cốc', '10 cups') },
           { text: B('5 cốc', '5 cups'),
             hint: B('5 × 200 = 1 000 ml, mới bằng 1 lít thôi. Chai lần này đựng tới 2 lít (2 000 ml)!',
-              '5 × 200 = 1,000 ml, which is only 1 liter. This bottle holds 2 liters (2,000 ml)!') },
+              '5 × 200 = 1,000 ml, which is only 1 litre. This bottle holds 2 litres (2,000 ml)!') },
           { text: B('20 cốc', '20 cups'),
             hint: B('Thử nhân ngược lại: 20 × 200 ml bằng bao nhiêu lít?',
               'Check by multiplying: how many liters is 20 × 200 ml?') },
           { text: B('100 cốc', '100 cups'),
             hint: B('2 lít = 2 000 ml. Lấy 2 000 : 200 được mấy cốc?',
-              '2 liters = 2,000 ml. What is 2,000 ÷ 200?') }
+              '2 litres = 2,000 ml. What is 2,000 ÷ 200?') }
         ],
         correct: 0,
         proof: B('Đổi 2 lít = 2 000 ml. Số cốc cần dùng là 2 000 : 200 = 10 cốc.',
@@ -217,7 +217,7 @@
       {
         id: 'xp-ms-error',
         question: B('Rót 3 ca nước, mỗi ca 400 ml. Minh tính 3 × 400 = 1 200 rồi viết đáp số là 1 200 lít. Minh sai ở đâu?',
-          'Pouring 3 jugs of 400 ml each, Minh computes 3 × 400 = 1,200 and writes 1,200 liters. What is Minh\'s mistake?'),
+          'Pouring 3 jugs of 400 ml each, Minh computes 3 × 400 = 1,200 and writes 1,200 litres. What is Minh\'s mistake?'),
         options: [
           { text: B('Kết quả là 1 200 ml, không phải 1 200 lít', 'The result is 1,200 ml, not 1,200 liters') },
           { text: B('Minh nhân nhầm, 3 × 400 phải bằng 120 lít', 'Minh multiplied wrong; 3 × 400 should be 120 liters'),
@@ -232,7 +232,7 @@
         ],
         correct: 0,
         proof: B('Mỗi ca có đơn vị là ml nên 3 × 400 ml = 1 200 ml (nhiều hơn 1 lít một chút), hoàn toàn không phải 1 200 lít.',
-          'Each jug is in ml, so 3 × 400 ml = 1,200 ml (1 liter and 200 ml), nowhere near 1,200 liters.')
+          'Each jug is in ml, so 3 × 400 ml = 1,200 ml (1 litre and 200 ml), nowhere near 1,200 litres.')
       },
       {
         id: 'xp-ms-topup',
@@ -245,17 +245,17 @@
               'Check by adding back: what is 350 + 750 ml? Does it exceed 1,000 ml?') },
           { text: B('349 ml', '349 ml'),
             hint: B('Không thể lấy 350 trừ 1 vì hai số đang khác đơn vị (ml và lít). Hãy đổi 1 lít = 1 000 ml trước nhé.',
-              'You cannot subtract 1 from 350 because they are in different units (ml and liters). Convert 1 l = 1,000 ml first.') },
+              'You cannot subtract 1 from 350 because they are in different units (ml and litres). Convert 1 l = 1,000 ml first.') },
           { text: B('1 350 ml', '1,350 ml'),
             hint: B('Bình chỉ chứa tối đa 1 000 ml, không thể rót thêm nhiều hơn sức chứa cả bình.',
               'The pitcher holds only 1,000 ml total, so you cannot add more than its full capacity.') }
         ],
         correct: 0,
         proof: B('Đổi 1 lít = 1 000 ml. Lượng nước cần rót thêm là 1 000 − 350 = 650 ml.',
-          'Convert 1 l = 1,000 ml. Water to add: 1,000 - 350 = 650 ml.')
+          'Convert 1 l = 1,000 ml. Water to add: 1,000 − 350 = 650 ml.')
       }
     ],
     done: B('1 lít = 1 000 ml; luôn đổi về cùng đơn vị trước khi cộng, trừ hay kiểm tra xem chai có tràn không.',
-      '1 liter = 1,000 ml; always convert to the same unit before adding, subtracting, or checking for overflow.')
+      '1 litre = 1,000 ml; always convert to the same unit before adding, subtracting, or checking for overflow.')
   });
 })((typeof window !== 'undefined' ? window : globalThis).KL);

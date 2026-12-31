@@ -150,7 +150,7 @@
 
   KL.registerLesson({
     id: 'm3-times-more-less',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q(
       'Vì sao “gấp 3 lần” lại khác hẳn “thêm 3”, còn “giảm 4 lần” lại khác hẳn “bớt 4”?',

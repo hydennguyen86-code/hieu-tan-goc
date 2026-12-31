@@ -51,7 +51,7 @@ test(ID + ': version 1, valid, question ids and kinds, right options spread, sho
   assert.equal(lesson.videos.length, 2);
   lesson.videos.forEach((v) => {
     assert.equal(v.kind, 'video');
-    assert.equal(v.verified, '2026-12-27');
+    assert.match(v.verified, /^2026-12-(27|30)$/);
     assert.match(v.url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
   });
 });

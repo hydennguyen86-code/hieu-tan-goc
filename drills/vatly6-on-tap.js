@@ -481,7 +481,7 @@
             o('Vật kính 100x', 'The 100x objective', 'Số lớn nhất chưa chắc là số cần dùng. Con nhân 15 với 100 rồi so với 600.', 'The biggest number is not always the one you need. Multiply 15 by 100 and compare with 600.')
           ],
           'Độ phóng to bằng số trên thị kính nhân với số trên vật kính. 600 : 15 = 40 nên cần vật kính 40x.',
-          'Magnification is the eyepiece number times the objective number. 600 : 15 = 40, so you need the 40x objective.')
+          'Magnification is the eyepiece number times the objective number. 600 ÷ 15 = 40, so you need the 40x objective.')
       ]
     },
     {
@@ -507,7 +507,7 @@
             o('GHĐ 1 kg, ĐCNN 200 g', 'Range 1 kg, smallest division 200 g', 'ĐCNN thì hợp lí. Con tìm lại số lớn nhất ghi trên mặt cân.', 'The smallest division is right. Look again for the largest number on the dial.')
           ],
           'GHĐ là số lớn nhất ghi trên cân: 3 kg. Giữa hai số liền nhau là 1 kg = 1 000 g, chia 5 khoảng, nên ĐCNN = 1 000 : 5 = 200 (g).',
-          'The range is the largest number on the scale: 3 kg. Between two numbers there is 1 kg = 1 000 g in 5 spaces, so the smallest division is 1 000 : 5 = 200 (g).'),
+          'The range is the largest number on the scale: 3 kg. Between two numbers there is 1 kg = 1 000 g in 5 spaces, so the smallest division is 1 000 ÷ 5 = 200 (g).'),
         q('p6-ms-tool-de2', 'real-world', 'p6-ms-tool', 'p6-measuring',
           'Cần đo một thanh treo rèm dài khoảng 2,6 m, chỉ đo một lần và đọc được tới từng mi-li-mét. Nên chọn thước nào trong bảng?',
           'A curtain rail is about 2.6 m long. You want to measure it in one go and read to the millimetre. Which ruler in the table should you choose?',
@@ -540,7 +540,7 @@
             o('Nhìn xiên vào mặt nhiệt kế', 'Looked at the scale at a slant', 'Đề nói Vân nhìn thẳng. Con kiểm tra cách Vân tính các khoảng nhỏ.', 'Van looked straight at it. Check how Van used the small spaces.')
           ],
           'Từ 30 °C đến 40 °C có 5 khoảng, nên mỗi khoảng là 10 : 5 = 2 (°C). Mức chất lỏng qua số 30 thêm 3 khoảng: 30 + 3 × 2 = 36 (°C).',
-          'From 30 °C to 40 °C there are 5 spaces, so each is 10 : 5 = 2 (°C). The liquid is 3 spaces above 30: 30 + 3 × 2 = 36 (°C).'),
+          'From 30 °C to 40 °C there are 5 spaces, so each is 10 ÷ 5 = 2 (°C). The liquid is 3 spaces above 30: 30 + 3 × 2 = 36 (°C).'),
         q('p6-ms-apply-de1', 'find-error', 'p6-ms-apply', 'p6-measuring',
           'Trước khi đo, tổ của Phú ước lượng bốn độ dài trong lớp. Ước lượng nào không hợp lí?',
           'Before measuring, Phu’s group estimates four lengths in the classroom. Which estimate makes no sense?',
@@ -656,7 +656,7 @@
             o('Mũi tên 4', 'Arrow 4', 'Độ dài đúng, nhưng mũi tên này thẳng đứng. Con đọc lại phương của lực trong đề.', 'The length is right, but this arrow is upright. Read again how the force lies.')
           ],
           '1 ô ứng với 5 N nên lực 15 N dài 15 : 5 = 3 (ô). Mũi tên phải nằm ngang và đầu nhọn chỉ sang trái.',
-          '1 square is 5 N, so 15 N is 15 : 5 = 3 (squares) long. The arrow must be level with its tip pointing left.'),
+          '1 square is 5 N, so 15 N is 15 ÷ 5 = 3 (squares) long. The arrow must be level with its tip pointing left.'),
         q('p6-sp-scale-de2', 'compute', 'p6-sp-scale', 'p6-spring',
           'Hình vẽ cùng một lò xo ở hai lần treo, vẫn trong giới hạn đàn hồi (số giả sử). Lúc chưa treo gì, lò xo dài bao nhiêu?',
           'The picture shows the same spring used twice, still within its elastic limit (made-up numbers). How long is the spring with nothing on it?',
@@ -722,7 +722,7 @@
             o('Bút chì 6 g', 'A 6 g pencil', 'Cách này lấy số niutơn làm số gam. Con đổi từ niutơn ra kilôgam trước.', 'This uses the newtons as grams. Change newtons into kilograms first.')
           ],
           'Số kilôgam = 6 : 10 = 0,6 (kg), tức là 600 g.',
-          'The number of kilograms is 6 : 10 = 0.6 (kg), which is 600 g.'),
+          'The number of kilograms is 6 ÷ 10 = 0.6 (kg), which is 600 g.'),
         q('p6-wg-compute-de2', 'compute', 'p6-wg-compute', 'p6-weight-gravity',
           'Trên Mặt Trăng, mỗi kilôgam bị hút một lực khoảng 1,6 N. Nhà du hành mang theo lực kế có GHĐ 5 N. Trong bốn vật dưới đây, vật nặng nhất treo được mà không quá GHĐ là vật nào?',
           'On the Moon, each kilogram is pulled with about 1.6 N. An astronaut has a spring scale with a range of 5 N. Which is the heaviest of these objects that can hang on it without going over the range?',
@@ -809,11 +809,11 @@
           [
             o('2 400 giây', '2 400 seconds', 'Cách này nhân với 2. Con nghĩ xem mỗi giây lấy bớt 2 J thì phải nhân hay chia.', 'This multiplies by 2. If 2 J are taken each second, should you multiply or divide?'),
             o('60 giây', '60 seconds', 'Cách này coi 1 kJ bằng 100 J. Con nhớ lại 1 kJ bằng bao nhiêu jun.', 'This takes 1 kJ as 100 J. How many joules are in 1 kJ?'),
-            o('600 giây', '600 seconds', '1 200 : 2 = 600 (giây).', '1 200 : 2 = 600 (seconds).', true),
+            o('600 giây', '600 seconds', '1 200 : 2 = 600 (giây).', '1 200 ÷ 2 = 600 (seconds).', true),
             o('0,6 giây', '0.6 seconds', 'Cách này chia kilôjun cho jun. Con đổi hai số ra cùng một đơn vị trước.', 'This divides kilojoules by joules. Change both to the same unit first.')
           ],
           '1,2 kJ = 1 200 J. Mỗi giây đèn lấy 2 J nên pin dùng được 1 200 : 2 = 600 (giây), tức là 10 phút.',
-          '1.2 kJ = 1 200 J. The lamp takes 2 J each second, so the battery lasts 1 200 : 2 = 600 (seconds), which is 10 minutes.'),
+          '1.2 kJ = 1 200 J. The lamp takes 2 J each second, so the battery lasts 1 200 ÷ 2 = 600 (seconds), which is 10 minutes.'),
         q('p6-ef-forms-de1', 'connect', 'p6-ef-forms', 'p6-energy-forms',
           'Con đang tìm ví dụ về thế năng hấp dẫn, tức là năng lượng vật có nhờ ở trên cao. Ví dụ nào hợp nhất?',
           'You need an example of gravitational potential energy, the energy an object has because it is high up. Which example fits best?',
@@ -938,7 +938,7 @@
             o('Khoảng 30 ngày', 'About 30 days', 'Sau trọn một Tuần Trăng thì lại tới Không Trăng. Con tìm chỗ sớm hơn trong vòng ấy.', 'After a whole cycle the Moon is new again. Look for an earlier point in the cycle.')
           ],
           'Bán nguyệt sáng bên trái đến khi đi được ba phần tư Tuần Trăng: 29,5 × 3 : 4 = 22,125, làm tròn là 22 ngày.',
-          'The half Moon bright on the left comes after three quarters of the cycle: 29.5 × 3 : 4 = 22.125, which rounds to 22 days.'),
+          'The half Moon bright on the left comes after three quarters of the cycle: 29.5 × 3 ÷ 4 = 22.125, which rounds to 22 days.'),
         q('p6-mn-apply-de1', 'connect', 'p6-mn-apply', 'p6-moon',
           'Trong phòng tối, đèn làm Mặt Trời, quả bóng làm Mặt Trăng, con làm Trái Đất. Khi đứng như hình, con nhìn quả bóng thì giống pha nào của Mặt Trăng?',
           'In a dark room, the lamp is the Sun, the ball is the Moon and you are the Earth. Standing as in the picture, which phase of the Moon does the ball show you?',
@@ -979,16 +979,16 @@
             o('30 cm', '30 cm', 'Đây là bề rộng quả cầu Trái Đất. Con dùng tiếp tỉ số kích thước.', 'This is the width of the Earth ball. Now use the size ratio.'),
             o('243 cm', '243 cm', 'Cách này nhân thẳng khoảng cách với 0,27. Con tìm bề rộng Trái Đất trước.', 'This multiplies the distance by 0.27. Find the Earth’s width first.'),
             o('111 cm', '111 cm', 'Cách này chia cho 0,27 nên Mặt Trăng lại to hơn Trái Đất. Con xem lại nên nhân hay chia.', 'This divides by 0.27, so the Moon comes out bigger than the Earth. Should you multiply or divide?'),
-            o('8,1 cm', '8.1 cm', '900 : 30 = 30 (cm), rồi 30 × 0,27 = 8,1 (cm).', '900 : 30 = 30 (cm), then 30 × 0.27 = 8.1 (cm).', true)
+            o('8,1 cm', '8.1 cm', '900 : 30 = 30 (cm), rồi 30 × 0,27 = 8,1 (cm).', '900 ÷ 30 = 30 (cm), then 30 × 0.27 = 8.1 (cm).', true)
           ],
           '9 m = 900 cm. Trái Đất rộng 900 : 30 = 30 (cm). Mặt Trăng rộng 30 × 0,27 = 8,1 (cm).',
-          '9 m = 900 cm. The Earth is 900 : 30 = 30 (cm) wide. The Moon is 30 × 0.27 = 8.1 (cm) wide.'),
+          '9 m = 900 cm. The Earth is 900 ÷ 30 = 30 (cm) wide. The Moon is 30 × 0.27 = 8.1 (cm) wide.'),
         q('p6-em-model-de1', 'find-error', 'p6-em-model', 'p6-earth-moon-scale',
           'Hình trong một quyển sách ghi các số đo như dưới đây. So với tỉ lệ thật (0,27 lần và 30 lần), nhận xét nào đúng?',
           'A picture in a book has the measurements shown. Compared with the true ratios (0.27 times and 30 times), which comment is right?',
           [
             o('Kích thước và khoảng cách đều gần đúng', 'Both size and distance are about right', 'Con lấy 8 cm chia cho bề rộng Trái Đất trong hình rồi so với 30.', 'Divide 8 cm by the width of the Earth in the picture and compare with 30.'),
-            o('Kích thước gần đúng, khoảng cách quá gần', 'Size is about right, distance is too short', '1 : 4 = 0,25 gần bằng 0,27, còn 8 : 4 chỉ là 2 lần.', '1 : 4 = 0.25 is close to 0.27, but 8 : 4 is only 2 times.', true),
+            o('Kích thước gần đúng, khoảng cách quá gần', 'Size is about right, distance is too short', '1 : 4 = 0,25 gần bằng 0,27, còn 8 : 4 chỉ là 2 lần.', '1 ÷ 4 = 0.25 is close to 0.27, but 8 ÷ 4 is only 2 times.', true),
             o('Khoảng cách gần đúng, Mặt Trăng quá nhỏ', 'Distance is about right, Moon is too small', 'Con kiểm từng tỉ số một: lấy 1 cm chia 4 cm, rồi lấy 8 cm chia 4 cm.', 'Check one ratio at a time: 1 cm divided by 4 cm, then 8 cm divided by 4 cm.'),
             o('Khoảng cách gần đúng, Mặt Trăng quá to', 'Distance is about right, Moon is too big', 'Mặt Trăng trong hình rộng bằng một phần tư Trái Đất. Con so phần đó với 0,27.', 'The Moon in the picture is a quarter as wide as the Earth. Compare that with 0.27.')
           ],
@@ -1004,7 +1004,7 @@
             o('1 536 nghìn km', '1 536 thousand km', 'Đây mới là tổng của bốn lần đo. Con còn một phép tính nữa.', 'This is only the sum of the four. There is one more step.')
           ],
           'Cộng bốn số được 1 536, rồi chia cho 4 được 384 (nghìn ki-lô-mét). Đường đi của Mặt Trăng hơi dẹt nên có lúc gần, có lúc xa.',
-          'The four add up to 1 536, and 1 536 : 4 = 384 (thousand kilometres). The Moon’s path is slightly flattened, so it is sometimes nearer and sometimes farther.')
+          'The four add up to 1 536, and 1 536 ÷ 4 = 384 (thousand kilometres). The Moon’s path is slightly flattened, so it is sometimes nearer and sometimes farther.')
       ]
     },
     {

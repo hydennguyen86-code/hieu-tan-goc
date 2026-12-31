@@ -309,7 +309,7 @@
             },
             "explain": {
               "vi": "Bội chung nhỏ nhất của 2 và 3 là 6. Cần 6 : 2 = 3 nguyên tử Mg và 6 : 3 = 2 nguyên tử N.",
-              "en": "The least common multiple of 2 and 3 is 6. You need 6 : 2 = 3 Mg and 6 : 3 = 2 N."
+              "en": "The least common multiple of 2 and 3 is 6. You need 6 ÷ 2 = 3 Mg and 6 ÷ 3 = 2 N."
             },
             "options": [
               {

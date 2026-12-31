@@ -236,7 +236,7 @@
                 { text: b('Chỉ ở ao bùn thật đục ngoài đồng', 'Only in very muddy outdoor ponds'), correct: false,
                   feedback: b('Muỗi vằn lại thích nước trong đọng trong đồ vật quanh nhà hơn ao bùn.', 'Dengue mosquitoes actually prefer clear standing water around homes.') },
                 { text: b('Vật chứa nước đọng quanh nhà', 'Containers with standing water'), correct: true,
-                  feedback: b('Xô, lu, lốp xe, vỏ lon đọng nước là nơi muỗi đẻ trứng và nở lăng quăng.', 'Buckets, jars, tires, and cans with standing water breed mosquito larvae.') },
+                  feedback: b('Xô, lu, lốp xe, vỏ lon đọng nước là nơi muỗi đẻ trứng và nở lăng quăng.', 'Buckets, jars, tyres, and cans with standing water breed mosquito larvae.') },
                 { text: b('Trên nền xi măng khô ráo ngoài sân', 'On dry concrete yard floors'), correct: false,
                   feedback: b('Trứng muỗi cần có nước đọng mới nở thành lăng quăng được.', 'Mosquito eggs need standing water to hatch into larvae.') }
               ],

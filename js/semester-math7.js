@@ -18,7 +18,7 @@
     { title: { vi: 'Phần 1 · Số hữu tỉ (Chương I)', en: 'Part 1 · Rational numbers (Chapter I)' },
       recap: [
         { vi: 'Khi cộng, trừ phân số, con **quy đồng mẫu trước**, rồi cộng hoặc trừ tử số. Đừng cộng tử với tử, mẫu với mẫu.', en: 'Adding or subtracting fractions: **use a common denominator first**, then combine numerators.' },
-        { vi: 'Lũy thừa cùng cơ số: aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0, m ≥ n); (aᵐ)ⁿ = aᵐ·ⁿ.', en: 'Same base: aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0, m ≥ n); (aᵐ)ⁿ = aᵐ·ⁿ.' },
+        { vi: 'Lũy thừa cùng cơ số: aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0, m ≥ n); (aᵐ)ⁿ = aᵐ·ⁿ.', en: 'Same base: aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ (a ≠ 0, m ≥ n); (aᵐ)ⁿ = aᵐ·ⁿ.' },
         { vi: 'Số âm nâng lên mũ **chẵn** thì ra số dương, mũ **lẻ** thì ra số âm. Ví dụ (−2)² = 4, (−2)³ = −8.', en: 'A negative number to an **even** power is positive, to an **odd** power is negative.' },
         { vi: 'Khi **chuyển vế phải đổi dấu**, tức là x − a = b thì x = b + a. Làm xong con luôn thử lại.', en: '**Moving a term across the equals sign flips its sign**. Always check your answer.' },
         { vi: 'Thứ tự tính là ngoặc → lũy thừa → nhân, chia → cộng, trừ (từ trái sang phải).', en: 'Order: brackets → powers → multiply/divide → add/subtract (left to right).' }
@@ -44,7 +44,7 @@
           o('(−2)⁵ = 32', '(−2)⁵ = 32', 'Số mũ 5 là số lẻ nên kết quả mang dấu âm.', 'The exponent 5 is odd, so the result is negative.')
         ], 'Giữ cơ số, cộng số mũ: (−2)³ · (−2)² = (−2)³⁺² = (−2)⁵. Số mũ lẻ nên kết quả âm: −32. Thử lại: (−8) · 4 = −32.',
            'Keep the base, add the exponents: (−2)⁵. Odd exponent, so negative: −32. Check: (−8) · 4 = −32.'),
-        q('m1-divide', 'compute', 'Viết 3⁸ : 3² dưới dạng một lũy thừa của 3.', 'Write 3⁸ : 3² as a single power of 3.', [
+        q('m1-divide', 'compute', 'Viết 3⁸ : 3² dưới dạng một lũy thừa của 3.', 'Write 3⁸ ÷ 3² as a single power of 3.', [
           o('3⁶', '3⁶', 'Đúng.', 'Correct.', true),
           o('3⁴', '3⁴', 'Chia hai lũy thừa cùng cơ số thì **trừ** số mũ (8 − 2), không chia số mũ.', 'Dividing powers with the same base **subtracts** the exponents.'),
           o('1⁶', '1⁶', 'Cơ số giữ nguyên là 3, không chia hai cơ số cho nhau.', 'The base stays 3; you do not divide the bases.'),
@@ -106,7 +106,7 @@
            '|x| is the distance from x to 0. The two points 5 away from 0 are 5 and −5.'),
         q('r2-garden', 'real-world', 'Một mảnh vườn hình vuông có diện tích 2 m². Cạnh mảnh vườn dài bao nhiêu?', 'A square garden has an area of 2 m². How long is each side?', [
           o('√2 m ≈ 1,41 m', '√2 m ≈ 1.41 m', 'Đúng.', 'Correct.', true),
-          o('1 m, vì 2 : 2 = 1', '1 m, because 2 : 2 = 1', 'Diện tích hình vuông là cạnh **nhân** cạnh: 1 · 1 = 1 m², chưa đủ 2 m².', 'Area is side **times** side: 1 · 1 = 1 m², not 2 m².'),
+          o('1 m, vì 2 : 2 = 1', '1 m, because 2 ÷ 2 = 1', 'Diện tích hình vuông là cạnh **nhân** cạnh: 1 · 1 = 1 m², chưa đủ 2 m².', 'Area is side **times** side: 1 · 1 = 1 m², not 2 m².'),
           o('1,5 m, vì 1,5 · 1,5 = 2', '1.5 m, since 1.5 · 1.5 = 2', 'Thử lại: 1,5 · 1,5 = 2,25, lớn hơn 2. Cạnh phải ngắn hơn 1,5 m.', 'Check: 1.5 · 1.5 = 2.25, more than 2. The side is shorter.'),
           o('4 m, vì 2² = 4', '4 m, because 2² = 4', 'Đề cho diện tích và cần tìm cạnh, nên phải lấy căn bậc hai chứ không bình phương.', 'You are given the area and need the side: take the square root, not the square.')
         ], 'Gọi cạnh là a thì a · a = 2, nên a = √2 ≈ 1,41 m. Kiểm tra: 1,41 · 1,41 ≈ 1,99, gần bằng 2.',
@@ -147,7 +147,7 @@
           o('80°', '80°', '80° là cả góc xOy. Tia phân giác chia góc ra hai phần bằng nhau.', '80° is the whole angle; the bisector splits it into two equal parts.'),
           o('160°', '160°', 'Tia phân giác chia đôi góc chứ không nhân đôi.', 'A bisector halves the angle, it does not double it.'),
           o('20°', '20°', 'Con đã chia làm bốn. Tia phân giác chỉ chia làm hai phần.', 'You split it into four; a bisector makes two parts.')
-        ], 'Tia phân giác tạo hai góc bằng nhau: xOt = tOy = 80° : 2 = 40°.', 'The bisector makes two equal angles: 80° : 2 = 40°.'),
+        ], 'Tia phân giác tạo hai góc bằng nhau: xOt = tOy = 80° : 2 = 40°.', 'The bisector makes two equal angles: 80° ÷ 2 = 40°.'),
         q('g3-parallel', 'what-if', 'Hai đường thẳng a // b. Đường thẳng c cắt a tại A và cắt b tại B, tạo một góc so le trong bằng 70°. Hai góc **trong cùng phía** ở A và B có số đo là bao nhiêu?',
           'Lines a ∥ b. Line c meets a at A and b at B, making an alternate interior angle of 70°. What is the sum of the two **co-interior** angles, and what is each one?', [
           o('70° và 110°, tổng 180°', '70° and 110°, total 180°', 'Đúng.', 'Correct.', true),
@@ -249,9 +249,9 @@
   ];
 
   var written = [
-    { id: 'w1', prompt: { vi: '**Bài 1** (tính hợp lí). Tính: (−3/4 + 2/3) : 5/11 + (−1/4 + 1/3) : 5/11.', en: '**Problem 1**. Work out cleverly: (−3/4 + 2/3) : 5/11 + (−1/4 + 1/3) : 5/11.' },
+    { id: 'w1', prompt: { vi: '**Bài 1** (tính hợp lí). Tính: (−3/4 + 2/3) : 5/11 + (−1/4 + 1/3) : 5/11.', en: '**Problem 1**. Work out cleverly: (−3/4 + 2/3) ÷ 5/11 + (−1/4 + 1/3) ÷ 5/11.' },
       solution: { vi: 'Hai số hạng cùng chia cho 5/11, nên gom lại:\n[(−3/4 + 2/3) + (−1/4 + 1/3)] : 5/11\n= [(−3/4 − 1/4) + (2/3 + 1/3)] : 5/11\n= (−1 + 1) : 5/11 = 0 : 5/11 = **0**.\nMẹo nhỏ: khi thấy các số hạng cùng "chia cho 5/11" thì con gom lại trước, đỡ phải quy đồng nhiều lần.',
-        en: 'Both terms are divided by 5/11, so group them: [(−3/4 − 1/4) + (2/3 + 1/3)] : 5/11 = (−1 + 1) : 5/11 = **0**.' } },
+        en: 'Both terms are divided by 5/11, so group them: [(−3/4 − 1/4) + (2/3 + 1/3)] ÷ 5/11 = (−1 + 1) ÷ 5/11 = **0**.' } },
     { id: 'w2', prompt: { vi: '**Bài 2**. Tìm x, biết 2x + 1/3 = −5/6.', en: '**Problem 2**. Find x if 2x + 1/3 = −5/6.' },
       solution: { vi: '2x = −5/6 − 1/3 (chuyển vế, đổi dấu)\n2x = −5/6 − 2/6 = −7/6\nx = −7/6 : 2 = **−7/12**.\nThử lại: 2 · (−7/12) + 1/3 = −14/12 + 4/12 = −10/12 = −5/6. Đúng.',
         en: '2x = −5/6 − 1/3 = −7/6, so x = −7/12. Check: −14/12 + 4/12 = −10/12 = −5/6.' } },

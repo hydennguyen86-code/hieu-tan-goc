@@ -70,13 +70,14 @@
         { title: { vi: 'Một số đại lượng', en: 'Some quantities' }, ids: ['m4-mass-units', 'm4-century'] },
         { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-multiply-2digit', 'm4-divide-2digit'] },
         { title: { vi: 'Số trung bình cộng', en: 'The mean' }, ids: ['m4-average'] },
-        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-add-fractions'] }
+        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-add-fractions', 'm4-multiply-fractions'] }
       ] },
     { id: 'khoahoc4', grade: 4, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 4', en: 'Grade 4 science' },
       chapters: [
         { title: { vi: 'Chất: nước và không khí', en: 'Matter: water and air' }, ids: ['s4-water', 's4-water-cycle', 's4-air', 's4-wind'] },
-        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car', 's4-sound', 's4-light'] },
+        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car', 's4-sound', 's4-light', 's4-keep-heat'] },
+        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s4-food-chains', 's4-fungi'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s4-nutrition-diseases', 's4-food-label', 's4-drowning-safety'] }
       ] },
     { id: 'toan8', grade: 8, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math8',
@@ -96,23 +97,23 @@
     { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics', exam: 'science8',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 8', en: 'Grade 8 physics' },
       chapters: [
-        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-fluid-pressure', 'p8-water-clock', 'p8-dike', 'p8-siphon', 'p8-water-tower', 'p8-air-pressure', 'p8-buoyancy', 'p8-iceberg', 'p8-floating-house', 'p8-hydrometer'] },
-        { title: { vi: 'Chương IV · Tác dụng làm quay của lực', en: 'Chapter IV · Turning effects of forces' }, ids: ['p8-lever', 'p8-lift-net', 'p8-water-pestle', 'p8-water-wheel', 'p8-bike-gears', 'p8-pulley', 'p8-tipping', 'p8-lever-types'] },
-        { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-static-uses', 'p8-conductors', 'p8-circuits', 'p8-circuit-protection', 'p8-current-effects', 'p8-meters'] },
-        { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-bath-mix', 'p8-heat-transfer', 'p8-chimney', 'p8-frost', 'p8-cold-box', 'p8-sea-breeze', 'p8-thermal-expansion'] }
+        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-railway', 'p8-fluid-pressure', 'p8-glug-bottle', 'p8-hand-pump', 'p8-suction-hook', 'p8-water-clock', 'p8-dike', 'p8-siphon', 'p8-water-tower', 'p8-air-pressure', 'p8-buoyancy', 'p8-ship-lock', 'p8-submarine', 'p8-iceberg', 'p8-floating-house', 'p8-hydrometer'] },
+        { title: { vi: 'Chương IV · Tác dụng làm quay của lực', en: 'Chapter IV · Turning effects of forces' }, ids: ['p8-lever', 'p8-oar', 'p8-steelyard', 'p8-lift-net', 'p8-water-pestle', 'p8-water-wheel', 'p8-bike-gears', 'p8-pulley', 'p8-tipping', 'p8-lever-types'] },
+        { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-static-uses', 'p8-conductors', 'p8-circuits', 'p8-stair-switch', 'p8-circuit-protection', 'p8-current-effects', 'p8-meters'] },
+        { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-rice-cooker', 'p8-bath-mix', 'p8-heat-transfer', 'p8-clay-pot', 'p8-solar-heater', 'p8-sand-roast', 'p8-chimney', 'p8-frost', 'p8-cold-box', 'p8-sea-breeze', 'p8-thermal-expansion'] }
       ] },
     { id: 'hoahoc8', grade: 8, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry', exam: 'science8',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 8', en: 'Grade 8 chemistry' },
       chapters: [
         { title: { vi: 'Mở đầu · Hoá chất, thiết bị và an toàn', en: 'Introduction · Lab chemicals, equipment and safety' }, ids: ['c8-lab-safety'] },
-        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-firefly', 'c8-pottery', 'c8-indigo', 'c8-rust', 'c8-fire', 'c8-mole', 'c8-balloon-lift', 'c8-solutions', 'c8-rock-sugar', 'c8-salt-field', 'c8-salt-water', 'c8-conservation', 'c8-stoichiometry', 'c8-green-glass', 'c8-reaction-rate', 'c8-lacquer', 'c8-malt-candy'] },
-        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-ash-cake', 'c8-do-paper', 'c8-soil-ph', 'c8-oxides', 'c8-laterite', 'c8-acid-rain', 'c8-salts', 'c8-iron-water', 'c8-wastewater', 'c8-limescale', 'c8-fertilizers'] }
+        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-coffee-roast', 'c8-palm-sap', 'c8-charcoal', 'c8-ink-stick', 'c8-firefly', 'c8-pottery', 'c8-indigo', 'c8-rust', 'c8-fire', 'c8-mole', 'c8-balloon-lift', 'c8-solutions', 'c8-jackfruit-sap', 'c8-rock-sugar', 'c8-salt-field', 'c8-salt-water', 'c8-conservation', 'c8-plaster', 'c8-stoichiometry', 'c8-green-glass', 'c8-reaction-rate', 'c8-lacquer', 'c8-malt-candy'] },
+        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-rubber-latex', 'c8-ash-cake', 'c8-do-paper', 'c8-soil-ph', 'c8-oxides', 'c8-laterite', 'c8-acid-rain', 'c8-salts', 'c8-bordeaux-mix', 'c8-baking-powder', 'c8-lime-mortar', 'c8-iron-water', 'c8-wastewater', 'c8-limescale', 'c8-fertilizers'] }
       ] },
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science8',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
-        { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-floating-rice', 'b8-swiftlet', 'b8-night-light', 'b8-populations-communities', 'b8-azolla', 'b8-ragworm', 'b8-termite', 'b8-fish-count', 'b8-ecosystem', 'b8-crab-molt', 'b8-pearl-oyster', 'b8-dugong', 'b8-crane', 'b8-rice-shrimp', 'b8-rice-pests', 'b8-lake-bloom', 'b8-biosphere', 'b8-environment', 'b8-mangrove', 'b8-invasive', 'b8-climate-change', 'b8-wildlife', 'b8-air-quality'] }
+        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-bee-nest', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
+        { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-weaver-bird', 'b8-barnacle', 'b8-mudskipper', 'b8-crocodile', 'b8-floating-rice', 'b8-swiftlet', 'b8-night-light', 'b8-populations-communities', 'b8-mistletoe', 'b8-azolla', 'b8-ragworm', 'b8-termite', 'b8-fish-count', 'b8-ecosystem', 'b8-leaf-crab', 'b8-casuarina', 'b8-straw-mushroom', 'b8-weaver-ant', 'b8-compost-worm', 'b8-peat-forest', 'b8-crab-molt', 'b8-pearl-oyster', 'b8-dugong', 'b8-crane', 'b8-rice-shrimp', 'b8-rice-pests', 'b8-lake-bloom', 'b8-biosphere', 'b8-environment', 'b8-mangrove', 'b8-invasive', 'b8-climate-change', 'b8-wildlife', 'b8-air-quality'] }
       ] },
     { id: 'khtn8', grade: 8, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: 'science8',
       title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 8', en: 'Grade 8 science exams' },
@@ -120,6 +121,7 @@
     { id: 'toan5', grade: 5, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
       chapters: [
+        { title: { vi: 'Hỗn số', en: 'Mixed numbers' }, ids: ['m5-mixed-numbers'] },
         { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals', 'm5-decimal-ops'] },
         { title: { vi: 'Phần trăm', en: 'Percentages' }, ids: ['m5-percent'] },
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
@@ -129,14 +131,16 @@
         { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-difference-ratio', 'm5-map-scale'] },
         { title: { vi: 'Sử dụng máy tính cầm tay', en: 'Using a calculator' }, ids: ['m5-calculator'] },
         { title: { vi: 'Số đo thời gian', en: 'Measures of time' }, ids: ['m5-time-calc'] },
+        { title: { vi: 'Biểu đồ hình quạt tròn', en: 'Pie charts' }, ids: ['m5-pie-charts'] },
         { title: { vi: 'Chuyển động đều', en: 'Steady motion' }, ids: ['m5-speed'] }
       ] },
     { id: 'khoahoc5', grade: 5, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 5', en: 'Grade 5 science' },
       chapters: [
-        { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] },
+        { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures', 's5-new-substance'] },
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] },
+        { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] }
       ] },
     { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math6',

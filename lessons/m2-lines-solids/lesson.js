@@ -66,7 +66,7 @@
     '<circle class="obj-vertex" cx="308" cy="148" r="7" fill="' + GREEN + '"/><circle class="obj-vertex" cx="92" cy="158" r="7" fill="' + GREEN + '"/>' +
     T(200, 112, '4 cạnh, 4 đỉnh', '4 sides, 4 corners', { size: 22, weight: 800, fill: '#14532d' }), 200);
 
-  // Check 1 (w-quad-pick): A = open 3-side U, B = closed trapezoid (4 sides), C = triangle (3 sides)
+  // Check 1 (w-quad-pick): A = open 3-side U, B = closed trapezium (4 sides), C = triangle (3 sides)
   var figQuadPick = card(
     '<rect width="400" height="206" fill="#f8fafc"/>' +
     '<path d="M36,54 V126 H112 V54" fill="none" stroke="' + AMBER + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +

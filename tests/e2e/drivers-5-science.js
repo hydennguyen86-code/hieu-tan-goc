@@ -99,4 +99,25 @@ D['s5-circuit'] = async function (page) {
   await waitAll(page, 's5-circuit', ['light-bulb', 'sort-items', 'predict-switch']);
 };
 
+// Two hours with warm and fridge boxes, one wrong order, the right order, then a wrong guess in Predict
+D['s5-bacteria'] = async function (page) {
+  for (const r of ['add-hour', 'add-hour']) await tap(page, '[data-role="' + r + '"]');
+  await waitTask(page, 'compare-places');
+  for (const r of ['tab-order', 'order-A', 'order-B', 'order-C', 'check-order', 'clear-order', 'order-C', 'order-A', 'order-B', 'check-order']) await tap(page, '[data-role="' + r + '"]');
+  await waitTask(page, 'order-boxes');
+  for (const r of ['tab-predict', 'pred-stop', 'pred-run']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 's5-bacteria', ['compare-places', 'order-boxes', 'predict-warmup']);
+};
+
+// Sort all eight cases with one mistake, then a wrong guess in Predict
+D['s5-new-substance'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['clue-btn', 'pick-new', 'pick-same']);
+  const kinds = ['same', 'new', 'same', 'same', 'new', 'new', 'same', 'new'];
+  for (let i = 1; i < kinds.length; i++) await go(['case-' + i, 'pick-' + kinds[i]]);
+  await waitTask(page, 't-sort-all');
+  await go(['tab-predict', 'nail-A', 'day-20']);
+  await waitAll(page, 's5-new-substance', ['t-sort-4', 't-sort-all', 't-rust-predict']);
+};
+
 module.exports = D;

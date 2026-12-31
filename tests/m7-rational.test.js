@@ -129,7 +129,7 @@ test('practice p-classify: every item lands in its declared bucket', () => {
   const items = { '-5/4': -5 / 4, '-2/3': -2 / 3, '0.3': 0.3, '-0.9': -0.9, '7/2': 7 / 2, '-3/2': -3 / 2 };
   const bucketOf = (v) => (v < -1 ? 'lt' : v <= 0 ? 'mid' : 'gt');
   P['p-classify'].items.forEach((it) => {
-    const v = items[it.text.en];
+    const v = items[it.text.en.replace('−', '-')];
     assert.equal(it.bucket, bucketOf(v), it.text.en + ' = ' + v);
   });
 });

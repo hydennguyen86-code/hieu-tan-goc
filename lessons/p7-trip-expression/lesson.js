@@ -326,12 +326,12 @@
           { id: 'p7te-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Nếu chặng xe điện trong sơ đồ kéo dài từ 30 phút lên 42 phút (vẫn w km/h, chặng xe buýt vẫn 60 km), biểu thức tổng quãng đường (km) là gì?', en: 'If the shuttle stage in the diagram grows from 30 min to 42 min (still w km/h, bus stage still 60 km), what is the total distance expression in km?' },
             options: [
-              { text: { vi: '60 + 0,7w', en: '60 + 0.7w' }, correct: true, feedback: { vi: 'Đúng. 42 phút = 42 : 60 = 0,7 h.', en: 'Right. 42 min = 42 : 60 = 0.7 h.' } },
+              { text: { vi: '60 + 0,7w', en: '60 + 0.7w' }, correct: true, feedback: { vi: 'Đúng. 42 phút = 42 : 60 = 0,7 h.', en: 'Right. 42 min = 42 ÷ 60 = 0.7 h.' } },
               { text: { vi: '60 + 42w', en: '60 + 42w' }, feedback: { vi: 'Tốc độ tính theo km/h, nên con đổi 42 phút ra giờ trước.', en: 'The speed is in km/h, so turn 42 min into hours first.' } },
               { text: { vi: '60,7w', en: '60.7w' }, feedback: { vi: '60 km không có w nên không gộp được với hạng tử chứa w.', en: '60 km has no w, so it cannot merge with the w term.' } },
               { text: { vi: '60 + 0,42w', en: '60 + 0.42w' }, feedback: { vi: 'Một giờ có 60 phút, không phải 100 phút.', en: 'An hour has 60 minutes, not 100.' } }
             ],
-            explain: { vi: '42 : 60 = 0,7 h, nên chặng xe điện dài 0,7w. Tổng là 60 + 0,7w (km).', en: '42 : 60 = 0.7 h, so the shuttle stage is 0.7w. The total is 60 + 0.7w (km).' } }
+            explain: { vi: '42 : 60 = 0,7 h, nên chặng xe điện dài 0,7w. Tổng là 60 + 0,7w (km).', en: '42 ÷ 60 = 0.7 h, so the shuttle stage is 0.7w. The total is 60 + 0.7w (km).' } }
         ],
         mission: {
           vi: 'Con hãy ước lượng quãng đường đi học hằng ngày của mình (hoặc một chuyến đi chơi cuối tuần) gồm 2 chặng, viết biểu thức theo tốc độ v rồi thử thay hai giá trị của v để so sánh.',

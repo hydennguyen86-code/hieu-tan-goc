@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./helpers');
+const { mountHtmlWidget } = require('./html-widget');
 
 const ID = 'm3-find-unknown';
 const WIDGET = 'm3-find-unknown/missing-box';
@@ -87,7 +88,7 @@ test('m3-find-unknown: numeric answers, summary.links, and connect SVG bridges',
 test('m3-find-unknown: version >= 2 and Rule 91 SVG text fits boxes', () => {
   const { KL } = load({ lessons: [ID] });
   const L = KL.lessons[ID];
-  assert.equal(L.version, 2);
+  assert.equal(L.version, 3);
   function checkSvg(svg) {
     const num = (s, k) => {
       const m = s.match(new RegExp(k + '="([\\d.]+)"'));
@@ -123,4 +124,27 @@ test('m3-find-unknown: version >= 2 and Rule 91 SVG text fits boxes', () => {
   })(L);
   assert.ok(svgs.length > 0);
   for (const s of svgs) assert.deepEqual(checkSvg(s), []);
+});
+
+test('m3-find-unknown: every explore task reaches ctx.done once, only after the right inverse is checked', () => {
+  const { KL } = load({ lessons: [ID] });
+  const W = KL.widgets[WIDGET];
+  const w = mountHtmlWidget(W);
+  assert.deepEqual(w.calls, [], 'mounting reports nothing');
+  w.press('data-check', 1);
+  assert.deepEqual(w.calls, [], 'checking with nothing chosen is not enough');
+
+  /* subtraction and division need both of their unknowns */
+  const after = { addend: ['t-add'], minuend: [], subtrahend: ['t-sub'], factor: ['t-mul'], dividend: [], divisor: ['t-div'] };
+  const want = [];
+  W.model.items().forEach((it, i) => {
+    w.press('data-idx', i).press('data-choice', it.choices.find((c) => c.id !== it.correctChoiceId).id).press('data-check', 1);
+    assert.deepEqual(w.calls, want, it.id + ': a wrong choice reports nothing');
+    w.press('data-choice', it.correctChoiceId);
+    assert.deepEqual(w.calls, want, it.id + ': choosing without Check reports nothing');
+    w.press('data-check', 1, 2);
+    want.push(...after[it.id]);
+    assert.deepEqual(w.calls, want, it.id);
+  });
+  assert.deepEqual(w.calls, Array.from(KL.lessons[ID].steps.explore.tasks, (t) => t.id), 'all lesson tasks, each once');
 });

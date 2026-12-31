@@ -253,7 +253,7 @@
           [{"vi":"Vẫn chia đều được cả nhóm 3 lẫn nhóm 5","en":"Still splits evenly into both 3s and 5s","loi":{"vi":"Cách nghĩ này quên kiểm tra chữ số tận cùng của số bạn mới. Con xét xem 48 có chia hết cho 5 không.","en":"This forgets to check the last digit of the new total. Check whether 48 is divisible by 5."}},
             {"vi":"Không còn chia đều được cả nhóm 3 lẫn nhóm 5","en":"No longer splits evenly into 3s or 5s","loi":{"vi":"Cách nghĩ này quên cộng thêm 3 vào một số vốn chia hết cho 3. Con tính tổng các chữ số của 48.","en":"This forgets adding 3 to a multiple of 3 keeps it divisible by 3. Check the digit sum of 48."}},
             {"vi":"Không chia đều nhóm 3 nhưng vẫn chia đều nhóm 5","en":"No longer splits into 3s, still into 5s","loi":{"vi":"Cách nghĩ này đảo ngược kết quả hai phép chia. Con kiểm tra dấu hiệu chia hết cho 3 và 5 của 48.","en":"This swaps the two results. Check the rules for 3 and 5 on 48."}}],
-          {"vi":"Số 48 có tổng chữ số 4 + 8 = 12 chia hết cho 3 nên vẫn chia đều nhóm 3 bạn (16 nhóm), nhưng tận cùng là 8 nên không chia hết cho 5.","en":"48 has digit sum 4 + 8 = 12 so it still splits into groups of 3 (16 groups), but it ends in 8 so it no longer divisible by 5."})
+          {"vi":"Số 48 có tổng chữ số 4 + 8 = 12 chia hết cho 3 nên vẫn chia đều nhóm 3 bạn (16 nhóm), nhưng tận cùng là 8 nên không chia hết cho 5.","en":"48 has digit sum 4 + 8 = 12 so it still splits into groups of 3 (16 groups), but it ends in 8 so it is no longer divisible by 5."})
       ]
     },
     {

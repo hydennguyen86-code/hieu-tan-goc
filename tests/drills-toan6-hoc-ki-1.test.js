@@ -282,7 +282,7 @@ calc(['m6-sh-kinds-de1', 'm6-sh-kinds-de2'], 'nhận hình: đo cạnh và góc 
   only(id, (t) => eq(S[t.slice(-1)]) && !rt(S[t.slice(-1)])); assert.ok(eq(S.A) && rt(S.A) && !eq(S.B) && !rt(S.B) && !eq(S.D) && rt(S.D));
   { const s = sides(S.B); near(s[0], s[2]); near(s[1], s[3]); assert.ok(Math.abs(s[0] - s[1]) > 20); }
   const tz = [[0, 0], [9, 0], [7, 4], [2, 4]], rh = [[0, 0], [3, 2], [6, 0], [3, -2]]; near(dist(tz[0], tz[2]), dist(tz[1], tz[3])); assert.ok(!rt(tz)); assert.notEqual(dist(rh[0], rh[2]), dist(rh[1], rh[3]));
-  assert.match(right('m6-sh-kinds-de2'), /^Chưa chắc.*hình thang cân$/); assert.match(right('m6-sh-kinds-de2', 'en'), /^Not certain.*isosceles trapezoid$/);
+  assert.match(right('m6-sh-kinds-de2'), /^Chưa chắc.*hình thang cân$/); assert.match(right('m6-sh-kinds-de2', 'en'), /^Not certain.*isosceles trapezium$/);
 });
 calc(['m6-sh-measure-de1', 'm6-sh-measure-de2'], 'diện tích: thiếu chiều cao; sân trừ bồn hoa (đo từ hình)', () => {
   const [p] = polys('m6-sh-measure-de1'), s = sides(p), u = s[0] / 9; near(s[2] / u, 5); near(s[3] / u, 4); assert.equal(p[0][1], p[1][1]); assert.equal(p[2][1], p[3][1]); assert.ok((p[0][1] - p[3][1]) / u < 3.9, 'cạnh 4 cm không phải chiều cao');

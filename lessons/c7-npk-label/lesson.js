@@ -134,7 +134,7 @@
         title: { vi: 'Hiểu đúng chỉ số NPK 16-16-8 và 20-20-15', en: 'Understanding NPK 16-16-8 and 20-20-15' },
         url: 'https://www.youtube.com/watch?v=sv_CXx1c0PA' },
       { kind: 'search', lang: 'en', source: 'YouTube',
-        title: { vi: 'Ý nghĩa 3 con số N-P-K trên bao phân bón (tiếng Anh)', en: 'What do NPK numbers on fertilizer mean chemistry' },
+        title: { vi: 'Ý nghĩa 3 con số N-P-K trên bao phân bón (tiếng Anh)', en: 'What do NPK numbers on fertiliser mean chemistry' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('what do NPK numbers on fertilizer mean chemistry') },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Bài toán phần trăm khối lượng và tỉ lệ lớp 7 (tiếng Anh)', en: 'Percentage of a quantity word problems grade 7 math' },

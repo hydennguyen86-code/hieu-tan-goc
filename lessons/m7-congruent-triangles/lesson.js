@@ -345,7 +345,7 @@
           option('140°', '140°', '140° là tổng của cả hai góc B và C. Con còn phải chia đôi.', '140° is angles B and C together. You still need to halve it.'),
           option('40°', '40°', 'Đề cho ∠B = ∠C, không cho chúng bằng ∠A.', 'We know ∠B = ∠C, not that they equal ∠A.'),
           option('50°', '50°', '90° − 40° chỉ dùng cho tam giác vuông. Ở đây tổng ba góc là 180°.', '90° − 40° belongs to right triangles. Here the three angles total 180°.')
-        ], '∠B + ∠C = 180° − 40° = 140°, nên ∠B = ∠C = 140° : 2 = 70°.', '∠B + ∠C = 180° − 40° = 140°, so ∠B = ∠C = 140° : 2 = 70°.',
+        ], '∠B + ∠C = 180° − 40° = 140°, nên ∠B = ∠C = 140° : 2 = 70°.', '∠B + ∠C = 180° − 40° = 140°, so ∠B = ∠C = 140° ÷ 2 = 70°.',
           pic(figEqualBase, 'Tam giác ABC, góc A ghi 40°, hai góc B và C ghi dấu hỏi.', 'Triangle ABC with angle A marked 40° and question marks at B and C.')),
         ask('p-two-obtuse', 'what-if', 'Nếu cả ∠B và ∠C của một tam giác đều là góc tù, ví dụ 100°, thì sao?', 'What if angles B and C of a triangle were both obtuse, say 100° each?', [
           option('Không có tam giác nào như vậy.', 'No triangle can have both angles.', '100° + 100° = 200°, đã vượt 180° trước khi tính tới ∠A.', '100° + 100° = 200°, already over 180° before counting ∠A.', true),
@@ -476,7 +476,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"37,101 163,101 85.86,25.42\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\"/><text x=\"42\" y=\"60\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#1e293b\">5</text><text x=\"148\" y=\"60\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#1e293b\">6</text><text x=\"100\" y=\"129\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#1e293b\">7</text></svg>",
       "alt": {
        "vi": "Khung tam giác ghi ba cạnh 5, 6 và 7 cm.",
-       "en": "Triangle frame labeled with three sides 5, 6, and 7 cm."
+       "en": "Triangle frame labelled with three sides 5, 6, and 7 cm."
       },
       "bucket": "b1",
       "feedback": {
@@ -524,7 +524,7 @@
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"14,101 101.5,101 47.93,48.51\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\"/><polygon points=\"128,101 178,101 153,17.15\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\"/><text x=\"100\" y=\"129\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#1e293b\">P = 18 cm</text></svg>",
       "alt": {
        "vi": "Hai tam giác khác hình dạng nhưng cùng ghi chu vi 18 cm.",
-       "en": "Two differently shaped triangles both labeled with perimeter 18 cm."
+       "en": "Two differently shaped triangles both labelled with perimeter 18 cm."
       },
       "bucket": "b3",
       "feedback": {
