@@ -71632,5 +71632,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 7h32v18h-32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 12h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 16h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 20h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 10v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 10v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 10v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 7h32v18h-32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 13h8M74 13h8M62 19h11M79 18h4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 35h32v18h-32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 40h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 48h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 35h32v18h-32Z\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 40h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 44h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 48h24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M63 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 38v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3259",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-neptune",
+  "title": {
+    "vi": "Kính thiên văn thấy hành tinh lệch về phía nào?",
+    "en": "Which way does the observed planet drift from predictions?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-neptune",
+        "tone": "gold",
+        "label": {
+          "vi": "Đối chiếu mô hình với ảnh",
+          "en": "Compare a model with images"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integer-ops",
+        "tone": "blue",
+        "label": {
+          "vi": "Lấy số đo trừ dự đoán",
+          "en": "Subtract prediction from observation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm xu hướng sai lệch",
+          "en": "Look for a trend in residuals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba đêm liên tiếp, đường xanh dự đoán tọa độ trên ảnh là 5, 10 và 15 ô. Chấm cam ghi số đo 7, 13 và 19 ô, tính từ dưới lên.",
+        "en": "Over three nights the teal line predicts image coordinates of 5, 10 and 15 grid units. Orange marks readings of 7, 13 and 19 units measured upwards."
+      }
+    ],
+    [
+      {
+        "vi": "Sai lệch có dấu là +2, +3 và +4 ô. Khoảng cách tăng đều gợi ý kiểm tra cả mô hình chuyển động và cách căn ảnh.",
+        "en": "Signed errors are +2, +3 and +4. The widening gap suggests checking both the motion model and image alignment."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là dữ liệu mô phỏng, chưa đủ để kết luận có thêm hành tinh.",
+    "en": "These simulated data cannot by themselves establish another planet."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu dịch mọi dự đoán lên 2 ô thì đêm cuối còn lệch bao nhiêu?",
+      "en": "After raising all predictions by two units, what is the final residual?"
+    },
+    "choices": [
+      {
+        "vi": "+2 ô",
+        "en": "+2 units"
+      },
+      {
+        "vi": "0 ô",
+        "en": "0 units"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đêm cuối dự đoán mới là 17 ô, số đo vẫn là 19 ô.",
+      "en": "The new final prediction is 17 while the observation stays at 19."
+    }
+  },
+  "apply": {
+    "vi": "Tính lại cả ba sai lệch và giải thích vì sao một phép dịch cố định không sửa hết được.",
+    "en": "Recalculate all three residuals and explain why one constant shift cannot fix them all."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 49H90M10 9V49\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 39L50 29L80 19\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"35\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"23\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"11\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3260",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-hibernate",
+  "title": {
+    "vi": "Một ngày hoạt động đổi được mấy ngày ngủ đông?",
+    "en": "How many hibernating days match one active day?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-hibernate",
+        "tone": "gold",
+        "label": {
+          "vi": "Gấu giảm trao đổi chất",
+          "en": "Bears lower their metabolic rate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỡ dự trữ cung cấp năng lượng",
+          "en": "Fat stores supply energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "So mức tiêu hao theo ngày",
+          "en": "Compare daily expenditure"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi ngủ đông, gấu vẫn dùng năng lượng duy trì sự sống. Mô hình quy ước ngày hoạt động tiêu hao 100 đơn vị, ngày ngủ đông tiêu hao 25.",
+        "en": "A hibernating bear still needs energy. Our model assigns 100 units to an active day and 25 to a hibernating day."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh trên là một ngày hoạt động. Mỗi ô dưới là một ngày ngủ đông. Bốn ô cộng lại dài bằng thanh trên.",
+        "en": "The upper bar represents one active day. Each lower box is one hibernating day. Four boxes match the bar."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử mức tiêu hao mỗi ngày trong từng trạng thái không đổi. Thực tế còn tùy thời điểm và từng con.",
+    "en": "Daily expenditure is held constant within each state. Real values vary over time and between bears."
+  },
+  "check": {
+    "question": {
+      "vi": "Kho 300 đơn vị đủ cho mấy ngày ngủ đông theo mô hình?",
+      "en": "How many hibernating days can 300 units support in this model?"
+    },
+    "choices": [
+      {
+        "vi": "3 ngày",
+        "en": "3 days"
+      },
+      {
+        "vi": "12 ngày",
+        "en": "12 days"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "300 chia 25 bằng 12. Ba ngày là kết quả nếu mỗi ngày dùng 100 đơn vị.",
+      "en": "300 divided by 25 gives 12. Three days would use 100 units each."
+    }
+  },
+  "apply": {
+    "vi": "Nếu dùng 100 đơn vị trong ngày hoạt động đầu tiên, kho 300 đơn vị còn đủ mấy ngày ngủ đông?",
+    "en": "After spending 100 of the 300 units on one active day, how many hibernating days remain?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 34h20v12h-20Z\" fill=\"#fed7aa\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 34h20v12h-20Z\" fill=\"#ccfbf1\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 34h20v12h-20Z\" fill=\"#fed7aa\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 34h20v12h-20Z\" fill=\"#ccfbf1\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3261",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-cavitation",
+  "title": {
+    "vi": "Bọt hơi dễ xuất hiện ở đâu trên đường dòng?",
+    "en": "Where might vapour bubbles form along a streamline?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-cavitation",
+        "tone": "gold",
+        "label": {
+          "vi": "Áp suất quanh chân vịt",
+          "en": "Pressure around a propeller"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-fluid-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "So với áp suất hơi",
+          "en": "Compare with vapour pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc vùng dưới ngưỡng",
+          "en": "Read the region below a threshold"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng ở nhiệt độ cố định, áp suất tuyệt đối giảm đủ thấp có thể làm nước hóa hơi cục bộ. Khi áp suất tăng lại, bọt hơi có thể sụp.",
+        "en": "At fixed temperature a local drop in absolute pressure can allow water to vaporise. Bubbles may collapse as pressure recovers."
+      }
+    ],
+    [
+      {
+        "vi": "Năm điểm từ trái sang phải có áp suất 9, 5, 1, 5 và 9 kPa. Vạch cam là ngưỡng áp suất hơi giả định 3 kPa.",
+        "en": "Five points from left to right read 9, 5, 1, 5 and 9 kPa. Orange marks an assumed vapour pressure of 3 kPa."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đồ thị minh họa điều kiện thuận lợi cho bọt hơi, không dự đoán chính xác số bọt.",
+    "en": "The plot indicates favourable conditions, not the exact bubble count."
+  },
+  "check": {
+    "question": {
+      "vi": "Điểm đo nào thấp hơn ngưỡng?",
+      "en": "Which measured point lies below the threshold?"
+    },
+    "choices": [
+      {
+        "vi": "Điểm 2 và 4",
+        "en": "Points 2 and 4"
+      },
+      {
+        "vi": "Điểm 3",
+        "en": "Point 3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Điểm 3 ở 1 kPa, thấp hơn ngưỡng 2 kPa. Hai điểm bên cạnh đều ở 5 kPa.",
+      "en": "Point 3 reads 1 kPa, two below the threshold. Both neighbours read 5 kPa."
+    }
+  },
+  "apply": {
+    "vi": "Giả sử đồ thị nối thẳng và các điểm cách đều. Đánh dấu hai chỗ cắt ngưỡng và tính phần chiều dài trục ngang nằm dưới ngưỡng.",
+    "en": "Assuming straight segments and equal spacing, mark both crossings and find the fraction of the horizontal span below threshold."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 35H92\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 11L30 27L50 43L70 27L90 11\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"11\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"27\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"27\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"11\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
