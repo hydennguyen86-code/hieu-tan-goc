@@ -1273,6 +1273,8 @@
     S('b8-fc-assume', 'b8-fish-count', 'các giả định của phương pháp: trộn đều, bắt ngang nhau, ao đóng, dấu bền', 'method assumptions: mixing, equal catchability, closed pond, lasting marks', 'b8fc-p1 b8fc-p3 b8fc-p6 b8fc-a3'),
     S('b8-fc-decide', 'b8-fish-count', 'dùng ước lượng và sai số để quyết định quản lí ao', 'using estimates and their error to manage a pond', 'b8fc-p5 b8fc-a1 b8fc-a2'),
     S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3'),
+    S('b8-gd-why', 'b8-vetiver-bank', 'vì sao một hàng cỏ lại giữ được bờ kênh khỏi lở', 'why a row of clumping grass can keep a canal bank from washing away', 'b8gd-c1 b8gd-p1 b8gd-p2 b8gd-p3 b8gd-a1'),
+    S('b8-gd-act', 'b8-vetiver-bank', 'tính số tấn đất hàng cỏ giữ lại, đọc bảng bốn loại cây và chọn cây hợp', 'working out how much soil a grass hedge keeps, reading a table of four plants and choosing one', 'b8gd-c2 b8gd-p4 b8gd-p5 b8gd-p6 b8gd-a2 b8gd-a3'),
     S('b8-bo-parts', 'b8-body-overview', 'các phần, các lớp và khoang cơ thể', 'body parts, layers and cavities', 'b8bo-c1 b8bo-p4 b8bo-a3'),
     S('b8-bo-organs', 'b8-body-overview', 'cơ quan thuộc hệ cơ quan nào', 'which system each organ belongs to', 'b8bo-p1 b8bo-p2 b8bo-a2'),
     S('b8-bo-systems', 'b8-body-overview', 'sự phối hợp các hệ cơ quan', 'how organ systems work together', 'b8bo-p3 b8bo-p5 b8bo-p6 b8bo-a1'),
