@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-nt-why', 'p8-soft-tyre', 'vì sao bánh xe non hơi bẹt rộng ra dưới đáy và đạp nặng chân hơn', 'why a soft bicycle tyre spreads out and feels heavy to ride', 'p8nt-c1 p8nt-p1 p8nt-p2 p8nt-p3 p8nt-a1'),
+    S('p8-nt-act', 'p8-soft-tyre', 'tính diện tích chỗ bẹt từ lực đè và áp suất, đọc bảng bốn bánh xe và chọn bánh hợp', 'working out the contact patch from load and pressure, reading a table of four tyres and choosing one', 'p8nt-c2 p8nt-p4 p8nt-p5 p8nt-p6 p8nt-a2 p8nt-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
