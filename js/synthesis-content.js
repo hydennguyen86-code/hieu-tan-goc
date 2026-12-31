@@ -78232,5 +78232,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"35\" cy=\"16\" r=\"10\" fill=\"#be123c\"/><circle cx=\"65\" cy=\"16\" r=\"10\" fill=\"#f9a8d4\"/><circle cx=\"35\" cy=\"44\" r=\"10\" fill=\"#f9a8d4\"/><circle cx=\"65\" cy=\"44\" r=\"10\" fill=\"#94a3b8\"/></svg>"
   }
+},
+{
+  "id": "s3334",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-prokaryote",
+  "title": {
+    "vi": "Một tế bào dài mấy vạch chuẩn?",
+    "en": "How many scale bars span one cell?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-prokaryote",
+        "tone": "gold",
+        "label": {
+          "vi": "Ảnh mô hình tế bào nhân sơ",
+          "en": "Model image of a prokaryotic cell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "blue",
+        "label": {
+          "vi": "Thước chuẩn trên ảnh",
+          "en": "Image scale bar"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi độ dài trên giấy sang micromét",
+          "en": "Convert paper length to micrometres"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường viền xanh mô tả hình ngoài của một tế bào nhân sơ dạng que. Chỉ đo từ đầu này đến đầu kia theo trục dài.",
+        "en": "The teal outline represents a rod-shaped prokaryotic cell. Measure end to end along its long axis."
+      }
+    ],
+    [
+      {
+        "vi": "Trên bản in, tế bào dài 75 mm. Vạch cam dài 25 mm ứng với 1 µm thật. Hai độ dài cùng được phóng đại.",
+        "en": "On paper the cell spans 75 mm. The orange 25 mm bar represents 1 actual micrometre. Both lengths share the magnification."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là hình minh họa một tế bào, không phải kích thước chung của mọi tế bào nhân sơ.",
+    "en": "This is one model cell, not a universal size for prokaryotes."
+  },
+  "check": {
+    "question": {
+      "vi": "Tế bào trong mô hình dài bao nhiêu ngoài thực tế?",
+      "en": "What actual length does the model represent?"
+    },
+    "choices": [
+      {
+        "vi": "75 µm",
+        "en": "75 µm"
+      },
+      {
+        "vi": "3 µm",
+        "en": "3 µm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "75 chia 25 bằng 3. Tế bào dài ba vạch chuẩn.",
+      "en": "75 divided by 25 is three. The cell spans three scale bars."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bản in mới có vạch chuẩn dài 15 mm, tế bào phải dài bao nhiêu trên giấy? Giải thích vì sao chiều dài thật không đổi.",
+    "en": "If the bar prints at 15 mm, how long should the printed cell be? Explain why actual size stays fixed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 19Q10 9 20 9H75Q85 9 85 19Q85 29 75 29H20Q10 29 10 19Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46H35M10 42V50M35 42V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3335",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-altitude",
+  "title": {
+    "vi": "Cùng tỉ lệ oxygen, sao mỗi hơi lại nhận ít hơn?",
+    "en": "Same oxygen share, fewer molecules per breath?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-altitude",
+        "tone": "gold",
+        "label": {
+          "vi": "Không khí ở hai độ cao",
+          "en": "Air at two elevations"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-ideal-gas",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm trong cùng thể tích",
+          "en": "Count in equal volumes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phân biệt tỉ lệ với số lượng",
+          "en": "Separate proportion from count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai cụm chấm biểu diễn cùng thể tích không khí ở cùng nhiệt độ. Cụm trên ở chân núi có 20 chấm, cụm dưới ở cao hơn có 15 vì áp suất thấp hơn.",
+        "en": "The clusters model equal air volumes at equal temperature. The upper cluster at the foot has 20 dots and the lower cluster at higher elevation has 15 because pressure is lower."
+      }
+    ],
+    [
+      {
+        "vi": "Cam đại diện oxygen. Cả hai cụm đều có một chấm cam trong mỗi năm chấm, nhưng số chấm cam giảm từ bốn xuống ba.",
+        "en": "Orange represents oxygen. Both clusters have one orange dot per five dots, yet orange counts drop from four to three."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tỉ lệ một phần năm được làm tròn để minh họa. Hình không đo lượng oxygen thực sự vào máu.",
+    "en": "One fifth is a rounded illustration. The diagram does not measure oxygen entering blood."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong cùng thể tích, số chấm oxygen giảm bao nhiêu phần trăm so với chân núi?",
+      "en": "For the same volume, how much does the oxygen count drop relative to the foot?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "5%",
+        "en": "5%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mất một trên bốn chấm ban đầu, tức một phần tư.",
+      "en": "One of the original four orange dots is lost, a quarter."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ cụm thứ ba gồm 10 chấm với cùng tỉ lệ. So số chấm cam với cụm chân núi.",
+    "en": "Draw a third cluster of ten dots at the same fraction. Compare orange counts with the foot of the mountain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"8\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"8\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"8\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"8\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"8\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"8\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"8\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"8\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3336",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-fingerprint",
+  "title": {
+    "vi": "Trùng hai cột đã đủ chọn thẻ chưa?",
+    "en": "Are two matching columns enough to choose a card?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-fingerprint",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình dấu vân tay DNA",
+          "en": "Model DNA fingerprint"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm số lần lặp theo cột",
+          "en": "Count repeats by column"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Lọc theo nhiều điều kiện",
+          "en": "Filter by several conditions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trò chơi dùng ba thẻ giả lập, mỗi chấm tượng trưng cho một lần lặp. Mỗi màu chỉ một vị trí khác nhau. Không sử dụng dữ liệu người thật.",
+        "en": "Three fictional cards use dots as repeat tokens. Each colour marks a different position. No real personal data are used."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng đầu là mẫu 3, 4, 2. Thẻ A ở giữa ghi 3, 4, 5 và thẻ B ở dưới ghi 3, 4, 2. Hai cột đầu chưa phân biệt được A và B.",
+        "en": "The reference row reads 3, 4, 2. Middle card A reads 3, 4, 5 and bottom card B reads 3, 4, 2. The first two columns cannot distinguish them."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trùng mẫu trong trò chơi chỉ nói về ba con số, không chứng minh danh tính hay hành động của ai.",
+    "en": "A match here concerns three numbers only. It proves neither identity nor actions."
+  },
+  "check": {
+    "question": {
+      "vi": "Cột nào giúp loại thẻ A khi so với mẫu?",
+      "en": "Which column rules out A against the reference?"
+    },
+    "choices": [
+      {
+        "vi": "Cột tím",
+        "en": "Purple column"
+      },
+      {
+        "vi": "Cột cam",
+        "en": "Orange column"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thẻ A có năm chấm tím thay vì hai. Cột cam đều có bốn.",
+      "en": "A has five purple dots instead of two. Every orange group has four."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thẻ C có cùng tổng số chấm với mẫu nhưng khác ở hai cột. Vì sao chỉ so tổng sẽ nhầm?",
+    "en": "Draw card C matching the total but differing in two columns. Why would comparing totals alone mislead?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"8\" cy=\"12\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"12\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"12\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"12\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"12\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"74\" cy=\"12\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"8\" cy=\"30\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"30\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"30\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"74\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"80\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"86\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"92\" cy=\"30\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"8\" cy=\"48\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"48\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"48\" r=\"2.5\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"48\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"48\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"48\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"48\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"48\" r=\"2.5\" fill=\"#7c3aed\"/><circle cx=\"74\" cy=\"48\" r=\"2.5\" fill=\"#7c3aed\"/></svg>"
+  }
 }
 ];
