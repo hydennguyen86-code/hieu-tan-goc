@@ -49984,5 +49984,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 50V18H30V50Z M42 50V10H58V50Z M70 50V20H86V50Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3013",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-power",
+  "title": {
+    "vi": "Hai máy tời nhận cùng điện năng, máy nào nâng được nhiều hàng hơn?",
+    "en": "Two hoists use equal energy. Which lifts more cargo?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi máy nhận 1 000 J",
+          "en": "Each takes in 1,000 J"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Hiệu suất 80% và 60%",
+          "en": "Efficiencies of 80% and 60%"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "green",
+        "label": {
+          "vi": "Công có ích 800 J và 600 J",
+          "en": "Useful work of 800 J and 600 J"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đoạn xanh là phần năng lượng nâng hàng. Nhân năng lượng cấp với hiệu suất để tìm phần này.",
+        "en": "Green shows the energy lifting cargo. Multiply input energy by efficiency to find it."
+      }
+    ],
+    [
+      {
+        "vi": "Khi nâng cùng độ cao từ trạng thái nghỉ đến trạng thái nghỉ, máy trên nâng được khối lượng gấp 4 phần 3 máy dưới.",
+        "en": "At the same lift height, starting and ending at rest, the upper hoist lifts four thirds as much mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Công có ích lớn hơn chưa chắc công suất có ích lớn hơn.",
+    "en": "More useful work need not mean more useful power."
+  },
+  "check": {
+    "question": {
+      "vi": "Máy trên chạy 8 giây, máy dưới chạy 5 giây. Máy nào có công suất có ích trung bình lớn hơn?",
+      "en": "The upper hoist runs for 8 seconds and the lower for 5. Which delivers more average useful power?"
+    },
+    "choices": [
+      {
+        "vi": "Máy dưới",
+        "en": "Lower hoist"
+      },
+      {
+        "vi": "Máy trên",
+        "en": "Upper hoist"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Máy trên đạt 800 : 8 = 100 W. Máy dưới đạt 600 : 5 = 120 W.",
+      "en": "The upper delivers 800 ÷ 8 = 100 W. The lower delivers 600 ÷ 5 = 120 W."
+    }
+  },
+  "apply": {
+    "vi": "Giữ thời gian máy trên. Tìm thời gian để máy dưới có cùng công suất có ích trung bình.",
+    "en": "Keep the upper time fixed. Find the lower time that equalises average useful power."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 16H85M15 42H85\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H74M10 42H58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
+},
+{
+  "id": "s3014",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-current",
+  "title": {
+    "vi": "Lúc đèn mờ lâu hơn, điện lượng có lớn hơn?",
+    "en": "Does a longer dim phase pass more charge?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-current",
+        "tone": "gold",
+        "label": {
+          "vi": "Đèn sáng 2 phút ở 2 A",
+          "en": "Bright for 2 minutes at 2 A"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "blue",
+        "label": {
+          "vi": "Đèn mờ 3 phút ở 1 A",
+          "en": "Dim for 3 minutes at 1 A"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "So diện tích hai hình chữ nhật",
+          "en": "Compare rectangle areas"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chiều ngang biểu diễn thời gian, chiều cao biểu diễn cường độ. Đổi phút ra giây trước khi tính điện lượng theo culông.",
+        "en": "Width shows time and height shows current. Convert minutes to seconds to get charge in coulombs."
+      }
+    ],
+    [
+      {
+        "vi": "Pha sáng truyền 2 × 120 = 240 C. Pha mờ truyền 1 × 180 = 180 C.",
+        "en": "The bright phase passes 2 × 120 = 240 C. The dim phase passes 1 × 180 = 180 C."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Với dòng điện không đổi từng đoạn, cộng các tích của cường độ với thời gian.",
+    "en": "For piecewise constant current, add the products of current and duration."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn pha mờ truyền đúng 240 C ở 1 A, phải kéo dài thêm bao lâu?",
+      "en": "At 1 A, how much extra dim time gives exactly 240 C in that phase?"
+    },
+    "choices": [
+      {
+        "vi": "4 phút",
+        "en": "4 minutes"
+      },
+      {
+        "vi": "1 phút",
+        "en": "1 minute"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng thời gian cần là 240 giây, tức 4 phút. Đã có 3 phút.",
+      "en": "The phase needs 240 seconds or 4 minutes in total. It already lasts 3 minutes."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại cột cam để hai diện tích bằng nhau.",
+    "en": "Redraw the orange bar to give equal areas."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5V51H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50V10H40V50Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 50V30H85V50Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3015",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-latent",
+  "title": {
+    "vi": "Đồ thị nằm ngang, máy sưởi đã ngừng chưa?",
+    "en": "Does a flat graph mean the heater stopped?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-latent",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt độ tăng rồi giữ ở 0 °C",
+          "en": "Temperature rises then stays at 0 °C"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "blue",
+        "label": {
+          "vi": "Đoạn cam dài 5 phút",
+          "en": "Orange plateau lasts 5 minutes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-power",
+        "tone": "green",
+        "label": {
+          "vi": "Công suất truyền nhiệt 100 W",
+          "en": "Heating power of 100 W"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trục ngang chỉ thời gian. Nước đá tinh khiết đang tan ở áp suất khí quyển, nhiệt độ không tăng.",
+        "en": "Time runs horizontally. Pure ice melts at atmospheric pressure without warming."
+      }
+    ],
+    [
+      {
+        "vi": "Trong 300 giây, hỗn hợp nhận 100 × 300 = 30 000 J để làm tan đá.",
+        "en": "Over 300 seconds the mixture receives 100 × 300 = 30,000 J to melt ice."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua thất thoát nhiệt. Đoạn đi lên sau đó cho thấy nước lỏng nóng dần.",
+    "en": "Ignore heat loss. The final rise shows the liquid water warming."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng lượng đá đã ở 0 °C, công suất truyền nhiệt 50 W thì đoạn cam dài bao lâu?",
+      "en": "For the same ice already at 0 °C, how long is the plateau at 50 W?"
+    },
+    "choices": [
+      {
+        "vi": "2,5 phút",
+        "en": "2.5 minutes"
+      },
+      {
+        "vi": "10 phút",
+        "en": "10 minutes"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhiệt lượng cần vẫn là 30 000 J. Chia cho 50 W được 600 giây.",
+      "en": "The heat required remains 30,000 J. Dividing by 50 W gives 600 seconds."
+    }
+  },
+  "apply": {
+    "vi": "Phác đường nhiệt độ khi bắt đầu bằng nước lỏng ở 0 °C thay vì đá.",
+    "en": "Sketch the temperature curve for liquid water starting at 0 °C instead of ice."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 5V52H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44L26 31H70L90 9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 31H70\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
