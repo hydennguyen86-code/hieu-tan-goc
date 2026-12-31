@@ -1682,6 +1682,8 @@
     S('c8-mc-act', 'c8-malt-candy', 'đọc phép thử tinh bột, tính giờ ủ và chọn cách ủ, cách cô đặc', 'reading starch tests, working out warming hours and choosing how to warm and thicken', 'c8mc-c2 c8mc-p4 c8mc-p5 c8mc-p6 c8mc-a2 c8mc-a3'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
+    S('c8-vg-why', 'c8-rust-stain', 'vì sao nước chanh làm tan vết gỉ mà xà phòng thì không', 'why lemon juice lifts a rust stain that soap cannot', 'c8vg-c1 c8vg-p1 c8vg-p2 c8vg-p3 c8vg-a1'),
+    S('c8-vg-act', 'c8-rust-stain', 'tính lượng nước chanh cho một vết gỉ, đọc bảng bốn cách tẩy và chọn cách hợp', 'working out how much lemon juice a stain needs, reading a table of four treatments and choosing one', 'c8vg-c2 c8vg-p4 c8vg-p5 c8vg-p6 c8vg-a2 c8vg-a3'),
     S('c8-vx-why', 'c8-forge-scale', 'vì sao sắt nung đỏ lại bong ra lớp vảy đen giòn mỗi khi bị đập', 'why red-hot iron sheds black flakes under the hammer and ends up lighter', 'c8vx-c1 c8vx-p1 c8vx-p2 c8vx-p3 c8vx-a1'),
     S('c8-vx-act', 'c8-forge-scale', 'tính số gam sắt mỗi con dao bị hao, đọc bảng bốn cách nung và chọn cách hợp', 'working out how much iron each knife loses, reading a table of four heating plans and choosing one', 'c8vx-c2 c8vx-p4 c8vx-p5 c8vx-p6 c8vx-a2 c8vx-a3'),
     S('c8-lt-why', 'c8-laterite', 'vì sao đá ong mềm khi còn ẩm trong đất và cứng dần khi mất nước, các oxide sắt kết thành khung', 'why laterite is soft in damp ground and hardens as it loses water and iron oxides link up', 'c8lt-c1 c8lt-p1 c8lt-p2 c8lt-p3 c8lt-a1'),
