@@ -84568,5 +84568,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H42M10 32H34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 48H42\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3406",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-acne",
+  "title": {
+    "vi": "Vì sao cùng lượng vào mà bên trong lại khác?",
+    "en": "Same input, different amounts left inside?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-acne",
+        "tone": "gold",
+        "label": {
+          "vi": "Nang lông",
+          "en": "Hair follicle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường thoát của bã nhờn",
+          "en": "Sebum outlet"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối vào và ra",
+          "en": "Balance in and out"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bã nhờn và tế bào da chết có thể làm tắc đường thoát ở nang lông. Ta dùng hạt nhựa mô phỏng sự tích lại.",
+        "en": "Sebum and dead skin cells can block a follicle opening. Counters model accumulation."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hộp ban đầu trống, mỗi hộp nhận sáu hạt. Hình cuối cho thấy bên trái còn hai hạt, bên phải còn năm.",
+        "en": "Two empty boxes each receive six counters. The final view shows two left in the left box and five in the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hạt cam biểu diễn vật liệu còn lại. Đây không phải thang đo mức độ mụn.",
+    "en": "Orange dots stand for material left inside. This is not an acne severity scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Hộp phải đã cho ra ít hơn hộp trái mấy hạt?",
+      "en": "How many fewer counters left the right box than the left?"
+    },
+    "choices": [
+      {
+        "vi": "5 hạt",
+        "en": "5 counters"
+      },
+      {
+        "vi": "3 hạt",
+        "en": "3 counters"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bên trái cho ra bốn hạt, bên phải một hạt. Hiệu là ba.",
+      "en": "Four left the first box and one left the second. The difference is three."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ biết số hạt còn lại mà không biết lượng vào, có thể so lượng ra không? Thử thay đổi lượng vào.",
+    "en": "If only the final counts are known, can you compare outputs? Try changing the inputs."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H35V49H10ZM65 9H90V49H65Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"19\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3407",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-appendix",
+  "title": {
+    "vi": "Đọc sơ đồ đường chính và nhánh cụt",
+    "en": "Reading a main route and a dead end"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-appendix",
+        "tone": "gold",
+        "label": {
+          "vi": "Ruột thừa",
+          "en": "Appendix"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-digestion",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường tiêu hoá",
+          "en": "Digestive tract"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc thước sơ đồ",
+          "en": "Read a diagram scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ruột thừa là một ống có đầu kín nối với manh tràng ở đầu ruột già. Thức ăn không phải đi xuyên qua nó để tới phần tiếp theo.",
+        "en": "The appendix is a blind-ended tube attached to the caecum at the start of the large intestine. Food need not pass through it to continue."
+      }
+    ],
+    [
+      {
+        "vi": "Trên mô hình đường ống, vạch cam ngắn ứng với 4 cm. Đường chính từ trái sang phải dài bằng năm vạch.",
+        "en": "On the pipe model the short orange bar represents 4 cm. The main route spans five bars."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm cam đánh dấu đầu kín. Đây là kích thước mô hình, không phải số đo cơ thể.",
+    "en": "The orange dot marks the closed end. Dimensions refer to the model, not a body."
+  },
+  "check": {
+    "question": {
+      "vi": "Đi từ trái sang phải theo đường chính dài bao nhiêu?",
+      "en": "How long is the main route from left to right?"
+    },
+    "choices": [
+      {
+        "vi": "20 cm",
+        "en": "20 cm"
+      },
+      {
+        "vi": "27 cm",
+        "en": "27 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Năm lần 4 cm là 20 cm. Nhánh cụt dài 7 cm không nằm trên đường đi thẳng.",
+      "en": "Five times 4 cm is 20 cm. The 7 cm dead end is off the direct route."
+    }
+  },
+  "apply": {
+    "vi": "Một quân cờ đi tới đầu kín rồi quay lại chỗ rẽ trước khi đi tiếp. Nó đi thêm bao nhiêu so với đường chính?",
+    "en": "A token visits the closed end and returns to the junction before continuing. How much farther does it travel?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 18H42V46M42 18H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"42\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><path d=\"M10 33H26M10 30V36M26 30V36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3408",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-cytoplasmic",
+  "title": {
+    "vi": "Theo dấu DNA ti thể trong album gia đình",
+    "en": "Tracing mitochondrial DNA in a family album"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-cytoplasmic",
+        "tone": "gold",
+        "label": {
+          "vi": "DNA ngoài nhân",
+          "en": "Extranuclear DNA"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b9-human-genetics",
+        "tone": "blue",
+        "label": {
+          "vi": "Dòng mẹ ở người",
+          "en": "Maternal inheritance in humans"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc ba thế hệ",
+          "en": "Read three generations"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở người, DNA ti thể thường được nhận từ mẹ. Cả con trai lẫn con gái đều nhận được DNA ti thể từ mẹ.",
+        "en": "Humans usually inherit mitochondrial DNA from their mother. Both sons and daughters receive it."
+      }
+    ],
+    [
+      {
+        "vi": "Bà ở trên cùng có một con gái bên trái và một con trai bên phải. Mỗi người có một con ở hàng dưới.",
+        "en": "The grandmother has a daughter on the left and a son on the right. Each has one child below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh đánh dấu dòng ti thể của bà. Cam nhận DNA ti thể từ người mẹ không vẽ trong hình.",
+    "en": "Teal traces the grandmother’s mitochondrial line. Orange inherits mitochondrial DNA from a mother outside the picture."
+  },
+  "check": {
+    "question": {
+      "vi": "Theo mô hình, bao nhiêu cháu nhận DNA ti thể theo dòng của bà này?",
+      "en": "How many grandchildren follow this grandmother’s mitochondrial line in the model?"
+    },
+    "choices": [
+      {
+        "vi": "Một cháu",
+        "en": "One grandchild"
+      },
+      {
+        "vi": "Cả hai cháu",
+        "en": "Both grandchildren"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Con gái truyền DNA ti thể cho con mình. Con của người con trai nhận DNA ti thể từ mẹ của bé.",
+      "en": "The daughter passes mitochondrial DNA to her child. The son’s child receives it from that child’s mother."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một con trai cho người con gái. Chọn màu cho cháu mới và giải thích lựa chọn.",
+    "en": "Add a son to the daughter’s branch. Choose his colour and explain why."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 8V18H22V29M50 18H78V29M22 29V51M78 29V51\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 8V18H22V51M50 18H78V29\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"8\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"29\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"29\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"51\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"51\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
