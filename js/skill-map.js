@@ -1351,6 +1351,8 @@
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
+    S('p8-cx-why', 'p8-rice-quern', 'vì sao đẩy ra kéo vào mà thớt cối lại quay, và vì sao tai cối phải chìa xa trục', 'how a push-and-pull pole turns a heavy rice mill, and why the hook sits far from the axle', 'p8cx-c1 p8cx-p1 p8cx-p2 p8cx-p3 p8cx-a1'),
+    S('p8-cx-act', 'p8-rice-quern', 'tính lực chà ở răng cối từ lực đẩy giằng, đọc bảng bốn cối và chọn chiếc hợp', 'working out the rubbing force from a push on the pole, reading a table of four mills and choosing one', 'p8cx-c2 p8cx-p4 p8cx-p5 p8cx-p6 p8cx-a2 p8cx-a3'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
