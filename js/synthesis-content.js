@@ -55792,5 +55792,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"21\" cy=\"30\" r=\"15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"21\" cy=\"30\" r=\"13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"29\" r=\"15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><circle cx=\"79\" cy=\"29\" r=\"13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/></svg>"
   }
+},
+{
+  "id": "s3079",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-ladder",
+  "title": {
+    "vi": "Vì sao cùng một thanh mà cánh tay đòn của trọng lực thay đổi?",
+    "en": "Why does the same rod have different gravitational lever arms?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-ladder",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình thanh đều dài 5 m",
+          "en": "A uniform 5 m model rod"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai tam giác có cạnh 3, 4 và 5 m",
+          "en": "Two triangles with sides 3, 4 and 5 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "green",
+        "label": {
+          "vi": "Đo ngang từ chân đến đường qua trọng tâm",
+          "en": "Measure horizontally from the foot to the gravity line"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thanh xanh có chân cách tường 3 m và đầu cao 4 m. Thanh cam đổi chỗ hai số đo. Chấm tròn nằm ở trung điểm.",
+        "en": "Green reaches 4 m up with its foot 3 m out. Orange swaps those distances. Dots mark midpoints."
+      }
+    ],
+    [
+      {
+        "vi": "Trọng lực thẳng đứng nên cánh tay đòn quanh chân thanh bằng nửa khoảng ngang, lần lượt 1,5 m và 2 m.",
+        "en": "Gravity acts vertically, so its lever arm about the foot is half the horizontal span, 1.5 m and 2 m respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai nét minh họa hai vị trí của cùng một thanh trong bài toán tĩnh học.",
+    "en": "The lines show two positions of one rod in a statics model."
+  },
+  "check": {
+    "question": {
+      "vi": "Thanh nặng 60 N. Ở vị trí cam, moment trọng lực quanh chân có độ lớn bao nhiêu?",
+      "en": "The rod weighs 60 N. What is the gravitational torque magnitude about the orange foot?"
+    },
+    "choices": [
+      {
+        "vi": "120 N·m",
+        "en": "120 N·m"
+      },
+      {
+        "vi": "150 N·m",
+        "en": "150 N·m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhân 60 N với khoảng vuông góc 2 m. Đo dọc thanh tới trung điểm sẽ được 2,5 m nhưng đó không phải cánh tay đòn.",
+      "en": "Multiply 60 N by the perpendicular distance of 2 m. The 2.5 m along the rod is not the lever arm."
+    }
+  },
+  "apply": {
+    "vi": "Kẻ đường thẳng đứng qua chấm xanh rồi tính moment tương ứng.",
+    "en": "Draw a vertical through the green dot and calculate the corresponding torque."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M22 5V51H85\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 11L52 51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 21L62 51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"37\" cy=\"31\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3080",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-shoulderpole",
+  "title": {
+    "vi": "Đỉnh lực thấp hơn có nghĩa là hàng nhẹ hơn không?",
+    "en": "Does a lower peak force mean a lighter load?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-shoulderpole",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm biến ghi lực lên vai",
+          "en": "A sensor records shoulder force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "blue",
+        "label": {
+          "vi": "So hai chu kì có cùng thời lượng",
+          "en": "Compare two cycles of equal duration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Cùng lực trung bình, khác lực cực đại",
+          "en": "Same mean force, different peaks"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đồ thị giả định nối thẳng các số đo cách đều. Đường cam dao động từ 80 đến 120 N, đường xanh từ 90 đến 110 N.",
+        "en": "The model connects equally spaced samples with straight lines. Orange ranges from 80 to 120 N and green from 90 to 110 N."
+      }
+    ],
+    [
+      {
+        "vi": "Ở cả hai đường, phần vượt 100 N bù phần hụt dưới 100 N. Lực trung bình theo thời gian đều là 100 N.",
+        "en": "For each trace the excess above 100 N balances the deficit below it. Both time averages are 100 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục đứng bắt đầu ở 80 N. Đây là ví dụ về sự phân bố lực theo thời gian, không phải số đo của mọi đòn gánh.",
+    "en": "The vertical axis starts at 80 N. These force profiles illustrate a possibility, not every carrying pole."
+  },
+  "check": {
+    "question": {
+      "vi": "Đổi từ đường cam sang đường xanh làm lực đỉnh giảm bao nhiêu?",
+      "en": "How much does the peak fall from orange to green?"
+    },
+    "choices": [
+      {
+        "vi": "20 N",
+        "en": "20 N"
+      },
+      {
+        "vi": "10 N",
+        "en": "10 N"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "So hai đỉnh được 120 − 110 = 10 N. Khoảng từ đáy tới đỉnh mới giảm 20 N.",
+      "en": "Peak difference is 120 − 110 = 10 N. The peak-to-trough range drops by 20 N."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường ngang 100 N rồi so hai phần diện tích ở phía trên và dưới.",
+    "en": "Draw the 100 N line and compare areas above and below it."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 50H94M6 10V50\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30L30 10L50 30L70 50L90 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30L30 20L50 30L70 40L90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3081",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-ricecooker",
+  "title": {
+    "vi": "Vì sao nồi cơm có thể chuyển chế độ mà không đếm phút?",
+    "en": "How can a rice cooker switch modes without counting minutes?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-ricecooker",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt độ đáy nồi tăng",
+          "en": "Base temperature rises"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-latent",
+        "tone": "blue",
+        "label": {
+          "vi": "Giai đoạn gần như nằm ngang",
+          "en": "A nearly flat stage"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "Nhiệt độ lại tăng khi ít nước tự do",
+          "en": "Temperature rises again as free water runs low"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình nồi cơ, lúc còn nhiều nước sôi, một phần lớn nhiệt làm nước hóa hơi nên nhiệt độ đáy thay đổi chậm.",
+        "en": "In a basic mechanical cooker with plenty of boiling water, much of the heat vaporises water and the base temperature changes slowly."
+      }
+    ],
+    [
+      {
+        "vi": "Khi nước tự do gần hết, nhiệt độ đáy tăng nhanh hơn. Bộ phận cảm nhiệt có thể kích hoạt chuyển sang giữ ấm.",
+        "en": "With little free water left, the base heats faster. A temperature-sensitive mechanism can trigger warming mode."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đồ thị phác nhiệt độ đáy theo thời gian. Chấm cam là chỗ đổi độ dốc, không đánh dấu chính xác lúc công tắc bật.",
+    "en": "The sketch plots base temperature against time. The orange dot marks a slope change, not the exact switch time."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở đoạn ngang, nồi còn truyền nhiệt cho nước không?",
+      "en": "Does heat still enter the water during the flat stage?"
+    },
+    "choices": [
+      {
+        "vi": "Không, vì nhiệt độ giữ nguyên",
+        "en": "No, the temperature is steady"
+      },
+      {
+        "vi": "Có, nước vẫn hóa hơi",
+        "en": "Yes, water still vaporises"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nước có thể nhận nhiệt để chuyển thể mà nhiệt độ gần như không đổi.",
+      "en": "Water can absorb energy to change phase at nearly constant temperature."
+    }
+  },
+  "apply": {
+    "vi": "Phác lại đồ thị nếu giai đoạn sôi kéo dài thêm hai phút.",
+    "en": "Sketch the curve with a boiling stage two minutes longer."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 5V51H94\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 47L31 23H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 23L84 9\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
