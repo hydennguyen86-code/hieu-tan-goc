@@ -325,10 +325,12 @@
     rootEl.className = 'crab-lab';
 
     var modeBar = document.createElement('div');
+    modeBar.className = 'kl-btn-row';
     modeBar.setAttribute('data-role', 'mode');
     var modeBtns = GAMES.map(function (g, i) {
       var b = document.createElement('button');
       b.type = 'button';
+      b.className = 'kl-btn';
       b.setAttribute('data-value', String(i));
       setBi(b, g.name);
       b.addEventListener('click', function () { gi = i; ci = 0; render(false); });
@@ -337,10 +339,12 @@
     });
 
     var caseBar = document.createElement('div');
+    caseBar.className = 'kl-btn-row';
     caseBar.setAttribute('data-role', 'case');
     var caseBtns = [0, 1, 2, 3, 4, 5].map(function (i) {
       var b = document.createElement('button');
       b.type = 'button';
+      b.className = 'kl-btn';
       b.setAttribute('data-value', String(i));
       setBi(b, bi('Ca ' + (i + 1), 'Case ' + (i + 1)));
       b.addEventListener('click', function () { ci = i; render(false); });
@@ -353,10 +357,12 @@
     picEl.setAttribute('data-role', 'picture');
 
     var pickBar = document.createElement('div');
+    pickBar.className = 'kl-btn-row';
     pickBar.setAttribute('data-role', 'pick');
     var pickBtns = [0, 1, 2].map(function (i) {
       var b = document.createElement('button');
       b.type = 'button';
+      b.className = 'kl-btn';
       b.setAttribute('data-value', String(i));
       b.addEventListener('click', function () { handlePick(i); });
       pickBar.appendChild(b);

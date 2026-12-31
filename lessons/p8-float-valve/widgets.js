@@ -326,12 +326,12 @@
     var last = null, note = null;
 
     var wrap = document.createElement('div'); wrap.className = 'w-lab';
-    var modeBar = document.createElement('div'); modeBar.className = 'w-row'; modeBar.setAttribute('data-role', 'mode');
-    var caseBar = document.createElement('div'); caseBar.className = 'w-row'; caseBar.setAttribute('data-role', 'case');
+    var modeBar = document.createElement('div'); modeBar.className = 'w-row kl-btn-row'; modeBar.setAttribute('data-role', 'mode');
+    var caseBar = document.createElement('div'); caseBar.className = 'w-row kl-btn-row'; caseBar.setAttribute('data-role', 'case');
     var pic = document.createElement('div'); pic.className = 'w-pic'; pic.setAttribute('data-role', 'picture');
     var askEl = document.createElement('p'); askEl.className = 'w-ask';
     var optsEl = document.createElement('div'); optsEl.className = 'w-opts';
-    var pickBar = document.createElement('div'); pickBar.className = 'w-row'; pickBar.setAttribute('data-role', 'pick');
+    var pickBar = document.createElement('div'); pickBar.className = 'w-row kl-btn-row'; pickBar.setAttribute('data-role', 'pick');
     var msgEl = document.createElement('p'); msgEl.className = 'w-msg'; msgEl.setAttribute('data-role', 'msg');
 
     function mkSpan(cls, txt) {
@@ -353,7 +353,7 @@
 
     var modeBtns = GAMES.map(function (g, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('data-value', String(i));
+      b.type = 'button'; b.className = 'kl-btn'; b.setAttribute('data-value', String(i));
       setBi(b, g.name);
       b.addEventListener('click', function () { mode = i; idx = 0; note = null; render(); });
       modeBar.appendChild(b); return b;
@@ -361,14 +361,14 @@
 
     var caseBtns = [0, 1, 2, 3, 4, 5].map(function (i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('data-value', String(i));
+      b.type = 'button'; b.className = 'kl-btn'; b.setAttribute('data-value', String(i));
       b.addEventListener('click', function () { idx = i; note = null; render(); });
       caseBar.appendChild(b); return b;
     });
 
     var pickBtns = [0, 1, 2].map(function (i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('data-value', String(i));
+      b.type = 'button'; b.className = 'kl-btn'; b.setAttribute('data-value', String(i));
       b.addEventListener('click', function () { handlePick(i); });
       pickBar.appendChild(b); return b;
     });
@@ -429,11 +429,11 @@
     function render() {
       var g = GAMES[mode], c = g.cases[idx];
       var M = marks[mode], L = lock[mode], rev = !!shown[key(mode, idx)];
-      modeBtns.forEach(function (b, i) { b.className = i === mode ? 'active' : ''; });
+      modeBtns.forEach(function (b, i) { b.className = i === mode ? 'kl-btn is-active' : 'kl-btn'; });
       caseBtns.forEach(function (b, i) {
         var ci = g.cases[i];
         setBi(b, ci.label);
-        b.className = i === idx ? 'active' : '';
+        b.className = i === idx ? 'kl-btn is-active' : 'kl-btn';
         b.setAttribute('data-mark', M[ci.id] ? 'ok' : (L[ci.id] ? 'lock' : ''));
       });
       pic.innerHTML = g.draw(c, rev);

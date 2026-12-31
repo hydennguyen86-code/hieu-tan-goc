@@ -318,16 +318,16 @@
     var solved = [{}, {}], locked = [{}, {}], revealed = [{}, {}], finished = [false, false];
 
     var wrap = el('div', 'kl-lab');
-    var modeBar = el('div', 'kl-modes', { 'data-role': 'mode' });
+    var modeBar = el('div', 'kl-modes kl-btn-row', { 'data-role': 'mode' });
     var promptEl = el('p', 'kl-prompt');
-    var caseBar = el('div', 'kl-cases', { 'data-role': 'case' });
+    var caseBar = el('div', 'kl-cases kl-btn-row', { 'data-role': 'case' });
     var descEl = el('p', 'kl-desc');
     var picEl = el('div', 'kl-pic', { 'data-role': 'picture' });
-    var pickBar = el('div', 'kl-picks', { 'data-role': 'pick' });
+    var pickBar = el('div', 'kl-picks kl-btn-row', { 'data-role': 'pick' });
     var msgEl = el('div', 'kl-msg', { 'data-role': 'msg' });
 
     var modeBtns = GAMES.map(function (g, i) {
-      var b = el('button', 'kl-mode-btn', { type: 'button', 'data-value': String(i) });
+      var b = el('button', 'kl-btn', { type: 'button', 'data-value': String(i) });
       setBi(b, g.name);
       b.addEventListener('click', function () { mode = i; cur = 0; render(); });
       modeBar.appendChild(b);
@@ -335,14 +335,14 @@
     });
 
     var caseBtns = [0, 1, 2, 3, 4, 5].map(function (i) {
-      var b = el('button', 'kl-case-btn', { type: 'button', 'data-value': String(i) });
+      var b = el('button', 'kl-btn', { type: 'button', 'data-value': String(i) });
       b.addEventListener('click', function () { cur = i; render(); });
       caseBar.appendChild(b);
       return b;
     });
 
     var pickBtns = [0, 1, 2].map(function (i) {
-      var b = el('button', 'kl-pick-btn', { type: 'button', 'data-value': String(i) });
+      var b = el('button', 'kl-btn', { type: 'button', 'data-value': String(i) });
       b.addEventListener('click', function () { onPick(i); });
       pickBar.appendChild(b);
       return b;
