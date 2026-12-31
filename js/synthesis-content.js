@@ -50776,5 +50776,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 46H85M15 14H85\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 8V52M85 8V52M50 10V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3022",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-energy",
+  "title": {
+    "vi": "Máng trượt cao gấp bốn có cho tốc độ gấp bốn?",
+    "en": "Does four times the drop mean four times the speed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai vật trượt từ trạng thái nghỉ",
+          "en": "Two sliders start at rest"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ cao 2 m và 0,5 m",
+          "en": "Drops of 2 m and 0.5 m"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-square-roots",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ cuối theo căn bậc hai của độ cao",
+          "en": "Final speed scales with the square root of height"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bỏ qua ma sát và sức cản. Vật trượt không lăn, thế năng giảm bao nhiêu thì động năng tăng bấy nhiêu.",
+        "en": "Ignore friction and drag. With no rolling, lost gravitational potential energy becomes translational kinetic energy."
+      }
+    ],
+    [
+      {
+        "vi": "Từ mgh = mv² : 2 suy ra v² = 2gh. Độ cao gấp bốn nên bình phương tốc độ gấp bốn.",
+        "en": "From mgh = mv² ÷ 2 we get v² = 2gh. Four times the height means four times the squared speed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tốc độ ở chân máng cao chỉ gấp đôi vì căn bậc hai của 4 bằng 2.",
+    "en": "The taller slide gives only twice the speed because the square root of 4 is 2."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn tốc độ gấp ba so với máng cao 0,5 m thì cần độ cao bao nhiêu trong mô hình này?",
+      "en": "What drop gives triple the speed of the 0.5 m slide in this model?"
+    },
+    "choices": [
+      {
+        "vi": "1,5 m",
+        "en": "1.5 m"
+      },
+      {
+        "vi": "4,5 m",
+        "en": "4.5 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chiều cao cần gấp 3² = 9 lần. Lấy 0,5 × 9 được 4,5 m.",
+      "en": "Height must increase by a factor of 3² = 9. Multiplying 0.5 by 9 gives 4.5 m."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai máng khác độ dốc có cùng độ cao rồi so sánh tốc độ cuối.",
+    "en": "Sketch two slopes of different steepness with equal drops and compare final speeds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H93M12 10L50 50M60 40L88 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"6\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><path d=\"M12 10V50M60 40V50\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3023",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-capacitor",
+  "title": {
+    "vi": "Tụ điện đang nạp, vì sao điện áp tăng đều?",
+    "en": "Why can capacitor voltage rise at a steady rate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-capacitor",
+        "tone": "gold",
+        "label": {
+          "vi": "Tụ lí tưởng ban đầu chưa tích điện",
+          "en": "Initially uncharged ideal capacitor"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện tích mỗi bản có độ lớn Q = CU",
+          "en": "Charge magnitude on each plate is Q = CU"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-current",
+        "tone": "green",
+        "label": {
+          "vi": "Dòng nạp được giữ không đổi",
+          "en": "Charging current is held constant"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai bản mang điện trái dấu có cùng độ lớn. Với C = 10 µF, mỗi lần tăng 1 V cần thêm 10 µC trên bản dương.",
+        "en": "The plates carry equal and opposite charges. With C = 10 µF each extra volt needs 10 µC more on the positive plate."
+      }
+    ],
+    [
+      {
+        "vi": "Dòng nạp 5 µA đưa thêm 5 µC mỗi giây. Sau 2 giây điện áp tăng 1 V.",
+        "en": "A current of 5 µA adds 5 µC each second. Voltage rises by 1 V in 2 seconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các dấu chỉ minh họa hai loại điện tích. Quan hệ tăng đều này cần cả dòng nạp và điện dung không đổi.",
+    "en": "Signs indicate polarity only. A steady voltage rise requires constant current and capacitance."
+  },
+  "check": {
+    "question": {
+      "vi": "Vẫn dòng đó nhưng tăng điện dung lên 20 µF, sau 4 giây từ lúc chưa tích điện thì điện áp là bao nhiêu?",
+      "en": "With the same current and a 20 µF capacitor starting empty, what voltage is reached after 4 seconds?"
+    },
+    "choices": [
+      {
+        "vi": "1 V",
+        "en": "1 V"
+      },
+      {
+        "vi": "2 V",
+        "en": "2 V"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Điện tích tích lũy là 5 × 4 = 20 µC. Chia cho 20 µF được 1 V.",
+      "en": "Accumulated charge is 5 × 4 = 20 µC. Dividing by 20 µF gives 1 V."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng điện áp sau 0, 2 và 4 giây cho cả hai tụ.",
+    "en": "Tabulate voltages at 0, 2 and 4 seconds for both capacitors."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H28M28 9V51M72 9V51M72 30H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 16h8M40 12v8M56 16h8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 30h8M40 26v8M56 30h8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 44h8M40 40v8M56 44h8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3024",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-ideal-gas",
+  "title": {
+    "vi": "Tăng 30 độ C có làm áp suất tăng 30%?",
+    "en": "Does a rise of 30 Celsius degrees raise pressure by 30%?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-ideal-gas",
+        "tone": "gold",
+        "label": {
+          "vi": "Bình kín có thể tích cố định",
+          "en": "Sealed rigid container"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ 300 K lên 330 K",
+          "en": "From 300 K to 330 K"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Áp suất tuyệt đối tăng 10%",
+          "en": "Absolute pressure rises by 10%"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một lượng khí lí tưởng không đổi trong bình cứng có áp suất tuyệt đối tỉ lệ thuận với nhiệt độ Kelvin.",
+        "en": "For a fixed amount of ideal gas in a rigid vessel absolute pressure is proportional to Kelvin temperature."
+      }
+    ],
+    [
+      {
+        "vi": "Độ tăng 30 K cũng là độ tăng 30 °C. Chia 30 cho nhiệt độ đầu 300 K được 0,1.",
+        "en": "A rise of 30 K is also a rise of 30 °C. Divide 30 by the initial 300 K to get 0.1."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai cột biểu diễn áp suất từ cùng mốc 0. Không lấy tỉ số hai số đo Celsius.",
+    "en": "Both pressure bars start at zero. Do not take a ratio of Celsius readings."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu áp suất ban đầu là 150 kPa thì áp suất cuối bằng bao nhiêu?",
+      "en": "If the initial pressure is 150 kPa, what is the final pressure?"
+    },
+    "choices": [
+      {
+        "vi": "165 kPa",
+        "en": "165 kPa"
+      },
+      {
+        "vi": "180 kPa",
+        "en": "180 kPa"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mười phần trăm của 150 kPa là 15 kPa. Cộng lại được 165 kPa.",
+      "en": "Ten percent of 150 kPa is 15 kPa. Adding gives 165 kPa."
+    }
+  },
+  "apply": {
+    "vi": "Trên giấy, tính lại phần trăm tăng áp suất nếu nhiệt độ từ 250 K lên 280 K.",
+    "en": "On paper find the percentage pressure increase from 250 K to 280 K."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 48H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 48V18H40V48Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 48V15H82V48Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
