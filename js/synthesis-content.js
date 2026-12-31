@@ -74536,5 +74536,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V22H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 37H58V49H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 37H90V49H58Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3292",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-dynamics",
+  "title": {
+    "vi": "Kéo hai xe, vì sao không cộng thêm lực căng dây?",
+    "en": "Why not add tension when pulling two carts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-dynamics",
+        "tone": "gold",
+        "label": {
+          "vi": "Chọn hệ gồm cả hai xe",
+          "en": "Treat both carts as one system"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai lực căng ngược chiều",
+          "en": "Opposing tension forces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm gia tốc chung",
+          "en": "Find the shared acceleration"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xe trái 1 kg nối xe phải 2 kg bằng dây nhẹ căng không dãn. Lực ngang 9 N kéo xe phải trên mặt phẳng không ma sát.",
+        "en": "A 1 kg left cart and 2 kg right cart share a taut massless inextensible string. A horizontal 9 N force pulls the right cart without friction."
+      }
+    ],
+    [
+      {
+        "vi": "Xét cả hệ kể cả dây, lực căng là nội lực. Tổng lực ngang bên ngoài là 9 N. Hai xe tăng tốc cùng nhau.",
+        "en": "For both carts and string together tension is internal. The external horizontal force totals 9 N. The carts accelerate together."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nếu chỉ xét xe trái, dây là thứ kéo xe ấy nên phải tính lực căng.",
+    "en": "For the left cart alone the string supplies the pull, so include tension."
+  },
+  "check": {
+    "question": {
+      "vi": "Gia tốc chung bằng bao nhiêu?",
+      "en": "What is their shared acceleration?"
+    },
+    "choices": [
+      {
+        "vi": "4,5 m·s⁻²",
+        "en": "4.5 m·s⁻²"
+      },
+      {
+        "vi": "3 m·s⁻²",
+        "en": "3 m·s⁻²"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khối lượng cả hệ là 3 kg. Từ 3a = 9 suy ra a = 3 m·s⁻².",
+      "en": "Total mass is 3 kg. Solving 3a = 9 gives a = 3 m·s⁻²."
+    }
+  },
+  "apply": {
+    "vi": "Tách xe trái ra trên sơ đồ lực. Tìm lực căng rồi dùng xe phải để kiểm tra.",
+    "en": "Draw the left cart alone. Find the tension and check it using the right cart."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 19H25V41H5ZM43 19H83V41H43Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 30H43M83 30H97L92 25M97 30L92 35\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3293",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-haloalkane",
+  "title": {
+    "vi": "Ba vị trí đánh dấu có tạo ba dẫn xuất khác nhau?",
+    "en": "Do three marked positions give three distinct derivatives?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-haloalkane",
+        "tone": "gold",
+        "label": {
+          "vi": "Thay một H của propane",
+          "en": "Replace one H in propane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "blue",
+        "label": {
+          "vi": "So hai khung C₃H₇Cl",
+          "en": "Compare two C₃H₇Cl skeletons"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "green",
+        "label": {
+          "vi": "Nhận diện hai đầu tương đương",
+          "en": "Recognise equivalent ends"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi thẻ có ba carbon xanh và một chlorine cam. Các H được lược bỏ. Bên trái Cl gắn ở đầu mạch, bên phải Cl gắn ở giữa.",
+        "en": "Each card shows three teal carbons and one orange chlorine. Hydrogens are omitted. Cl attaches at an end on the left and in the middle on the right."
+      }
+    ],
+    [
+      {
+        "vi": "Đọc chuỗi carbon từ đầu kia sẽ đổi vị trí 1 thành 3 nhưng vẫn giữ nguyên các cặp nguyên tử liên kết.",
+        "en": "Reading from the opposite end exchanges positions 1 and 3 but preserves all bonded pairs."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ mô tả cách nối, không thể hiện góc liên kết thật.",
+    "en": "The drawing shows connectivity rather than actual bond angles."
+  },
+  "check": {
+    "question": {
+      "vi": "Đánh dấu lần lượt cả ba carbon của propane để thay một H bằng Cl. Có mấy cấu tạo khác nhau?",
+      "en": "Replacing one H by Cl at each possible propane carbon gives how many distinct structures?"
+    },
+    "choices": [
+      {
+        "vi": "2",
+        "en": "2"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai đầu tương đương. Carbon giữa là vị trí khác vì nối với hai carbon.",
+      "en": "The ends are equivalent. The middle differs because it has two carbon neighbours."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ mạch thẳng bốn carbon. Ghép các vị trí tương đương khi thay một H bằng Cl.",
+    "en": "Draw a straight four-carbon chain and pair equivalent positions for one Cl substitution."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 34h30M10 34V15\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"34\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"34\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"34\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><path d=\"M60 34h30M75 34V15\" fill=\"none\" stroke=\"#075985\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"34\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"34\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"34\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3294",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-soap",
+  "title": {
+    "vi": "Chia nhỏ giọt dầu làm thay đổi diện tích nào?",
+    "en": "What changes when an oil drop breaks up?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-soap",
+        "tone": "gold",
+        "label": {
+          "vi": "Đầu ưa nước và đuôi ưa dầu",
+          "en": "Water-loving heads and oil-loving tails"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-sphere",
+        "tone": "blue",
+        "label": {
+          "vi": "Mô hình giọt cầu",
+          "en": "Model spherical drops"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích và thể tích tăng khác nhau",
+          "en": "Area and volume scale differently"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xà phòng giúp các giọt dầu nhỏ phân tán trong nước. Đuôi hướng vào dầu và đầu ưa nước hướng ra ngoài.",
+        "en": "Soap helps small oil droplets disperse in water. Tails point into oil and water-loving heads face outwards."
+      }
+    ],
+    [
+      {
+        "vi": "Giọt bên trái tách thành tám giọt có bán kính bằng một nửa. Mỗi giọt nhỏ có một phần tám thể tích và một phần tư diện tích mặt cầu ban đầu.",
+        "en": "The left drop splits into eight drops of half the radius. Each has one eighth of the volume and one quarter of the original surface area."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các đĩa biểu diễn giọt cầu trong không gian. Cần tính toàn bộ bề mặt tiếp xúc với nước.",
+    "en": "Discs represent three-dimensional spheres. Count the entire surface in contact with water."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng diện tích tiếp xúc mới gấp mấy lần ban đầu?",
+      "en": "How many times the original area is the new total?"
+    },
+    "choices": [
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      },
+      {
+        "vi": "8 lần",
+        "en": "Eight times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tám lần một phần tư bằng hai. Tổng thể tích dầu vẫn giữ nguyên.",
+      "en": "Eight quarters make two. Total oil volume stays fixed."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chia thành 27 giọt cầu có bán kính bằng một phần ba, kiểm tra thể tích và tính tỉ số diện tích mới.",
+    "en": "For 27 spheres of one third the original radius, check volume and find the total area ratio."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"19\" cy=\"30\" r=\"18\" fill=\"#c2410c\"/><circle cx=\"47\" cy=\"10\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"47\" cy=\"30\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"47\" cy=\"50\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"10\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"30\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"50\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"20\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"40\" r=\"9\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
