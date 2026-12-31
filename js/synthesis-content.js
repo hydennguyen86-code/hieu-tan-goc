@@ -61072,5 +61072,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 19L20 7H34L44 19L34 31H20M10 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"7\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"7\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"31\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"31\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3139",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-newton-laws",
+  "title": {
+    "vi": "Hai xe tới đích cùng lúc có chịu cùng hợp lực không?",
+    "en": "Do carts finishing together experience equal net forces?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-newton-laws",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai xe cùng khối lượng 2 kg",
+          "en": "Two carts of mass 2 kg each"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-acceleration",
+        "tone": "blue",
+        "label": {
+          "vi": "Ghi vị trí mỗi giây",
+          "en": "Record positions every second"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "So khoảng cách giữa các chấm",
+          "en": "Compare gaps between dots"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi hàng dài 10 m. Xe xanh đi đều, mỗi giây 2,5 m. Xe cam nhanh dần đều, đi lần lượt 1, 2, 3 và 4 m trong từng giây.",
+        "en": "Each row spans 10 m. Green covers 2.5 m each second at constant speed. Orange accelerates uniformly, covering 1, 2, 3 and 4 m in successive seconds."
+      }
+    ],
+    [
+      {
+        "vi": "Xe cam có gia tốc 1 m mỗi giây bình phương. Nhân với 2 kg được hợp lực 2 N hướng về đích. Xe xanh có hợp lực bằng 0.",
+        "en": "Orange accelerates at 1 metre per second squared. Multiplying by 2 kg gives a net 2 N towards the finish. Green has zero net force."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cùng quãng đường và thời gian chỉ đảm bảo cùng tốc độ trung bình.",
+    "en": "Equal distance and time guarantee only equal average speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau 2 giây, xe nào ở phía trước?",
+      "en": "Which cart leads after 2 seconds?"
+    },
+    "choices": [
+      {
+        "vi": "Xe xanh",
+        "en": "Green"
+      },
+      {
+        "vi": "Hai xe ngang nhau",
+        "en": "They are level"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Xe xanh đi 5 m còn xe cam đi 1 + 2 = 3 m. Cả hai tới đích sau 4 giây.",
+      "en": "Green covers 5 m while orange covers 1 + 2 = 3 m. Both finish after 4 seconds."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng vị trí hai xe ở từng giây rồi tìm lúc cách nhau xa nhất trong các mốc đó.",
+    "en": "Tabulate positions each second and find the largest recorded gap."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H92M8 45H92\" fill=\"none\" stroke=\"#075985\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"45\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3140",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-plant-growth",
+  "title": {
+    "vi": "Đo cả thân dài thêm có biết đoạn nào lớn nhanh nhất?",
+    "en": "Does total stem growth reveal which part grew fastest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-plant-growth",
+        "tone": "gold",
+        "label": {
+          "vi": "Theo dõi bốn dấu trên thân",
+          "en": "Track four marks on a stem"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo ba khoảng từ gốc tới ngọn",
+          "en": "Measure three intervals from base to tip"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So từng khoảng trước và sau",
+          "en": "Compare each interval over time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình đặt gốc bên trái. Hàng trên có ba khoảng đều dài 10 mm. Sau một thời gian, hàng dưới có các khoảng 10, 12 và 18 mm.",
+        "en": "The base is on the left. The upper row starts with three 10 mm intervals. Later the lower row shows 10, 12 and 18 mm."
+      }
+    ],
+    [
+      {
+        "vi": "Tổng chiều dài phần đánh dấu tăng 10 mm. Khoảng gần ngọn tăng 8 mm, chiếm 80% phần tăng thêm.",
+        "en": "The marked span gains 10 mm. The interval near the tip gains 8 mm, accounting for 80% of the increase."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ so sánh các đoạn đã đánh dấu trong ví dụ này.",
+    "en": "The comparison covers only the marked intervals in this example."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng giữa tăng bao nhiêu phần trăm so với chính nó lúc đầu?",
+      "en": "How much did the middle interval grow relative to its original length?"
+    },
+    "choices": [
+      {
+        "vi": "12%",
+        "en": "12%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khoảng giữa tăng 2 mm so với 10 mm ban đầu. Lấy 2 chia 10 được 0,2.",
+      "en": "The middle interval gains 2 mm over its initial 10 mm. Dividing 2 by 10 gives 0.2."
+    }
+  },
+  "apply": {
+    "vi": "Đặt thêm một dấu giữa hai dấu cuối trên hình ban đầu. Có đủ dữ liệu để xác định vị trí mới của nó không?",
+    "en": "Add a mark halfway along the last interval. Do we know exactly where it ends up?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 18H70M10 42H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12V24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 12V24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 12V24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 12V24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 36V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 36V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 36V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3141",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-succession",
+  "title": {
+    "vi": "Mảng xanh giảm có nghĩa là đất trống tăng không?",
+    "en": "Does a shrinking green segment mean more bare land?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-succession",
+        "tone": "gold",
+        "label": {
+          "vi": "Theo dõi cùng một bãi đất",
+          "en": "Track the same plot"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-community",
+        "tone": "blue",
+        "label": {
+          "vi": "Xanh là cỏ, cam là cây bụi",
+          "en": "Green represents grasses and orange shrubs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ hai nhóm đổi theo thời gian",
+          "en": "Group proportions change over time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi thanh gồm 20 ô khảo sát, mỗi ô xếp theo nhóm cây chiếm ưu thế. Ba lần ghi nhận có 16, 10 rồi 4 ô cỏ.",
+        "en": "Each bar represents 20 survey squares classified by dominant plants. The three surveys found 16, 10 and then 4 grass-dominated squares."
+      }
+    ],
+    [
+      {
+        "vi": "Số ô cây bụi tương ứng là 4, 10 và 16. Trong mô hình này không có ô đất trống.",
+        "en": "Shrub-dominated counts are 4, 10 and 16. This model has no bare squares."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sự thay đổi nhóm ưu thế gợi ý diễn thế. Ba lần khảo sát chưa cho biết nguyên nhân duy nhất.",
+    "en": "A shift in dominance suggests succession. Three surveys do not establish a unique cause."
+  },
+  "check": {
+    "question": {
+      "vi": "Lần cuối có bao nhiêu phần trăm ô do cây bụi chiếm ưu thế?",
+      "en": "What percentage of the final squares are shrub-dominated?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "80%",
+        "en": "80%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có 16 trong 20 ô màu cam. Phần xanh còn lại là 4 ô.",
+      "en": "Orange covers 16 of 20 squares. Four green squares remain."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thanh thứ tư nếu có 3 ô cỏ, 15 ô cây bụi và 2 ô trống.",
+    "en": "Draw a fourth bar for 3 grass, 15 shrub and 2 bare squares."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M74 12H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 30H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M50 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M10 48H26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/><path d=\"M26 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"/></svg>"
+  }
 }
 ];
