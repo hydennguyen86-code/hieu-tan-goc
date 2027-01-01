@@ -96976,5 +96976,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 5V54H42V5M58 5V54H92V5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H40V52H10ZM60 24H90V52H60Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 14H42M58 24H92\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3547",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-surface",
+  "title": {
+    "vi": "Giấy nào hút nước lên cao hơn?",
+    "en": "Which towel draws water higher?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-surface",
+        "tone": "gold",
+        "label": {
+          "vi": "Mao dẫn",
+          "en": "Capillary action"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước thấm vào giấy",
+          "en": "Water in paper"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh số đo",
+          "en": "Comparing measurements"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước làm ướt sợi giấy và dâng theo các khe nhỏ giữa các sợi.",
+        "en": "Water wets the paper fibres and rises through tiny gaps between them."
+      }
+    ],
+    [
+      {
+        "vi": "Nhúng hai dải giấy cùng độ sâu. Sau 30 giây, vệt ướt cao 3 cm ở A và 5 cm ở B tính từ mặt nước.",
+        "en": "Dip both strips equally deep. After 30 seconds the wet fronts are 3 cm above the water on A and 5 cm on B."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch cam đánh dấu mép ướt. Chiều cao chưa cho biết tổng lượng nước hút được.",
+    "en": "Orange marks show the wet fronts. Height alone cannot tell us the total amount absorbed."
+  },
+  "check": {
+    "question": {
+      "vi": "Lần đo này cho biết điều gì?",
+      "en": "What does this trial show?"
+    },
+    "choices": [
+      {
+        "vi": "Vệt ướt ở B cao hơn 2 cm",
+        "en": "The wet front on B is 2 cm higher"
+      },
+      {
+        "vi": "B hút nhiều hơn 2 gam nước",
+        "en": "B absorbs 2 grams more water"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hiệu hai độ cao là 5 − 3 = 2 cm. Muốn biết khối lượng nước cần cân giấy trước và sau.",
+      "en": "The height difference is 5 − 3 = 2 cm. To find water mass weigh each strip before and after."
+    }
+  },
+  "apply": {
+    "vi": "Thử lại với giấy khô mới. Vì sao cần bấm giờ như nhau cho cả hai dải?",
+    "en": "Repeat with fresh dry strips. Why use the same time for both strips?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 51H94M20 51V5H35V51M65 51V5H80V51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27.5 48V30M72.5 48V16\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 27H35M65 11H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3548",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-fingerprint",
+  "title": {
+    "vi": "Máy chấm công thấy bao nhiêu ô tín hiệu mạnh?",
+    "en": "How many cells give a strong signal on a time clock?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-fingerprint",
+        "tone": "gold",
+        "label": {
+          "vi": "Gờ và rãnh da",
+          "en": "Ridges and valleys"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-capacitor",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện dung từng ô",
+          "en": "Cell capacitance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ ô màu xanh",
+          "en": "Share of teal cells"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gờ da gần điện cực hơn rãnh nên điện dung tại đó lớn hơn khi các yếu tố khác như nhau.",
+        "en": "Skin ridges are closer to the electrode than valleys so capacitance is larger there under otherwise equal conditions."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình tô xanh mỗi ô có điện dung vượt ngưỡng. Đếm các ô xanh rồi chia cho tổng số ô.",
+        "en": "The model colours cells teal above a capacitance threshold. Divide their count by the total cell count."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một ô đo. Máy thật còn xét vị trí các ô.",
+    "en": "Each dot is a sensing cell. Real readers also use cell positions."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm số ô trong hình vượt ngưỡng?",
+      "en": "What percentage of cells in the picture exceed the threshold?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "75%",
+        "en": "75%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi hàng có 3 ô xanh trong 4 ô. Cả bảng có 9 trên 12 ô xanh.",
+      "en": "Each row has 3 teal cells out of 4. The grid has 9 out of 12."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đổi chỗ một ô xanh với một ô xám thì tỉ lệ và hình mẫu thay đổi thế nào?",
+    "en": "Swap one teal cell with one grey cell. What happens to the percentage and the pattern?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"23\" cy=\"12\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"41\" cy=\"12\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"59\" cy=\"12\" r=\"6\" fill=\"#94a3b8\"/><circle cx=\"77\" cy=\"12\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"23\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"41\" cy=\"30\" r=\"6\" fill=\"#94a3b8\"/><circle cx=\"59\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"77\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"23\" cy=\"48\" r=\"6\" fill=\"#94a3b8\"/><circle cx=\"41\" cy=\"48\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"59\" cy=\"48\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"77\" cy=\"48\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3549",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-laser",
+  "title": {
+    "vi": "Máy quét biết vạch nào rộng hơn bằng cách nào?",
+    "en": "How can a scanner tell which bar is wider?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-laser",
+        "tone": "gold",
+        "label": {
+          "vi": "Chùm laser",
+          "en": "Laser beam"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng phản xạ",
+          "en": "Reflected light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ quét",
+          "en": "Scanning speed"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máy quét đưa một đốm laser nhỏ ngang qua mã. Vạch đen thường phản xạ ít ánh sáng về đầu thu hơn nền trắng.",
+        "en": "A scanner sweeps a small laser spot across the code. Black bars usually return less light to the detector than white spaces."
+      }
+    ],
+    [
+      {
+        "vi": "Khi đốm sáng đi đều vuông góc với các vạch, độ rộng vạch bằng tốc độ nhân thời gian tín hiệu yếu.",
+        "en": "For a steady sweep perpendicular to the bars, bar width equals speed times the low signal duration."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên chỉ chiều quét. Vạch phải rộng gấp đôi vạch trái.",
+    "en": "The arrow shows the scan direction. The right bar is twice as wide as the left."
+  },
+  "check": {
+    "question": {
+      "vi": "Vạch trái cho tín hiệu yếu trong 2 mili giây. Vạch phải thì sao ở cùng tốc độ?",
+      "en": "The left bar gives a low signal for 2 milliseconds. What about the right at the same speed?"
+    },
+    "choices": [
+      {
+        "vi": "1 mili giây",
+        "en": "1 millisecond"
+      },
+      {
+        "vi": "4 mili giây",
+        "en": "4 milliseconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đốm sáng phải đi quãng đường gấp đôi nên mất thời gian gấp đôi.",
+      "en": "The spot travels twice as far so it takes twice as long."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tốc độ quét tăng gấp đôi, thời gian đi qua từng vạch thay đổi ra sao? Tỉ số hai thời gian có đổi không?",
+    "en": "Double the scan speed. How do both durations change? Does their ratio change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M18 9V51\" fill=\"none\" stroke=\"#172554\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 13V47\" fill=\"none\" stroke=\"#172554\" stroke-width=\"16\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 30H94L87 24M94 30L87 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
