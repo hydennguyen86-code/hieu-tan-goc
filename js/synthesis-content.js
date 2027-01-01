@@ -116512,5 +116512,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><path d=\"M50 22V36M44 30L50 36L56 30\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"43\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3769",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-fire",
+  "title": {
+    "vi": "Vì sao cán kim loại nóng dù ở xa ngọn lửa?",
+    "en": "Why can a metal handle get hot far from a flame?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-fire",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt từ sự cháy",
+          "en": "Heat from combustion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Dẫn nhiệt",
+          "en": "Conduction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Năng lượng truyền đi",
+          "en": "Energy transfer"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi nhiên liệu cháy, một phần năng lượng tỏa ra làm nóng đầu thanh kim loại.",
+        "en": "When fuel burns, some released energy heats one end of the metal bar."
+      }
+    ],
+    [
+      {
+        "vi": "Trong thanh, năng lượng truyền từ vùng nóng sang vùng lạnh hơn mà thanh vẫn đứng yên.",
+        "en": "Inside the stationary bar energy travels from hotter to cooler regions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên cam nằm trong thanh. Nó chỉ chiều truyền nhiệt khi đầu trái nóng hơn.",
+    "en": "The orange arrow inside the bar shows heat flow when the left end is hotter."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong mô hình, đầu phải nóng lên có chứng tỏ nó đang cháy không?",
+      "en": "Does warming at the right end prove it is burning?"
+    },
+    "choices": [
+      {
+        "vi": "Không, nhiệt có thể truyền dọc thanh.",
+        "en": "No, heat can travel along the bar."
+      },
+      {
+        "vi": "Có, lửa đã chạy dọc thanh.",
+        "en": "Yes, fire travelled down the bar."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nóng lên có thể do nhận năng lượng từ nơi khác mà không xảy ra phản ứng cháy tại đó.",
+      "en": "An object can warm by receiving energy without local combustion."
+    }
+  },
+  "apply": {
+    "vi": "Trên hình, thay đoạn giữa bằng vật liệu dẫn nhiệt kém cùng kích thước. Nếu chỉ xét dẫn nhiệt, đầu phải sẽ nóng lên nhanh hay chậm hơn?",
+    "en": "Replace the middle section on paper with a poor conductor of equal size. Considering conduction alone, will the right end warm faster or slower?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 34H93V44H7Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 30Q5 25 21 6Q20 15 27 19Q32 29 20 30Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 39H77M71 35L77 39L71 43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3770",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-goosebumps",
+  "title": {
+    "vi": "Nổi da gà có phải là nhiệt kế?",
+    "en": "Are goosebumps a thermometer?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-goosebumps",
+        "tone": "gold",
+        "label": {
+          "vi": "Lạnh hoặc xúc động",
+          "en": "Cold or emotion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu giao cảm",
+          "en": "Sympathetic signals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Dữ liệu cần thêm",
+          "en": "More evidence"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lạnh và cảm xúc mạnh đều có thể kích hoạt đường thần kinh giao cảm.",
+        "en": "Cold and strong emotions can both activate sympathetic pathways."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng một phản ứng dựng lông có thể bắt nguồn từ nhiều kích thích. Muốn phân biệt cần biết bối cảnh.",
+        "en": "Different stimuli can produce the same hair response. Context helps distinguish them."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai nhánh trái là hai nguyên nhân có thể có. Điểm phải là phản ứng quan sát được.",
+    "en": "Two left branches show possible causes. The right dot is the observed response."
+  },
+  "check": {
+    "question": {
+      "vi": "Một bạn nổi da gà khi nghe nhạc. Có chắc phòng vừa lạnh đi?",
+      "en": "A listener gets goosebumps. Must the room have cooled?"
+    },
+    "choices": [
+      {
+        "vi": "Chắc chắn nhiệt độ đã giảm.",
+        "en": "The temperature definitely fell."
+      },
+      {
+        "vi": "Chưa đủ dữ liệu.",
+        "en": "There is too little evidence."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bản nhạc cũng có thể gây xúc động. Chỉ nhìn da không đo được nhiệt độ phòng.",
+      "en": "Music can also evoke emotion. Skin appearance alone cannot measure room temperature."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bảng ghi thời điểm, nhiệt độ phòng và đoạn nhạc. Dữ liệu nào sẽ khiến giả thuyết phòng lạnh đi kém thuyết phục hơn?",
+    "en": "Log time, room temperature and musical passage. What observation would weaken the room cooling explanation?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 10H25L46 30L25 50H6M46 30H87M80 23L87 30L80 37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"10\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"8\" cy=\"50\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"91\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3771",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-leidenfrost",
+  "title": {
+    "vi": "Lớp hơi dưới giọt nước có đứng yên không?",
+    "en": "Is the vapour under a droplet stationary?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-leidenfrost",
+        "tone": "gold",
+        "label": {
+          "vi": "Đệm hơi",
+          "en": "Vapour cushion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt qua lớp hơi",
+          "en": "Heat across vapour"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối lượng hơi",
+          "en": "Vapour balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lớp hơi cản truyền nhiệt nhưng vẫn có nhiệt đi qua làm nước tiếp tục hóa hơi.",
+        "en": "The vapour impedes heat transfer but some heat still gets through and vaporises water."
+      }
+    ],
+    [
+      {
+        "vi": "Hơi mới bù cho hơi thoát ra hai bên. So lượng vào và ra trong cùng thời gian.",
+        "en": "New vapour replaces vapour escaping sideways. Compare amounts over the same time."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giọt xanh nằm trên tấm nóng màu cam. Mũi tên biểu diễn dòng hơi thoát ra, không phải dòng nhiệt.",
+    "en": "A teal drop sits above an orange hot plate. Arrows show escaping vapour, not heat flow."
+  },
+  "check": {
+    "question": {
+      "vi": "Mỗi nhịp mô phỏng tạo 3 đơn vị khối lượng hơi và mất 3. Khối lượng hơi trong đệm thay đổi thế nào?",
+      "en": "Each simulation tick adds three mass units of vapour and loses three. How does cushion mass change?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng 3 đơn vị.",
+        "en": "It gains three units."
+      },
+      {
+        "vi": "Giữ nguyên.",
+        "en": "It stays constant."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Biến thiên bằng lượng tạo ra trừ lượng thoát đi. Khối lượng ổn định vẫn có thể đi kèm dòng chảy.",
+      "en": "Change equals production minus escape. Steady mass can coexist with flow."
+    }
+  },
+  "apply": {
+    "vi": "Trong mô hình chỉ có hai dòng này, đệm có 8 đơn vị. Hai nhịp sau mỗi nhịp tạo 2 và mất 3. Lập bảng lượng còn lại sau từng nhịp.",
+    "en": "With only these two flows, start at eight units. For two ticks add two and lose three each tick. Tabulate the remaining mass after each tick."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 47H94V54H6Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 35C10 0 90 0 80 35Q50 38 20 35Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 41H12M18 37L12 41L18 45M55 41H88M82 37L88 41L82 45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
