@@ -1392,6 +1392,8 @@
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
     S('c8-sa-react', 'c8-salts', 'phản ứng và điều chế muối', 'reactions and preparation of salts', 'c8sa-p2 c8sa-a1 c8sa-a2 c8sa-a3'),
+    S('c8-dv-why', 'c8-sea-magnesium', 'vì sao thêm vôi thì magnesium tan trong nước biển lắng xuống thành chất rắn', 'why lime makes the magnesium in seawater settle out as a white solid', 'c8dv-c1 c8dv-p1 c8dv-p2 c8dv-p3 c8dv-a1'),
+    S('c8-dv-act', 'c8-sea-magnesium', 'tính số gam magnesium lấy được từ một bể nước biển, đọc bảng bốn loại vôi và chọn loại hợp', 'working out how many grams of magnesium come from a tank of seawater, reading a table of four limes and choosing one', 'c8dv-c2 c8dv-p4 c8dv-p5 c8dv-p6 c8dv-a2 c8dv-a3'),
     S('c8-fe-npk', 'c8-fertilizers', 'vai trò N, P, K và đọc nhãn phân bón', 'roles of N, P, K and reading fertilizer labels', 'c8fe-chk1 c8fe-p2 c8fe-p4 c8fe-a2'),
     S('c8-fe-safe', 'c8-fertilizers', 'bón phân đúng cách và bảo vệ môi trường', 'using fertilizers safely for the environment', 'c8fe-p1 c8fe-p3 c8fe-a1 c8fe-a3'),
     S('c8-ls-chem', 'c8-lab-safety', 'đọc nhãn và dùng hoá chất, dụng cụ an toàn', 'reading labels and handling chemicals and glassware safely', 'c8ls-c1 c8ls-p1 c8ls-p2 c8ls-p3 c8ls-p4'),
