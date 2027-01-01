@@ -2259,6 +2259,8 @@
     S('c8-ar-act', 'c8-acid-rain', 'xét tác hại của mưa acid và chọn cách giảm đúng chỗ', 'judging the harm of acid rain and choosing where to cut it', 'c8ar-c2 c8ar-p4 c8ar-p5 c8ar-p6 c8ar-a2 c8ar-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
     S('c8-sa-react', 'c8-salts', 'phản ứng và điều chế muối', 'reactions and preparation of salts', 'c8sa-p2 c8sa-a1 c8sa-a2 c8sa-a3'),
+    S('c8-tc-why', 'c8-hydroponic-ab', 'vì sao hai chai phân thuỷ canh không được rót thẳng vô nhau', 'why hydroponic plant food comes in two separate bottles', 'c8tc-c1 c8tc-p1 c8tc-p2 c8tc-p3 c8tc-a1'),
+    S('c8-tc-act', 'c8-hydroponic-ab', 'tính số gam cặn sinh ra, đọc bảng bốn bình dung dịch và chọn bình hợp cho rau', 'working out the grams of solid that form, reading a table of four nutrient solutions and choosing one', 'c8tc-c2 c8tc-p4 c8tc-p5 c8tc-p6 c8tc-a2 c8tc-a3'),
     S('c8-mm-why', 'c8-cuttlebone', 'vì sao con chim cần cục trắng ấy và chuyện gì xảy ra trong dạ dày nó', 'why bird keepers hang this white piece in the cage', 'c8mm-c1 c8mm-p1 c8mm-p2 c8mm-p3 c8mm-a1'),
     S('c8-mm-act', 'c8-cuttlebone', 'tính miếng mai có bao nhiêu phần trăm calcium carbonate, đọc bảng bốn cục khoáng và chọn cục hợp', 'working out how much of it is calcium carbonate, reading a table of four mineral blocks and choosing one', 'c8mm-c2 c8mm-p4 c8mm-p5 c8mm-p6 c8mm-a2 c8mm-a3'),
     S('c8-hd-why', 'c8-alum-water', 'vì sao một nhúm phèn chua làm xô nước sông đục ngầu trong lại sau nửa giờ', 'how a pinch of alum makes muddy river water turn clear in half an hour', 'c8hd-c1 c8hd-p1 c8hd-p2 c8hd-p3 c8hd-a1'),
