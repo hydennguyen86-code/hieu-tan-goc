@@ -221,7 +221,7 @@
   /* figP4 (numeric): 600/min, 2,5 mm, 3 m -> ? s, ZERO answers/intermediates */
   var figP4 = card(
     rect(8, 18, 120, 66, '#e0f2fe', '#0284c7', 2, 10) +
-    lab(68, 46, '600/ph', '600/m', BLUE) +
+    lab(68, 46, '600/ph', '600/min', BLUE) +
     rect(140, 18, 120, 66, '#fef3c7', FABRIC_S, 2, 10) +
     lab(200, 46, '2,5 mm', '2.5 mm', AMBER) +
     rect(272, 18, 120, 66, '#dcfce7', GREEN, 2, 10) +
