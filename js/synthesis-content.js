@@ -106480,5 +106480,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"13\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"13\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"13\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"47\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"47\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"47\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3655",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-halogenlamp",
+  "title": {
+    "vi": "Wolfram quay về dây tóc có đúng chỗ cũ không?",
+    "en": "Does tungsten return to its original spot on a filament?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-halogenlamp",
+        "tone": "gold",
+        "label": {
+          "vi": "Chu trình halogen",
+          "en": "Halogen cycle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-metals",
+        "tone": "blue",
+        "label": {
+          "vi": "Dây tóc kim loại",
+          "en": "Metal filament"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối vật chất",
+          "en": "Material balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Wolfram bay khỏi dây nóng có thể tạo hợp chất với halogen rồi được đưa trở lại vùng dây tóc.",
+        "en": "Tungsten leaving the hot filament can form a halogen compound and return to the filament region."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, đoạn trái mất 5 đơn vị wolfram. Cả 5 trở về nhưng chỉ 2 vào đoạn trái, 3 vào đoạn phải.",
+        "en": "In the model the left segment loses 5 tungsten units. All return but only 2 go left while 3 go right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là dây tóc. Mũi tên mô tả một đường đi từ đoạn trái về đoạn phải.",
+    "en": "Orange is the filament. Arrows illustrate one route from the left segment to the right."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau chu trình, đoạn trái thay đổi ra sao?",
+      "en": "How does the left segment change after the cycle?"
+    },
+    "choices": [
+      {
+        "vi": "Giảm 3 đơn vị",
+        "en": "Loses 3 units"
+      },
+      {
+        "vi": "Không đổi",
+        "en": "No change"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đoạn trái mất 5 và nhận lại 2. Tổng cả dây không đổi trong ví dụ nhưng vật chất phân bố lại.",
+      "en": "The left loses 5 and regains 2. Total filament mass stays constant in this example but is redistributed."
+    }
+  },
+  "apply": {
+    "vi": "Vì sao biết tổng lượng wolfram chưa đủ để khẳng định dây tóc dày đều?",
+    "en": "Why is total tungsten insufficient to confirm uniform filament thickness?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30Q12 6 50 6Q88 6 88 30Q88 54 50 54Q12 54 12 30Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 30H75\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 26L35 12L31 17M35 12L39 17M65 12V26L61 21M65 26L69 21\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3656",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-oneway",
+  "title": {
+    "vi": "Kính vừa phản xạ vừa truyền sáng thì phần còn lại đi đâu?",
+    "en": "Where does the rest of the light go in a partial mirror?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-oneway",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính bán phản xạ",
+          "en": "Partial mirror"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Tia phản xạ",
+          "en": "Reflected ray"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ năng lượng",
+          "en": "Energy percentages"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một chùm sáng chiếu tới kính. Một phần quay lại phía nguồn và một phần đi qua kính.",
+        "en": "A beam reaches the pane. Part returns to the source side and part crosses the pane."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình bỏ qua tán xạ. Trong 100 đơn vị năng lượng tới, 55 phản xạ và 35 truyền qua. Kính hấp thụ phần còn lại.",
+        "en": "Ignoring scattering, 55 of 100 incident energy units reflect and 35 pass through. The pane absorbs the rest."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tia tới từ trái trên. Xanh phía dưới là tia phản xạ, cam là tia truyền qua. Độ dài không chỉ năng lượng.",
+    "en": "Light arrives from upper left. Lower teal shows reflection and orange transmission. Length does not encode energy."
+  },
+  "check": {
+    "question": {
+      "vi": "Kính hấp thụ bao nhiêu phần trăm năng lượng tới?",
+      "en": "What percentage of incident energy is absorbed?"
+    },
+    "choices": [
+      {
+        "vi": "45%",
+        "en": "45%"
+      },
+      {
+        "vi": "10%",
+        "en": "10%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "100 − 55 − 35 = 10. Phần không phản xạ gồm cả phần truyền qua và phần hấp thụ.",
+      "en": "100 − 55 − 35 = 10. Unreflected energy includes both transmission and absorption."
+    }
+  },
+  "apply": {
+    "vi": "Nếu năng lượng tới tăng gấp đôi và mọi tỉ lệ giữ nguyên, lượng hấp thụ và phần trăm hấp thụ thay đổi thế nào?",
+    "en": "Double incoming energy at fixed fractions. What changes in absorbed energy and percentage?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 6V54\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 12L50 30L9 48M16 41L9 48L19 49\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30L91 48L81 49M91 48L84 41\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3657",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-paint",
+  "title": {
+    "vi": "Sơn khô đi thì phần nào rời khỏi tấm biển?",
+    "en": "What leaves a painted sign as it dries?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-paint",
+        "tone": "gold",
+        "label": {
+          "vi": "Sơn nước",
+          "en": "Water based paint"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Màng polymer",
+          "en": "Polymer film"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng theo thời gian",
+          "en": "Mass over time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình chỉ nước bay hơi. Các hạt polymer tiến sát nhau và tạo màng giữ bột màu trên tấm biển.",
+        "en": "In this model only water evaporates. Polymer particles come together to form a film holding pigment on the sign."
+      }
+    ],
+    [
+      {
+        "vi": "Sau khi trừ khối lượng tấm biển, bốn lần cân lớp sơn cho 20, 10, 6 và 6 g.",
+        "en": "After subtracting the sign mass the four paint readings are 20, 10, 6 and 6 g."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều cao là khối lượng sơn còn lại. Bốn chấm cách đều về thời gian.",
+    "en": "Height shows remaining paint mass. Dots are equally spaced in time."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ lần cân đầu đến lần cuối đã có bao nhiêu nước bay hơi?",
+      "en": "How much water evaporated between the first and last readings?"
+    },
+    "choices": [
+      {
+        "vi": "6 g",
+        "en": "6 g"
+      },
+      {
+        "vi": "14 g",
+        "en": "14 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khối lượng giảm 20 − 6 = 14 g. Sáu gam là phần còn trên biển ở lần cân cuối.",
+      "en": "Mass fell by 20 − 6 = 14 g. Six grams remained on the sign at the last reading."
+    }
+  },
+  "apply": {
+    "vi": "Nếu một ít sơn rơi khỏi biển giữa hai lần cân, con có còn quy toàn bộ khối lượng giảm cho nước không?",
+    "en": "If some paint fell off between readings, could all mass loss still be attributed to water?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 10L37 30L62 38L87 38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"37\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"38\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"38\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
