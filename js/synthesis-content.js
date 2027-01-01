@@ -112816,5 +112816,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12Q8 47 45 47Q82 47 82 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"26\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"34\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"26\" r=\"6\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3727",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-bonding",
+  "title": {
+    "vi": "Vì sao công thức calcium chloride có hai chloride?",
+    "en": "Why does calcium chloride need two chloride ions?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-bonding",
+        "tone": "gold",
+        "label": {
+          "vi": "Liên kết ion",
+          "en": "Ionic bonding"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-salts",
+        "tone": "blue",
+        "label": {
+          "vi": "Công thức muối",
+          "en": "Salt formula"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng điện tích",
+          "en": "Charge sum"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Muối calcium chloride gồm ion Ca²⁺ và Cl⁻. Tinh thể trung hòa điện dù từng ion có điện tích.",
+        "en": "Calcium chloride contains calcium and chloride ions. The crystal is neutral even though the ions are charged."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi Ca²⁺ góp hai điện tích dương. Mỗi Cl⁻ góp một điện tích âm nên cần hai Cl⁻ để cân bằng.",
+        "en": "Each calcium ion contributes two positive charges. Each chloride contributes one negative charge so two chlorides balance it."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ biểu diễn tỉ lệ ion, không phải một phân tử riêng lẻ. Xanh là calcium, cam là chloride.",
+    "en": "The drawing shows an ion ratio rather than a discrete molecule. Teal is calcium and orange is chloride."
+  },
+  "check": {
+    "question": {
+      "vi": "Ba ion Ca²⁺ cần bao nhiêu Cl⁻ để trung hòa?",
+      "en": "How many chloride ions balance three calcium ions?"
+    },
+    "choices": [
+      {
+        "vi": "6",
+        "en": "6"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba lần +2 là +6. Sáu lần −1 là −6. Tổng bằng không.",
+      "en": "Three times positive two gives six. Six negative unit charges cancel it."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thay Ca²⁺ bằng Na⁺, tỉ lệ số ion dương và âm thay đổi thế nào?",
+    "en": "Replace calcium with sodium ions of charge +1. How does the positive to negative ion ratio change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"12\" fill=\"#0f766e\"/><circle cx=\"17\" cy=\"30\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"30\" r=\"9\" fill=\"#c2410c\"/><path d=\"M12 30H22M78 30H88M41 30H47M44 27V33M53 30H59M56 27V33\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3728",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-salts",
+  "title": {
+    "vi": "Muối tan trong nước có luôn cho pH bằng 7?",
+    "en": "Does a dissolved salt always give pH 7?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-salts",
+        "tone": "gold",
+        "label": {
+          "vi": "Muối trong nước",
+          "en": "Salts in water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-acids-bases",
+        "tone": "blue",
+        "label": {
+          "vi": "Tính base",
+          "en": "Basicity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-ph",
+        "tone": "green",
+        "label": {
+          "vi": "Thang pH",
+          "en": "pH scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong nước, ion carbonate có thể nhận proton từ nước, tạo bicarbonate và OH⁻. Vì vậy dung dịch sodium carbonate có tính base.",
+        "en": "Carbonate ions can accept protons from water to form bicarbonate and hydroxide. Sodium carbonate solution is therefore basic."
+      }
+    ],
+    [
+      {
+        "vi": "Ở 25 °C, dung dịch sodium chloride loãng trong mô hình gần trung tính. So hai dung dịch với mốc pH 7.",
+        "en": "At 25 degrees Celsius the model dilute sodium chloride solution is nearly neutral. Compare both solutions with pH 7."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục pH tăng từ trái sang phải. Chấm xanh ở mốc 7, cam ở phía lớn hơn 7.",
+    "en": "The pH axis increases to the right. Teal marks 7 and orange is above 7."
+  },
+  "check": {
+    "question": {
+      "vi": "Chấm nào phù hợp với dung dịch sodium carbonate?",
+      "en": "Which dot fits the sodium carbonate solution?"
+    },
+    "choices": [
+      {
+        "vi": "Chấm xanh",
+        "en": "Teal dot"
+      },
+      {
+        "vi": "Chấm cam",
+        "en": "Orange dot"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ion OH⁻ tạo thêm làm pH cao hơn mốc trung tính. Tên gọi muối chưa cho biết pH.",
+      "en": "Extra hydroxide raises pH above neutral. The word salt alone does not specify pH."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm chấm biểu diễn dung dịch có pH 5, cần đặt nó ở bên nào của vạch giữa?",
+    "en": "Where would a solution of pH 5 lie relative to the centre mark?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92M50 20V40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3729",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-soap",
+  "title": {
+    "vi": "Vì sao đầu xà phòng quay ra khỏi giọt dầu?",
+    "en": "Why do soap heads face away from an oil droplet?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-soap",
+        "tone": "gold",
+        "label": {
+          "vi": "Xà phòng",
+          "en": "Soap"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "blue",
+        "label": {
+          "vi": "Đuôi kị nước",
+          "en": "Hydrophobic tails"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-mixtures",
+        "tone": "green",
+        "label": {
+          "vi": "Dầu phân tán trong nước",
+          "en": "Oil dispersed in water"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đuôi hydrocarbon ít tương tác với nước nên hướng vào dầu. Đầu mang điện tương tác thuận lợi với nước bên ngoài.",
+        "en": "Hydrocarbon tails interact poorly with water and point into oil. Charged heads interact favourably with surrounding water."
+      }
+    ],
+    [
+      {
+        "vi": "Khi nhiều phân tử bao quanh giọt, các đầu cùng dấu có thể đẩy nhau giữa các giọt, giúp hạn chế giọt nhập lại.",
+        "en": "When molecules coat droplets, like-charged heads on different droplets can repel and hinder merging."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là dầu, nét xám là đuôi, chấm xanh là đầu. Nước ở ngoài vòng chấm.",
+    "en": "Orange is oil, grey lines are tails and teal dots are heads. Water surrounds the ring."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần nào của xà phòng tiếp xúc nhiều với nước trong hình?",
+      "en": "Which part of soap has most contact with water here?"
+    },
+    "choices": [
+      {
+        "vi": "Đuôi hydrocarbon",
+        "en": "Hydrocarbon tail"
+      },
+      {
+        "vi": "Đầu mang điện",
+        "en": "Charged head"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đầu nằm ngoài giọt dầu. Đuôi cắm vào vùng dầu giúp phân tử nằm ở mặt phân cách.",
+      "en": "The heads face out and tails extend into oil, placing the molecules at the interface."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một giọt bên cạnh. Khi hai giọt tiến gần, phần nào của hai lớp xà phòng gặp nhau trước?",
+    "en": "Draw a neighbouring droplet. Which parts of their soap coatings approach each other first?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"14\" fill=\"#c2410c\"/><path d=\"M50 20V7M50 40V53M40 30H27M60 30H73M43 23L34 14M57 23L66 14M43 37L34 46M57 37L66 46\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"53\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"46\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"46\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
