@@ -100936,5 +100936,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H32V10H90M32 30V41H60V29H90M60 41V51H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"51\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3592",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-screw",
+  "title": {
+    "vi": "Vít nâng lợi về lực có tạo thêm năng lượng?",
+    "en": "Does a screw lift create energy by multiplying force?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-screw",
+        "tone": "gold",
+        "label": {
+          "vi": "Vít nâng",
+          "en": "Screw lift"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Công có ích",
+          "en": "Useful work"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu suất",
+          "en": "Efficiency"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tay quay đi xa để vật nặng chỉ nhích lên một đoạn ngắn. Công nâng bằng trọng lượng nhân độ cao tăng thêm.",
+        "en": "The handle moves far while the load rises slightly. Lifting work equals weight times height gained."
+      }
+    ],
+    [
+      {
+        "vi": "Nâng vật nặng 200 N lên 0,02 m cần 4 J công có ích. Tay quay nhận 5 J.",
+        "en": "Raising a 200 N load by 0.02 m gives 4 J of useful work. The handle receives 5 J."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các nét xiên gợi ren vít. Mũi tên chỉ chiều vật đi lên.",
+    "en": "Sloping strokes represent threads. The arrow shows load movement."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm công đầu vào dùng để nâng vật?",
+      "en": "What share of input work lifts the load?"
+    },
+    "choices": [
+      {
+        "vi": "125%",
+        "en": "125%"
+      },
+      {
+        "vi": "80%",
+        "en": "80%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy 4 chia 5 được 0,8. Trong mô hình, 1 J còn lại chuyển thành nhiệt do ma sát.",
+      "en": "Four divided by five gives 0.8. In this model friction turns the remaining joule into heat."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ma sát giảm và công đầu vào chỉ còn 4,5 J cho cùng lần nâng, hiệu suất thay đổi thế nào?",
+    "en": "If friction falls and input drops to 4.5 J for the same lift, how does efficiency change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 7V51M20 13H80M38 22L62 28M38 31L62 37M38 40L62 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M83 47V24L78 30M83 24L88 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3593",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-biofuel",
+  "title": {
+    "vi": "Pha thêm dầu diesel có làm mất nhiên liệu sinh học?",
+    "en": "Does adding diesel remove biofuel?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-biofuel",
+        "tone": "gold",
+        "label": {
+          "vi": "Biodiesel",
+          "en": "Biodiesel"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-fuels",
+        "tone": "blue",
+        "label": {
+          "vi": "Pha nhiên liệu",
+          "en": "Fuel blending"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần trăm thể tích",
+          "en": "Volume percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, 10 lít hỗn hợp chứa 2 lít biodiesel và 8 lít diesel khoáng.",
+        "en": "The model starts with 10 litres containing 2 litres of biodiesel and 8 litres of petroleum diesel."
+      }
+    ],
+    [
+      {
+        "vi": "Thêm 10 lít diesel khoáng. Giả sử thể tích cộng được và không có hao hụt.",
+        "en": "Add 10 litres of petroleum diesel. Assume additive volumes and no losses."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi thanh biểu diễn toàn bộ hỗn hợp ở một thời điểm. Cam là tỉ lệ biodiesel trước và sau khi pha.",
+    "en": "Each bar represents the entire mixture at one stage. Orange gives the biodiesel fraction before and after blending."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi pha, biodiesel chiếm bao nhiêu theo thể tích?",
+      "en": "What is the final biodiesel volume percentage?"
+    },
+    "choices": [
+      {
+        "vi": "10%",
+        "en": "10%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Vẫn có 2 lít biodiesel nhưng tổng tăng thành 20 lít. Tỉ lệ giảm một nửa.",
+      "en": "Biodiesel remains at 2 litres but total volume rises to 20 litres. The share halves."
+    }
+  },
+  "apply": {
+    "vi": "Trên hai biểu đồ dùng cùng thang lít, phần cam sẽ dài bằng nhau hay khác nhau?",
+    "en": "On charts using the same litre scale would the orange lengths match?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V24H10ZM10 36H90V50H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H26V24H10ZM10 36H18V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3594",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-runlantern",
+  "title": {
+    "vi": "Đèn kéo quân cần gió hay chỉ cần sáng?",
+    "en": "Does a revolving lantern need airflow or just light?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-runlantern",
+        "tone": "gold",
+        "label": {
+          "vi": "Cánh đèn nghiêng",
+          "en": "Tilted vanes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Đối lưu",
+          "en": "Convection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-energy-forms",
+        "tone": "green",
+        "label": {
+          "vi": "Chuyển hóa năng lượng",
+          "en": "Energy conversion"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Không khí nóng nhẹ hơn không khí xung quanh nên đi lên. Cánh nghiêng đổi hướng dòng khí và chịu lực làm quay trục.",
+        "en": "Warm air is less dense than surrounding air and rises. Tilted vanes deflect it and experience a turning force."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, thay nguồn nóng bằng đèn sáng tương đương nhưng gần như không làm nóng không khí. Dòng đối lưu yếu đi.",
+        "en": "In the model an equally bright lamp barely warms the air. This weakens convection."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam chỉ dòng khí đi lên. Hai nét nghiêng minh họa các cánh trong cùng một dãy khi trải phẳng.",
+    "en": "Orange shows rising air. Slanted strokes show adjacent vanes in an unrolled row."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu không có gió ngoài, chuyển động quay sẽ thế nào khi đối lưu yếu đi?",
+      "en": "Without external wind what happens as convection weakens?"
+    },
+    "choices": [
+      {
+        "vi": "Quay chậm dần do ma sát",
+        "en": "Friction slows the rotation"
+      },
+      {
+        "vi": "Giữ nguyên vì độ sáng không đổi",
+        "en": "Brightness keeps speed unchanged"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ánh sáng giúp thấy bóng. Dòng khí mới cung cấp cơ năng để bù phần mất do ma sát.",
+      "en": "Light makes shadows visible. Airflow supplies mechanical energy to offset friction."
+    }
+  },
+  "apply": {
+    "vi": "Trong mô phỏng, đảo hướng nghiêng mọi cánh và giữ dòng khí đi lên. Dự đoán chiều quay.",
+    "en": "In a simulation reverse every vane tilt while keeping the updraft. Predict the rotation direction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M16 10L42 22M58 10L84 22M50 8V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 49V27L24 32M28 27L32 32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 49V27L66 32M70 27L74 32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
