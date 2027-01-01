@@ -1934,6 +1934,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-ki-why', 'p8-window-fog', 'vì sao trời mưa, xe đóng kín cửa mà mặt trong kính lại phủ một lớp trắng mờ', 'where the white mist inside a car window comes from on a rainy day', 'p8ki-c1 p8ki-p1 p8ki-p2 p8ki-p3 p8ki-a1'),
+    S('p8-ki-act', 'p8-window-fog', 'tính lượng nước đọng lên kính, đọc bảng bốn cách làm trong kính và chọn cách hợp', 'working out how much water settles on the glass, reading a table of four ways to clear it and choosing one', 'p8ki-c2 p8ki-p4 p8ki-p5 p8ki-p6 p8ki-a2 p8ki-a3'),
     S('p8-nd-why', 'p8-glue-gun', 'vì sao thanh keo cứng chui vô súng lại chảy ra thành giọt, rồi nằm trên tờ bìa một chút là cứng lại', 'how a hard glue stick flows out of a glue gun and is hard again within a minute', 'p8nd-c1 p8nd-p1 p8nd-p2 p8nd-p3 p8nd-a1'),
     S('p8-nd-act', 'p8-glue-gun', 'tính thời gian súng nóng lên, đọc bảng bốn loại keo và chọn loại hợp', 'working out how long the gun takes to heat up, reading a table of four glues and choosing one', 'p8nd-c2 p8nd-p4 p8nd-p5 p8nd-p6 p8nd-a2 p8nd-a3'),
     S('p8-pd-why', 'p8-thermos', 'vì sao cái phích không có điện mà giữ nước nóng qua đêm', 'how a flask with no power keeps water hot from evening to morning', 'p8pd-c1 p8pd-p1 p8pd-p2 p8pd-p3 p8pd-a1'),
