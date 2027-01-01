@@ -237,8 +237,8 @@
             type: 'callout',
             kind: 'model',
             text: q(
-              'Các mốc bù nước thể thao là số tham khảo cho người lớn; học sinh tập nặng cần người lớn theo dõi. Nếu chóng mặt, muốn ngất hay lơ mơ: dừng ngay, vào chỗ mát, gọi người lớn.',
-              'Sports rehydration benchmarks are adult reference values; students need adult supervision. If dizzy, faint or confused, stop immediately, move to shade, and call an adult.'
+              'Các mốc bù nước là số tham khảo cho người lớn; con tập nặng cần người lớn theo dõi. Nếu chóng mặt: dừng ngay, vào chỗ mát, gọi người lớn. Ai lơ mơ hay ngất: gọi 115, làm mát, không cho uống nước.',
+              'Sports rehydration benchmarks are adult reference values; students need adult supervision. If dizzy, stop at once, move to shade and call an adult. If someone is confused or faints: call 115, cool them down, give no drink.'
             )
           },
           {

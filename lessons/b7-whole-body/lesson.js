@@ -445,8 +445,8 @@
             '**“Sweat is just spare water, so losing lots is fine.”** Wrong. That water comes from your body. Lose a lot without drinking and you run short of water.') },
           { type: 'callout', kind: 'myth', text: q('**“Cơ thể là các bộ phận cộng lại, hỏng một cái không sao.”** Hỏng mang thì cá chết vì mọi tế bào thiếu oxygen. Con thử đoán: tách tế bào khỏi cơ thể thì sao?',
             '**“A body is just parts added up; losing one is fine.”** Damage a fish\'s gills and it dies because every cell lacks oxygen. Now guess: what if a cell is taken out of the body?') },
-          { type: 'callout', kind: 'tip', text: q('Trước và sau khi tập, con uống từng ngụm nước. Nếu da khô nóng, chóng mặt mà không đổ mồ hôi, phải nghỉ ngay và nói người lớn.',
-            'Drink a few sips of water before and after practice. If your skin turns dry and hot and you feel dizzy without sweating, stop at once and tell an adult.') }
+          { type: 'callout', kind: 'tip', text: q('Trước và sau khi tập, con uống từng ngụm nước. Nếu chóng mặt, da nóng ran: nghỉ ngay chỗ mát, báo người lớn. Ai lơ mơ hay ngất: gọi 115, làm mát, không cho uống nước.',
+            'Drink a few sips of water before and after practice. If you feel dizzy or your skin is burning hot, rest in the shade at once and tell an adult. If someone is confused or faints: call 115, cool them down, give no drink.') }
         ]
       },
 

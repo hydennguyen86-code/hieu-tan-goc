@@ -367,7 +367,7 @@
               {
                 svg: picWaspCalm,
                 alt: q('Trái: đứng yên và đi chậm ra xa khi ong bay quanh. Phải: thấy tổ ong thì báo người lớn.', 'Left: stand still and walk away slowly when a wasp nears. Right: report nests to an adult.'),
-                text: q('Khi ong bay quanh: giữ bình tĩnh, đứng yên rồi đi chậm ra xa; thấy tổ ong thì báo người lớn xử lí.', 'When a wasp flies nearby, stay calm, stand still then walk slowly away; report any nest to an adult.')
+                text: q('Vài con bay quanh: đi chậm ra xa. Cả đàn lao ra đốt: che đầu mặt, chạy nhanh vào nhà, đóng cửa.', 'A few flying nearby: walk slowly away. A whole swarm attacking: shield your head and face, run indoors and shut the door.')
               },
               {
                 svg: picEmergency115,
@@ -391,7 +391,7 @@
                 { text: q('Ong chỉ đốt người đứng yên, không đốt người đang đi', 'Wasps sting people standing still, never people walking'),
                   feedback: q('Ong đốt vì thấy tổ bị đe doạ, dù người đó đứng hay đi. Khoảng cách tới tổ mới quan trọng.', 'Wasps sting because the nest seems threatened, whether you stand or walk. Distance from the nest is what matters.') }
               ],
-              explain: q('Mùi báo động bật tập tính bảo vệ tổ ở những con ong gần đó. Đi xa tổ trước, rồi mới nhờ người lớn xem vết đốt.', 'Alarm scent switches on nest defence in wasps nearby. Move away from the nest first, then ask an adult to look at the sting.')
+              explain: q('Mùi báo động bật tập tính bảo vệ tổ ở những con ong gần đó. Đi xa tổ trước, rồi mới báo người lớn về tổ ong và vết đốt. Cả đàn đuổi theo thì chạy vào nhà, đừng nhảy xuống nước.', 'Alarm scent switches on nest defence in wasps nearby. Move away first, then tell an adult about the nest and the sting. If the swarm chases you, run indoors; do not jump into water.')
             }
           },
           {
@@ -424,7 +424,7 @@
           { svg: picBeetleLight, alt: q('Kiến ba khoang bay về phía đèn đêm.', 'Rove beetles flying toward a night lamp.'), text: q('Kiến ba khoang có tập tính bay về phía ánh đèn vào ban đêm.', 'Rove beetles tend to fly toward light sources at night.') },
           { svg: picPederin, alt: q('So sánh đập miết và thổi gạt nhẹ.', 'Comparing crushing against blowing off.'), text: q('Độc tố pederin nằm trong thân kiến ba khoang, không phải từ vết cắn.', 'Pederin sits inside the beetle\'s body rather than coming from a bite.') },
           { svg: picPheromone, alt: q('Ong gần tổ phát mùi báo động gọi đàn.', 'Wasp near nest emitting alarm pheromone.'), text: q('Đập ong gần tổ dễ phát mùi báo động gọi thêm ong tới.', 'Swatting near a nest can release alarm scent drawing nestmates.') },
-          { svg: picWaspCalm, alt: q('Đứng yên đi chậm và báo người lớn khi thấy tổ.', 'Stand still, walk slowly and report nests.'), text: q('Ong bay quanh: đứng yên, đi chậm; thấy tổ báo người lớn.', 'Near a wasp: stay still, walk slowly; report nests to adults.') },
+          { svg: picWaspCalm, alt: q('Đứng yên đi chậm và báo người lớn khi thấy tổ.', 'Stand still, walk slowly and report nests.'), text: q('Vài con ong: đi chậm ra xa. Cả đàn đuổi: chạy nhanh vào nhà.', 'A few wasps: walk slowly away. A whole swarm chasing: run indoors.') },
           { svg: picEmergency115, alt: q('Lấy ngòi sớm và theo dõi dấu hiệu nặng sau ong đốt.', 'Prompt stinger removal and watching for severe signs.'), text: q('Sau ong đốt, cần lấy ngòi sớm và theo dõi dấu hiệu bất thường.', 'After a sting, remove any stinger fast and watch for unusual signs.') }
         ],
         links: [
