@@ -114928,5 +114928,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H42V50H8ZM58 10H92V50H58Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"20\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"20\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><path d=\"M82 30L94 18M85 18H94V27\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3751",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-arrhenius",
+  "title": {
+    "vi": "Cùng mức phai màu, thời gian ngắn hơn nói lên điều gì?",
+    "en": "What does a shorter time to equal fading imply?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-arrhenius",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt độ và tốc độ",
+          "en": "Temperature and rate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-rate",
+        "tone": "blue",
+        "label": {
+          "vi": "Mức biến đổi",
+          "en": "Extent of change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Đo thời gian",
+          "en": "Elapsed time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, hai mẫu màu giống nhau chỉ khác nhiệt độ. Khi năng lượng hoạt hóa dương, tăng nhiệt độ thường làm tăng hằng số tốc độ.",
+        "en": "Two model dyes differ only in temperature. With positive activation energy warming usually raises the rate constant."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu ấm đạt cùng mức phai sau 10 ngày, mẫu mát sau 30 ngày. So tốc độ trung bình tới mốc này.",
+        "en": "The warm sample reaches the same fading after ten days and the cool one after thirty. Compare average rates to that point."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều cao biểu diễn mức đã phai. Cam là mẫu ấm, xanh là mẫu mát. Vạch ngang là mốc so sánh.",
+    "en": "Height shows fading. Orange is warm and teal cool. The horizontal line is the comparison target."
+  },
+  "check": {
+    "question": {
+      "vi": "Tốc độ phai trung bình của mẫu ấm gấp mấy lần mẫu mát?",
+      "en": "How many times the cool rate is the warm average rate?"
+    },
+    "choices": [
+      {
+        "vi": "3 lần",
+        "en": "3 times"
+      },
+      {
+        "vi": "20 lần",
+        "en": "20 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cùng mức biến đổi nên tỉ số tốc độ là 30 chia 10. Hiệu 20 ngày không phải tỉ số.",
+      "en": "For equal change the rate ratio is thirty divided by ten. The twenty-day difference is not a ratio."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mẫu ấm còn nhận nhiều ánh sáng hơn, vì sao khó tách tác động của nhiệt độ?",
+    "en": "If the warm sample also received more light, why is the temperature effect harder to isolate?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V50H92M10 18H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L30 18L40 12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L70 18L90 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3752",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-secretink",
+  "title": {
+    "vi": "Mực chỉ thị có thể ẩn chữ khi nền cùng màu không?",
+    "en": "Can indicator writing disappear against a matching background?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-secretink",
+        "tone": "gold",
+        "label": {
+          "vi": "Mực chỉ thị",
+          "en": "Indicator ink"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-ph",
+        "tone": "blue",
+        "label": {
+          "vi": "Thang pH",
+          "en": "pH scale"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Phân loại kết quả",
+          "en": "Classifying results"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, mực màu cam ở pH dưới 5 và xanh ở pH trên 9. Không dự đoán màu ở khoảng giữa.",
+        "en": "In the simulation ink is orange below pH 5 and teal above pH 9. No colour is specified in between."
+      }
+    ],
+    [
+      {
+        "vi": "Nền giấy xanh không đổi màu. Khi mực có cùng màu và độ sáng với nền, chữ khó phân biệt.",
+        "en": "The teal paper keeps its colour. Writing is hard to distinguish when ink matches the colour and brightness of the paper."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai chấm là màu mực tại pH 4 và 10, theo thứ tự từ trái sang phải. Vạch giữa ở pH 7.",
+    "en": "Dots show ink at pH 4 and 10 from left to right. The centre tick marks pH 7."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở mức nào chữ dễ lẫn vào nền xanh hơn?",
+      "en": "At which level does writing blend into the teal background?"
+    },
+    "choices": [
+      {
+        "vi": "pH 4",
+        "en": "pH 4"
+      },
+      {
+        "vi": "pH 10",
+        "en": "pH 10"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ở pH 10 mực xanh giống nền. Không thấy chữ không có nghĩa là mực đã biến mất.",
+      "en": "At pH 10 ink matches the teal background. Invisible writing does not imply the ink is gone."
+    }
+  },
+  "apply": {
+    "vi": "Với dữ kiện hiện có, con có thể khẳng định màu mực tại pH 7 không? Vì sao?",
+    "en": "Can the given information establish the ink colour at pH 7? Why?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92M50 23V37\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"77\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3753",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-patina",
+  "title": {
+    "vi": "Tượng đồng có thể nặng thêm khi bề mặt bị oxi hóa không?",
+    "en": "Can a copper statue gain mass as its surface oxidises?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-patina",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp phủ trên đồng",
+          "en": "Copper patina"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-redox",
+        "tone": "blue",
+        "label": {
+          "vi": "Oxi hóa",
+          "en": "Oxidation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Đo khối lượng",
+          "en": "Mass measurement"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi đồng phản ứng với các chất trong môi trường, sản phẩm có thể chứa thêm nguyên tố từ bên ngoài.",
+        "en": "As copper reacts with its surroundings the product can include additional elements from outside."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình tấm đồng ban đầu 80 g giữ lại toàn bộ lớp phủ. Có 6 g chất từ môi trường kết hợp vào lớp đó, không có phần nào bong ra.",
+        "en": "A model 80 g copper plate retains its entire coating. Six grams of material from the surroundings become incorporated and none flakes off."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh trên là trước, dưới là sau. Cam chỉ khối lượng đồng kể cả phần đã phản ứng. Xanh là khối lượng thêm.",
+    "en": "Top is before and bottom after. Orange includes all copper even after reaction. Teal shows added mass."
+  },
+  "check": {
+    "question": {
+      "vi": "Khối lượng cả tấm sau phản ứng là bao nhiêu?",
+      "en": "What is the final mass of the whole plate?"
+    },
+    "choices": [
+      {
+        "vi": "74 g",
+        "en": "74 g"
+      },
+      {
+        "vi": "86 g",
+        "en": "86 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đồng đã phản ứng vẫn nằm trong lớp phủ. Tổng là 80 + 6 = 86 g.",
+      "en": "Reacted copper remains in the coating. The total is 80 + 6 = 86 g."
+    }
+  },
+  "apply": {
+    "vi": "Nếu sau đó 8 g lớp phủ bong khỏi tấm, số chỉ cân mới là bao nhiêu?",
+    "en": "If eight grams of coating then flake off, what will the scale show?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 11H88V21H8ZM8 39H88V49H8Z\" fill=\"#b45309\" stroke=\"#b45309\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 39H94V49H88Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
