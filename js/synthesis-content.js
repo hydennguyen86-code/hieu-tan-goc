@@ -118360,5 +118360,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H50M10 30H90M10 47H60\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 5V21M50 25V35M50 40V54\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3790",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-electron-balance",
+  "title": {
+    "vi": "Cân bằng nguyên tử đã đủ chưa?",
+    "en": "Is balancing atoms enough?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-electron-balance",
+        "tone": "gold",
+        "label": {
+          "vi": "Fe²⁺ thành Fe³⁺",
+          "en": "Fe²⁺ becomes Fe³⁺"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "blue",
+        "label": {
+          "vi": "Ẩn số electron",
+          "en": "Unknown electron count"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đối chiếu điện tích",
+          "en": "Check charges"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai ion Fe²⁺ chuyển thành hai ion Fe³⁺. Số hạt nhân sắt giữ nguyên nhưng tổng điện tích ion tăng.",
+        "en": "Two Fe²⁺ ions become two Fe³⁺ ions. Iron nuclei are conserved but total ionic charge increases."
+      }
+    ],
+    [
+      {
+        "vi": "Đặt x electron ở vế phải. Muốn bảo toàn điện tích, ta cần 4 = 6 − x.",
+        "en": "Put x electrons on the right. Charge conservation requires 4 = 6 − x."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một đơn vị điện tích dương. Trên là ion sau biến đổi, dưới là ion ban đầu. Khung đánh dấu phần chênh.",
+    "en": "Each dot is one positive charge unit. Top shows final ions and bottom initial ions. The box marks the gap."
+  },
+  "check": {
+    "question": {
+      "vi": "Electron xuất hiện ở đâu trong bán phản ứng này?",
+      "en": "Where do electrons appear in this half reaction?"
+    },
+    "choices": [
+      {
+        "vi": "Hai electron ở vế trái.",
+        "en": "Two electrons on the left."
+      },
+      {
+        "vi": "Hai electron ở vế phải.",
+        "en": "Two electrons on the right."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Vế phải có điện tích 6 − 2 = 4. Đặt electron bên trái lại làm điện tích ban đầu nhỏ hơn.",
+      "en": "The right side has charge 6 − 2 = 4. Adding electrons on the left would lower the initial charge."
+    }
+  },
+  "apply": {
+    "vi": "Đảo chiều biến đổi. Viết bán phản ứng cho một ion rồi kiểm tra điện tích từng vế.",
+    "en": "Reverse the change. Write the half reaction for one ion and check both charges."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/><path d=\"M49 33H69V51H49Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3791",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-titration",
+  "title": {
+    "vi": "Điểm nào lệch khỏi đường chuẩn độ dự kiến?",
+    "en": "Which titration point breaks the expected pattern?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-titration",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng một loại giấm",
+          "en": "Same vinegar"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "blue",
+        "label": {
+          "vi": "Thể tích tỉ lệ thuận",
+          "en": "Proportional volumes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Điểm lệch trên đồ thị",
+          "en": "Off-line point"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các mẫu lấy từ cùng chai giấm có lượng acid tỉ lệ với thể tích mẫu.",
+        "en": "For samples from one bottle, acid amount scales with sample volume."
+      }
+    ],
+    [
+      {
+        "vi": "Dùng cùng dung dịch chuẩn, thể tích base ở điểm tương đương cũng tăng theo cùng tỉ lệ.",
+        "en": "With one standard solution, base volume at equivalence scales by the same factor."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là mL giấm, trục đứng là mL base. Ba điểm lần lượt là (5, 4), (10, 8) và (15, 8).",
+    "en": "Horizontal shows mL of vinegar and vertical mL of base. Points are (5, 4), (10, 8) and (15, 8)."
+  },
+  "check": {
+    "question": {
+      "vi": "Theo hai điểm đầu, mẫu 15 mL cần bao nhiêu base?",
+      "en": "Based on the first two points, how much base should the 15 mL sample require?"
+    },
+    "choices": [
+      {
+        "vi": "12 mL",
+        "en": "12 mL"
+      },
+      {
+        "vi": "8 mL",
+        "en": "8 mL"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mẫu 15 mL gấp ba mẫu 5 mL nên dự kiến cần 3 × 4 = 12 mL. Điểm cam cần kiểm tra lại.",
+      "en": "The 15 mL sample is triple the 5 mL sample, predicting 3 × 4 = 12 mL. Recheck the orange point."
+    }
+  },
+  "apply": {
+    "vi": "Nếu trục ngang bị ghi nhầm và mẫu cuối thực ra là 10 mL, hãy đặt lại chấm cam. Nó trùng điểm nào?",
+    "en": "If the last sample was actually 10 mL and its horizontal value was mislabelled, move the orange dot. Which point does it overlap?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 6V50H93M12 50L84 14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"38\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"26\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"26\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3792",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-epoxy",
+  "title": {
+    "vi": "Vì sao hai vạch thể tích không thay được cân?",
+    "en": "Why can volume marks mislead when a label specifies mass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-epoxy",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhãn keo hai thành phần",
+          "en": "Two component adhesive label"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "blue",
+        "label": {
+          "vi": "Tỉ lệ theo khối lượng",
+          "en": "Mass ratio"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi mL sang gam",
+          "en": "Convert mL to grams"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong bài toán giấy, nhãn giả định ghi A và B theo khối lượng 2 trên 1. Mỗi mL A nặng 1 g, mỗi mL B nặng 1,5 g.",
+        "en": "On a fictional label A and B have a mass ratio of two to one. Each mL of A weighs 1 g and each mL of B weighs 1.5 g."
+      }
+    ],
+    [
+      {
+        "vi": "Phải đổi từng thể tích sang gam trước khi đối chiếu tỉ lệ.",
+        "en": "Convert each volume to grams before checking the ratio."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh trên là 8 g A. Thanh dưới là khối lượng 4 mL B. Đoạn cam là phần vượt mức 4 g trên nhãn.",
+    "en": "Top is 8 g of A. Bottom is the mass of 4 mL of B. Orange marks the excess beyond the 4 g target."
+  },
+  "check": {
+    "question": {
+      "vi": "Bạn ghi 8 mL A và 4 mL B. Tỉ lệ khối lượng thực là gì?",
+      "en": "A record lists 8 mL A and 4 mL B. What is the actual mass ratio?"
+    },
+    "choices": [
+      {
+        "vi": "4 trên 3",
+        "en": "Four to three"
+      },
+      {
+        "vi": "2 trên 1",
+        "en": "Two to one"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "B nặng 4 × 1,5 = 6 g. Tỉ lệ 8 trên 6 rút gọn thành 4 trên 3.",
+      "en": "B weighs 4 × 1.5 = 6 g. Eight to six reduces to four to three."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên hai thể tích trên giấy. Hai chất cần có khối lượng riêng liên hệ thế nào để tỉ lệ khối lượng cũng là 2 trên 1?",
+    "en": "Keep the recorded volumes. How must the densities compare for the mass ratio to be two to one as well?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V22H10ZM10 37H50V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 37H70V50H50Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
