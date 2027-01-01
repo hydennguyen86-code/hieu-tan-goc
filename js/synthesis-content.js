@@ -107272,5 +107272,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 50H91M9 50V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 16L90 22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 10L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3664",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-periodic-table",
+  "title": {
+    "vi": "N và P trên bao phân có chung đặc điểm gì?",
+    "en": "What do N and P on a fertiliser bag share?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-periodic-table",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhóm nguyên tố",
+          "en": "Element group"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-minerals",
+        "tone": "blue",
+        "label": {
+          "vi": "Khoáng của cây",
+          "en": "Plant nutrients"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-elements",
+        "tone": "green",
+        "label": {
+          "vi": "Kí hiệu hóa học",
+          "en": "Chemical symbols"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nitrogen và phosphorus là hai nguyên tố cây cần. Cả hai thuộc nhóm 15 nên nguyên tử trung hòa ở trạng thái cơ bản có 5 electron lớp ngoài cùng.",
+        "en": "Plants need nitrogen and phosphorus. Both are in group 15 so neutral ground state atoms have five outer electrons."
+      }
+    ],
+    [
+      {
+        "vi": "Đọc N là nitrogen và P là phosphorus. Oxygen kí hiệu O đứng ngay bên phải N trong cùng chu kì.",
+        "en": "N stands for nitrogen and P for phosphorus. Oxygen has symbol O and sits just right of N in the same period."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sơ đồ ba ô trong bảng tuần hoàn. N trên trái, P dưới trái và O trên phải.",
+    "en": "Three positions in the periodic table. N is upper left, P lower left and O upper right."
+  },
+  "check": {
+    "question": {
+      "vi": "Cặp nào có cùng số lớp electron ở trạng thái cơ bản?",
+      "en": "Which pair has the same number of occupied electron shells in the ground state?"
+    },
+    "choices": [
+      {
+        "vi": "N và P",
+        "en": "N and P"
+      },
+      {
+        "vi": "N và O",
+        "en": "N and O"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "N và O cùng chu kì 2 nên có hai lớp. P ở chu kì 3 có ba lớp.",
+      "en": "N and O are in period 2 with two shells. P in period 3 has three."
+    }
+  },
+  "apply": {
+    "vi": "Vì sao hai nguyên tố cùng nhóm vẫn không thể thay thế hoàn toàn cho nhau trong dinh dưỡng cây?",
+    "en": "Why does sharing a group not make the two elements interchangeable in plant nutrition?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M24 13H76M24 13V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"13\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"46\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"13\" r=\"8\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3665",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-nitrogen",
+  "title": {
+    "vi": "Rễ cây có dùng trực tiếp mọi dạng nitrogen không?",
+    "en": "Can roots directly use every form of nitrogen?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-nitrogen",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí nitrogen",
+          "en": "Nitrogen gas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-minerals",
+        "tone": "blue",
+        "label": {
+          "vi": "Hấp thụ khoáng",
+          "en": "Mineral uptake"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc dạng hóa học",
+          "en": "Reading chemical forms"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Liên kết ba trong N₂ rất bền. Phần lớn cây không trực tiếp dùng N₂ trong không khí để tạo amino acid.",
+        "en": "The triple bond in nitrogen gas is strong. Most plants cannot directly use atmospheric nitrogen gas to make amino acids."
+      }
+    ],
+    [
+      {
+        "vi": "Rễ thường hấp thụ nitrogen ở dạng ammonium NH₄⁺ hoặc nitrate NO₃⁻. Cả hai ion đều chứa một nguyên tử N.",
+        "en": "Roots commonly absorb nitrogen as ammonium or nitrate. Each ion contains one nitrogen atom."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trái là N₂, NH₄⁺ và NO₃⁻. Chấm chỉ đếm nguyên tử N, dấu dưới chỉ điện tích ion.",
+    "en": "From left are nitrogen gas, ammonium and nitrate. Dots count only nitrogen atoms and signs show ionic charge."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai cột nào biểu diễn dạng đạm rễ thường hấp thụ?",
+      "en": "Which columns represent common forms absorbed by roots?"
+    },
+    "choices": [
+      {
+        "vi": "Cột giữa và phải",
+        "en": "Middle and right"
+      },
+      {
+        "vi": "Cột trái và giữa",
+        "en": "Left and middle"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cột trái có nhiều nguyên tử N trong một phân tử hơn nhưng đó là khí N₂.",
+      "en": "The left column has more nitrogen atoms per molecule but represents nitrogen gas."
+    }
+  },
+  "apply": {
+    "vi": "Ba ion ammonium và hai ion nitrate chứa tổng cộng bao nhiêu nguyên tử N?",
+    "en": "How many nitrogen atoms occur in three ammonium ions and two nitrate ions together?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30H88M32 9V51M64 9V51\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"48\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><path d=\"M43 41H53M48 36V46M73 41H83\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3666",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-metals",
+  "title": {
+    "vi": "Vì sao khung kim loại truyền nhiệt ra xa?",
+    "en": "Why does a metal frame carry heat along it?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-metals",
+        "tone": "gold",
+        "label": {
+          "vi": "Electron trong kim loại",
+          "en": "Electrons in metals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Dẫn nhiệt",
+          "en": "Heat conduction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh vật liệu",
+          "en": "Material comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Electron chuyển động tự do trong kim loại góp phần truyền năng lượng từ vùng nóng sang vùng lạnh hơn.",
+        "en": "Mobile electrons in metals help transfer energy from warmer to cooler regions."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô phỏng, hai thanh cùng kích thước và nhiệt độ đầu được làm nóng như nhau ở đầu trái. So vị trí đạt cùng ngưỡng nhiệt sau một phút.",
+        "en": "In a simulation two bars with equal dimensions and initial temperatures are heated equally on the left. Compare how far a temperature threshold reaches after one minute."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là vùng đạt ngưỡng. Chấm xanh là cảm biến. Trên là nhôm, dưới là nhựa.",
+    "en": "Orange marks the region reaching the threshold. Teal dots are sensors. Aluminium is above plastic."
+  },
+  "check": {
+    "question": {
+      "vi": "Cảm biến nào đã đạt ngưỡng ở thời điểm vẽ?",
+      "en": "Which sensor has reached the threshold at the instant shown?"
+    },
+    "choices": [
+      {
+        "vi": "Chưa cảm biến nào",
+        "en": "Neither sensor"
+      },
+      {
+        "vi": "Chỉ cảm biến trên",
+        "en": "Only the upper sensor"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Vùng cam trên dài hơn nhưng chưa chạm chấm xanh. Cần phân biệt vùng đã nóng với vị trí đo.",
+      "en": "The upper orange region extends farther but stops before the dot. The measurement location matters."
+    }
+  },
+  "apply": {
+    "vi": "Nếu dời cả hai cảm biến tới giữa thanh, cảm biến nào nằm trong vùng cam?",
+    "en": "Move both sensors to the midpoints. Which lies in orange?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 16H88M12 44H88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 16H66M12 44H36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"78\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
