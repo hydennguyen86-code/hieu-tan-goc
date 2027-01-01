@@ -2008,6 +2008,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-qt-why', 'p8-solar-cooker', 'vì sao chảo cong bóng loáng gom nắng nấu sôi được nước', 'why a curved shiny dish can boil water with sunlight alone', 'p8qt-c1 p8qt-p1 p8qt-p2 p8qt-p3 p8qt-a1'),
+    S('p8-qt-act', 'p8-solar-cooker', 'tính thời gian bếp nắng làm nóng nồi nước, đọc bảng bốn chỗ đặt bếp và chọn chỗ hợp', 'working out how long the dish needs to heat a pot, reading a table of four yard spots and choosing one', 'p8qt-c2 p8qt-p4 p8qt-p5 p8qt-p6 p8qt-a2 p8qt-a3'),
     S('p8-tn-why', 'p8-engine-fins', 'vì sao chùm lá nhôm mỏng giữ cho máy xe khỏi quá nóng', 'how a bunch of thin metal plates keeps a motorbike engine from overheating', 'p8tn-c1 p8tn-p1 p8tn-p2 p8tn-p3 p8tn-a1'),
     S('p8-tn-act', 'p8-engine-fins', 'tính lượng nhiệt đi ra qua lá nhôm trong một phút, đọc bảng bốn vỏ máy và chọn vỏ hợp', 'working out the heat that leaves through the plates in one minute, reading a table of four engine covers and choosing one', 'p8tn-c2 p8tn-p4 p8tn-p5 p8tn-p6 p8tn-a2 p8tn-a3'),
     S('p8-gg-why', 'p8-well-water', 'vì sao nước giếng gần như giữ một nhiệt độ quanh năm dù trời lúc nóng lúc lạnh', 'why well water feels cool on hot days and warm on cold mornings', 'p8gg-c1 p8gg-p1 p8gg-p2 p8gg-p3 p8gg-a1'),
