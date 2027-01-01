@@ -99880,5 +99880,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 12H88V48H12Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 39V20L24 26M30 20L36 26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 20V39L64 33M70 39L76 33\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3580",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-hourglass",
+  "title": {
+    "vi": "Đồng hồ cát ba phút có chạy đúng giờ?",
+    "en": "Does a three-minute sand timer keep time?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-hourglass",
+        "tone": "gold",
+        "label": {
+          "vi": "Dòng cát",
+          "en": "Sand flow"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo thời gian",
+          "en": "Timing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Sai lệch trung bình",
+          "en": "Mean offset"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dòng cát gần đều không đảm bảo cát chảy hết đúng lúc pha xong. Dùng đồng hồ chuẩn đo ba lượt.",
+        "en": "Nearly steady flow does not guarantee the right brewing time. Time three runs with a reference clock."
+      }
+    ],
+    [
+      {
+        "vi": "Ba lượt dài 194, 196 và 195 giây. So trung bình với 180 giây ghi trên nhãn.",
+        "en": "Three runs last 194, 196 and 195 seconds. Compare their mean with the labelled 180 seconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cột cam biểu diễn số giây vượt mốc 180, từ trái sang phải theo lượt đo.",
+    "en": "Orange bars show extra seconds beyond 180 in trial order."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung bình mỗi lượt kéo dài thêm bao lâu?",
+      "en": "How much extra time does a run take on average?"
+    },
+    "choices": [
+      {
+        "vi": "2 giây",
+        "en": "2 seconds"
+      },
+      {
+        "vi": "15 giây",
+        "en": "15 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba độ lệch 14, 16 và 15 có trung bình 15. Hai giây chỉ là khoảng cách giữa hai cực trị.",
+      "en": "Offsets of 14, 16 and 15 average 15. Two seconds is just the range."
+    }
+  },
+  "apply": {
+    "vi": "Một đồng hồ khác luôn chạy hết đúng 190 giây. So độ lặp lại và độ gần mục tiêu của hai chiếc.",
+    "en": "Another timer always runs for 190 seconds. Compare repeatability and closeness to the target."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 46V22M50 46V18M80 46V20\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3581",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-decaf",
+  "title": {
+    "vi": "Hạt nào còn ít caffeine hơn sau khi chiết?",
+    "en": "Which beans retain less caffeine after extraction?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-decaf",
+        "tone": "gold",
+        "label": {
+          "vi": "Tách caffeine",
+          "en": "Caffeine removal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-separation",
+        "tone": "blue",
+        "label": {
+          "vi": "Chiết chọn lọc",
+          "en": "Selective extraction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần còn lại",
+          "en": "Remaining fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Quá trình chiết chuyển caffeine khỏi hạt. Tỉ lệ tách được tính trên lượng ban đầu của từng mẫu.",
+        "en": "Extraction transfers caffeine out of beans. Removal is measured against each initial amount."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu trên có 120 mg và mất 90%. Mẫu dưới có 50 mg và mất 80%.",
+        "en": "The upper sample starts with 120 mg and loses 90%. The lower starts with 50 mg and loses 80%."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi thanh là 100% của riêng mẫu đó. Cam là phần còn lại.",
+    "en": "Each bar is 100% of its own sample. Orange shows the remainder."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào còn ít miligam caffeine hơn?",
+      "en": "Which sample retains fewer milligrams of caffeine?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu dưới",
+        "en": "Lower sample"
+      },
+      {
+        "vi": "Mẫu trên",
+        "en": "Upper sample"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trên còn 10% của 120 là 12 mg. Dưới còn 20% của 50 là 10 mg.",
+      "en": "The upper retains 10% of 120 or 12 mg. The lower retains 20% of 50 or 10 mg."
+    }
+  },
+  "apply": {
+    "vi": "Vẫn tách 80%, mẫu dưới cần bắt đầu với bao nhiêu để hai lượng còn lại bằng nhau?",
+    "en": "At 80% removal what starting amount in the lower sample would equalise the residues?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V24H10ZM10 36H90V50H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H18V24H10ZM10 36H26V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3582",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-hardwater",
+  "title": {
+    "vi": "Lớp cặn dưới đáy ấm cản nhiệt thế nào?",
+    "en": "How can scale slow heat transfer in a kettle?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-hardwater",
+        "tone": "gold",
+        "label": {
+          "vi": "Nước cứng",
+          "en": "Hard water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Dẫn nhiệt",
+          "en": "Conduction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh hai ấm",
+          "en": "Comparing kettles"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi đun nước chứa calcium hydrogencarbonate, calcium carbonate có thể bám lên đáy ấm.",
+        "en": "Heating water containing calcium hydrogencarbonate can leave calcium carbonate on the base."
+      }
+    ],
+    [
+      {
+        "vi": "Cặn dẫn nhiệt kém hơn kim loại. So hai đáy ở cùng chênh lệch nhiệt độ giữa mặt nóng và nước.",
+        "en": "Scale conducts heat less well than metal. Compare bases at equal temperature differences between hot surface and water."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xám là cặn, cam là mặt nóng. Hai đáy kim loại giống nhau.",
+    "en": "Grey represents scale and orange the hot surface. The metal bases are identical."
+  },
+  "check": {
+    "question": {
+      "vi": "Bên nào có thêm một lớp cản truyền nhiệt?",
+      "en": "Which side has an extra thermal barrier?"
+    },
+    "choices": [
+      {
+        "vi": "Bên trái",
+        "en": "Left"
+      },
+      {
+        "vi": "Bên phải",
+        "en": "Right"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhiệt bên trái còn phải đi qua lớp cặn trước khi tới nước.",
+      "en": "Heat on the left must also cross scale before reaching water."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai ấm chứa lượng nước khác nhau, tại sao chỉ so thời gian sôi chưa đủ để kết luận về cặn?",
+    "en": "If water amounts differ, why is boiling time alone insufficient to judge the effect of scale?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9V41H43V9M57 9V41H91V9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 37H41\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48H42M58 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
