@@ -109120,5 +109120,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 49H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 26H41V49H15Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 9H85V49H59Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3685",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-saltedegg",
+  "title": {
+    "vi": "Nước đi về phía nào khi hai bên màng có lượng muối khác nhau?",
+    "en": "Which way does water move across a membrane with unequal salt levels?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-saltedegg",
+        "tone": "gold",
+        "label": {
+          "vi": "Trứng muối",
+          "en": "Salted egg"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-membrane",
+        "tone": "blue",
+        "label": {
+          "vi": "Thẩm thấu",
+          "en": "Osmosis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-solutions",
+        "tone": "green",
+        "label": {
+          "vi": "Nồng độ dung dịch",
+          "en": "Solution concentration"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Để tách riêng tác động của thẩm thấu, xét màng chỉ cho nước qua. Trong trứng thật, muối cũng có thể ngấm dần vào.",
+        "en": "To isolate osmosis consider a membrane permeable only to water. In a real egg salt can also enter slowly."
+      }
+    ],
+    [
+      {
+        "vi": "Ban đầu hai bên có cùng thể tích dung dịch và áp suất. Bên phải chứa lượng muối gấp ba bên trái.",
+        "en": "Initially both sides have equal solution volumes and pressures. The right holds three times as much salt."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch giữa là màng. Chấm cam chỉ lượng muối. Mũi tên chỉ dòng nước ròng ban đầu.",
+    "en": "The divider represents the membrane. Orange dots indicate salt amount. The arrow shows initial net water flow."
+  },
+  "check": {
+    "question": {
+      "vi": "Lúc đầu bên nào nhận thêm nước?",
+      "en": "Which side initially gains water?"
+    },
+    "choices": [
+      {
+        "vi": "Bên phải",
+        "en": "Right side"
+      },
+      {
+        "vi": "Bên trái",
+        "en": "Left side"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ở cùng áp suất, nước đi ròng sang dung dịch đậm đặc hơn qua màng đang xét.",
+      "en": "At equal pressure net water movement across this membrane is toward the more concentrated solution."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đổi chỗ hai dung dịch và giữ nguyên áp suất ban đầu, vẽ lại mũi tên.",
+    "en": "Swap the solutions at the same initial pressure and redraw the arrow."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V51H90V8M50 8V51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"18\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"40\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"16\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"16\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"16\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"40\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"40\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"40\" r=\"2\" fill=\"#c2410c\"/><path d=\"M28 28H74L68 23M74 28L68 33\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3686",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-doubleyolk",
+  "title": {
+    "vi": "Khay có nhiều trứng hai lòng đỏ hơn có tỉ lệ cao hơn không?",
+    "en": "Does a larger double-yolk count mean a higher rate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-doubleyolk",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai lòng đỏ",
+          "en": "Double yolks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-animal-repro",
+        "tone": "blue",
+        "label": {
+          "vi": "Quá trình tạo trứng",
+          "en": "Egg formation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ quan sát",
+          "en": "Observed proportion"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai lòng đỏ có thể được bọc chung một vỏ. Ta ghi nhận mỗi quả như vậy là một trường hợp.",
+        "en": "Two yolks can share one shell. Each such egg counts as one case."
+      }
+    ],
+    [
+      {
+        "vi": "Khay xanh có 2 trường hợp trong 10 quả. Khay cam có 3 trong 30 quả. Chia số trường hợp cho tổng số quả từng khay.",
+        "en": "Teal has 2 cases among 10 eggs. Orange has 3 among 30. Divide cases by the total in each tray."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cột chỉ số trường hợp, chưa chia cho số quả trong khay.",
+    "en": "Bars show case counts before adjusting for tray size."
+  },
+  "check": {
+    "question": {
+      "vi": "Khay nào có tỉ lệ quan sát cao hơn?",
+      "en": "Which tray shows the higher observed rate?"
+    },
+    "choices": [
+      {
+        "vi": "Khay cam",
+        "en": "Orange tray"
+      },
+      {
+        "vi": "Khay xanh",
+        "en": "Teal tray"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khay xanh có 20%, khay cam có 10%. Kết quả chỉ mô tả hai khay đã đếm.",
+      "en": "Teal has 20% and orange 10%. This describes only the two observed trays."
+    }
+  },
+  "apply": {
+    "vi": "Gộp cả hai khay, tỉ lệ có bằng trung bình cộng của 20% và 10% không? Hãy kiểm tra.",
+    "en": "Pool both trays. Is the combined rate the simple mean of 20% and 10%? Check."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 26H40V50H15Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 14H85V50H60Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3687",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-gluten",
+  "title": {
+    "vi": "Bột nở cao hơn có chắc đã tạo nhiều khí hơn?",
+    "en": "Does taller dough prove more gas was produced?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-gluten",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạng gluten",
+          "en": "Gluten network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Protein trong bột",
+          "en": "Flour proteins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm soát lượng khí",
+          "en": "Controlling gas input"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi nhào bột mì với nước, protein tạo mạng gluten có thể giữ các bóng khí.",
+        "en": "When wheat flour is mixed with water its proteins form a gluten network that can trap gas bubbles."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, hai khối bột ban đầu bằng nhau nhận cùng lượng khí. Khối bên trái giữ lại nhiều khí hơn.",
+        "en": "In the model equal initial dough portions receive equal amounts of gas. The left retains more gas."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai cốc thẳng có cùng tiết diện. Chấm xanh minh họa bóng khí còn lại, không phải số đo thể tích.",
+    "en": "Straight cups have equal cross sections. Teal dots illustrate retained bubbles rather than volume measurements."
+  },
+  "check": {
+    "question": {
+      "vi": "Chênh lệch độ nở trong mô hình do đâu?",
+      "en": "What explains the rise difference in this model?"
+    },
+    "choices": [
+      {
+        "vi": "Bên trái nhận nhiều khí hơn",
+        "en": "More gas supplied on the left"
+      },
+      {
+        "vi": "Khả năng giữ khí khác nhau",
+        "en": "Different gas retention"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lượng khí đưa vào như nhau, nhưng phần thoát ra khác nhau. Khí còn lại làm khối bột phồng lên.",
+      "en": "Equal gas enters but different amounts escape. Retained gas expands the dough."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai cốc có đường kính khác nhau, vì sao chỉ nhìn chiều cao dễ gây nhầm lẫn?",
+    "en": "Why can height alone mislead if the cups have different diameters?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V50H42V8M58 8V50H92V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 17H39V47H11ZM61 32H89V47H61Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"25\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"25\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"39\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"39\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
