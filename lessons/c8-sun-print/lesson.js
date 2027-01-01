@@ -234,7 +234,7 @@
   var altRinse = q('Khay nước xanh nhạt rửa tờ tranh, cuốn các chấm muối vàng còn thừa ra khỏi giấy.',
     'A light-blue rinse tray washing the print, carrying leftover yellow salt dots off the paper.');
   var altReal = q('Hai khung số thật: năm 1842 John Herschel nghĩ ra, nắng gắt khoảng 20 phút; năm 1843 Anna Atkins in sách rong biển.',
-    'Two real-number boxes: 1842 Herschel (~20 min sun) and 1843 Anna Atkins first photo book of ferns.');
+    'Two real-number boxes: 1842 Herschel (~20 min sun) and 1843 Anna Atkins photo book of seaweed.');
 
   function mc(id, kind, prompt, options, explain, figure) {
     var o = {
