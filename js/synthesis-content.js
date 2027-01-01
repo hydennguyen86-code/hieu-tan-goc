@@ -95128,5 +95128,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 6V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L46 34L50 10L86 34L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L46 18L50 10L86 18L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3526",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-tides",
+  "title": {
+    "vi": "Hai đỉnh triều có nhất thiết cách nhau đúng nửa ngày?",
+    "en": "Are two high tides always exactly half a day apart?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-tides",
+        "tone": "gold",
+        "label": {
+          "vi": "Thuỷ triều",
+          "en": "Tides"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-planets",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuyển động tương đối",
+          "en": "Relative motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc lịch qua nửa đêm",
+          "en": "Read across midnight"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trái Đất tự quay trong khi Mặt Trăng cũng dịch chuyển trên quỹ đạo. Nhịp triều do Mặt Trăng không trùng khít với đồng hồ 24 giờ.",
+        "en": "Earth spins as the Moon moves in orbit. Lunar tides do not follow an exact 24-hour clock."
+      }
+    ],
+    [
+      {
+        "vi": "Hai chấm cam trên đường mực nước mô phỏng là đỉnh triều lúc 18 giờ 40 và 7 giờ 05 sáng hôm sau.",
+        "en": "Orange dots on the simulated water level curve mark high tides at 18:40 and 07:05 the next morning."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ví dụ chỉ xét một cặp đỉnh. Địa hình và các thành phần triều khác cũng ảnh hưởng giờ nước lên.",
+    "en": "This example uses one pair of peaks. Local geography and other tidal components also affect timing."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai đỉnh cách nhau bao lâu?",
+      "en": "How far apart are the peaks?"
+    },
+    "choices": [
+      {
+        "vi": "11 giờ 35 phút",
+        "en": "11 hours 35 minutes"
+      },
+      {
+        "vi": "12 giờ 25 phút",
+        "en": "12 hours 25 minutes"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tới nửa đêm còn 5 giờ 20 phút. Cộng 7 giờ 05 phút được 12 giờ 25 phút.",
+      "en": "There are 5 hours 20 minutes to midnight. Add 7 hours 5 minutes to get 12 hours 25 minutes."
+    }
+  },
+  "apply": {
+    "vi": "Nếu khoảng tiếp theo cũng dài như vậy, đánh dấu giờ đỉnh thứ ba. So với giờ đỉnh đầu hôm trước.",
+    "en": "Assume the next interval is identical. Mark the third peak time and compare with the first peak on the previous day."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 48H90M10 6V48\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 28Q20 -12 30 28T50 28T70 28T90 28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"8\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"8\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3527",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-gravity-field",
+  "title": {
+    "vi": "Cân lò xo mang lên Mặt Trăng sẽ chỉ gì?",
+    "en": "What would a spring balance show on the Moon?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-gravity-field",
+        "tone": "gold",
+        "label": {
+          "vi": "Trường hấp dẫn",
+          "en": "Gravitational field"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-deform",
+        "tone": "blue",
+        "label": {
+          "vi": "Số chỉ lực kế",
+          "en": "Force reading"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So hai tỉ số",
+          "en": "Compare ratios"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cùng một quả cân có khối lượng 2 kg ở cả hai nơi. Lực kế đo lực hút khi quả cân treo đứng yên.",
+        "en": "The same mass is 2 kg in both locations. A spring balance measures its weight at rest."
+      }
+    ],
+    [
+      {
+        "vi": "Dùng gần đúng 9,6 N mỗi kg trên hành tinh giả định bên trái và 1,6 N mỗi kg trên Mặt Trăng bên phải. Hai thanh biểu diễn lực.",
+        "en": "Use 9.6 N per kilogram on a fictional planet at left and approximately 1.6 on the Moon at right. Bars represent force."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm cam là cùng một quả cân. Hình không biểu diễn chiều dài thật của lò xo.",
+    "en": "Orange marks the same mass. The drawing does not show actual spring lengths."
+  },
+  "check": {
+    "question": {
+      "vi": "Lực kế trên Mặt Trăng chỉ bao nhiêu?",
+      "en": "What does the balance read on the Moon?"
+    },
+    "choices": [
+      {
+        "vi": "3,2 N",
+        "en": "3.2 N"
+      },
+      {
+        "vi": "1,6 N",
+        "en": "1.6 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi kilôgam chịu lực 1,6 N nên 2 kg chịu 3,2 N. Khối lượng vẫn là 2 kg.",
+      "en": "Each kilogram weighs 1.6 N so 2 kg weighs 3.2 N. The mass remains 2 kg."
+    }
+  },
+  "apply": {
+    "vi": "Tính số chỉ bên trái rồi so với bên phải. Vì sao không nên đổi nhãn đơn vị N trên lực kế thành kg ở cả hai nơi?",
+    "en": "Calculate the left reading and compare. Why should the same force scale not simply be relabelled in kilograms at both sites?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6H90M25 6V42M75 6V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"48\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"18\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3528",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-spectra",
+  "title": {
+    "vi": "Ba vạch tối trên ảnh sao dịch về phía nào?",
+    "en": "Which way did the three dark stellar lines shift?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-spectra",
+        "tone": "gold",
+        "label": {
+          "vi": "Quang phổ hấp thụ",
+          "en": "Absorption spectrum"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-doppler",
+        "tone": "blue",
+        "label": {
+          "vi": "Dịch chuyển Doppler",
+          "en": "Doppler shift"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So mẫu vạch",
+          "en": "Compare patterns"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vạch hấp thụ cho biết ánh sáng thiếu ở những bước sóng nào. Ta so một nhóm vạch của sao với mẫu chuẩn trong phòng thí nghiệm.",
+        "en": "Absorption lines mark wavelengths missing from light. Compare stellar lines with a laboratory reference."
+      }
+    ],
+    [
+      {
+        "vi": "Trục bước sóng tăng sang phải. Mẫu chuẩn trên có vạch ở ô 5, 17, 35. Mẫu sao dưới có vạch ở ô 8, 20, 38.",
+        "en": "Wavelength increases to the right. Upper reference lines occupy divisions 5, 17 and 35. Lower stellar lines occupy 8, 20 and 38."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Minh hoạ trên một khoảng phổ hẹp, làm tròn theo ô. Chỉ xét chuyển động dọc đường ngắm gây dịch vạch.",
+    "en": "This narrow spectral window is rounded to divisions. Assume only line-of-sight motion shifts the lines."
+  },
+  "check": {
+    "question": {
+      "vi": "So với mẫu chuẩn, ba vạch dịch về đâu?",
+      "en": "Compared with the reference, which way did the lines move?"
+    },
+    "choices": [
+      {
+        "vi": "Về bước sóng dài hơn",
+        "en": "Towards longer wavelengths"
+      },
+      {
+        "vi": "Về bước sóng ngắn hơn",
+        "en": "Towards shorter wavelengths"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi vị trí tăng ba ô. Dịch về bước sóng dài hơn trong mô hình Doppler này cho thấy sao đang rời xa.",
+      "en": "Each position increases by three divisions. Longer wavelengths in this Doppler model indicate recession."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ba vạch ở các ô 3, 15, 33. Chúng dịch bao nhiêu ô so với mẫu chuẩn và theo hướng nào?",
+    "en": "Draw lines at 3, 15 and 33. How far and in which direction did they shift from the reference?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H92M8 44H92\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 9v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 9v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 9v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 37v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 37v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 37v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
