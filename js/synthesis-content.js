@@ -91696,5 +91696,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15h12v30h-12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 15h12v30h-12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 15h12v30h-12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 15h12v30h-12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 15h12v30h-12Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 15h12v30h-12Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3487",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-momentum",
+  "title": {
+    "vi": "Hai dùi trống chạm mặt trống trong bao lâu?",
+    "en": "How long do two drumsticks touch the drumhead?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-momentum",
+        "tone": "gold",
+        "label": {
+          "vi": "Độ biến thiên động lượng",
+          "en": "Change in momentum"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-action-reaction",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực tiếp xúc",
+          "en": "Contact force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian va chạm",
+          "en": "Contact time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai dùi có cùng độ biến thiên động lượng khi nảy lên. Trong khoảng va chạm ngắn, bỏ qua xung lượng của trọng lực.",
+        "en": "Two sticks undergo the same momentum change as they rebound. Ignore the impulse of gravity during the brief impact."
+      }
+    ],
+    [
+      {
+        "vi": "Trên đồ thị lực trung bình theo thời gian, hình cam cao 40 N và rộng 2 mili giây. Hình xanh rộng 4 mili giây. Hai hình có diện tích bằng nhau.",
+        "en": "On the average force diagram orange is 40 N tall and 2 milliseconds wide. Teal spans 4 milliseconds. The rectangles have equal areas."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hình cùng gốc. Dùng lực trung bình để thay cho lực biến đổi trong mỗi lần chạm.",
+    "en": "The rectangles share an origin. Each uses the mean force in place of the changing contact force."
+  },
+  "check": {
+    "question": {
+      "vi": "Dùi có thời gian chạm dài hơn chịu lực trung bình bao nhiêu?",
+      "en": "What mean force acts on the stick with longer contact?"
+    },
+    "choices": [
+      {
+        "vi": "20 N",
+        "en": "20 N"
+      },
+      {
+        "vi": "80 N",
+        "en": "80 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Xung lượng là 40 × 0,002 = 0,08 N·s. Chia cho 0,004 giây được 20 N.",
+      "en": "Impulse is 40 × 0.002 = 0.08 N·s. Dividing by 0.004 seconds gives 20 N."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hình thứ ba có cùng diện tích nhưng rộng 8 mili giây. Tính chiều cao theo đơn vị lực.",
+    "en": "Draw a third rectangle of equal area spanning 8 milliseconds. Find its height in force units."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M10 50V6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50V10H30V50Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H50V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3488",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-danbau",
+  "title": {
+    "vi": "Nốt đàn bầu lướt lên rồi trở về",
+    "en": "A monochord note bends up and returns"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-danbau",
+        "tone": "gold",
+        "label": {
+          "vi": "Uốn cần đàn",
+          "en": "Bending the rod"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Cao độ và tần số",
+          "en": "Pitch and frequency"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần trăm thay đổi",
+          "en": "Percentage change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi nghệ sĩ uốn cần làm dây căng hơn, cùng một kiểu rung có thể cho âm cao hơn. Máy đo ghi tần số theo thời gian.",
+        "en": "When the player bends the rod to tighten the string, the same vibration mode can give a higher pitch. A meter tracks frequency over time."
+      }
+    ],
+    [
+      {
+        "vi": "Ba chấm là số liệu mô phỏng tại giây 0, 1 và 2 với tần số 200, 250 và 200 Hz. Đường ngang ứng với 175 Hz.",
+        "en": "Three simulated points at 0, 1 and 2 seconds read 200, 250 and 200 Hz. The baseline represents 175 Hz."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường xanh là tần số của nốt, không phải hình dạng dây đàn.",
+    "en": "The teal line tracks note frequency, not string shape."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong giây đầu, tần số tăng bao nhiêu phần trăm so với ban đầu?",
+      "en": "By what percentage does frequency rise in the first second?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tăng 50 Hz trên nền 200 Hz, tức một phần tư. Mốc để tính là trước khi uốn cần.",
+      "en": "The gain is 50 Hz on a base of 200 Hz, or one quarter. Use the initial reading as the reference."
+    }
+  },
+  "apply": {
+    "vi": "Tính phần trăm giảm từ 250 về 200 Hz. Vì sao hai mức thay đổi đều là 50 Hz mà hai tỉ lệ khác nhau?",
+    "en": "Find the percentage drop from 250 to 200 Hz. Why do equal 50 Hz changes give different percentages?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 46H90M10 46V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36L50 16L90 36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3489",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-pickup",
+  "title": {
+    "vi": "Tín hiệu guitar nhỏ đi có làm nốt trầm xuống?",
+    "en": "Does a smaller guitar signal lower the note?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-pickup",
+        "tone": "gold",
+        "label": {
+          "vi": "Bộ thu guitar",
+          "en": "Guitar pickup"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện áp cảm ứng",
+          "en": "Induced voltage"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc biên độ và chu kì",
+          "en": "Read amplitude and period"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dây thép rung làm từ thông qua cuộn thu thay đổi. Màn hình hiển thị điện áp cảm ứng của hai lần gảy cùng nốt.",
+        "en": "A vibrating steel string changes magnetic flux through the pickup coil. The screen shows induced voltage for two plucks of one note."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng dài 10 mili giây và có hai chu kì. Các vạch cam đo từ mức không tới đỉnh, lần lượt 20 và 10 mV trên cùng thang đo.",
+        "en": "Each row spans 10 milliseconds and shows two cycles. Orange markers span zero to peak, reading 20 and 10 mV on the same scale."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là dạng sóng đơn giản hoá. Đọc thời gian theo chiều ngang, điện áp theo chiều đứng.",
+    "en": "These are simplified waves. Read time horizontally and voltage vertically."
+  },
+  "check": {
+    "question": {
+      "vi": "Đại lượng nào giảm còn một nửa ở hàng dưới?",
+      "en": "Which quantity halves in the lower trace?"
+    },
+    "choices": [
+      {
+        "vi": "Tần số",
+        "en": "Frequency"
+      },
+      {
+        "vi": "Biên độ điện áp",
+        "en": "Voltage amplitude"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đỉnh điện áp giảm từ 20 xuống 10 mV. Hai hàng vẫn có hai chu kì trong 0,01 giây nên cùng tần số 200 Hz.",
+      "en": "Peak voltage falls from 20 to 10 mV. Both have two cycles in 0.01 seconds so both frequencies are 200 Hz."
+    }
+  },
+  "apply": {
+    "vi": "Giữ biên độ 10 mV nhưng tăng tần số lên 400 Hz. Vẽ số chu kì cần có trong 10 mili giây.",
+    "en": "Keep the amplitude at 10 mV and raise frequency to 400 Hz. Draw the required cycles in 10 milliseconds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q20 -4 30 16T50 16T70 16T90 16M10 44Q20 34 30 44T50 44T70 44T90 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 6V16M20 39V44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
