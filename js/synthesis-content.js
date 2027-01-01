@@ -122320,5 +122320,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 7V52H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H34L46 44L82 24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44H41\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3835",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-wart",
+  "title": {
+    "vi": "Chín ô có luôn rộng hơn bốn ô?",
+    "en": "Do nine cells always cover more than four?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-wart",
+        "tone": "gold",
+        "label": {
+          "vi": "Vùng da trên tranh",
+          "en": "Skin patch in a drawing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích mỗi ô",
+          "en": "Area per cell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-area-units",
+        "tone": "green",
+        "label": {
+          "vi": "Đơn vị diện tích",
+          "en": "Area units"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi minh họa vùng da có mụn cóc, ta có thể đánh dấu cùng một vùng trên hai lưới khác nhau.",
+        "en": "A skin illustration can mark the same region on two different grids."
+      }
+    ],
+    [
+      {
+        "vi": "Đổi lưới làm thay đổi số ô. Muốn so diện tích cần nhân số ô với diện tích mỗi ô.",
+        "en": "A different grid changes the cell count. Multiply by the area of one cell to compare coverage."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai vùng cam là hình vuông giả định cùng cạnh 6 mm. Bên trái chia 4 ô, bên phải chia 9 ô.",
+    "en": "Both orange regions are model squares of side 6 mm. The left has four cells and the right nine."
+  },
+  "check": {
+    "question": {
+      "vi": "Mỗi ô nhỏ bên phải rộng bao nhiêu?",
+      "en": "What is the area of one small cell on the right?"
+    },
+    "choices": [
+      {
+        "vi": "4 mm²",
+        "en": "4 mm²"
+      },
+      {
+        "vi": "2 mm²",
+        "en": "2 mm²"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi cạnh chia ba nên cạnh ô là 2 mm. Diện tích là 2 × 2 = 4 mm².",
+      "en": "Three divisions per side give a cell side of 2 mm and area of 2 × 2 = 4 mm²."
+    }
+  },
+  "apply": {
+    "vi": "Chia cùng hình vuông thành 36 ô đều nhau. Ghi diện tích một ô và giải thích tại sao không thể dựa vào số ô để kết luận vùng da lớn lên.",
+    "en": "Divide the same square into 36 equal square cells. Label one area and explain why the count alone cannot establish growth."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H40V40H10ZM60 10H90V40H60Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 10V40M10 25H40M70 10V40M80 10V40M60 20H90M60 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3836",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-blister",
+  "title": {
+    "vi": "Cùng đi về phía trước có còn trượt lên nhau?",
+    "en": "Can two layers slide while moving the same way?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-blister",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai lớp trong mô hình da",
+          "en": "Two model skin layers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuyển động tương đối",
+          "en": "Relative motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu hai vectơ",
+          "en": "Vector difference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lực ma sát ở bề mặt có thể kéo lớp ngoài đi xa hơn lớp dưới. Biến dạng lặp lại góp phần gây phồng rộp.",
+        "en": "Surface friction can pull an outer layer farther than the layer beneath it. Repeated deformation can contribute to blistering."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy độ dịch chuyển lớp ngoài trừ độ dịch chuyển lớp dưới trong cùng hệ quy chiếu.",
+        "en": "Subtract inner displacement from outer displacement in the same reference frame."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cặp vẽ lớp ngoài ở trên. Cặp xanh cùng đi 6 mm. Cặp cam đi 6 mm và 2 mm về bên phải.",
+    "en": "Outer layer is on top in each pair. Teal arrows both move 6 mm. Orange arrows move 6 and 2 mm rightward."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong cặp cam, lớp ngoài dịch bao xa so với lớp dưới?",
+      "en": "In the orange pair how far does the outer layer move relative to the lower one?"
+    },
+    "choices": [
+      {
+        "vi": "8 mm sang phải",
+        "en": "8 mm right"
+      },
+      {
+        "vi": "4 mm sang phải",
+        "en": "4 mm right"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai cùng chiều nên hiệu là 6 − 2 = 4 mm. Cặp xanh có hiệu bằng không.",
+      "en": "Both point right so the difference is 6 − 2 = 4 mm. The teal pair has zero difference."
+    }
+  },
+  "apply": {
+    "vi": "Đảo chiều mũi tên ngắn màu cam. Ghi độ dịch chuyển có dấu rồi tính lại độ dịch chuyển tương đối.",
+    "en": "Reverse the short orange arrow. Write signed displacements and recalculate relative displacement."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 10H72M65 5L72 10L65 15M12 22H72M65 17L72 22L65 27\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 38H72M65 33L72 38L65 43M12 50H32M25 45L32 50L25 55\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3837",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-leather",
+  "title": {
+    "vi": "Da thuộc còn thừa có đủ làm thêm một miếng lót?",
+    "en": "Can the leather offcut make another pad?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-leather",
+        "tone": "gold",
+        "label": {
+          "vi": "Tấm da thuộc",
+          "en": "Leather sheet"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Xếp các hình vuông",
+          "en": "Pack square pieces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ tận dụng",
+          "en": "Material usage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sau khi thuộc, da có thể được cắt thành chi tiết. Một tấm chữ nhật là mô hình đơn giản để tính phần thừa.",
+        "en": "Leather can be cut into parts after tanning. A rectangular sheet models the leftover material."
+      }
+    ],
+    [
+      {
+        "vi": "Phần diện tích còn lại và hình dạng của nó cùng quyết định có cắt thêm được hay không.",
+        "en": "Both area and shape determine whether another piece fits."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tấm da 20 cm × 12 cm đã cắt sáu hình vuông cạnh 6 cm như hình. Bỏ qua hao hụt đường cắt.",
+    "en": "Six squares of side 6 cm have been cut from a 20 cm by 12 cm sheet as shown. Ignore cutting losses."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần trăm diện tích đã dùng là bao nhiêu?",
+      "en": "What percentage of the sheet is used?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "90%",
+        "en": "90%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu miếng chiếm 216 trong 240 cm². Dải cam rộng 2 cm, dài 12 cm.",
+      "en": "Six pieces cover 216 of 240 cm². The orange strip is 2 cm wide and 12 cm long."
+    }
+  },
+  "apply": {
+    "vi": "Dải thừa có diện tích lớn hơn hình vuông cạnh 4 cm. Vì sao vẫn không thể cắt một miếng vuông liền cạnh 4 cm từ dải này?",
+    "en": "The offcut exceeds the area of a 4 cm square. Why can it still not yield a single unbroken square of that size?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6H90V54H10Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 6h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 6h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 30h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 6h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 30h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
