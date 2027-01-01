@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-km-why', 'p8-pressure-cooker', 'vì sao cùng một mớ xương mà nồi áp suất hầm mau mềm hơn nồi thường', 'why meat softens so much faster in a pressure cooker and why the little weight hisses', 'p8km-c1 p8km-p1 p8km-p2 p8km-p3 p8km-a1'),
+    S('p8-km-act', 'p8-pressure-cooker', 'tính quả tạ nhỏ cần nặng bao nhiêu, đọc bảng bốn cái nồi và chọn nồi đạt', 'working out how heavy the little weight must be, reading a table of four cookers and choosing one', 'p8km-c2 p8km-p4 p8km-p5 p8km-p6 p8km-a2 p8km-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
