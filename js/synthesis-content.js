@@ -119680,5 +119680,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 14V20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><path d=\"M36 32V38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"32\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"36\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><path d=\"M64 10V28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"28\" r=\"3\" fill=\"#0f766e\"/><path d=\"M85 22V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"85\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3805",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-gut",
+  "title": {
+    "vi": "Phần xơ biến mất khỏi thanh xanh đã đi đâu?",
+    "en": "Where did the missing part of the fibre bar go?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-gut",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất xơ ở ruột già",
+          "en": "Fibre in the colon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-digestion",
+        "tone": "blue",
+        "label": {
+          "vi": "Chất được chuyển hóa",
+          "en": "Material transformed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Theo dấu carbon",
+          "en": "Track carbon"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một phần chất xơ không được enzyme tiêu hóa của người phân giải nhưng có thể được vi khuẩn ruột già lên men.",
+        "en": "Some fibre resists human digestive enzymes but can be fermented by gut bacteria."
+      }
+    ],
+    [
+      {
+        "vi": "Theo dấu riêng nguyên tử carbon để thấy chúng chuyển sang sản phẩm khác thay vì biến mất.",
+        "en": "Track just the carbon atoms to see how they move into other products instead of disappearing."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh trên là 100 đơn vị carbon ban đầu trong xơ. Dưới còn 40 trong xơ, màu cam là carbon đã chuyển sang chất khác.",
+    "en": "Top shows 100 initial units of fibre carbon. Below, 40 remain in fibre and orange tracks carbon in other substances."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu 15 đơn vị vào sinh khối vi khuẩn, còn bao nhiêu trong các sản phẩm khác ngoài sinh khối và xơ?",
+      "en": "If 15 units enter bacterial biomass, how many are in products other than biomass and residual fibre?"
+    },
+    "choices": [
+      {
+        "vi": "45 đơn vị",
+        "en": "45 units"
+      },
+      {
+        "vi": "60 đơn vị",
+        "en": "60 units"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trong 60 đơn vị đã chuyển hóa có 15 vào sinh khối. Còn 45 ở các sản phẩm khác.",
+      "en": "Of 60 transformed units, 15 enter biomass. That leaves 45 in other products."
+    }
+  },
+  "apply": {
+    "vi": "Chia đoạn cam thành hai đoạn đúng tỉ lệ. Vì sao 45 đơn vị carbon không có nghĩa sản phẩm nặng 45 g?",
+    "en": "Split orange into two proportional parts. Why do 45 carbon units not mean 45 grams of product?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V24H10ZM10 36H42V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 36H90V50H42Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3806",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-milk",
+  "title": {
+    "vi": "Cùng lượng kháng thể có nghĩa là cùng nồng độ?",
+    "en": "Does equal antibody amount mean equal concentration?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-milk",
+        "tone": "gold",
+        "label": {
+          "vi": "IgA trong sữa",
+          "en": "IgA in milk"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "blue",
+        "label": {
+          "vi": "Lượng và thể tích",
+          "en": "Amount and volume"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "So trên cùng thể tích",
+          "en": "Compare equal volumes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "IgA là một loại kháng thể trong sữa mẹ. Khi đọc dữ liệu cần phân biệt lượng trong cả mẫu với lượng trong mỗi mL.",
+        "en": "IgA is an antibody found in human milk. Distinguish the amount in the whole sample from the amount per mL."
+      }
+    ],
+    [
+      {
+        "vi": "Với mẫu đồng nhất, một nửa thể tích chứa một nửa lượng IgA của mẫu đó.",
+        "en": "In a uniform sample half the volume contains half the IgA amount."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mẫu giả định đều có bốn đơn vị IgA màu cam. Bên trái là 10 mL, bên phải là 20 mL. Hình không mô tả khẩu phần.",
+    "en": "Each fictional sample has four orange IgA units. Left is 10 mL and right is 20 mL. These are not feeding amounts."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong 5 mL của mỗi mẫu, bên nào có nhiều IgA hơn?",
+      "en": "Which sample contains more IgA in 5 mL?"
+    },
+    "choices": [
+      {
+        "vi": "Bằng nhau vì có cùng số chấm.",
+        "en": "Equal because the dot counts match."
+      },
+      {
+        "vi": "Bên trái.",
+        "en": "Left."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "5 mL là nửa mẫu trái nên có 2 đơn vị, nhưng chỉ là một phần tư mẫu phải nên có 1 đơn vị.",
+      "en": "Five mL is half the left sample with two units but a quarter of the right with one unit."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai thanh cùng thể tích 10 mL và ghi lượng IgA tương ứng. Phải thay đổi số chấm ở thanh nào?",
+    "en": "Draw two equal 10 mL bars and mark their IgA amounts. Which bar needs a changed dot count?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V50H38V8M58 8V50H88V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 30H37V49H9ZM59 10H87V49H59Z\" fill=\"#dbeafe\" stroke=\"#dbeafe\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"35\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"35\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"39\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"39\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3807",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-protein",
+  "title": {
+    "vi": "Cắt hai liên kết peptide, được mấy mảnh?",
+    "en": "How many fragments follow two bond cuts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "gold",
+        "label": {
+          "vi": "Chuỗi amino acid",
+          "en": "Amino acid chain"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-digestion",
+        "tone": "blue",
+        "label": {
+          "vi": "Enzyme tiêu hóa",
+          "en": "Digestive enzymes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm đoạn và liên kết",
+          "en": "Count fragments and bonds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, enzyme xúc tác thủy phân hai liên kết peptide ở hai vị trí khác nhau trên chuỗi thẳng.",
+        "en": "In the model an enzyme catalyses hydrolysis of two different peptide bonds in a linear chain."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi lần cắt một liên kết trên chuỗi thẳng làm số mảnh tăng một. Tổng số đơn vị amino acid vẫn giữ nguyên.",
+        "en": "Each cut in a linear chain adds one fragment. The total number of amino acid units stays the same."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sáu hạt trên nối thành một chuỗi. Hai vạch đỏ chỉ nơi cắt. Dưới là một cặp, một bộ ba và một amino acid riêng.",
+    "en": "Six beads above form one chain. Red marks show the cuts. Below are a pair, a trio and one free amino acid."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau hai lần cắt còn bao nhiêu liên kết peptide?",
+      "en": "How many peptide bonds remain after two cuts?"
+    },
+    "choices": [
+      {
+        "vi": "4 liên kết",
+        "en": "4 bonds"
+      },
+      {
+        "vi": "3 liên kết",
+        "en": "3 bonds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chuỗi thẳng sáu hạt chỉ có năm liên kết. Cặp giữ một, bộ ba giữ hai, hạt đơn không còn liên kết peptide.",
+      "en": "Six beads start with five bonds. The pair keeps one, the trio two and the single bead none."
+    }
+  },
+  "apply": {
+    "vi": "Đổi vị trí hai vạch đỏ để được ba cặp. So số liên kết còn lại với hình ban đầu sau cắt.",
+    "en": "Move the red marks to produce three pairs. Compare the remaining bond count with the original cut pattern."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H90M10 44H26M42 44H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"13\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"5\" fill=\"#2563eb\"/><path d=\"M34 6V21M82 6V21\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
