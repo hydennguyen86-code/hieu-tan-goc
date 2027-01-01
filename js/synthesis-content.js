@@ -117040,5 +117040,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H94M20 48V14H36V48M60 48V31H76V48\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3775",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-boomerang",
+  "title": {
+    "vi": "Bay về tay có nghĩa là chưa đi đâu?",
+    "en": "Does returning mean travelling no distance?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-boomerang",
+        "tone": "gold",
+        "label": {
+          "vi": "Đường bay trở về",
+          "en": "Return flight"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ dịch chuyển",
+          "en": "Displacement"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "green",
+        "label": {
+          "vi": "Chu vi đường tròn",
+          "en": "Circumference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nếu boomerang trở về đúng điểm xuất phát thì vectơ nối điểm đầu với điểm cuối bằng không.",
+        "en": "If the boomerang returns exactly to its start, the vector from start to finish is zero."
+      }
+    ],
+    [
+      {
+        "vi": "Quãng đường lại đo dọc quỹ đạo. Với một vòng tròn bán kính r, độ dài là 2πr.",
+        "en": "Distance follows the path. For one circle of radius r it is 2πr."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm cam vừa là nơi đi vừa là nơi về. Vòng tròn chỉ là mô hình đường bay nhìn từ trên xuống.",
+    "en": "Orange marks both start and finish. The circle is an idealised overhead path."
+  },
+  "check": {
+    "question": {
+      "vi": "Bay đúng một vòng bán kính 5 m trong mặt phẳng, quãng đường là bao nhiêu?",
+      "en": "What distance is travelled in one flat circular lap of radius 5 m?"
+    },
+    "choices": [
+      {
+        "vi": "10π m",
+        "en": "10π m"
+      },
+      {
+        "vi": "0 m",
+        "en": "0 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ dịch chuyển bằng không nhưng đường tròn dài π lần đường kính 10 m.",
+      "en": "Displacement is zero but the circumference is π times the 10 m diameter."
+    }
+  },
+  "apply": {
+    "vi": "Dừng ở nửa vòng. Vẽ đoạn thẳng nối hai đầu rồi so độ dài đoạn đó với độ dài cung đã bay.",
+    "en": "Stop halfway around. Draw the straight line joining the endpoints and compare its length with the arc travelled."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 6A24 24 0 1 1 49.99 6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 22L74 30L82 22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"6\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3776",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-sleep",
+  "title": {
+    "vi": "Nhớ nhiều từ hơn có phải giữ được tỉ lệ cao hơn?",
+    "en": "Does recalling more words mean retaining a larger share?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-sleep",
+        "tone": "gold",
+        "label": {
+          "vi": "Giấc ngủ và trí nhớ",
+          "en": "Sleep and memory"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "blue",
+        "label": {
+          "vi": "Từ đã nhớ ban đầu",
+          "en": "Initial recall"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ còn nhớ",
+          "en": "Retention rate"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Để xem trí nhớ sau một đêm, đánh dấu những từ từng bạn đã nhớ đúng từ tối hôm trước.",
+        "en": "To study overnight recall, mark the words each learner recalled correctly the evening before."
+      }
+    ],
+    [
+      {
+        "vi": "Đếm lại trong chính nhóm từ đó rồi chia cho số từ ban đầu của từng bạn.",
+        "en": "Count recalled words within that same set and divide by each initial count."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh xanh là số từ tối qua, cam là số còn nhớ sáng nay. An nhớ 40 rồi 32 từ. Bình nhớ 30 rồi 27 từ.",
+    "en": "Teal shows evening recall and orange the words retained by morning. An goes from 40 to 32 and Bình from 30 to 27."
+  },
+  "check": {
+    "question": {
+      "vi": "Ai giữ được tỉ lệ cao hơn?",
+      "en": "Who retained a higher share?"
+    },
+    "choices": [
+      {
+        "vi": "An",
+        "en": "An"
+      },
+      {
+        "vi": "Bình",
+        "en": "Bình"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bình giữ 90%, An giữ 80%. Hai kết quả này chưa cho biết ai ngủ ngon hơn.",
+      "en": "Bình retained 90% and An 80%. These scores alone cannot tell us who slept better."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai bạn học hai danh sách khó dễ khác nhau, hãy đề xuất cách so sánh công bằng hơn mà vẫn giữ giờ ngủ bình thường.",
+    "en": "If list difficulty differed, suggest a fairer comparison while keeping normal sleep schedules."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 9H88V17H8ZM8 32H68V40H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 20H72V26H8ZM8 43H62V49H8Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3777",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-water",
+  "title": {
+    "vi": "Mẫu ít hạt hơn có chắc ít đục hơn?",
+    "en": "Does a lower particle count guarantee clearer water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-water",
+        "tone": "gold",
+        "label": {
+          "vi": "Hạt lơ lửng",
+          "en": "Suspended particles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Thể tích mẫu",
+          "en": "Sample volume"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Cùng một đơn vị",
+          "en": "Equal volume basis"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Muốn so số hạt sau lọc, phải ghi cả thể tích mẫu đã đếm.",
+        "en": "To compare particle counts after filtration, record the sampled volume too."
+      }
+    ],
+    [
+      {
+        "vi": "Quy về cùng 100 mL để so mật độ hạt. Độ đục thực còn tùy kích thước và loại hạt.",
+        "en": "Compare counts per 100 mL. Actual turbidity also depends on particle size and type."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mẫu trái có 4 hạt trong 100 mL. Mẫu phải có 6 hạt trong 200 mL. Mỗi chấm là một hạt.",
+    "en": "Left has 4 particles in 100 mL. Right has 6 in 200 mL. Each dot is one particle."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào có ít hạt hơn trên mỗi 100 mL tính trung bình?",
+      "en": "Which averages fewer particles per 100 mL?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu trái.",
+        "en": "Left."
+      },
+      {
+        "vi": "Mẫu phải.",
+        "en": "Right."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mẫu phải có trung bình 3 hạt trên 100 mL, thấp hơn 25% so với 4 hạt ở mẫu trái.",
+      "en": "Right averages 3 per 100 mL, 25% below the 4 on the left."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai mẫu 300 mL theo mật độ trung bình trên. Vì sao hình này chưa nói được gì về lượng muối hòa tan?",
+    "en": "Draw two 300 mL samples at these average densities. Why does this tell us nothing about dissolved salt?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V50H38V8M62 8V50H90V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 30H37V49H11ZM63 10H89V49H63Z\" fill=\"#bae6fd\" stroke=\"#bae6fd\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"35\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"35\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"17\" cy=\"44\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"44\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"17\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"17\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"29\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"29\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"42\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"42\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
