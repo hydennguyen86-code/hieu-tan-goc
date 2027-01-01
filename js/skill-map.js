@@ -2055,6 +2055,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-nd-why', 'c8-cave-drip', 'nhũ đá mọc ra từ giọt nước bằng cách nào', 'how clear dripping water leaves stone behind in a cave', 'c8nd-c1 c8nd-p1 c8nd-p2 c8nd-p3 c8nd-a1'),
+    S('c8-nd-act', 'c8-cave-drip', 'tính lượng khí carbon dioxide đã thoát ra khi một khúc nhũ đá lớn thêm, đọc bảng bốn cách đón khách và chọn cách đạt', 'working out how much carbon dioxide left the water, reading a table of four tour plans and choosing one', 'c8nd-c2 c8nd-p4 c8nd-p5 c8nd-p6 c8nd-a2 c8nd-a3'),
     S('c8-vn-why', 'c8-hartshorn-biscuit', 'vì sao lúc mở lò thì mùi khai xộc ra mà bánh quy nguội rồi ăn lại thơm', 'why an oven of biscuits smells of ammonia yet the biscuits do not', 'c8vn-c1 c8vn-p1 c8vn-p2 c8vn-p3 c8vn-a1'),
     S('c8-vn-act', 'c8-hartshorn-biscuit', 'tính khối lượng khí bay ra, đọc bảng bốn mẻ bánh thử và chọn mẻ đạt', 'working out the mass of gas given off, reading a table of four trial batches and choosing one', 'c8vn-c2 c8vn-p4 c8vn-p5 c8vn-p6 c8vn-a2 c8vn-a3'),
     S('c8-op-why', 'c8-tailpipe-water', 'vì sao chiếc xe đổ toàn xăng mà sáng sớm nổ máy lại thấy nước nhỏ từ ống pô', 'where the water dripping from a car exhaust on a cool morning comes from', 'c8op-c1 c8op-p1 c8op-p2 c8op-p3 c8op-a1'),
