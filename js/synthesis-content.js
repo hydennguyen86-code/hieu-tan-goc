@@ -112024,5 +112024,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10ZM50 10V50M10 30H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"20\" r=\"6\" fill=\"#fde68a\"/><circle cx=\"70\" cy=\"20\" r=\"6\" fill=\"#fef3c7\"/><circle cx=\"30\" cy=\"40\" r=\"6\" fill=\"#d97706\"/><circle cx=\"70\" cy=\"40\" r=\"6\" fill=\"#fde68a\"/></svg>"
   }
+},
+{
+  "id": "s3718",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-woodpecker",
+  "title": {
+    "vi": "Vật nhỏ dừng gấp có nhất thiết chịu áp suất lớn hơn?",
+    "en": "Must a smaller object experience greater pressure when stopping abruptly?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-woodpecker",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình cú gõ",
+          "en": "Pecking model"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-newton-laws",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực làm chậm",
+          "en": "Braking force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "green",
+        "label": {
+          "vi": "Áp suất trung bình",
+          "en": "Average pressure"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "So hai khối mô hình có cùng độ lớn gia tốc khi dừng. Khối phải có khối lượng bằng một phần tư nên cần lực hãm bằng một phần tư.",
+        "en": "Two model blocks stop with equal acceleration magnitude. The right one has a quarter of the mass so it needs a quarter of the braking force."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử chỉ lực ép vuông góc gây gia tốc. Diện tích tiếp xúc bên phải bằng một nửa bên trái. So lực chia cho diện tích.",
+        "en": "Assume only a normal force causes acceleration. Right contact area is half the left. Compare force divided by area."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài xanh biểu diễn diện tích theo thang tuyến tính, mũi tên cam biểu diễn lực. Đây là mô hình đơn giản.",
+    "en": "Teal length encodes area linearly and orange arrows show force. This is a simplified model."
+  },
+  "check": {
+    "question": {
+      "vi": "Áp suất bên phải bằng bao nhiêu so với bên trái?",
+      "en": "How does right pressure compare with left?"
+    },
+    "choices": [
+      {
+        "vi": "Gấp đôi",
+        "en": "Twice as much"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy một phần tư chia cho một phần hai được một phần hai. Cần xét cả lực lẫn diện tích.",
+      "en": "One quarter divided by one half gives one half. Both force and area matter."
+    }
+  },
+  "apply": {
+    "vi": "Nếu diện tích cũng giảm còn một phần tư, hai áp suất sẽ ra sao?",
+    "en": "What if contact area also falls to one quarter?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 19H48M60 19H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 22V54L23 48M28 54L33 48M70 22V30L65 25M70 30L75 25\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3719",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-muscle",
+  "title": {
+    "vi": "Vì sao cơ cần kéo mạnh hơn trọng lượng vật cầm?",
+    "en": "Why can muscle pull exceed the weight in the hand?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-muscle",
+        "tone": "gold",
+        "label": {
+          "vi": "Cơ kéo xương",
+          "en": "Muscle pull"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "blue",
+        "label": {
+          "vi": "Đòn bẩy",
+          "en": "Lever"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "green",
+        "label": {
+          "vi": "Moment lực",
+          "en": "Torque"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cơ co kéo xương qua gân. Trong mô hình cẳng tay ngang, khớp là điểm tựa và hai lực đều vuông góc với cẳng tay.",
+        "en": "Muscle pulls bone through a tendon. In a horizontal forearm model the joint is the pivot and both forces act at right angles."
+      }
+    ],
+    [
+      {
+        "vi": "Cơ kéo cách khớp 5 cm, vật nặng 10 N cách khớp 20 cm. Bỏ qua trọng lượng cẳng tay và giữ tay đứng yên.",
+        "en": "The muscle acts 5 cm from the joint and a 10 N load acts 20 cm away. Ignore forearm weight and hold still."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm xanh là khớp. Mũi tên chỉ chiều lực, không theo tỉ lệ độ lớn.",
+    "en": "Teal dot marks the joint. Arrows show directions only, not force magnitudes."
+  },
+  "check": {
+    "question": {
+      "vi": "Cơ phải kéo với lực nào?",
+      "en": "What pull is needed?"
+    },
+    "choices": [
+      {
+        "vi": "40 N",
+        "en": "40 N"
+      },
+      {
+        "vi": "10 N",
+        "en": "10 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Moment hai bên cân bằng khi lực cơ nhân 5 bằng 10 nhân 20. Cánh tay đòn ngắn cần lực lớn.",
+      "en": "Torques balance when muscle force times 5 equals 10 times 20. The shorter arm needs more force."
+    }
+  },
+  "apply": {
+    "vi": "Đưa vật tới cách khớp 10 cm mà giữ nguyên điểm kéo của cơ. Tính lực mới.",
+    "en": "Move the weight to 10 cm from the joint without changing muscle attachment. Find the new pull."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 31H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"31\" r=\"5\" fill=\"#0f766e\"/><path d=\"M30 31V7L25 12M30 7L35 12M90 31V43L85 38M90 43L95 38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3720",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-kevlar",
+  "title": {
+    "vi": "Ba mạch polymer tạo mấy vùng tiếp xúc kề nhau?",
+    "en": "How many adjacent interfaces do three polymer chains form?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-kevlar",
+        "tone": "gold",
+        "label": {
+          "vi": "Sợi Kevlar",
+          "en": "Kevlar fibres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạch polymer",
+          "en": "Polymer chains"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm theo cặp",
+          "en": "Counting pairs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sợi Kevlar, các mạch có thể xếp gần song song. Liên kết hydrogen giữa các mạch góp phần hạn chế trượt.",
+        "en": "Kevlar chains can align nearly parallel. Hydrogen bonds between chains help resist sliding."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình chỉ nối các mạch kề nhau. Mỗi cặp kề có bốn vị trí nối minh họa.",
+        "en": "The model links neighbours only. Each adjacent pair has four illustrated connection sites."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là mạch, cam là tương tác giữa hai mạch. Không dùng số nét để dự đoán độ bền thật.",
+    "en": "Teal denotes chains and orange interactions. Line count does not predict real strength."
+  },
+  "check": {
+    "question": {
+      "vi": "Ba mạch trong hình có tổng cộng mấy vị trí nối màu cam?",
+      "en": "How many orange sites link the three chains shown?"
+    },
+    "choices": [
+      {
+        "vi": "8",
+        "en": "8"
+      },
+      {
+        "vi": "12",
+        "en": "12"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai khoảng giữa ba mạch có bốn nét mỗi khoảng. Không có nối trực tiếp từ mạch đầu tới mạch cuối.",
+      "en": "Two gaps have four marks each. The outer chains are not directly linked."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm một mạch song song dưới cùng theo quy luật cũ, cần thêm mấy vị trí nối?",
+    "en": "Adding one parallel chain below the others under the same rule requires how many new sites?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H91M9 30H91M9 50H91\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 14V26M20 34V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 14V26M40 34V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 14V26M60 34V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 14V26M80 34V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
