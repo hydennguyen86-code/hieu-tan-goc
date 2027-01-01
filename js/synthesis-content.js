@@ -125488,5 +125488,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 9V51M30 9V51M62 9V51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 9V31\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"41\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"41\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"41\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3871",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-stress",
+  "title": {
+    "vi": "Hai mức tăng bằng nhau có cùng phần trăm không?",
+    "en": "Do equal rises give equal percentage changes?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-stress",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản ứng với căng thẳng",
+          "en": "Stress response"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "blue",
+        "label": {
+          "vi": "Mức nền ban đầu",
+          "en": "Baseline"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Mức tăng tương đối",
+          "en": "Relative rise"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi mô phỏng phản ứng căng thẳng, hai nhân vật bắt đầu ở hai mức tín hiệu khác nhau.",
+        "en": "In a stress response simulation two characters start with different signal levels."
+      }
+    ],
+    [
+      {
+        "vi": "So cột sau với cột trước của từng nhân vật. Chia độ tăng cho mức ban đầu để tính tỉ lệ tăng.",
+        "en": "Compare each character’s later bar with their own baseline. Divide the rise by the baseline for relative change."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là trước, cam là sau. A từ 10 lên 20, B từ 30 lên 40. Đây là điểm trò chơi, không phải thang đo sức khỏe.",
+    "en": "Teal is before and orange after. A goes from 10 to 20 and B from 30 to 40. These are game points, not health measures."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhân vật nào có tín hiệu tăng gấp đôi so với ban đầu?",
+      "en": "Whose signal doubles from baseline?"
+    },
+    "choices": [
+      {
+        "vi": "A",
+        "en": "A"
+      },
+      {
+        "vi": "B",
+        "en": "B"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai tăng 10 điểm. Với A, 10 điểm bằng cả mức nền. Với B, đó chỉ là một phần ba mức nền.",
+      "en": "Each gains ten points. That equals the whole baseline for A but only one third for B."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại khi điểm nền của mỗi bạn được quy về 100. Ghi điểm sau của mỗi bạn, làm tròn đến số nguyên gần nhất.",
+    "en": "Rescale each baseline to 100. Draw the new bars and round the later scores to the nearest integer."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 50V40h13V50Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 50V30h13V50Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 50V20h13V50Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M71 50V10h13V50Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3872",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-blood-pressure",
+  "title": {
+    "vi": "Cùng số đo, sao một đường trông dốc hơn?",
+    "en": "Why can identical readings give different slopes on screen?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-blood-pressure",
+        "tone": "gold",
+        "label": {
+          "vi": "Huyết áp tâm thu",
+          "en": "Systolic pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "blue",
+        "label": {
+          "vi": "Tỉ lệ trục đứng",
+          "en": "Vertical scale"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "So độ thay đổi",
+          "en": "Compare changes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai màn hình giả lập cùng vẽ một cặp số đo tâm thu theo cùng khoảng thời gian.",
+        "en": "Two simulated displays show the same pair of systolic readings over the same time interval."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu mỗi đơn vị chiếm nhiều điểm ảnh hơn, độ dốc nhìn thấy tăng dù chênh lệch số đo giữ nguyên.",
+        "en": "More pixels per unit make the line look steeper while the numerical change stays fixed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cả hai từ 100 đến 120 mmHg. Đáy trục trái là 0, đáy trục phải là 90. Cùng chiều cao 12 đơn vị hình ứng với 40 và 10 mmHg.",
+    "en": "Both go from 100 to 120 mmHg. Left starts at zero and right at 90. Twelve drawing units represent 40 and 10 mmHg respectively."
+  },
+  "check": {
+    "question": {
+      "vi": "Mức tăng trên màn hình phải gấp mấy lần mức tăng thật trên màn hình trái?",
+      "en": "How many times the left numerical rise is the right numerical rise?"
+    },
+    "choices": [
+      {
+        "vi": "Bốn lần.",
+        "en": "Four times."
+      },
+      {
+        "vi": "Một lần, cùng tăng 20 mmHg.",
+        "en": "One, both rise 20 mmHg."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đường phải cao thêm 24 đơn vị hình, đường trái chỉ 6. Sau đổi thang, cả hai đều tăng 20 mmHg.",
+      "en": "Right rises 24 drawing units and left six. Applying their scales gives 20 mmHg for both."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai đồ thị với cùng đáy trục, cùng tỉ lệ và khoảng thời gian. Điều gì xảy ra khi đặt chồng lên nhau?",
+    "en": "Redraw both with identical origins, scales and time spans. What happens when you overlay them?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H46M55 6V50H93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 20L42 14M58 38L89 14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"11\" cy=\"20\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"38\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"89\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3873",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-epigenetics",
+  "title": {
+    "vi": "Càng nhiều dấu thì gene luôn được đọc ít hơn?",
+    "en": "Do more marks always mean less expression?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-epigenetics",
+        "tone": "gold",
+        "label": {
+          "vi": "Dấu biểu sinh",
+          "en": "Epigenetic marks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "blue",
+        "label": {
+          "vi": "So các mẫu",
+          "en": "Compare samples"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Xu hướng và ngoại lệ",
+          "en": "Trend and exception"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mối liên hệ giữa dấu methyl và mức biểu hiện phụ thuộc vị trí và bối cảnh. Ta xét một bộ dữ liệu giả định.",
+        "en": "The association between methyl marks and expression depends on location and context. Consider fictional data."
+      }
+    ],
+    [
+      {
+        "vi": "Đặt số dấu trên trục ngang và mức biểu hiện trên trục đứng. Tìm hai điểm đi ngược xu hướng chung.",
+        "en": "Plot mark count horizontally and expression vertically. Look for a pair that reverses the general trend."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Năm mẫu có lần lượt 1 đến 5 dấu. Mức biểu hiện tương ứng là 10, 8, 5, 8, 2 đơn vị. Mỗi điểm là một mẫu riêng.",
+    "en": "Five samples have one to five marks respectively. Their expression scores are 10, 8, 5, 8 and 2. Each dot is a separate sample."
+  },
+  "check": {
+    "question": {
+      "vi": "Cặp nào bác bỏ nhận định cứ thêm dấu là mức biểu hiện thấp hơn?",
+      "en": "Which pair disproves a strictly decreasing pattern?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu 1 và 2.",
+        "en": "Samples 1 and 2."
+      },
+      {
+        "vi": "Mẫu 3 và 4.",
+        "en": "Samples 3 and 4."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mẫu 4 có nhiều dấu hơn mẫu 3 nhưng mức biểu hiện cao hơn, từ 5 lên 8. Đồ thị chưa chứng minh quan hệ nhân quả.",
+      "en": "Sample 4 has more marks than sample 3 yet scores eight instead of five. The plot does not prove causation."
+    }
+  },
+  "apply": {
+    "vi": "Tìm hai mẫu khác số dấu nhưng cùng mức biểu hiện. Giải thích vì sao chỉ nhìn mức biểu hiện chưa thể đoán chính xác số dấu.",
+    "en": "Find two samples with different mark counts but equal expression. Why is expression alone insufficient to infer an exact count?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V51H93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"11\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"19\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"31\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"65\" cy=\"19\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
