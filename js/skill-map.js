@@ -1369,6 +1369,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-sd-why', 'p8-air-stone', 'vì sao viên đá bọt thả càng sâu thì bọt ra càng yếu', 'why an aquarium air stone bubbles weakly when it sits too deep', 'p8sd-c1 p8sd-p1 p8sd-p2 p8sd-p3 p8sd-a1'),
+    S('p8-sd-act', 'p8-air-stone', 'tính độ sâu lớn nhất mà một máy sủi còn đẩy được khí ra, đọc bảng bốn máy và chọn máy hợp', 'working out the greatest depth an air pump can reach, reading a table of four pumps and choosing one', 'p8sd-c2 p8sd-p4 p8sd-p5 p8sd-p6 p8sd-a2 p8sd-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
