@@ -314,8 +314,8 @@
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: '**An toàn điện:** Con chỉ thử với pin, nguồn phải dưới 40 V. Trên mức đó, dòng điện qua người có thể quá 70 mA. Không đo ổ cắm 220 V.',
-              en: '**Electrical safety:** Only test with batteries, under 40 V. Above that, more than 70 mA can pass through the body. Never measure a 220 V outlet.'
+              vi: '**An toàn điện:** Con chỉ thử với pin, nguồn dưới 40 V; quá mức đó, dòng qua người dễ trên 70 mA. Tay ướt càng nguy. Không đo ổ cắm 220 V.',
+              en: '**Electrical safety:** Only test with batteries, under 40 V. Above that, more than 70 mA can pass through the body. Wet hands make shocks more likely. Never measure a 220 V outlet.'
             }
           }
         ]
@@ -517,15 +517,15 @@
               en: 'Why do school labs use only 1.5 V – 4.5 V batteries and never 220 V wall outlets? Include the voltage limit for school experiments.'
             },
             explain: {
-              vi: 'Nguồn dùng để thực hành phải dưới 40 V; tiếp xúc điện áp trên 40 V có thể gây dòng quá 70 mA qua cơ thể, còn lưới điện 220 V dễ gây điện giật chết người. Mọi việc với điện lưới 220 V phải do người lớn xử lí.',
-              en: 'Lab sources must stay below 40 V; contact above 40 V can send over 70 mA through the body, making 220 V mains extremely lethal. Adults must handle anything involving 220 V mains.'
+              vi: 'Nguồn dùng để thực hành phải dưới 40 V; tiếp xúc điện áp trên 40 V có thể gây dòng quá 70 mA qua cơ thể, còn lưới điện 220 V dễ gây điện giật chết người. Dưới 40 V không có nghĩa là chạm vào luôn an toàn: dòng khoảng 30 mA đã có thể làm ngừng thở, và da ướt cho dòng qua dễ hơn. Mọi việc với điện lưới 220 V phải do người lớn xử lí.',
+              en: 'Lab sources must stay below 40 V; contact above 40 V can send over 70 mA through the body, making 220 V mains extremely lethal. Below 40 V does not mean always safe to touch: about 30 mA can already stop breathing, and wet skin lets current through more easily. Adults must handle anything involving 220 V mains.'
             },
             model: {
-              vi: 'Nguồn thực hành phải dưới 40 V (như pin 1,5 V – 4,5 V) để đảm bảo an toàn. Nếu chạm vào nguồn trên 40 V có thể xuất hiện dòng điện quá 70 mA chạy qua cơ thể gây nguy hiểm; mạng điện gia đình 220 V lớn gấp hơn 5 lần ngưỡng này nên tuyệt đối không thử hay chạm vào ổ cắm.',
-              en: 'Lab sources must stay below 40 V (like 1.5 V – 4.5 V batteries) for safety. Touching voltages above 40 V can drive more than 70 mA through the body; 220 V household mains exceed that limit more than fivefold and must never be touched or used for experiments.'
+              vi: 'Nguồn thực hành phải dưới 40 V (như pin 1,5 V – 4,5 V) để bớt nguy hiểm. Nếu chạm vào nguồn trên 40 V có thể xuất hiện dòng điện quá 70 mA chạy qua cơ thể gây nguy hiểm; mạng điện gia đình 220 V lớn gấp hơn 5 lần ngưỡng này nên tuyệt đối không thử hay chạm vào ổ cắm.',
+              en: 'Lab sources must stay below 40 V (like 1.5 V – 4.5 V batteries) to reduce the danger. Touching voltages above 40 V can drive more than 70 mA through the body; 220 V household mains exceed that limit more than fivefold and must never be touched or used for experiments.'
             },
             points: [
-              { vi: 'Nêu đúng ngưỡng an toàn dưới 40 V (và dòng nguy hiểm trên 70 mA)', en: 'States the below-40 V safety limit (and > 70 mA hazard)' },
+              { vi: 'Nêu đúng mức giới hạn khi thực hành: dưới 40 V (trên mức đó dòng có thể quá 70 mA)', en: 'States the lab limit of below 40 V (above it, current can exceed 70 mA)' },
               { vi: 'Giải thích điện gia đình 220 V cao hơn nhiều nên tuyệt đối không thử hay chạm vào', en: 'Explains 220 V mains far exceed safe limits and must never be touched or tested' }
             ]
           }

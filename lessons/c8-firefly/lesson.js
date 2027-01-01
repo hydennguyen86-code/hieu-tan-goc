@@ -519,7 +519,7 @@
           { type: 'callout', kind: 'myth', text: q('“Đom đóm phơi nắng ban ngày để tối phát sáng”? Sai. Chúng tự tạo ánh sáng nhờ phản ứng hoá học bên trong cơ thể, không tích nắng.', '“Fireflies soak up sunlight by day to glow at night”? No. They make light through a chemical reaction inside their body, not stored sun.') },
           { type: 'callout', kind: 'real', text: q('Ở Vườn quốc gia Cúc Phương, đom đóm xuất hiện nhiều vào tháng 4–6, từ 19 đến 21 giờ, ở những khu rừng ẩm.', 'In Cuc Phuong National Park, fireflies appear in large numbers from April to June, between 19:00 and 21:00, in damp forest areas.') },
           { type: 'callout', kind: 'model', text: q('Các phép tính và bảng so nguồn sáng trong bài dùng số giả sử đã làm tròn. Hiệu suất thật còn tuỳ loài đom đóm và loại đèn.', 'Calculations and comparison tables here use rounded, made-up figures. Real efficiency varies with firefly species and lamp type.') },
-          { type: 'callout', kind: 'warning', text: q('Không cắt, cắn hay đập vỡ que phát sáng vì bên trong có mảnh thuỷ tinh và dung dịch gây rát. Nếu dính mắt hay miệng, báo ngay người lớn.', 'Never cut, bite, or smash a glow stick: it holds glass shards and stinging liquid. If any touches eyes or mouth, tell an adult at once.') }
+          { type: 'callout', kind: 'warning', text: q('Không cắt, cắn hay đập vỡ que phát sáng vì có mảnh thuỷ tinh, dung dịch gây rát. Dính miệng, mắt: rửa nước (mắt 15 phút), báo người lớn.', 'Never cut, bite, or smash a glow stick: it holds glass shards and stinging liquid. If any gets in the eyes or mouth, rinse with water and tell an adult at once; rinse eyes for 15 minutes.') }
         ]
       },
       summary: {
@@ -702,7 +702,7 @@
           { id: 'c8ff-r4', front: q('Vì sao que phát sáng để chỗ lạnh lại sáng yếu hơn nhưng lâu tắt hơn?', 'Why does a chilled glow stick glow dimmer yet last longer?'),
             back: q('Que phát sáng chạy bằng phản ứng hoá học của hai dung dịch trộn nhau. Nhiệt độ thấp làm phản ứng chậm lại nên mỗi giây toả ít sáng hơn, nhờ đó chất dùng hết chậm hơn.', 'A glow stick glows from two mixed liquids reacting. Low temperature slows the reaction so it emits less light per second and uses up its chemicals more slowly.') },
           { id: 'c8ff-r5', front: q('Cần nhớ nguyên tắc an toàn nào khi dùng que phát sáng và khi đi ngắm đom đóm?', 'What safety and care rules matter with glow sticks and watching fireflies?'),
-            back: q('Không cắt, cắn hay đập vỡ que phát sáng vì có mảnh thuỷ tinh và dung dịch gây rát; dính mắt hay miệng báo ngay người lớn. Ngắm đom đóm thì giữ tối, đứng yên, không bắt nhốt.', 'Never cut, bite, or smash glow sticks because of glass shards and stinging liquid; tell an adult if eyes or mouth are touched. Watch fireflies quietly in the dark without catching them.') }
+            back: q('Không cắt, cắn hay đập vỡ que phát sáng vì có mảnh thuỷ tinh và dung dịch gây rát; dính mắt thì rửa nước sạch 15 phút và báo người lớn ngay. Ngắm đom đóm thì giữ tối, đứng yên, không bắt nhốt.', 'Never cut, bite, or smash glow sticks because of glass shards and stinging liquid; if it gets in the eyes, rinse for 15 minutes and tell an adult. Watch fireflies quietly in the dark without catching them.') }
         ]
       }
     }
