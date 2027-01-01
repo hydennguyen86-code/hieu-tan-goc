@@ -79,7 +79,7 @@
     rect(4, 62, 392, 58, '#eff6ff', BLUE, 2, 10) +
     lab(200, 86, '1842: Herschel (~20 phút)', '1842: Herschel (~20 min)', BLUE) +
     rect(4, 132, 392, 58, '#f0fdf4', GREEN, 2, 10) +
-    lab(200, 154, '1843: sách ảnh rong biển', '1843: Atkins fern book', GREEN),
+    lab(200, 154, '1843: sách ảnh rong biển', '1843: Atkins seaweed book', GREEN),
     208
   );
 
