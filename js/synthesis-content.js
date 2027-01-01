@@ -113080,5 +113080,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"14\" fill=\"#c2410c\"/><path d=\"M50 20V7M50 40V53M40 30H27M60 30H73M43 23L34 14M57 23L66 14M43 37L34 46M57 37L66 46\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"53\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"46\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"46\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3730",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-loop",
+  "title": {
+    "vi": "Cùng tốc độ, cua nào cần gia tốc lớn hơn?",
+    "en": "Which bend requires more acceleration at equal speed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-loop",
+        "tone": "gold",
+        "label": {
+          "vi": "Chuyển động cong",
+          "en": "Curved motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-acceleration",
+        "tone": "blue",
+        "label": {
+          "vi": "Gia tốc hướng tâm",
+          "en": "Centripetal acceleration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Bình phương tốc độ",
+          "en": "Speed squared"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xe mô hình chạy đều theo cung tròn vẫn đổi hướng vận tốc. Gia tốc hướng tâm bằng bình phương tốc độ chia bán kính.",
+        "en": "A model car at constant speed on a circle changes velocity direction. Centripetal acceleration equals speed squared divided by radius."
+      }
+    ],
+    [
+      {
+        "vi": "Cung ngoài bán kính 40 m, cung trong 20 m. Cả hai xe chạy 10 mét mỗi giây.",
+        "en": "Outer radius is 40 m and inner radius 20 m. Both cars travel ten metres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai cung xanh chung tâm tại góc vuông màu cam.",
+    "en": "The two teal arcs share a centre at the orange corner."
+  },
+  "check": {
+    "question": {
+      "vi": "Gia tốc hướng tâm trên cung trong gấp mấy lần cung ngoài?",
+      "en": "How many times the outer acceleration is the inner one?"
+    },
+    "choices": [
+      {
+        "vi": "4 lần",
+        "en": "Four times"
+      },
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "100 chia 20 bằng 5, còn 100 chia 40 bằng 2,5. Bán kính giảm một nửa nên gia tốc tăng gấp đôi.",
+      "en": "100 divided by 20 gives 5 versus 2.5 for 40. Halving radius doubles acceleration."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên bán kính nhưng giảm tốc độ một nửa thì gia tốc còn bao nhiêu phần ban đầu?",
+    "en": "At fixed radius what fraction of acceleration remains at half speed?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 50A40 40 0 0 1 52 10M32 50A20 20 0 0 1 52 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 10V50H12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3731",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-hologram",
+  "title": {
+    "vi": "Sáu vân sáng cho mấy khoảng vân?",
+    "en": "How many spacings span six bright fringes?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-hologram",
+        "tone": "gold",
+        "label": {
+          "vi": "Ghi toàn ảnh",
+          "en": "Hologram recording"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-measure",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo chiều dài",
+          "en": "Length measurement"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm khoảng",
+          "en": "Counting gaps"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai sóng ánh sáng kết hợp có thể tạo vân giao thoa. Hình phóng đại một vùng có vân đều.",
+        "en": "Two coherent light waves can form interference fringes. The enlarged view shows a region with uniform spacing."
+      }
+    ],
+    [
+      {
+        "vi": "Trên ảnh phóng đại, từ tâm vân thứ nhất đến tâm vân thứ sáu dài 20 mm.",
+        "en": "On the enlarged image the first and sixth bright centres are 20 mm apart."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét xanh là tâm vân sáng. Cam đánh dấu toàn đoạn đo.",
+    "en": "Teal marks bright centres. Orange spans the measured distance."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai tâm vân kề nhau cách nhau bao nhiêu trên ảnh?",
+      "en": "How far apart are neighbouring centres on the image?"
+    },
+    "choices": [
+      {
+        "vi": "4 mm",
+        "en": "4 mm"
+      },
+      {
+        "vi": "5 mm",
+        "en": "5 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Sáu nét có năm khoảng. Chia 20 mm cho 5 được 4 mm.",
+      "en": "Six lines bound five gaps. Dividing 20 mm by five gives 4 mm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ảnh lớn gấp 100 lần vật thật theo chiều dài, khoảng vân thật là bao nhiêu milimét?",
+    "en": "At a hundredfold linear enlargement what is the actual spacing in millimetres?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 6H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3732",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-quantum",
+  "title": {
+    "vi": "Ít photon hơn có luôn mang ít năng lượng hơn?",
+    "en": "Do fewer photons always carry less energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-quantum",
+        "tone": "gold",
+        "label": {
+          "vi": "Photon",
+          "en": "Photons"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Năng lượng ánh sáng",
+          "en": "Light energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-difference-ratio",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ số tần số",
+          "en": "Frequency ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Năng lượng mỗi photon tỉ lệ thuận với tần số. Tổng năng lượng của một nhóm bằng tổng năng lượng từng photon.",
+        "en": "Photon energy is proportional to frequency. Group energy is the sum of individual photon energies."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi photon hàng dưới có tần số gấp đôi mỗi photon hàng trên. Đếm số photon rồi nhân với năng lượng mỗi hạt.",
+        "en": "Each lower photon has twice the frequency of an upper photon. Multiply count by energy per photon."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một photon. Màu chỉ phân biệt nhóm, không biểu diễn màu ánh sáng thật.",
+    "en": "Each dot is one photon. Colours label groups rather than physical wavelengths."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhóm nào mang tổng năng lượng lớn hơn?",
+      "en": "Which group carries more total energy?"
+    },
+    "choices": [
+      {
+        "vi": "Hai nhóm bằng nhau",
+        "en": "Equal totals"
+      },
+      {
+        "vi": "Hàng trên",
+        "en": "Upper row"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nếu một photon trên mang một đơn vị thì bốn hạt mang bốn đơn vị. Hai photon dưới cũng mang bốn đơn vị.",
+      "en": "Four upper photons carry four units if each has one. Two lower photons also carry four units."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm một photon cùng loại vào hàng dưới, tổng mới bằng bao nhiêu lần hàng trên?",
+    "en": "Add one more lower photon. What is the new ratio of lower to upper energy?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
