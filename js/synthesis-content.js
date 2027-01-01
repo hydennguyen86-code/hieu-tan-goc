@@ -117832,5 +117832,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"7\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><path d=\"M10 27H90M10 53H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3784",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-whitening",
+  "title": {
+    "vi": "Ánh sáng đi đâu khi một vệt màu nhạt dần?",
+    "en": "Where does light go when a stain fades?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-whitening",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân tử màu",
+          "en": "Pigment molecules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng phản xạ",
+          "en": "Reflected light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần bị hấp thụ",
+          "en": "Absorbed fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Oxi hóa có thể làm thay đổi cấu trúc phân tử màu và giảm hấp thụ ở một số bước sóng.",
+        "en": "Oxidation can change pigment structure and reduce absorption at some wavelengths."
+      }
+    ],
+    [
+      {
+        "vi": "Xét tấm mẫu đục không phát sáng. Ở bước sóng đang xét, phần không phản xạ bị hấp thụ.",
+        "en": "Consider an opaque nonluminescent panel. At the chosen wavelength the part not reflected is absorbed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cột xanh là 100 đơn vị ánh sáng tới. Cột cam ghi tổng phản xạ trước và sau khi màu nhạt đi, lần lượt 25 và 75.",
+    "en": "Each teal bar represents 100 incident units. Orange shows total reflection before and after fading, 25 and 75 respectively."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi màu nhạt đi, tấm mẫu hấp thụ bao nhiêu phần trăm ánh sáng tới?",
+      "en": "After fading, what percentage of incoming light does the panel absorb?"
+    },
+    "choices": [
+      {
+        "vi": "75%",
+        "en": "75%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trong 100 đơn vị có 75 trở lại, còn 25 bị hấp thụ.",
+      "en": "Of 100 units, 75 return and 25 are absorbed."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thay bằng tấm trong mờ cho 10 đơn vị xuyên qua và phản xạ 75, hãy vẽ thêm cột truyền qua rồi tính lại phần hấp thụ.",
+    "en": "For a translucent panel transmitting 10 units and reflecting 75, add a transmission bar and recalculate absorption."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M12 50V10H24V50M56 50V10H68V50\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 50V40H38V50M70 50V20H82V50\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3785",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-cataract",
+  "title": {
+    "vi": "Cùng tổng ánh sáng, vì sao chữ vẫn khó đọc?",
+    "en": "Why can equal total light leave text harder to read?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-cataract",
+        "tone": "gold",
+        "label": {
+          "vi": "Tán xạ trong mắt",
+          "en": "Scattering in the eye"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "blue",
+        "label": {
+          "vi": "Chữ và nền",
+          "en": "Text and background"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Chênh lệch độ sáng",
+          "en": "Brightness gap"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ánh sáng từ nền sáng có thể bị tán xạ vào vùng ảnh của nét chữ tối.",
+        "en": "Light from the bright background can scatter into the image of a dark stroke."
+      }
+    ],
+    [
+      {
+        "vi": "So độ sáng nền và nét chữ để biết hai vùng còn khác nhau bao nhiêu.",
+        "en": "Compare background and stroke brightness to see how distinct the two regions remain."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai vùng bằng diện tích. Nền xanh và chữ cam có số đo 80 và 20 ở cặp trái, 60 và 40 ở cặp phải.",
+    "en": "Two equal areas. Teal background and orange stroke readings are 80 and 20 on the left, 60 and 40 on the right."
+  },
+  "check": {
+    "question": {
+      "vi": "Cặp nào có chênh lệch độ sáng lớn hơn?",
+      "en": "Which pair has the larger brightness gap?"
+    },
+    "choices": [
+      {
+        "vi": "Cặp trái.",
+        "en": "Left pair."
+      },
+      {
+        "vi": "Bằng nhau vì tổng đều là 100.",
+        "en": "Equal because both total 100."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chênh lệch giảm từ 60 xuống 20 dù tổng giữ nguyên trong mô hình.",
+      "en": "The gap drops from 60 to 20 despite the unchanged total in this model."
+    }
+  },
+  "apply": {
+    "vi": "Chuyển tiếp 10 đơn vị từ nền sang chữ ở cặp phải. Vẽ hai cột mới và giải thích vì sao đường biên biến mất.",
+    "en": "Move another 10 units from background to stroke on the right. Draw the new bars and explain why the boundary vanishes."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 50H95\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50V10H25V50M55 50V20H70V50\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 50V40H43V50M73 50V30H88V50\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3786",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-quinine",
+  "title": {
+    "vi": "Vì sao đổi kính lọc lại làm mất ánh xanh của quinine?",
+    "en": "Why can a filter make the blue glow of quinine disappear?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-quinine",
+        "tone": "gold",
+        "label": {
+          "vi": "Quinine phát huỳnh quang",
+          "en": "Quinine fluorescence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-em-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Tử ngoại và ánh sáng xanh",
+          "en": "Ultraviolet and blue light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "So hai đường chiếu",
+          "en": "Compare two light paths"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, quinine hấp thụ tia tử ngoại rồi phát ánh sáng xanh lam.",
+        "en": "In the simulation quinine absorbs ultraviolet radiation and emits blue light."
+      }
+    ],
+    [
+      {
+        "vi": "Kính đặt trước mẫu có thể chặn tia kích thích dù vẫn cho ánh xanh đi qua.",
+        "en": "A filter before the sample can block excitation even if it transmits blue light."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tia tím tượng trưng cho tử ngoại vô hình. Kính trên cho tia này qua, kính dưới chặn hết. Hai mẫu giống nhau.",
+    "en": "Purple represents invisible ultraviolet. The top filter passes it and the lower blocks it. Samples are identical."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu dưới không sáng có chứng minh thiếu quinine không?",
+      "en": "Does the dark lower sample prove quinine is absent?"
+    },
+    "choices": [
+      {
+        "vi": "Không, tia kích thích bị chặn.",
+        "en": "No, excitation is blocked."
+      },
+      {
+        "vi": "Có, quinine luôn tự sáng.",
+        "en": "Yes, quinine always glows on its own."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mẫu dưới không nhận năng lượng kích thích từ nguồn tử ngoại trong hình.",
+      "en": "The lower sample receives no excitation energy from the ultraviolet source shown."
+    }
+  },
+  "apply": {
+    "vi": "Trong sơ đồ dưới, chuyển kính chặn tử ngoại nhưng cho ánh xanh qua ra sau mẫu. Vẽ lại đường đi của hai loại bức xạ.",
+    "en": "Move the lower UV blocking, blue transmitting filter beyond the sample. Redraw both radiation paths."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 18H37M31 13L37 18L31 23M6 43H37M31 38L37 43L31 48\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 7V29M42 34V54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 18H65\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 10V26H80V10M66 35V51H80V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M81 17L94 10M81 21L94 27\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
