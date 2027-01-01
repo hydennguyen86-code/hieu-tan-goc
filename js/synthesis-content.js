@@ -103840,5 +103840,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 18H90M9 43H49\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 32V54\" fill=\"none\" stroke=\"#475569\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"18\" r=\"7\" fill=\"#334155\"/><circle cx=\"90\" cy=\"43\" r=\"7\" fill=\"#cbd5e1\"/></svg>"
   }
+},
+{
+  "id": "s3625",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-force-sum",
+  "title": {
+    "vi": "Hai dây kéo xiên có giữ biển triển lãm đứng yên?",
+    "en": "Can two angled cords hold an exhibition sign still?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "gold",
+        "label": {
+          "vi": "Tổng lực",
+          "en": "Net force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng vectơ",
+          "en": "Vector addition"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "green",
+        "label": {
+          "vi": "Thành phần thẳng đứng",
+          "en": "Vertical components"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét nút treo nhỏ. Hai dây kéo lên với các thành phần lực (−4, 3) và (4, 3) tính bằng newton. Chiều dương hướng phải và lên.",
+        "en": "At a small hook the two pulls have components (−4, 3) and (4, 3) in newtons. Right and up are positive."
+      }
+    ],
+    [
+      {
+        "vi": "Hai thành phần ngang triệt tiêu. Hai thành phần đứng cộng lại để cân bằng lực biển kéo xuống.",
+        "en": "Horizontal components cancel. Vertical components add to balance the downward pull of the sign."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là hai lực kéo xiên. Cam là lực của biển lên nút. Mỗi mũi tên dùng cùng tỉ lệ.",
+    "en": "Teal shows the angled pulls and orange the pull of the sign on the hook. All arrows use one scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Biển phải kéo xuống bao nhiêu để tổng lực bằng không?",
+      "en": "What downward pull makes the net force zero?"
+    },
+    "choices": [
+      {
+        "vi": "6 N",
+        "en": "6 N"
+      },
+      {
+        "vi": "10 N",
+        "en": "10 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi dây kéo 5 N nhưng chỉ góp 3 N theo phương đứng. Tổng hướng lên là 6 N.",
+      "en": "Each tension is 5 N but contributes only 3 N vertically. The upward total is 6 N."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lực dây phải đổi thành (5, 3) N, tổng lực còn lại hướng nào khi biển vẫn kéo xuống 6 N?",
+    "en": "If the right pull becomes (5, 3) N and the sign still pulls down with 6 N, which way is the net force?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 30L34 18L41 18M34 18L36 25M50 30L66 18L59 18M66 18L64 25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30V54L45 48M50 54L55 48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3626",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-chameleon",
+  "title": {
+    "vi": "Da đổi màu có cần thêm sắc tố mới không?",
+    "en": "Does a colour change require new pigment?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-chameleon",
+        "tone": "gold",
+        "label": {
+          "vi": "Tinh thể trong da",
+          "en": "Skin crystals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng phản xạ",
+          "en": "Reflected light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh cấu trúc",
+          "en": "Comparing structures"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở một số tắc kè hoa, khoảng cách giữa các tinh thể trong tế bào da ảnh hưởng đến màu ánh sáng phản xạ mạnh.",
+        "en": "In some chameleons spacing between crystals in skin cells affects which colour is strongly reflected."
+      }
+    ],
+    [
+      {
+        "vi": "Giữ nguyên nguồn sáng, góc nhìn và sắc tố. So hai cách sắp xếp để xét tác động của khoảng cách.",
+        "en": "Keep lighting, viewing angle and pigments fixed. Compare two arrangements to isolate spacing."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng có năm tinh thể ở cùng tỉ lệ. Màu chấm chỉ dùng để đánh dấu vị trí.",
+    "en": "Each row shows five crystals at one scale. Dot colour only marks positions."
+  },
+  "check": {
+    "question": {
+      "vi": "Yếu tố nào thay đổi giữa hai hàng?",
+      "en": "What changes between the rows?"
+    },
+    "choices": [
+      {
+        "vi": "Số tinh thể",
+        "en": "Crystal count"
+      },
+      {
+        "vi": "Khoảng cách giữa các tinh thể",
+        "en": "Crystal spacing"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hàng dưới trải rộng hơn dù số chấm giữ nguyên. Màu cấu trúc có thể đổi khi cách sắp xếp thay đổi.",
+      "en": "The lower row spreads farther with no extra dots. Structural colour can shift when arrangement changes."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai bức ảnh được phóng đại khác nhau, cần có gì trên ảnh để so khoảng cách thật?",
+    "en": "What must photos at different magnifications include to compare actual spacing?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"65\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"43\" r=\"3\" fill=\"#0f766e\"/><path d=\"M8 15H14M8 43H14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3627",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-flamingo",
+  "title": {
+    "vi": "Sắc tố tảo có thể đến lông hồng hạc theo mấy đường?",
+    "en": "How many routes can algal pigments take to flamingo feathers?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-flamingo",
+        "tone": "gold",
+        "label": {
+          "vi": "Màu lông hồng hạc",
+          "en": "Flamingo plumage"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-foodweb",
+        "tone": "blue",
+        "label": {
+          "vi": "Lưới thức ăn",
+          "en": "Food web"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm đường đi",
+          "en": "Counting routes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hồng hạc nhận carotenoid từ thức ăn. Trong mô hình, chim ăn tảo và cả giáp xác nhỏ từng ăn tảo.",
+        "en": "Flamingos obtain carotenoids from food. In this model birds eat algae and small crustaceans that fed on algae."
+      }
+    ],
+    [
+      {
+        "vi": "Theo mũi tên từ nguồn thức ăn tới sinh vật tiêu thụ. Đường qua giáp xác có thêm một bước.",
+        "en": "Follow arrows from food to consumer. The route through crustaceans has an extra step."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là tảo, cam là giáp xác, hồng là chim. Mỗi đường chỉ khả năng truyền sắc tố.",
+    "en": "Teal is algae, orange crustaceans and pink the bird. Each path indicates possible pigment transfer."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chim ngừng ăn tảo trực tiếp, còn đường nào trong hình?",
+      "en": "If the bird stops eating algae directly, which route remains?"
+    },
+    "choices": [
+      {
+        "vi": "Không còn đường nào",
+        "en": "No route remains"
+      },
+      {
+        "vi": "Tảo qua giáp xác tới chim",
+        "en": "Algae through crustaceans to birds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mất mũi tên ngang vẫn còn hai cạnh xiên nối tiếp nhau. Hình không cho biết lượng sắc tố nhận được.",
+      "en": "Removing the horizontal arrow leaves two linked sloping edges. The diagram does not quantify pigment intake."
+    }
+  },
+  "apply": {
+    "vi": "Nếu giáp xác chuyển sang nguồn thức ăn không có sắc tố này, đường nào từ tảo còn hoạt động khi chim ăn cả hai loại?",
+    "en": "If crustaceans switch to food lacking this pigment, which route from algae still works when birds eat both foods?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30L50 10L88 30M12 30H88M29 16L38 16L33 23M67 14L76 24L66 24M66 25L73 30L66 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"10\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"30\" r=\"7\" fill=\"#db2777\"/></svg>"
+  }
 }
 ];
