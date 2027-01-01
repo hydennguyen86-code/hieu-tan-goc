@@ -1382,6 +1382,8 @@
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
+    S('c8-dd-why', 'c8-instant-coffee', 'vì sao cà phê hoà tan tan gần hết trong nước còn cà phê phin thì để lại bã', 'why instant coffee dissolves almost completely while ground coffee leaves grounds', 'c8dd-c1 c8dd-p1 c8dd-p2 c8dd-p3 c8dd-a1'),
+    S('c8-dd-act', 'c8-instant-coffee', 'tính khối lượng nước phải làm bay đi từ dung dịch cà phê, đọc bảng bốn loại bột và chọn loại hợp', 'working out how much water a factory must dry off a coffee solution, reading a table of four powders and choosing one', 'c8dd-c2 c8dd-p4 c8dd-p5 c8dd-p6 c8dd-a2 c8dd-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
     S('c8-st-calc', 'c8-stoichiometry', 'tính lượng chất theo phương trình hoá học', 'calculating amounts from chemical equations', 'c8st-p1 c8st-p2 c8st-p4'),
