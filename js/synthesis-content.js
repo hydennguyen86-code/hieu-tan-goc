@@ -105160,5 +105160,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 51H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 14H60M40 32H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 8V45M60 8V45\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 44H60\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3640",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-shapes",
+  "title": {
+    "vi": "Đặt tâm thước ở đâu để đo góc trong mô hình nước?",
+    "en": "Where does the protractor centre go on a water model?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-shapes",
+        "tone": "gold",
+        "label": {
+          "vi": "Hình học phân tử",
+          "en": "Molecular geometry"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "Đỉnh góc",
+          "en": "Angle vertex"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "green",
+        "label": {
+          "vi": "Liên kết O–H",
+          "en": "O–H bonds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình H₂O, hai cặp electron riêng cùng hai cặp liên kết quanh oxygen làm phân tử có dạng gấp khúc.",
+        "en": "In the water model two lone pairs and two bonding pairs around oxygen give a bent molecular shape."
+      }
+    ],
+    [
+      {
+        "vi": "Đo góc H–O–H bằng cách đặt tâm thước tại O và căn vạch số 0 theo một tia O–H.",
+        "en": "Measure H–O–H by centring the protractor at O and aligning zero with one O–H ray."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là oxygen, hai chấm cam là hydrogen. Cung cam đánh dấu góc bên trong.",
+    "en": "Teal is oxygen and orange dots are hydrogen. The orange arc marks the interior angle."
+  },
+  "check": {
+    "question": {
+      "vi": "Góc khoảng 104,5° thuộc loại nào?",
+      "en": "What kind of angle is approximately 104.5 degrees?"
+    },
+    "choices": [
+      {
+        "vi": "Góc nhọn",
+        "en": "Acute angle"
+      },
+      {
+        "vi": "Góc tù",
+        "en": "Obtuse angle"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Góc lớn hơn 90° nhưng nhỏ hơn 180°. Đỉnh nằm ở nguyên tử giữa trong kí hiệu H–O–H.",
+      "en": "It exceeds 90 degrees but is less than 180. The middle atom in H–O–H is the vertex."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phóng to hình gấp ba, số đo góc và độ dài nét vẽ thay đổi thế nào?",
+    "en": "Triple the drawing scale. What happens to the angle and line lengths?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M17 42L50 16.5L83 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 26Q50 37 62 26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"16.5\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"17\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3641",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-isomers",
+  "title": {
+    "vi": "Cùng C₂H₆O, phân tử nào có nhóm hydroxyl?",
+    "en": "Which molecule with formula C₂H₆O has a hydroxyl group?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-isomers",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồng phân",
+          "en": "Isomers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-functional-groups",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhóm chức",
+          "en": "Functional group"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm liên kết",
+          "en": "Counting bonds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ethanol và dimethyl ether có cùng công thức phân tử. Điểm phân biệt là nguyên tử gắn trực tiếp với oxygen.",
+        "en": "Ethanol and dimethyl ether share a molecular formula. What differs is which atoms bond directly to oxygen."
+      }
+    ],
+    [
+      {
+        "vi": "Trong ethanol, oxygen nối với carbon và hydrogen. Trong ether này, oxygen nối với hai carbon.",
+        "en": "In ethanol oxygen bonds to carbon and hydrogen. In this ether it bonds to two carbons."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là carbon, cam là oxygen, xám là hydrogen gắn với oxygen. Hydrogen gắn với carbon được ẩn.",
+    "en": "Teal is carbon, orange oxygen and grey hydrogen bonded to oxygen. Hydrogen on carbon is hidden."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng nào có nhóm –OH?",
+      "en": "Which row contains an –OH group?"
+    },
+    "choices": [
+      {
+        "vi": "Hàng trên",
+        "en": "Upper row"
+      },
+      {
+        "vi": "Hàng dưới",
+        "en": "Lower row"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chỉ hàng trên có nét nối trực tiếp từ oxygen đến hydrogen. Đếm số oxygen thôi chưa đủ.",
+      "en": "Only the upper row has a direct link from oxygen to hydrogen. Counting oxygen atoms alone is insufficient."
+    }
+  },
+  "apply": {
+    "vi": "Bổ sung hydrogen để mỗi carbon có bốn liên kết đơn. Kiểm tra tổng hydrogen ở mỗi hàng.",
+    "en": "Add hydrogen until each carbon has four single bonds. Check the hydrogen total in each row."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 15H85M15 45H85\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"15\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"45\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"15\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><path d=\"M85 21V28\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"85\" cy=\"29\" r=\"3\" fill=\"#64748b\"/></svg>"
+  }
+},
+{
+  "id": "s3642",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-starch",
+  "title": {
+    "vi": "Hạt gạo và rơm giữ carbon theo cùng cách không?",
+    "en": "Do rice grains and straw store carbon in the same way?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-starch",
+        "tone": "gold",
+        "label": {
+          "vi": "Tinh bột và cellulose",
+          "en": "Starch and cellulose"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Sản phẩm quang hợp",
+          "en": "Photosynthetic products"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Thành phần khối lượng",
+          "en": "Mass composition"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cây lúa dùng đường tạo ra nhờ quang hợp để tích trữ tinh bột trong hạt và tạo cellulose cho thành tế bào.",
+        "en": "Rice plants use sugars from photosynthesis to store starch in grains and build cellulose in cell walls."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình hai mẫu khô cùng nặng 20 g. Mẫu hạt có 75% tinh bột, mẫu rơm có 25% cellulose.",
+        "en": "Two model dry samples weigh 20 g each. Grain contains 75% starch and straw contains 25% cellulose."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam phía trên là tinh bột, cam phía dưới là cellulose. Phần trống gồm các chất còn lại.",
+    "en": "Upper orange is starch and lower orange is cellulose. Blank areas represent other materials."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai phần màu cam chênh nhau bao nhiêu gam?",
+      "en": "How many grams apart are the orange portions?"
+    },
+    "choices": [
+      {
+        "vi": "10 g",
+        "en": "10 g"
+      },
+      {
+        "vi": "50 g",
+        "en": "50 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hạt có 15 g tinh bột và rơm có 5 g cellulose. Chênh lệch 50 điểm phần trăm của 20 g là 10 g.",
+      "en": "Grain has 15 g of starch and straw 5 g of cellulose. A difference of 50 percentage points of 20 g means 10 g."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tăng gấp đôi khối lượng mẫu rơm mà giữ thành phần, phần cellulose đã bằng phần tinh bột chưa?",
+    "en": "Double the straw mass at the same composition. Does its cellulose mass now match the starch mass?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 36H90V49H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H70V23H10ZM10 36H30V49H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
