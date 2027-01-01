@@ -94864,5 +94864,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 48V12L16 18M20 12L24 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 48H68L62 44M68 48L62 52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 48L68 12L61 13M68 12L65 19\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 12H68V48\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3523",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-skate",
+  "title": {
+    "vi": "Trượt đều qua khúc cua có cần lực ngang không?",
+    "en": "Does a steady turn on ice need a horizontal force?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-skate",
+        "tone": "gold",
+        "label": {
+          "vi": "Cạnh lưỡi trượt",
+          "en": "Skate edge"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Đổi hướng vận tốc",
+          "en": "Changing velocity direction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Bán kính và lực",
+          "en": "Radius and force"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cạnh lưỡi trượt tì lên băng. Băng tác dụng lực lên người trượt, trong đó thành phần ngang giúp đổi hướng chuyển động.",
+        "en": "The skate edge presses against ice. The ice pushes back with a horizontal component that helps change the direction of travel."
+      }
+    ],
+    [
+      {
+        "vi": "Nhìn từ trên, mũi tên xanh chỉ vận tốc tại cuối cung. Mũi tên cam hướng vào tâm. Khi khối lượng và tốc độ giữ nguyên, lực hướng tâm tỉ lệ nghịch với bán kính.",
+        "en": "From above, teal shows velocity at the end of the arc. Orange points inward. With fixed mass and speed the required inward force varies inversely with radius."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử người trượt đi theo cung tròn trên sân phẳng. Hai mũi tên không cùng đơn vị.",
+    "en": "Assume a circular turn on level ice. The arrows represent different units."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu bán kính tăng từ 4 m lên 8 m và tốc độ giữ nguyên, lực hướng tâm đổi thế nào?",
+      "en": "If the radius grows from 4 m to 8 m at unchanged speed, how does the inward force change?"
+    },
+    "choices": [
+      {
+        "vi": "Giảm còn một nửa",
+        "en": "It halves"
+      },
+      {
+        "vi": "Tăng gấp đôi",
+        "en": "It doubles"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bán kính gấp đôi khiến hướng vận tốc thay đổi chậm hơn. Lực cần thiết chỉ còn 4 phần 8 so với trước.",
+      "en": "Doubling the radius slows the change in direction. The required force is four eighths of its previous value."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ mũi tên vận tốc và lực hướng tâm ở đầu cung bên trái khi trượt từ trái lên trên. Chúng tạo góc bao nhiêu?",
+    "en": "Draw velocity and inward force at the left start of the arc for upward motion. What angle do they form?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 49A38 38 0 0 1 50 11M50 11H87L81 7M87 11L81 15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 11V49L46 43M50 49L54 43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"49\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3524",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-windchime",
+  "title": {
+    "vi": "Treo chuông ở cổng hội, ống nào hát nốt cao nhất?",
+    "en": "Which tube plays the highest note at the festival gate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-windchime",
+        "tone": "gold",
+        "label": {
+          "vi": "Ống chuông rung",
+          "en": "Vibrating tubes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Cao độ và tần số",
+          "en": "Pitch and frequency"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Ghép dữ liệu với hình",
+          "en": "Match data to shapes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba ống cùng vật liệu và tiết diện, chỉ khác chiều dài. Khi so cùng kiểu dao động uốn, ống ngắn hơn thường cho âm cao hơn.",
+        "en": "Three tubes share material and cross section but differ in length. For the same bending mode shorter tubes generally sound higher."
+      }
+    ],
+    [
+      {
+        "vi": "Từ trái sang phải, chiều dài là 50, 40 và 30 cm. Ba thẻ tần số mô phỏng bị xáo trộn là 375, 667 và 240 Hz.",
+        "en": "Lengths from left to right are 50, 40 and 30 cm. The shuffled example frequency cards are 375, 667 and 240 Hz."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ so chiều dài. Không dùng chiều dài để suy ra độ to của tiếng chuông.",
+    "en": "The diagram compares lengths only. Length alone does not determine loudness."
+  },
+  "check": {
+    "question": {
+      "vi": "Thẻ nào thuộc ống giữa?",
+      "en": "Which card belongs to the middle tube?"
+    },
+    "choices": [
+      {
+        "vi": "667 Hz",
+        "en": "667 Hz"
+      },
+      {
+        "vi": "375 Hz",
+        "en": "375 Hz"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ống dài nhất ứng với 240 Hz, ngắn nhất ứng với 667 Hz. Còn lại 375 Hz cho ống giữa.",
+      "en": "The longest matches 240 Hz and the shortest 667 Hz. That leaves 375 Hz for the middle tube."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đổi chỗ hai ống ngoài cùng mà không thay ống, sắp lại thẻ theo vị trí mới. Nốt nào vẫn ở giữa?",
+    "en": "Swap the outer tubes without changing them. Reorder the cards. Which note remains in the middle?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6H92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 6V14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 14h10v40h-10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 6V14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 14h10v32h-10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 6V14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 14h10v24h-10Z\" fill=\"#ccfbf1\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3525",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-rectifier",
+  "title": {
+    "vi": "Nguồn đèn trang trí nào có điện áp ít nhấp nhô hơn?",
+    "en": "Which decorative light supply has less voltage ripple?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-rectifier",
+        "tone": "gold",
+        "label": {
+          "vi": "Sau chỉnh lưu",
+          "en": "After rectification"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-capacitor",
+        "tone": "blue",
+        "label": {
+          "vi": "Tụ điện phóng điện",
+          "en": "Capacitor discharge"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Độ gợn điện áp",
+          "en": "Voltage ripple"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sau chỉnh lưu, tụ điện nhận năng lượng gần đỉnh điện áp rồi cấp cho tải giữa các đỉnh. Điện áp giảm ít hơn thì đường ghi phẳng hơn.",
+        "en": "After rectification a capacitor stores energy near voltage peaks and supplies the load between them. A smaller drop gives a flatter trace."
+      }
+    ],
+    [
+      {
+        "vi": "Hai nguồn mô phỏng đều đạt 10 V. Đáy cam là 4 V, đáy xanh là 8 V. Đường nền là 0 V. Các đoạn thẳng chỉ xấp xỉ dạng sóng.",
+        "en": "Both model supplies peak at 10 V. Orange dips to 4 V and teal to 8 V. The baseline is 0 V. Straight segments approximate the waveforms."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ gợn đỉnh tới đáy bằng điện áp lớn nhất trừ điện áp nhỏ nhất trong một chu kì.",
+    "en": "Peak-to-peak ripple is the highest voltage minus the lowest during one cycle."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ gợn xanh bằng bao nhiêu phần độ gợn cam?",
+      "en": "What fraction of the orange ripple is the teal ripple?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      },
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cam có độ gợn 10 trừ 4 bằng 6 V. Xanh có độ gợn 10 trừ 8 bằng 2 V. Tỉ số là 2 phần 6.",
+      "en": "Orange ripple is 10 minus 4 or 6 V. Teal ripple is 10 minus 8 or 2 V. The ratio is two sixths."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường thứ ba giữ đỉnh 10 V nhưng có độ gợn 1 V. Đáy của nó ở mức nào?",
+    "en": "Draw a third trace with a 10 V peak and 1 V ripple. Where is its minimum?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 6V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L46 34L50 10L86 34L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L46 18L50 10L86 18L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
