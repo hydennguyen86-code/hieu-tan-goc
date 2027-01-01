@@ -90640,5 +90640,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30C16 4 24 4 30 30S44 56 50 30S64 4 70 30S84 56 90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"10.5\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"10.5\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3475",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-friction",
+  "title": {
+    "vi": "Bánh sau đẩy đất ra sau, sao xe đi tới?",
+    "en": "Why does a backward push move the bicycle forward?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-friction",
+        "tone": "gold",
+        "label": {
+          "vi": "Ma sát nghỉ",
+          "en": "Static friction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-action-reaction",
+        "tone": "blue",
+        "label": {
+          "vi": "Cặp lực tương tác",
+          "en": "Interaction pair"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vectors",
+        "tone": "green",
+        "label": {
+          "vi": "Hai vectơ ngược hướng",
+          "en": "Opposite vectors"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi đạp xe tăng tốc sang phải mà bánh sau không trượt, lốp đẩy mặt đường sang trái. Ma sát nghỉ của đường đẩy bánh sang phải.",
+        "en": "As a rider accelerates right without slipping, the rear tyre pushes the road left. Static friction from the road pushes the tyre right."
+      }
+    ],
+    [
+      {
+        "vi": "Mũi tên xanh là lực lên bánh, cam là lực lên đường. Chúng dài bằng nhau vì hai lực có cùng độ lớn.",
+        "en": "Teal shows the force on the wheel and orange the force on the road. Equal lengths mean equal magnitudes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét cặp lực ngang tại bánh chủ động.",
+    "en": "Consider only the horizontal interaction at the driven wheel."
+  },
+  "check": {
+    "question": {
+      "vi": "Vì sao không cộng hai lực thành số không khi xét riêng xe?",
+      "en": "Why do these forces not cancel when analysing the bicycle alone?"
+    },
+    "choices": [
+      {
+        "vi": "Chúng tác dụng lên hai vật khác nhau",
+        "en": "They act on different objects"
+      },
+      {
+        "vi": "Lực xanh lớn hơn lực cam",
+        "en": "The teal force is larger"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lực cam tác dụng lên mặt đường nên không nằm trong danh sách lực tác dụng lên xe.",
+      "en": "The orange force acts on the road so it does not belong on the bicycle’s force diagram."
+    }
+  },
+  "apply": {
+    "vi": "Nếu xe tăng tốc theo chiều ngược lại, vẽ hai mũi tên mới và ghi tên vật chịu từng lực.",
+    "en": "Reverse the direction of acceleration and travel. Redraw both arrows and label the object receiving each force."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"22\" r=\"18\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"22\" r=\"15\" fill=\"white\"/><path d=\"M8 41H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 37H84L78 32M84 37L78 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 46H16L22 51M16 46L22 41\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 17Q50 4 61 17L55 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3476",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-resistance",
+  "title": {
+    "vi": "Đèn xe cách pin một mét, cần tính mấy mét dây?",
+    "en": "The bike light is one metre away. How much wire counts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-resistance",
+        "tone": "gold",
+        "label": {
+          "vi": "Điện trở dây",
+          "en": "Wire resistance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-circuits",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạch kín",
+          "en": "Closed circuit"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ với chiều dài",
+          "en": "Proportional to length"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đèn trước nối với pin bằng hai dây riêng. Dòng điện đi qua cả dây xanh và dây cam để tạo mạch kín.",
+        "en": "Two separate wires connect the headlamp to its battery. Current passes through both teal and orange wires in a closed loop."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi dây dài 1 m và có điện trở 0,08 Ω. Dây cùng vật liệu, tiết diện và nhiệt độ thì điện trở tỉ lệ với chiều dài.",
+        "en": "Each wire is 1 m long with resistance 0.08 Ω. For fixed material, cross section and temperature, resistance scales with length."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ tính hai đoạn dây màu. Bỏ qua điện trở tiếp xúc.",
+    "en": "Count only the coloured wires. Ignore contact resistance."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng điện trở của hai dây là bao nhiêu?",
+      "en": "What is the total wire resistance?"
+    },
+    "choices": [
+      {
+        "vi": "0,04 Ω",
+        "en": "0.04 Ω"
+      },
+      {
+        "vi": "0,16 Ω",
+        "en": "0.16 Ω"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng dòng điện đi lần lượt qua hai dây nên cộng hai điện trở. Hai nét song song trên giấy không có nghĩa là mắc song song.",
+      "en": "The same current passes through both wires in succession so add their resistances. Parallel lines on paper do not imply parallel wiring."
+    }
+  },
+  "apply": {
+    "vi": "Dời pin gần đèn để mỗi dây chỉ dài 0,75 m. Tính tổng điện trở dây mới.",
+    "en": "Move the battery closer so each wire is 0.75 m long. Find the new total wire resistance."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90V48H10Z\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 48H10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/><path d=\"M4 27H16M7 33H13\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3477",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-internal",
+  "title": {
+    "vi": "Khi xe dừng, năng lượng có dừng lại không?",
+    "en": "When the bike stops, does energy disappear?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-internal",
+        "tone": "gold",
+        "label": {
+          "vi": "Nội năng",
+          "en": "Internal energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Động năng xe",
+          "en": "Bicycle kinetic energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phân chia năng lượng",
+          "en": "Energy shares"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình xe phanh trên đường bằng, ma sát giữa má phanh và vành làm giảm động năng và tăng nội năng của các bộ phận.",
+        "en": "In a level-road braking model friction between pads and rim reduces kinetic energy and increases the internal energy of the parts."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh trên biểu diễn 500 J động năng mất đi. Vành nhận 300 J màu xanh, má phanh nhận phần màu cam.",
+        "en": "The upper bar shows 500 J of lost kinetic energy. The rim gains 300 J in teal and the pads receive the orange remainder."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử chỉ hai bộ phận này nhận năng lượng và chưa truyền nhiệt ra ngoài.",
+    "en": "Assume only these two parts gain energy and none has yet escaped as heat."
+  },
+  "check": {
+    "question": {
+      "vi": "Má phanh nhận bao nhiêu phần trăm năng lượng đã chuyển hoá?",
+      "en": "What percentage of the converted energy reaches the pads?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "40%",
+        "en": "40%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Má phanh nhận 500 trừ 300 bằng 200 J. Chia 200 cho 500 được 40%.",
+      "en": "The pads gain 500 minus 300 or 200 J. Dividing 200 by 500 gives 40%."
+    }
+  },
+  "apply": {
+    "vi": "Nếu vành sau đó truyền 80 J ra không khí, vẽ ba thanh cho phần năng lượng còn ở vành, ở má phanh và đã ra ngoài.",
+    "en": "If the rim then transfers 80 J to the air, draw bars for energy remaining in the rim, in the pads and transferred outside."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90\" fill=\"none\" stroke=\"#475569\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 29H58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 47H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
