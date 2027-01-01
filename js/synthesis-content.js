@@ -121000,5 +121000,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V23H10ZM10 36H26V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 36H90V50H26Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3820",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cell-tech",
+  "title": {
+    "vi": "Năm cây con có đại diện cho năm cây mẹ?",
+    "en": "Do five plantlets represent five parent plants?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cell-tech",
+        "tone": "gold",
+        "label": {
+          "vi": "Cây nhân giống vô tính",
+          "en": "Clonal plants"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhóm theo nguồn gốc",
+          "en": "Group by origin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ đại diện",
+          "en": "Share of the sample"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhiều cây con có thể bắt nguồn từ một cây mẹ. Nhãn nguồn giúp phân biệt số cây với số dòng được lấy mẫu.",
+        "en": "Many plantlets can come from one parent. Origin labels distinguish plant count from sampled lineages."
+      }
+    ],
+    [
+      {
+        "vi": "Xếp mỗi cây con vào nhóm cây mẹ của nó rồi so số phần tử từng nhóm.",
+        "en": "Assign each plantlet to its parent group and compare group sizes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai chấm trên là cây mẹ. Năm chấm dưới là cây con. Đường nối ghi nguồn gốc, không biểu diễn thời gian.",
+    "en": "Top dots are parents and the five lower dots are plantlets. Lines show origin, not elapsed time."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm cây con thuộc nhóm xanh?",
+      "en": "What percentage of plantlets belong to the teal group?"
+    },
+    "choices": [
+      {
+        "vi": "50%",
+        "en": "50%"
+      },
+      {
+        "vi": "60%",
+        "en": "60%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba trong năm cây con thuộc nhóm xanh. Hai cây mẹ không được tính vào mẫu cây con.",
+      "en": "Three of five plantlets are teal. Parent plants are outside the plantlet sample."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một cây con nhóm cam. Tính lại tỉ lệ nhóm xanh rồi giải thích vì sao số nguồn gốc vẫn không đổi.",
+    "en": "Add one orange plantlet. Recalculate the teal share and explain why the number of origins stays fixed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 10V26H8V46M20 26H32V46M65 10V26H49V46M65 26H81V46M65 26V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"10\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"8\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"10\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"49\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"65\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"81\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3821",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-animal-repro",
+  "title": {
+    "vi": "Tổ có nhiều con nở hơn có tỉ lệ nở cao hơn?",
+    "en": "Does a nest with more hatchlings have a higher hatch rate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-animal-repro",
+        "tone": "gold",
+        "label": {
+          "vi": "Trứng và con non",
+          "en": "Eggs and hatchlings"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm theo tổ",
+          "en": "Count by nest"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ nở",
+          "en": "Hatch rate"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Số con nở phụ thuộc cả số trứng ban đầu. Mỗi trứng trong ví dụ có thể cho tối đa một con.",
+        "en": "Hatchling count also depends on the initial egg count. Each egg here can yield at most one hatchling."
+      }
+    ],
+    [
+      {
+        "vi": "Với từng tổ, chia số trứng đã nở cho toàn bộ số trứng trong tổ ở cùng mốc quan sát.",
+        "en": "For each nest divide hatched eggs by all eggs in that nest at the same observation point."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng là một tổ. Xanh là trứng đã nở, cam là chưa nở. Hàng trên có 9 trứng, hàng dưới có 5.",
+    "en": "Each row is a nest. Teal means hatched and orange not yet hatched. Top has nine eggs and bottom five."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở thời điểm ghi hình, tổ nào có tỉ lệ nở cao hơn?",
+      "en": "At the snapshot, which nest has the higher hatch rate?"
+    },
+    "choices": [
+      {
+        "vi": "Tổ dưới.",
+        "en": "Bottom nest."
+      },
+      {
+        "vi": "Tổ trên.",
+        "en": "Top nest."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổ dưới đạt 4 trong 5, tức 80%. Tổ trên có nhiều con hơn nhưng chỉ đạt 6 trong 9, khoảng 67%.",
+      "en": "Bottom has four of five, or 80%. Top has more hatchlings but only six of nine, about 67%."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai trứng nữa ở tổ trên nở và tổ dưới giữ nguyên, thứ tự hai tổ thay đổi thế nào? Vẽ lại các chấm.",
+    "en": "If two more top eggs hatch and the bottom stays unchanged, how does the ranking change? Redraw the dots."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3822",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-beyond-mendel",
+  "title": {
+    "vi": "Nhìn từ xa có nhận ra hai màu lông riêng biệt?",
+    "en": "Can you distinguish two hair colours from afar?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-beyond-mendel",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồng trội",
+          "en": "Codominance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân nhóm từng sợi",
+          "en": "Group individual hairs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi cấp quan sát",
+          "en": "Change the viewing scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình đồng trội về màu lông bò, lông đỏ và lông trắng cùng xuất hiện trên một con.",
+        "en": "In a model of codominant cattle coat colour, red and white hairs occur together on one animal."
+      }
+    ],
+    [
+      {
+        "vi": "Phân loại từng sợi giúp phân biệt hai màu cùng hiện diện với trường hợp mọi sợi đều mang một màu trung gian.",
+        "en": "Sorting individual hairs distinguishes two coexisting colours from a uniform intermediate colour."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một sợi. Cam và xanh mã hóa đỏ và trắng. Tím chỉ một màu trung gian giả định.",
+    "en": "Each dot is a hair. Orange and teal stand for red and white. Purple represents a hypothetical intermediate shade."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng nào phù hợp với mô hình đồng trội đã mô tả?",
+      "en": "Which row fits the stated codominance model?"
+    },
+    "choices": [
+      {
+        "vi": "Hàng trên.",
+        "en": "Top row."
+      },
+      {
+        "vi": "Hàng dưới.",
+        "en": "Bottom row."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hàng trên có cả hai loại sợi riêng biệt. Hàng dưới chỉ có một loại. Hình minh họa không quy định tỉ lệ bắt buộc.",
+      "en": "Top has two distinct hair types. Bottom has one. The sketch does not prescribe a fixed ratio."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một mẫu tám sợi có hai sợi trắng và sáu sợi đỏ. Mẫu có còn biểu hiện cả hai màu dù chúng không bằng nhau không?",
+    "en": "Draw eight hairs with two white and six red. Are both colours still expressed despite unequal counts?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 46H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"57\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"29\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"43\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"57\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"71\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"85\" cy=\"46\" r=\"5\" fill=\"#84648e\"/></svg>"
+  }
 }
 ];
