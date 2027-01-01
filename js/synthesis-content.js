@@ -105952,5 +105952,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"12\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"12\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><path d=\"M66 17H88V43H66V17M66 17L88 43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3649",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-biomolecules",
+  "title": {
+    "vi": "Bánh ít đường có thể vẫn chứa nhiều tinh bột không?",
+    "en": "Can a low sugar biscuit still contain plenty of starch?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-biomolecules",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân tử sinh học",
+          "en": "Biomolecules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-starch-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Tinh bột và đường",
+          "en": "Starch and sugars"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-food-label",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc nhãn",
+          "en": "Reading labels"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tinh bột gồm nhiều đơn vị glucose nối nhau. Nhãn dinh dưỡng có thể tính cả tinh bột và đường vào tổng carbohydrate.",
+        "en": "Starch contains many linked glucose units. Nutrition labels can count both starch and sugars toward total carbohydrate."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mẫu bánh giả định, 24 g carbohydrate chỉ gồm tinh bột và 4 g đường.",
+        "en": "In a model biscuit the 24 g of carbohydrate consists only of starch and 4 g of sugars."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên minh họa một đoạn mạch, hàng dưới là các phân tử glucose rời. Số chấm không biểu diễn số gam.",
+    "en": "Top shows a chain fragment and bottom shows separate glucose molecules. Dots do not represent grams."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu bánh có bao nhiêu tinh bột?",
+      "en": "How much starch is in the sample?"
+    },
+    "choices": [
+      {
+        "vi": "20 g",
+        "en": "20 g"
+      },
+      {
+        "vi": "28 g",
+        "en": "28 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đường đã nằm trong tổng. Phần tinh bột là 24 − 4 = 20 g.",
+      "en": "Sugars are included in the total. Starch accounts for 24 − 4 = 20 g."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tổng còn gồm 3 g chất xơ ngoài đường và tinh bột, cần sửa phép tính ra sao?",
+    "en": "If the total also includes 3 g of fibre, how should the calculation change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 14H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"31\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"31\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3650",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-vanilla",
+  "title": {
+    "vi": "Cùng có vanillin thì hai hỗn hợp có giống hệt nhau?",
+    "en": "Does shared vanillin mean two mixtures are identical?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-vanilla",
+        "tone": "gold",
+        "label": {
+          "vi": "Hương vani",
+          "en": "Vanilla aroma"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-functional-groups",
+        "tone": "blue",
+        "label": {
+          "vi": "Cấu tạo vanillin",
+          "en": "Vanillin structure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Thành phần chung",
+          "en": "Common components"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vanillin từ hai nguồn có cùng cấu tạo và cùng các nhóm chức. Dịch chiết vani còn có thể chứa nhiều chất thơm khác.",
+        "en": "Vanillin from either source has the same structure and functional groups. Vanilla extract can contain additional aroma compounds."
+      }
+    ],
+    [
+      {
+        "vi": "Xét tập hợp các chất thơm trong hai mẫu minh họa. Một chất có thể có mặt nhiều lần nhưng chỉ tính một loại.",
+        "en": "Consider the sets of aroma compounds in two model samples. Repeated molecules count as one type."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là vanillin. Cam và xám là hai chất thơm khác. Chấm không biểu diễn nồng độ.",
+    "en": "Teal denotes vanillin. Orange and grey denote two other aroma compounds. Dots do not encode concentration."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai mẫu có chung bao nhiêu loại chất thơm trong hình?",
+      "en": "How many aroma compound types do both samples share?"
+    },
+    "choices": [
+      {
+        "vi": "Ba loại",
+        "en": "Three types"
+      },
+      {
+        "vi": "Một loại",
+        "en": "One type"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chỉ màu xanh xuất hiện ở cả hai hàng. Cùng có vanillin chưa chứng minh mọi thành phần trùng nhau.",
+      "en": "Only teal appears in both rows. Shared vanillin does not establish identical composition."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mẫu dưới có thêm chất màu cam trong sơ đồ, tập hợp chung sẽ thay đổi thế nào?",
+    "en": "If the lower sample also contains the compound marked orange, how does the shared set change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"14\" r=\"5\" fill=\"#64748b\"/><circle cx=\"15\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3651",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-cottoncandy",
+  "title": {
+    "vi": "Vì sao sợi đường mảnh dễ đông thành dạng vô định hình?",
+    "en": "Why can a thin sugar strand form an amorphous solid?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-cottoncandy",
+        "tone": "gold",
+        "label": {
+          "vi": "Kẹo bông",
+          "en": "Cotton candy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Tốc độ nguội",
+          "en": "Cooling rate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh có đối chứng",
+          "en": "Controlled comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi đường nóng chảy nguội nhanh, các phân tử có ít thời gian sắp xếp thành mạng tinh thể.",
+        "en": "When molten sugar cools quickly its molecules have little time to arrange into a crystal lattice."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mẫu đường cùng thành phần và cùng nhiệt độ đầu. Mẫu xanh đạt nhiệt độ đích sau 1 giây, mẫu cam sau 4 giây.",
+        "en": "Two identical sugar compositions start at the same temperature. Teal reaches the target after one second and orange after four."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là thời gian, trục đứng là nhiệt độ. Đây là hai đường nguội mô phỏng.",
+    "en": "Time runs horizontally and temperature vertically. These are model cooling curves."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào có tốc độ nguội trung bình lớn hơn đến khi chạm mốc?",
+      "en": "Which sample cools faster on average until it reaches the target?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu cam",
+        "en": "Orange sample"
+      },
+      {
+        "vi": "Mẫu xanh",
+        "en": "Teal sample"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng mức giảm nhiệt độ nhưng mẫu xanh chỉ cần một phần tư thời gian, nên tốc độ nguội trung bình gấp bốn.",
+      "en": "For the same temperature drop teal takes one quarter of the time, so its average cooling rate is four times greater."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ đo nhiệt độ hai mẫu ở giây thứ tư, con còn phân biệt được lịch sử nguội không?",
+    "en": "Can readings at the fourth second alone distinguish the cooling histories?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L30 44H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L90 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
