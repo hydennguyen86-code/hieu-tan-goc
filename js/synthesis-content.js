@@ -121528,5 +121528,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H38M62 15H92M50 21V39M44 33L50 39L56 33\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"15\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"77\" cy=\"15\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"48\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"48\" r=\"6\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3826",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-microbes",
+  "title": {
+    "vi": "Hai bạn đếm cùng một hình, vì sao tổng bị thừa?",
+    "en": "Why can adding two counts overstate the total?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-microbes",
+        "tone": "gold",
+        "label": {
+          "vi": "Hình vi sinh vật",
+          "en": "Microbe illustration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Phần giao",
+          "en": "Overlap"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm mỗi hình một lần",
+          "en": "Count each symbol once"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong tranh minh họa vi sinh vật ở đất vườn, mỗi chấm biểu diễn một cá thể. Hai bạn phụ trách hai ô kề nhau.",
+        "en": "In a garden soil illustration each dot stands for one organism. Two students cover adjacent squares."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu cả hai tính luôn đường biên chung, những chấm có tâm trên đó thuộc cả hai danh sách.",
+        "en": "If both include the shared edge, dots centred on it appear in both lists."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ô trái đếm được 4, ô phải 5 khi đều tính hai chấm cam nằm trên đường chung.",
+    "en": "Left counts four and right five when both include the two orange dots on the shared line."
+  },
+  "check": {
+    "question": {
+      "vi": "Tranh có bao nhiêu cá thể riêng biệt?",
+      "en": "How many distinct individuals are drawn?"
+    },
+    "choices": [
+      {
+        "vi": "9",
+        "en": "9"
+      },
+      {
+        "vi": "7",
+        "en": "7"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cộng hai danh sách rồi trừ phần trùng một lần, được 4 + 5 − 2 = 7.",
+      "en": "Add the lists and subtract the overlap once to get 4 + 5 − 2 = 7."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một ô bên phải và đặt một chấm trên biên mới. Viết quy ước để cả ba bạn không đếm trùng hay bỏ sót.",
+    "en": "Add a square on the right with a dot on the new boundary. Write a rule to prevent duplicates and omissions."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H92V52H8ZM50 8V52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"19\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"37\" cy=\"39\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"34\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"23\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"42\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"81\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3827",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-exchange",
+  "title": {
+    "vi": "Lá cây lấy carbon từ ánh sáng được không?",
+    "en": "Can leaves get carbon from sunlight?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-exchange",
+        "tone": "gold",
+        "label": {
+          "vi": "Trao đổi với môi trường",
+          "en": "Exchange with surroundings"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Quang hợp",
+          "en": "Photosynthesis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-energy-forms",
+        "tone": "green",
+        "label": {
+          "vi": "Năng lượng hóa học",
+          "en": "Chemical energy"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lá nhận ánh sáng và lấy CO₂ từ không khí. Đây là hai đầu vào có vai trò khác nhau.",
+        "en": "Leaves receive light and take in CO₂ from air. These inputs play different roles."
+      }
+    ],
+    [
+      {
+        "vi": "Carbon trong đường đến từ CO₂. Một phần năng lượng ánh sáng được lưu dưới dạng hóa năng trong chất hữu cơ.",
+        "en": "Carbon in sugars comes from CO₂. Some light energy is stored as chemical energy in organic matter."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nhánh cam theo dấu năng lượng, nhánh xanh theo dấu carbon tới lá. Hình chỉ theo hai dòng này, không vẽ nước và oxygen.",
+    "en": "Orange tracks energy and teal tracks carbon into a leaf. Water and oxygen are omitted to focus on these flows."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu theo dấu nguyên tử C trong đường, phải lần ngược theo nhánh nào?",
+      "en": "Which branch leads back to the source of carbon atoms in sugar?"
+    },
+    "choices": [
+      {
+        "vi": "Nhánh xanh từ CO₂.",
+        "en": "The teal branch from CO₂."
+      },
+      {
+        "vi": "Nhánh cam từ ánh sáng.",
+        "en": "The orange branch from light."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ánh sáng cung cấp năng lượng cho quá trình tổng hợp, còn nguyên tử carbon phải đến từ vật chất.",
+      "en": "Light supplies energy for synthesis while carbon atoms must come from matter."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm con sâu ăn lá. Dùng hai màu để chỉ carbon và năng lượng đi từ lá sang sâu rồi đánh dấu nhiệt tỏa ra.",
+    "en": "Add a leaf eating caterpillar. Trace carbon and energy from leaf to caterpillar in two colours and mark heat released."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H44L54 29H87M80 23L87 29L80 35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 47H44L54 31\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3828",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-biocontrol",
+  "title": {
+    "vi": "Đếm ở mép vườn có đại diện cho cả vườn?",
+    "en": "Does the edge represent the entire garden?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-biocontrol",
+        "tone": "gold",
+        "label": {
+          "vi": "Theo dõi thiên địch",
+          "en": "Track natural enemies"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-ecosystem",
+        "tone": "blue",
+        "label": {
+          "vi": "Vị trí trong vườn",
+          "en": "Garden location"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Thiên lệch chọn mẫu",
+          "en": "Sampling bias"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bọ rùa ăn rệp nhưng có thể phân bố không đều giữa các vùng trong vườn.",
+        "en": "Ladybirds eat aphids but may be unevenly distributed across a garden."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu chỉ quan sát nơi dễ tiếp cận, tỉ lệ lá có bọ rùa có thể khác tỉ lệ của cả vườn.",
+        "en": "Looking only at accessible spots can distort the fraction of leaves with ladybirds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một lá. Cam có bọ rùa, xanh không có. Khung bao năm lá sát lối đi.",
+    "en": "Each dot is a leaf. Orange means a ladybird is present and teal means absent. The box marks five leaves by the path."
+  },
+  "check": {
+    "question": {
+      "vi": "Tỉ lệ lá có bọ rùa trong toàn bộ hình là bao nhiêu?",
+      "en": "What fraction of all leaves in the picture have ladybirds?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      },
+      {
+        "vi": "Toàn bộ",
+        "en": "All"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mép vườn có 5 trên 5 nhưng cả hình có 5 trên 15. Hình chưa cho biết số rệp giảm bao nhiêu.",
+      "en": "The edge has five of five but the full picture has five of fifteen. This does not measure aphid decline."
+    }
+  },
+  "apply": {
+    "vi": "Chỉ được xem sáu lá. Đề xuất cách chọn có cả ba hàng và không dựa vào màu chấm. Tính tỉ lệ thu được.",
+    "en": "Inspect only six leaves. Choose from all three rows without using dot colour. Compute your sample fraction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"49\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"49\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"49\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><path d=\"M5 4H93V22H5Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
