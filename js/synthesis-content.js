@@ -111760,5 +111760,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9V50H93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L30 30L50 44L70 30L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3715",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-redox",
+  "title": {
+    "vi": "Từ NO thành NO₂, nitrogen nhận hay nhường electron theo quy ước?",
+    "en": "From NO to NO₂ does nitrogen formally gain or lose electrons?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-redox",
+        "tone": "gold",
+        "label": {
+          "vi": "Số oxi hóa",
+          "en": "Oxidation number"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-nox",
+        "tone": "blue",
+        "label": {
+          "vi": "Oxide trong không khí",
+          "en": "Airborne oxides"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng số có dấu",
+          "en": "Signed sums"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong không khí, NO có thể bị oxi hóa thành NO₂. Với cả hai phân tử trung hòa này, oxygen có số oxi hóa −2.",
+        "en": "In air NO can oxidise to NO₂. In both neutral molecules oxygen has oxidation number −2."
+      }
+    ],
+    [
+      {
+        "vi": "Tổng số oxi hóa bằng 0. Trong NO cần một giá trị +2 để bù cho −2. Trong NO₂ phải bù hai lần −2.",
+        "en": "Oxidation numbers sum to zero. NO needs +2 to balance −2. In NO₂ nitrogen offsets two contributions of −2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là nitrogen, cam là oxygen. Hình chỉ đếm nguyên tử quanh một N, không phải phương trình đầy đủ.",
+    "en": "Teal is nitrogen and orange is oxygen. The diagram counts atoms per nitrogen and is not a complete equation."
+  },
+  "check": {
+    "question": {
+      "vi": "Số oxi hóa của N thay đổi thế nào?",
+      "en": "How does the oxidation number of nitrogen change?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng từ +2 lên +4",
+        "en": "Rises from +2 to +4"
+      },
+      {
+        "vi": "Giảm từ +2 xuống 0",
+        "en": "Falls from +2 to zero"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tăng hai đơn vị tương ứng nhường hai electron theo quy ước tính số oxi hóa.",
+      "en": "An increase of two corresponds to losing two electrons in formal oxidation state accounting."
+    }
+  },
+  "apply": {
+    "vi": "Trong 2NO + O₂ → 2NO₂, tổng mức tăng số oxi hóa của hai nguyên tử N là bao nhiêu?",
+    "en": "In 2NO + O₂ → 2NO₂ what is the combined increase for both nitrogen atoms?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 36H28M62 36H90M34 16H66L59 10M66 16L59 22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"36\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"36\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"36\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"36\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"36\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3716",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-nox",
+  "title": {
+    "vi": "Một giờ cao điểm có đại diện cho cả buổi sáng?",
+    "en": "Does one rush hour represent the whole morning?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-nox",
+        "tone": "gold",
+        "label": {
+          "vi": "Nitrogen dioxide",
+          "en": "NO₂"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-air-quality",
+        "tone": "blue",
+        "label": {
+          "vi": "Không khí ven đường",
+          "en": "Roadside air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Trung bình theo thời gian",
+          "en": "Time weighted mean"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trạm gần phố sách đo NO₂ trong bốn giờ. Nồng độ trung bình giờ đầu là 60, ba giờ sau mỗi giờ là 20 microgam trên mét khối.",
+        "en": "A roadside station records nitrogen dioxide for four hours. The first hour averages 60 and each remaining hour 20 micrograms per cubic metre."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi giờ có trọng số bằng nhau. Mức 20 xuất hiện ba lần nên phải tính ba lần.",
+        "en": "Each hour has equal weight. The reading of 20 occurs three times and must be counted three times."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều rộng biểu diễn thời gian, chiều cao biểu diễn nồng độ. Cam là giờ đầu.",
+    "en": "Width shows duration and height shows concentration. Orange marks the first hour."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung bình bốn giờ là bao nhiêu microgam trên mét khối?",
+      "en": "What is the four-hour mean in micrograms per cubic metre?"
+    },
+    "choices": [
+      {
+        "vi": "40",
+        "en": "40"
+      },
+      {
+        "vi": "30",
+        "en": "30"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng bốn số đo là 60 + 20 + 20 + 20 = 120. Chia 4 được 30.",
+      "en": "The four readings total 60 + 20 + 20 + 20 = 120. Dividing by four gives 30."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thiếu dữ liệu giờ cuối, trung bình của ba giờ còn lại thay đổi theo hướng nào?",
+    "en": "If the last reading is missing, does the mean of the other three rise or fall?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H30V50H10Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 38H90V50H30Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3717",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-oldpaper",
+  "title": {
+    "vi": "So giấy báo và giấy sách thế nào để tách tác động của ánh sáng?",
+    "en": "How can we isolate the effect of light on two papers?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-oldpaper",
+        "tone": "gold",
+        "label": {
+          "vi": "Giấy cũ",
+          "en": "Old paper"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Lignin và cellulose",
+          "en": "Lignin and cellulose"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh đối chứng",
+          "en": "Controlled comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ánh sáng và oxygen có thể làm lignin tạo chất màu. Hai loại giấy có thể chứa lượng lignin khác nhau.",
+        "en": "Light and oxygen can lead to coloured products from lignin. Two papers may contain different amounts of lignin."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi loại giấy được chia đôi. Một nửa nhận ánh sáng, nửa kia được che. Thời gian, nhiệt độ và độ ẩm giữ như nhau.",
+        "en": "Each paper is split in two. One half receives light and the other is shaded. Time, temperature and humidity are matched."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng là một loại giấy. Trái nhận sáng, phải được che. Màu là kết quả giả định.",
+    "en": "Each row denotes a paper type. Left receives light and right is shaded. Colours are hypothetical results."
+  },
+  "check": {
+    "question": {
+      "vi": "So cặp nào để xét ánh sáng mà giữ nguyên loại giấy?",
+      "en": "Which comparison varies light but holds paper type fixed?"
+    },
+    "choices": [
+      {
+        "vi": "Hai ô chéo nhau",
+        "en": "Two diagonal cells"
+      },
+      {
+        "vi": "Hai ô cùng hàng",
+        "en": "Two cells in one row"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "So ngang giữ nguyên loại giấy. So chéo đổi cả ánh sáng lẫn loại giấy nên khó xác định tác động riêng.",
+      "en": "Comparing across a row fixes paper type. A diagonal changes both factors and confounds their effects."
+    }
+  },
+  "apply": {
+    "vi": "Muốn so hai loại giấy khi cùng được che, con chọn hai ô nào?",
+    "en": "Which two cells compare the paper types under shade?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10ZM50 10V50M10 30H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"20\" r=\"6\" fill=\"#fde68a\"/><circle cx=\"70\" cy=\"20\" r=\"6\" fill=\"#fef3c7\"/><circle cx=\"30\" cy=\"40\" r=\"6\" fill=\"#d97706\"/><circle cx=\"70\" cy=\"40\" r=\"6\" fill=\"#fde68a\"/></svg>"
+  }
 }
 ];
