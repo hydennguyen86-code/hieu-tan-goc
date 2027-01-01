@@ -118888,5 +118888,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 16H88V44H12ZM12 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 16H57M43 30H57M43 44H57\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3796",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-match",
+  "title": {
+    "vi": "Dải nhám có phủ kín mặt bên hộp diêm?",
+    "en": "Does the striker cover the entire side of a matchbox?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-match",
+        "tone": "gold",
+        "label": {
+          "vi": "Dải nhám",
+          "en": "Striker strip"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-prisms",
+        "tone": "blue",
+        "label": {
+          "vi": "Mặt bên hình hộp",
+          "en": "Side of a box"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích phần viền",
+          "en": "Border area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở hộp diêm an toàn, dải nhám có chức năng riêng. Trên bản vẽ bao bì, dải ấy chỉ chiếm một phần mặt bên.",
+        "en": "The striker has a special role on a safety matchbox. In the packaging drawing it covers only part of one side."
+      }
+    ],
+    [
+      {
+        "vi": "Trải phẳng mặt bên rồi lấy diện tích cả mặt trừ diện tích dải nhám.",
+        "en": "Flatten the side panel and subtract the strip area from the panel area."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mặt trước hình vẽ dài 60 mm, cao 24 mm. Dải cam cách mỗi cạnh 4 mm.",
+    "en": "The visible front panel is 60 mm by 24 mm. The orange strip leaves a 4 mm margin on every edge."
+  },
+  "check": {
+    "question": {
+      "vi": "Chiều cao dải cam là bao nhiêu?",
+      "en": "How tall is the orange strip?"
+    },
+    "choices": [
+      {
+        "vi": "20 mm",
+        "en": "20 mm"
+      },
+      {
+        "vi": "16 mm",
+        "en": "16 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả mép trên và mép dưới đều chừa 4 mm nên còn 24 − 8 = 16 mm.",
+      "en": "Top and bottom each use 4 mm, leaving 24 − 8 = 16 mm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hình chữ nhật nhìn thẳng. Tính diện tích phần viền bằng hai cách sao cho bốn góc chỉ được tính một lần.",
+    "en": "Draw the panel face on. Find the border area in two ways, counting each corner once."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 26H66V50H6ZM6 26L30 8H90L66 26M66 50L90 32V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H62V46H10Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3797",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-agarwood",
+  "title": {
+    "vi": "Mùi trầm đến hai cảm biến cùng lúc không?",
+    "en": "Does agarwood scent reach both sensors together?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-agarwood",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân tử hương",
+          "en": "Aroma molecules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Dòng không khí",
+          "en": "Air current"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Độ trễ",
+          "en": "Time lag"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một số chất dễ bay hơi từ trầm đi vào không khí. Dòng khí có thể mang chúng đi xa.",
+        "en": "Some volatile compounds from agarwood enter the air. Moving air can carry them along."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình chỉ xét vận chuyển theo dòng đều, thời gian bằng quãng đường chia tốc độ.",
+        "en": "In a model with uniform airflow alone, travel time equals distance divided by speed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nguồn cam ở đầu trái. Hai vạch tiếp theo là cảm biến cách nguồn 2 m và 4 m theo chiều gió.",
+    "en": "The orange source is at left. The next marks are sensors 2 m and 4 m downwind."
+  },
+  "check": {
+    "question": {
+      "vi": "Gió đi 0,5 m mỗi giây. Tín hiệu thứ hai trễ hơn tín hiệu đầu bao lâu?",
+      "en": "Air moves 0.5 m each second. How much later is the second signal?"
+    },
+    "choices": [
+      {
+        "vi": "4 giây",
+        "en": "4 seconds"
+      },
+      {
+        "vi": "8 giây",
+        "en": "8 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thời gian đến là 4 và 8 giây. Độ trễ giữa hai nơi là hiệu của chúng.",
+      "en": "Travel times are 4 and 8 seconds. The lag is their difference."
+    }
+  },
+  "apply": {
+    "vi": "Nếu gió ngừng, có thể kết luận phân tử đứng yên không? Vẽ thêm mũi tên nhiều hướng để biểu diễn chuyển động nhiệt.",
+    "en": "If the wind stops, must molecules stand still? Add arrows in several directions to show thermal motion."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9V51M49 16V44M89 16V44M12 30H85M78 24L85 30L78 36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3798",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-lipstick",
+  "title": {
+    "vi": "Thỏi son rộng gấp đôi có dùng được gấp đôi không?",
+    "en": "Does twice the diameter mean twice as many uses?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-lipstick",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng hỗn hợp sáp dầu",
+          "en": "Same wax and oil blend"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-cylinder-cone",
+        "tone": "blue",
+        "label": {
+          "vi": "Thể tích hình trụ",
+          "en": "Cylinder volume"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng mỗi lần dùng",
+          "en": "Mass per use"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình hóa hai thỏi son đặc cùng chiều cao thành hai hình trụ. Đường kính tăng gấp đôi thì bán kính cũng vậy.",
+        "en": "Model two solid sticks of equal height as cylinders. Doubling diameter doubles radius."
+      }
+    ],
+    [
+      {
+        "vi": "Diện tích đáy tỉ lệ với bình phương bán kính. Cùng khối lượng riêng thì khối lượng tỉ lệ với thể tích.",
+        "en": "Base area scales with radius squared. At equal density mass scales with volume."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chiếu bên của hai thỏi cao bằng nhau. Vạch cam chỉ đường kính 6 và 12 mm.",
+    "en": "Side views show equal heights. Orange marks diameters of 6 and 12 mm."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu mỗi lần dùng cùng khối lượng và dùng hết son, thỏi lớn dùng được gấp mấy lần?",
+      "en": "With equal mass per use and no waste, how many times as many uses does the larger stick give?"
+    },
+    "choices": [
+      {
+        "vi": "Gấp bốn",
+        "en": "Four times"
+      },
+      {
+        "vi": "Gấp hai",
+        "en": "Twice"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bán kính từ 3 lên 6 mm nên diện tích đáy tăng theo tỉ số 36 trên 9 bằng 4.",
+      "en": "Radius rises from 3 to 6 mm. The base area ratio is 36 to 9, or four."
+    }
+  },
+  "apply": {
+    "vi": "Đổi giả định thành mỗi lần cả hai thỏi đều ngắn đi 1 mm. So số lần dùng và giải thích vì sao kết quả đổi.",
+    "en": "Instead let each stick shorten by 1 mm per use. Compare the use counts and explain the change."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 14V46H24V14ZM57 14V46H81V14Z\" fill=\"#fce7f3\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 8H24M57 8H81\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
