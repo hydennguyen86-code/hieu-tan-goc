@@ -90376,5 +90376,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H82M10 42H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H76M10 50H76\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3472",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-circular",
+  "title": {
+    "vi": "Kim giây đi từ số 12 đến số 3",
+    "en": "From twelve to three on a clock"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "gold",
+        "label": {
+          "vi": "Chuyển động tròn đều",
+          "en": "Uniform circular motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-clock",
+        "tone": "blue",
+        "label": {
+          "vi": "Mặt đồng hồ",
+          "en": "Clock face"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "green",
+        "label": {
+          "vi": "Góc quét",
+          "en": "Angle swept"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Kim giây quay đều một vòng trong 60 giây. Hai nét cam ghi vị trí ban đầu và vị trí sau 15 giây.",
+        "en": "A second hand turns steadily once in 60 seconds. Orange lines mark its initial position and its position 15 seconds later."
+      }
+    ],
+    [
+      {
+        "vi": "Cung xanh là một phần tư vòng. Lấy 360° chia 60 được 6° mỗi giây.",
+        "en": "The teal arc spans a quarter turn. Dividing 360° by 60 gives 6° each second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đo góc theo chiều kim quay, bắt đầu ở số 12.",
+    "en": "Measure clockwise from twelve."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau 40 giây kim đã quét bao nhiêu độ?",
+      "en": "How many degrees has it swept after 40 seconds?"
+    },
+    "choices": [
+      {
+        "vi": "120°",
+        "en": "120°"
+      },
+      {
+        "vi": "240°",
+        "en": "240°"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhân 40 với 6 được 240°. Góc nhỏ 120° là phần còn thiếu để hết vòng.",
+      "en": "Forty times six is 240°. The smaller 120° gap is what remains to complete the turn."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ vị trí kim sau 75 giây. So góc đã quét với góc sau 15 giây dù hai vị trí trùng nhau.",
+    "en": "Draw the hand after 75 seconds. Compare the swept angle with that at 15 seconds despite the identical positions."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"27\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"24\" fill=\"white\"/><circle cx=\"50\" cy=\"8\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"30\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"52\" r=\"2\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"30\" r=\"2\" fill=\"#0f766e\"/><path d=\"M50 8V30H72\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 17A13 13 0 0 1 63 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3473",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-quartz",
+  "title": {
+    "vi": "Vì sao chuông trường reo ngày càng sớm?",
+    "en": "Why does the school bell ring earlier each day?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-quartz",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhịp thạch anh",
+          "en": "Quartz timing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "blue",
+        "label": {
+          "vi": "Sai lệch tích luỹ",
+          "en": "Accumulated drift"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Dự đoán từ đồ thị",
+          "en": "Predict from a graph"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nếu bộ đếm thạch anh chạy hơi nhanh, đồng hồ điều khiển chuông có thể đi trước giờ chuẩn dù lúc đầu được chỉnh đúng.",
+        "en": "A slightly fast quartz timebase can make a bell clock run ahead even if initially set correctly."
+      }
+    ],
+    [
+      {
+        "vi": "Từ ngày 0 tới ngày 4, đồng hồ đi trước lần lượt 0, 2, 4, 6 và 8 giây. Mỗi chấm cam cách chấm trước một ngày.",
+        "en": "From day zero to day four the clock leads by 0, 2, 4, 6 and 8 seconds. Orange points are one day apart."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử đồng hồ tiếp tục nhanh đều và không được chỉnh lại.",
+    "en": "Assume steady drift without resetting."
+  },
+  "check": {
+    "question": {
+      "vi": "Ngày thứ bảy, chuông cài đúng 7 giờ sẽ reo lúc nào theo giờ chuẩn?",
+      "en": "On day seven when will the bell set for seven ring in standard time?"
+    },
+    "choices": [
+      {
+        "vi": "6 giờ 59 phút 46 giây",
+        "en": "06:59:46"
+      },
+      {
+        "vi": "7 giờ 00 phút 14 giây",
+        "en": "07:00:14"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đồng hồ nhanh 14 giây nên chạm mốc 7 giờ trước giờ chuẩn 14 giây.",
+      "en": "The clock is 14 seconds fast so it reaches seven 14 seconds early."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉnh đúng lại ngay cuối ngày thứ tư, tính độ lệch vào cuối ngày thứ bảy và vẽ lại ba điểm cuối.",
+    "en": "Reset at the end of day four. Find the lead at the end of day seven and redraw the last three points."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"20\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3474",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-ac",
+  "title": {
+    "vi": "Dùng sóng điện làm thước thời gian",
+    "en": "Using a waveform as a clock"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-ac",
+        "tone": "gold",
+        "label": {
+          "vi": "Dòng điện xoay chiều",
+          "en": "Alternating current"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đỉnh liên tiếp",
+          "en": "Successive peaks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi đơn vị thời gian",
+          "en": "Convert time units"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một màn hình mô phỏng dòng điện xoay chiều hình sin 50 Hz. Trong một giây có 50 chu kì.",
+        "en": "A screen simulates a 50 Hz sinusoidal alternating current. Fifty cycles fit in one second."
+      }
+    ],
+    [
+      {
+        "vi": "Hai chấm cam là hai đỉnh dương liên tiếp. Khoảng ngang giữa chúng ứng với một chu kì.",
+        "en": "Orange dots mark consecutive positive peaks. Their horizontal separation represents one cycle."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường ngang là mức dòng điện bằng không. Đọc thời gian từ trái sang phải.",
+    "en": "The horizontal line marks zero current. Read time from left to right."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai đỉnh cam cách nhau bao nhiêu mili giây?",
+      "en": "How many milliseconds separate the orange peaks?"
+    },
+    "choices": [
+      {
+        "vi": "20 mili giây",
+        "en": "20 milliseconds"
+      },
+      {
+        "vi": "10 mili giây",
+        "en": "10 milliseconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Một giây có 1 000 mili giây. Chia cho 50 được 20. Từ đỉnh dương tới đáy kế tiếp chỉ mất nửa chu kì.",
+      "en": "Divide 1,000 milliseconds by 50 to get 20. A positive peak to the next trough takes only half a cycle."
+    }
+  },
+  "apply": {
+    "vi": "Phim quay chậm kéo dài mỗi chu kì gấp năm lần. Trên đồng hồ phát, hai đỉnh cách nhau bao lâu?",
+    "en": "Slow playback stretches every cycle fivefold. How long separates the peaks on the playback clock?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30C16 4 24 4 30 30S44 56 50 30S64 4 70 30S84 56 90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"10.5\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"10.5\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
