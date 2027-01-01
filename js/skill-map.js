@@ -1904,6 +1904,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-gn-why', 'p8-boot-studs', 'vì sao giày ít đinh dài bám đất mềm mà giày nhiều gai lùn lại hợp sân cứng', 'why studded football boots grip soft ground but feel awkward on a hard pitch', 'p8gn-c1 p8gn-p1 p8gn-p2 p8gn-p3 p8gn-a1'),
+    S('p8-gn-act', 'p8-boot-studs', 'tính áp suất dưới các đầu đinh, đọc bảng bốn đôi giày và chọn đôi hợp', 'working out the pressure under the stud tips, reading a table of four pairs of boots and choosing one', 'p8gn-c2 p8gn-p4 p8gn-p5 p8gn-p6 p8gn-a2 p8gn-a3'),
     S('p8-cr-why', 'p8-freezer-door', 'vì sao cửa tủ đông vừa đóng xong lại khó kéo ra', 'why a freezer door is hard to open again just after it is closed', 'p8cr-c1 p8cr-p1 p8cr-p2 p8cr-p3 p8cr-a1'),
     S('p8-cr-act', 'p8-freezer-door', 'tính lực ép của không khí lên cả cánh cửa, đọc bảng bốn tủ đông và chọn tủ hợp', 'working out the total push of air on a freezer door, reading a table of four freezers and choosing one', 'p8cr-c2 p8cr-p4 p8cr-p5 p8cr-p6 p8cr-a2 p8cr-a3'),
     S('p8-ng-why', 'p8-hovercraft', 'vì sao lớp khí áp suất thấp mà đỡ nổi con tàu rất nặng', 'how soft low-pressure air can hold up a craft of hundreds of tonnes', 'p8ng-c1 p8ng-p1 p8ng-p2 p8ng-p3 p8ng-a1'),
