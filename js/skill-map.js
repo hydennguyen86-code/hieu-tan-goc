@@ -1376,6 +1376,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-nx-why', 'c8-relight-candle', 'vì sao thổi tắt rồi mà cây nến tự cháy lại', 'how a trick birthday candle lights itself again after being blown out', 'c8nx-c1 c8nx-p1 c8nx-p2 c8nx-p3 c8nx-a1'),
+    S('c8-nx-act', 'c8-relight-candle', 'tính lượng sáp còn lại sau năm lần nến tự bén, đọc bảng bốn loại nến và chọn loại hợp', 'working out how much wax is left after a candle relights five times, reading a table of four candles and choosing one', 'c8nx-c2 c8nx-p4 c8nx-p5 c8nx-p6 c8nx-a2 c8nx-a3'),
     S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
     S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
