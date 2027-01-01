@@ -1282,6 +1282,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-ki-why', 'b8-rooster-crow', 'vì sao gà trống gáy vang khi trời còn tối đen, chưa có tia nắng nào', 'how a rooster starts crowing while the sky is still dark', 'b8ki-c1 b8ki-p1 b8ki-p2 b8ki-p3 b8ki-a1'),
+    S('b8-ki-act', 'b8-rooster-crow', 'tính số hồi gáy của một đàn trước khi trời sáng, đọc bảng bốn chỗ đặt chuồng và chọn chỗ hợp', 'working out how many crows a small flock makes before sunrise, reading a table of four coop spots and choosing one', 'b8ki-c2 b8ki-p4 b8ki-p5 b8ki-p6 b8ki-a2 b8ki-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
