@@ -101200,5 +101200,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M16 10L42 22M58 10L84 22M50 8V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 49V27L24 32M28 27L32 32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 49V27L66 32M70 27L74 32\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3595",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-lipids",
+  "title": {
+    "vi": "Vì sao dầu trong sốt có thể chia thành giọt nhỏ?",
+    "en": "Why can oil form tiny droplets in dressing?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "gold",
+        "label": {
+          "vi": "Phospholipid",
+          "en": "Phospholipids"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-mixtures",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhũ tương",
+          "en": "Emulsion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-lipid-sugars",
+        "tone": "green",
+        "label": {
+          "vi": "Dầu và nước",
+          "en": "Oil and water"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đầu ưa nước của phospholipid hướng ra nước, đuôi kị nước hướng vào dầu. Chúng giúp các giọt dầu khó nhập lại.",
+        "en": "Water-loving heads face water while hydrophobic tails face oil. This helps keep oil droplets apart."
+      }
+    ],
+    [
+      {
+        "vi": "Khi trộn, dầu có thể phân tán thành nhiều giọt trong nước mà không tan thành từng phân tử.",
+        "en": "Mixing can disperse oil droplets in water without dissolving oil into individual molecules."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là dầu. Bên trái dầu tách lớp, bên phải dầu phân tán. Hình chỉ mô tả cách phân bố.",
+    "en": "Orange is oil. A separate layer appears on the left and droplets on the right. Only distribution is shown."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở hình bên phải, đuôi kị nước hướng về đâu?",
+      "en": "On the right where do the hydrophobic tails point?"
+    },
+    "choices": [
+      {
+        "vi": "Vào trong giọt dầu",
+        "en": "Into the oil droplet"
+      },
+      {
+        "vi": "Ra vùng nước xung quanh",
+        "en": "Out into surrounding water"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đuôi tiếp xúc thuận lợi với dầu trong khi đầu tiếp xúc với nước bên ngoài.",
+      "en": "Tails favour oil while heads contact the surrounding water."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một giọt dầu lớn và đánh dấu đầu, đuôi của ba phospholipid ở ba vị trí khác nhau.",
+    "en": "Draw one large oil droplet and mark heads and tails of three phospholipids at different positions."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 8V51H43V8M57 8V51H94V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 14H41V26H8Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"65\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"42\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"42\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"42\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3596",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-unsaturated",
+  "title": {
+    "vi": "Vì sao một số đuôi acid béo khó xếp sát nhau?",
+    "en": "Why do some fatty acid tails pack less tightly?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-unsaturated",
+        "tone": "gold",
+        "label": {
+          "vi": "Liên kết đôi",
+          "en": "Double bond"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "blue",
+        "label": {
+          "vi": "Hình dạng đuôi lipid",
+          "en": "Lipid tail shape"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-lipid-sugars",
+        "tone": "green",
+        "label": {
+          "vi": "Độ khít khi xếp",
+          "en": "Packing density"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Liên kết đôi carbon hạn chế sự quay. Ở cấu hình cis, hai đoạn mạch carbon kề nối đôi ở cùng phía.",
+        "en": "A carbon double bond restricts rotation. In the cis form the two adjoining carbon chains lie on the same side."
+      }
+    ],
+    [
+      {
+        "vi": "Chỗ gấp khiến nhiều đuôi khó xếp song song sát nhau như các đuôi thẳng có chiều dài tương tự.",
+        "en": "A kink makes tight parallel packing harder than for straight tails of similar length."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên là đuôi thẳng giản lược. Hàng dưới có nối đôi cis ở đoạn hai nét.",
+    "en": "The upper tail is schematically straight. The lower has a cis double bond at the paired strokes."
+  },
+  "check": {
+    "question": {
+      "vi": "Đặc điểm nào khiến đuôi dưới khó xếp khít hơn?",
+      "en": "What makes the lower tail harder to pack tightly?"
+    },
+    "choices": [
+      {
+        "vi": "Màu cam của liên kết",
+        "en": "The orange colour of the bond"
+      },
+      {
+        "vi": "Chỗ gấp do cấu hình cis",
+        "en": "The kink from cis geometry"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Màu chỉ để đánh dấu. Chính hình dạng không gian làm thay đổi cách các mạch tiếp xúc.",
+      "en": "Colour is a label. Spatial shape changes how neighbouring chains touch."
+    }
+  },
+  "apply": {
+    "vi": "Thử vẽ ba bản sao mỗi kiểu cạnh nhau. Khoảng trống nào xuất hiện khi trộn hai kiểu?",
+    "en": "Sketch three copies of each type side by side. Where do gaps appear when mixing the two types?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 14H90M9 51L35 35H60L87 51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 39H60\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"9\" cy=\"51\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3597",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-chocolate",
+  "title": {
+    "vi": "Cùng nhiệt độ cuối, hai mẻ chocolate có giống nhau?",
+    "en": "Do two chocolate batches at the same final temperature necessarily match?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-chocolate",
+        "tone": "gold",
+        "label": {
+          "vi": "Tinh thể bơ ca cao",
+          "en": "Cocoa butter crystals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Lịch sử nhiệt",
+          "en": "Thermal history"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh hai mẻ",
+          "en": "Comparing batches"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bơ ca cao có thể kết tinh theo nhiều cách. Quá trình làm nguội và làm ấm lại ảnh hưởng dạng tinh thể hình thành.",
+        "en": "Cocoa butter has several crystal forms. Cooling and reheating influence which forms develop."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mẻ cùng thành phần và cùng nhiệt độ cuối. Một mẻ nguội đều, mẻ kia được làm ấm lại giữa chừng.",
+        "en": "The batches share composition and final temperature. One cools steadily while the other is briefly rewarmed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thời gian tăng sang phải, nhiệt độ tăng lên trên. Hai nét gặp nhau ở cuối.",
+    "en": "Time increases rightward and temperature upward. Both traces meet at the end."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường nào biểu diễn mẻ được làm ấm lại?",
+      "en": "Which curve shows reheating?"
+    },
+    "choices": [
+      {
+        "vi": "Đường xanh lam",
+        "en": "Blue curve"
+      },
+      {
+        "vi": "Đường cam",
+        "en": "Orange curve"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đoạn cam đi lên cho biết nhiệt độ tăng. Chỉ đọc điểm cuối sẽ bỏ qua giai đoạn này.",
+      "en": "The rising orange segment marks warming. The final reading alone misses that stage."
+    }
+  },
+  "apply": {
+    "vi": "Muốn so độ bóng, cần giữ ánh sáng và góc chụp thế nào để ảnh hai mẻ so được với nhau?",
+    "en": "To compare gloss how should lighting and camera angle be controlled across the two photographs?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V52H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12L45 44L65 29L90 40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12L90 40\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"40\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
