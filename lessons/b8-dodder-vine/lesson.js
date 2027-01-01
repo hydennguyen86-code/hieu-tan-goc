@@ -428,8 +428,8 @@
             type: 'callout',
             kind: 'warning',
             text: bi(
-              'Đừng tự hái, tự nếm hay nấu nước dây tơ hồng. Lỡ nuốt mà khó thở: gọi 115 hoặc 113. Việc phun thuốc là của người lớn.',
-              'Never pick, taste or boil dodder vine. If swallowed and breathing is hard, call 115 or 113. Only adults handle sprays.'
+              'Đừng tự hái, tự nếm hay nấu nước dây tơ hồng. Lỡ nuốt hay khó thở: gọi 115 hoặc 113. Việc phun thuốc là của người lớn.',
+              'Never pick, taste or boil dodder vine. If swallowed or breathing is hard, call 115 or 113. Only adults handle sprays.'
             )
           }
         ]
@@ -779,7 +779,7 @@
           {
             id: 'b8vv-r5',
             front: bi('Quy tắc an toàn khi gặp dây tơ hồng ngoài vườn là gì?', 'What is the safety rule when you see dodder outdoors?'),
-            back: bi('Đừng tự hái, tự nếm hay nấu nước dây tơ hồng. Lỡ nuốt mà khó thở: gọi 115 hoặc 113. Việc phun thuốc là của người lớn.', 'Never pick, taste or boil dodder vine. If swallowed and breathing is hard, call 115 or 113. Only adults handle sprays.')
+            back: bi('Đừng tự hái, tự nếm hay nấu nước dây tơ hồng. Lỡ nuốt hay khó thở: gọi 115 hoặc 113. Việc phun thuốc là của người lớn.', 'Never pick, taste or boil dodder vine. If swallowed or breathing is hard, call 115 or 113. Only adults handle sprays.')
           }
         ]
       }
