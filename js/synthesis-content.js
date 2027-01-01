@@ -92488,5 +92488,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 30H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3496",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-abs",
+  "title": {
+    "vi": "Bánh quay nhanh lên trong lúc xe đang chậm lại?",
+    "en": "Can a wheel spin faster while the car slows down?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-abs",
+        "tone": "gold",
+        "label": {
+          "vi": "Chống bó cứng phanh",
+          "en": "Anti-lock braking"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-acceleration",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai tốc độ",
+          "en": "Two speeds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc từng khoảng",
+          "en": "Read each interval"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi bánh sắp bị khoá, ABS có thể giảm lực phanh lên bánh trong chốc lát. Bánh quay nhanh trở lại trong khi xe vẫn chậm dần.",
+        "en": "When a wheel nears lockup, ABS can briefly ease braking on it. The wheel can regain spin while the car keeps slowing."
+      }
+    ],
+    [
+      {
+        "vi": "Năm mốc cách đều. Tốc độ xe màu xanh là 20, 16, 12, 8, 4. Tốc độ vành bánh so với trục màu cam là 20, 8, 10, 2, 3. Đơn vị là mét mỗi giây.",
+        "en": "At five equally spaced times the teal car speeds read 20, 16, 12, 8, 4. Orange wheel rim speeds relative to the axle read 20, 8, 10, 2, 3. Units are metres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu mô phỏng. Vạch ngang là mức 0.",
+    "en": "Simulated readings. The baseline is zero."
+  },
+  "check": {
+    "question": {
+      "vi": "Có mấy khoảng đường cam đi lên trong khi đường xanh đi xuống?",
+      "en": "In how many intervals does orange rise while teal falls?"
+    },
+    "choices": [
+      {
+        "vi": "Một khoảng",
+        "en": "One interval"
+      },
+      {
+        "vi": "Hai khoảng",
+        "en": "Two intervals"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ mốc 2 tới 3, cam tăng từ 8 lên 10. Từ mốc 4 tới 5, cam tăng từ 2 lên 3.",
+      "en": "Orange rises from 8 to 10 between points 2 and 3 and from 2 to 3 between points 4 and 5."
+    }
+  },
+  "apply": {
+    "vi": "Tính chênh lệch hai tốc độ ở mỗi mốc. Mốc nào có khoảng cách lớn nhất giữa hai đường?",
+    "en": "Find each speed gap. Where are the curves farthest apart?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L30 18L50 26L70 34L90 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L30 34L50 30L70 46L90 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"34\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3497",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-polarised",
+  "title": {
+    "vi": "Kính lọc có thể giảm chói mà vẫn thấy cảnh vật thế nào?",
+    "en": "How can a filter cut glare while keeping a scene visible?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-polarised",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính phân cực",
+          "en": "Polarising glasses"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh phản xạ từ mặt đường",
+          "en": "Road reflections"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Tách các thành phần",
+          "en": "Separate components"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ánh chói phản xạ từ đường ướt có thể phân cực mạnh theo phương ngang. Kính có trục truyền thẳng đứng làm yếu thành phần này.",
+        "en": "Glare reflected from a wet road can be strongly horizontally polarised. A vertical transmission axis attenuates that component."
+      }
+    ],
+    [
+      {
+        "vi": "Xanh là thành phần ngang, cam là thành phần đứng. Hàng đầu là ánh chói gồm 6 và 2 đơn vị. Hàng giữa là ánh từ cảnh vật gồm 2 và 2.",
+        "en": "Teal is horizontal and orange vertical. Top glare has 6 and 2 units respectively. Middle scene light has 2 and 2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Kính lí tưởng chỉ giữ màu cam. Thanh dưới là phần ánh chói còn lại.",
+    "en": "An ideal filter passes only orange. The bottom bar shows the remaining glare."
+  },
+  "check": {
+    "question": {
+      "vi": "Kính giữ lại phần nào của ánh từ cảnh vật?",
+      "en": "What fraction of scene light passes?"
+    },
+    "choices": [
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      },
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cảnh vật còn 2 trong 4 đơn vị. Một phần tư là tỉ lệ của ánh chói, còn 2 trong 8.",
+      "en": "The scene retains 2 out of 4 units. One quarter refers to glare, with 2 out of 8 remaining."
+    }
+  },
+  "apply": {
+    "vi": "So tỉ số ánh chói trên ánh cảnh trước và sau kính. Tại sao cả hai cùng tối đi mà cảnh vẫn có thể dễ nhìn hơn?",
+    "en": "Compare glare to scene light before and after filtering. Why might the scene be clearer even as both dim?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H90M10 30H90\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 13H70M10 30H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 13H90M30 30H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 47H30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3498",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-induction",
+  "title": {
+    "vi": "Máy phát quay nhanh hơn, số chu kì đổi thế nào?",
+    "en": "How does generator speed affect cycle count?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "gold",
+        "label": {
+          "vi": "Máy phát điện",
+          "en": "Generator"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuyển động quay",
+          "en": "Rotation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Tần số",
+          "en": "Frequency"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong máy phát mô hình có một cặp cực từ, mỗi vòng quay tạo một chu kì điện áp cảm ứng.",
+        "en": "In a model generator with one pole pair, each full turn produces one induced voltage cycle."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng biểu diễn 0,1 giây. Hàng trên có một chu kì, hàng dưới có hai. Máy hiển thị đã chuẩn hoá độ cao hai đường.",
+        "en": "Each trace spans 0.1 seconds. The upper trace has one cycle and the lower two. The display normalises both heights."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Dùng trục ngang để so tần số. Không suy ra điện áp đỉnh từ hình đã chuẩn hoá.",
+    "en": "Compare frequency along the time axis. Normalised heights do not reveal peak voltage."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng dưới ứng với bao nhiêu vòng mỗi phút?",
+      "en": "How many revolutions per minute does the lower trace represent?"
+    },
+    "choices": [
+      {
+        "vi": "1 200 vòng mỗi phút",
+        "en": "1,200 revolutions per minute"
+      },
+      {
+        "vi": "120 vòng mỗi phút",
+        "en": "120 revolutions per minute"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai vòng trong 0,1 giây là 20 vòng mỗi giây. Nhân 60 được 1 200 vòng mỗi phút.",
+      "en": "Two turns in 0.1 seconds means 20 per second. Multiply by 60 for 1,200 per minute."
+    }
+  },
+  "apply": {
+    "vi": "Nếu máy quay 900 vòng mỗi phút, trong 0,2 giây màn hình sẽ hiện bao nhiêu chu kì?",
+    "en": "At 900 revolutions per minute how many cycles will appear in 0.2 seconds?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q30 -4 50 16T90 16M10 44Q20 24 30 44T50 44T70 44T90 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
