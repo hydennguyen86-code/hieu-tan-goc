@@ -123640,5 +123640,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 42L36 40L60 16L84 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 10L36 12L60 36L84 42\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3850",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-excretion",
+  "title": {
+    "vi": "Vì sao chỉ đếm nước tiểu thì bảng chưa cân?",
+    "en": "Why does counting urine alone leave a gap?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-excretion",
+        "tone": "gold",
+        "label": {
+          "vi": "Bài tiết qua thận",
+          "en": "Kidney excretion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-water-budget",
+        "tone": "blue",
+        "label": {
+          "vi": "Các đường mất nước",
+          "en": "Routes of water loss"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối tổng lượng",
+          "en": "Balance the totals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước ra khỏi cơ thể qua nhiều đường, kể cả qua da và hơi thở.",
+        "en": "Water leaves the body by several routes, including skin and breath."
+      }
+    ],
+    [
+      {
+        "vi": "Khi lượng nước dự trữ không đổi, tổng lượng vào bằng tổng lượng ra trong cùng khoảng thời gian.",
+        "en": "If stored water stays constant, total input equals total output over the same interval."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình dùng 8 phần nước vào ở trên. Dưới có 5 phần qua thận, 2 qua da và đoạn lam cho mọi đường còn lại.",
+    "en": "The model shows eight input units above. Below are five via kidneys, two via skin and blue for all remaining routes."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu dự trữ không đổi, đoạn lam ứng với bao nhiêu phần?",
+      "en": "With storage unchanged, how many units does blue represent?"
+    },
+    "choices": [
+      {
+        "vi": "3 phần",
+        "en": "3 units"
+      },
+      {
+        "vi": "1 phần",
+        "en": "1 unit"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sau khi tính cả thận và da, còn 8 − 5 − 2 = 1 phần. Các số chỉ để học cách lập bảng.",
+      "en": "Accounting for kidneys and skin leaves 8 − 5 − 2 = 1 unit. The numbers illustrate bookkeeping only."
+    }
+  },
+  "apply": {
+    "vi": "Giữ thanh dưới, rút thanh trên xuống 7 phần. Vẽ mũi tên cho biết phần chênh lệch phải lấy từ đâu.",
+    "en": "Keep the lower bar and shorten input to seven units. Draw an arrow showing where the difference must come from."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H90V23H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36H60V46H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 36H80V46H60Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 36H90V46H80Z\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3851",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-dialysis",
+  "title": {
+    "vi": "So bán kính hay đường kính với khe lọc?",
+    "en": "Radius or diameter for a filter gap?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-dialysis",
+        "tone": "gold",
+        "label": {
+          "vi": "Màng trong mô hình thẩm tách",
+          "en": "Model dialysis membrane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-separation",
+        "tone": "blue",
+        "label": {
+          "vi": "Tách theo kích thước",
+          "en": "Size separation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "green",
+        "label": {
+          "vi": "Độ rộng của hạt",
+          "en": "Particle width"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình hóa màng bằng vách có khe. Hạt nhỏ có thể qua còn hạt lớn bị giữ lại.",
+        "en": "Represent a membrane by a barrier with a gap. Small particles may pass while large ones are retained."
+      }
+    ],
+    [
+      {
+        "vi": "Với đĩa cứng nằm phẳng trên giấy, so đường kính đĩa với độ rộng khe.",
+        "en": "For rigid discs lying flat on paper, compare disc diameter with gap width."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khe trên bản vẽ rộng 12 mm. Bán kính đĩa xanh 4 mm, cam 10 mm. Hai chấm xanh chỉ hai vị trí của cùng một đĩa.",
+    "en": "The drawing has a 12 mm gap. Teal radius is 4 mm and orange radius 10 mm. Teal shows one disc at two positions."
+  },
+  "check": {
+    "question": {
+      "vi": "Đĩa cam có lọt qua khe trong mô hình không?",
+      "en": "Can the orange disc pass through the model gap?"
+    },
+    "choices": [
+      {
+        "vi": "Không, đường kính là 20 mm.",
+        "en": "No, its diameter is 20 mm."
+      },
+      {
+        "vi": "Có, vì 10 nhỏ hơn 12.",
+        "en": "Yes, because 10 is less than 12."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đĩa cam rộng gấp đôi bán kính. Đĩa xanh rộng 8 mm nên còn 4 mm khoảng trống tổng cộng.",
+      "en": "Orange width is twice the radius. Teal width is 8 mm, leaving 4 mm total clearance."
+    }
+  },
+  "apply": {
+    "vi": "Đặt đĩa xanh đúng giữa khe. Vẽ hai đoạn trống và ghi độ dài từng đoạn. Vì sao hình này chưa cho biết tốc độ qua màng?",
+    "en": "Centre the teal disc in the gap. Label the two clearances. Why does this drawing alone not give a transport rate?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V24M50 36V55\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"17\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"31\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><path d=\"M37 30H65M60 26L65 30L60 34\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3852",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-softener",
+  "title": {
+    "vi": "Đầu nào của phân tử quay về phía sợi vải?",
+    "en": "Which end faces the fabric fibre?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-softener",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất làm mềm vải",
+          "en": "Fabric softener"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-charges",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện tích trái dấu",
+          "en": "Opposite charges"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm vị trí trên hình",
+          "en": "Count model sites"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, đầu tích điện dương của chất làm mềm bị hút về vùng mang điện âm trên sợi vải.",
+        "en": "In the model a positively charged softener head is attracted to a negative region on the fibre."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi đầu dương được ghép với một dấu âm. Hai nét đuôi không phải hai điện tích.",
+        "en": "Each positive head pairs with one minus sign. The two tail strokes are not two charges."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh xanh có ba dấu âm. Mỗi hình cam gồm một đầu dương và hai đuôi. Chỉ xét các dấu vẽ trong khung.",
+    "en": "The teal bar has three minus signs. Each orange symbol has one positive head and two tails. Count only signs inside this sketch."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu dấu âm chưa được ghép?",
+      "en": "How many minus signs remain unpaired?"
+    },
+    "choices": [
+      {
+        "vi": "Một",
+        "en": "One"
+      },
+      {
+        "vi": "Không còn dấu nào",
+        "en": "None"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai đầu dương ghép với hai trong ba dấu âm. Bốn nét đuôi không tham gia phép đếm.",
+      "en": "Two positive heads pair with two of three minus signs. Four tail strokes do not enter the count."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm một hình cam đúng chiều vào chỗ trống. Đếm riêng số đầu, số đuôi và tổng điện tích kí hiệu trong khung.",
+    "en": "Draw another orange symbol facing the right way at the free site. Count heads, tails and net symbolic charge separately."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 42H93V54H7Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 48h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 48h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 48h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 30l-7 -19M20 30l7 -19\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"33\" r=\"7\" fill=\"#c2410c\"/><path d=\"M17 33h6M20 30v6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30l-7 -19M50 30l7 -19\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"33\" r=\"7\" fill=\"#c2410c\"/><path d=\"M47 33h6M50 30v6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
