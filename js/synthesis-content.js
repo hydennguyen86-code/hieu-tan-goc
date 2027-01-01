@@ -116248,5 +116248,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 50H91\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 14H40V50H16ZM60 32H84V50H60Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3766",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bungee",
+  "title": {
+    "vi": "Dây giãn gấp đôi, tích năng lượng gấp mấy?",
+    "en": "Double the stretch, how much stored energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bungee",
+        "tone": "gold",
+        "label": {
+          "vi": "Dây mô hình",
+          "en": "Model cord"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "blue",
+        "label": {
+          "vi": "Công kéo giãn",
+          "en": "Stretching work"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích tam giác",
+          "en": "Triangle area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Kéo chậm dây đàn hồi lí tưởng từ lúc vừa căng. Lực kéo tăng đều theo độ giãn.",
+        "en": "Stretch an ideal elastic cord slowly from zero extension. Force rises linearly with extension."
+      }
+    ],
+    [
+      {
+        "vi": "Công bằng diện tích dưới đường biểu diễn lực theo độ giãn.",
+        "en": "Work equals the area under the force versus extension line."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang đo độ giãn, trục đứng đo lực. Tam giác cam có đáy 2 m và chiều cao 40 N.",
+    "en": "The horizontal axis measures extension and the vertical axis force. The orange triangle spans 2 m and rises 40 N."
+  },
+  "check": {
+    "question": {
+      "vi": "Dây tích bao nhiêu năng lượng?",
+      "en": "How much energy is stored?"
+    },
+    "choices": [
+      {
+        "vi": "80 J",
+        "en": "80 J"
+      },
+      {
+        "vi": "40 J",
+        "en": "40 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lực trung bình là 20 N. Nhân với 2 m được 40 J.",
+      "en": "Average force is 20 N. Multiply by 2 m to get 40 J."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm tam giác ứng với độ giãn 1 m trên cùng đường thẳng. So sánh cả đáy lẫn chiều cao để giải thích tỉ số năng lượng.",
+    "en": "Draw the triangle for 1 m on the same line. Compare both base and height to explain the energy ratio."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L80 10V50Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3767",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-breathing",
+  "title": {
+    "vi": "Nước qua mang cá mất bao nhiêu oxygen?",
+    "en": "How much oxygen leaves water at the gills?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-breathing",
+        "tone": "gold",
+        "label": {
+          "vi": "Dòng nước qua mang",
+          "en": "Flow over gills"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Tỉ lệ lấy đi",
+          "en": "Fraction removed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "So hai dòng chảy",
+          "en": "Compare two flows"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "So cùng thể tích nước trước và sau mang, giả sử oxygen chỉ mất do cá hấp thu.",
+        "en": "Compare equal water volumes before and after the gills. Assume only the fish removes oxygen."
+      }
+    ],
+    [
+      {
+        "vi": "Lượng lấy đi mỗi phút còn tùy số lít nước chảy qua.",
+        "en": "Uptake per minute also depends on litres flowing past."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm ứng với 1 mg oxygen trong một lít. Hàng trên là nước vào, hàng dưới là nước ra.",
+    "en": "Each dot represents 1 mg of oxygen per litre. Top is inflow and bottom is outflow."
+  },
+  "check": {
+    "question": {
+      "vi": "Cá lấy đi phần nào lượng oxygen ban đầu?",
+      "en": "What fraction of incoming oxygen is removed?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      },
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn 4 trong 6 mg nên cá lấy 2 trong 6 mg trên mỗi lít.",
+      "en": "Four of six mg remain, so the fish takes two of six mg per litre."
+    }
+  },
+  "apply": {
+    "vi": "So dòng 3 lít mỗi phút mất 2 mg mỗi lít với dòng 5 lít mỗi phút mất 1 mg mỗi lít. Dòng nào cung cấp nhiều oxygen hơn mỗi phút?",
+    "en": "Compare 3 litres per minute losing 2 mg per litre with 5 losing 1 mg per litre. Which supplies more oxygen per minute?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 30H94M86 23L94 30L86 37\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"12\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3768",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-population",
+  "title": {
+    "vi": "Một mẫu nhỏ có thể mất hẳn một allele không?",
+    "en": "Can a small sample miss an allele entirely?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-population",
+        "tone": "gold",
+        "label": {
+          "vi": "Vốn gene",
+          "en": "Gene pool"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "blue",
+        "label": {
+          "vi": "Rút không hoàn lại",
+          "en": "Draw without replacement"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tần số trong mẫu",
+          "en": "Sample frequency"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi thẻ đại diện một bản sao gene. Trộn đều rồi rút hai thẻ để mô phỏng lấy mẫu.",
+        "en": "Each card represents a gene copy. Shuffle and draw two to model sampling."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi lần rút làm đổi thành phần thẻ còn lại. Mẫu nhỏ có thể lệch xa tỉ lệ gốc.",
+        "en": "Each draw changes the remaining mix. A small sample can differ sharply from the original ratio."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên có bốn thẻ xanh và bốn thẻ cam. Dưới là một kết quả có thể xảy ra.",
+    "en": "Above are four teal and four orange cards. Below is one possible result."
+  },
+  "check": {
+    "question": {
+      "vi": "Đã rút một thẻ xanh. Xác suất thẻ tiếp cũng xanh là bao nhiêu?",
+      "en": "After one teal draw, what is the chance of another teal?"
+    },
+    "choices": [
+      {
+        "vi": "3 phần 7",
+        "en": "Three sevenths"
+      },
+      {
+        "vi": "1 phần 2",
+        "en": "One half"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn ba thẻ xanh trong bảy thẻ. Hai thẻ xanh cho mẫu 100% xanh dù ban đầu chỉ 50%.",
+      "en": "Three of seven remaining cards are teal. Two teal draws give a 100% teal sample from a 50% pool."
+    }
+  },
+  "apply": {
+    "vi": "Nếu rút năm thẻ từ bộ ban đầu, có thể mất màu cam không? Giải thích bằng số thẻ xanh tối đa.",
+    "en": "Could five draws from the original set miss orange? Explain using the maximum number of teal cards."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><path d=\"M50 22V36M44 30L50 36L56 30\" fill=\"none\" stroke=\"#075985\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"43\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
