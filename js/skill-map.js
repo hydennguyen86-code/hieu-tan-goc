@@ -2116,6 +2116,8 @@
     S('p8-ap-diff', 'p8-air-pressure', 'dùng chênh lệch áp suất không khí để giải thích và dự đoán', 'using air pressure differences to explain and predict', 'p8ap-c2 p8ap-p4 p8ap-p5 p8ap-p6 p8ap-a2 p8ap-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-nh-why', 'p8-hydrofoil', 'vì sao tàu cánh ngầm đậu thì chìm như tàu thường mà chạy nhanh thì nhô hẳn lên', 'why a fast ferry on underwater wings rises out of the water', 'p8nh-c1 p8nh-p1 p8nh-p2 p8nh-p3 p8nh-a1'),
+    S('p8-nh-act', 'p8-hydrofoil', 'tính phần thân tàu còn chìm khi cánh đỡ bớt trọng lượng, đọc bảng bốn kiểu cánh và chọn cánh hợp', 'working out how much hull stays under water when the wings carry part of the weight, reading a table of four wings and choosing one', 'p8nh-c2 p8nh-p4 p8nh-p5 p8nh-p6 p8nh-a2 p8nh-a3'),
     S('p8-bg-why', 'p8-float-riceball', 'vì sao cùng một viên bánh mà lúc chìm lúc nổi', 'why the same rice ball sinks first and floats later', 'p8bg-c1 p8bg-p1 p8bg-p2 p8bg-p3 p8bg-a1'),
     S('p8-bg-act', 'p8-float-riceball', 'tính viên bánh nở thêm bao nhiêu, đọc bảng bốn công thức bột và chọn loại hợp', 'working out how much a rice ball swells in the pot, reading a table of four dough recipes and choosing one', 'p8bg-c2 p8bg-p4 p8bg-p5 p8bg-p6 p8bg-a2 p8bg-a3'),
     S('p8-tb-why', 'p8-ice-ship', 'vì sao leo lên rồi đè lại dễ hơn húc thẳng', 'how an icebreaker breaks thick ice without ramming through it', 'p8tb-c1 p8tb-p1 p8tb-p2 p8tb-p3 p8tb-a1'),
