@@ -128128,5 +128128,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 28H44L75 12M44 28L75 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"28\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"28\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"12\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"46\" r=\"6\" fill=\"#94a3b8\"/></svg>"
   }
+},
+{
+  "id": "s3901",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-flush",
+  "title": {
+    "vi": "Qua hai bước chuyển hóa, số carbon có đổi không?",
+    "en": "Does carbon count change across two conversions?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-flush",
+        "tone": "gold",
+        "label": {
+          "vi": "Ethanol và ethanal",
+          "en": "Ethanol and ethanal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Thành phần nguyên tử",
+          "en": "Atomic composition"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "So ba hàng",
+          "en": "Compare three rows"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bài học về đỏ mặt nhắc đến ethanol, ethanal và acetic acid. Ta so công thức của từng phân tử.",
+        "en": "The flushing lesson mentions ethanol, ethanal and acetic acid. Compare one molecule of each."
+      }
+    ],
+    [
+      {
+        "vi": "Đếm từng loại nguyên tử riêng vì tổng số chấm có thể che mất sự thay đổi thành phần.",
+        "en": "Count each atom type separately because totals can hide changes in composition."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trên xuống là C₂H₆O, C₂H₄O và C₂H₄O₂. Xanh là C, xám là H, cam là O. Đây không phải phương trình phản ứng.",
+    "en": "Rows show C₂H₆O, C₂H₄O and C₂H₄O₂. Teal is C, grey H and orange O. These are not reaction equations."
+  },
+  "check": {
+    "question": {
+      "vi": "Loại nguyên tử nào có cùng số lượng ở cả ba hàng?",
+      "en": "Which atom count stays equal across all rows?"
+    },
+    "choices": [
+      {
+        "vi": "Carbon",
+        "en": "Carbon"
+      },
+      {
+        "vi": "Oxygen",
+        "en": "Oxygen"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi hàng đều có hai C. Số O lần lượt là một, một và hai.",
+      "en": "Each row has two C atoms. Oxygen counts are one, one and two."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng ba cột C, H, O. Đánh dấu cột thay đổi khi đi từ hàng đầu sang hàng giữa rồi từ hàng giữa sang hàng cuối.",
+    "en": "Make C, H and O columns. Mark which column changes between the first two rows and which changes between the last two."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"11\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"21\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"31\" cy=\"12\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"41\" cy=\"12\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"51\" cy=\"12\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"61\" cy=\"12\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"71\" cy=\"12\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"81\" cy=\"12\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"91\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"11\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"21\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"31\" cy=\"30\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"41\" cy=\"30\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"51\" cy=\"30\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"61\" cy=\"30\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"71\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"11\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"21\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"31\" cy=\"48\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"41\" cy=\"48\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"51\" cy=\"48\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"61\" cy=\"48\" r=\"4\" fill=\"#94a3b8\"/><circle cx=\"71\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"81\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3902",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-gene",
+  "title": {
+    "vi": "Ba bản tin có nhất thiết tạo đúng ba sản phẩm?",
+    "en": "Must three messages yield exactly three products?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-gene",
+        "tone": "gold",
+        "label": {
+          "vi": "Gene mã hóa protein",
+          "en": "Protein coding gene"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Bản tin RNA và sản phẩm",
+          "en": "RNA messages and products"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm tra tỉ lệ",
+          "en": "Test proportionality"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một gene mã hóa protein có thể được phiên mã nhiều lần. Một bản mRNA cũng có thể được dịch mã nhiều lần.",
+        "en": "A protein coding gene can be transcribed repeatedly. An mRNA can also be translated repeatedly."
+      }
+    ],
+    [
+      {
+        "vi": "Muốn suy số chuỗi từ số bản tin cần biết số lượt dịch mã hoàn tất trên từng bản tin.",
+        "en": "To infer chain count from message count we need completed translations per message."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba nhánh là ba bản mRNA trong mô hình. Mỗi chấm cam là một chuỗi hoàn thành, không phải một amino acid.",
+    "en": "Branches are three model mRNAs. Each orange dot is one completed chain, not one amino acid."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung bình mỗi bản tin trong hình cho bao nhiêu chuỗi?",
+      "en": "What is the mean chain count per message here?"
+    },
+    "choices": [
+      {
+        "vi": "3",
+        "en": "3"
+      },
+      {
+        "vi": "2",
+        "en": "2"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba nhánh cho 2 + 1 + 3 = 6 chuỗi. Trung bình là 2 dù chỉ một nhánh có đúng hai chấm.",
+      "en": "Three branches give six chains in total. The mean is two though only one branch has two dots."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ cách khác để phân bố sáu chấm đều trên ba nhánh. Đại lượng nào giữ nguyên và thông tin nào thay đổi?",
+    "en": "Redistribute six dots evenly over three branches. Which quantities stay fixed and what changes?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H26L46 10H63M26 30H63M26 30L46 50H63\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"72\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3903",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-genetech",
+  "title": {
+    "vi": "Hai hình protein dài bằng nhau trên áp phích có cùng kích thước thật?",
+    "en": "Do equal protein drawings imply equal actual lengths?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-genetech",
+        "tone": "gold",
+        "label": {
+          "vi": "Triển lãm công nghệ gene",
+          "en": "Gene technology exhibit"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Hình protein",
+          "en": "Protein illustrations"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Vạch chuẩn",
+          "en": "Scale bar"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Áp phích giới thiệu hai sản phẩm protein bằng hình phóng đại. Mỗi hình có một vạch chuẩn riêng.",
+        "en": "A poster shows enlarged views of two protein products. Each has its own scale bar."
+      }
+    ],
+    [
+      {
+        "vi": "Chia chiều dài hình cho chiều dài vạch chuẩn rồi nhân với giá trị ghi trên vạch.",
+        "en": "Divide image length by bar length and multiply by the value assigned to the bar."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai nét xanh chỉ chiều dài minh họa. Mỗi vạch cam đều ghi 2 nm. Nét trên dài bằng bốn vạch của nó, nét dưới bằng hai.",
+    "en": "Teal lines show illustrated lengths. Each orange bar means 2 nm. The top spans four of its bars and the bottom two."
+  },
+  "check": {
+    "question": {
+      "vi": "Chiều dài được biểu diễn ở hình trên là bao nhiêu?",
+      "en": "What length does the top drawing represent?"
+    },
+    "choices": [
+      {
+        "vi": "4 nm",
+        "en": "4 nm"
+      },
+      {
+        "vi": "8 nm",
+        "en": "8 nm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hình trên biểu diễn 4 × 2 = 8 nm. Hình dưới biểu diễn 2 × 2 = 4 nm dù hai nét xanh dài bằng nhau.",
+      "en": "Top represents 4 × 2 = 8 nm. Bottom represents 2 × 2 = 4 nm despite the equal teal lengths."
+    }
+  },
+  "apply": {
+    "vi": "Dùng vạch chuẩn của hình trên cho cả hai hình. Vẽ lại nét dưới và giải thích vì sao kích thước không cho biết cách sản xuất.",
+    "en": "Use the upper scale bar for both. Redraw the lower line and explain why size alone cannot reveal the production method."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24H30M10 55H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
