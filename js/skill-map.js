@@ -1784,6 +1784,8 @@
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-ct-why', 'c8-receipt-paper', 'vì sao máy in hoá đơn không có giọt mực nào mà chữ vẫn hiện đen trên giấy', 'how a shop printer makes black letters with no ink at all', 'c8ct-c1 c8ct-p1 c8ct-p2 c8ct-p3 c8ct-a1'),
+    S('c8-ct-act', 'c8-receipt-paper', 'tính khối lượng acid trong lớp phủ của một cuộn giấy, đọc bảng bốn loại giấy và chọn loại hợp', 'working out the mass of acid in one paper roll, reading a table of four papers and choosing one', 'c8ct-c2 c8ct-p4 c8ct-p5 c8ct-p6 c8ct-a2 c8ct-a3'),
     S('c8-lo-why', 'c8-silver-tarnish', 'vì sao chiếc nhẫn bạc nằm yên trong hộc tủ mà tự hoá đen', 'how shiny silver grows a thin dark layer while it sits in a drawer', 'c8lo-c1 c8lo-p1 c8lo-p2 c8lo-p3 c8lo-a1'),
     S('c8-lo-act', 'c8-silver-tarnish', 'tính khối lượng silver sulfide tạo ra, đọc bảng bốn chỗ cất bạc và chọn chỗ hợp', 'working out the mass of silver sulfide, reading a table of four storage spots and choosing one', 'c8lo-c2 c8lo-p4 c8lo-p5 c8lo-p6 c8lo-a2 c8lo-a3'),
     S('c8-tx-why', 'c8-green-garlic', 'vì sao tép tỏi trắng ngâm trong giấm trong suốt lại tự hoá xanh', 'how white garlic turns green in clear vinegar without any dye', 'c8tx-c1 c8tx-p1 c8tx-p2 c8tx-p3 c8tx-a1'),
