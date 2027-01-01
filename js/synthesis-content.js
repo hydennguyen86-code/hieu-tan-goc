@@ -110704,5 +110704,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24H90M10 38H90M30 10V50M50 10V50M70 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3703",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-glass",
+  "title": {
+    "vi": "Hai mặt kính nén chiếm bao nhiêu bề dày?",
+    "en": "How much thickness belongs to the compressed surfaces?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-glass",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính cường lực",
+          "en": "Tempered glass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "blue",
+        "label": {
+          "vi": "Đối xứng qua mặt giữa",
+          "en": "Midplane symmetry"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần trăm bề dày",
+          "en": "Thickness share"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình kính cường lực đối xứng, hai lớp ngoài chịu nén và phần lõi chịu kéo.",
+        "en": "In a symmetric tempered glass model the two outer layers are in compression and the core in tension."
+      }
+    ],
+    [
+      {
+        "vi": "Tấm kính dày 10 mm. Mỗi lớp ngoài dày 2 mm. Tính cả hai lớp trước khi chia cho bề dày tấm.",
+        "en": "The pane is 10 mm thick. Each outer layer is 2 mm thick. Count both before dividing by total thickness."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là mặt cắt minh họa. Xanh là hai lớp ngoài, cam là lõi, nét ngang giữa là trục đối xứng.",
+    "en": "This model cross section has teal outer layers and an orange core. The middle line is the symmetry axis."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai lớp chịu nén chiếm tổng cộng bao nhiêu bề dày?",
+      "en": "What share of thickness is compressed in total?"
+    },
+    "choices": [
+      {
+        "vi": "40%",
+        "en": "40%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai lần 2 mm là 4 mm trong 10 mm. Tỉ lệ này chỉ mô tả kích thước, không đo độ bền.",
+      "en": "Twice 2 mm gives 4 out of 10 mm. This proportion describes geometry, not strength."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lõi dày 8 mm và mỗi lớp ngoài vẫn dày 2 mm, hãy tính lại tỉ lệ.",
+    "en": "If the core becomes 8 mm thick and both outer layers stay at 2 mm, recalculate the share."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H90V18H10ZM10 42H90V50H10Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30H20M50 30H80\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3704",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-mirror",
+  "title": {
+    "vi": "Hai phân tử đối quang có được protein nhận ra như nhau?",
+    "en": "Can a protein distinguish mirror-image molecules?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-mirror",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồng phân đối quang",
+          "en": "Enantiomers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Vị trí gắn trên protein",
+          "en": "Protein binding site"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh số lần gắn",
+          "en": "Comparing binding counts"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai phân tử đối quang có cùng cách nối nguyên tử nhưng khác cách sắp xếp trong không gian. Vị trí gắn của protein có hình dạng riêng.",
+        "en": "Enantiomers have identical connectivity but different spatial arrangements. A protein binding site has its own shape."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô phỏng mỗi dạng có 10 lượt thử với từng protein. Protein A ghi nhận 8 và 2 lượt gắn, protein B ghi nhận 4 và 4.",
+        "en": "Each form gets ten simulated trials per protein. Protein A records 8 and 2 bindings, protein B records 4 and 4."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cặp trái là A, cặp phải là B. Màu phân biệt hai dạng đối quang.",
+    "en": "Left pair is A and right pair B. Colours identify the two enantiomers."
+  },
+  "check": {
+    "question": {
+      "vi": "Protein nào cho số lượt gắn chênh nhau lớn hơn?",
+      "en": "Which protein shows the larger difference in binding counts?"
+    },
+    "choices": [
+      {
+        "vi": "Protein B",
+        "en": "Protein B"
+      },
+      {
+        "vi": "Protein A",
+        "en": "Protein A"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "A chênh 6 lượt, B chênh 0. Dữ liệu mô phỏng chỉ cho biết kết quả của các lượt đã xét.",
+      "en": "A differs by six and B by zero. The simulation describes only these trials."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai dạng có số lượt thử khác nhau, nên so đại lượng nào thay cho số lượt gắn?",
+    "en": "With unequal trial counts what should you compare instead of raw binding counts?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 47V13M62 47V33\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 47V43M74 47V33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3705",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-ruby",
+  "title": {
+    "vi": "Ruby có truyền mọi màu như nhau không?",
+    "en": "Does ruby transmit all colours equally?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-ruby",
+        "tone": "gold",
+        "label": {
+          "vi": "Ion chromium trong ruby",
+          "en": "Chromium ions in ruby"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng truyền qua",
+          "en": "Transmitted light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ truyền qua",
+          "en": "Transmittance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ion chromium trong ruby hấp thụ một số vùng ánh sáng mạnh hơn các vùng khác. Thành phần ánh sáng truyền qua vì thế thay đổi.",
+        "en": "Chromium ions in ruby absorb some wavelength bands more strongly than others. This changes the mix of transmitted light."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, mỗi màu tới có 100 đơn vị năng lượng. Qua mẫu còn 80 đơn vị đỏ, 20 lục và 10 tím.",
+        "en": "In the model each incoming colour carries 100 energy units. The sample transmits 80 red, 20 green and 10 violet units."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi nền xám biểu diễn 100 đơn vị tới. Phần màu là lượng truyền qua ở chính màu đó.",
+    "en": "Each grey track denotes 100 incoming units. Colour shows transmission in that same band."
+  },
+  "check": {
+    "question": {
+      "vi": "Năng lượng đỏ truyền qua gấp mấy lần năng lượng lục truyền qua?",
+      "en": "How many times as much red as green energy passes through?"
+    },
+    "choices": [
+      {
+        "vi": "8 lần",
+        "en": "8 times"
+      },
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "80 chia 20 bằng 4. Tỉ số 8 là khi so đỏ với tím.",
+      "en": "80 divided by 20 gives 4. Eight compares red with violet."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ có 50 đơn vị đỏ tới và tỉ lệ truyền đỏ giữ nguyên, còn bao nhiêu đơn vị đỏ đi qua?",
+    "en": "If only 50 red units arrive at unchanged red transmittance, how many pass through?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H88M8 30H88M8 50H88\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 10H72\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50H16\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
