@@ -114400,5 +114400,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H91V50H9ZM9 30H91M30 10V50M50 10V50M70 10V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"40\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"40\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"40\" r=\"5\" fill=\"#0f766e\"/><path d=\"M76 36L84 44M76 44L84 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3745",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-tornado",
+  "title": {
+    "vi": "Hai tầng gió cùng tốc độ có thể lệch vận tốc không?",
+    "en": "Can equal wind speeds hide different velocities?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-tornado",
+        "tone": "gold",
+        "label": {
+          "vi": "Gió thay đổi theo độ cao",
+          "en": "Wind shear"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "blue",
+        "label": {
+          "vi": "Vận tốc có hướng",
+          "en": "Velocity components"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu vectơ",
+          "en": "Vector difference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gió ở hai độ cao khác nhau có thể đổi cả độ lớn lẫn hướng. Xét riêng thành phần đông tây, lấy đông là chiều dương.",
+        "en": "Wind at two heights can differ in speed and direction. Consider east and west only, taking east as positive."
+      }
+    ],
+    [
+      {
+        "vi": "Ở cặp cam, tầng dưới thổi về đông 4 mét mỗi giây và tầng trên về tây cũng nhanh như vậy. Lấy vận tốc trên trừ dưới.",
+        "en": "In orange the lower wind goes east at four metres per second and the upper goes west equally fast. Subtract lower velocity from upper."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh minh họa cùng hướng khác tốc độ. Cam minh họa ngược hướng cùng tốc độ.",
+    "en": "Teal shows same direction at different speeds. Orange shows opposite directions at equal speeds."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ lớn hiệu vận tốc của cặp cam là bao nhiêu mét mỗi giây?",
+      "en": "What is the magnitude of the orange velocity difference in metres per second?"
+    },
+    "choices": [
+      {
+        "vi": "8",
+        "en": "8"
+      },
+      {
+        "vi": "0",
+        "en": "0"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Vận tốc trên là −4, dưới là +4. Hiệu là −8 nên độ lớn bằng 8. Chỉ dữ liệu này chưa đủ dự báo lốc.",
+      "en": "Upper velocity is −4 and lower is +4. The difference is −8 with magnitude 8. This alone cannot predict a tornado."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cả hai tầng cùng thổi về đông với tốc độ 4, hiệu vectơ thay đổi thế nào?",
+    "en": "If both winds blow east at speed four, what happens to their vector difference?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M18 12H42L37 8M42 12L37 16M18 46H50L45 42M50 46L45 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M73 36H89L84 32M89 36L84 40M73 18H57L62 14M57 18L62 22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3746",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-altitude",
+  "title": {
+    "vi": "Thở nhiều lần hơn có chắc đưa nhiều không khí mới tới phế nang?",
+    "en": "Do more breaths always bring more fresh air to the alveoli?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-altitude",
+        "tone": "gold",
+        "label": {
+          "vi": "Hô hấp ở độ cao",
+          "en": "Breathing at altitude"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-animal-exchange",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi khí",
+          "en": "Gas exchange"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Lượng khí mỗi phút",
+          "en": "Air volume per minute"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Để hiểu phản ứng khi lên cao, xét hai kiểu thở giả định. Mỗi hơi có 100 mL khí nằm lại đường dẫn và không tới phế nang trong mô hình.",
+        "en": "To study breathing at altitude compare two model patterns. In each breath 100 mL stays in conducting airways instead of reaching alveoli."
+      }
+    ],
+    [
+      {
+        "vi": "Trái là 400 mL mỗi hơi, 20 hơi mỗi phút. Phải là 500 mL mỗi hơi, 15 hơi mỗi phút. Trừ phần khí ở đường dẫn trước khi nhân.",
+        "en": "Left is 400 mL per breath at 20 breaths per minute. Right is 500 mL at 15. Subtract airway volume before multiplying."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cột là một hơi. Cam là phần khí ở đường dẫn, xanh là phần tới phế nang.",
+    "en": "Each bar is one breath. Orange is airway volume and teal reaches alveoli."
+  },
+  "check": {
+    "question": {
+      "vi": "Kiểu nào đưa nhiều khí mới tới phế nang hơn mỗi phút trong mô hình?",
+      "en": "Which pattern delivers more fresh air to alveoli per minute here?"
+    },
+    "choices": [
+      {
+        "vi": "Kiểu bên trái",
+        "en": "The left pattern"
+      },
+      {
+        "vi": "Hai kiểu bằng nhau",
+        "en": "Both are equal"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "300 × 20 và 400 × 15 đều bằng 6 000 mL mỗi phút. Thể tích này chưa cho biết lượng oxygen hấp thụ.",
+      "en": "Both 300 × 20 and 400 × 15 give 6,000 mL per minute. This volume does not determine oxygen uptake."
+    }
+  },
+  "apply": {
+    "vi": "Nếu quên trừ phần màu cam, hai tổng thể tích mỗi phút sẽ là bao nhiêu?",
+    "en": "Without subtracting orange, what totals would you get per minute?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 18H37V50H15ZM61 10H83V50H61Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 42H37V50H15ZM61 42H83V50H61Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3747",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-geyser",
+  "title": {
+    "vi": "Vì sao nước nóng dưới sâu có thể sôi khi áp suất giảm?",
+    "en": "Why can deep hot water boil as pressure drops?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-geyser",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạch nước phun",
+          "en": "Geyser"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-fluid-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Áp suất chất lỏng",
+          "en": "Liquid pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "green",
+        "label": {
+          "vi": "Nhiệt độ sôi",
+          "en": "Boiling temperature"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cột nước phía trên làm tăng áp suất ở dưới sâu. Áp suất càng cao thì nhiệt độ sôi của nước càng cao.",
+        "en": "The water column increases pressure at depth. Higher pressure raises the boiling temperature of water."
+      }
+    ],
+    [
+      {
+        "vi": "Khi áp suất giảm nhanh, nhiệt độ nước có thể chưa kịp giảm nhiều. So nhiệt độ ấy với ngưỡng sôi mới.",
+        "en": "During a rapid pressure drop water temperature may change little at first. Compare it with the new boiling threshold."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Áp suất tăng sang phải, nhiệt độ tăng lên trên. Xanh là ngưỡng sôi minh họa, cam là nhiệt độ nước tạm coi không đổi.",
+    "en": "Pressure increases rightward and temperature upward. Teal sketches the boiling threshold and orange assumes fixed water temperature."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở chấm nào nước có nhiệt độ cao hơn ngưỡng sôi tại chỗ?",
+      "en": "At which dot is water hotter than its local boiling threshold?"
+    },
+    "choices": [
+      {
+        "vi": "Chấm bên phải",
+        "en": "Right dot"
+      },
+      {
+        "vi": "Chấm bên trái",
+        "en": "Left dot"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tại áp suất thấp bên trái, cam nằm trên xanh. Khi nước hóa hơi, hơi nở có thể đẩy thêm nước lên.",
+      "en": "At low pressure on the left orange lies above teal. Expanding vapour can push more water upward."
+    }
+  },
+  "apply": {
+    "vi": "Theo đường cam từ phải sang trái, giao điểm với đường xanh biểu diễn điều gì?",
+    "en": "Following orange from right to left, what does its intersection with teal represent?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 50V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 42L87 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 27H87\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"27\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"27\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
