@@ -405,7 +405,7 @@
             ],
             q('Thứ làm sáp nổi là nhiệt năng từ bóng đèn giúp sáp nở ra giảm khối lượng riêng, không phải ánh sáng đẩy. Vừa tắt đèn, sáp và nước vẫn còn nóng nên sáp vẫn chạy thêm một lúc trước khi nguội hẳn.',
               'Heat from the bulb expands the wax so it rises—light does not push it. Right after switch-off, the wax and liquid stay warm for a while, so motion continues briefly.'),
-            { svg: figP2, alt: q('Đèn dung nham bóng trong đế vừa tắt màu xám nhưng cục sáp vẫn lơ lửng giữa chai, cạnh dấu hỏi.', 'Lava lamp with its base bulb just turned grey-off while wax still floats mid-bottle, beside a question mark.') }),
+            { svg: figP2, alt: q('Đèn dung nham có mấy cục sáp cam đỏ trong chai, cạnh khung dấu hỏi.', 'Lava lamp with orange-red wax blobs in the bottle, beside a question mark.') }),
           mc('p8dn-p3', 'what-if',
             q('Giả sử xưởng pha nước trong chai đặc quá, có khối lượng riêng lớn hơn sáp cả lúc sáp nguội. Cây đèn sẽ ra sao?',
               'Suppose a factory mixes the bottle liquid too dense—denser than wax even when the wax is cool. What happens to the lamp?'),
@@ -421,7 +421,7 @@
             ],
             q('Nếu nước luôn có khối lượng riêng lớn hơn sáp kể cả lúc sáp nguội, lực đẩy Archimedes luôn thắng trọng lượng nên sáp nổi sát nắp và ở luôn trên đó, không chìm xuống được.',
               'If the liquid stays denser than wax even when cool, Archimedes’ force always beats weight, so the wax floats to the cap and stays there without sinking.'),
-            { svg: figP3, alt: q('Đèn dung nham có cục sáp cam đỏ nổi dồn sát nắp xám phía trên cạnh khung dấu hỏi.', 'Lava lamp with orange-red wax collected right up against the grey cap beside a question mark.') }),
+            { svg: figP3, alt: q('Đèn dung nham đang chạy bình thường, cạnh khung dấu hỏi.', 'A lava lamp running as usual, beside a question mark.') }),
           {
             id: 'p8dn-p4', type: 'numeric', kind: 'compute',
             prompt: q('Giả sử phần sáp trong đèn nặng 245 g, lúc nguội chiếm 240 cm³; nóng lên thì nở thêm 10 cm³. Khối lượng riêng của sáp lúc nóng là bao nhiêu g/cm³?',
