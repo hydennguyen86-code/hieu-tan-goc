@@ -97504,5 +97504,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 50L20 30L50 10L80 30Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 37L20 30L27 29M73 29L80 30L79 37M42 10L50 10L47 17M53 17L50 10L58 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"10\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3553",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-displacement-velocity",
+  "title": {
+    "vi": "Vì sao thuyền hướng đông lại trôi về đông bắc?",
+    "en": "Why does an eastward boat drift northeast?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "gold",
+        "label": {
+          "vi": "Vận tốc tương đối",
+          "en": "Relative velocity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vectors",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng vectơ",
+          "en": "Vector addition"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ so với bờ",
+          "en": "Speed over ground"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thuyền chạy về đông 4 mét mỗi giây so với nước. Nước chảy về bắc 3 mét mỗi giây so với bờ.",
+        "en": "The boat moves east at 4 metres per second relative to water. Water moves north at 3 metres per second relative to shore."
+      }
+    ],
+    [
+      {
+        "vi": "Ghép đuôi vectơ dòng nước vào đầu vectơ thuyền. Đường chéo cam biểu diễn vận tốc so với bờ.",
+        "en": "Place the current vector at the tip of the boat vector. The orange diagonal gives velocity relative to shore."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bắc ở phía trên. Hai vận tốc thành phần vuông góc.",
+    "en": "North is up. The component velocities are perpendicular."
+  },
+  "check": {
+    "question": {
+      "vi": "Người trên bờ đo được tốc độ nào?",
+      "en": "What speed does a shore observer measure?"
+    },
+    "choices": [
+      {
+        "vi": "5 mét mỗi giây",
+        "en": "5 metres per second"
+      },
+      {
+        "vi": "7 mét mỗi giây",
+        "en": "7 metres per second"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Theo định lí Pythagore, 4² + 3² = 25 = 5². Chỉ cộng thẳng độ lớn khi cùng hướng.",
+      "en": "By Pythagoras 4² + 3² = 25 = 5². Add magnitudes directly only for aligned velocities in the same direction."
+    }
+  },
+  "apply": {
+    "vi": "Nếu nước chuyển sang chảy về nam với cùng tốc độ, hướng và độ lớn vận tốc so với bờ thay đổi thế nào?",
+    "en": "If the current turns south at the same speed, what changes in the direction and speed over ground?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 46H58L52 41M58 46L52 51M58 46V10L53 16M58 10L63 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L58 10L49 11M58 10L54 18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3554",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-bat",
+  "title": {
+    "vi": "Hai tai dơi nghe cùng tiếng vọng lệch nhau ra sao?",
+    "en": "How do the ears of a bat hear one echo at different times?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-bat",
+        "tone": "gold",
+        "label": {
+          "vi": "Định hướng của dơi",
+          "en": "Bat orientation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường âm phản xạ",
+          "en": "Echo paths"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "green",
+        "label": {
+          "vi": "Thứ tự đến",
+          "en": "Arrival order"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tiếng vọng từ một con mồi bên trái đi quãng đường về tai trái ngắn hơn về tai phải.",
+        "en": "An echo from prey to the left travels a shorter return path to the left ear than to the right."
+      }
+    ],
+    [
+      {
+        "vi": "Âm truyền cùng tốc độ trong không khí nên đường về ngắn hơn cho tín hiệu đến sớm hơn.",
+        "en": "Sound travels at the same speed in the air so the shorter return path gives an earlier signal."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thời gian tăng sang phải. Hàng trên là tai trái, hàng dưới là tai phải. Độ lệch được phóng đại.",
+    "en": "Time increases to the right. The top trace is the left ear and the bottom the right. The delay is exaggerated."
+  },
+  "check": {
+    "question": {
+      "vi": "Vạch cam nào ghi tiếng vọng đến trước?",
+      "en": "Which orange mark records the earlier arrival?"
+    },
+    "choices": [
+      {
+        "vi": "Vạch hàng dưới",
+        "en": "Bottom mark"
+      },
+      {
+        "vi": "Vạch hàng trên",
+        "en": "Top mark"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Vạch trên ở xa hơn về bên trái trên trục thời gian. Chênh lệch này là một dấu hiệu về hướng.",
+      "en": "The top mark lies further left in time. This difference is one clue to direction."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai tai cách con mồi bằng nhau, hãy vẽ lại hai vạch. Chỉ từ độ lệch đó có biết mồi ở trước hay sau không?",
+    "en": "Draw the marks for prey equally far from both ears. Can this delay alone distinguish front from back?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 20H91M9 43H91\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 20V7M63 43V30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3555",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-popecology",
+  "title": {
+    "vi": "Bãi có nhiều chim hơn có đông đúc hơn không?",
+    "en": "Is the site with more birds more crowded?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-popecology",
+        "tone": "gold",
+        "label": {
+          "vi": "Mật độ quần thể",
+          "en": "Population density"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích bãi",
+          "en": "Site area"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh cùng đơn vị",
+          "en": "Comparing like units"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đếm cùng một loài chim tại cùng thời điểm. Mỗi ô vuông là một hecta bãi cỏ.",
+        "en": "Count the same bird species at the same time. Each square represents one hectare of grassland."
+      }
+    ],
+    [
+      {
+        "vi": "Chia số chim cho diện tích từng bãi để so sánh số con trên một hecta.",
+        "en": "Divide each bird count by its site area to compare birds per hectare."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm cam là một con chim. Bãi phải gồm hai ô liền nhau.",
+    "en": "Each orange dot is one bird. The right site has two adjacent squares."
+  },
+  "check": {
+    "question": {
+      "vi": "Bãi nào có mật độ cao hơn?",
+      "en": "Which site has higher density?"
+    },
+    "choices": [
+      {
+        "vi": "Bãi phải",
+        "en": "Right site"
+      },
+      {
+        "vi": "Bãi trái",
+        "en": "Left site"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bãi trái có 4 con trên một hecta. Bãi phải có 6 con trên hai hecta, tức 3 con mỗi hecta.",
+      "en": "The left site has 4 birds per hectare. The right has 6 on two hectares or 3 per hectare."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bãi trái giữ nguyên, cần thêm bao nhiêu con vào bãi phải để hai mật độ bằng nhau?",
+    "en": "With the left site unchanged, how many more birds would make the right site equally dense?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M4 16H32V44H4ZM40 16H96V44H40ZM68 16V44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"36\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"36\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"48\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"36\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"36\" r=\"2.5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
