@@ -95656,5 +95656,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 30V7L20 12M25 7L30 12M75 30V53L70 48M75 53L80 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"30\" r=\"2\" fill=\"white\"/><path d=\"M72 27L78 33M72 33L78 27\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3532",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-spin",
+  "title": {
+    "vi": "Hai dấu trên lồng giặt có cùng tốc độ không?",
+    "en": "Do two marks on a washer drum move equally fast?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-spin",
+        "tone": "gold",
+        "label": {
+          "vi": "Lồng vắt quay đều",
+          "en": "Steady spin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Quãng đường trong một vòng",
+          "en": "Distance per turn"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ số bán kính",
+          "en": "Radius ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai dấu cam trên mặt tròn của lồng cách trục lần lượt 10 và 20 cm. Cả hai cùng quay một vòng trong một khoảng thời gian.",
+        "en": "Two orange marks on the drum face are 10 and 20 cm from the axis. Both complete each turn in the same time."
+      }
+    ],
+    [
+      {
+        "vi": "Quỹ đạo mỗi dấu có chu vi bằng hai lần π nhân bán kính. Dấu ngoài đi xa gấp đôi trong mỗi vòng.",
+        "en": "Each circular path has circumference twice π times its radius. The outer mark travels twice as far each turn."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm xanh là tâm. Ta so tốc độ dài chứ không đếm số vòng.",
+    "en": "Teal marks the centre. Compare linear speeds rather than turn counts."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu dấu trong đi được 3 m dọc quỹ đạo, cùng lúc đó dấu ngoài đi bao xa?",
+      "en": "While the inner mark travels 3 m along its path, how far does the outer one go?"
+    },
+    "choices": [
+      {
+        "vi": "3 m",
+        "en": "3 m"
+      },
+      {
+        "vi": "6 m",
+        "en": "6 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tỉ số bán kính là 20 chia 10 bằng 2. Cùng thời gian nên quãng đường của dấu ngoài là 2 nhân 3 m.",
+      "en": "The radius ratio is 20 divided by 10 or 2. In the same time the outer distance is twice 3 m."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ dấu thứ ba ở bán kính 15 cm. Dự đoán quãng đường của nó trong cùng khoảng thời gian.",
+    "en": "Mark a third point at radius 15 cm. Predict its distance during the same interval."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"48\" cy=\"30\" r=\"26\" fill=\"#0f766e\"/><circle cx=\"48\" cy=\"30\" r=\"23\" fill=\"white\"/><path d=\"M48 30H72\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3533",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-dustfilter",
+  "title": {
+    "vi": "Ba sợi bụi vải vào cùng cửa, vì sao tách ra?",
+    "en": "Why do three lint particles entering together separate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-dustfilter",
+        "tone": "gold",
+        "label": {
+          "vi": "Bụi mang điện",
+          "en": "Charged lint"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-efield",
+        "tone": "blue",
+        "label": {
+          "vi": "Chiều điện trường",
+          "en": "Field direction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc đường đi",
+          "en": "Trace the paths"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình lọc bụi, không khí mang ba hạt sang phải giữa hai bản. Điện trường hướng từ bản trên xuống bản dưới.",
+        "en": "In a filter model air carries three particles rightwards between two plates. The electric field points downwards."
+      }
+    ],
+    [
+      {
+        "vi": "Hạt dương chịu lực cùng chiều điện trường. Hạt âm chịu lực ngược chiều. Hạt trung hoà ở giữa được coi như không chịu lực điện.",
+        "en": "Positive particles feel a force along the field and negative ones against it. The neutral middle particle experiences no electric force in this model."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các nét minh hoạ hướng lệch, không phải quỹ đạo tính chính xác. Bỏ qua trọng lực.",
+    "en": "Lines indicate deflection rather than exact trajectories. Ignore gravity."
+  },
+  "check": {
+    "question": {
+      "vi": "Hạt lệch lên phía bản trên mang điện gì?",
+      "en": "What charge does the particle deflected upwards carry?"
+    },
+    "choices": [
+      {
+        "vi": "Điện âm",
+        "en": "Negative"
+      },
+      {
+        "vi": "Điện dương",
+        "en": "Positive"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lực hướng lên ngược với điện trường hướng xuống. Vì vậy hạt có điện tích âm.",
+      "en": "The upward force opposes the downward field. The particle is therefore negatively charged."
+    }
+  },
+  "apply": {
+    "vi": "Đảo chiều điện trường trên hình. Vẽ lại hướng lệch của từng hạt và chỉ ra đường không đổi.",
+    "en": "Reverse the field in the drawing. Sketch the deflections and identify the unchanged path."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 7H90M10 53H90\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30L80 10M12 30H80M12 30L80 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"30\" r=\"4\" fill=\"#475569\"/><circle cx=\"80\" cy=\"50\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3534",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-metal-detector",
+  "title": {
+    "vi": "Khuy kim loại nằm gần vạch nào trên tấm vải?",
+    "en": "Which fabric mark is nearest the metal button?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-metal-detector",
+        "tone": "gold",
+        "label": {
+          "vi": "Máy dò kim loại",
+          "en": "Metal detector"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu cảm ứng",
+          "en": "Induced signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Xác định vị trí",
+          "en": "Locate a peak"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Từ trường biến thiên có thể tạo dòng điện xoáy trong khuy kim loại. Cuộn thu phát hiện sự thay đổi của từ trường.",
+        "en": "A changing magnetic field can induce eddy currents in a metal button. A receiving coil senses the field change."
+      }
+    ],
+    [
+      {
+        "vi": "Đầu dò quét ngang tấm vải ở độ cao cố định. Tại các vạch 0, 5, 10, 15 và 20 cm, số đo lần lượt là 1, 4, 10, 4 và 1 đơn vị.",
+        "en": "The detector scans at a constant height. At 0, 5, 10, 15 and 20 cm it reads 1, 4, 10, 4 and 1 units respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử chỉ có một khuy và tín hiệu mạnh hơn khi đầu dò gần khuy hơn.",
+    "en": "Assume a single button and a stronger signal closer to it."
+  },
+  "check": {
+    "question": {
+      "vi": "Đỉnh trên đồ thị ứng với vạch nào?",
+      "en": "Which mark corresponds to the peak?"
+    },
+    "choices": [
+      {
+        "vi": "10 cm",
+        "en": "10 cm"
+      },
+      {
+        "vi": "20 cm",
+        "en": "20 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chấm cao nhất là chấm thứ ba. Đọc theo trục ngang được 10 cm. Vạch 20 cm chỉ là điểm cuối lượt quét.",
+      "en": "The third point is highest. Its horizontal position is 10 cm. The 20 cm mark is only the end of the scan."
+    }
+  },
+  "apply": {
+    "vi": "Nếu dịch cả tấm vải sang phải 5 cm trên thước cố định, vẽ vị trí đỉnh mới. Có cần tăng chiều cao đỉnh không?",
+    "en": "Slide the fabric 5 cm right along a fixed ruler. Sketch the new peak. Does its height need to increase?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 8V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L30 34L50 10L70 34L90 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"34\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"34\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
