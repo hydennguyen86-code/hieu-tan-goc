@@ -110176,5 +110176,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H26M10 30H26M10 48H26M57 30H79\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"30\" r=\"8\" fill=\"#c2410c\"/><circle cx=\"79\" cy=\"30\" r=\"8\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3697",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-trig-values",
+  "title": {
+    "vi": "Hai tia quét nào chạm cùng một hàng điểm?",
+    "en": "Which scan rays reach the same row?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-trig-values",
+        "tone": "gold",
+        "label": {
+          "vi": "Góc quét",
+          "en": "Scan angle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "Góc bù",
+          "en": "Supplementary angles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "green",
+        "label": {
+          "vi": "Tung độ",
+          "en": "Vertical coordinate"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai tia cùng dài 40 đơn vị tạo góc 30° và 150° với chiều ngang dương. Hai góc cộng lại bằng 180°.",
+        "en": "Two rays of length 40 make angles of 30 and 150 degrees with the positive horizontal axis. The angles sum to 180 degrees."
+      }
+    ],
+    [
+      {
+        "vi": "Tung độ đầu tia bằng 40 nhân sin của góc. Hai góc bù có cùng sin.",
+        "en": "Tip height equals 40 times the sine of the angle. Supplementary angles have equal sines."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Gốc nằm ở giao hai trục. Nét cam nối hai đầu tia, song song với trục ngang.",
+    "en": "The origin is at the axis intersection. Orange joins the tips parallel to the horizontal axis."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai đầu tia cùng cao bao nhiêu đơn vị so với gốc?",
+      "en": "How many units above the origin are both tips?"
+    },
+    "choices": [
+      {
+        "vi": "20",
+        "en": "20"
+      },
+      {
+        "vi": "40",
+        "en": "40"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Sin 30° và sin 150° đều bằng 0,5. Nhân với 40 được 20.",
+      "en": "Both sines equal 0.5. Multiplying by 40 gives 20."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đổi thành 60° và 120°, độ cao chung tăng hay giảm? Hoành độ có cùng dấu không?",
+    "en": "Switch to 60 and 120 degrees. Does the shared height rise or fall? Do the horizontal coordinates have the same sign?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H92M50 52V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15.36 28L50 48L84.64 28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15.36 28H84.64\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15.36\" cy=\"28\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"84.64\" cy=\"28\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3698",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-mantis",
+  "title": {
+    "vi": "Xem chậm cú vung của tôm tít bằng cách nào?",
+    "en": "How can slow motion reveal a mantis shrimp strike?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-mantis",
+        "tone": "gold",
+        "label": {
+          "vi": "Chuyển động của chùy",
+          "en": "Club motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "blue",
+        "label": {
+          "vi": "Khoảng thời gian",
+          "en": "Time interval"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ trung bình",
+          "en": "Average speed"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình quay chậm ghi vị trí đầu chùy trên một đoạn gần thẳng. Hai ảnh liên tiếp cách nhau 1 mili giây.",
+        "en": "A slow motion model records the club tip along a nearly straight segment. Consecutive frames are one millisecond apart."
+      }
+    ],
+    [
+      {
+        "vi": "Ba quãng đường liên tiếp là 1, 2 và 3 mm. Khoảng thời gian bằng nhau nên đoạn dài hơn có tốc độ trung bình lớn hơn.",
+        "en": "Successive distances are 1, 2 and 3 mm. Over equal times a longer distance means higher average speed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn chấm từ trái sang phải là bốn ảnh. Thước cam dài 2 mm theo tỉ lệ hình.",
+    "en": "Four dots from left to right show four frames. The orange scale bar represents 2 mm."
+  },
+  "check": {
+    "question": {
+      "vi": "Tốc độ trung bình ở khoảng cuối gấp mấy lần khoảng đầu?",
+      "en": "How many times as fast is the last interval as the first?"
+    },
+    "choices": [
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      },
+      {
+        "vi": "3 lần",
+        "en": "3 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng một mili giây, đầu chùy đi 3 mm thay vì 1 mm. Bốn ảnh chỉ tạo ba khoảng.",
+      "en": "In one millisecond the tip travels 3 mm instead of 1 mm. Four frames form only three intervals."
+    }
+  },
+  "apply": {
+    "vi": "Trong cả ba khoảng, đầu chùy đi tổng cộng bao nhiêu milimét và mất bao lâu?",
+    "en": "Across all intervals how many millimetres does the tip travel and how long does it take?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 48H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><path d=\"M10 12H30M10 9V15M30 9V15\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3699",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-imaging",
+  "title": {
+    "vi": "Vì sao một hướng chụp có thể bỏ sót cách sắp xếp?",
+    "en": "Why can one projection hide an arrangement?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-imaging",
+        "tone": "gold",
+        "label": {
+          "vi": "Ảnh chiếu",
+          "en": "Projection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm theo cột",
+          "en": "Column counts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Bảng hai chiều",
+          "en": "Two dimensional grid"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình giản lược ảnh chiếu bằng cách đếm các hạt giống nhau trên từng đường thẳng. Thông tin về độ sâu bị gộp lại.",
+        "en": "A simplified projection counts identical beads along each straight line. Depth information is combined."
+      }
+    ],
+    [
+      {
+        "vi": "Chiếu từ trên xuống. Với mỗi bảng, ghi lần lượt số hạt ở cột trái rồi cột phải.",
+        "en": "Project from above. For each grid record the left column count followed by the right column count."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô cam chứa một hạt. Hai bảng minh họa hai cách xếp khác nhau.",
+    "en": "Each orange dot is a bead. The grids show two different arrangements."
+  },
+  "check": {
+    "question": {
+      "vi": "Kết quả đếm theo cột có phân biệt hai bảng không?",
+      "en": "Can the column counts distinguish these grids?"
+    },
+    "choices": [
+      {
+        "vi": "Có, bảng trái cho (2, 0)",
+        "en": "Yes, the left gives (2, 0)"
+      },
+      {
+        "vi": "Không, cả hai đều cho (1, 1)",
+        "en": "No, both give (1, 1)"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi cột có một hạt dù chúng nằm ở hàng khác nhau. Đây là lí do cần thêm hướng quan sát.",
+      "en": "Each column has one bead despite different row positions. This motivates observing from more directions."
+    }
+  },
+  "apply": {
+    "vi": "Đếm dọc đường chéo từ trên trái xuống dưới phải của mỗi bảng. Lần này kết quả có khác nhau không?",
+    "en": "Count along the top left to bottom right diagonal of each grid. Do the counts now differ?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H44V46H8ZM26 10V46M8 28H44M56 10H92V46H56ZM74 10V46M56 28H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"19\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"37\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"37\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"19\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
