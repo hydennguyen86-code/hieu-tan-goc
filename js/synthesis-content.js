@@ -119944,5 +119944,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H90M10 44H26M42 44H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"13\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"5\" fill=\"#2563eb\"/><path d=\"M34 6V21M82 6V21\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3808",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-dandruff",
+  "title": {
+    "vi": "Đếm vảy da hay đo phần diện tích bị che?",
+    "en": "Count flakes or measure area covered?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-dandruff",
+        "tone": "gold",
+        "label": {
+          "vi": "Vảy da trên ảnh",
+          "en": "Flakes in an image"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Chia lưới ô vuông",
+          "en": "Square grid"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Hai cách mô tả",
+          "en": "Two measures"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các vảy nhỏ có thể nằm sát nhau. Chỉ đếm cụm dễ bỏ qua kích thước mỗi cụm.",
+        "en": "Small flakes can sit side by side. Counting clusters alone misses their sizes."
+      }
+    ],
+    [
+      {
+        "vi": "Quy ước các ô cam liền cạnh tạo một cụm. So thêm số ô cam trong hai khung bằng nhau.",
+        "en": "Treat orange cells sharing an edge as one cluster. Also compare orange cell counts in equal frames."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô cam đại diện một ô bị che hoàn toàn. Hình là mô hình đếm ô, không phải thang đánh giá sức khỏe.",
+    "en": "Each orange cell represents a fully covered square. This is a counting model, not a health scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai khung đều có một cụm. Phần bị che bên phải gấp mấy lần bên trái?",
+      "en": "Each frame has one cluster. How many times as much area is covered on the right?"
+    },
+    "choices": [
+      {
+        "vi": "Một lần",
+        "en": "The same amount"
+      },
+      {
+        "vi": "Ba lần",
+        "en": "Three times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bên trái che một trong bốn ô, bên phải che ba trong bốn ô.",
+      "en": "One of four cells is covered on the left and three of four on the right."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai khung mới đều che hai ô. Sắp sao cho một khung có hai cụm còn khung kia chỉ có một.",
+    "en": "Draw two new frames with two covered cells each. Arrange them to give two clusters in one frame and one in the other."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 14H38V46H6ZM58 14H90V46H58ZM22 14V46M6 30H38M74 14V46M58 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 16H20V28H8ZM60 16H72V28H60ZM76 16H88V28H76ZM60 32H72V44H60Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3809",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-wrinkle",
+  "title": {
+    "vi": "Ảnh đầu tiên có nếp có cho biết đúng lúc nếp xuất hiện?",
+    "en": "Does the first wrinkled image tell the exact onset time?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-wrinkle",
+        "tone": "gold",
+        "label": {
+          "vi": "Đầu ngón tay",
+          "en": "Fingertip"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Phản ứng thần kinh",
+          "en": "Nerve response"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng giữa ảnh",
+          "en": "Interval between images"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi ngâm nước, tín hiệu thần kinh có thể làm mạch nhỏ co lại và góp phần tạo nếp trên đầu ngón.",
+        "en": "During immersion nerve signals can narrow small vessels and contribute to fingertip wrinkles."
+      }
+    ],
+    [
+      {
+        "vi": "Chuỗi ảnh chỉ ghi hình dạng ở từng thời điểm, không ghi trực tiếp tín hiệu thần kinh.",
+        "en": "Snapshots capture shape at particular times, not nerve signals directly."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ảnh giả lập cách nhau 2 phút, từ phút 0 đến phút 8. Nét gấp là nếp nhìn thấy được và nếp được giả định tồn tại sau khi xuất hiện.",
+    "en": "Simulated frames are two minutes apart from minute 0 to 8. A zigzag means a visible wrinkle assumed to persist once formed."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi nào nếp bắt đầu nhìn thấy được?",
+      "en": "When did the wrinkle become visible?"
+    },
+    "choices": [
+      {
+        "vi": "Sau phút 2 và muộn nhất là phút 4.",
+        "en": "After minute 2 and by minute 4."
+      },
+      {
+        "vi": "Chính xác ở phút 4.",
+        "en": "Exactly at minute 4."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ảnh phút 2 còn phẳng, ảnh phút 4 đã có nếp. Không có ảnh ở giữa.",
+      "en": "The surface looks flat at minute 2 and wrinkled by minute 4. No frame lies between them."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tìm thấy thêm ảnh phút 3 đã có nếp, hãy tô khoảng thời gian mới trên trục.",
+    "en": "An extra frame at minute 3 already shows a wrinkle. Shade the new time interval on the axis."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 42H90M10 38V46M30 38V46M50 38V46M70 38V46M90 38V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M4 20H16M24 20H36M44 20L47 15L53 25L56 20M64 20L67 15L73 25L76 20M84 20L87 15L93 25L96 20\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3810",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-greyhair",
+  "title": {
+    "vi": "Tóc nhìn xám có phải từng sợi đều xám?",
+    "en": "Does grey-looking hair mean every strand is grey?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-greyhair",
+        "tone": "gold",
+        "label": {
+          "vi": "Sắc tố trong tóc",
+          "en": "Hair pigment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "blue",
+        "label": {
+          "vi": "Mắt phân biệt chi tiết",
+          "en": "Resolving detail"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ sợi sáng",
+          "en": "Light strand fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một vùng tóc có thể gồm sợi nhiều sắc tố xen với sợi rất ít sắc tố.",
+        "en": "A patch can mix highly pigmented strands with strands containing little pigment."
+      }
+    ],
+    [
+      {
+        "vi": "Khi không phân biệt được từng sợi, mắt có thể thấy một mảng xám chung.",
+        "en": "When individual strands cannot be resolved, the patch can look grey overall."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là tám sợi rộng bằng nhau. Phải minh họa cảm giác nhìn từ xa, không dùng để đo lượng melanin.",
+    "en": "Left shows eight equally wide strands. Right illustrates a distant view rather than a melanin measurement."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu hai sợi tối trong mô hình được thay bằng hai sợi sáng, tỉ lệ sợi sáng là bao nhiêu?",
+      "en": "If two dark model strands are replaced with light ones, what fraction is light?"
+    },
+    "choices": [
+      {
+        "vi": "75%",
+        "en": "75%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn sợi sáng ban đầu thành sáu trong tám sợi.",
+      "en": "The original four light strands become six out of eight."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại tám sợi ban đầu nhưng gom các sợi sáng về một phía. Tỉ lệ nào giữ nguyên và chi tiết nào dễ thấy hơn?",
+    "en": "Redraw the original eight with light strands grouped on one side. Which fraction stays fixed and what becomes easier to see?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10V50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 10V50\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 10V50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23 10V50\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 10V50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 10V50\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 10V50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 10V50\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 10H94V50H60Z\" fill=\"#818c9c\" stroke=\"#818c9c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
