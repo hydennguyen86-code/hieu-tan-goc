@@ -103312,5 +103312,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"30\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"30\" r=\"10\" fill=\"#c2410c\"/><path d=\"M28 21H72L66 16M72 21L66 26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 39H28L34 34M28 39L34 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3619",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-levels",
+  "title": {
+    "vi": "Một con chạy nhanh có nghĩa cả đàn chạy cùng hướng?",
+    "en": "Does one fast runner imply a coordinated herd?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-levels",
+        "tone": "gold",
+        "label": {
+          "vi": "Cấp tổ chức",
+          "en": "Levels of organisation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-behavior",
+        "tone": "blue",
+        "label": {
+          "vi": "Phối hợp trong đàn",
+          "en": "Herd coordination"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Ghi hướng di chuyển",
+          "en": "Recording directions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tốc độ mô tả từng cá thể. Muốn nhận ra đàn di chuyển đồng hướng, cần so hướng của nhiều cá thể cùng lúc.",
+        "en": "Speed describes an individual. To recognise alignment compare directions of several individuals at the same moment."
+      }
+    ],
+    [
+      {
+        "vi": "Ghi mỗi con một hàng trong bảng và đánh dấu hướng đi. Đếm số con cùng hướng với con đầu tiên.",
+        "en": "Use one row per animal and record its direction. Count how many share the first direction."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một con. Mũi tên chỉ hướng trong cùng một khoảnh khắc, không mã hóa tốc độ.",
+    "en": "Each dot is one animal. Arrows show simultaneous directions without encoding speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Hình cho phép kết luận điều gì?",
+      "en": "What does the picture establish?"
+    },
+    "choices": [
+      {
+        "vi": "Sáu con cùng hướng lúc quan sát",
+        "en": "All six move in the same direction now"
+      },
+      {
+        "vi": "Sáu con luôn nhanh như nhau",
+        "en": "All six always move equally fast"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả sáu mũi tên đều sang phải. Một ảnh chưa cho biết đàn duy trì đội hình bao lâu.",
+      "en": "All six arrows point right. One snapshot cannot show how long the formation lasts."
+    }
+  },
+  "apply": {
+    "vi": "Hãy đề xuất cách ghi thêm dữ liệu để biết đàn có đổi hướng cùng lúc hay không.",
+    "en": "What further observations would reveal whether the herd turns together?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"9\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><path d=\"M15 15h11l-4 -4M26 15l-4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"42\" r=\"4\" fill=\"#0f766e\"/><path d=\"M15 42h11l-4 -4M26 42l-4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"39\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><path d=\"M45 15h11l-4 -4M56 15l-4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"39\" cy=\"42\" r=\"4\" fill=\"#0f766e\"/><path d=\"M45 42h11l-4 -4M56 42l-4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"69\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><path d=\"M75 15h11l-4 -4M86 15l-4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"69\" cy=\"42\" r=\"4\" fill=\"#0f766e\"/><path d=\"M75 42h11l-4 -4M86 42l-4 4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3620",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-behavior",
+  "title": {
+    "vi": "Đàn thú đã quen tiếng động hay không còn phản ứng được?",
+    "en": "Has the herd habituated or lost the ability to respond?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-behavior",
+        "tone": "gold",
+        "label": {
+          "vi": "Quen kích thích",
+          "en": "Habituation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Giả thuyết thay thế",
+          "en": "Alternative explanation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh phản ứng",
+          "en": "Response comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong bản ghi giả định, cùng tiếng động vô hại lặp lại bốn lần. Số con ngẩng đầu lần lượt là 8, 6, 4 và 2.",
+        "en": "In a model recording the same harmless noise occurs four times. The counts looking up are 8, 6, 4 and 2."
+      }
+    ],
+    [
+      {
+        "vi": "Ở lần thứ năm một âm khác có cùng độ lớn xuất hiện. Tám con lại ngẩng đầu.",
+        "en": "On the fifth occasion a different sound of equal loudness occurs. Eight animals look up again."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là âm cũ, cam là âm mới. Chiều cao chỉ số con ngẩng đầu.",
+    "en": "Teal denotes the repeated sound and orange a new one. Height counts animals looking up."
+  },
+  "check": {
+    "question": {
+      "vi": "Cột cam làm giả thuyết nào kém thuyết phục hơn?",
+      "en": "Which explanation becomes less convincing after the orange bar?"
+    },
+    "choices": [
+      {
+        "vi": "Đàn có thể đã quen âm cũ",
+        "en": "The herd may have habituated to the original sound"
+      },
+      {
+        "vi": "Cả đàn đã mất khả năng ngẩng đầu",
+        "en": "The whole herd can no longer look up"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Phản ứng trở lại với âm mới cho thấy đàn vẫn có thể ngẩng đầu. Đây là bằng chứng gợi ý, chưa đủ kết luận nguyên nhân.",
+      "en": "The renewed response shows the animals can still look up. This suggests an explanation without proving it."
+    }
+  },
+  "apply": {
+    "vi": "Nếu âm mới to hơn hẳn âm cũ, yếu tố nào sẽ gây khó khăn cho phép so sánh?",
+    "en": "If the new sound were much louder, what would complicate the comparison?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 48V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 48V20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M49 48V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 48V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M81 48V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3621",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-zebra",
+  "title": {
+    "vi": "Đổi chỗ hai tấm vải có giúp kiểm tra tác dụng của sọc?",
+    "en": "Why swap the striped and plain panels?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-zebra",
+        "tone": "gold",
+        "label": {
+          "vi": "Giả thuyết về sọc",
+          "en": "Stripe hypothesis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Kiểm soát vị trí",
+          "en": "Position control"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Bảng hai lượt",
+          "en": "Two-round table"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Muốn biết sọc có ảnh hưởng đến ruồi đậu, phải xét cả vị trí. Một bên có thể gần nguồn thu hút ruồi hơn.",
+        "en": "To test whether stripes affect fly landings consider location too. One side may be nearer an attractant."
+      }
+    ],
+    [
+      {
+        "vi": "Lượt đầu vải trơn bên trái, vải sọc bên phải. Lượt sau đổi chỗ, giữ nguyên thời lượng và diện tích.",
+        "en": "Plain cloth starts left and stripes right. Swap them in round two while keeping duration and area equal."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng là một lượt. Mỗi cột là một vị trí cố định.",
+    "en": "Each row is a round. Each column is a fixed location."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu ruồi luôn đậu nhiều hơn ở bên trái, yếu tố nào đáng kiểm tra tiếp?",
+      "en": "If more flies always land on the left what deserves further study?"
+    },
+    "choices": [
+      {
+        "vi": "Chỉ riêng hoa văn sọc",
+        "en": "Stripe pattern alone"
+      },
+      {
+        "vi": "Vị trí đặt vải",
+        "en": "Panel location"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bên trái lần lượt có cả hai kiểu vải mà vẫn nhiều lượt đậu hơn. Chưa thể quy chênh lệch cho sọc.",
+      "en": "Both fabrics occupied the left side in turn and it still received more landings. Stripes alone cannot explain that pattern."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ruồi luôn đậu ít hơn trên vải sọc sau nhiều lần đổi chỗ, nhận định của con thay đổi thế nào?",
+    "en": "How would repeated lower counts on stripes after multiple swaps change your interpretation?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 8H41V24H7ZM59 36H93V52H59Z\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M85 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M93 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
