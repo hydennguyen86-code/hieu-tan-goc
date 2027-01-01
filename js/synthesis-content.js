@@ -127336,5 +127336,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 13H88M12 47H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><path d=\"M29 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"29\" cy=\"13\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"47\" r=\"4\" fill=\"#0f766e\"/><path d=\"M43 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"43\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><path d=\"M57 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"57\" cy=\"13\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"57\" cy=\"47\" r=\"4\" fill=\"#9333ea\"/><path d=\"M71 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"71\" cy=\"13\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"47\" r=\"4\" fill=\"#0f766e\"/><path d=\"M85 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"85\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3892",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-preservative",
+  "title": {
+    "vi": "Hai nhãn ghi khác số có thể cùng hàm lượng không?",
+    "en": "Can different label numbers mean equal concentrations?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-preservative",
+        "tone": "gold",
+        "label": {
+          "vi": "Thông tin chất bảo quản",
+          "en": "Preservative labels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "blue",
+        "label": {
+          "vi": "Đổi đơn vị khối lượng",
+          "en": "Mass conversion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Cùng lượng sản phẩm",
+          "en": "Equal product mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai nhãn giả định cùng ghi lượng benzoic acid nhưng dùng các khối lượng sản phẩm khác nhau làm mốc.",
+        "en": "Two fictional labels report benzoic acid using different reference masses of product."
+      }
+    ],
+    [
+      {
+        "vi": "Đổi về cùng đơn vị rồi quy về cùng khối lượng sản phẩm trước khi so.",
+        "en": "Convert units and use the same product mass before comparing."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô là 100 g sản phẩm. Nhãn trên ghi 0,04 g trong 400 g. Nhãn dưới ghi 20 mg trong 200 g. Đây là bài đọc nhãn.",
+    "en": "Each block means 100 g of product. Top states 0.04 g in 400 g and bottom 20 mg in 200 g. This is a label exercise."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhãn nào ghi nhiều benzoic acid hơn trên 100 g?",
+      "en": "Which lists more benzoic acid per 100 g?"
+    },
+    "choices": [
+      {
+        "vi": "Nhãn trên nhiều gấp đôi.",
+        "en": "Top has twice as much."
+      },
+      {
+        "vi": "Hai nhãn bằng nhau.",
+        "en": "Both are equal."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "0,04 g là 40 mg. Chia 40 cho 4 hoặc 20 cho 2 đều được 10 mg mỗi ô.",
+      "en": "0.04 g equals 40 mg. Dividing 40 by four or 20 by two gives 10 mg per block."
+    }
+  },
+  "apply": {
+    "vi": "Viết lại cả hai nhãn theo mg trên mỗi kg. Vì sao không thể từ hai con số này suy ra độ chua của sản phẩm?",
+    "en": "Rewrite both labels in mg per kilogram. Why do these numbers alone not establish product acidity?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90V24H10ZM10 36H50V48H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 12V24M50 12V24M70 12V24M30 36V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3893",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-food-safety",
+  "title": {
+    "vi": "Kiểm tra năm hộp có nghĩa là biết cả lô?",
+    "en": "Do five checks describe the entire lot?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-food-safety",
+        "tone": "gold",
+        "label": {
+          "vi": "Hồ sơ thực phẩm",
+          "en": "Food records"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Mẫu và toàn bộ",
+          "en": "Sample and population"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ được kiểm tra",
+          "en": "Inspection coverage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi kiểm kê, mỗi hộp có một mã. Hồ sơ chỉ ghi nhận những hộp đã được kiểm tra.",
+        "en": "Each box in an inventory game has an ID. The log covers only inspected boxes."
+      }
+    ],
+    [
+      {
+        "vi": "Tỉ lệ được kiểm tra cho biết độ phủ của hồ sơ. Nó không cho biết tỉ lệ hộp đạt yêu cầu.",
+        "en": "Inspection coverage describes the scope of the log. It does not report a pass rate."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một hộp. Năm hộp cam ở hàng trước đã được kiểm tra. Mười hộp xanh chưa có kết quả.",
+    "en": "Each dot is a box. The five orange boxes in front were inspected. The ten teal boxes have no result yet."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cả năm hộp cam đều đạt, điều gì chắc chắn đúng?",
+      "en": "If all five orange boxes passed, what is certain?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần ba số hộp có kết quả đạt đã ghi nhận.",
+        "en": "One third of all boxes have a recorded pass."
+      },
+      {
+        "vi": "Cả lô đã đạt.",
+        "en": "The whole lot passed."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Năm trong mười lăm hộp đã có kết quả đạt. Chưa biết kết quả của mười hộp còn lại.",
+      "en": "Five of fifteen have a recorded pass. Results for the other ten are unknown."
+    }
+  },
+  "apply": {
+    "vi": "Trên sơ đồ khác, chọn sáu hộp sao cho mỗi hàng có cùng số hộp được chọn. Tính phần trăm số hộp chưa chọn.",
+    "en": "On a fresh diagram choose six boxes equally across rows. Calculate the percentage left unselected."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><path d=\"M5 4H95V20H5Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3894",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-synthesis",
+  "title": {
+    "vi": "Rút mất một thẻ, túi nào đổi tỉ lệ nhiều hơn?",
+    "en": "Which bag changes more when one card is lost?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-synthesis",
+        "tone": "gold",
+        "label": {
+          "vi": "Biến động ngẫu nhiên",
+          "en": "Random drift"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-population",
+        "tone": "blue",
+        "label": {
+          "vi": "Kích thước vốn gene",
+          "en": "Gene pool size"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "green",
+        "label": {
+          "vi": "Xác suất rút thẻ",
+          "en": "Draw probability"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi, mỗi thẻ đại diện một bản sao gene. Mất thẻ ngẫu nhiên có thể làm đổi tần số allele.",
+        "en": "Each card represents one gene copy. Random card loss can alter allele frequencies."
+      }
+    ],
+    [
+      {
+        "vi": "So hai túi ban đầu cùng tỉ lệ cam. Xét trường hợp mỗi túi tình cờ mất đúng một thẻ cam.",
+        "en": "Compare bags with equal initial orange shares. Consider the case where each happens to lose one orange card."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên vạch là túi nhỏ có 1 cam trong 4. Dưới vạch là một túi lớn có 4 cam trong 16.",
+    "en": "Above the line is a small bag with one orange in four. Below is one large bag with four orange in sixteen."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi mất một thẻ cam ở mỗi túi, túi nào không còn khả năng rút được màu cam?",
+      "en": "After each loses one orange card, which can no longer yield orange?"
+    },
+    "choices": [
+      {
+        "vi": "Túi nhỏ.",
+        "en": "Small bag."
+      },
+      {
+        "vi": "Cả hai túi.",
+        "en": "Both bags."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Túi nhỏ còn 0 cam trong 3. Túi lớn còn 3 cam trong 15 nên xác suất rút cam là 20%.",
+      "en": "Small has zero orange in three. Large retains three in fifteen, a 20% chance of orange."
+    }
+  },
+  "apply": {
+    "vi": "Quay lại hai túi ban đầu rồi bỏ một thẻ xanh ở mỗi túi. Tính hai tỉ lệ cam mới và so độ lệch so với 25%.",
+    "en": "Reset both bags and remove one teal card from each. Compare the new orange proportions with 25%."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"29\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"29\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><path d=\"M4 21H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
