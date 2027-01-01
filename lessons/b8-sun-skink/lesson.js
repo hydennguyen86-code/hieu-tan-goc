@@ -438,7 +438,7 @@
             q('Giả sử bên cạnh khu vườn xây lên một dãy nhà cao tầng che kín bóng râm cả ngày. Điều gì dễ xảy ra với quần thể rắn mối?',
               'Suppose a tall building goes up next door and shades the entire garden all day. What will likely happen to the sun skink population?'),
             [
-              [q('Số rắn mối giảm dần vì mất chỗ có nắng để làm ấm thân mỗi sáng', 'Skink numbers drop as no sunny spots remain to warm up at dawn'),
+              [q('Số rắn mối giảm dần vì mất chỗ có nắng để làm ấm thân mỗi sáng', 'Skink numbers drop as no sunny spots remain to warm their bodies at dawn'),
                 q('Thiếu điểm đón nắng làm rắn mối khó đạt nhiệt độ hoạt động nên chúng giảm dần hoặc bỏ đi.', 'Without sunny spots to reach active temperature, skinks decline or move away.'), true],
               [q('Số rắn mối tăng lên vì râm mát cả ngày thì khỏi sợ nắng trưa gắt', 'Skink numbers rise since all-day shade means no harsh noon sun to fear'),
                 q('Khỏi lo nắng trưa thật, nhưng buổi sáng nó ra chỗ nào để bắt đầu một ngày?', 'No noon heat to fear, true, but where would it go to start its morning?')],
