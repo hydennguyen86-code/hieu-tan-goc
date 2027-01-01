@@ -1261,6 +1261,8 @@
     S('b8-ec-components', 'b8-ecosystem', 'quần thể, quần xã, hệ sinh thái và ba nhóm sinh vật', 'levels of organisation and ecosystem roles', 'p-roles p-ecosystem p-no-decomposers a-compost a-levels-link'),
     S('b8-ec-chains', 'b8-ecosystem', 'chuỗi thức ăn, chiều mũi tên và bậc tiêu thụ', 'food chains, arrow direction and consumer levels', 'c-arrow p-arrow-error p-pond-order p-level a-photosynthesis'),
     S('b8-ec-web-balance', 'b8-ecosystem', 'lưới thức ăn, cân bằng tự nhiên và đa dạng sinh học', 'food webs, natural balance and biodiversity', 'c-spray p-no-frogs a-natural-enemy a-diverse b8-eco-whatif-drought-rice'),
+    S('b8-vq-why', 'b8-beach-vine', 'vì sao dây muống biển sống được trên cát bỏng và vì sao bãi biển cần nó', 'how a creeping vine lives on hot salty sand and holds it in place', 'b8vq-c1 b8vq-p1 b8vq-p2 b8vq-p3 b8vq-a1'),
+    S('b8-vq-act', 'b8-beach-vine', 'tính số mắt dây đã ra rễ, đọc bảng bốn chỗ trồng và chọn chỗ hợp', 'working out how many nodes of a vine have rooted, reading a table of four planting spots and choosing one', 'b8vq-c2 b8vq-p4 b8vq-p5 b8vq-p6 b8vq-a2 b8vq-a3'),
     S('b8-en-balance', 'b8-environment', 'cân bằng tự nhiên và khống chế sinh học', 'natural balance and biological control', 'b8-en-c1 b8-en-p1 b8-en-p2 b8-en-a1 b8-en-whatif-duck-snails'),
     S('b8-en-impact', 'b8-environment', 'tác động của con người, ô nhiễm và biến đổi khí hậu', 'human impact, pollution and climate change', 'b8-en-c2 b8-en-p4 b8-en-p6 b8-en-a4 b8-en-err-instant-recovery'),
     S('b8-aq-read', 'b8-air-quality', 'đọc biểu đồ VN_AQI theo giờ và xếp chỉ số vào đúng mức', 'reading hourly VN_AQI charts and placing readings in bands', 'b8aq-p1 b8aq-p2 b8aq-a1 b8aq-a3'),
