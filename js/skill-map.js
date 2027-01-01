@@ -1282,6 +1282,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-ep-why', 'b8-remora', 'vì sao cá ép bám trên mình cá mập', 'why a remora sticks to a shark and what each of them gets from it', 'b8ep-c1 b8ep-p1 b8ep-p2 b8ep-p3 b8ep-a1'),
+    S('b8-ep-act', 'b8-remora', 'tính số cá ép đã ăn giáp xác nhỏ bám trên da, đọc bảng bốn con vật lớn và chọn con hợp để quá giang', 'working out how many remoras had eaten skin parasites, reading a table of four big sea animals and choosing one to ride on', 'b8ep-c2 b8ep-p4 b8ep-p5 b8ep-p6 b8ep-a2 b8ep-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
