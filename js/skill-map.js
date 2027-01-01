@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-gn-why', 'p8-boot-studs', 'vì sao giày ít đinh dài bám đất mềm mà giày nhiều gai lùn lại hợp sân cứng', 'why studded football boots grip soft ground but feel awkward on a hard pitch', 'p8gn-c1 p8gn-p1 p8gn-p2 p8gn-p3 p8gn-a1'),
+    S('p8-gn-act', 'p8-boot-studs', 'tính áp suất dưới các đầu đinh, đọc bảng bốn đôi giày và chọn đôi hợp', 'working out the pressure under the stud tips, reading a table of four pairs of boots and choosing one', 'p8gn-c2 p8gn-p4 p8gn-p5 p8gn-p6 p8gn-a2 p8gn-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
