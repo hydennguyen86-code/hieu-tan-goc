@@ -93544,5 +93544,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H90M10 48H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H70M10 30H76M10 48H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3508",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-drone",
+  "title": {
+    "vi": "Có đủ bốn cánh, vì sao thân drone vẫn xoay?",
+    "en": "Why can a drone yaw with all four rotors spinning?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-drone",
+        "tone": "gold",
+        "label": {
+          "vi": "Drone nhìn từ trên",
+          "en": "Drone seen from above"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "blue",
+        "label": {
+          "vi": "Moment quanh trục đứng",
+          "en": "Torque about the vertical axis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng có dấu",
+          "en": "Signed sum"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai cặp cánh quạt quay ngược chiều nhau. Moment phản lực chúng gây ra trên thân có thể triệt tiêu nếu tổng hai chiều cân bằng.",
+        "en": "Two rotor pairs spin in opposite directions. Their reaction torques on the body can cancel if the opposing totals balance."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình dùng cùng một đơn vị moment. Hai cánh xanh gây moment theo chiều dương lần lượt 3 và 3. Hai cánh cam gây moment chiều âm có độ lớn 2 và 3.",
+        "en": "Using one torque unit, the teal rotors contribute positive torques of 3 and 3. Orange contributes negative torques of magnitude 2 and 3."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu chỉ chiều moment lên thân. Hình không cho biết lực nâng.",
+    "en": "Colour indicates torque direction on the body. The picture does not show lift."
+  },
+  "check": {
+    "question": {
+      "vi": "Moment tổng quanh trục đứng bằng bao nhiêu đơn vị?",
+      "en": "What is the net torque in these units?"
+    },
+    "choices": [
+      {
+        "vi": "0",
+        "en": "Zero"
+      },
+      {
+        "vi": "Dương 1",
+        "en": "Positive 1"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng xanh là 6, tổng độ lớn cam là 5. Đếm số cánh thôi chưa đủ để kết luận cân bằng.",
+      "en": "Teal totals 6 while orange totals 5 in magnitude. Equal rotor counts alone do not establish balance."
+    }
+  },
+  "apply": {
+    "vi": "Thay số 2 trên thẻ cam bằng 4 rồi tính lại. Chiều moment tổng đổi thế nào?",
+    "en": "Replace the orange value 2 with 4 and recalculate. How does the net torque direction change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M22 14L78 46M22 46L78 14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"14\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"14\" r=\"6\" fill=\"white\"/><circle cx=\"78\" cy=\"14\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"14\" r=\"6\" fill=\"white\"/><circle cx=\"22\" cy=\"46\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"46\" r=\"6\" fill=\"white\"/><circle cx=\"78\" cy=\"46\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"46\" r=\"6\" fill=\"white\"/><circle cx=\"50\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3509",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-radio",
+  "title": {
+    "vi": "Robot đọc được dãy đèn nào từ tín hiệu nhiễu?",
+    "en": "Which light pattern does the robot read through noise?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-radio",
+        "tone": "gold",
+        "label": {
+          "vi": "Truyền tín hiệu số",
+          "en": "Digital transmission"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-sensors",
+        "tone": "blue",
+        "label": {
+          "vi": "Ngưỡng quyết định",
+          "en": "Decision threshold"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc từng mẫu",
+          "en": "Read each sample"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sau khi thu sóng, robot cần nhận ra từng bit để điều khiển năm đèn. Tín hiệu đo được có thể lệch khỏi mức ban đầu.",
+        "en": "After radio reception the robot must identify each bit to control five lights. Measured signals may differ from their original levels."
+      }
+    ],
+    [
+      {
+        "vi": "Các mẫu từ trái sang phải là 8, 2, 6, 4 và 9 đơn vị. Đường cam ở mức 5. Mẫu từ 5 trở lên bật đèn, thấp hơn thì tắt.",
+        "en": "Samples from left to right are 8, 2, 6, 4 and 9 units. Orange marks 5. A reading of at least 5 turns a light on and a lower one turns it off."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm ứng với một đèn theo thứ tự. Quy ước bật là 1, tắt là 0.",
+    "en": "Each dot corresponds to one light in order. On means 1 and off means 0."
+  },
+  "check": {
+    "question": {
+      "vi": "Robot hiển thị dãy nào?",
+      "en": "Which pattern appears?"
+    },
+    "choices": [
+      {
+        "vi": "10101",
+        "en": "10101"
+      },
+      {
+        "vi": "10011",
+        "en": "10011"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mẫu thứ ba là 6 trên ngưỡng, mẫu thứ tư là 4 dưới ngưỡng. Đèn thứ ba sáng còn đèn thứ tư tắt.",
+      "en": "Six exceeds five, while four falls below five. The third light is on and the fourth is off."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cả năm số đo đều giảm 2 đơn vị, đèn nào đổi trạng thái? Đối chiếu từng mẫu với ngưỡng cũ.",
+    "en": "If all readings fall by two units, which light changes state? Check each against the original threshold."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 8V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H92\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"33\" cy=\"42\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"26\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"34\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3510",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-wireless",
+  "title": {
+    "vi": "Điện từ đế sạc tới pin robot hao hụt ở đâu?",
+    "en": "Where does energy go between the charging pad and robot battery?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-wireless",
+        "tone": "gold",
+        "label": {
+          "vi": "Sạc không dây",
+          "en": "Wireless charging"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-induction",
+        "tone": "blue",
+        "label": {
+          "vi": "Cảm ứng điện từ",
+          "en": "Electromagnetic induction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu suất toàn hệ",
+          "en": "Overall efficiency"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Từ trường biến thiên của đế tạo điện áp trong cuộn thu. Mạch điện tiếp tục chuyển năng lượng tới pin. Mỗi chặng có thể hao phí.",
+        "en": "The changing field of the pad induces a voltage in the receiving coil. Electronics transfer energy to the battery. Each stage can have losses."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng một lượt sạc, thanh xanh lần lượt là 100 J cấp vào, 80 J tới bộ thu và 60 J tích thêm trong pin. Cam là hao phí cộng dồn.",
+        "en": "For one charge the teal bars show 100 J supplied, 80 J reaching the receiver and 60 J stored. Orange shows cumulative losses."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng tính từ cùng 100 J đầu vào. Không cộng hai phần cam với nhau.",
+    "en": "Each row starts from the same 100 J input. Do not add the two orange portions."
+  },
+  "check": {
+    "question": {
+      "vi": "Riêng chặng từ bộ thu tới pin có hiệu suất bao nhiêu?",
+      "en": "What is the efficiency of the receiver-to-battery stage alone?"
+    },
+    "choices": [
+      {
+        "vi": "75%",
+        "en": "75%"
+      },
+      {
+        "vi": "60%",
+        "en": "60%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chặng này nhận 80 J và tích được 60 J. Chia 60 cho 80 được 75%. Toàn hệ mới đạt 60%.",
+      "en": "This stage receives 80 J and stores 60 J. Dividing 60 by 80 gives 75%. The whole system achieves 60%."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chặng đầu chuyển được 90 J và chặng sau vẫn đạt 75%, tính năng lượng tích thêm trong pin.",
+    "en": "If the first stage delivers 90 J and the second stays at 75%, find the energy stored."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H74M10 48H58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 30H90M58 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
