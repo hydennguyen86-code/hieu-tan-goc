@@ -126808,5 +126808,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 16V40M26 34L32 40L38 34M68 40V16M62 22L68 16L74 22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3886",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-acne",
+  "title": {
+    "vi": "Khung có nhiều chấm hơn có dày đặc hơn?",
+    "en": "Does a higher count mean a denser pattern?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-acne",
+        "tone": "gold",
+        "label": {
+          "vi": "Hình minh họa nang lông",
+          "en": "Follicle illustration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích quan sát",
+          "en": "Area observed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Số dấu trên mỗi ô",
+          "en": "Marks per square"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên tranh cấu tạo da, họa sĩ đánh dấu các miệng nang lông. Chỉ đếm dấu chưa đủ khi hai khung rộng khác nhau.",
+        "en": "An artist marks follicle openings on a skin diagram. Counts alone cannot compare frames of different sizes."
+      }
+    ],
+    [
+      {
+        "vi": "Chia số dấu cho diện tích mỗi khung để so trên cùng một đơn vị diện tích.",
+        "en": "Divide each count by its frame area to compare equal units of area."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái rộng một ô vuông, phải rộng hai ô cùng cỡ. Chấm cam là kí hiệu trên tranh, không phải số mụn.",
+    "en": "Left covers one square and right two equal squares. Orange marks are illustration symbols, not acne counts."
+  },
+  "check": {
+    "question": {
+      "vi": "Khung nào có nhiều dấu hơn trên mỗi ô vuông?",
+      "en": "Which frame has more marks per square?"
+    },
+    "choices": [
+      {
+        "vi": "Khung phải.",
+        "en": "Right frame."
+      },
+      {
+        "vi": "Khung trái.",
+        "en": "Left frame."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trái có 4 dấu trên một ô. Phải có 6 dấu trên hai ô, trung bình 3 dấu mỗi ô.",
+      "en": "Left has four marks in one square. Right has six in two squares, averaging three per square."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên kích thước khung phải. Cần thêm bao nhiêu dấu để mật độ bằng khung trái? Vẽ vị trí các dấu mới.",
+    "en": "Keep the right frame size. How many marks must be added to match the left density? Draw the new marks."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 18H30V42H6ZM43 18H91V42H43Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"24\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"24\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"24\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"24\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"84\" cy=\"24\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"84\" cy=\"36\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3887",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-appendix",
+  "title": {
+    "vi": "Đo một ống cong bằng đường nào?",
+    "en": "Which line measures a bent tube?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-appendix",
+        "tone": "gold",
+        "label": {
+          "vi": "Ruột thừa trên sơ đồ",
+          "en": "Appendix diagram"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường dọc ống",
+          "en": "Path along the tube"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-measure",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ bản vẽ",
+          "en": "Drawing scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ruột thừa có dạng ống cụt. Trên mô hình gấp khúc, chiều dài ống được đo dọc theo đường giữa.",
+        "en": "The appendix is a blind ended tube. On a bent model its length follows the centre line."
+      }
+    ],
+    [
+      {
+        "vi": "Cộng chiều dài các đoạn rồi mới đổi từ bản vẽ sang mô hình.",
+        "en": "Sum the segments before converting drawing length to model length."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là đường giữa gồm ba đoạn 2, 3 và 1 cm trên giấy. Nét xám nối thẳng hai đầu. Hình không mô tả kích thước thật của cơ quan.",
+    "en": "Orange follows segments of 2, 3 and 1 cm on paper. Grey joins the endpoints directly. The diagram does not represent actual organ dimensions."
+  },
+  "check": {
+    "question": {
+      "vi": "Mỗi cm trên giấy ứng với 2 cm trên mô hình. Ống mô hình dài bao nhiêu?",
+      "en": "Each centimetre on paper represents two on the model. How long is the model tube?"
+    },
+    "choices": [
+      {
+        "vi": "12 cm",
+        "en": "12 cm"
+      },
+      {
+        "vi": "6 cm",
+        "en": "6 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đường cam dài 6 cm trên giấy. Nhân với 2 được 12 cm trên mô hình.",
+      "en": "Orange totals six centimetres on paper. Doubling gives twelve on the model."
+    }
+  },
+  "apply": {
+    "vi": "Duỗi thẳng ống mà không kéo giãn. Khoảng cách giữa hai đầu thay đổi thế nào so với chiều dài dọc ống?",
+    "en": "Straighten the tube without stretching it. How does endpoint distance change compared with path length?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 10V42H70V26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"26\" r=\"4\" fill=\"#0f766e\"/><path d=\"M22 10L70 26\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3888",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-chemgarden",
+  "title": {
+    "vi": "Ống khoáng và trụ đặc có cùng lượng vật liệu không?",
+    "en": "Does a mineral tube contain as much material as a solid rod?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-chemgarden",
+        "tone": "gold",
+        "label": {
+          "vi": "Màng kết tủa",
+          "en": "Precipitate membrane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-cylinder-cone",
+        "tone": "blue",
+        "label": {
+          "vi": "Trụ rỗng",
+          "en": "Hollow cylinder"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ thể tích",
+          "en": "Volume fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong vườn hóa học, kết tủa có thể tạo thành ống. Mô hình hóa một đoạn thẳng bằng trụ rỗng đều, hở hai đầu.",
+        "en": "A chemical garden can form tubes of precipitate. Model a straight segment as a uniform hollow cylinder open at both ends."
+      }
+    ],
+    [
+      {
+        "vi": "Hai trụ cùng chiều cao có tỉ lệ thể tích bằng tỉ lệ diện tích đáy. Trừ phần lõi khỏi trụ ngoài.",
+        "en": "Equal height cylinders have volumes proportional to base areas. Subtract the core from the outer cylinder."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mặt cắt có bán kính ngoài 5 đơn vị, bán kính lòng ống 3. Vành xanh lục là thành ống.",
+    "en": "Outer radius is five units and inner radius three. The teal ring is the wall."
+  },
+  "check": {
+    "question": {
+      "vi": "Thành ống chiếm bao nhiêu thể tích của trụ đặc cùng kích thước ngoài?",
+      "en": "What fraction of an equally sized solid cylinder does the wall occupy?"
+    },
+    "choices": [
+      {
+        "vi": "64%",
+        "en": "64%"
+      },
+      {
+        "vi": "40%",
+        "en": "40%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lòng ống chiếm 9 phần trong 25 vì bán kính được bình phương. Thành ống còn 16 phần trong 25.",
+      "en": "The hollow takes nine of twenty five parts because radii are squared. The wall occupies the remaining sixteen."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên hai bán kính và tăng chiều dài gấp đôi. So thể tích vật liệu và tỉ lệ vật liệu với ban đầu.",
+    "en": "Double the length at unchanged radii. Compare both material volume and material fraction with the original."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"25\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"15\" fill=\"#dbeafe\"/><path d=\"M50 30H75M65 26V34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
