@@ -118096,5 +118096,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 18H37M31 13L37 18L31 23M6 43H37M31 38L37 43L31 48\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 7V29M42 34V54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 18H65\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 10V26H80V10M66 35V51H80V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M81 17L94 10M81 21L94 27\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3787",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-nata",
+  "title": {
+    "vi": "Vì sao thạch dừa nhẹ đi mà vẫn còn mạng sợi?",
+    "en": "Why can nata lose mass yet retain a fibre network?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-nata",
+        "tone": "gold",
+        "label": {
+          "vi": "Thạch dừa",
+          "en": "Nata de coco"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạng cellulose",
+          "en": "Cellulose network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ chất khô",
+          "en": "Dry mass fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cellulose là polymer tạo sợi. Khoảng trống giữa các sợi có thể giữ nước.",
+        "en": "Cellulose is a fibre forming polymer. Spaces between fibres can hold water."
+      }
+    ],
+    [
+      {
+        "vi": "Khi chỉ nước thoát ra, khối lượng chất khô giữ nguyên nhưng tỉ lệ của nó tăng.",
+        "en": "If only water leaves, dry mass stays fixed but its share increases."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường xanh lục là sợi, chấm lam tượng trưng cho nước. Số chấm không biểu thị khối lượng.",
+    "en": "Teal curves are fibres and blue dots represent water. Dot count does not measure mass."
+  },
+  "check": {
+    "question": {
+      "vi": "Mô hình có 2 g sợi và 18 g nước. Mất 10 g nước thì sợi chiếm bao nhiêu khối lượng còn lại?",
+      "en": "A model has 2 g of fibre and 18 g of water. After losing 10 g of water, what share is fibre?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "10%",
+        "en": "10%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Còn 8 g nước và 2 g sợi. Sợi chiếm 2 trong 10 g.",
+      "en": "There are 8 g of water and 2 g of fibre left. Fibre accounts for 2 of 10 g."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai thanh theo cùng thang gam trước và sau khi mất nước. Phần nào giữ độ dài nhưng chiếm tỉ lệ lớn hơn?",
+    "en": "Draw before and after bars on the same gram scale. Which segment keeps its length but gains share?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 8Q35 50 88 43M8 26Q60 6 91 30M20 51Q65 47 76 7M35 6Q24 39 60 54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"18\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"46\" cy=\"10\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"61\" cy=\"28\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"77\" cy=\"34\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"44\" cy=\"37\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"21\" cy=\"38\" r=\"3\" fill=\"#2563eb\"/></svg>"
+  }
+},
+{
+  "id": "s3788",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-disc",
+  "title": {
+    "vi": "Miếng đệm thấp đi thì phần giữa đi đâu?",
+    "en": "Where does the middle go as a pad flattens?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-disc",
+        "tone": "gold",
+        "label": {
+          "vi": "Đĩa đệm",
+          "en": "Spinal disc"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-deform",
+        "tone": "blue",
+        "label": {
+          "vi": "Nén và nở ngang",
+          "en": "Compression and lateral expansion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Thay đổi kích thước",
+          "en": "Dimension changes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhân giàu nước được vòng sợi bao quanh. Dùng túi mềm kín để hình dung tác dụng giữ phần giữa.",
+        "en": "A fibrous ring surrounds a watery core. A sealed soft pouch models containment."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình giữ nguyên thể tích và chiều sâu, chiều cao giảm thì chiều rộng phải tăng.",
+        "en": "At fixed volume and depth in the model, less height requires more width."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hình chữ nhật mô tả túi trước và sau khi nén. Đây là mô hình hình học giản lược.",
+    "en": "Rectangles show the pouch before and after compression. This is a simplified geometric model."
+  },
+  "check": {
+    "question": {
+      "vi": "Chiều cao từ 30 xuống 24 mm. Để giữ diện tích, chiều rộng 32 mm phải thành bao nhiêu?",
+      "en": "Height falls from 30 to 24 mm. What width replaces 32 mm to maintain area?"
+    },
+    "choices": [
+      {
+        "vi": "38,4 mm",
+        "en": "38.4 mm"
+      },
+      {
+        "vi": "40 mm",
+        "en": "40 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Diện tích ban đầu là 960 mm². Chia cho 24 mm được 40 mm, tăng 25% khi chiều cao giảm 20%.",
+      "en": "Initial area is 960 mm². Dividing by 24 mm gives 40 mm, a 25% gain for a 20% height loss."
+    }
+  },
+  "apply": {
+    "vi": "Nếu túi rộng tối đa 36 mm, tính chiều cao nhỏ nhất còn giữ được diện tích. Nêu một giới hạn khi dùng túi để mô tả đĩa đệm thật.",
+    "en": "If width is capped at 36 mm, find the least height preserving area. Give one limitation of modelling a real disc this way."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 15H41V45H9ZM55 18H95V42H55Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 4V15M70 10L75 15L80 10M75 56V45M70 50L75 45L80 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3789",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-gum",
+  "title": {
+    "vi": "Kéo dài gấp đôi có chắc co về như cũ?",
+    "en": "Will gum stretched to twice its length spring all the way back?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-gum",
+        "tone": "gold",
+        "label": {
+          "vi": "Nền kẹo polymer",
+          "en": "Polymer gum base"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-deform",
+        "tone": "blue",
+        "label": {
+          "vi": "Thả lực kéo",
+          "en": "Release tension"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Đo theo thời gian",
+          "en": "Measure over time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các chuỗi polymer có thể đổi cách sắp xếp khi bị kéo. Sau khi thả, quá trình hồi phục có thể mất thời gian.",
+        "en": "Polymer chains can rearrange under tension. Recovery after release may take time."
+      }
+    ],
+    [
+      {
+        "vi": "Đo chiều dài ở nhiều thời điểm để phân biệt hồi phục chậm với phần kéo dài còn lại.",
+        "en": "Measure at several times to distinguish slow recovery from residual extension."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trên xuống là lúc đầu 4 cm, đang kéo 8 cm và sau khi thả 10 giây 5 cm. Vạch cam đánh dấu độ dài gốc.",
+    "en": "From top to bottom lengths are 4 cm initially, 8 cm stretched and 5 cm ten seconds after release. Orange marks original length."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau 10 giây, bao nhiêu phần độ giãn ban đầu đã hồi phục?",
+      "en": "After ten seconds what fraction of the initial extension has recovered?"
+    },
+    "choices": [
+      {
+        "vi": "Ba phần tám",
+        "en": "Three eighths"
+      },
+      {
+        "vi": "Ba phần tư",
+        "en": "Three quarters"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Độ giãn ban đầu là 8 trừ 4 bằng 4 cm. Đã co lại 3 cm nên hồi phục 75% độ giãn.",
+      "en": "Initial extension was 8 minus 4 or 4 cm. A 3 cm contraction recovers 75% of that extension."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai đường cùng qua mốc 5 cm ở giây thứ 10. Một đường về 4 cm, đường kia giữ ở 5 cm. Cần đo thêm lúc nào để phân biệt?",
+    "en": "Sketch two curves through 5 cm at ten seconds. One returns to 4 cm and one stays at 5 cm. When would you measure again to tell them apart?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13H50M10 30H90M10 47H60\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 5V21M50 25V35M50 40V54\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
