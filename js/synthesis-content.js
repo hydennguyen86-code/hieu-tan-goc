@@ -115456,5 +115456,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H40M8 30H40M8 48H40M58 12H90M58 30H90M58 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 12V30M83 30V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3757",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-orbitals",
+  "title": {
+    "vi": "Năm electron có tạo được ba cặp trong phân lớp p?",
+    "en": "Can five electrons form three pairs in a p subshell?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-orbitals",
+        "tone": "gold",
+        "label": {
+          "vi": "Orbital nguyên tử",
+          "en": "Atomic orbitals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Electron trong nguyên tử",
+          "en": "Atomic electrons"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm theo ô",
+          "en": "Counting boxes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trạng thái cơ bản của nguyên tử fluorine, phân lớp 2p có năm electron. Mỗi orbital chứa tối đa hai electron có spin đối nhau.",
+        "en": "A ground state fluorine atom has five electrons in its 2p subshell. Each orbital holds at most two electrons with opposite spins."
+      }
+    ],
+    [
+      {
+        "vi": "Ba ô biểu diễn ba orbital 2p. Tách riêng số ô có cặp và số ô chỉ có một electron.",
+        "en": "Three boxes represent the three 2p orbitals. Count paired and singly occupied boxes separately."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi mũi tên là một electron. Chiều mũi tên biểu diễn spin, không phải hướng chuyển động.",
+    "en": "Each arrow represents an electron. Its direction denotes spin rather than motion."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu electron độc thân trong hình?",
+      "en": "How many unpaired electrons are shown?"
+    },
+    "choices": [
+      {
+        "vi": "Một",
+        "en": "One"
+      },
+      {
+        "vi": "Ba",
+        "en": "Three"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai ô đầu có hai cặp, tổng bốn electron. Ô cuối còn một electron độc thân.",
+      "en": "The first two boxes hold two pairs or four electrons. The final box has one unpaired electron."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm một electron vào phân lớp để được 2p⁶, con vẽ mũi tên ở đâu và theo chiều nào?",
+    "en": "Add one electron to reach 2p⁶. Where and in which direction should the arrow go?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 18H32V42H8ZM38 18H62V42H38ZM68 18H92V42H68Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 37V23L11 27M14 23L17 27\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 37V23L41 27M44 23L47 27\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 37V23L77 27M80 23L83 27\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 23V37L23 33M26 37L29 33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 23V37L53 33M56 37L59 33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3758",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-plasmaball",
+  "title": {
+    "vi": "Khí có hạt mang điện thì tổng điện tích có nhất thiết khác không?",
+    "en": "Must a gas with charged particles have a net charge?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-plasmaball",
+        "tone": "gold",
+        "label": {
+          "vi": "Ion hóa",
+          "en": "Ionisation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguyên tử trung hòa",
+          "en": "Neutral atom"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng điện tích",
+          "en": "Adding charges"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong quả cầu plasma, va chạm có thể làm electron tách khỏi nguyên tử. Mô hình chỉ theo dõi nguyên tử đó và electron vừa tách.",
+        "en": "In a plasma globe collisions can release an electron from an atom. The model tracks just that atom and its released electron."
+      }
+    ],
+    [
+      {
+        "vi": "Ion còn lại mang điện tích +1 và electron mang −1 theo đơn vị điện tích nguyên tố. Cộng cả hai để tính điện tích của nhóm.",
+        "en": "The remaining ion has charge +1 and the electron −1 in elementary charge units. Add both to find the group charge."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh lục là nguyên tử ban đầu. Cam là ion dương, xanh lam là electron tự do.",
+    "en": "Teal is the original atom. Orange is the positive ion and blue the free electron."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cả hai hạt vẫn trong vùng xét, tổng điện tích của chúng bằng bao nhiêu?",
+      "en": "If both remain in the region what is their combined charge?"
+    },
+    "choices": [
+      {
+        "vi": "+1",
+        "en": "+1"
+      },
+      {
+        "vi": "0",
+        "en": "0"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai điện tích trái dấu cộng thành không. Tổng bằng không vẫn có thể có hạt mang điện chuyển động.",
+      "en": "The opposite charges sum to zero. A neutral total still permits mobile charges."
+    }
+  },
+  "apply": {
+    "vi": "Nếu electron ra ngoài vùng đang đếm còn ion ở lại, điện tích trong vùng thay đổi ra sao?",
+    "en": "If the electron leaves the counted region but the ion stays, how does the charge inside change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30H87L80 25M87 30L80 35\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"19\" cy=\"30\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"14\" r=\"9\" fill=\"#c2410c\"/><circle cx=\"57\" cy=\"46\" r=\"7\" fill=\"#2563eb\"/><path d=\"M52 14H62M57 9V19M53 46H61\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3759",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-ferrofluid",
+  "title": {
+    "vi": "Gai trên chất lỏng từ có chứng minh chất lỏng đã đông đặc?",
+    "en": "Do spikes prove a magnetic liquid has solidified?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-ferrofluid",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất lỏng từ",
+          "en": "Ferrofluid"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-magnet",
+        "tone": "blue",
+        "label": {
+          "vi": "Tác dụng từ",
+          "en": "Magnetic effects"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm tra dự đoán",
+          "en": "Testing predictions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hạt từ tính trong chất lỏng phản ứng với từ trường. Khi trường đủ mạnh, mặt thoáng có thể tạo các đỉnh nhọn.",
+        "en": "Magnetic particles respond to a field. With sufficient field strength the liquid surface can form peaks."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô phỏng cùng một mẫu, chỉ thay đổi từ trường. Theo dõi hình dạng khi bật rồi tắt trường ở nhiệt độ giữ nguyên.",
+        "en": "In a simulation vary only the magnetic field for one sample. Track the surface as the field switches on and off at constant temperature."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là mặt phẳng khi chưa có trường ngoài. Phải là các đỉnh dưới nam châm màu cam.",
+    "en": "Left shows a flat surface without the external field. Right shows peaks beneath the orange magnet."
+  },
+  "check": {
+    "question": {
+      "vi": "Quan sát nào ủng hộ việc bề mặt biến dạng theo từ trường?",
+      "en": "Which observation supports field-dependent deformation?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu luôn có màu tối",
+        "en": "The sample always looks dark"
+      },
+      {
+        "vi": "Đỉnh hạ xuống khi tắt trường",
+        "en": "Peaks subside when the field is off"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hình dạng thay đổi theo trạng thái từ trường cung cấp thông tin mà màu sắc riêng lẻ không cho biết.",
+      "en": "Shape changing with field state supplies evidence that colour alone cannot provide."
+    }
+  },
+  "apply": {
+    "vi": "Vì sao nên ghi thêm hình khi tắt trường thay vì chỉ chụp các đỉnh đang cao?",
+    "en": "Why record the field-off state as well as the raised peaks?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 38H42V50H8ZM57 38L63 21L69 38L76 13L83 38L89 22L94 38V50H57Z\" fill=\"#334155\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M63 7H89\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
