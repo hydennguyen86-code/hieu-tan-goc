@@ -113608,5 +113608,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10ZM50 10V50M10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"20\" r=\"6\" fill=\"#db2777\"/><circle cx=\"70\" cy=\"20\" r=\"6\" fill=\"#2563eb\"/><circle cx=\"30\" cy=\"40\" r=\"6\" fill=\"#db2777\"/><circle cx=\"70\" cy=\"40\" r=\"6\" fill=\"#db2777\"/></svg>"
   }
+},
+{
+  "id": "s3736",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-chemosynthesis",
+  "title": {
+    "vi": "Chuỗi thức ăn dưới biển sâu bắt đầu bằng năng lượng nào?",
+    "en": "What powers a deep sea food chain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-chemosynthesis",
+        "tone": "gold",
+        "label": {
+          "vi": "Hóa tổng hợp",
+          "en": "Chemosynthesis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-foodweb",
+        "tone": "blue",
+        "label": {
+          "vi": "Sinh vật sản xuất",
+          "en": "Producers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-energy-forms",
+        "tone": "green",
+        "label": {
+          "vi": "Dòng năng lượng",
+          "en": "Energy flow"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gần một số miệng phun dưới biển, vi khuẩn dùng năng lượng từ phản ứng oxi hóa chất vô cơ để tổng hợp chất hữu cơ từ CO₂.",
+        "en": "Near some seafloor vents bacteria use energy from oxidation of inorganic substances to make organic matter from carbon dioxide."
+      }
+    ],
+    [
+      {
+        "vi": "Động vật ăn vi khuẩn nhận một phần năng lượng hóa học trong thức ăn. Không cần ánh sáng trực tiếp tại chỗ.",
+        "en": "Animals feeding on bacteria obtain some chemical energy in their food. No local sunlight is required."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là nguồn năng lượng hóa học, lam là CO₂, lục là vi khuẩn, xám là động vật.",
+    "en": "Orange represents chemical energy, blue carbon dioxide, teal bacteria and grey animals."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu vẫn có CO₂ nhưng mất nguồn năng lượng duy nhất trong mô hình, khâu nào bị ảnh hưởng trực tiếp?",
+      "en": "With carbon dioxide present but the sole energy source gone, which process is directly affected?"
+    },
+    "choices": [
+      {
+        "vi": "Ánh sáng truyền qua nước",
+        "en": "Light travelling through water"
+      },
+      {
+        "vi": "Vi khuẩn tổng hợp chất hữu cơ",
+        "en": "Bacterial synthesis of organic matter"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Carbon là nguyên liệu. Để tạo chất hữu cơ, vi khuẩn còn cần năng lượng từ phản ứng.",
+      "en": "Carbon supplies material. The bacteria also need reaction energy to build organic matter."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai đầu vào cho cây xanh trên cạn. Nguồn nào thay đổi và nguồn nào vẫn giữ nguyên?",
+    "en": "Redraw these two inputs for a land plant. Which energy source changes and which carbon source stays the same?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 13L45 30L36 31M10 47L45 30L40 39M54 30H88L81 24M88 30L81 36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"47\" r=\"6\" fill=\"#2563eb\"/><circle cx=\"50\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"89\" cy=\"30\" r=\"5\" fill=\"#475569\"/></svg>"
+  }
+},
+{
+  "id": "s3737",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-seacucumber",
+  "title": {
+    "vi": "Phần ruột tái sinh dài nhanh nhất vào khoảng nào?",
+    "en": "When does the regenerating gut lengthen fastest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-seacucumber",
+        "tone": "gold",
+        "label": {
+          "vi": "Hải sâm tái sinh",
+          "en": "Sea cucumber regeneration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-cell-division",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân chia và biệt hóa",
+          "en": "Division and differentiation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh mức tăng",
+          "en": "Comparing gains"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở một số hải sâm, tế bào phân chia và biệt hóa khi tái tạo mô. Chiều dài là một chỉ số theo dõi.",
+        "en": "In some sea cucumbers cells divide and differentiate during tissue regeneration. Length is one possible indicator."
+      }
+    ],
+    [
+      {
+        "vi": "Bốn ảnh mô phỏng cách đều thời gian cho chiều dài 1, 5, 16 và 19 đơn vị. Hãy trừ từng cặp liên tiếp.",
+        "en": "Four equally spaced model images give lengths of 1, 5, 16 and 19 units. Subtract consecutive readings."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm cam là số đo, chiều cao là chiều dài mô. Trục ngang là thời gian.",
+    "en": "Orange dots mark measurements. Height represents tissue length and time runs horizontally."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng nào có mức tăng lớn nhất?",
+      "en": "Which interval shows the largest gain?"
+    },
+    "choices": [
+      {
+        "vi": "Từ ảnh 2 tới ảnh 3",
+        "en": "From image 2 to image 3"
+      },
+      {
+        "vi": "Từ ảnh 3 tới ảnh 4",
+        "en": "From image 3 to image 4"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba mức tăng là 4, 11 và 3. Mô dài nhất ở ảnh cuối nhưng tăng nhanh nhất ở khoảng giữa.",
+      "en": "Gains are 4, 11 and 3. Tissue is longest at the end but grows fastest in the middle interval."
+    }
+  },
+  "apply": {
+    "vi": "Chỉ dựa vào chiều dài, có thể biết mô đã thực hiện đầy đủ chức năng chưa? Vì sao?",
+    "en": "Can length alone establish whether the tissue is fully functional? Why?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 7V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48L35 40L60 18L85 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"18\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3738",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-conservation",
+  "title": {
+    "vi": "Bảo vệ hai rạn san hô có giữ được sáu loài không?",
+    "en": "Does protecting two reefs cover six species?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-conservation",
+        "tone": "gold",
+        "label": {
+          "vi": "Bảo tồn tại chỗ",
+          "en": "In situ conservation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-ecosystem",
+        "tone": "blue",
+        "label": {
+          "vi": "Sinh cảnh rạn",
+          "en": "Reef habitat"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Hợp hai tập hợp",
+          "en": "Set union"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi rạn có ba loài được ghi nhận. Muốn biết hai rạn cùng che chở bao nhiêu loài khác nhau, cần nhận diện các loài chung.",
+        "en": "Each reef has three recorded species. To count distinct species across both reefs identify shared ones."
+      }
+    ],
+    [
+      {
+        "vi": "Rạn trên có A, B, C. Rạn dưới có B, C, D. Khi gộp danh sách mỗi loài chỉ tính một lần.",
+        "en": "The upper reef has A, B, C. The lower has B, C, D. Count each species once across both lists."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng là một rạn. Bốn cột từ trái qua phải là A tới D. Chấm biểu thị có ghi nhận.",
+    "en": "Each row is a reef. Columns run from A to D. A dot marks a record."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu loài khác nhau được ghi nhận ở hai rạn gộp lại?",
+      "en": "How many distinct species are recorded across both reefs?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "6",
+        "en": "6"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có sáu lượt ghi nhận nhưng B và C mỗi loài xuất hiện hai lần. Còn bốn loài khác nhau.",
+      "en": "There are six records but B and C each occur twice. Four distinct species remain."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ giữ rạn trên, loài nào trong bảng mất nơi bảo vệ duy nhất được ghi nhận?",
+    "en": "If only the upper reef is protected, which species loses its only recorded protected site?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H92V52H8ZM8 30H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
