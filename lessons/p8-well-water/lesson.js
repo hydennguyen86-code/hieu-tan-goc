@@ -126,9 +126,8 @@
 
   var figP1 = card(
     rect(16, 20, 214, 146, '#f8fafc', LINE, 2, 10) +
-    rect(34, 46, 36, 102, '#a47148', GROUND, 2, 4) +
-    rect(70, 46, 142, 102, '#eff6ff', LINE, 1.8, 4) +
-    sunIcon(180, 34, 9) +
+    rect(40, 56, 66, 72, '#ffffff', LINE, 1.8, 6) +
+    rect(134, 56, 66, 72, '#ffffff', LINE, 1.8, 6) +
     rect(246, 36, 136, 114, '#f8fafc', SLATE, 2, 12, ' stroke-dasharray="6 4"') +
     same(314, 106, '?', RED, 38) +
     lab(200, 206, 'chuyện nào cùng nhờ lớp dày?', 'which also uses a thick layer?', BLUE),
@@ -405,12 +404,12 @@
             ],
             q('Tường đất dày có tính dẫn nhiệt kém như lớp đất bao quanh giếng nên nhiệt buổi trưa truyền vô rất chậm, giữ bên trong nhà ít đổi nhiệt độ.',
               'Thick earthen walls conduct heat poorly just like soil around a well, slowing midday heat entry so indoor temperature stays steady.'),
-            { svg: figP1, alt: q('Bức tường đất nâu dày ngăn bên ngoài có mặt trời với bên trong nhà cạnh khung dấu hỏi.', 'Thick brown earthen wall separating a sunny outside from a cool room beside a question mark.') }),
+            { svg: figP1, alt: q('Hai khung trống cạnh khung dấu hỏi: con tìm chuyện cũng nhờ một lớp dày.', 'Two empty frames beside a question box: find the case that also relies on a thick layer.') }),
           mc('p8gg-p2', 'find-error',
             q('Bạn Phát nói: “Càng đào sâu nước càng lạnh, khoan tới 1 000 m chắc gặp nước đá.” Bạn Phát nhầm ở đâu?',
               'Phat says: “The deeper you dig, the colder water gets—drilling to 1,000 m must hit ice.” Where is Phat wrong?'),
             [
-              [q('Nhầm vì tới độ sâu 1 000 m không bao giờ còn khe đá hay mạch nước ngầm nào tồn tại nữa', 'Wrong because no rock cracks or underground water can ever exist at 1,000 m depth'),
+              [q('Nhầm vì tới độ sâu 1 000 m không bao giờ còn khe đá hay mạch nước ngầm nào tồn tại nữa', 'Wrong because no cracks or groundwater can ever exist at 1,000 m depth'),
                 q('Ở đó có mạch nước hay không thì đã trả lời được ý “càng sâu càng lạnh” chưa?', 'Does whether water exists there settle the claim that deeper means colder?')],
               [q('Nhầm vì xuống 15 m là lạnh tới mức thấp nhất rồi, đào thêm nữa nhiệt độ đứng yên mãi', 'Wrong because 15 m is as cold as it gets, and deeper down the temperature never changes'),
                 q('Núi lửa phun dung nham từ đâu lên? Chuyện đó cho con biết gì về nơi rất sâu?', 'Where does lava from a volcano come from? What does that tell you about the very deep ground?')],
