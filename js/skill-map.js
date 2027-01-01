@@ -1349,6 +1349,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-gd-why', 'p8-mud-sled', 'vì sao cùng một người mà đi chân thì lún, quỳ trên ván thì lướt', 'how a plank lets a fisher glide over mud that swallows a leg', 'p8gd-c1 p8gd-p1 p8gd-p2 p8gd-p3 p8gd-a1'),
+    S('p8-gd-act', 'p8-mud-sled', 'tính áp suất của chiếc ván chở nặng, đọc bảng bốn tấm ván và chọn tấm đạt', 'working out the pressure of a loaded mud sled, reading a table of four planks and choosing one', 'p8gd-c2 p8gd-p4 p8gd-p5 p8gd-p6 p8gd-a2 p8gd-a3'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
