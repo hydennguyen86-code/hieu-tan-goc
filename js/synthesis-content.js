@@ -108328,5 +108328,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 7V52H86V7\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 22H84V50H16Z\" fill=\"#bae6fd\" stroke=\"#bae6fd\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 10H84V21H16Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3676",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-intermolecular",
+  "title": {
+    "vi": "Vì sao nước trên lá sáp tụ thành giọt?",
+    "en": "Why does water bead on a waxy leaf?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-intermolecular",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực giữa phân tử",
+          "en": "Intermolecular attraction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-surface",
+        "tone": "blue",
+        "label": {
+          "vi": "Sức căng bề mặt",
+          "en": "Surface tension"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water",
+        "tone": "green",
+        "label": {
+          "vi": "Hình dạng giọt",
+          "en": "Drop shape"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các phân tử nước hút nhau, trong đó có liên kết hydrogen. Tạo thêm bề mặt nước tiếp xúc không khí cần năng lượng.",
+        "en": "Water molecules attract one another through interactions including hydrogen bonds. Creating more water surface against air costs energy."
+      }
+    ],
+    [
+      {
+        "vi": "Trên bề mặt khó thấm ướt, giọt nhỏ có xu hướng co gọn. Độ bám với lá cũng ảnh hưởng hình dạng.",
+        "en": "On a poorly wetting surface a small drop tends to bead up. Adhesion to the leaf also affects its shape."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét xám là lá. Mũi tên minh họa lực hút của các phân tử lân cận phía trong lên phân tử ở đỉnh giọt.",
+    "en": "Grey marks the leaf. The arrow illustrates attraction from neighbours inside the drop on a molecule at the top."
+  },
+  "check": {
+    "question": {
+      "vi": "Tăng diện tích mặt nước tiếp xúc không khí ở cùng điều kiện cần gì?",
+      "en": "What does increasing the water surface exposed to air require under fixed conditions?"
+    },
+    "choices": [
+      {
+        "vi": "Tạo thêm phân tử nước",
+        "en": "Creating more water molecules"
+      },
+      {
+        "vi": "Cung cấp năng lượng",
+        "en": "Supplying energy"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có thể trải cùng lượng nước thành màng. Tăng diện tích bề mặt đòi hỏi năng lượng bề mặt lớn hơn.",
+      "en": "The same water can spread into a film. A larger free surface requires more surface energy."
+    }
+  },
+  "apply": {
+    "vi": "So hai giọt cùng thể tích trên lá sáp và kính sạch. Cần nhìn thêm kích thước nào ngoài chiều cao?",
+    "en": "Compare equal drops on wax and clean glass. Which dimension besides height could you measure?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 47H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 45C22 3 78 3 78 45Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 18V34L45 29M50 34L55 29\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3677",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-vaseline",
+  "title": {
+    "vi": "Vì sao cùng lượng sáp chưa chắc che kín như nhau?",
+    "en": "Why might equal amounts of wax give different coverage?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-vaseline",
+        "tone": "gold",
+        "label": {
+          "vi": "Màng hydrocarbon",
+          "en": "Hydrocarbon layer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-alkane",
+        "tone": "blue",
+        "label": {
+          "vi": "Không trộn với nước",
+          "en": "Water immiscibility"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm soát độ phủ",
+          "en": "Coverage control"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các hydrocarbon trong sáp dầu không tan trong nước. Màng phủ cản sự thoát hơi tại vùng được che.",
+        "en": "Hydrocarbons in petroleum jelly are insoluble in water. The coating slows evaporation where it covers the surface."
+      }
+    ],
+    [
+      {
+        "vi": "Hai khay cùng diện tích có cùng khối lượng sáp. Mẫu bên phải có chỗ dày và một khe hở.",
+        "en": "Equal trays carry equal coating masses. The right sample has thicker patches and a gap."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh lam là nước, xanh lục là lớp phủ. Cam chỉ lối thoát trực tiếp ở khe hở. Độ dày không theo tỉ lệ.",
+    "en": "Blue denotes water and teal the coating. Orange marks a direct escape route through a gap. Thickness is schematic."
+  },
+  "check": {
+    "question": {
+      "vi": "Ngoài khối lượng sáp, cần ghi yếu tố nào để so hai màng?",
+      "en": "Besides wax mass what should be recorded when comparing the films?"
+    },
+    "choices": [
+      {
+        "vi": "Diện tích nước còn hở",
+        "en": "Exposed water area"
+      },
+      {
+        "vi": "Tên người cân",
+        "en": "Name of the person weighing"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cân cùng khối lượng không cho biết sáp có trải đều hay không. Khe hở cho nước tiếp xúc trực tiếp với không khí.",
+      "en": "Equal mass does not guarantee even coverage. The gap exposes water directly to air."
+    }
+  },
+  "apply": {
+    "vi": "Nếu một khay đặt gần quạt, con cần điều chỉnh gì để chỉ xét tác động của độ phủ?",
+    "en": "If one tray is near a fan what should you equalise to isolate the effect of coverage?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 42H44M56 42H92\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 35H44M56 35H69M79 35H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 36V10L69 15M74 10L79 15\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3678",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-bioplastic",
+  "title": {
+    "vi": "Bao bì từ cây có luôn phân hủy trong điều kiện ủ đã chọn?",
+    "en": "Will every plant-based package break down under the chosen composting conditions?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-bioplastic",
+        "tone": "gold",
+        "label": {
+          "vi": "Nguồn nguyên liệu",
+          "en": "Feedstock"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Cấu trúc polymer",
+          "en": "Polymer structure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Phân loại hai tiêu chí",
+          "en": "Two-way classification"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nguồn carbon cho biết vật liệu được làm từ đâu. Khả năng phân hủy còn phụ thuộc cấu trúc mạch và môi trường.",
+        "en": "Carbon origin describes the source. Degradation also depends on chain structure and the environment."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi chấm là một mẫu giả định. Hàng trên có nguồn thực vật, hàng dưới có nguồn hóa thạch. Cột trái đạt phép thử ủ, cột phải không đạt.",
+        "en": "Each dot is a model sample. Top is plant-derived and bottom fossil-derived. Left passes the compost test and right fails."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc cả hàng lẫn cột của từng mẫu. Ô trống chỉ có nghĩa chưa có mẫu trong bảng.",
+    "en": "Read both row and column. An empty cell means only that no sample is shown there."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào bác bỏ nhận định mọi bao bì từ cây đều đạt phép thử?",
+      "en": "Which sample disproves the claim that all plant-based packages pass?"
+    },
+    "choices": [
+      {
+        "vi": "Chấm cam",
+        "en": "Orange dot"
+      },
+      {
+        "vi": "Chấm xanh",
+        "en": "Teal dot"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cam nằm hàng trên nhưng ở cột không đạt. Nguồn gốc không đủ để dự đoán kết quả.",
+      "en": "Orange is in the top row but the failing column. Origin alone cannot predict the result."
+    }
+  },
+  "apply": {
+    "vi": "Nếu một mẫu từ nguyên liệu hóa thạch đạt phép thử, con đặt nó vào ô nào?",
+    "en": "Where would you place a fossil-derived sample that passes the test?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H92V52H8ZM50 8V52M8 30H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"29\" cy=\"19\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"19\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"41\" r=\"6\" fill=\"#475569\"/></svg>"
+  }
 }
 ];
