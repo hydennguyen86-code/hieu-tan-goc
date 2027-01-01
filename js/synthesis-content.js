@@ -94072,5 +94072,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 25H94M6 53H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 25H22C36 25 36 6 50 6S64 25 78 25H94\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 53H24Q31 53 35 40Q40 28 46 45Q50 54 54 45Q60 28 65 40Q69 53 76 53H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3514",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-pressure",
+  "title": {
+    "vi": "Hai bình đầy ngang nhau, cảm biến đáy có báo giống nhau?",
+    "en": "Equal liquid levels, equal bottom readings?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-pressure",
+        "tone": "gold",
+        "label": {
+          "vi": "Áp suất chất lỏng",
+          "en": "Liquid pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng riêng",
+          "en": "Density"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So cùng độ sâu",
+          "en": "Compare at equal depth"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai bình hở trong bếp có cùng chiều cao chất lỏng 30 cm. Bên trái là nước, bên phải là dầu ăn. Chấm xanh là cảm biến đáy.",
+        "en": "Two open kitchen containers hold liquid to a depth of 30 cm. Water is on the left and cooking oil on the right. Teal dots mark bottom sensors."
+      }
+    ],
+    [
+      {
+        "vi": "Tính riêng áp suất do chất lỏng. Khối lượng riêng của nước và dầu trong ví dụ lần lượt là 1 000 và 900 kg mỗi mét khối.",
+        "en": "Consider pressure from the liquid alone. In this example water and oil densities are 1,000 and 900 kilograms per cubic metre respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cùng độ sâu và gia tốc trọng trường, áp suất do chất lỏng tỉ lệ với khối lượng riêng.",
+    "en": "At equal depth and gravity the liquid contribution is proportional to density."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu nước tạo áp suất 3 000 Pa, dầu tạo bao nhiêu?",
+      "en": "If water contributes 3,000 Pa, how much does oil contribute?"
+    },
+    "choices": [
+      {
+        "vi": "3 000 Pa",
+        "en": "3,000 Pa"
+      },
+      {
+        "vi": "2 700 Pa",
+        "en": "2,700 Pa"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khối lượng riêng của dầu bằng 90% của nước. Nhân 3 000 với 0,9 được 2 700 Pa.",
+      "en": "Oil has 90% of the water density. Multiplying 3,000 by 0.9 gives 2,700 Pa."
+    }
+  },
+  "apply": {
+    "vi": "Hạ mực nước xuống còn 27 cm và giữ nguyên dầu. So hai số đo mới rồi giải thích.",
+    "en": "Lower the water to 27 cm and leave the oil unchanged. Compare the new readings and explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H42V6M58 6V52H92V6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 20H39V50H11Z\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 20H89V50H61Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3515",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-capacitor",
+  "title": {
+    "vi": "Phím cảm ứng trên bếp nhận ra lần chạm nào?",
+    "en": "Which touches does a kitchen touch panel register?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-capacitor",
+        "tone": "gold",
+        "label": {
+          "vi": "Điện dung",
+          "en": "Capacitance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-sensors",
+        "tone": "blue",
+        "label": {
+          "vi": "Bộ cảm biến",
+          "en": "Sensor"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc ngưỡng",
+          "en": "Read a threshold"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ngón tay gần điện cực có thể làm thay đổi điện dung. Trong mô phỏng này, bộ điều khiển nhận một lần chạm khi tín hiệu đi từ dưới lên trên ngưỡng.",
+        "en": "A finger near an electrode can change capacitance. This simulated controller registers a touch when the signal crosses upwards through the threshold."
+      }
+    ],
+    [
+      {
+        "vi": "Đường cam ở mức 5. Tín hiệu xanh lần lượt giữ ở các mức 2, 9, 3 và 6. Mỗi đoạn ngang là một khoảng thời gian.",
+        "en": "Orange marks level 5. The teal signal holds successively at 2, 9, 3 and 6. Each horizontal section represents a time interval."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường đi xuống biểu diễn nhả phím. Đây là dữ liệu mô phỏng, không cần thao tác trên bếp thật.",
+    "en": "A downward crossing means release. Use the simulated data only."
+  },
+  "check": {
+    "question": {
+      "vi": "Bộ điều khiển ghi mấy lần chạm?",
+      "en": "How many touches are registered?"
+    },
+    "choices": [
+      {
+        "vi": "2 lần",
+        "en": "2 touches"
+      },
+      {
+        "vi": "3 lần",
+        "en": "3 touches"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai lần vượt lên là từ 2 tới 9 và từ 3 tới 6. Lần giảm từ 9 về 3 không tính.",
+      "en": "The rises from 2 to 9 and 3 to 6 count. The drop from 9 to 3 does not."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại ngưỡng ở mức 7. Lần chạm nào không còn được ghi? Tại sao?",
+    "en": "Redraw the threshold at 7. Which touch is no longer registered and why?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 6V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42H26V14H50V38H66V26H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3516",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-airfryer",
+  "title": {
+    "vi": "Cắt bánh thành bốn miếng, phần cạnh đón gió thay đổi ra sao?",
+    "en": "How does cutting a snack into four change its exposed edges?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-airfryer",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí nóng tuần hoàn",
+          "en": "Circulating hot air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi nhiệt",
+          "en": "Heat transfer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Chu vi tiếp xúc",
+          "en": "Exposed perimeter"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Quạt đưa khí nóng qua bề mặt thức ăn. Khi các miếng cách nhau, không khí có thể đi qua cả những mặt vừa cắt.",
+        "en": "A fan moves hot air past food surfaces. Gaps let air reach newly cut faces too."
+      }
+    ],
+    [
+      {
+        "vi": "Nhìn từ trên, miếng vuông cạnh 8 cm được chia thành bốn miếng cạnh 4 cm. Mũi tên xanh chỉ khe gió.",
+        "en": "Seen from above, an 8 cm square is divided into four 4 cm squares. The teal arrow marks an air gap."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ đo các cạnh nhìn từ trên khi bốn miếng đã tách rời. Không suy ra thời gian nấu từ chu vi.",
+    "en": "Measure only the separated edges in plan view. Perimeter alone cannot predict cooking time."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng chiều dài cạnh tiếp xúc tăng thêm bao nhiêu?",
+      "en": "How much exposed edge length is added?"
+    },
+    "choices": [
+      {
+        "vi": "32 cm",
+        "en": "32 cm"
+      },
+      {
+        "vi": "64 cm",
+        "en": "64 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ban đầu chu vi là 32 cm. Bốn miếng có tổng 4 × 16 = 64 cm nên tăng thêm 32 cm.",
+      "en": "The original perimeter is 32 cm. Four pieces total 4 × 16 = 64 cm, an increase of 32 cm."
+    }
+  },
+  "apply": {
+    "vi": "Xếp bốn miếng khít lại thành một hàng. Tính chu vi ngoài và giải thích vì sao khe gió quan trọng.",
+    "en": "Place the four pieces touching in one row. Find the outer perimeter and explain why air gaps matter."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 10H44V48H6Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 7h19v19h-19Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 32h19v19h-19Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 7h19v19h-19Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 32h19v19h-19Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 5V53M71 49L74 53L77 49\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
