@@ -1370,7 +1370,9 @@
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
-    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
+    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-nh-why', 'p8-hydrofoil', 'vì sao tàu cánh ngầm đậu thì chìm như tàu thường mà chạy nhanh thì nhô hẳn lên', 'why a fast ferry on underwater wings rises out of the water', 'p8nh-c1 p8nh-p1 p8nh-p2 p8nh-p3 p8nh-a1'),
+    S('p8-nh-act', 'p8-hydrofoil', 'tính phần thân tàu còn chìm khi cánh đỡ bớt trọng lượng, đọc bảng bốn kiểu cánh và chọn cánh hợp', 'working out how much hull stays under water when the wings carry part of the weight, reading a table of four wings and choosing one', 'p8nh-c2 p8nh-p4 p8nh-p5 p8nh-p6 p8nh-a2 p8nh-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
