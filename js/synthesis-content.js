@@ -93016,5 +93016,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 6V52H38V6M62 6V52H88V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 43H35V49H15Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 13H85V49H65Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3502",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-collision",
+  "title": {
+    "vi": "Bi đang chạy dừng lại, động năng đi đâu?",
+    "en": "Where does the moving ball’s energy go when it stops?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-collision",
+        "tone": "gold",
+        "label": {
+          "vi": "Va chạm trên bàn bi",
+          "en": "Ball collision"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Động năng chuyển giữa hai vật",
+          "en": "Energy transfer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ năng lượng",
+          "en": "Energy share"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình va chạm đàn hồi trực diện, hai bi giống nhau đổi vận tốc. Trước va chạm bi xanh chạy sang phải còn bi cam đứng yên.",
+        "en": "In an ideal head-on elastic collision two identical balls exchange velocities. Initially teal moves right and orange rests."
+      }
+    ],
+    [
+      {
+        "vi": "Hàng dưới ghi vận tốc sau va chạm. Bi xanh dừng và bi cam nhận đúng vận tốc ban đầu của bi xanh. Hai hàng so sánh vận tốc, không mô tả vị trí thật.",
+        "en": "The lower row shows final velocities. Teal stops and orange takes its initial velocity. Rows compare velocities rather than actual positions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mũi tên dài bằng nhau. Bỏ qua ma sát và chuyển động quay.",
+    "en": "The arrows have equal length. Ignore friction and rotation."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu ban đầu bi xanh có 2 J động năng, bi cam nhận bao nhiêu phần trăm số đó?",
+      "en": "If teal starts with 2 J of kinetic energy, what percentage does orange receive?"
+    },
+    "choices": [
+      {
+        "vi": "50%",
+        "en": "50%"
+      },
+      {
+        "vi": "100%",
+        "en": "100%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bi cam có cùng khối lượng và cùng tốc độ như bi xanh lúc đầu nên nhận đủ 2 J. Hai bi không chia đều động năng.",
+      "en": "With equal mass and the original speed, orange gets all 2 J. The balls do not split the energy equally."
+    }
+  },
+  "apply": {
+    "vi": "Trong một lần khác, hai bi có tổng động năng sau va chạm là 1,8 J từ 2 J ban đầu. Tính phần trăm đã chuyển sang dạng khác.",
+    "en": "In another trial final kinetic energy totals 1.8 J from an initial 2 J. Find the percentage converted to other forms."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"15\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"15\" r=\"8\" fill=\"#c2410c\"/><path d=\"M26 15H66L60 10M66 15L60 20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"44\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"39\" cy=\"44\" r=\"8\" fill=\"#c2410c\"/><path d=\"M50 44H90L84 39M90 44L84 49\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3503",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-standing",
+  "title": {
+    "vi": "Dây vợt rung một bụng hay hai bụng?",
+    "en": "One loop or two on a racket string?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-standing",
+        "tone": "gold",
+        "label": {
+          "vi": "Sóng dừng",
+          "en": "Standing waves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ cao của âm",
+          "en": "Pitch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ số tần số",
+          "en": "Frequency ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xem một dây vợt như sợi dây cố định hai đầu. Đường xanh cho hai vị trí biên. Chấm cam là nút đứng yên.",
+        "en": "Model one racket string with fixed ends. Teal curves show opposite extremes. Orange dots mark stationary nodes."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng một dây dài 30 cm, hàng trên chứa nửa bước sóng, hàng dưới chứa một bước sóng. Tốc độ truyền sóng trên dây giữ nguyên.",
+        "en": "The same 30 cm string holds half a wavelength above and one wavelength below. Wave speed stays fixed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình bỏ qua tương tác với các dây đan ngang.",
+    "en": "The model ignores interactions with crossing strings."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu kiểu trên rung ở 150 Hz, kiểu dưới rung ở tần số nào?",
+      "en": "If the upper mode is 150 Hz, what is the lower frequency?"
+    },
+    "choices": [
+      {
+        "vi": "300 Hz",
+        "en": "300 Hz"
+      },
+      {
+        "vi": "75 Hz",
+        "en": "75 Hz"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bước sóng giảm từ 60 cm xuống 30 cm. Với cùng tốc độ truyền, tần số tăng gấp đôi.",
+      "en": "Wavelength halves from 60 cm to 30 cm. At fixed speed the frequency doubles."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ kiểu có ba bụng trên cùng chiều dài. Đánh dấu nút giữa các bụng rồi dự đoán tần số.",
+    "en": "Sketch three loops along the same length. Mark nodes between loops and predict the frequency."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 17Q50 -7 90 17Q50 41 10 17M10 44Q30 24 50 44T90 44Q70 24 50 44T10 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"17\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"17\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3504",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-bikepump",
+  "title": {
+    "vi": "Bơm bóng nhanh và chậm, khí giữ lại bao nhiêu năng lượng?",
+    "en": "How much energy stays in the air during fast and slow pumping?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-bikepump",
+        "tone": "gold",
+        "label": {
+          "vi": "Nén khí",
+          "en": "Compressing air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-internal",
+        "tone": "blue",
+        "label": {
+          "vi": "Biến thiên nội năng",
+          "en": "Internal energy change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc thanh năng lượng",
+          "en": "Energy bars"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong hai lần nén mô phỏng trước khi khí ra khỏi bơm, mỗi lần pít tông thực hiện 40 J công lên khí. Thanh xanh biểu diễn công này.",
+        "en": "In two simulated compressions before air leaves the pump, the piston does 40 J of work on the air each time. Teal shows this work."
+      }
+    ],
+    [
+      {
+        "vi": "Khi nén nhanh, khí truyền ra ngoài 5 J nhiệt. Khi nén chậm, khí truyền ra 20 J. Xám là nhiệt thoát ra, cam là phần nội năng tăng thêm.",
+        "en": "Air releases 5 J of heat in the fast case and 20 J in the slow one. Grey shows heat lost and orange the internal energy gain."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai lần có cùng công đầu vào theo giả thiết. Không mặc định mọi lần bơm đều như vậy.",
+    "en": "Equal input work is an assumption here, not a rule for every pump stroke."
+  },
+  "check": {
+    "question": {
+      "vi": "Nén nhanh làm nội năng tăng nhiều hơn nén chậm bao nhiêu?",
+      "en": "How much greater is the internal energy gain in the fast case?"
+    },
+    "choices": [
+      {
+        "vi": "15 J",
+        "en": "15 J"
+      },
+      {
+        "vi": "25 J",
+        "en": "25 J"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nén nhanh tăng 40 trừ 5 bằng 35 J. Nén chậm tăng 40 trừ 20 bằng 20 J. Hiệu là 15 J.",
+      "en": "Fast compression adds 40 minus 5 or 35 J. Slow compression adds 40 minus 20 or 20 J. The difference is 15 J."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thanh cho lần nén khác nhận 40 J công và tăng nội năng 28 J. Phần xám ứng với bao nhiêu nhiệt?",
+    "en": "Draw another stroke with 40 J of work and a 28 J internal energy gain. How much heat does grey represent?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 28H80M10 46H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 28H90M50 46H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
