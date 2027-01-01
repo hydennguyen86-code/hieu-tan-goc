@@ -15,8 +15,8 @@ function setup() {
 }
 
 const SPECS = [
-  { grade: 8, subject: 'physics', course: 'vatly8', expectedLessons: 93, expectedSkills: 188, minClusters: 4 },
-  { grade: 8, subject: 'chemistry', course: 'hoahoc8', expectedLessons: 84, expectedSkills: 169, minClusters: 3 },
+  { grade: 8, subject: 'physics', course: 'vatly8', expectedLessons: 96, expectedSkills: 194, minClusters: 4 },
+  { grade: 8, subject: 'chemistry', course: 'hoahoc8', expectedLessons: 87, expectedSkills: 175, minClusters: 3 },
   { grade: 8, subject: 'math', course: 'toan8', expectedLessons: 28, expectedSkills: 68, minClusters: 4 }
 ];
 
