@@ -423,7 +423,7 @@
           {
             type: 'callout',
             kind: 'warning',
-            text: q('Không tự tháo ống hay thò tay vào ống; không đụng bột, nước thông cống; ngửi mùi cống nồng thì mở cửa và báo người lớn.', 'Never take pipes apart or reach inside; never touch drain cleaners; if sewer smell is strong, open windows and tell an adult.')
+            text: q('Không tự tháo ống hay thò tay vào ống; không đụng chất thông cống; mùi cống nồng thì mở cửa, không bật lửa, ra ngoài báo người lớn.', 'Never take pipes apart or reach inside; never touch drain cleaners; if sewer smell is strong, open windows, light no flame, go out and tell an adult.')
           },
           {
             type: 'check',
@@ -770,15 +770,15 @@
             points: [
               q('Ngăn ngay: bột thông cống là hoá chất mạnh, gây phỏng da và hư mắt.', 'Stop them: drain cleaner is harsh and burns skin and eyes.'),
               q('Kêu em để yên gói bột, không tự mở ống, gọi người lớn xử lí.', 'Tell them to leave the pack alone, not touch pipes, and call an adult.'),
-              q('Nhắc người lớn có thể mang găng, hứng chậu rồi vặn nút đáy khúc cong lấy rác.', 'Note an adult can wear gloves, set a bucket, and open the bottom cap to clear debris.')
+              q('Người lớn chưa đổ hoá chất thì có thể mang găng, kính, hứng chậu, vặn nút lấy rác.', 'If no chemical was poured, an adult in gloves and goggles can open the bottom cap.')
             ],
             model: q(
-              'Đừng đụng vào gói bột đó em ơi! Bột thông cống làm phỏng da và hư mắt nguy hiểm lắm. Mình để yên dưới tủ rồi gọi ba mẹ ra xử lí. Người lớn sẽ mang găng tay, hứng cái chậu bên dưới rồi vặn nút ở đáy khúc cong lấy rác ra an toàn hơn nhiều.',
-              'Do not touch that powder! Drain cleaner can burn skin and harm your eyes badly. Leave it under the cabinet and call an adult. They can put on gloves, place a bucket underneath, and unscrew the bottom bend cap to clear the clog safely.'
+              'Đừng đụng vào gói bột đó em ơi! Bột thông cống làm phỏng da và hư mắt nguy hiểm lắm. Mình để yên dưới tủ rồi gọi ba mẹ ra xử lí. Ống chưa bị đổ hoá chất thì người lớn mang găng, đeo kính, hứng chậu rồi vặn nút lấy rác; lỡ đổ rồi thì đừng mở, gọi thợ.',
+              'Do not touch that powder! Drain cleaner can burn skin and harm your eyes badly. Leave it under the cabinet and call an adult. If no chemical was poured, they can use gloves, goggles and a bucket and open the bend cap; if some was, keep it shut and call a plumber.'
             ),
             explain: q(
-              'Câu trả lời tốt nêu đủ ba ý: ngăn em vì bột thông cống gây phỏng da, hư mắt; để yên và gọi người lớn; người lớn có thể mang găng, hứng chậu rồi vặn nút ở đáy khúc cong lấy rác ra.',
-              'A strong reply covers three points: stop your sibling because drain cleaner burns skin and eyes; leave it alone and call an adult; adults can wear gloves, use a bucket, and open the bend cap to clear debris.'
+              'Câu trả lời tốt nêu đủ ba ý: ngăn em vì bột thông cống gây phỏng da, hư mắt; để yên và gọi người lớn; người lớn chỉ mở nút đáy khi ống chưa bị đổ hoá chất, có găng, kính và chậu hứng.',
+              'A strong reply covers three points: stop your sibling because drain cleaner burns skin and eyes; leave it alone and call an adult; adults open the bend cap only if no chemical was poured, with gloves, goggles and a bucket.'
             ),
             hint: q('Bột thông cống nguy hiểm cho da và mắt ra sao, và người lớn có cách nào an toàn hơn để lấy rác?', 'How does drain cleaner harm skin and eyes, and what safer way can adults clear debris from the bend?')
           }
@@ -795,7 +795,7 @@
           { id: 'p8bc-r2', front: q('Theo quy chuẩn quốc tế IPC, lớp nước chặn thường sâu cỡ nào?', 'In the international IPC, how deep is the water seal usually?'), back: q('Khoảng 5–10 cm; cột nước cao 2,5 cm tạo áp suất khoảng 250 Pa.', 'About 5–10 cm; a 2.5 cm water column creates about 250 Pa of pressure.') },
           { id: 'p8bc-r3', front: q('Vì sao bồn rửa để lâu không dùng lại bốc mùi cống?', 'Why can an unused sink start smelling of sewer gas?'), back: q('Vì lớp nước chặn trong khúc cong bay hơi cạn dần, làm mất vách ngăn khí; mở vòi xả sẽ lấp lại.', 'Because the water seal evaporates away, removing the barrier; running the tap refills it.') },
           { id: 'p8bc-r4', front: q('Tính độ chênh áp suất từ độ chênh mực nước hai nhánh theo công thức nào?', 'Which formula gives pressure difference from the height difference between arms?'), back: q('Đổi độ chênh mực nước h từ cm sang m rồi tính p = d × h (với d của nước là 10 000 N/m³).', 'Convert height difference h from cm to m, then compute p = d × h (water d = 10 000 N/m³).') },
-          { id: 'p8bc-r5', front: q('Lưu ý an toàn khi bồn rửa chậm hoặc có mùi cống nồng?', 'Safety rules when a sink drains slowly or smells strongly?'), back: q('Không tự tháo ống, không đụng bột hay nước thông cống; mở cửa thoáng khí và báo người lớn xử lí.', 'Never take pipes apart or touch drain cleaners; open windows and tell an adult.') }
+          { id: 'p8bc-r5', front: q('Lưu ý an toàn khi bồn rửa chậm hoặc có mùi cống nồng?', 'Safety rules when a sink drains slowly or smells strongly?'), back: q('Không tự tháo ống, không đụng bột hay nước thông cống; mùi nồng thì mở cửa, không bật lửa, ra ngoài báo người lớn.', 'Never take pipes apart or touch drain cleaners; if the smell is strong, open windows, light no flame, go out and tell an adult.') }
         ]
       },
 

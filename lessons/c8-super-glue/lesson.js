@@ -416,7 +416,7 @@
                 'One small drop keeps the gap under 0.2 mm; pressing still lets chains form unbroken, and waiting 24 hours lets the joint reach full strength.'),
               { svg: figC2, alt: q('Mặt cắt hai mảnh nhựa của quai ca bị gãy ép lại với lớp keo mỏng, hỏi chọn cách dán nào.', 'Cross-section of broken plastic handle pieces with thin glue layer, asking which method fits.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Keo dính da, mắt rất nhanh. Chỉ người lớn dùng, nơi thoáng, tránh vải bông vì sinh nóng. Dính tay đừng giật; dính mắt đi cơ sở y tế.', 'Glue bonds skin and eyes fast. Adults only, airy place, keep off cotton (it heats up). Never yank stuck skin; eyes need a clinic.') }
+          { type: 'callout', kind: 'warning', text: q('Chỉ người lớn dùng, nơi thoáng, tránh vải bông (sinh nóng). Dính da: ngâm nước xà phòng ấm, đừng giật. Dính mắt: xả nước, tới cơ sở y tế.', 'Adults only, airy place, keep off cotton (it heats up). Stuck skin: soak in warm soapy water, never yank. Eyes: rinse, then see a doctor now.') }
         ]
       },
 
@@ -613,7 +613,7 @@
           { id: 'c8kd-r4', front: q('Keo dán sắt cứng lại khác keo sữa ở điểm cơ bản nào?', 'What is the key difference between how super glue and white glue harden?'),
             back: q('Keo sữa khô do nước bay hơi nên nhẹ đi, còn keo dán sắt cứng nhờ phản ứng nối phân tử sẵn có và toả nhiệt.', 'White glue dries by water evaporation and loses mass, while super glue hardens by exothermic chain linking.') },
           { id: 'c8kd-r5', front: q('Cần giữ quy tắc an toàn nào quanh keo dán sắt?', 'What safety rules matter around super glue?'),
-            back: q('Keo dính da, mắt trong vài giây; chỉ người lớn dùng nơi thoáng, xa mặt; dính tay đừng giật, dính mắt đi cơ sở y tế; tránh đổ vào vải bông.', 'Glue bonds skin and eyes in seconds; adults only in airy spaces away from face; never yank skin, seek medical care for eyes; avoid cotton.') }
+            back: q('Keo dính da, mắt trong vài giây; chỉ người lớn dùng nơi thoáng, xa mặt; dính tay thì ngâm nước ấm xà phòng, đừng giật; dính mắt thì xả nước, không cạy, đi khám ngay; tránh vải bông.', 'Glue bonds skin and eyes in seconds; adults only in airy spaces away from face; soak stuck skin in warm soapy water, never yank; rinse eyes, never force them open, see a doctor now; avoid cotton.') }
         ]
       }
     }

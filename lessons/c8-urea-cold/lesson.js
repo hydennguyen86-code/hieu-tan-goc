@@ -795,8 +795,8 @@
               q('Muốn mát thì rửa mặt bằng nước máy sạch; lỡ dính thì xả nước sạch ngay', 'Wash your face with clean tap water; rinse right away if splashed'),
               q('Việc pha phân bón để người lớn làm, trẻ em đứng xa', 'Mixing fertilizer is for adults only; children stay back')
             ],
-            model: q('Đừng đụng vô em ơi, đó là nước pha phân bón chứ không phải nước mát đâu; dính vào mắt sẽ rất rát và không được nuốt. Muốn mát thì vô nhà rửa mặt bằng nước máy sạch; lỡ dính tay thì xả nước sạch ngay, việc pha phân để người lớn làm nhé.',
-              'Stop, do not touch it! That is fertilizer water, not clean cool water; it stings eyes and must never be swallowed. Wash your face with clean tap water indoors, rinse with clean water if splashed, and leave mixing fertilizer to adults.'),
+            model: q('Đừng đụng vô em ơi, đó là nước pha phân bón chứ không phải nước mát đâu; dính mắt rất rát, không được nuốt. Muốn mát thì vô nhà rửa mặt bằng nước máy sạch; lỡ dính mắt thì xả nước sạch 15 phút, báo người lớn liền. Việc pha phân để người lớn làm nhé.',
+              'Stop, do not touch it! That is fertilizer water, not clean cool water; it stings eyes and must never be swallowed. Wash your face with clean tap water indoors, and if it gets in your eyes, rinse with clean water for 15 minutes and tell an adult. Leave mixing fertilizer to adults.'),
             explain: q('Nước pha phân bón có thể gây rát mắt, kích ứng da và không được nuốt. Cần ngăn em nhỏ, xả nước sạch ngay nếu lỡ dính, rửa mặt bằng nước máy sạch và để người lớn pha phân.',
               'Fertilizer water can irritate eyes and skin and must not be swallowed. Keep children away, rinse with clean water if splashed, use tap water to cool off, and leave mixing to adults.')
           }

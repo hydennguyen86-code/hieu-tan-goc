@@ -386,7 +386,7 @@
                 'In cold weather, microbial activity and reaction rate slow down. Loading waste in early afternoon when sun warms the mixing pit keeps the tank warmer for steadier gas.'),
               { svg: figC2, alt: q('Hầm biogas vào mùa đông khí ra yếu hẳn, hỏi người lớn làm cách nào hợp nhất.', 'Biogas tank with low winter gas output, asking which fix by adults works best.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Khí hầm dễ cháy nổ, gây ngạt nhanh; không gần miệng hầm, không đứng nắp, không chui xuống dù cứu người, gọi người lớn; tránh xa lửa.', 'Tank gas is explosive and suffocating; keep away from openings, never stand on lids or climb in, call adults, and keep fire far away.') }
+          { type: 'callout', kind: 'warning', text: q('Khí hầm dễ cháy nổ, gây ngạt: tránh xa miệng hầm và lửa, không đứng nắp, không chui xuống dù cứu người. Gọi người lớn và 114, 115 hoặc 113.', 'Tank gas can explode and suffocate: stay away from openings, bring no fire, never stand on lids or climb in, even to save someone. Call adults and 114, 115 or 113.') }
         ]
       },
 
@@ -586,7 +586,7 @@
           { id: 'c8bg-r4', front: q('Phần nước và bã chảy ra bể bên kia của hầm dùng để làm gì?', 'What can the liquid and slurry flowing out the other side be used for?'),
             back: q('Dùng pha tưới cây trồng vì vẫn còn chứa nhiều chất dinh dưỡng.', 'Watering crops and garden plants because it still holds useful nutrients.') },
           { id: 'c8bg-r5', front: q('Cần nhớ quy tắc an toàn nào quanh hầm biogas?', 'What safety rules must you follow around a biogas tank?'),
-            back: q('Không tới gần miệng hầm, không đứng lên nắp, không bao giờ chui xuống dù cứu người, tránh xa lửa và gọi người lớn.', 'Stay away from openings, never stand on lids or climb inside, keep fire away, and always call adults.') }
+            back: q('Không tới gần miệng hầm, không đứng lên nắp, không chui xuống dù cứu người. Ngửi mùi trứng thối thì không bật lửa, ra chỗ thoáng, gọi người lớn; có người ngã thì gọi 114, 115 hoặc 113.', 'Stay away from openings, never stand on lids or climb in, even to save someone. At a rotten-egg smell, light no flame, get to open air and call adults; if someone collapses, call 114, 115 or 113.') }
         ]
       }
     }
