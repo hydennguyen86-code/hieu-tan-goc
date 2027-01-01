@@ -1737,6 +1737,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-rm-why', 'b8-sun-skink', 'vì sao sáng nào con rắn mối cũng nằm phơi nắng rồi mới đi kiếm ăn', 'why the sun skink lies in the sun every morning', 'b8rm-c1 b8rm-p1 b8rm-p2 b8rm-p3 b8rm-a1'),
+    S('b8-rm-act', 'b8-sun-skink', 'so số lần gặp rắn mối ở buổi có nắng và buổi âm u, đọc bảng bốn khu vườn và chọn khu đạt', 'comparing how often skinks are seen on sunny and cloudy mornings, reading a table of four gardens and choosing one', 'b8rm-c2 b8rm-p4 b8rm-p5 b8rm-p6 b8rm-a2 b8rm-a3'),
     S('b8-bq-why', 'b8-stick-insect', 'vì sao gió vừa thổi là con bọ que đung đưa cả thân như một cành cây', 'why a stick insect sways when the wind blows through the branches', 'b8bq-c1 b8bq-p1 b8bq-p2 b8bq-p3 b8bq-a1'),
     S('b8-bq-act', 'b8-stick-insect', 'tính số trứng còn nguyên và nở được, đọc bảng bốn bụi cây và chọn bụi hợp', 'working out how many eggs survive and hatch, reading a table of four bushes and choosing one', 'b8bq-c2 b8bq-p4 b8bq-p5 b8bq-p6 b8bq-a2 b8bq-a3'),
     S('b8-bc-why', 'b8-scorpion', 'vì sao con bọ cạp nâu đen mà soi đèn tia cực tím lại sáng xanh lục', 'why a dull brown scorpion turns bright green under an ultraviolet lamp', 'b8bc-c1 b8bc-p1 b8bc-p2 b8bc-p3 b8bc-a1'),
