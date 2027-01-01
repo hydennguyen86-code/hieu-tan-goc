@@ -103048,5 +103048,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 47H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 37C16 6 84 6 60 37Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"74\" cy=\"35\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3616",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-dot-product",
+  "title": {
+    "vi": "Vì sao lực cản nước sinh công âm trên phao?",
+    "en": "Why does water drag do negative work on a buoy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-dot-product",
+        "tone": "gold",
+        "label": {
+          "vi": "Tích vô hướng",
+          "en": "Dot product"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "blue",
+        "label": {
+          "vi": "Công của lực cản",
+          "en": "Work by drag"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "green",
+        "label": {
+          "vi": "Thành phần vectơ",
+          "en": "Vector components"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phao chuyển động thẳng sang phải 5 m. Nước tác dụng lực cản không đổi 3 N sang trái.",
+        "en": "A buoy moves 5 m straight to the right. Water exerts a constant 3 N drag to the left."
+      }
+    ],
+    [
+      {
+        "vi": "Chọn chiều phải dương. Độ dịch chuyển là (5, 0) tính bằng mét và lực là (−3, 0) tính bằng newton.",
+        "en": "Take right as positive. Displacement is (5, 0) in metres and force is (−3, 0) in newtons."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là độ dịch chuyển, cam là lực cản. Hai mũi tên biểu diễn hai đại lượng khác đơn vị.",
+    "en": "Teal is displacement and orange is drag. The arrows represent quantities with different units."
+  },
+  "check": {
+    "question": {
+      "vi": "Công của riêng lực cản bằng bao nhiêu?",
+      "en": "What is the work of drag alone?"
+    },
+    "choices": [
+      {
+        "vi": "15 J",
+        "en": "15 J"
+      },
+      {
+        "vi": "−15 J",
+        "en": "−15 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tích vô hướng là (−3) × 5 + 0 × 0. Dấu âm cho biết lực cản lấy bớt cơ năng của phao.",
+      "en": "The dot product is (−3) × 5 + 0 × 0. Negative work removes mechanical energy from the buoy."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phao quay về và lực cản cũng đảo chiều, công lực cản lượt về mang dấu gì?",
+    "en": "If the buoy returns and drag reverses too, what sign does drag work have on the return?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M40 18H90L84 13M90 18L84 23\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 42H10L16 37M10 42L16 47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3617",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-whale",
+  "title": {
+    "vi": "Đoạn nào trong lần lặn tiêu hao oxygen nhanh hơn?",
+    "en": "When does oxygen run down faster during a dive?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-whale",
+        "tone": "gold",
+        "label": {
+          "vi": "Oxygen dự trữ",
+          "en": "Oxygen stores"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-respiration",
+        "tone": "blue",
+        "label": {
+          "vi": "Hô hấp tế bào",
+          "en": "Cellular respiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc độ dốc",
+          "en": "Reading slopes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi cá voi lặn, tế bào vẫn dùng oxygen để giải phóng năng lượng. Máu và cơ là hai kho dự trữ quan trọng.",
+        "en": "During a dive cells still use oxygen to release energy. Blood and muscles are important stores."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, lượng dự trữ ở phút 0, 2 và 4 lần lượt là 100, 80 và 20 đơn vị.",
+        "en": "In the model the reserve at minutes 0, 2 and 4 is 100, 80 and 20 units respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục đứng là lượng còn lại. Chấm cam tách hai khoảng thời gian bằng nhau.",
+    "en": "Height shows the remaining reserve. Orange separates two equal time intervals."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng nào có mức tiêu hao trung bình lớn hơn?",
+      "en": "Which interval has greater average use?"
+    },
+    "choices": [
+      {
+        "vi": "Hai phút cuối",
+        "en": "Last two minutes"
+      },
+      {
+        "vi": "Hai phút đầu",
+        "en": "First two minutes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trong đoạn một, mỗi phút dùng trung bình 10 đơn vị. Đoạn hai dùng 30 đơn vị mỗi phút.",
+      "en": "The first interval averages 10 units per minute and the second averages 30."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ biết hai điểm đầu và cuối, có nhận ra lúc mức tiêu hao thay đổi không?",
+    "en": "With only the starting and ending readings can you tell when the rate changed?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 18L90 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3618",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-coral",
+  "title": {
+    "vi": "Vì sao tảo nhỏ có thể nuôi san hô?",
+    "en": "How can tiny algae nourish coral?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-coral",
+        "tone": "gold",
+        "label": {
+          "vi": "Cộng sinh ở san hô",
+          "en": "Coral symbiosis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Quang hợp",
+          "en": "Photosynthesis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-community",
+        "tone": "green",
+        "label": {
+          "vi": "Trao đổi vật chất",
+          "en": "Material exchange"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tảo sống trong mô san hô dùng ánh sáng để tạo chất hữu cơ và chuyển một phần cho vật chủ.",
+        "en": "Algae in coral tissue use light to make organic matter and share some with the host."
+      }
+    ],
+    [
+      {
+        "vi": "San hô cung cấp nơi sống. Tảo có thể dùng CO₂ từ hô hấp của vật chủ để quang hợp.",
+        "en": "Coral provides shelter. Algae can use carbon dioxide from host respiration for photosynthesis."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là tảo, phải là san hô. Mũi tên trên chỉ chất hữu cơ, mũi tên dưới chỉ CO₂.",
+    "en": "Algae are left and coral right. The upper arrow shows organic matter and the lower carbon dioxide."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi ánh sáng giảm mạnh, dòng nào phụ thuộc trực tiếp vào sản phẩm quang hợp mới?",
+      "en": "When light drops sharply which flow relies directly on new photosynthetic products?"
+    },
+    "choices": [
+      {
+        "vi": "Dòng trên từ tảo sang san hô",
+        "en": "Upper flow from algae to coral"
+      },
+      {
+        "vi": "Dòng dưới từ san hô sang tảo",
+        "en": "Lower flow from coral to algae"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chất hữu cơ mới đến từ quang hợp. Dòng CO₂ trong hình đến từ hô hấp của san hô.",
+      "en": "New organic matter comes from photosynthesis. The carbon dioxide shown comes from coral respiration."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm mũi tên mô tả năng lượng ánh sáng, nó đi từ đâu đến đâu?",
+    "en": "Where would you start and end an arrow showing light energy?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"30\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"30\" r=\"10\" fill=\"#c2410c\"/><path d=\"M28 21H72L66 16M72 21L66 26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 39H28L34 34M28 39L34 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
