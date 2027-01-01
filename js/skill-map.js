@@ -1361,6 +1361,8 @@
     S('p8-me-values', 'p8-meters', 'đơn vị, số ghi trên thiết bị và điện áp an toàn', 'units, device ratings and safe voltage', 'p8me-p2 p8me-a1 p8me-a2 p8me-a3'),
     S('p8-te-internal', 'p8-thermal-energy', 'nội năng và chuyển động phân tử', 'internal energy and particle motion', 'p8te-chk1 p8te-p1 p8te-a1 p8te-a2'),
     S('p8-te-measure', 'p8-thermal-energy', 'năng lượng nhiệt theo lượng chất và cách đo', 'thermal energy, amount of matter and measuring it', 'p8te-p2 p8te-p3 p8te-p4 p8te-a3'),
+    S('p8-tl-why', 'p8-tin-boat', 'nhiệt của ngọn đèn biến thành chuyển động của tàu bằng cách nào', 'how a tiny lamp pushes a tin toy boat across a basin', 'p8tl-c1 p8tl-p1 p8tl-p2 p8tl-p3 p8tl-a1'),
+    S('p8-tl-act', 'p8-tin-boat', 'tính quãng đường tàu chạy được với một bình dầu, đọc bảng bốn chiếc tàu và chọn chiếc đạt', 'working out how far the boat goes on one fill of oil, reading a table of four boats and choosing one', 'p8tl-c2 p8tl-p4 p8tl-p5 p8tl-p6 p8tl-a2 p8tl-a3'),
     S('p8-bm-balance', 'p8-bath-mix', 'cân bằng nhiệt khi pha nước nóng lạnh, lập phương trình', 'heat balance when mixing hot and cold water, with an equation', 'p8bm-w1 p8bm-p1 p8bm-p2 p8bm-p4 p8bm-p5 p8bm-a2'),
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
