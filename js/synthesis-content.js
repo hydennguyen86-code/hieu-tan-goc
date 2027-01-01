@@ -104632,5 +104632,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50L44 14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50L80 14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3634",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-isotopes",
+  "title": {
+    "vi": "Đổi đồng vị oxygen có đổi công thức nước không?",
+    "en": "Does changing the oxygen isotope change the formula of water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-isotopes",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồng vị",
+          "en": "Isotopes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-elements",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguyên tố",
+          "en": "Element"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "green",
+        "label": {
+          "vi": "Công thức phân tử",
+          "en": "Molecular formula"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Oxygen 16 và oxygen 18 đều có 8 proton. Hạt nhân thứ hai có thêm hai neutron.",
+        "en": "Oxygen 16 and oxygen 18 both have 8 protons. The second nucleus has two extra neutrons."
+      }
+    ],
+    [
+      {
+        "vi": "Cả hai vẫn là oxygen. Mỗi phân tử trong hình có một nguyên tử oxygen và hai nguyên tử hydrogen.",
+        "en": "Both remain oxygen. Each molecule shown contains one oxygen atom and two hydrogen atoms."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là hydrogen. Xanh là oxygen 16 bên trái và oxygen 18 có dấu trắng bên phải.",
+    "en": "Orange marks hydrogen. Teal denotes oxygen 16 on the left and white-marked oxygen 18 on the right."
+  },
+  "check": {
+    "question": {
+      "vi": "Công thức thông thường nào mô tả cả hai phân tử?",
+      "en": "Which ordinary formula describes both molecules?"
+    },
+    "choices": [
+      {
+        "vi": "H₂O₂",
+        "en": "H₂O₂"
+      },
+      {
+        "vi": "H₂O",
+        "en": "H₂O"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chỉ số đếm nguyên tử, không đếm neutron. Đổi đồng vị không thêm nguyên tử oxygen.",
+      "en": "Subscripts count atoms rather than neutrons. An isotope change adds no oxygen atom."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai nguyên tử hydrogen giữ nguyên, tổng số neutron trong phân tử phải tăng bao nhiêu khi thay oxygen 16 bằng oxygen 18?",
+    "en": "With both hydrogen atoms unchanged how many neutrons are gained when oxygen 18 replaces oxygen 16?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 39L25 20L40 39M60 39L75 20L90 39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"20\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"20\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"39\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"39\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"39\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"39\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"20\" r=\"3\" fill=\"white\"/></svg>"
+  }
+},
+{
+  "id": "s3635",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-formula",
+  "title": {
+    "vi": "Glucose có nhiều hydrogen nhất thì hydrogen có nặng nhất không?",
+    "en": "Does the most numerous element in glucose contribute the most mass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-formula",
+        "tone": "gold",
+        "label": {
+          "vi": "Công thức glucose",
+          "en": "Glucose formula"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường từ quang hợp",
+          "en": "Sugar from photosynthesis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh khối lượng",
+          "en": "Mass comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình quang hợp, glucose có công thức C₆H₁₂O₆. Có 12 nguyên tử hydrogen nhưng chỉ 6 nguyên tử oxygen.",
+        "en": "In a photosynthesis model glucose is C₆H₁₂O₆. It has 12 hydrogen atoms but only 6 oxygen atoms."
+      }
+    ],
+    [
+      {
+        "vi": "Dùng khối lượng gần đúng của C, H và O lần lượt là 12, 1 và 16 u. Nhân từng giá trị với số nguyên tử.",
+        "en": "Use approximate masses of 12, 1 and 16 u for C, H and O respectively. Multiply each by its atom count."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trên xuống là carbon, hydrogen và oxygen. Chấm chỉ số lượng, không biểu diễn khối lượng.",
+    "en": "Rows show carbon, hydrogen and oxygen from top to bottom. Dots represent counts rather than masses."
+  },
+  "check": {
+    "question": {
+      "vi": "Nguyên tố nào góp khối lượng lớn nhất?",
+      "en": "Which element contributes most mass?"
+    },
+    "choices": [
+      {
+        "vi": "Oxygen",
+        "en": "Oxygen"
+      },
+      {
+        "vi": "Hydrogen",
+        "en": "Hydrogen"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Carbon góp 72 u, hydrogen 12 u và oxygen 96 u. Nhiều nguyên tử hơn chưa chắc nặng hơn.",
+      "en": "Carbon contributes 72 u, hydrogen 12 u and oxygen 96 u. A larger count need not mean more mass."
+    }
+  },
+  "apply": {
+    "vi": "Nếu xét hai phân tử glucose, tỉ lệ khối lượng của oxygen có đổi không? Giải thích.",
+    "en": "Does the oxygen mass fraction change for two glucose molecules? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"48\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"12\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"48\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"27\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"33\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"48\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"42\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"48\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"48\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"57\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"63\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"48\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"72\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"48\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"87\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"93\" cy=\"30\" r=\"2.5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3636",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-nucleus",
+  "title": {
+    "vi": "Sáu electron có làm số khối carbon tăng thêm sáu?",
+    "en": "Do six electrons add six to the mass number of carbon?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-nucleus",
+        "tone": "gold",
+        "label": {
+          "vi": "Hạt nhân carbon",
+          "en": "Carbon nucleus"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguyên tử trung hòa",
+          "en": "Neutral atom"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Tập hợp hạt",
+          "en": "Particle sets"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hạt nhân carbon 12 có 6 proton và 6 neutron. Số khối đếm hai loại hạt này.",
+        "en": "A carbon 12 nucleus contains 6 protons and 6 neutrons. The mass number counts these two kinds of particles."
+      }
+    ],
+    [
+      {
+        "vi": "Nguyên tử trung hòa còn có 6 electron ngoài hạt nhân. Khi đếm mọi hạt thuộc ba loại, cần cộng cả electron.",
+        "en": "The neutral atom also has 6 electrons outside the nucleus. Counting all three particle types includes electrons too."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ kiểm kê hạt nhân. Xanh là proton, cam là neutron. Hai hàng không mô tả vị trí thật.",
+    "en": "The diagram inventories only the nucleus. Teal marks protons and orange neutrons. Rows do not show actual positions."
+  },
+  "check": {
+    "question": {
+      "vi": "Nguyên tử trung hòa có tổng cộng bao nhiêu proton, neutron và electron?",
+      "en": "How many protons, neutrons and electrons combined are in the neutral atom?"
+    },
+    "choices": [
+      {
+        "vi": "18",
+        "en": "18"
+      },
+      {
+        "vi": "12",
+        "en": "12"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổng là 6 + 6 + 6 = 18. Số khối vẫn là 12 vì electron không thuộc hạt nhân.",
+      "en": "The total is 6 + 6 + 6 = 18. Mass number remains 12 because electrons are outside the nucleus."
+    }
+  },
+  "apply": {
+    "vi": "Nếu nguyên tử mất một electron, tổng số hạt và số khối thay đổi thế nào?",
+    "en": "If the atom loses one electron what happens to the particle count and mass number?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
