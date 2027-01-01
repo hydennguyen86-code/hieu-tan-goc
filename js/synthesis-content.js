@@ -113872,5 +113872,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H92V52H8ZM8 30H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3739",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-signals",
+  "title": {
+    "vi": "Tín hiệu đã tắt thì đáp ứng có tắt ngay không?",
+    "en": "Does a response stop the instant a signal ends?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-signals",
+        "tone": "gold",
+        "label": {
+          "vi": "Tín hiệu tế bào",
+          "en": "Cell signalling"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo thời gian",
+          "en": "Timing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hai đường",
+          "en": "Comparing traces"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sau khi thụ thể nhận tín hiệu, các bước truyền tin bên trong cần thời gian. Đáp ứng cũng có thể kéo dài sau khi tín hiệu ngoài biến mất.",
+        "en": "Internal steps take time after a receptor senses a signal. A response can persist after the external signal disappears."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, tín hiệu ngoài bật từ giây 3 tới giây 8. Đáp ứng bắt đầu ở giây 6 và kết thúc ở giây 13.",
+        "en": "The model input lasts from second 3 to second 8. The response starts at second 6 and ends at second 13."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là tín hiệu ngoài, xanh là đáp ứng. Các đoạn nhô cao chỉ thời gian hoạt động.",
+    "en": "Orange is input and teal response. Raised segments show active periods."
+  },
+  "check": {
+    "question": {
+      "vi": "Đáp ứng còn kéo dài bao lâu sau khi tín hiệu ngoài tắt?",
+      "en": "How long does the response persist after input stops?"
+    },
+    "choices": [
+      {
+        "vi": "5 giây",
+        "en": "5 seconds"
+      },
+      {
+        "vi": "7 giây",
+        "en": "7 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ giây 8 đến giây 13 là 5 giây. Bảy giây là toàn bộ thời gian đáp ứng.",
+      "en": "From second 8 to 13 is five seconds. Seven seconds is the entire response duration."
+    }
+  },
+  "apply": {
+    "vi": "Trong bao lâu cả tín hiệu ngoài và đáp ứng đều đang hoạt động?",
+    "en": "For how long are both input and response active together?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 20H90M10 42H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H25V8H50V20H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 42H40V30H75V42H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3740",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-vision",
+  "title": {
+    "vi": "Vì sao đường đi xuống lại cho thấy mắt nhạy hơn?",
+    "en": "Why can a falling curve indicate more sensitive vision?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "gold",
+        "label": {
+          "vi": "Thích nghi với tối",
+          "en": "Dark adaptation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng yếu",
+          "en": "Dim light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Ngưỡng phát hiện",
+          "en": "Detection threshold"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi mắt thích nghi với bóng tối, tế bào que góp phần giúp phát hiện ánh sáng yếu hơn.",
+        "en": "As eyes adapt to darkness rod cells help detect fainter light."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình ghi mức sáng nhỏ nhất còn nhận ra ở bốn thời điểm là 20, 10, 4 và 2 đơn vị. Ngưỡng thấp hơn nghĩa là thấy được ánh sáng yếu hơn.",
+        "en": "Model minimum detectable light levels are 20, 10, 4 and 2 units at four times. Lower thresholds mean fainter light can be detected."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là thời gian. Mỗi chấm cam ghi ngưỡng, không phải độ sáng của cả phòng.",
+    "en": "Time runs horizontally. Each orange dot shows a threshold rather than room brightness."
+  },
+  "check": {
+    "question": {
+      "vi": "Đèn ở mức 5 đơn vị lần đầu vượt ngưỡng tại chấm nào trong bốn chấm?",
+      "en": "At which plotted point does a light of 5 units first exceed the threshold?"
+    },
+    "choices": [
+      {
+        "vi": "Chấm 2",
+        "en": "Point 2"
+      },
+      {
+        "vi": "Chấm 3",
+        "en": "Point 3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ở chấm 2 cần 10 đơn vị. Đến chấm 3 chỉ cần 4 nên 5 đã đủ.",
+      "en": "Point 2 needs 10 units. Point 3 needs only 4 so 5 is enough."
+    }
+  },
+  "apply": {
+    "vi": "Có thể xác định chính xác thời điểm ngưỡng đi qua mức 5 chỉ từ bốn lần đo không?",
+    "en": "Can four readings alone pinpoint the exact moment the threshold crossed 5?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L35 30L60 42L85 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3741",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-fingerprint",
+  "title": {
+    "vi": "Ô trống trong bảng DNA có nghĩa là khác nhau không?",
+    "en": "Does a blank DNA entry mean a mismatch?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-fingerprint",
+        "tone": "gold",
+        "label": {
+          "vi": "Dấu vân tay DNA",
+          "en": "DNA profile"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Vị trí so sánh",
+          "en": "Comparison sites"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Dữ liệu thiếu",
+          "en": "Missing data"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong bảng minh họa, mỗi cột là một vị trí DNA. Hai mẫu có cùng kí hiệu trong một cột khi kết quả tại đó giống nhau.",
+        "en": "Each model column is a DNA site. Matching symbols within a column represent the same result at that site."
+      }
+    ],
+    [
+      {
+        "vi": "Chỉ so khi cả hai hàng đều có kết quả. Ô trống nghĩa là chưa đọc được, không phải kết quả bằng không.",
+        "en": "Compare only when both rows have readings. Blank indicates unavailable data rather than a zero value."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hàng là hai mẫu giả định. Ô dưới ở cột thứ ba còn trống.",
+    "en": "Rows are fictional samples. The third column lacks its lower reading."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu vị trí đủ dữ liệu để so sánh?",
+      "en": "How many sites have enough data for comparison?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cột 1, 2 và 4 đủ hai kết quả. Cột 3 chưa thể kết luận trùng hay khác.",
+      "en": "Columns 1, 2 and 4 have both results. Column 3 supports neither a match nor a mismatch yet."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ô trống được bổ sung bằng chấm cam, số vị trí so được và số vị trí trùng thay đổi thế nào?",
+    "en": "If the blank is filled with orange, how do the counts of comparable and matching sites change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V51H10ZM10 30H90M30 9V51M50 9V51M70 9V51\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"19\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"41\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"19\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"41\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"19\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"41\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"19\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
