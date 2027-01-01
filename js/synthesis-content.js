@@ -123112,5 +123112,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 14H38V46H6ZM56 14H88V46H56Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 14V46M56 30H88\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3844",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-bruise",
+  "title": {
+    "vi": "Đếm ô chạm màu hay tính phần được tô?",
+    "en": "Count touched cells or shaded area?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-bruise",
+        "tone": "gold",
+        "label": {
+          "vi": "Vùng màu trên tranh",
+          "en": "Coloured patch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Ghép hai nửa ô",
+          "en": "Pair half squares"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-area-units",
+        "tone": "green",
+        "label": {
+          "vi": "Ước lượng diện tích",
+          "en": "Estimate area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Họa sĩ dùng một vùng tím để minh họa vết bầm. Ta chỉ đo phần tô trên giấy.",
+        "en": "An artist uses a purple patch to illustrate a bruise. We measure only the drawing."
+      }
+    ],
+    [
+      {
+        "vi": "Đường viền cắt qua bốn ô ở hai đầu. Cộng phần được tô thay vì tính trọn mọi ô chạm màu.",
+        "en": "The outline crosses four cells at the ends. Count shaded fractions instead of all touched cells."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô vuông trên giấy rộng 1 cm². Bốn ô giữa tô kín, mỗi ô ngoài tô một nửa.",
+    "en": "Each paper square covers 1 cm². The four central squares are full and each outer square is half shaded."
+  },
+  "check": {
+    "question": {
+      "vi": "Diện tích tím trên giấy bằng bao nhiêu?",
+      "en": "How much paper is purple?"
+    },
+    "choices": [
+      {
+        "vi": "8 cm²",
+        "en": "8 cm²"
+      },
+      {
+        "vi": "6 cm²",
+        "en": "6 cm²"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn nửa ô ghép thành hai ô. Cộng bốn ô nguyên được sáu ô.",
+      "en": "Four halves make two squares. Adding four full squares gives six."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phóng bản in gấp đôi theo cả hai chiều, diện tích tím trên giấy tăng gấp mấy lần? Vẽ một ô trước và sau khi phóng.",
+    "en": "Double both print dimensions. By what factor does the purple area grow? Draw one cell before and after enlargement."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10ZM30 10V50M50 10V50M70 10V50M10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30L30 10H70L90 30L70 50H30Z\" fill=\"#ddd6fe\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 10V50M50 10V50M70 10V50M10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3845",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-tattoo",
+  "title": {
+    "vi": "Độ sâu được đo từ mốc nào?",
+    "en": "Where does a depth measurement start?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-tattoo",
+        "tone": "gold",
+        "label": {
+          "vi": "Hạt màu trên tranh",
+          "en": "Pigment in a drawing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Ranh giới hai lớp",
+          "en": "Layer boundary"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Chọn mốc đo",
+          "en": "Choose a reference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tranh cắt ngang đặt một hạt màu trong trung bì, phía dưới biểu bì.",
+        "en": "The cross section places a pigment particle in the dermis below the epidermis."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng một điểm có hai số đo khác nhau nếu một bạn đo từ bề mặt còn bạn kia đo từ ranh giới hai lớp.",
+        "en": "The same point has different depths measured from the surface and from the layer boundary."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên bản in minh họa, lớp vàng cao 12 mm. Tâm chấm cách mặt trên 29 mm. Đây là kích thước trên giấy.",
+    "en": "On the print the yellow band is 12 mm high. The dot centre is 29 mm below the top. These are paper dimensions."
+  },
+  "check": {
+    "question": {
+      "vi": "Tâm chấm cách ranh giới hai lớp bao xa trên giấy?",
+      "en": "How far below the boundary is the dot centre on paper?"
+    },
+    "choices": [
+      {
+        "vi": "17 mm",
+        "en": "17 mm"
+      },
+      {
+        "vi": "41 mm",
+        "en": "41 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Khoảng 29 mm đã gồm 12 mm của lớp trên nên còn 29 − 12 = 17 mm.",
+      "en": "The 29 mm includes the upper 12 mm, leaving 29 − 12 = 17 mm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ảnh bị cắt mất 5 mm phía trên, tính lại hai khoảng cách từ mép ảnh mới và từ ranh giới. Khoảng nào giữ nguyên?",
+    "en": "Crop 5 mm from the top. Recalculate distances from the new edge and the layer boundary. Which stays fixed?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 8H91V20H9Z\" fill=\"#fef3c7\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 20H91V52H9Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 8V37M22 8H34M22 37H34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"62\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/><path d=\"M35 37H55\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3846",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-hairdye",
+  "title": {
+    "vi": "Nửa bán kính có phải nửa diện tích sợi tóc?",
+    "en": "Does half the radius mean half the hair area?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-hairdye",
+        "tone": "gold",
+        "label": {
+          "vi": "Màu trong sợi tóc",
+          "en": "Colour inside hair"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "blue",
+        "label": {
+          "vi": "Lát cắt tròn",
+          "en": "Circular section"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ diện tích",
+          "en": "Area fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Để hình dung màu phân bố bên trong sợi tóc, dùng một lát cắt tròn với vùng màu giả định bao quanh lõi.",
+        "en": "To visualise colour within a hair, use a circular cross section with a hypothetical coloured ring around a core."
+      }
+    ],
+    [
+      {
+        "vi": "Diện tích vòng màu bằng diện tích hình tròn lớn trừ diện tích lõi.",
+        "en": "The ring area equals the area of the large disc minus that of the core."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lõi vàng có bán kính bằng nửa bán kính toàn hình. Mô hình không khẳng định màu thật luôn phân bố đều như vậy.",
+    "en": "The pale core has half the outer radius. Real colour need not follow this uniform pattern."
+  },
+  "check": {
+    "question": {
+      "vi": "Vùng tím chiếm bao nhiêu diện tích lát cắt?",
+      "en": "What share of the section is purple?"
+    },
+    "choices": [
+      {
+        "vi": "75%",
+        "en": "75%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Diện tích tỉ lệ với bình phương bán kính. Lõi chiếm một phần tư nên vòng tím chiếm ba phần tư.",
+      "en": "Area scales with radius squared. The core takes one quarter, leaving three quarters purple."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lõi có bán kính bằng một phần ba bán kính ngoài. Ghi phần diện tích tím dưới dạng phân số.",
+    "en": "Draw a core with one third of the outer radius. Express the purple area fraction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"26\" fill=\"#7c3aed\"/><circle cx=\"50\" cy=\"30\" r=\"13\" fill=\"#fef3c7\"/><path d=\"M50 30H76M63 26V34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
