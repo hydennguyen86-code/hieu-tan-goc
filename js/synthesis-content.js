@@ -93808,5 +93808,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H74M10 48H58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 30H90M58 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3511",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-caliper",
+  "title": {
+    "vi": "Thước kẹp đọc đến 0,1 mm, sao đo được giấy mỏng hơn?",
+    "en": "How can a caliper measure paper thinner than one scale division?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-caliper",
+        "tone": "gold",
+        "label": {
+          "vi": "Độ chia thước kẹp",
+          "en": "Caliper resolution"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-uncertainty",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo cả chồng giấy",
+          "en": "Stack measurement"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Bề dày trung bình",
+          "en": "Mean thickness"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở xưởng in, một tờ giấy mỏng hơn độ chia 0,1 mm. Kẹp nhiều tờ cùng loại giúp tổng bề dày dễ đọc hơn.",
+        "en": "At a print shop a sheet is thinner than the 0.1 mm scale division. Stacking similar sheets makes total thickness easier to read."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hàm đo kẹp 20 tờ, biểu diễn bằng 20 nét màu xen kẽ. Số đo tổng là 1,6 mm sau khi kiểm tra điểm không.",
+        "en": "The jaws hold 20 sheets shown as alternating lines. The stack measures 1.6 mm after checking zero."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử giấy phẳng, không có khe hở đáng kể và không bị ép mỏng đi.",
+    "en": "Assume flat sheets with negligible gaps or compression."
+  },
+  "check": {
+    "question": {
+      "vi": "Bề dày trung bình mỗi tờ là bao nhiêu?",
+      "en": "What is the mean thickness per sheet?"
+    },
+    "choices": [
+      {
+        "vi": "0,08 mm",
+        "en": "0.08 mm"
+      },
+      {
+        "vi": "0,8 mm",
+        "en": "0.8 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chia 1,6 mm cho 20 được 0,08 mm. Đây là trung bình của cả chồng, không phải số đo riêng từng tờ.",
+      "en": "Dividing 1.6 mm by 20 gives 0.08 mm. This is a stack average rather than an individual sheet reading."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đọc tổng lệch 0,1 mm, kết quả trung bình lệch bao nhiêu? So với khi chỉ kẹp 10 tờ.",
+    "en": "If the total reading is off by 0.1 mm, how far off is the mean? Compare with a stack of ten."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 5H90M10 55H90M18 5V55\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 6.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 8.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 11.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 13.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 16.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 18.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 21.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 23.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 26.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 28.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 31.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 33.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 36.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 38.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 41.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 43.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 46.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 48.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 51.0H80\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 53.5H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3512",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-diffraction",
+  "title": {
+    "vi": "Khép khẩu máy ảnh có luôn làm ảnh nét hơn?",
+    "en": "Does a smaller aperture always sharpen a photo?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-diffraction",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiễu xạ ánh sáng",
+          "en": "Diffraction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-lenses",
+        "tone": "blue",
+        "label": {
+          "vi": "Đốm ảnh của một điểm",
+          "en": "Point image"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Quan hệ tỉ lệ nghịch",
+          "en": "Inverse relationship"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Do nhiễu xạ, ảnh của một điểm sáng qua ống kính có kích thước hữu hạn. Khi khẩu rất nhỏ, đốm sáng có thể rộng hơn.",
+        "en": "Diffraction gives the image of a point a finite size. At very small apertures the spot can spread wider."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình cùng bước sóng và tiêu cự, đường kính đốm tỉ lệ nghịch với đường kính khẩu. Khe trên 12 mm, khe dưới 6 mm.",
+        "en": "At fixed wavelength and focal length the model spot diameter varies inversely with aperture diameter. The upper opening is 12 mm and the lower 6 mm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đoạn cam chỉ bề rộng đốm. Hình minh hoạ hai trường hợp riêng, bỏ qua các nguồn mờ khác.",
+    "en": "Orange marks spot width. The two separate cases ignore other sources of blur."
+  },
+  "check": {
+    "question": {
+      "vi": "Đốm trên rộng 4 micromét. Đốm dưới rộng bao nhiêu?",
+      "en": "The upper spot spans 4 micrometres. How wide is the lower one?"
+    },
+    "choices": [
+      {
+        "vi": "2 micromét",
+        "en": "2 micrometres"
+      },
+      {
+        "vi": "8 micromét",
+        "en": "8 micrometres"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đường kính khẩu giảm một nửa nên đường kính đốm tăng gấp đôi. Tích 12 × 4 bằng 6 × 8.",
+      "en": "Halving the aperture diameter doubles the spot diameter. The product 12 × 4 equals 6 × 8."
+    }
+  },
+  "apply": {
+    "vi": "Hai điểm trên ảnh cách nhau 6 micromét. Vẽ hai đốm tròn đường kính 4 rồi 8 micromét. Trường hợp nào chồng lên nhau?",
+    "en": "Two image points are 6 micrometres apart. Draw spots of diameter 4 then 8 micrometres. When do they overlap?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 4V12M12 24V29M12 34V42M12 48V56M88 4V56\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 18L88 15M12 18L88 21M12 45L88 39M12 45L88 51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 15V21M88 39V51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3513",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-electron-microscope",
+  "title": {
+    "vi": "Hai hạt bụi hay một vệt mờ trên bản in?",
+    "en": "Two dust grains or one blurred patch on a print?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-electron-microscope",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính hiển vi electron",
+          "en": "Electron microscope"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-diffraction",
+        "tone": "blue",
+        "label": {
+          "vi": "Giới hạn phân giải",
+          "en": "Resolution limit"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc đỉnh tín hiệu",
+          "en": "Read signal peaks"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bước sóng ngắn của electron có thể giúp phân biệt các chi tiết rất gần nhau. Độ phân giải còn phụ thuộc hệ tạo ảnh.",
+        "en": "Short electron wavelengths can help separate very close details. Resolution also depends on the imaging system."
+      }
+    ],
+    [
+      {
+        "vi": "Hai đồ thị quét cùng một hàng ngang qua hai hạt mẫu. Đường cam gộp thành một đỉnh rộng. Đường xanh có hai đỉnh với một hõm giữa.",
+        "en": "Two scans follow the same line across two sample grains. Orange merges into one broad peak. Teal has two peaks separated by a dip."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là vị trí, độ cao tính từ đường nền riêng là cường độ tín hiệu. Đây là hình mô phỏng.",
+    "en": "Horizontal position runs across each simulated plot. Height above each baseline represents signal intensity."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường nào cho thấy hai hạt tách biệt rõ hơn?",
+      "en": "Which trace distinguishes the two grains more clearly?"
+    },
+    "choices": [
+      {
+        "vi": "Đường cam",
+        "en": "Orange trace"
+      },
+      {
+        "vi": "Đường xanh",
+        "en": "Teal trace"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hõm giữa hai đỉnh xanh giúp phân biệt hai vị trí. Một đỉnh cam rộng chưa cho biết chắc có bao nhiêu hạt.",
+      "en": "The dip between teal peaks distinguishes two locations. One wide orange peak alone cannot establish the grain count."
+    }
+  },
+  "apply": {
+    "vi": "Nếu in riêng đường cam lớn gấp ba, số đỉnh có thay đổi không? Giải thích sự khác nhau giữa phóng to và phân giải.",
+    "en": "If the orange plot is printed three times larger, does its peak count change? Explain magnification versus resolution."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 25H94M6 53H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 25H22C36 25 36 6 50 6S64 25 78 25H94\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 53H24Q31 53 35 40Q40 28 46 45Q50 54 54 45Q60 28 65 40Q69 53 76 53H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
