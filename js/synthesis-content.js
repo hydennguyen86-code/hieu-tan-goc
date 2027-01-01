@@ -96184,5 +96184,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 48H42M58 48H90M10 28H42M58 18H90\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 28V48L21 43M26 48L31 43\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 18V48L69 43M74 48L79 43\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3538",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-climate",
+  "title": {
+    "vi": "Băng tan làm mặt biển nhận thêm bao nhiêu năng lượng?",
+    "en": "How much more energy does the sea absorb after ice melts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-climate",
+        "tone": "gold",
+        "label": {
+          "vi": "Băng và khí hậu",
+          "en": "Ice and climate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng phản xạ",
+          "en": "Reflected light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ hấp thụ",
+          "en": "Absorbed fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Băng sáng thường phản xạ nhiều ánh sáng hơn biển tối. Khi băng rút, mặt biển lộ ra có thể hấp thụ thêm năng lượng và góp phần làm ấm khu vực.",
+        "en": "Bright ice usually reflects more light than dark water. Retreating ice exposes water that can absorb more energy and contribute to local warming."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, mỗi hàng nhận 100 đơn vị. Băng ở trên phản xạ 80, biển bên dưới phản xạ 20. Cam là phần phản xạ, xanh là phần hấp thụ.",
+        "en": "Each model surface receives 100 units. Ice above reflects 80 and open water below reflects 20. Orange represents reflection and blue absorption."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét năng lượng ánh sáng tới hai vùng có cùng diện tích. Không tính nhiệt trao đổi với khí quyển.",
+    "en": "Compare sunlight on equal areas only. Heat exchange with the atmosphere is excluded."
+  },
+  "check": {
+    "question": {
+      "vi": "Biển hấp thụ nhiều hơn băng bao nhiêu đơn vị?",
+      "en": "How many more units does water absorb than ice?"
+    },
+    "choices": [
+      {
+        "vi": "80 đơn vị",
+        "en": "80 units"
+      },
+      {
+        "vi": "60 đơn vị",
+        "en": "60 units"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Băng hấp thụ 20, biển hấp thụ 80. Hiệu là 60. Số 80 là toàn bộ phần biển hấp thụ.",
+      "en": "Ice absorbs 20 and water 80. The difference is 60. The 80 is the entire amount absorbed by water."
+    }
+  },
+  "apply": {
+    "vi": "Một vùng có nửa diện tích băng và nửa diện tích biển nhận tổng cộng 100 đơn vị phân bố đều. Tính phần hấp thụ chung.",
+    "en": "An area split equally between ice and water receives 100 units evenly. Find the combined absorption."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 42H90\" fill=\"none\" stroke=\"#075985\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H74M10 42H26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3539",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-thermocouple",
+  "title": {
+    "vi": "Vì sao cảm biến ở trạm băng cho số âm?",
+    "en": "Why does the ice station sensor give a negative reading?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-thermocouple",
+        "tone": "gold",
+        "label": {
+          "vi": "Cặp nhiệt điện",
+          "en": "Thermocouple"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Mốc nhiệt độ",
+          "en": "Reference temperature"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Dấu của tín hiệu",
+          "en": "Signal sign"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cặp nhiệt điện ở cửa trạm so nhiệt độ bên ngoài với đầu tham chiếu trong nhà. Đổi bên nóng và lạnh có thể làm điện áp đổi dấu.",
+        "en": "A thermocouple compares outside temperature with an indoor reference. Swapping the hotter and colder sides can reverse the voltage sign."
+      }
+    ],
+    [
+      {
+        "vi": "Trục ngang là nhiệt độ ngoài trừ nhiệt độ tham chiếu. Theo quy ước dây nối này, hai chấm lần lượt là âm 20 °C ứng với âm 0,8 mV và dương 20 °C ứng với dương 0,8 mV.",
+        "en": "The horizontal axis is outside minus reference temperature. With this wiring the points are −20 °C at −0.8 mV and +20 °C at +0.8 mV."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đồ thị hiệu chuẩn giả định tuyến tính trong khoảng đang xét. Hai trục gặp nhau tại 0.",
+    "en": "The example calibration is linear over this range. The axes meet at zero."
+  },
+  "check": {
+    "question": {
+      "vi": "Đầu trong nhà ở 15 °C và máy báo âm 0,8 mV. Ngoài trời bao nhiêu độ?",
+      "en": "The reference is 15 °C and the meter reads −0.8 mV. What is the outside temperature?"
+    },
+    "choices": [
+      {
+        "vi": "Âm 5 °C",
+        "en": "−5 °C"
+      },
+      {
+        "vi": "Âm 20 °C",
+        "en": "−20 °C"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Âm 20 °C là độ chênh. Nhiệt độ ngoài bằng 15 trừ 20 tức âm 5 °C.",
+      "en": "Minus 20 degrees is the difference. Outside temperature is 15 minus 20 or −5 °C."
+    }
+  },
+  "apply": {
+    "vi": "Khi ngoài trời 5 °C và đầu trong nhà vẫn ở 15 °C, tìm tín hiệu bằng cách lấy trung điểm trên đồ thị.",
+    "en": "For 5 °C outside and 15 °C indoors, use the midpoint on the graph to find the signal."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M50 6V54\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 46L50 30L82 14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"46\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3540",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-freezedry",
+  "title": {
+    "vi": "Sấy thăng hoa giúp ba lô nhẹ hơn đến đâu?",
+    "en": "How much lighter is a pack with freeze-dried food?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-freezedry",
+        "tone": "gold",
+        "label": {
+          "vi": "Khẩu phần vùng cực",
+          "en": "Polar rations"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-states",
+        "tone": "blue",
+        "label": {
+          "vi": "Đá chuyển thành hơi",
+          "en": "Ice to vapour"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng mang theo",
+          "en": "Carried mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sấy thăng hoa, nước đá trong thực phẩm chuyển trực tiếp thành hơi. Bớt nước làm giảm khối lượng hàng vận chuyển.",
+        "en": "In freeze-drying, ice in the food turns directly into vapour. Removing water reduces the mass to transport."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh đầu dài 400 g gồm 100 g phần còn lại và 300 g nước được tách ra màu xanh dương. Hai thanh dưới biểu diễn riêng hai lượng ấy.",
+        "en": "The top bar represents 400 g including 100 g remaining and 300 g removed water in blue. The lower bars show the two masses separately."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử chỉ nước bị mất, bỏ qua bao bì. Trạm có sẵn nước để hoàn nguyên.",
+    "en": "Assume only water is lost and ignore packaging. Water for rehydration is available at the station."
+  },
+  "check": {
+    "question": {
+      "vi": "Mang tám phần khô thay cho tám phần ban đầu giảm được bao nhiêu kilôgam?",
+      "en": "How many kilograms are saved by carrying eight dried portions instead of eight original ones?"
+    },
+    "choices": [
+      {
+        "vi": "2,4 kg",
+        "en": "2.4 kg"
+      },
+      {
+        "vi": "0,8 kg",
+        "en": "0.8 kg"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi phần giảm 300 g. Tám phần giảm 2 400 g tức 2,4 kg. 0,8 kg là khối lượng khô còn mang.",
+      "en": "Each saves 300 g. Eight save 2,400 g or 2.4 kg. The remaining dried portions weigh 0.8 kg."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phải mang theo cả lượng nước đã tách để hoàn nguyên, lợi thế khối lượng thay đổi thế nào?",
+    "en": "If all the removed water must also be carried for rehydration, what happens to the mass advantage?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 12H90M30 48H90\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
