@@ -100672,5 +100672,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 44H42M58 44H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3589",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-action-reaction",
+  "title": {
+    "vi": "Vì sao đẩy đường về sau lại giúp bước tới?",
+    "en": "Why does pushing the path backwards help us move forwards?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-action-reaction",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực và phản lực",
+          "en": "Action and reaction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Ma sát nghỉ",
+          "en": "Static friction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Chọn vật xét",
+          "en": "Choosing the body"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi đạp chân lấy đà mà giày không trượt, đế giày đẩy mặt đường về sau bằng ma sát.",
+        "en": "During push off without slipping the sole pushes the path backwards through friction."
+      }
+    ],
+    [
+      {
+        "vi": "Mặt đường đẩy giày về trước. Khi tính tổng lực lên người và giày, chỉ lấy lực của đường trong cặp này.",
+        "en": "The path pushes the shoe forwards. For the person and shoes only the force from the path enters the sum from this pair."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên trên tác dụng lên giày, mũi tên dưới tác dụng lên đường.",
+    "en": "The upper arrow acts on the shoe and the lower on the path."
+  },
+  "check": {
+    "question": {
+      "vi": "Vì sao hai lực bằng nhau không triệt tiêu trên người?",
+      "en": "Why do these equal forces not cancel on the walker?"
+    },
+    "choices": [
+      {
+        "vi": "Chúng tác dụng lên hai vật khác nhau",
+        "en": "They act on different bodies"
+      },
+      {
+        "vi": "Lực phía trước luôn lớn hơn",
+        "en": "The forward force is always larger"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai lực cùng độ lớn và ngược hướng nhưng chỉ một lực tác dụng lên giày.",
+      "en": "The forces are equal and opposite but only one acts on the shoe."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ cặp lực tương tự khi người đang bước dùng gót giày để hãm chuyển động.",
+    "en": "Draw the corresponding pair when the walker uses the heel to slow down."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 30H91M34 9V22H70Q71 12 50 12V9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 26H82L76 21M82 26L76 29M50 36H18L24 32M18 36L24 41\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3590",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-autumn",
+  "title": {
+    "vi": "Cây nhận tín hiệu mùa thu từ độ dài đêm thế nào?",
+    "en": "How can night length signal autumn to a tree?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-autumn",
+        "tone": "gold",
+        "label": {
+          "vi": "Lá đổi màu",
+          "en": "Leaf colour change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-day-length",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ dài ngày",
+          "en": "Day length"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Tính giờ tối",
+          "en": "Hours of darkness"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở một số cây ôn đới, đêm dài dần góp phần khởi động quá trình lá già đi. Nhiệt độ cũng có ảnh hưởng.",
+        "en": "In some temperate trees increasing night length helps trigger leaf ageing. Temperature also matters."
+      }
+    ],
+    [
+      {
+        "vi": "Lần đầu Mặt Trời mọc lúc 6 giờ, lặn lúc 18 giờ. Lần sau mọc lúc 7 giờ, lặn lúc 17 giờ.",
+        "en": "First sunrise is at 6 am and sunset at 6 pm. Later sunrise is at 7 am and sunset at 5 pm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng dài 24 giờ. Cam là ban ngày, hai đoạn sẫm là thời gian trước lúc mọc và sau lúc lặn.",
+    "en": "Each row spans 24 hours. Orange denotes daylight and dark segments show time before sunrise and after sunset."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng thời gian ngoài ban ngày tăng bao nhiêu?",
+      "en": "How much longer is the time outside daylight?"
+    },
+    "choices": [
+      {
+        "vi": "1 giờ",
+        "en": "1 hour"
+      },
+      {
+        "vi": "2 giờ",
+        "en": "2 hours"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ngày giảm từ 12 xuống 10 giờ nên phần còn lại tăng từ 12 lên 14 giờ.",
+      "en": "Daylight falls from 12 to 10 hours so the remainder rises from 12 to 14 hours."
+    }
+  },
+  "apply": {
+    "vi": "Nếu một ngày khác có nắng từ 6 giờ đến 16 giờ, chỉ dựa vào độ dài ngày có phân biệt được với hàng dưới không?",
+    "en": "If sunrise is at 6 am and sunset at 4 pm, can day length alone distinguish it from the lower row?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H92M8 44H92\" fill=\"none\" stroke=\"#334155\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 16H71M32.5 44H67.5\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3591",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-tree",
+  "title": {
+    "vi": "Thông gần dương xỉ hay cây xoài hơn trên cây tiến hóa?",
+    "en": "Is pine closer to fern or mango on an evolutionary tree?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-tree",
+        "tone": "gold",
+        "label": {
+          "vi": "Tổ tiên chung",
+          "en": "Common ancestry"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-plants",
+        "tone": "blue",
+        "label": {
+          "vi": "Thực vật có hạt",
+          "en": "Seed plants"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Nhóm con",
+          "en": "Subset"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong ba đại diện, dương xỉ sinh sản bằng bào tử. Thông và xoài cùng thuộc nhóm thực vật có hạt.",
+        "en": "Among these representatives fern reproduces by spores. Pine and mango are seed plants."
+      }
+    ],
+    [
+      {
+        "vi": "Lần từ hai đầu nhánh về trái đến điểm gặp đầu tiên. Điểm đó biểu diễn tổ tiên chung gần nhất của cặp.",
+        "en": "Trace two tips left to their first meeting. It represents their most recent common ancestor."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trên xuống là dương xỉ, thông và xoài. Độ dài nét không biểu diễn số năm.",
+    "en": "Top to bottom are fern, pine and mango. Line lengths do not represent years."
+  },
+  "check": {
+    "question": {
+      "vi": "Nút cam bên phải có những hậu duệ nào trong hình?",
+      "en": "Which tips descend from the right orange node?"
+    },
+    "choices": [
+      {
+        "vi": "Dương xỉ và thông",
+        "en": "Fern and pine"
+      },
+      {
+        "vi": "Thông và xoài",
+        "en": "Pine and mango"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai nhánh dưới gặp nhau trước khi nhập với nhánh dương xỉ. Có hạt là đặc điểm chung của nhóm này.",
+      "en": "The lower branches meet before joining the fern lineage. Seeds are a shared feature of this group."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm cây cam cạnh xoài, nhóm thực vật có hạt trong hình sẽ gồm những cây nào?",
+    "en": "Add an orange tree next to mango. Which trees now form the seed plant group?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H32V10H90M32 30V41H60V29H90M60 41V51H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"51\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
