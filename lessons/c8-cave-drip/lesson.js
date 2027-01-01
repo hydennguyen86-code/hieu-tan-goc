@@ -439,7 +439,7 @@
                 q('Nước mưa nhỏ thẳng lên đá vôi, không qua đất, thì mạnh hay yếu hơn nước đã ngấm qua đất?', 'Is rain falling straight on limestone stronger or weaker than water that soaked through soil?')],
               [q('Lớn nhanh hơn một chút, vì đất mỏng nên nước mưa xuống tới hang mau hơn', 'Grow slightly faster, because thin soil lets rainwater reach the cave sooner'),
                 q('Nước xuống mau hơn, nhưng mỗi giọt mang theo nhiều hay ít đá đã tan?', 'Water arrives sooner, but does each drop carry more or less dissolved stone?')],
-              [q('Dễ lớn chậm lại: đất ít CO₂ nên nước hoà tan ít đá vôi, tới hang ít đá bám hơn trước', 'Likely slow down: less soil CO₂ dissolves less limestone, leaving less stone'),
+              [q('Dễ lớn chậm lại: đất ít CO₂ nên nước hoà tan ít đá vôi, tới hang ít đá bám hơn', 'Likely slow down: less soil CO₂ dissolves less limestone, so less stone is left inside'),
                 q('Ít rễ và lá mục làm đất nghèo CO₂, nước hoà tan ít CaCO₃ nên lượng đá bám ở nhũ giảm.', 'Fewer roots and leaves mean less soil CO₂, dissolving less CaCO₃ so stalactites grow slower.'), true]
             ],
             q('Rễ cây và lá mục là nguồn sinh CO₂ chính trong đất. Mất rừng làm đất nghèo CO₂, nước mưa hoà tan ít đá vôi hơn nên nhũ đá trong hang dễ lớn chậm lại.',
