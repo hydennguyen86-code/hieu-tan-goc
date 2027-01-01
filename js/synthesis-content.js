@@ -101992,5 +101992,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 37H70V50H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H70V23H10ZM10 37H65V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3604",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-photosynthesis",
+  "title": {
+    "vi": "Carbon trong sợi vải từ tre đến từ đâu?",
+    "en": "Where did the carbon in bamboo viscose come from?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-photosynthesis",
+        "tone": "gold",
+        "label": {
+          "vi": "Quang hợp",
+          "en": "Photosynthesis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-starch-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Tạo cellulose",
+          "en": "Building cellulose"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-viscose",
+        "tone": "green",
+        "label": {
+          "vi": "Sợi tái sinh",
+          "en": "Regenerated fibre"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lá tre dùng năng lượng ánh sáng để cố định carbon từ CO₂ vào chất hữu cơ. Cây dùng đường để tạo cellulose.",
+        "en": "Bamboo leaves use light energy to fix carbon from carbon dioxide into organic matter. The plant uses sugars to build cellulose."
+      }
+    ],
+    [
+      {
+        "vi": "Khi cellulose được tái sinh thành sợi, có thể lần ngược carbon trong mạch về nguồn khí ban đầu.",
+        "en": "When cellulose is regenerated as fibre, carbon in the chain can be traced back to its original gaseous source."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sáu chấm trên tượng trưng cho carbon từ sáu phân tử CO₂. Hàng dưới là sáu carbon trong một mắt xích cellulose.",
+    "en": "The upper dots represent carbon from six carbon dioxide molecules. Below are six carbons in one cellulose repeat unit."
+  },
+  "check": {
+    "question": {
+      "vi": "Ánh sáng cung cấp gì cho quá trình này?",
+      "en": "What does light supply to this process?"
+    },
+    "choices": [
+      {
+        "vi": "Nguyên tử carbon",
+        "en": "Carbon atoms"
+      },
+      {
+        "vi": "Năng lượng",
+        "en": "Energy"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi CO₂ có một carbon. Ánh sáng cung cấp năng lượng để cây tổng hợp chất hữu cơ.",
+      "en": "Each carbon dioxide molecule has one carbon. Light provides energy for organic synthesis."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ đếm carbon trong ba mắt xích cellulose, cần lần về bao nhiêu phân tử CO₂?",
+    "en": "Counting just the carbon in three cellulose units, how many carbon dioxide molecules do they trace back to?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"43\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"57\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"43\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"57\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><path d=\"M50 20V38L45 33M50 38L55 33\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3605",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-bamboo",
+  "title": {
+    "vi": "Hai nhóm tre có trùng mùa hoa lần nữa không?",
+    "en": "When might two bamboo groups flower together again?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-bamboo",
+        "tone": "gold",
+        "label": {
+          "vi": "Chu kì ra hoa",
+          "en": "Flowering cycles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-gcd-lcm",
+        "tone": "blue",
+        "label": {
+          "vi": "Bội chung",
+          "en": "Common multiples"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Lịch theo dõi",
+          "en": "Observation calendar"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Giả sử các thế hệ tre kế tiếp của hai nhóm ra hoa đều đặn sau 20 và 40 năm. Cả hai cùng ra hoa năm gốc.",
+        "en": "Suppose successive generations in two bamboo groups flower every 20 and 40 years. Both flower in the starting year."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi mốc trùng phải là bội của cả hai chu kì. Đây là lịch giả định cho các thế hệ, không phải một cây sống qua nhiều lần ra hoa.",
+        "en": "Shared dates are multiples of both periods. This model tracks generations, not one plant flowering repeatedly."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai dòng cùng bắt đầu ở năm 0 và kết thúc ở năm 80. Chấm đánh dấu mùa hoa.",
+    "en": "Both rows run from year 0 to 80. Dots mark flowering years."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau năm gốc, lần trùng đầu tiên cách bao lâu?",
+      "en": "How long after the start is the first repeat coincidence?"
+    },
+    "choices": [
+      {
+        "vi": "40 năm",
+        "en": "40 years"
+      },
+      {
+        "vi": "20 năm",
+        "en": "20 years"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Năm 20 chỉ nhóm xanh ra hoa. Năm 40 là bội chung dương nhỏ nhất.",
+      "en": "Only teal flowers in year 20. Forty is the least positive common multiple."
+    }
+  },
+  "apply": {
+    "vi": "Nếu nhóm cam bắt đầu trễ 10 năm nhưng giữ chu kì cũ, còn mốc trùng nào không?",
+    "en": "If orange starts ten years later with its original period, can any dates coincide?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3606",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-viscose",
+  "title": {
+    "vi": "Vải có tỉ lệ viscose cao hơn có luôn dùng nhiều sợi hơn?",
+    "en": "Does a higher viscose percentage always mean more viscose?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-viscose",
+        "tone": "gold",
+        "label": {
+          "vi": "Cellulose tái sinh",
+          "en": "Regenerated cellulose"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-materials",
+        "tone": "blue",
+        "label": {
+          "vi": "Vải pha",
+          "en": "Blended fabric"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng sợi",
+          "en": "Fibre mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Viscose là sợi cellulose tái sinh. Khi pha sợi, nhãn có thể ghi phần trăm khối lượng từng loại.",
+        "en": "Viscose is regenerated cellulose fibre. Blend labels can show each fibre type by mass."
+      }
+    ],
+    [
+      {
+        "vi": "Khăn trên nặng 200 g với 60% viscose. Khăn dưới nặng 125 g với 80% viscose.",
+        "en": "The upper towel weighs 200 g with 60% viscose. The lower weighs 125 g with 80% viscose."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi thanh là toàn bộ một khăn. Xanh chỉ tỉ lệ viscose, không phải số gam.",
+    "en": "Each bar represents one whole towel. Teal shows viscose percentage rather than grams."
+  },
+  "check": {
+    "question": {
+      "vi": "Khăn nào có nhiều gam viscose hơn?",
+      "en": "Which towel has more grams of viscose?"
+    },
+    "choices": [
+      {
+        "vi": "Khăn trên",
+        "en": "Upper towel"
+      },
+      {
+        "vi": "Khăn dưới",
+        "en": "Lower towel"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "60% của 200 g là 120 g. 80% của 125 g là 100 g.",
+      "en": "60% of 200 g is 120 g. 80% of 125 g is 100 g."
+    }
+  },
+  "apply": {
+    "vi": "Khăn chứa 80% viscose phải nặng bao nhiêu để có đúng 120 g viscose?",
+    "en": "How much must an 80% viscose towel weigh to contain exactly 120 g of viscose?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H58M10 44H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
