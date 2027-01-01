@@ -98032,5 +98032,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"16\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"16\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3559",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-ladder",
+  "title": {
+    "vi": "Vì sao hai mũi tên ngang trên thang ngược chiều?",
+    "en": "Why do the horizontal ladder arrows oppose each other?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-ladder",
+        "tone": "gold",
+        "label": {
+          "vi": "Thang đứng yên",
+          "en": "Stationary ladder"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Ma sát nghỉ",
+          "en": "Static friction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vectors",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng vectơ lực ngang",
+          "en": "Horizontal force sum"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình tường nhẵn, tường đẩy đầu thang sang trái. Ma sát nghỉ ở sàn tác dụng lên chân thang sang phải.",
+        "en": "In a smooth wall model the wall pushes the top left. Static floor friction pushes the foot right."
+      }
+    ],
+    [
+      {
+        "vi": "Hai lực ngang duy nhất phải có tổng bằng không khi thang đứng yên. Chọn chiều phải là chiều dương.",
+        "en": "The only two horizontal forces must sum to zero at rest. Take right as positive."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ vẽ hai lực ngang tác dụng lên thang. Các lực thẳng đứng được lược đi.",
+    "en": "Only horizontal forces on the ladder are drawn. Vertical forces are omitted."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu tường tác dụng lực −30 N theo phương ngang thì ma sát có giá trị nào?",
+      "en": "If the horizontal wall force is −30 N, what is the signed friction force?"
+    },
+    "choices": [
+      {
+        "vi": "+30 N",
+        "en": "+30 N"
+      },
+      {
+        "vi": "−30 N",
+        "en": "−30 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổng −30 + 30 bằng 0. Hai lực cùng chiều sẽ làm tổng khác 0.",
+      "en": "The sum −30 + 30 is zero. Forces in the same direction would give a nonzero sum."
+    }
+  },
+  "apply": {
+    "vi": "Hai lực này có phải cặp lực và phản lực không? Hãy xác định vật nhận từng lực.",
+    "en": "Are these an action and reaction pair? Identify the body receiving each force."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 51H84V5M26 51L84 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 10H53L59 5M53 10L59 15M26 51H57L51 46M57 51L51 56\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3560",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-breaker",
+  "title": {
+    "vi": "Hai máy chạy trùng giờ làm dòng điện thay đổi thế nào?",
+    "en": "How does overlapping machine use change current?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-breaker",
+        "tone": "gold",
+        "label": {
+          "vi": "Dòng điện qua aptomat",
+          "en": "Breaker current"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai tải song song",
+          "en": "Parallel loads"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đồ thị theo thời gian",
+          "en": "Time plot"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình nguồn một chiều, máy A lấy 4 A và máy B lấy 5 A. Dòng qua aptomat chung bằng tổng dòng các nhánh đang chạy.",
+        "en": "In a DC model machine A draws 4 A and B draws 5 A. The common breaker carries the sum of active branch currents."
+      }
+    ],
+    [
+      {
+        "vi": "Từ trái sang phải là lúc chỉ A chạy, cả hai chạy rồi chỉ B chạy. Đường cam đánh dấu 6 A.",
+        "en": "From left to right A runs alone, both run, then B runs alone. Orange marks 6 A."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ cao mỗi đoạn xanh biểu diễn dòng tổng. Đồ thị mô tả tải yêu cầu trước khi xét cơ chế ngắt.",
+    "en": "Teal height gives total current demand before accounting for any trip."
+  },
+  "check": {
+    "question": {
+      "vi": "Đoạn giữa vượt đường cam bao nhiêu?",
+      "en": "How far above the orange line is the middle segment?"
+    },
+    "choices": [
+      {
+        "vi": "1 A",
+        "en": "1 A"
+      },
+      {
+        "vi": "3 A",
+        "en": "3 A"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai cùng chạy cần 4 + 5 = 9 A. Hiệu là 9 − 6 = 3 A. Hình không cho thời điểm ngắt.",
+      "en": "Combined demand is 4 + 5 = 9 A. The excess is 9 − 6 = 3 A. The graph gives no trip time."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại đồ thị nhu cầu nếu B chỉ bắt đầu sau khi A dừng. Đỉnh mới nằm ở đâu?",
+    "en": "Redraw demand if B starts only after A stops. Where is the new peak?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 52H94M8 52V6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 28H91\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 36H35V16H61V32H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3561",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-corrosion",
+  "title": {
+    "vi": "Vì sao vết xước nhỏ trên kệ thép đáng chú ý?",
+    "en": "Why does a small scratch on a steel shelf matter?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-corrosion",
+        "tone": "gold",
+        "label": {
+          "vi": "Ăn mòn thép",
+          "en": "Steel corrosion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-metals",
+        "tone": "blue",
+        "label": {
+          "vi": "Lớp sơn cách li",
+          "en": "Paint barrier"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh có đối chứng",
+          "en": "Controlled comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sơn kín hạn chế nước và oxygen tiếp xúc với thép. Khe xước xuyên lớp sơn làm lộ thép.",
+        "en": "Intact paint limits contact between steel and water and oxygen. A scratch through the paint exposes steel."
+      }
+    ],
+    [
+      {
+        "vi": "So hai mẫu thép cùng loại, cùng độ ẩm và thời gian. Chỉ mẫu bên phải có khe xước.",
+        "en": "Compare matching steel samples at the same humidity for equal times. Only the right sample has a scratch."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xám là thép, xanh lục là sơn, xanh lam là nước. Hình cắt ngang đã phóng đại.",
+    "en": "Grey is steel, teal is paint and blue is water. The cross section is enlarged."
+  },
+  "check": {
+    "question": {
+      "vi": "Vị trí nào dễ xuất hiện gỉ trước trong mô hình này?",
+      "en": "Where is rust more likely to appear first in this model?"
+    },
+    "choices": [
+      {
+        "vi": "Dưới phần sơn kín bên trái",
+        "en": "Under intact paint on the left"
+      },
+      {
+        "vi": "Tại khe xước bên phải",
+        "en": "At the right scratch"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khe hở cho nước và oxygen tiếp cận thép trực tiếp. Dự đoán này giả định lớp sơn còn lại nguyên vẹn.",
+      "en": "The gap admits water and oxygen directly to steel. This prediction assumes all other paint stays intact."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ mẫu bên phải ở sát biển, vì sao khó tách riêng tác động của vết xước?",
+    "en": "If only the right sample is near the sea, why is the effect of the scratch harder to isolate?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 27H45V45H7ZM55 27H93V45H55Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 24H45M55 24H69M79 24H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"17\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"74\" cy=\"20\" r=\"5\" fill=\"#0284c7\"/></svg>"
+  }
 }
 ];
