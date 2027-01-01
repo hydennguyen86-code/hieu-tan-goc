@@ -1261,6 +1261,8 @@
     S('b8-ec-components', 'b8-ecosystem', 'quần thể, quần xã, hệ sinh thái và ba nhóm sinh vật', 'levels of organisation and ecosystem roles', 'p-roles p-ecosystem p-no-decomposers a-compost a-levels-link'),
     S('b8-ec-chains', 'b8-ecosystem', 'chuỗi thức ăn, chiều mũi tên và bậc tiêu thụ', 'food chains, arrow direction and consumer levels', 'c-arrow p-arrow-error p-pond-order p-level a-photosynthesis'),
     S('b8-ec-web-balance', 'b8-ecosystem', 'lưới thức ăn, cân bằng tự nhiên và đa dạng sinh học', 'food webs, natural balance and biodiversity', 'c-spray p-no-frogs a-natural-enemy a-diverse b8-eco-whatif-drought-rice'),
+    S('b8-vt-why', 'b8-drongo', 'một con chim nhỏ làm sao đuổi được chim lớn và chuyện đó có lợi gì cho nó', 'how a small drongo drives off a kite many times its size', 'b8vt-c1 b8vt-p1 b8vt-p2 b8vt-p3 b8vt-a1'),
+    S('b8-vt-act', 'b8-drongo', 'tính khối lượng côn trùng một đôi chèo bẻo ăn trong tháng, đọc bảng bốn ruộng và chọn ruộng hợp', 'working out the insects a pair of drongos eats in a month, reading a table of four fields and choosing one', 'b8vt-c2 b8vt-p4 b8vt-p5 b8vt-p6 b8vt-a2 b8vt-a3'),
     S('b8-en-balance', 'b8-environment', 'cân bằng tự nhiên và khống chế sinh học', 'natural balance and biological control', 'b8-en-c1 b8-en-p1 b8-en-p2 b8-en-a1 b8-en-whatif-duck-snails'),
     S('b8-en-impact', 'b8-environment', 'tác động của con người, ô nhiễm và biến đổi khí hậu', 'human impact, pollution and climate change', 'b8-en-c2 b8-en-p4 b8-en-p6 b8-en-a4 b8-en-err-instant-recovery'),
     S('b8-aq-read', 'b8-air-quality', 'đọc biểu đồ VN_AQI theo giờ và xếp chỉ số vào đúng mức', 'reading hourly VN_AQI charts and placing readings in bands', 'b8aq-p1 b8aq-p2 b8aq-a1 b8aq-a3'),
