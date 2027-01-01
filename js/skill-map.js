@@ -1874,6 +1874,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-gd-why', 'p8-mud-sled', 'vì sao cùng một người mà đi chân thì lún, quỳ trên ván thì lướt', 'how a plank lets a fisher glide over mud that swallows a leg', 'p8gd-c1 p8gd-p1 p8gd-p2 p8gd-p3 p8gd-a1'),
+    S('p8-gd-act', 'p8-mud-sled', 'tính áp suất của chiếc ván chở nặng, đọc bảng bốn tấm ván và chọn tấm đạt', 'working out the pressure of a loaded mud sled, reading a table of four planks and choosing one', 'p8gd-c2 p8gd-p4 p8gd-p5 p8gd-p6 p8gd-a2 p8gd-a3'),
     S('p8-km-why', 'p8-pressure-cooker', 'vì sao cùng một mớ xương mà nồi áp suất hầm mau mềm hơn nồi thường', 'why meat softens so much faster in a pressure cooker and why the little weight hisses', 'p8km-c1 p8km-p1 p8km-p2 p8km-p3 p8km-a1'),
     S('p8-km-act', 'p8-pressure-cooker', 'tính quả tạ nhỏ cần nặng bao nhiêu, đọc bảng bốn cái nồi và chọn nồi đạt', 'working out how heavy the little weight must be, reading a table of four cookers and choosing one', 'p8km-c2 p8km-p4 p8km-p5 p8km-p6 p8km-a2 p8km-a3'),
     S('p8-ph-why', 'p8-truck-hiss', 'vì sao xe buýt, xe tải lớn cứ dừng là nghe tiếng xì, còn xe máy thì không', 'why big trucks and buses let out a long hiss when the driver lets go of the brake', 'p8ph-c1 p8ph-p1 p8ph-p2 p8ph-p3 p8ph-a1'),
