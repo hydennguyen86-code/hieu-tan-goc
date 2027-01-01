@@ -94336,5 +94336,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 10H44V48H6Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 7h19v19h-19Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M52 32h19v19h-19Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 7h19v19h-19Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 32h19v19h-19Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 5V53M71 49L74 53L77 49\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3517",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-free-fall",
+  "title": {
+    "vi": "Giọt mưa có tăng tốc mãi khi rơi không?",
+    "en": "Does a falling raindrop keep speeding up?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-free-fall",
+        "tone": "gold",
+        "label": {
+          "vi": "Rơi tự do",
+          "en": "Free fall"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-drag",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực cản không khí",
+          "en": "Air resistance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc tốc độ",
+          "en": "Read speed"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình chỉ có trọng lực, tốc độ tăng đều khi thả từ nghỉ. Giọt nước thật còn chịu lực cản của không khí.",
+        "en": "With gravity alone a drop released from rest gains speed steadily. A real drop also encounters air resistance."
+      }
+    ],
+    [
+      {
+        "vi": "Ở giây 0 đến 4, đường cam cho tốc độ 0, 10, 20, 30, 40. Đường xanh mô phỏng có lực cản ghi 0, 8, 12, 14, 14. Đơn vị là mét mỗi giây.",
+        "en": "At seconds 0 through 4 the orange speeds are 0, 10, 20, 30, 40. The simulated teal readings with drag are 0, 8, 12, 14, 14. Units are metres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là đồ thị tốc độ, không phải độ cao. Số liệu minh hoạ đã làm tròn.",
+    "en": "The graph shows speed, not height. The example readings are rounded."
+  },
+  "check": {
+    "question": {
+      "vi": "Đoạn xanh nằm ngang cuối hình cho thấy điều gì?",
+      "en": "What does the final flat teal segment indicate?"
+    },
+    "choices": [
+      {
+        "vi": "Giọt vẫn rơi với tốc độ gần như không đổi",
+        "en": "The drop still falls at nearly constant speed"
+      },
+      {
+        "vi": "Giọt đứng yên",
+        "en": "The drop has stopped"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tốc độ vẫn khoảng 14 mét mỗi giây. Khi lực cản gần cân bằng trọng lực, gia tốc rất nhỏ.",
+      "en": "Speed remains about 14 metres per second. When drag nearly balances weight, acceleration is small."
+    }
+  },
+  "apply": {
+    "vi": "Nếu giữ tốc độ cuối thêm hai giây, giọt đi được bao xa? So với việc đứng yên.",
+    "en": "If that final speed lasts two more seconds, how far does the drop travel? Compare with being stationary."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L30 42L50 38L70 36L90 36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"50\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"42\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3518",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-lightningrod",
+  "title": {
+    "vi": "Đỉnh xung cao hơn có luôn chuyển nhiều điện tích hơn?",
+    "en": "Does a higher pulse always carry more charge?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-lightningrod",
+        "tone": "gold",
+        "label": {
+          "vi": "Xung dòng điện",
+          "en": "Current pulse"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-current",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện lượng",
+          "en": "Transferred charge"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích hình chữ nhật",
+          "en": "Rectangle area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dòng điện trong một tia sét biến đổi rất nhanh. Bảo tàng dùng hai xung chữ nhật đơn giản để giải thích cách đọc bản ghi.",
+        "en": "Lightning current changes rapidly. A museum uses two simple rectangular pulses to explain a recording."
+      }
+    ],
+    [
+      {
+        "vi": "Xung cam cao 4 đơn vị dòng và dài 2 đơn vị thời gian. Xung xanh cao 2 và dài 4. Điện lượng mỗi xung tỉ lệ với diện tích bên dưới.",
+        "en": "Orange has height 4 current units and width 2 time units. Teal has height 2 and width 4. Charge is proportional to area under each pulse."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ so điện lượng trong hình mô phỏng, không suy ra mức độ nguy hiểm.",
+    "en": "Compare charge in this simulation only. The chart does not assess danger."
+  },
+  "check": {
+    "question": {
+      "vi": "Xung nào chuyển nhiều điện tích hơn?",
+      "en": "Which pulse transfers more charge?"
+    },
+    "choices": [
+      {
+        "vi": "Xung cam",
+        "en": "The orange pulse"
+      },
+      {
+        "vi": "Hai xung bằng nhau",
+        "en": "Both transfer equal charge"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tích 4 × 2 và 2 × 4 đều bằng 8. Đỉnh cao hơn được bù bởi thời gian ngắn hơn.",
+      "en": "Both 4 × 2 and 2 × 4 equal 8. The taller peak is offset by a shorter duration."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ xung thứ ba có chiều cao 1 và cùng điện lượng. Cần chiều rộng bao nhiêu đơn vị?",
+    "en": "Draw a third pulse of height 1 carrying the same charge. How many time units wide must it be?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M10 8V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50H22V10H38V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 50H52V30H84V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3519",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-aurora",
+  "title": {
+    "vi": "Vì sao một dải cực quang có cả màu xanh và đỏ?",
+    "en": "Why can one aurora have both green and red light?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-aurora",
+        "tone": "gold",
+        "label": {
+          "vi": "Cực quang",
+          "en": "Aurora"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-spectra",
+        "tone": "blue",
+        "label": {
+          "vi": "Vạch phát xạ",
+          "en": "Emission lines"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc thang bước sóng",
+          "en": "Wavelength scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hạt mang điện truyền năng lượng cho các hạt khí trên cao. Khi trở về mức năng lượng thấp hơn, chúng có thể phát ánh sáng với những bước sóng đặc trưng.",
+        "en": "Charged particles transfer energy to gas particles high above Earth. Transitions to lower energy levels can emit characteristic wavelengths."
+      }
+    ],
+    [
+      {
+        "vi": "Ba vạch minh hoạ gần 428, 558 và 630 nm. Hai vạch xanh và đỏ có thể cùng do nguyên tử oxygen phát ra ở các chuyển mức khác nhau.",
+        "en": "Three example lines lie near 428, 558 and 630 nm. Atomic oxygen can emit both green and red through different transitions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch chia trên trục lần lượt là 400, 520 và 640 nm. Độ cao nét không chỉ độ sáng.",
+    "en": "Axis ticks mark 400, 520 and 640 nm. Line height does not indicate brightness."
+  },
+  "check": {
+    "question": {
+      "vi": "Vạch đỏ có bước sóng dài hơn vạch xanh khoảng bao nhiêu?",
+      "en": "About how much longer is the red wavelength than the green one?"
+    },
+    "choices": [
+      {
+        "vi": "130 nm",
+        "en": "130 nm"
+      },
+      {
+        "vi": "72 nm",
+        "en": "72 nm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy 630 trừ 558 được 72 nm. Khoảng 130 nm nằm giữa vạch tím và vạch xanh.",
+      "en": "Subtracting 558 from 630 gives 72 nm. The 130 nm gap is between violet and green."
+    }
+  },
+  "apply": {
+    "vi": "Đánh dấu 600 nm trên trục. Nó gần vạch đỏ hay xanh hơn? Kiểm tra bằng hai hiệu.",
+    "en": "Mark 600 nm on the axis. Is it closer to red or green? Check both differences."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 46H90M10 42V50M50 42V50M90 42V50\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19.33 12V40\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62.67 12V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86.67 12V40\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
