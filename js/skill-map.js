@@ -1370,7 +1370,9 @@
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
-    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
+    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-bg-why', 'p8-float-riceball', 'vì sao cùng một viên bánh mà lúc chìm lúc nổi', 'why the same rice ball sinks first and floats later', 'p8bg-c1 p8bg-p1 p8bg-p2 p8bg-p3 p8bg-a1'),
+    S('p8-bg-act', 'p8-float-riceball', 'tính viên bánh nở thêm bao nhiêu, đọc bảng bốn công thức bột và chọn loại hợp', 'working out how much a rice ball swells in the pot, reading a table of four dough recipes and choosing one', 'p8bg-c2 p8bg-p4 p8bg-p5 p8bg-p6 p8bg-a2 p8bg-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
