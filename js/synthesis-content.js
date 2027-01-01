@@ -128392,5 +128392,93 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24H30M10 55H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3904",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-crispr",
+  "title": {
+    "vi": "Một dấu hiệu khác đi có đủ chứng minh nguyên nhân?",
+    "en": "Does a changed feature prove its cause?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-crispr",
+        "tone": "gold",
+        "label": {
+          "vi": "Triển lãm CRISPR",
+          "en": "CRISPR exhibit"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-mutation",
+        "tone": "blue",
+        "label": {
+          "vi": "Biến đổi và nguyên nhân",
+          "en": "Change and cause"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Điều kiện cần kiểm tra",
+          "en": "Check the evidence"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong triển lãm về chỉnh sửa gene, một thẻ mô tả sự khác biệt ở DNA. Chỉ biết có khác biệt chưa cho biết nó xuất hiện bằng cách nào.",
+        "en": "At a gene editing exhibit a card describes a DNA difference. The difference alone does not establish how it arose."
+      }
+    ],
+    [
+      {
+        "vi": "Phân loại thẻ theo hai câu hỏi độc lập. Có ghi nhận sự khác biệt không? Có hồ sơ xác nhận nguyên nhân không?",
+        "en": "Classify each card using two independent questions. Is a difference reported? Is its cause documented?"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên có ghi khác biệt, hàng dưới không ghi. Cột trái có hồ sơ nguyên nhân, cột phải không có. Màu xanh đánh dấu ô đủ cả hai loại thông tin.",
+    "en": "Top reports a difference and bottom does not. Left has documentation of cause and right lacks it. Teal marks the cell with both kinds of information."
+  },
+  "check": {
+    "question": {
+      "vi": "Thẻ chỉ ghi nhận khác biệt, chưa có hồ sơ nguyên nhân, nằm ở đâu?",
+      "en": "Where does a card reporting a difference without evidence of cause belong?"
+    },
+    "choices": [
+      {
+        "vi": "Ô trên bên trái.",
+        "en": "Upper left."
+      },
+      {
+        "vi": "Ô trên bên phải.",
+        "en": "Upper right."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thẻ thỏa điều kiện hàng trên nhưng thiếu bằng chứng của cột trái. Không thể tự gán nguyên nhân cho khác biệt đó.",
+      "en": "The card meets the top row condition but lacks the evidence for the left column. Its cause cannot be assumed."
+    }
+  },
+  "apply": {
+    "vi": "Viết lại chú thích cho ô trên bên phải thành hai câu ngắn. Câu đầu nêu điều đã biết, câu sau nêu điều chưa xác định.",
+    "en": "Write two sentences for the upper right cell. State what is known first and what remains undetermined second."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 8H93V52H7ZM7 30H93M50 8V52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"19\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"19\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"41\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"41\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
