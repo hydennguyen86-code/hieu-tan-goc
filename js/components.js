@@ -8,14 +8,15 @@
   var t = KL.t, I = KL.i18n;
   var mounted = [];
 
-  /** h('div.card.big', {id:'x', onclick: fn}, [child, 'text', null]) */
+  /** h('div.card.big', {id:'x', onclick: fn}, [child, 'text', null])
+   *  Event names are lower-cased: the browser fires "click", so onClick must not listen for "Click". */
   function h(spec, attrs, children) {
     var parts = spec.split('.'), el = doc.createElement(parts[0] || 'div');
     if (parts.length > 1) el.className = parts.slice(1).join(' ');
     if (attrs) Object.keys(attrs).forEach(function (k) {
       var v = attrs[k];
       if (v == null || v === false) return;
-      if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
       else if (k === 'text') el.textContent = v;
       else if (k === 'className') el.setAttribute('class', v);   // widgets write both names; an attribute called "className" paints nothing
       else if (v === true) el.setAttribute(k, '');
