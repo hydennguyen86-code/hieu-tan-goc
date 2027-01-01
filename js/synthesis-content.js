@@ -120472,5 +120472,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 6H88V22H12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 22H88V38H12Z\" fill=\"#fef3c7\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 38H88V54H12Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3814",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-ferment",
+  "title": {
+    "vi": "Ổ bánh to hơn có nhất thiết nặng hơn?",
+    "en": "Must a larger loaf weigh more?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-ferment",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí trong bánh mì",
+          "en": "Gas in bread"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng riêng trung bình",
+          "en": "Bulk density"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So cùng khối lượng",
+          "en": "Compare equal masses"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khí carbon dioxide do nấm men tạo ra góp phần hình thành các lỗ trong bánh.",
+        "en": "Carbon dioxide from yeast helps form pockets in bread."
+      }
+    ],
+    [
+      {
+        "vi": "Thể tích cả khối gồm cả lỗ khí. Với cùng khối lượng, khối có thể tích lớn hơn có khối lượng riêng trung bình thấp hơn.",
+        "en": "Bulk volume includes air pockets. At equal mass, a larger volume means lower bulk density."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai miếng cùng đáy, mỗi miếng 60 g. Thể tích lần lượt là 120 và 160 cm³. Các lỗ trắng chỉ minh họa.",
+    "en": "Both pieces have equal bases and weigh 60 g each. Volumes are 120 and 160 cm³. White pockets are illustrative."
+  },
+  "check": {
+    "question": {
+      "vi": "Khối lượng riêng trung bình của miếng phải bằng bao nhiêu phần trăm miếng trái?",
+      "en": "What percentage of the left density is the right density?"
+    },
+    "choices": [
+      {
+        "vi": "125%",
+        "en": "125%"
+      },
+      {
+        "vi": "75%",
+        "en": "75%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng tử số 60 nên tỉ số hai mật độ bằng 120 chia 160, tức 0,75.",
+      "en": "With the same numerator of 60 the density ratio equals 120 divided by 160, or 0.75."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ép miếng phải còn 120 cm³ mà không mất khối lượng, đại lượng nào trở nên bằng nhau? Có suy ra hai miếng có cùng số lỗ không?",
+    "en": "Compress the right piece to 120 cm³ without mass loss. What becomes equal? Does that imply equal pocket counts?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 20H38V50H8ZM55 10H85V50H55Z\" fill=\"#fef3c7\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"30\" r=\"3\" fill=\"#fff\"/><circle cx=\"27\" cy=\"42\" r=\"3\" fill=\"#fff\"/><circle cx=\"65\" cy=\"18\" r=\"3\" fill=\"#fff\"/><circle cx=\"78\" cy=\"25\" r=\"3\" fill=\"#fff\"/><circle cx=\"64\" cy=\"31\" r=\"3\" fill=\"#fff\"/><circle cx=\"75\" cy=\"41\" r=\"3\" fill=\"#fff\"/></svg>"
+  }
+},
+{
+  "id": "s3815",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-carbonyl",
+  "title": {
+    "vi": "Nhóm carbonyl nằm ở đâu trong đường glucose mạch hở?",
+    "en": "Where is the carbonyl in open chain glucose?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-carbonyl",
+        "tone": "gold",
+        "label": {
+          "vi": "Carbon liên kết đôi với oxygen",
+          "en": "Carbon double bonded to oxygen"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-glucose",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạch sáu carbon",
+          "en": "Six carbon chain"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đánh số vị trí",
+          "en": "Index the positions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong glucose mạch hở, carbon của nhóm aldehyde liên kết với một H và nằm ở đầu mạch.",
+        "en": "In open chain glucose the aldehyde carbon bonds to a hydrogen and sits at a chain end."
+      }
+    ],
+    [
+      {
+        "vi": "Đánh số từ đầu aldehyde để so vị trí nhóm carbonyl với fructose mạch hở.",
+        "en": "Number from the aldehyde end to compare the carbonyl position with open chain fructose."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sáu chấm trên hàng ngang là carbon. Chấm lam là O, xám là H. Hình lược bỏ các nhóm khác và chỉ biểu diễn dạng mạch hở.",
+    "en": "Six horizontal dots are carbons. Blue is O and grey is H. Other groups are omitted and only the open chain is shown."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi đếm sáu carbon của glucose, có tính chấm cam không?",
+      "en": "Does the orange dot count among the six carbons of glucose?"
+    },
+    "choices": [
+      {
+        "vi": "Có, đó là carbon số 1.",
+        "en": "Yes, it is carbon 1."
+      },
+      {
+        "vi": "Không, nhóm aldehyde có thêm một carbon ngoài sáu carbon.",
+        "en": "No, the aldehyde adds a seventh carbon."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Kí hiệu CHO đã chứa một carbon. Năm carbon còn lại nằm về bên phải.",
+      "en": "CHO already includes one carbon. The other five are to its right."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng vị trí C=O cho glucose và fructose mạch hở. Ở fructose, C=O nằm tại C2. Đếm số carbon gắn trực tiếp với mỗi carbonyl.",
+    "en": "Tabulate C=O positions for open chain glucose and fructose. In fructose it is at C2. Count carbon neighbours of each carbonyl carbon."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30H87M12 26V8M16 26V8M12 30L6 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"7\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"6\" cy=\"43\" r=\"3\" fill=\"#64748b\"/></svg>"
+  }
+},
+{
+  "id": "s3816",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-maillard",
+  "title": {
+    "vi": "Vỏ bánh sẫm màu nhanh nhất ở khoảng nào?",
+    "en": "When does the crust darken fastest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-maillard",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản ứng Maillard",
+          "en": "Maillard reaction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-rate",
+        "tone": "blue",
+        "label": {
+          "vi": "Tốc độ thay đổi",
+          "en": "Rate of change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc đoạn dốc",
+          "en": "Read the slope"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường khử và nhóm amino có thể tạo sản phẩm có màu. Màu còn chịu ảnh hưởng của các quá trình khác.",
+        "en": "Reducing sugars and amino groups can form coloured products. Other processes also affect colour."
+      }
+    ],
+    [
+      {
+        "vi": "Theo dõi chỉ số sẫm màu trong các khoảng bằng nhau để so tốc độ đổi màu, không suy trực tiếp ra tốc độ một phản ứng riêng.",
+        "en": "Compare darkening over equal intervals without treating colour as the rate of a single reaction."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai vỏ bánh giả lập ở phút 0, 1, 2, 3. Cam có chỉ số 0, 2, 6, 10. Xanh có 0, 1, 2, 4.",
+    "en": "Simulated crust scores at minutes 0, 1, 2, 3 are 0, 2, 6, 10 for orange and 0, 1, 2, 4 for teal."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở đường cam, phút thứ ba có tăng nhanh hơn phút thứ hai không?",
+      "en": "On the orange line is the third minute faster than the second?"
+    },
+    "choices": [
+      {
+        "vi": "Không, cả hai tăng 4 đơn vị.",
+        "en": "No, both gain four units."
+      },
+      {
+        "vi": "Có, vì điểm cuối cao nhất.",
+        "en": "Yes, the last point is highest."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "So hiệu 10 − 6 với 6 − 2 thay vì so riêng hai điểm cuối.",
+      "en": "Compare 10 − 6 with 6 − 2 instead of comparing endpoints alone."
+    }
+  },
+  "apply": {
+    "vi": "Tìm hai khoảng một phút thuộc hai đường khác nhau có cùng mức tăng 2 đơn vị. Đánh dấu chúng trên đồ thị.",
+    "en": "Find a one minute interval on each curve with a gain of two units. Mark both on the graph."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L34 42L58 26L82 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L34 46L58 42L82 34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
