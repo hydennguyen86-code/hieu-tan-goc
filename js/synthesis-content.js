@@ -94600,5 +94600,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 46H90M10 42V50M50 42V50M90 42V50\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19.33 12V40\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62.67 12V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86.67 12V40\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3520",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bridge",
+  "title": {
+    "vi": "Cáp dài 50 m, sao chỉ nâng được một phần lực căng?",
+    "en": "Why does only part of the cable tension lift the deck?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bridge",
+        "tone": "gold",
+        "label": {
+          "vi": "Dây văng",
+          "en": "Cable stay"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "blue",
+        "label": {
+          "vi": "Tam giác vuông",
+          "en": "Right triangle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "green",
+        "label": {
+          "vi": "Thành phần lực",
+          "en": "Force components"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Điểm neo trên tháp cao hơn mặt cầu 30 m. Từ chân tháp đến điểm gắn dây trên mặt cầu là 40 m theo phương ngang.",
+        "en": "The tower anchor is 30 m above the deck. The deck attachment is 40 m horizontally from the tower base."
+      }
+    ],
+    [
+      {
+        "vi": "Cáp xanh dài 50 m vì 30² + 40² = 50². Lực căng kéo dọc dây nên phần lực hướng lên bằng 30 phần 50 lực căng.",
+        "en": "The teal cable is 50 m long since 30² + 40² = 50². Tension acts along the cable so its upward component is 30 fiftieths of the tension."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xét lực dây tác dụng lên điểm gắn dưới. Nét cam đánh dấu hai phương chiếu.",
+    "en": "Consider the cable force at the lower attachment. Orange marks the projection directions."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu lực căng là 100 kN, thành phần hướng lên bằng bao nhiêu?",
+      "en": "For 100 kN of tension what is the upward component?"
+    },
+    "choices": [
+      {
+        "vi": "80 kN",
+        "en": "80 kN"
+      },
+      {
+        "vi": "60 kN",
+        "en": "60 kN"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhân 100 với 30 rồi chia 50 được 60 kN. Giá trị 80 kN là độ lớn thành phần ngang.",
+      "en": "Multiply 100 by 30 and divide by 50 to get 60 kN. The horizontal component has magnitude 80 kN."
+    }
+  },
+  "apply": {
+    "vi": "Giữ lực căng, đổi chiều cao thành 40 m và khoảng ngang thành 30 m. So thành phần nâng mới với ban đầu.",
+    "en": "Keep tension fixed but swap the rise to 40 m and the run to 30 m. Compare the new lift with the original."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 48H94M18 48V6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 6L74 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 6H74V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"74\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3521",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-interference",
+  "title": {
+    "vi": "Hai nguồn gợn dưới cầu có cùng đưa đỉnh sóng tới điểm quan sát?",
+    "en": "Do two ripple sources send crests to the same point together?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-interference",
+        "tone": "gold",
+        "label": {
+          "vi": "Giao thoa sóng nước",
+          "en": "Water wave interference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Hiệu đường đi",
+          "en": "Path difference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "green",
+        "label": {
+          "vi": "Đo đường chéo",
+          "en": "Find the diagonal"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình nhìn từ trên cầu, hai nguồn cùng pha cách nhau 4 m. Điểm xám nằm cách nguồn cam 3 m theo hướng vuông góc với đoạn nối hai nguồn.",
+        "en": "In a model viewed from a bridge two in-phase sources are 4 m apart. The grey point lies 3 m from orange at right angles to the line between sources."
+      }
+    ],
+    [
+      {
+        "vi": "Đường xanh dài 5 m theo định lí Pythagore. Đường cam dài 3 m. Mỗi bước sóng dài 2 m.",
+        "en": "The teal path is 5 m by the Pythagorean theorem. The orange path is 3 m. Each wavelength is 2 m."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xét sóng ổn định, bỏ qua phản xạ từ bờ.",
+    "en": "Assume steady waves and ignore bank reflections."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi sóng cam đạt đỉnh tại điểm xám, sóng xanh ở pha nào tại đó?",
+      "en": "When orange reaches a crest at grey, what arrives there from teal?"
+    },
+    "choices": [
+      {
+        "vi": "Đỉnh sóng",
+        "en": "A crest"
+      },
+      {
+        "vi": "Đáy sóng",
+        "en": "A trough"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hiệu đường đi 5 trừ 3 bằng đúng một bước sóng. Hai sóng tới cùng pha.",
+      "en": "The path difference of 5 minus 3 is one full wavelength. The waves arrive in phase."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bước sóng đổi thành 4 m mà hai nguồn vẫn cùng pha, dự đoán lại và vẽ hai sóng tại điểm xám.",
+    "en": "Change the wavelength to 4 m while keeping the sources in phase. Predict and sketch both waves at grey."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 48H62V12Z\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 48L62 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 48V12\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"48\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"12\" r=\"5\" fill=\"#475569\"/></svg>"
+  }
+},
+{
+  "id": "s3522",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-magnetic-field",
+  "title": {
+    "vi": "La bàn trên cầu thép có luôn chỉ đúng bắc từ?",
+    "en": "Does a compass on a steel bridge always point to magnetic north?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-magnetic-field",
+        "tone": "gold",
+        "label": {
+          "vi": "Từ trường tại chỗ",
+          "en": "Local magnetic field"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Cộng vectơ",
+          "en": "Vector addition"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-pythagoras",
+        "tone": "green",
+        "label": {
+          "vi": "Độ lớn tổng hợp",
+          "en": "Resultant magnitude"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vật liệu nhiễm từ gần la bàn có thể làm lệch kim. Kim nằm ngang định hướng theo thành phần ngang của từ trường tổng hợp.",
+        "en": "Magnetised material near a compass can deflect its needle. A horizontal needle follows the horizontal component of the combined field."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình có trường nền 30 microtesla hướng lên trên bản đồ và trường phụ 40 microtesla sang phải. Mũi tên tím là tổng hai vectơ.",
+        "en": "The model has a 30 microtesla background field up the map and an extra 40 microtesla field to the right. Purple is their vector sum."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét hai thành phần ngang vuông góc trong ví dụ, không phải số đo tại một cầu cụ thể.",
+    "en": "These are illustrative perpendicular horizontal components, not readings from a particular bridge."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ lớn vectơ tím là bao nhiêu?",
+      "en": "What is the magnitude of the purple vector?"
+    },
+    "choices": [
+      {
+        "vi": "50 microtesla",
+        "en": "50 microtesla"
+      },
+      {
+        "vi": "70 microtesla",
+        "en": "70 microtesla"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bình phương độ lớn bằng 30² + 40² = 2 500. Căn bậc hai là 50.",
+      "en": "The squared magnitude is 30² + 40² = 2,500. Its square root is 50."
+    }
+  },
+  "apply": {
+    "vi": "Nếu trường phụ đảo chiều nhưng giữ độ lớn, hãy vẽ hướng kim mới. Độ lớn tổng có đổi không?",
+    "en": "Reverse the extra field without changing its magnitude. Draw the new needle direction. Does the magnitude change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 48V12L16 18M20 12L24 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 48H68L62 44M68 48L62 52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 48L68 12L61 13M68 12L65 19\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 12H68V48\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
