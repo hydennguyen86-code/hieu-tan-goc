@@ -62,7 +62,7 @@ test(ID + ': skills in the map name exactly these questions', () => {
 
 test(ID + ': safety, extension, assumptions, facts, clean style, sources named', () => {
   const warn = S.why.blocks.filter((b) => b.kind === 'warning').map((b) => b.text.vi).join(' ');
-  assert.equal(warn, 'Không bắt, không lật đá tìm bọ cạp; giũ giày trước khi mang. Bị đốt: rửa xà phòng, chườm mát, báo người lớn đưa đi khám.');
+  assert.equal(warn, 'Không bắt, không lật đá; giũ giày trước khi mang. Bị đốt: báo người lớn đưa đi khám, chườm mát. Khó thở, co giật: gọi 115 hoặc 113.');
   assert.match(S.apply.mission.vi, /10 phút/i);
   assert.match(S.apply.mission.vi, /3 tối/i);
   assert.match(S.apply.mission.vi, /2 câu/i);

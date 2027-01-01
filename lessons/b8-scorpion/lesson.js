@@ -372,8 +372,7 @@
             type: 'callout',
             kind: 'warning',
             title: q('Giữ an toàn với bọ cạp', 'Stay safe around scorpions'),
-            text: q('Không bắt, không lật đá tìm bọ cạp; giũ giày trước khi mang. Bị đốt: rửa xà phòng, chườm mát, báo người lớn đưa đi khám.',
-              'Never catch scorpions or flip rocks to look for them; shake out shoes first. If stung: wash with soap, cool pack, tell an adult for care.')
+            text: q('Không bắt, không lật đá; giũ giày trước khi mang. Bị đốt: báo người lớn đưa đi khám, chườm mát. Khó thở, co giật: gọi 115 hoặc 113.', 'Never catch scorpions or flip rocks; shake out shoes first. If stung: tell an adult to get medical care, use a cool pack. Trouble breathing or seizures: call 115 or 113.')
           },
           {
             type: 'check',
