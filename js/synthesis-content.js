@@ -108856,5 +108856,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 50V30M46 50V20M68 50V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 50V20M56 50V10M78 50V30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3682",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-lift",
+  "title": {
+    "vi": "Máy bay bay ngang đều thì lực nâng có biến mất?",
+    "en": "Does lift vanish in steady level flight?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-lift",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực nâng",
+          "en": "Lift"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Cân bằng lực",
+          "en": "Force balance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng vectơ",
+          "en": "Vector sum"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máy bay mô hình bay thẳng ngang với vận tốc không đổi. Lực đẩy và lực cản nằm ngang, trọng lượng là 600 N.",
+        "en": "A model plane flies straight and level at constant velocity. Thrust and drag are horizontal and weight is 600 N."
+      }
+    ],
+    [
+      {
+        "vi": "Tổng lực phải bằng không theo cả hai phương. Hai lực ngang cùng độ lớn 400 N và ngược chiều.",
+        "en": "The net force must vanish on both axes. Horizontal forces are each 400 N in opposite directions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là lực nâng và trọng lực, cam là lực đẩy và lực cản. Độ dài cùng thang đo.",
+    "en": "Teal represents lift and weight, orange thrust and drag. Lengths share a scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Lực nâng cần có độ lớn bao nhiêu?",
+      "en": "What lift magnitude is required?"
+    },
+    "choices": [
+      {
+        "vi": "0 N",
+        "en": "0 N"
+      },
+      {
+        "vi": "600 N",
+        "en": "600 N"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lực nâng hướng lên phải cân bằng trọng lượng 600 N. Chỉ tổng hai lực đứng bằng không.",
+      "en": "Upward lift balances the 600 N weight. The vertical forces cancel in the sum."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lực nâng tăng lên 660 N còn ba lực kia giữ nguyên, hợp lực có hướng và độ lớn nào?",
+    "en": "If lift rises to 660 N with the other forces unchanged, find the net force and direction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 30V6L46 12M50 6L54 12M50 30V54L46 48M50 54L54 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30H66L61 26M66 30L61 34M50 30H34L39 26M34 30L39 34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3683",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-carsick",
+  "title": {
+    "vi": "Vì sao lúc máy bay tăng tốc khác lúc đi đều?",
+    "en": "Why does speeding up feel different from cruising?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-carsick",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm nhận chuyển động",
+          "en": "Motion perception"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu thị giác",
+          "en": "Visual cues"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-acceleration",
+        "tone": "green",
+        "label": {
+          "vi": "Gia tốc",
+          "en": "Acceleration"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng máy bay chạy thẳng trên đường băng, mắt nhìn ghế trước thấy khoảng cách không đổi. Tai trong có thể cảm nhận gia tốc.",
+        "en": "In a straight runway simulation the seat ahead stays at a fixed visual distance. The inner ear can sense acceleration."
+      }
+    ],
+    [
+      {
+        "vi": "Đường xanh biểu diễn tốc độ máy bay so với đất. Đường cam là tốc độ ghế trước so với người ngồi yên trong khoang.",
+        "en": "Teal shows aircraft speed relative to ground. Orange shows the seat ahead relative to a seated passenger."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thời gian tăng sang phải. Chấm xanh chia giai đoạn tăng tốc và giai đoạn chạy đều.",
+    "en": "Time increases rightward. The dot separates acceleration from constant speed."
+  },
+  "check": {
+    "question": {
+      "vi": "Giai đoạn nào có gia tốc ngang khác không?",
+      "en": "When is horizontal acceleration nonzero?"
+    },
+    "choices": [
+      {
+        "vi": "Trước chấm xanh",
+        "en": "Before the dot"
+      },
+      {
+        "vi": "Sau chấm xanh",
+        "en": "After the dot"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đoạn đầu có tốc độ tăng. Đoạn sau tốc độ cao nhưng không đổi và hướng đi giữ nguyên.",
+      "en": "Speed rises initially. Later speed is high but constant and direction stays fixed."
+    }
+  },
+  "apply": {
+    "vi": "Nếu máy bay giảm tốc trên đường thẳng, vẽ tiếp cả hai đường khi người và ghế vẫn cố định trong khoang.",
+    "en": "Continue both curves for straight braking with passenger and seat fixed in the cabin."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 7V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 43L50 13H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"13\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3684",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-titanium",
+  "title": {
+    "vi": "Cùng thể tích, chi tiết titan nhẹ hơn thép bao nhiêu?",
+    "en": "How much lighter is a titanium part of equal volume than steel?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-titanium",
+        "tone": "gold",
+        "label": {
+          "vi": "Titan",
+          "en": "Titanium"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng riêng",
+          "en": "Density"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi đơn vị",
+          "en": "Unit conversion"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lớp oxide giúp titan chống ăn mòn. Để so khối lượng hai chi tiết cùng thể tích, cần thêm khối lượng riêng.",
+        "en": "An oxide layer helps titanium resist corrosion. Comparing equal volumes also requires density."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, mỗi chi tiết có thể tích 100 cm³. Mỗi cm³ titan nặng 4,5 g và thép nặng 7,8 g.",
+        "en": "Each model part occupies 100 cubic centimetres. Each cubic centimetre of titanium has mass 4.5 g and steel 7.8 g."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều cao cột chỉ khối lượng. Xanh là titan, cam là thép.",
+    "en": "Bar height shows mass. Teal is titanium and orange is steel."
+  },
+  "check": {
+    "question": {
+      "vi": "Dùng titan thay thép giảm bao nhiêu khối lượng trong ví dụ?",
+      "en": "What mass is saved by using titanium here?"
+    },
+    "choices": [
+      {
+        "vi": "0,33 kg",
+        "en": "0.33 kg"
+      },
+      {
+        "vi": "3,3 kg",
+        "en": "3.3 kg"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai khối lượng là 450 g và 780 g. Hiệu 330 g bằng 0,33 kg.",
+      "en": "The masses are 450 g and 780 g. Their difference is 330 g or 0.33 kg."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thiết kế titan cần thể tích gấp đôi, kết luận nhẹ hơn còn đúng không?",
+    "en": "If the titanium design needs twice the volume, is it still lighter?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 49H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 26H41V49H15Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 9H85V49H59Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
