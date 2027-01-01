@@ -114136,5 +114136,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V51H10ZM10 30H90M30 9V51M50 9V51M70 9V51\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"19\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"41\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"19\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"41\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"19\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"41\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"19\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3742",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-neptune",
+  "title": {
+    "vi": "Mô hình nào dự báo sát hơn qua ba đêm?",
+    "en": "Which model predicts more closely over three nights?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-neptune",
+        "tone": "gold",
+        "label": {
+          "vi": "Dự báo vị trí",
+          "en": "Position prediction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Sai số tuyệt đối",
+          "en": "Absolute error"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Sai số trung bình",
+          "en": "Mean error"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Để kiểm tra dự báo quỹ đạo, đo khoảng lệch giữa vị trí dự đoán và vị trí quan sát. Khoảng lệch càng nhỏ càng tốt.",
+        "en": "Test an orbit prediction by measuring the gap between predicted and observed positions. Smaller gaps are better."
+      }
+    ],
+    [
+      {
+        "vi": "Ba đêm có sai số giả định của mô hình xanh là 1, 1, 4 đơn vị. Mô hình cam là 2, 2, 2 đơn vị.",
+        "en": "Over three nights model errors are 1, 1, 4 units for teal and 2, 2, 2 for orange."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cặp cột là một đêm. Cột cao hơn nghĩa là dự đoán lệch hơn.",
+    "en": "Each pair is one night. Taller bars mean larger errors."
+  },
+  "check": {
+    "question": {
+      "vi": "Mô hình nào có sai số tuyệt đối trung bình nhỏ hơn?",
+      "en": "Which has lower mean absolute error?"
+    },
+    "choices": [
+      {
+        "vi": "Xanh vì thắng hai đêm",
+        "en": "Teal because it wins twice"
+      },
+      {
+        "vi": "Hai mô hình bằng nhau",
+        "en": "They tie"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai tổng đều là 6 nên trung bình cùng bằng 2. Lần lệch lớn ở đêm cuối bù hết lợi thế hai đêm đầu.",
+      "en": "Both totals are 6 so both means are 2. The last large error offsets the earlier advantage."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ưu tiên tránh sai số lớn nhất thì nên chọn mô hình nào theo ba đêm này?",
+    "en": "Which model would you choose to minimise the worst error in these three nights?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 48V40M50 48V40M80 48V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 48V30M58 48V30M88 48V30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3743",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-horseshoecrab",
+  "title": {
+    "vi": "Máu khác màu có thể cùng chở oxygen không?",
+    "en": "Can blood of different colours carry oxygen?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-horseshoecrab",
+        "tone": "gold",
+        "label": {
+          "vi": "Máu sam",
+          "en": "Horseshoe crab blood"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Protein vận chuyển",
+          "en": "Transport proteins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Đặc điểm chung",
+          "en": "Shared traits"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hemocyanin của sam chứa đồng, còn hemoglobin ở người chứa sắt. Khi gắn oxygen chúng có màu khác nhau.",
+        "en": "Horseshoe crab hemocyanin contains copper while human haemoglobin contains iron. Their oxygenated colours differ."
+      }
+    ],
+    [
+      {
+        "vi": "Cả hai protein đều có thể gắn và vận chuyển oxygen. So từng đặc điểm riêng để tìm phần chung.",
+        "en": "Both proteins can bind and transport oxygen. Compare one trait at a time to find common features."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là sam, phải là người. Hàng trên chỉ màu khi gắn oxygen, chấm lục dưới chỉ khả năng vận chuyển oxygen.",
+    "en": "Crab left and human right. The upper row shows oxygenated colour. Teal below marks oxygen transport capability."
+  },
+  "check": {
+    "question": {
+      "vi": "Đặc điểm nào nằm trong phần chung?",
+      "en": "Which feature is shared?"
+    },
+    "choices": [
+      {
+        "vi": "Vận chuyển oxygen",
+        "en": "Oxygen transport"
+      },
+      {
+        "vi": "Chứa sắt",
+        "en": "Containing iron"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai chấm lục cùng hàng thể hiện cùng chức năng dù kim loại và màu khác nhau.",
+      "en": "The paired teal dots indicate a shared function despite different metals and colours."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm hàng ghi loại kim loại, hai ô cần ghi gì theo thứ tự từ trái sang phải?",
+    "en": "Add a metal row. What belongs in its cells from left to right?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H92V48H8ZM50 12V48M8 30H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"29\" cy=\"21\" r=\"6\" fill=\"#0284c7\"/><circle cx=\"71\" cy=\"21\" r=\"6\" fill=\"#b91c1c\"/><circle cx=\"29\" cy=\"39\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"39\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3744",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-livingfossil",
+  "title": {
+    "vi": "Giống hóa thạch ở ba đặc điểm có nghĩa là không tiến hóa?",
+    "en": "Do three fossil similarities imply no evolution?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-livingfossil",
+        "tone": "gold",
+        "label": {
+          "vi": "Hóa thạch sống",
+          "en": "Living fossil"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-evidence",
+        "tone": "blue",
+        "label": {
+          "vi": "Bằng chứng hình thái",
+          "en": "Morphological evidence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc bảng đặc điểm",
+          "en": "Trait table"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một loài hiện đại có thể giống họ hàng cổ ở vài nét ngoài. Muốn kiểm tra cần nêu rõ những đặc điểm đã so.",
+        "en": "A modern species can resemble an ancient relative in some visible traits. State exactly which traits were compared."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, bốn cột là bốn đặc điểm quan sát được ở cả hai mẫu. Hàng trên là mẫu cổ và hàng dưới là mẫu hiện đại.",
+        "en": "Four model columns represent traits observable in both specimens. The fossil is above and the modern specimen below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm lục là có đặc điểm, dấu cam là xác nhận không có. Không ô nào thiếu dữ liệu.",
+    "en": "Teal means present and orange means confirmed absent. No readings are missing."
+  },
+  "check": {
+    "question": {
+      "vi": "Có mấy đặc điểm khác nhau giữa hai mẫu trong bảng?",
+      "en": "How many recorded traits differ between samples?"
+    },
+    "choices": [
+      {
+        "vi": "Một",
+        "en": "One"
+      },
+      {
+        "vi": "Không có",
+        "en": "None"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cột cuối khác nhau. Ngay cả khi giống cả bốn, bảng vẫn không mô tả mọi đặc điểm di truyền.",
+      "en": "The final column differs. Even four matches would not describe every genetic trait."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cột cuối của hóa thạch bị hỏng, cần ghi thiếu dữ liệu hay ghi không có đặc điểm? Vì sao?",
+    "en": "If the fossil is damaged at the fourth trait, should it be marked missing or absent? Why?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H91V50H9ZM9 30H91M30 10V50M50 10V50M70 10V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"20\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"40\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"40\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"40\" r=\"5\" fill=\"#0f766e\"/><path d=\"M76 36L84 44M76 44L84 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
