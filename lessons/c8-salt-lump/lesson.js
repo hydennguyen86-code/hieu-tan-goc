@@ -292,12 +292,12 @@
         widget: 'c8-salt-lump/lab',
         tasks: [
           {
-            id: 'c8mu-t1',
+            id: 'c8mu-t1', auto: true,
             text: q('Trò "Muối hút ẩm nhiều hơn hay ít hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Does the salt absorb more or less moisture?": get 4 cases right on the first try.')
           },
           {
-            id: 'c8mu-t2',
+            id: 'c8mu-t2', auto: true,
             text: q('Trò "Dấu này nói gì?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "What does this clue say?": get 4 cases right on the first try.')
           }

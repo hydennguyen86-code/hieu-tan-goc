@@ -417,14 +417,14 @@
         widget: 'b8-passion-carpenter-bee/lab',
         tasks: [
           {
-            id: 'b8lk-t1',
+            id: 'b8lk-t1', auto: true,
             text: {
               vi: 'Ở trò “Giàn đậu trái ít hơn hay nhiều hơn?”, đoán đúng ngay lần đầu ở 4 câu.',
               en: 'In “Fewer fruits or more on the trellis?”, get 4 cases right on the first guess.'
             }
           },
           {
-            id: 'b8lk-t2',
+            id: 'b8lk-t2', auto: true,
             text: {
               vi: 'Ở trò “Ai làm gì ở hoa này?”, đoán đúng ngay lần đầu ở 4 câu.',
               en: 'In “Who does what at this flower?”, get 4 cases right on the first guess.'

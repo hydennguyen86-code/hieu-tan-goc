@@ -301,11 +301,11 @@
         widget: 'c8-sewer-crown/lab',
         tasks: [
           {
-            id: 'c8bc-t1',
+            id: 'c8bc-t1', auto: true,
             text: bi('Trò “Nóc cống mòn chậm hơn hay nhanh hơn?”: đoán đúng ngay lần đầu ở 4 câu.', 'Game “Does the roof wear slower or faster?”: get 4 cases right on the first try.')
           },
           {
-            id: 'c8bc-t2',
+            id: 'c8bc-t2', auto: true,
             text: bi('Trò “Nó là acid, base hay muối?”: đoán đúng ngay lần đầu ở 4 câu.', 'Game “Is it an acid, base or salt?”: get 4 cases right on the first try.')
           }
         ]

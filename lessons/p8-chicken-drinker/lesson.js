@@ -345,12 +345,12 @@
         widget: 'p8-chicken-drinker/lab',
         tasks: [
           {
-            id: 'p8mg-t1',
+            id: 'p8mg-t1', auto: true,
             text: q('Trò "Một ngày bình vơi nhiều hơn hay ít hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Does the jug drop more or less in a day?": get 4 cases right on the first try.')
           },
           {
-            id: 'p8mg-t2',
+            id: 'p8mg-t2', auto: true,
             text: q('Trò "Dấu này nói gì?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "What does this clue say?": get 4 cases right on the first try.')
           }

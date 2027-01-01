@@ -363,12 +363,12 @@
         widget: 'c8-urea-cold/lab',
         tasks: [
           {
-            id: 'c8ul-t1',
+            id: 'c8ul-t1', auto: true,
             text: q('Trò "Nước lạnh hơn hay ấm hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Is the water colder or warmer?": get 4 cases right on the first try.')
           },
           {
-            id: 'c8ul-t2',
+            id: 'c8ul-t2', auto: true,
             text: q('Trò "Dấu này nói gì?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "What does this clue say?": get 4 cases right on the first try.')
           }

@@ -291,11 +291,11 @@
         widget: 'b8-dodder-vine/lab',
         tasks: [
           {
-            id: 'b8vv-t1',
+            id: 'b8vv-t1', auto: true,
             text: bi('Trò “Tơ hồng lan chậm hơn hay nhanh hơn?”: đoán đúng ngay lần đầu ở 4 câu.', 'Game “Does dodder spread slower or faster?”: get 4 cases right on the first try.')
           },
           {
-            id: 'b8vv-t2',
+            id: 'b8vv-t2', auto: true,
             text: bi('Trò “Nó kiếm đồ ăn kiểu nào?”: đoán đúng ngay lần đầu ở 4 câu.', 'Game “How does it get its food?”: get 4 cases right on the first try.')
           }
         ]

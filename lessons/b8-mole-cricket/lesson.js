@@ -291,12 +291,12 @@
         widget: 'b8-mole-cricket/lab',
         tasks: [
           {
-            id: 'b8dt-t1',
+            id: 'b8dt-t1', auto: true,
             text: q('Trò "Đường hầm dài hơn hay ngắn hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Is the tunnel longer or shorter?": get 4 cases right on the first try.')
           },
           {
-            id: 'b8dt-t2',
+            id: 'b8dt-t2', auto: true,
             text: q('Trò "Dấu này nói gì?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "What does this clue say?": get 4 cases right on the first try.')
           }

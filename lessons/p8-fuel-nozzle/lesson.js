@@ -323,8 +323,8 @@
           'Two short games use assumed cases so you predict before seeing the result. Try both to see how the nozzle reacts.'),
         widget: 'p8-fuel-nozzle/lab',
         tasks: [
-          { id: 'p8vx-t1', text: q('Trò Ngắt trễ hơn hay sớm hơn?: đoán đúng ngay lần đầu ở 4 câu.', 'Game Stops earlier or later?: get 4 cases right on the first try.') },
-          { id: 'p8vx-t2', text: q('Trò Dấu này nói gì?: đoán đúng ngay lần đầu ở 4 câu.', 'Game What does this clue tell?: get 4 cases right on the first try.') }
+          { id: 'p8vx-t1', auto: true, text: q('Trò Ngắt trễ hơn hay sớm hơn?: đoán đúng ngay lần đầu ở 4 câu.', 'Game Stops earlier or later?: get 4 cases right on the first try.') },
+          { id: 'p8vx-t2', auto: true, text: q('Trò Dấu này nói gì?: đoán đúng ngay lần đầu ở 4 câu.', 'Game What does this clue tell?: get 4 cases right on the first try.') }
         ]
       },
       why: {

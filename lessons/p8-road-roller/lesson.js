@@ -297,11 +297,11 @@
         widget: 'p8-road-roller/lab',
         tasks: [
           {
-            id: 'p8xl-t1',
+            id: 'p8xl-t1', auto: true,
             text: bi('Trò “Cán xong, đất chặt ít hơn hay nhiều hơn?”: đoán đúng ngay lần đầu ở 4 câu.', 'Game “After rolling, is the soil packed less or more?”: get 4 cases right on the first try.')
           },
           {
-            id: 'p8xl-t2',
+            id: 'p8xl-t2', auto: true,
             text: bi('Trò “Việc này làm lớp đất ra sao?”: đoán đúng ngay lần đầu ở 4 câu.', 'Game “What does this do to the soil layer?”: get 4 cases right on the first try.')
           }
         ]

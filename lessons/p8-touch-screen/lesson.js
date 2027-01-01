@@ -352,12 +352,12 @@
         widget: 'p8-touch-screen/lab',
         tasks: [
           {
-            id: 'p8mh-t1',
+            id: 'p8mh-t1', auto: true,
             text: q('Trò "Bấm ăn nhiều hơn hay ít hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Does it register more or fewer taps?": get 4 cases right on the first try.')
           },
           {
-            id: 'p8mh-t2',
+            id: 'p8mh-t2', auto: true,
             text: q('Trò "Dấu này nói gì?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "What does this clue say?": get 4 cases right on the first try.')
           }

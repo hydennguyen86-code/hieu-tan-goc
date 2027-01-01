@@ -279,12 +279,12 @@
         widget: 'p8-truck-hiss/lab',
         tasks: [
           {
-            id: 'p8ph-t1',
+            id: 'p8ph-t1', auto: true,
             text: q('Ở trò "Lực đẩy mạnh hơn hay yếu hơn?", đoán đúng ngay lần đầu ở 4 câu.',
               'In "Stronger or weaker push?", get 4 cases right on your first try.')
           },
           {
-            id: 'p8ph-t2',
+            id: 'p8ph-t2', auto: true,
             text: q('Ở trò "Dấu này nói gì?", đoán đúng ngay lần đầu ở 4 câu.',
               'In "What does this clue tell?", get 4 cases right on your first try.')
           }

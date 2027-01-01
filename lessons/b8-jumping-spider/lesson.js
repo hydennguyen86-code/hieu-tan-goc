@@ -366,12 +366,12 @@
         widget: 'b8-jumping-spider/lab',
         tasks: [
           {
-            id: 'b8js-t1',
+            id: 'b8js-t1', auto: true,
             text: q('Trò "Nó thấy chấm từ xa hơn hay gần hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Does it spot the dot farther or closer?": get 4 cases right on the first try.')
           },
           {
-            id: 'b8js-t2',
+            id: 'b8js-t2', auto: true,
             text: q('Trò "Dấu này nói gì?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "What does this clue say?": get 4 cases right on the first try.')
           }

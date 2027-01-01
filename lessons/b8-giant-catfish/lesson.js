@@ -405,14 +405,14 @@
         widget: 'b8-giant-catfish/lab',
         tasks: [
           {
-            id: 'b8tr-t1',
+            id: 'b8tr-t1', auto: true,
             text: q(
               'Trò "Sau nhiều năm, cá trưởng thành ít hơn hay nhiều hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "After many years, fewer or more adult fish?": get 4 cases right on the first try.'
             )
           },
           {
-            id: 'b8tr-t2',
+            id: 'b8tr-t2', auto: true,
             text: q(
               'Trò "Gọi là gì cho đúng?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "What is the right ecological term?": get 4 cases right on the first try.'
