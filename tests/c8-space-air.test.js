@@ -121,7 +121,7 @@ test(ID + ': c1, c2, p1, p2, p3, p5 order items, p6 four-canister table, a1 and 
   assert.match(H.right(c2, 'vi'), /khoang thử không người.*5 lần.*hộp rỗng.*1 giờ/i);
 
   const p1 = Q['c8vt-p1'];
-  assert.match(H.right(p1, 'vi'), /hơi thở.*ống hút.*nước vôi trong.*đục/i);
+  assert.match(H.right(p1, 'vi'), /khí CO₂.*nước vôi trong.*đục/i);
   assert.doesNotMatch(p1.figure.svg, /#fef2f2|#dcfce7|#eff6ff/i);
 
   const p2 = Q['c8vt-p2'];
