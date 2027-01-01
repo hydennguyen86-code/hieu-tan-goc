@@ -120736,5 +120736,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L34 42L58 26L82 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L34 46L58 42L82 34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3817",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cleanup",
+  "title": {
+    "vi": "Dòng sông nhận thêm chất hữu cơ, oxygen thay đổi ra sao?",
+    "en": "How can organic matter affect river oxygen?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cleanup",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân giải chất hữu cơ",
+          "en": "Organic decomposition"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-respiration",
+        "tone": "blue",
+        "label": {
+          "vi": "Hô hấp hiếu khí",
+          "en": "Aerobic respiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "So các trạm dọc sông",
+          "en": "Compare river stations"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vi sinh vật hô hấp hiếu khí tiêu thụ oxygen khi phân giải chất hữu cơ.",
+        "en": "Aerobic microbes consume oxygen while breaking down organic matter."
+      }
+    ],
+    [
+      {
+        "vi": "Oxygen hòa tan còn phụ thuộc trao đổi khí với không khí và quang hợp. Đồ thị chỉ cho biết kết quả chung.",
+        "en": "Dissolved oxygen also depends on air exchange and photosynthesis. The graph shows the net result."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn trạm cách đều từ thượng nguồn xuống hạ lưu cùng ghi 8, 5, 3 và 6 mg oxygen mỗi lít tại một thời điểm giả định.",
+    "en": "Four evenly spaced stations from upstream to downstream report 8, 5, 3 and 6 mg of oxygen per litre at one simulated instant."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ trạm 3 đến 4, số đo tăng có chứng minh hô hấp đã dừng không?",
+      "en": "Does the rise from station 3 to 4 prove respiration stopped?"
+    },
+    "choices": [
+      {
+        "vi": "Không, nhiều quá trình cùng tác động.",
+        "en": "No, multiple processes contribute."
+      },
+      {
+        "vi": "Có, oxygen tăng thì không còn hô hấp.",
+        "en": "Yes, rising oxygen excludes respiration."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mức tăng 3 mg mỗi lít giữa hai trạm không cho biết riêng lượng oxygen tiêu thụ.",
+      "en": "A difference of 3 mg per litre between stations does not isolate consumption."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại trục ngang theo tên trạm. Giải thích vì sao không thể đọc đường này như số đo của một trạm qua bốn giờ.",
+    "en": "Label the horizontal axis by station. Why is this not a four hour record at one station?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L35 25L60 35L85 20\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"25\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"35\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"20\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3818",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-sulfur",
+  "title": {
+    "vi": "Từ SO₂ đến sulfate, sulfur có tăng lên không?",
+    "en": "From SO₂ to sulfate, does sulfur increase?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-sulfur",
+        "tone": "gold",
+        "label": {
+          "vi": "Sulfur trong SO₂",
+          "en": "Sulfur in SO₂"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-air-quality",
+        "tone": "blue",
+        "label": {
+          "vi": "Hạt sulfate trong khí quyển",
+          "en": "Atmospheric sulfate particles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm theo nguyên tử S",
+          "en": "Count by sulfur atoms"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong khí quyển, SO₂ có thể bị oxi hóa và góp phần hình thành các hạt chứa sulfate.",
+        "en": "Atmospheric oxidation of SO₂ can contribute to sulfate particles."
+      }
+    ],
+    [
+      {
+        "vi": "Theo dấu nguyên tử S qua biến đổi. Mỗi phân tử SO₂ và mỗi ion sulfate đều chứa một S.",
+        "en": "Track S atoms through the change. Each SO₂ molecule and each sulfate ion contains one S."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên đếm nguyên tử trong SO₂, hàng dưới trong SO₄²⁻. Cam là S, xanh là O. Đây là bảng đếm, không phải sơ đồ liên kết.",
+    "en": "Top counts atoms in SO₂ and bottom in SO₄²⁻. Orange is S and teal O. This is a tally, not a bonding diagram."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu toàn bộ S từ 7 phân tử SO₂ đi vào sulfate, có bao nhiêu ion sulfate tương ứng?",
+      "en": "If all S from seven SO₂ molecules enters sulfate, how many sulfate ions correspond?"
+    },
+    "choices": [
+      {
+        "vi": "14 ion",
+        "en": "14 ions"
+      },
+      {
+        "vi": "7 ion",
+        "en": "7 ions"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Số O trên mỗi S tăng gấp đôi nhưng số nguyên tử S được theo dấu vẫn là 7.",
+      "en": "O per S doubles but the number of tracked S atoms stays seven."
+    }
+  },
+  "apply": {
+    "vi": "Tính số nguyên tử O trong hai nhóm trên khi mỗi nhóm có bảy hạt. Vì sao bảng đếm này chưa phải phương trình phản ứng đầy đủ?",
+    "en": "Count O atoms in each set of seven. Why is the tally not a complete reaction equation?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H92M8 45H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"45\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3819",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-extraction",
+  "title": {
+    "vi": "Xưởng dùng ít điện hơn có luôn tiết kiệm hơn trên mỗi kg?",
+    "en": "Does lower total electricity always mean less per kilogram?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-extraction",
+        "tone": "gold",
+        "label": {
+          "vi": "Kim loại từ quặng và phế liệu",
+          "en": "Metal from ore and scrap"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện năng tiêu thụ",
+          "en": "Electricity used"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So cùng sản lượng",
+          "en": "Compare equal output"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Để so hai tuyến sản xuất cùng loại kim loại, cần biết cả điện năng và khối lượng sản phẩm đạt chuẩn.",
+        "en": "To compare two routes for the same metal, record electricity and qualifying output."
+      }
+    ],
+    [
+      {
+        "vi": "Chia điện năng cho số kg trước khi tính phần trăm tiết kiệm.",
+        "en": "Divide electricity by kilograms before calculating percentage savings."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu giả định. Tuyến quặng dùng 100 kWh cho 10 kg, tuyến tái chế dùng 20 kWh cho 5 kg. Thanh xanh biểu diễn tổng điện, cam là phần chênh.",
+    "en": "Fictional data. Ore uses 100 kWh for 10 kg and recycling uses 20 kWh for 5 kg. Teal shows total use and orange the difference."
+  },
+  "check": {
+    "question": {
+      "vi": "Theo mỗi kg, tuyến tái chế dùng ít điện hơn bao nhiêu phần trăm so với tuyến quặng?",
+      "en": "Per kilogram, how much less electricity does recycling use relative to ore?"
+    },
+    "choices": [
+      {
+        "vi": "80%",
+        "en": "80%"
+      },
+      {
+        "vi": "60%",
+        "en": "60%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai mức là 10 và 4 kWh mỗi kg. Mức giảm là 6 trên 10. Con số 80% chỉ so tổng điện hai lô.",
+      "en": "The rates are 10 and 4 kWh per kg. The reduction is 6 out of 10. The 80% figure compares batch totals only."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai thanh điện năng cho cùng 15 kg nếu mức tiêu thụ mỗi kg không đổi. Nêu một dữ liệu khác cần có để so tác động môi trường.",
+    "en": "Redraw bars for 15 kg each at constant rates. Name another measure needed to compare environmental impact."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V23H10ZM10 36H26V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 36H90V50H26Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
