@@ -109648,5 +109648,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H92M10 50V7\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 45H34L66 13H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"13\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3691",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-dryice",
+  "title": {
+    "vi": "Đá khô nhỏ đi thì carbon có biến mất không?",
+    "en": "Does carbon vanish as dry ice shrinks?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-dryice",
+        "tone": "gold",
+        "label": {
+          "vi": "Thăng hoa",
+          "en": "Sublimation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuyển thể",
+          "en": "Phase change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Bảo toàn khối lượng",
+          "en": "Mass conservation"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở áp suất khí quyển, đá khô chuyển từ CO₂ rắn sang khí. Mỗi phân tử vẫn có một nguyên tử carbon.",
+        "en": "At atmospheric pressure dry ice changes from solid carbon dioxide to gas. Each molecule still contains one carbon atom."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình theo dõi toàn bộ 80 g CO₂ ban đầu ở cả hai thể. Phần rắn giảm từ 60 g xuống 20 g.",
+        "en": "A model tracks all 80 g of carbon dioxide across both phases. Solid mass falls from 60 g to 20 g."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là thể rắn, phần còn lại là khí. Hàng trên trước, hàng dưới sau.",
+    "en": "Orange represents solid and the remainder gas. Top is before and bottom after."
+  },
+  "check": {
+    "question": {
+      "vi": "Lượng khí tăng thêm bao nhiêu?",
+      "en": "How much gas mass is gained?"
+    },
+    "choices": [
+      {
+        "vi": "40 g",
+        "en": "40 g"
+      },
+      {
+        "vi": "60 g",
+        "en": "60 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ban đầu có 20 g khí, sau có 60 g khí. Hiệu là 40 g, đúng bằng phần rắn giảm.",
+      "en": "Gas rises from 20 g to 60 g. The gain of 40 g matches the solid loss."
+    }
+  },
+  "apply": {
+    "vi": "Khi không còn phần rắn, thanh dưới sẽ có màu cam chiếm bao nhiêu phần trăm?",
+    "en": "When no solid remains what percentage of the lower bar should be orange?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 37H90V50H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H70V23H10ZM10 37H30V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3692",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-nailpolish",
+  "title": {
+    "vi": "Cùng lượng sơn, trải rộng có làm lớp sơn mỏng hơn?",
+    "en": "Does spreading the same polish farther make a thinner film?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-nailpolish",
+        "tone": "gold",
+        "label": {
+          "vi": "Dung môi bay hơi",
+          "en": "Solvent evaporation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích mặt thoáng",
+          "en": "Exposed area"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Biến cần kiểm soát",
+          "en": "Variables to control"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dung môi rời lớp sơn qua bề mặt. Mô hình so hai lớp sơn ướt cùng thể tích trước khi dung môi bay hơi.",
+        "en": "Solvent leaves through the surface. The model compares equal wet volumes before evaporation."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi lớp đều dày như nhau tại mọi điểm của chính nó. Lớp trái phủ 4 cm² và lớp phải phủ 8 cm².",
+        "en": "Each film is uniform across its own area. The left covers 4 square centimetres and the right covers 8."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình nhìn từ trên. Mỗi ô có cùng diện tích, nét cam chia đôi mặt bên phải.",
+    "en": "Top view. Each square has equal area and orange divides the right surface in half."
+  },
+  "check": {
+    "question": {
+      "vi": "Lớp bên phải dày bằng bao nhiêu so với bên trái?",
+      "en": "How thick is the right film compared with the left?"
+    },
+    "choices": [
+      {
+        "vi": "Gấp đôi",
+        "en": "Twice as thick"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "Half as thick"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thể tích bằng diện tích nhân độ dày. Khi diện tích gấp đôi mà thể tích giữ nguyên, độ dày giảm một nửa.",
+      "en": "Volume equals area times thickness. Doubling area at fixed volume halves thickness."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lớp phải khô sớm hơn, vì sao chưa thể quy riêng cho diện tích mà bỏ qua độ dày?",
+    "en": "If the right film dries sooner, why can area alone not be credited while ignoring thickness?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H36V44H8ZM42 16H98V44H42Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 16V44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3693",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-mpemba",
+  "title": {
+    "vi": "Có tinh thể đầu tiên và đông hết có cùng thứ tự không?",
+    "en": "Do first ice and complete freezing give the same order?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-mpemba",
+        "tone": "gold",
+        "label": {
+          "vi": "Hiệu ứng Mpemba",
+          "en": "Mpemba effect"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Mốc chuyển thể",
+          "en": "Phase milestone"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thứ tự thời gian",
+          "en": "Time order"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai mẫu nước trong bộ số liệu giả định có nhiệt độ đầu khác nhau. Cần xác định rõ thế nào là đông trước.",
+        "en": "Two simulated water samples start at different temperatures. The meaning of freezing first must be defined."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu nóng xuất hiện băng ở phút 15 và đông hết ở phút 35. Mẫu lạnh có hai mốc là 20 và 30 phút.",
+        "en": "The warm sample first forms ice at minute 15 and freezes fully at 35. The cooler sample reaches those stages at 20 and 30 minutes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là mẫu nóng, dưới là mẫu lạnh. Cam đánh dấu băng đầu tiên, xanh là đông hết. Thời gian tăng sang phải.",
+    "en": "Warm above and cool below. Orange marks first ice and teal complete freezing. Time increases rightward."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu tiêu chí là đông hoàn toàn, mẫu nào về trước?",
+      "en": "Which sample finishes first if the criterion is complete freezing?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu nóng",
+        "en": "Warmer sample"
+      },
+      {
+        "vi": "Mẫu lạnh",
+        "en": "Cooler sample"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mẫu lạnh đông hết sớm hơn 5 phút dù xuất hiện băng muộn hơn 5 phút. Đổi tiêu chí làm đảo thứ tự.",
+      "en": "The cooler sample finishes five minutes earlier despite showing ice five minutes later. The ranking depends on the criterion."
+    }
+  },
+  "apply": {
+    "vi": "Từ lúc xuất hiện băng tới khi đông hết, mỗi mẫu mất bao lâu?",
+    "en": "How long does each sample take from first ice to complete freezing?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H93M8 50V8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H90M10 36H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"40\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
