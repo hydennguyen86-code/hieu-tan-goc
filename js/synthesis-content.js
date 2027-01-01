@@ -127072,5 +127072,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"25\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"15\" fill=\"#dbeafe\"/><path d=\"M50 30H75M65 26V34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3889",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-nosebleed",
+  "title": {
+    "vi": "Hai lát cắt có đếm cùng số nhánh mạch không?",
+    "en": "Do two cross sections meet the same number of vessels?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-nosebleed",
+        "tone": "gold",
+        "label": {
+          "vi": "Mạch nhỏ ở niêm mạc mũi",
+          "en": "Nasal lining vessels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-circulation",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạng phân nhánh",
+          "en": "Branching network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm giao điểm",
+          "en": "Count crossings"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Niêm mạc mũi có nhiều mạch nhỏ. Sơ đồ chỉ minh họa cách một đường mạch có thể chia nhánh.",
+        "en": "The nasal lining contains many small vessels. This sketch illustrates one possible branching pattern."
+      }
+    ],
+    [
+      {
+        "vi": "Số nhánh một đường cắt gặp được phụ thuộc vị trí đường cắt so với điểm phân nhánh.",
+        "en": "The number of branches a line crosses depends on its position relative to the fork."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét xanh là mạch trên tranh. Hai vạch cam đặt trước và sau chỗ chia. Chấm xanh đánh dấu giao điểm.",
+    "en": "Teal traces vessels. Orange lines lie before and after the fork. Teal dots mark crossings."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu cộng số giao điểm ở cả hai vạch, có thể kết luận có bốn mạng riêng biệt không?",
+      "en": "Do four crossings across both lines imply four separate networks?"
+    },
+    "choices": [
+      {
+        "vi": "Không, cả hình chỉ có một mạng liên thông.",
+        "en": "No, the drawing shows one connected network."
+      },
+      {
+        "vi": "Có, mỗi chấm là một mạng.",
+        "en": "Yes, each dot is a network."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Một giao điểm bên trái và ba bên phải cùng thuộc các đoạn nối với nhau.",
+      "en": "One crossing on the left and three on the right belong to connected segments."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm vạch dọc giữa hai vạch cam nhưng nằm bên phải điểm chia. Dự đoán số chấm mới và số mạng sau khi vẽ.",
+    "en": "Add a vertical line between the two orange lines but to the right of the fork. Predict the new dot count and the number of networks."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H32L58 12H89M32 30H58L89 30M32 30L58 48H89\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 6V54M72 6V54\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"12\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"48\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3890",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-chromosome-mutation",
+  "title": {
+    "vi": "Thêm một chiếc hay thêm cả một bộ?",
+    "en": "One extra chromosome or a whole extra set?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-chromosome-mutation",
+        "tone": "gold",
+        "label": {
+          "vi": "Biến đổi số lượng",
+          "en": "Number changes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-chromosome",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhóm nhiễm sắc thể",
+          "en": "Chromosome groups"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Đối chiếu theo cột",
+          "en": "Compare columns"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Loài giả định có ba loại nhiễm sắc thể. Một bộ đơn bội gồm một chiếc mỗi loại.",
+        "en": "A fictional species has three chromosome types. A haploid set contains one of each type."
+      }
+    ],
+    [
+      {
+        "vi": "Muốn biết có thêm cả bộ hay không, so số chiếc từng loại thay vì chỉ nhìn tổng.",
+        "en": "To detect a whole extra set compare counts of each type rather than just totals."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên có ba cặp. Hàng dưới có thêm một thanh cam. Mỗi thanh là một nhiễm sắc thể đơn.",
+    "en": "Top has three pairs. Bottom adds an orange bar. Each bar is one unreplicated chromosome."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng dưới biểu diễn trường hợp nào?",
+      "en": "Which case does the lower row show?"
+    },
+    "choices": [
+      {
+        "vi": "Thể tam bội.",
+        "en": "Triploidy."
+      },
+      {
+        "vi": "Thể ba ở nhóm cam.",
+        "en": "Trisomy of the orange group."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Số chiếc lần lượt là 2, 3, 2. Tam bội phải có 3, 3, 3 tức chín chiếc.",
+      "en": "Counts are two, three and two. Triploidy requires three of each type for nine in total."
+    }
+  },
+  "apply": {
+    "vi": "Trên giấy, bổ sung ít thanh nhất vào hàng dưới để minh họa tam bội. Chọn màu và kiểm tra tổng.",
+    "en": "On paper add the fewest bars to the lower row to illustrate triploidy. Pick colours and verify the total."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 7v17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19 7v17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 7v13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M49 7v13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 7v9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 7v9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 35v17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19 35v17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 35v13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M49 35v13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 35v13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 35v9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M79 35v9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3891",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-dna",
+  "title": {
+    "vi": "Đếm cặp hay đếm từng nucleotide?",
+    "en": "Count pairs or individual nucleotides?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-dna",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai mạch DNA",
+          "en": "Two DNA strands"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm theo cột",
+          "en": "Count by column"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Chọn mẫu số",
+          "en": "Choose the denominator"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi cột trong mô hình DNA mạch kép có hai nucleotide bổ sung nhau.",
+        "en": "Each column in a double stranded DNA model contains two complementary nucleotides."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi cặp A và T đóng góp đúng một A dù A ở hàng trên hay dưới. Khi tính phần trăm A phải đếm cả hai hàng.",
+        "en": "Each A and T pair contributes one A whichever row it occupies. Count both rows for the percentage of A."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh lục là A, cam là T, lam là G, tím là C. Mỗi cột biểu diễn một cặp base.",
+    "en": "Teal is A, orange T, blue G and purple C. Each column is one base pair."
+  },
+  "check": {
+    "question": {
+      "vi": "A chiếm phần nào trong tổng số nucleotide trên cả hai mạch?",
+      "en": "What fraction of all nucleotides on both strands are A?"
+    },
+    "choices": [
+      {
+        "vi": "5 phần 6",
+        "en": "Five sixths"
+      },
+      {
+        "vi": "5 phần 12",
+        "en": "Five twelfths"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Năm cột A và T cho năm A. Sáu cột chứa tổng cộng mười hai nucleotide.",
+      "en": "Five A and T columns give five A bases. Six columns contain twelve nucleotides altogether."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng đếm bốn màu cho từng hàng rồi cộng hai hàng. Những cặp màu nào có tổng bằng nhau dù từng hàng có thể khác?",
+    "en": "Tally each colour by row and combine the rows. Which colour pairs have equal totals even if row counts differ?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 13H88M12 47H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><path d=\"M29 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"29\" cy=\"13\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"47\" r=\"4\" fill=\"#0f766e\"/><path d=\"M43 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"43\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/><path d=\"M57 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"57\" cy=\"13\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"57\" cy=\"47\" r=\"4\" fill=\"#9333ea\"/><path d=\"M71 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"71\" cy=\"13\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"47\" r=\"4\" fill=\"#0f766e\"/><path d=\"M85 13V47\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"85\" cy=\"13\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"47\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
