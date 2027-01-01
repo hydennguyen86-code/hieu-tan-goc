@@ -91168,5 +91168,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H92M8 49H92\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"20\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"41\" r=\"5\" fill=\"#0f766e\"/><path d=\"M29 41V20L25 24M29 20L33 24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3481",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-drag",
+  "title": {
+    "vi": "Biển hiệu thấp đi một nửa, lực gió đổi ra sao?",
+    "en": "How does halving a sign’s height affect wind force?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-drag",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực cản không khí",
+          "en": "Air drag"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích đón gió",
+          "en": "Frontal area"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ thuận",
+          "en": "Direct proportion"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi gió thổi vuông góc với biển hiệu, mặt biển chắn luồng khí. Trong mô hình cùng tốc độ gió và cùng hệ số cản, lực cản tỉ lệ với diện tích đón gió.",
+        "en": "Wind blows straight at the sign face. With wind speed and drag coefficient fixed, the model predicts drag proportional to frontal area."
+      }
+    ],
+    [
+      {
+        "vi": "Hai biển đều rộng 2 m. Biển trên cao 1 m, biển dưới cao 0,5 m. Mũi tên chỉ từng biển để so sánh.",
+        "en": "Both signs are 2 m wide. The upper one is 1 m high and the lower is 0.5 m high. The arrows point to the signs for comparison."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các hình là mặt nhìn chính diện. Số liệu chỉ dùng cho mô hình lớp học.",
+    "en": "The drawings are front views. These numbers are for a classroom model only."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu biển trên chịu lực 80 N thì mô hình dự đoán bao nhiêu cho biển dưới?",
+      "en": "If the upper sign experiences 80 N, what does the model predict for the lower one?"
+    },
+    "choices": [
+      {
+        "vi": "40 N",
+        "en": "40 N"
+      },
+      {
+        "vi": "20 N",
+        "en": "20 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Diện tích giảm từ 2 m² xuống 1 m². Chỉ chiều cao giảm một nửa nên lực cũng còn một nửa.",
+      "en": "Area drops from 2 to 1 square metre. Only height halves so force halves too."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ biển thứ ba giảm một nửa cả hai kích thước so với biển trên. Tính lực theo cùng mô hình.",
+    "en": "Draw a third sign with both dimensions halved from the upper sign. Predict the force with the same model."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6H58V30H10ZM10 38H58V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 18H66L71 13M66 18L71 23M90 44H66L71 39M66 44L71 49\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3482",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-resonance",
+  "title": {
+    "vi": "Tháp nào giảm biên độ nhiều hơn sau bốn chu kì?",
+    "en": "Which tower loses more amplitude over four cycles?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-resonance",
+        "tone": "gold",
+        "label": {
+          "vi": "Dao động tắt dần",
+          "en": "Damping"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "blue",
+        "label": {
+          "vi": "Biên độ sau mỗi lần rung",
+          "en": "Successive amplitudes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc đồ thị đỉnh",
+          "en": "Read peak values"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sau khi ngừng kích thích, dao động của tháp nhỏ dần do mất cơ năng. Ta so hai mô hình có mức giảm chấn khác nhau.",
+        "en": "After the driving stops, the tower loses mechanical energy and oscillations decay. Compare models with different damping."
+      }
+    ],
+    [
+      {
+        "vi": "Đo độ lệch cực đại cùng phía từ đỉnh đầu tới đỉnh thứ năm. Cam là 10, 9, 8, 7, 6 mm. Xanh là 10, 6, 4, 2, 1 mm.",
+        "en": "Record successive peaks on the same side. Orange gives 10, 9, 8, 7, 6 mm. Teal gives 10, 6, 4, 2, 1 mm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang đếm các đỉnh. Đường nối không mô tả chuyển động tức thời của tháp.",
+    "en": "The horizontal axis counts peaks. Connecting lines do not trace the actual tower motion."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở đỉnh thứ mấy biên độ xanh lần đầu nhỏ hơn 4 mm?",
+      "en": "At which peak is teal first below 4 mm?"
+    },
+    "choices": [
+      {
+        "vi": "Đỉnh thứ ba",
+        "en": "Third peak"
+      },
+      {
+        "vi": "Đỉnh thứ tư",
+        "en": "Fourth peak"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đỉnh ba đúng 4 mm. Phải đến đỉnh bốn mới giảm xuống 2 mm.",
+      "en": "Peak three is exactly 4 mm. Peak four falls to 2 mm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ biết số đỉnh mà không biết chu kì hai tháp, có kết luận được tháp nào đạt ngưỡng sớm hơn theo giây không?",
+    "en": "Without the two periods, can peak counts alone tell which tower reaches a threshold sooner in seconds?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L30 14L50 18L70 22L90 26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L30 26L50 34L70 42L90 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"26\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"34\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"42\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"46\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3483",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-thermalcam",
+  "title": {
+    "vi": "Ảnh nhiệt chỉ ra góc cửa nào cần kiểm tra?",
+    "en": "Which window corner deserves a closer look?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-thermalcam",
+        "tone": "gold",
+        "label": {
+          "vi": "Ảnh hồng ngoại",
+          "en": "Infrared image"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt truyền qua cửa",
+          "en": "Heat transfer through a window"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc bản đồ màu",
+          "en": "Reading a colour map"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đêm lạnh, trong phòng ấm hơn ngoài trời. Nhìn từ ngoài, một vùng bề mặt ấm hơn xung quanh có thể gợi ý nơi nhiệt thoát ra nhiều hơn.",
+        "en": "On a cold night the room is warmer than outdoors. A warmer exterior patch may suggest greater heat loss there."
+      }
+    ],
+    [
+      {
+        "vi": "Mô phỏng chia mặt ngoài cửa thành 12 ô bằng nhau. Cam là 15 °C, xanh là 9 °C. Coi các ô có cùng đặc tính phát xạ.",
+        "en": "The simulation divides the exterior into 12 equal cells. Orange means 15 °C and blue 9 °C. Assume equal emissivity."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ảnh chỉ cho biết nhiệt độ bề mặt ước tính. Cần thêm dữ liệu để xác định nguyên nhân.",
+    "en": "The image estimates surface temperature only. More evidence is needed to identify the cause."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhiệt độ trung bình của 12 ô là bao nhiêu?",
+      "en": "What is the mean temperature of the 12 cells?"
+    },
+    "choices": [
+      {
+        "vi": "12 °C",
+        "en": "12 °C"
+      },
+      {
+        "vi": "11 °C",
+        "en": "11 °C"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn ô cam và tám ô xanh cho tổng số đo 4 × 15 + 8 × 9 = 132. Chia 12 được 11.",
+      "en": "Four orange and eight blue readings sum to 4 × 15 + 8 × 9 = 132. Divide by 12 to get 11."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai ô cam chuyển sang xanh, tính trung bình mới. Dùng cùng thang màu khi so hai ảnh để làm gì?",
+    "en": "If two orange cells turn blue, find the new mean. Why use the same colour scale for both images?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6h18v14h-18Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 6h18v14h-18Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 6h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 6h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 22h18v14h-18Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 22h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 22h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 22h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38h18v14h-18Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 38h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 38h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 38h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
