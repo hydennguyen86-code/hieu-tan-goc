@@ -106216,5 +106216,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L30 44H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L90 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3652",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-triangle-relations",
+  "title": {
+    "vi": "Mái tam giác che được bao nhiêu đất khi nắng chiếu thẳng đứng?",
+    "en": "How much ground does a triangular canopy shade under vertical sunlight?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-triangle-relations",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai cạnh và góc xen giữa",
+          "en": "Two sides and included angle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích đáy nhân cao",
+          "en": "Base and height"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "green",
+        "label": {
+          "vi": "Bóng trên đất",
+          "en": "Ground shadow"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mái nằm ngang có hai cạnh 8 m và 4 m tạo góc 60°. Đường cao ứng với đáy 8 m dài 4 sin 60° mét.",
+        "en": "Two sides of a horizontal canopy measure 8 m and 4 m with a 60 degree angle between them. Height relative to the 8 m base is 4 sin 60° metres."
+      }
+    ],
+    [
+      {
+        "vi": "Khi tia sáng thẳng đứng và mặt đất nằm ngang, bóng có cùng diện tích với mái. Lấy nửa tích đáy và đường cao.",
+        "en": "With vertical rays and level ground the shadow has the same area as the canopy. Take half the base times the height."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình nhìn từ trên. Nét cam thẳng đứng trên hình là đường cao trong mặt phẳng mái.",
+    "en": "Top view. The upright orange line is the altitude in the plane of the canopy."
+  },
+  "check": {
+    "question": {
+      "vi": "Diện tích bóng gần giá trị nào?",
+      "en": "Which value approximates the shaded area?"
+    },
+    "choices": [
+      {
+        "vi": "16 m²",
+        "en": "16 m²"
+      },
+      {
+        "vi": "13,86 m²",
+        "en": "13.86 m²"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Diện tích bằng 16 sin 60° tức 8√3 m². Cạnh 4 m không vuông góc với đáy.",
+      "en": "Area is 16 sin 60° or 8√3 square metres. The 4 m side is not perpendicular to the base."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên hai cạnh nhưng tăng góc xen giữa lên 90°. Diện tích thay đổi thế nào?",
+    "en": "Keep both lengths but increase the included angle to 90 degrees. How does area change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H90L30 15.36Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 15.36V50M30 44H36V50M24 50A14 14 0 0 0 17 37.88\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3653",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-camel",
+  "title": {
+    "vi": "Tích nhiệt ban ngày giúp lạc đà tiết kiệm nước thế nào?",
+    "en": "How can daytime heat storage help camels save water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-camel",
+        "tone": "gold",
+        "label": {
+          "vi": "Điều hòa thân nhiệt",
+          "en": "Thermoregulation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Bay hơi làm mát",
+          "en": "Evaporative cooling"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh tương đối",
+          "en": "Relative comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi thân nhiệt được phép tăng trong một giới hạn, cơ thể có thể giữ tạm một phần nhiệt thay vì thải ngay qua bay hơi.",
+        "en": "Allowing body temperature to rise within limits lets the body store some heat temporarily instead of losing it immediately by evaporation."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình cùng lượng nhiệt nhận vào, nhu cầu thải nhiệt qua bay hơi giảm từ 60 xuống 40 đơn vị. Mỗi gam nước lấy đi cùng lượng nhiệt.",
+        "en": "For equal heat input the model reduces required evaporative cooling from 60 to 40 units. Each gram of water removes the same heat."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là phần nhiệt cần thải qua bay hơi. Hai thanh dùng cùng thang đo, thanh dưới có tích nhiệt.",
+    "en": "Orange marks required evaporative cooling on a common scale. The lower bar includes heat storage."
+  },
+  "check": {
+    "question": {
+      "vi": "Nước dùng cho bay hơi giảm bao nhiêu so với ban đầu?",
+      "en": "How much does water for evaporation decrease relative to the initial amount?"
+    },
+    "choices": [
+      {
+        "vi": "Khoảng 33%",
+        "en": "About 33%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Giảm 20 trên mức ban đầu 60 tức một phần ba. Phần nhiệt giữ lại vẫn cần được giải phóng sau đó.",
+      "en": "The drop is 20 out of the original 60 or one third. Stored heat still needs to be released later."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đêm vẫn nóng, chênh lệch nhiệt độ giữa cơ thể và không khí giảm sẽ ảnh hưởng thế nào đến tỏa nhiệt bằng đối lưu?",
+    "en": "If nights stay hot, how does a smaller body to air temperature difference affect convective cooling?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V22H10ZM10 36H90V48H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H70V22H10ZM10 36H50V48H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3654",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-ostrich",
+  "title": {
+    "vi": "Một con chim tập chạy có làm cả quần thể tiến hóa?",
+    "en": "Does one bird practising running make a population evolve?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-ostrich",
+        "tone": "gold",
+        "label": {
+          "vi": "Chim chạy trên cạn",
+          "en": "Ground running birds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-population",
+        "tone": "blue",
+        "label": {
+          "vi": "Đặc điểm di truyền",
+          "en": "Inherited trait"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Tần số qua thế hệ",
+          "en": "Frequency across generations"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình giả định, một đặc điểm chân có thể di truyền giúp một số chim để lại nhiều con hơn.",
+        "en": "In a hypothetical model an inherited leg trait helps some birds leave more offspring."
+      }
+    ],
+    [
+      {
+        "vi": "Đếm chim có đặc điểm đó trong ba thế hệ, mỗi thế hệ gồm 10 con. Không theo dõi một con qua ba buổi tập.",
+        "en": "Count birds with the trait across three generations of ten birds each. These are not three training sessions for one bird."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng là một thế hệ từ trên xuống. Xanh là cá thể mang đặc điểm đang xét.",
+    "en": "Rows are generations from top to bottom. Teal marks birds with the trait."
+  },
+  "check": {
+    "question": {
+      "vi": "Điều gì được số liệu trực tiếp ghi nhận?",
+      "en": "What do the data directly show?"
+    },
+    "choices": [
+      {
+        "vi": "Tỉ lệ mang đặc điểm tăng từ 30% lên 70%",
+        "en": "Trait frequency rises from 30% to 70%"
+      },
+      {
+        "vi": "Mỗi con chạy nhanh hơn 40%",
+        "en": "Every bird runs 40% faster"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba hàng lần lượt có 3, 5 và 7 chấm xanh. Hình không đo tốc độ từng con hay chứng minh riêng nguyên nhân chọn lọc.",
+      "en": "The rows have 3, 5 and 7 teal dots. They measure neither individual speed nor the cause of the change."
+    }
+  },
+  "apply": {
+    "vi": "Cần thêm dữ liệu gì về số con sống sót của hai nhóm để kiểm tra giả thuyết chọn lọc?",
+    "en": "What records of surviving offspring in each group would help test the selection hypothesis?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"13\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"13\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"13\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"54\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"47\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"47\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"47\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"47\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
