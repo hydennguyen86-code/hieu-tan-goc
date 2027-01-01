@@ -111232,5 +111232,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 47V37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 47V21\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 47V29\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 47V21\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 47V45\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 47V45\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3709",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-enthalpy",
+  "title": {
+    "vi": "Phá liên kết cần năng lượng thì vì sao phản ứng vẫn tỏa nhiệt?",
+    "en": "Why can a reaction release heat if breaking bonds costs energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-enthalpy",
+        "tone": "gold",
+        "label": {
+          "vi": "Biến thiên enthalpy",
+          "en": "Enthalpy change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi năng lượng",
+          "en": "Energy transfer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng số có dấu",
+          "en": "Signed addition"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình tính gần đúng, phá các liên kết cần 120 kJ. Tạo liên kết mới giải phóng 200 kJ.",
+        "en": "In a simplified estimate breaking bonds takes 120 kJ. Forming new bonds releases 200 kJ."
+      }
+    ],
+    [
+      {
+        "vi": "Quy ước năng lượng hệ nhận mang dấu dương. Cộng phần nhận và phần giải phóng để ước tính ΔH.",
+        "en": "Count energy entering the system as positive. Add signed contributions to estimate the enthalpy change."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bậc lên là phần cần cấp, bậc xuống là phần tỏa ra. Đây là sơ đồ tính toán, không mô tả cơ chế.",
+    "en": "The rise is input and the fall is release. This is an accounting diagram rather than a mechanism."
+  },
+  "check": {
+    "question": {
+      "vi": "ΔH ước tính là bao nhiêu?",
+      "en": "What is the estimated enthalpy change?"
+    },
+    "choices": [
+      {
+        "vi": "−80 kJ",
+        "en": "−80 kJ"
+      },
+      {
+        "vi": "+320 kJ",
+        "en": "+320 kJ"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "120 + (−200) = −80. Phần giải phóng lớn hơn phần nhận nên hệ tỏa nhiệt.",
+      "en": "120 plus negative 200 equals negative 80. Release exceeds input so heat leaves the system."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phần giải phóng chỉ còn 90 kJ còn phần nhận giữ nguyên, dấu của ΔH thay đổi thế nào?",
+    "en": "If only 90 kJ is released at unchanged input, how does the sign change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 34H30V10H65V50H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 16L30 10L35 16M60 44L65 50L70 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3710",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-alcohol",
+  "title": {
+    "vi": "Vì sao ethanol có thể trộn đều với nước?",
+    "en": "Why does ethanol mix evenly with water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-alcohol",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhóm hydroxyl",
+          "en": "Hydroxyl group"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-intermolecular",
+        "tone": "blue",
+        "label": {
+          "vi": "Liên kết hydrogen",
+          "en": "Hydrogen bonds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "green",
+        "label": {
+          "vi": "Hai phân tử",
+          "en": "Two molecules"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhóm –OH của ethanol có thể tạo liên kết hydrogen với nước. Tương tác này giúp ethanol hòa trộn với nước.",
+        "en": "The hydroxyl group of ethanol can form hydrogen bonds with water. This interaction helps ethanol mix with water."
+      }
+    ],
+    [
+      {
+        "vi": "Trong hình, hydrogen gắn với oxygen của ethanol bị hút về phía oxygen của phân tử nước.",
+        "en": "Here the hydrogen bonded to the oxygen of ethanol is attracted to the oxygen of water."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xám là nhóm ethyl, xanh là oxygen, cam là hydrogen. Nét đứt nối hai phân tử.",
+    "en": "Grey is the ethyl group, teal is oxygen and orange is hydrogen. Dashes connect the two molecules."
+  },
+  "check": {
+    "question": {
+      "vi": "Nét nào chỉ liên kết hydrogen giữa hai phân tử?",
+      "en": "Which mark shows the intermolecular hydrogen bond?"
+    },
+    "choices": [
+      {
+        "vi": "Nét liền O–H trong nước",
+        "en": "Solid O–H line inside water"
+      },
+      {
+        "vi": "Nét đứt ở giữa",
+        "en": "Dashes in the middle"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nét liền O–H là liên kết cộng hóa trị trong phân tử. Nét đứt biểu diễn tương tác giữa các phân tử.",
+      "en": "A solid O–H line is a covalent bond within a molecule. Dashes show the attraction between molecules."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thay nhóm –OH của ethanol bằng hydrogen, phân tử mới còn tạo được kiểu liên kết như hình không?",
+    "en": "If hydrogen replaces the hydroxyl group of ethanol, can the new molecule still form the bond shown?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H45M77 30L89 18M77 30L89 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 30H54M59 30H62M67 30H70\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"6\" fill=\"#64748b\"/><circle cx=\"32\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"77\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"89\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"89\" cy=\"42\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3711",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-ester",
+  "title": {
+    "vi": "Phần nào của ethyl acetate gợi tên ethanol?",
+    "en": "Which part of ethyl acetate points to ethanol?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-ester",
+        "tone": "gold",
+        "label": {
+          "vi": "Ester có mùi trái cây",
+          "en": "Fruity ester"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-alcohol",
+        "tone": "blue",
+        "label": {
+          "vi": "Gốc ethyl",
+          "en": "Ethyl group"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-acetic-acid",
+        "tone": "green",
+        "label": {
+          "vi": "Gốc acetate",
+          "en": "Acetate part"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong công thức CH₃COOCH₂CH₃, tìm oxygen nối đơn với hai carbon. Bên phải oxygen này là nhóm ethyl.",
+        "en": "In CH₃COOCH₂CH₃ find the oxygen singly bonded to two carbons. The ethyl group lies to its right."
+      }
+    ],
+    [
+      {
+        "vi": "Khi phân tích cấu tạo ester, phần –CH₂CH₃ tương ứng với ethanol. Phần CH₃COO– tương ứng với acetic acid.",
+        "en": "In this ester the ethyl group corresponds to ethanol and the acetate portion to acetic acid."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là oxygen, xanh là carbon của nhóm ethyl, xám là hai carbon còn lại. Hydrogen được lược đi.",
+    "en": "Orange is oxygen, teal marks ethyl carbons and grey marks the other two carbons. Hydrogens are omitted."
+  },
+  "check": {
+    "question": {
+      "vi": "Thay nhóm ethyl bằng methyl thì số carbon toàn phân tử thay đổi thế nào?",
+      "en": "How does replacing ethyl with methyl change the total carbon count?"
+    },
+    "choices": [
+      {
+        "vi": "Từ 4 xuống 2",
+        "en": "From 4 to 2"
+      },
+      {
+        "vi": "Từ 4 xuống 3",
+        "en": "From 4 to 3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhóm ethyl có hai carbon còn methyl có một. Hai carbon phía acetate vẫn giữ nguyên.",
+      "en": "Ethyl has two carbons and methyl one. Both acetate carbons remain unchanged."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thay phần ethyl bằng propyl có ba carbon, hãy vẽ thêm chấm và đếm tổng số carbon.",
+    "en": "Replace ethyl with a three-carbon propyl group. Add a dot and count all carbons."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 38H90M28 32V14M34 32V14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"38\" r=\"6\" fill=\"#64748b\"/><circle cx=\"31\" cy=\"38\" r=\"6\" fill=\"#64748b\"/><circle cx=\"31\" cy=\"11\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"52\" cy=\"38\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"38\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"38\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
