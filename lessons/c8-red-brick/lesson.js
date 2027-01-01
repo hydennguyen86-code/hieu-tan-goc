@@ -457,7 +457,7 @@
           { type: 'callout', kind: 'real', text: q('Nguồn Đại học Surrey (1984): dưới 1% oxide sắt thường ra trắng, 4–5%+ ra đỏ (có ngoại lệ). Hiệp hội Gạch Mỹ: chặng oxi hoá 540–980 °C.', 'Univ. of Surrey (1984): under 1% iron oxide fires white, 4–5%+ red (with exceptions). Brick Industry Assoc.: oxidation stage 540–980 °C.') },
           { type: 'callout', kind: 'myth', text: q('“Lửa màu đỏ nhuộm đỏ viên gạch?” Không. Lửa chỉ cung cấp nhiệt để sắt gặp oxygen tạo chất mới Fe₂O₃ có màu đỏ nâu.', '“Does red fire dye the brick red?” No. Fire supplies heat so iron meets oxygen and forms new red-brown Fe₂O₃.') },
           { type: 'callout', kind: 'model', text: q('Trừ hai mốc nguồn thật, mọi mẻ đất, bảng số trong câu hỏi và các ca ở trò 1 đều là mô hình giả sử để luyện suy luận.', 'Apart from the two sourced figures, all clay batches, question tables and Game 1 cases are made-up models for practice.') },
-          { type: 'callout', kind: 'warning', text: q('Lò gạch rất nóng, gạch mới nhìn nguội vẫn bỏng; đứng ngoài cùng người lớn; không tự nung bếp, lò vi sóng; đập gạch để người lớn.', 'Kilns are very hot and fresh bricks still burn; stay outside with an adult; never fire clay in a stove or microwave; leave breaking bricks to adults.') }
+          { type: 'callout', kind: 'warning', text: q('Lò gạch, gạch mới nhìn nguội vẫn bỏng: đứng ngoài cùng người lớn. Không tự nung bếp, lò vi sóng hay đập gạch. Bị bỏng: xả nước mát 20 phút.', 'Kilns are very hot and cool-looking fresh bricks still burn: stay outside with an adult. Never fire clay on a stove or in a microwave, or smash bricks. Burned: cool water for 20 minutes.') }
         ]
       },
       summary: {

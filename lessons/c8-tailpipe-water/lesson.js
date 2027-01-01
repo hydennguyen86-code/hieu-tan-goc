@@ -452,7 +452,7 @@
                 [q('Ra cây xăng hỏi chú bán xăng xem trong bể xăng có bị lẫn nước hay không', 'Ask the petrol station attendant whether water is mixed in the fuel tank'),
                   q('Hỏi chú bán xăng có phân biệt được nước sinh ra lúc cháy với hơi ẩm ban đêm đọng trong ống không?', 'Can asking the attendant tell burning-made water apart from overnight moisture in the pipe?')]
               ],
-              q('Muốn tách riêng tác động của việc nổ máy đốt xăng, thợ cần dùng cùng một chiếc xe trong 5 sáng liền, lau khô miệng ống rồi cân nước hứng được trong 10 phút chưa nổ máy so với 10 phút đang nổ máy.',
+              q('Muốn tách riêng tác động của việc nổ máy đốt xăng, thợ cần để xe ngoài trời thoáng, dùng cùng một chiếc xe trong 5 sáng liền, lau khô miệng ống rồi cân nước hứng được trong 10 phút chưa nổ máy so với 10 phút đang nổ máy.',
                 'To isolate burning petrol, the mechanic tests the same car over 5 mornings, wiping the tip dry and weighing water collected during 10 min engine-off versus 10 min idling.'),
               { svg: figC2, alt: q('Ba khung trung tính: ống pô đặt khay rỗng, ống pô nhỏ giọt vào khay và ô dấu hỏi cách thử chắc chắn nhất.', 'Three neutral frames: an exhaust over an empty tray, a dripping exhaust over a tray, and a question mark box asking for the best test.') })
           },

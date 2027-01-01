@@ -249,15 +249,15 @@
     248
   );
 
-  /* figP1 (connect): neutral white panel, gun on stand, hand above vs hand beside nozzle at equal distance + ? */
+  /* figP1 (connect): neutral white panel, gun on stand, sensor above vs sensor beside nozzle at equal distance + ? */
   var figP1 = card(
     rect(16, 22, 214, 144, '#ffffff', LINE, 2, 10) +
     glueGun(28, 66, 0.72, { stand: true }) +
     /* position 1: above nozzle */
-    oval(146, 44, 16, 9, '#fde68a', LINE) +
+    oval(146, 44, 16, 9, '#bfdbfe', LINE) +
     path('M146,54 V84', SLATE, 1.6, ' stroke-dasharray="3 3"') +
     /* position 2: beside nozzle */
-    oval(206, 92, 9, 16, '#fde68a', LINE) +
+    oval(206, 92, 9, 16, '#bfdbfe', LINE) +
     path('M156,92 H194', SLATE, 1.6, ' stroke-dasharray="3 3"') +
     rect(246, 36, 136, 114, '#f8fafc', SLATE, 2, 12, ' stroke-dasharray="6 4"') +
     same(314, 106, '?', RED, 38) +
@@ -525,7 +525,7 @@
                 'A fair test changes only drop size, keeps the gun, cardboard and room identical, and repeats 5 trials per size using the same toothpick-dent check.'),
               { svg: figC2, alt: q('Một giọt keo to và một giọt keo nhỏ nằm trên cùng dải bìa nâu ở bên trái, khung dấu hỏi ở bên phải.', 'A big glue drop and a small glue drop on the same brown cardboard strip on the left, beside a question mark box on the right.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Đầu súng và keo rất nóng, dễ gây bỏng; súng này để người lớn cầm, rút điện rồi vẫn dựng trên giá đợi nguội hẳn.', 'Nozzle and glue are very hot and cause burns; only adults hold the gun, and even unplugged it cools on its stand.') }
+          { type: 'callout', kind: 'warning', text: q('Đầu súng, keo rất nóng: chỉ người lớn cầm, rút điện vẫn để trên giá đợi nguội. Bị bỏng: đừng bóc keo, xả nước mát 20 phút, gọi người lớn.', 'Nozzle and glue are very hot: adults only; even unplugged, cool it on its stand. If burned: do not peel the glue, run cool water for 20 minutes, call an adult.') }
         ]
       },
       summary: {
@@ -544,8 +544,7 @@
       practice: {
         questions: [
           mc('p8nd-p1', 'connect',
-            q('Nối với bài Sự truyền nhiệt. Giả sử súng đang nóng trên giá; đặt tay trên đầu súng 2 gang thấy ấm hơn đặt ngang bên cạnh cùng khoảng cách. Chủ yếu do cách nào?',
-              'Link to How heat travels. Suppose a hot gun sits on its stand; holding a hand 2 spans above the tip feels warmer than beside it at the same distance. Which transfer mainly causes this?'),
+            q('Nối với bài Sự truyền nhiệt. Giả sử súng đang nóng trên giá; nhiệt kế treo phía trên đầu súng 2 gang chỉ cao hơn nhiệt kế đặt ngang bên cạnh cùng khoảng cách. Chủ yếu do cách nào?', 'Links to Heat Transfer. Suppose a hot gun sits on its stand; a thermometer 2 hand spans above the nozzle reads higher than one the same distance to the side. Mainly by which way?'),
             [
               [q('Chủ yếu do dẫn nhiệt qua lớp không khí tĩnh nằm ngang', 'Mainly conduction through still horizontal air layers'),
                 q('Không khí là chất dẫn nhiệt kém, và nếu do dẫn nhiệt đều thì phía trên và ngang cạnh có chênh nhau nhiều không?', 'Air conducts heat poorly, and would conduction alone make above much warmer than beside?')],
@@ -553,7 +552,7 @@
                 q('Bức xạ nhiệt từ vật nóng đi ra mọi hướng hay chỉ đi thẳng lên trên?', 'Does thermal radiation from a hot tip travel in all directions or only straight upward?')],
               [q('Chủ yếu do đối lưu: không khí nóng quanh đầu súng nhẹ hơn bay lên', 'Mainly convection: warmed air near the tip rises upward'),
                 q('Không khí gần đầu súng nóng lên, nở ra, nhẹ hơn nên bay thẳng lên trên tạo dòng đối lưu làm phía trên ấm hơn rõ rệt.', 'Air near the hot tip warms, expands and rises, forming a convection current that warms the space above.'), true],
-              [q('Chủ yếu do hơi keo nóng bốc hơi bay thẳng lên tới tận bàn tay', 'Mainly hot glue vapour boiling straight up onto the hand'),
+              [q('Chủ yếu do hơi keo nóng bốc hơi bay thẳng lên tới tận nhiệt kế', 'Mainly hot glue vapour boiling straight up to the thermometer'),
                 q('Ở khoảng cách 2 gang tay, keo có sôi bốc hơi bay lên không hay chính không khí nóng đang chuyển động?', 'Two spans above, is glue boiling into vapour or is warmed air moving upward?')]
             ],
             q('Không khí sát đầu súng nhận nhiệt, nóng lên, nở ra và nhẹ hơn nên bay thẳng lên trên tạo dòng đối lưu. Vì vậy ở cùng khoảng cách, phía trên đầu súng ấm hơn hẳn bên cạnh.',

@@ -599,10 +599,9 @@
               [q('Thử đóng cửa một lần khi kính đang ướt sẵn rồi hé cửa một lần sau khi đã bật máy lạnh khô', 'Test shut once starting with wet glass, then cracked once right after running dry AC'),
                 q('Lúc bắt đầu, kính hai lần có giống nhau không? Một lần đã đủ chắc chưa?', 'Was the glass the same at the start both times? Is one run enough?')],
               [q('Cùng xe đậu an toàn có người lớn, cùng số người, số phút, kính khô lúc đầu; xen kẽ đóng và hé 5 lần', 'Same parked car with adult, equal people and minutes, dry glass start; alternate shut and cracked 5 times'),
-                q('Giữ giống xe, số người, thời gian, bắt đầu khi kính khô và làm xen kẽ 5 lần mỗi cách là công bằng và an toàn.', 'Holding car, people, time and dry start equal while alternating 5 trials each is fair and safe.'), true]
+                q('Xe tắt máy, đậu chỗ mát; giữ giống xe, số người, thời gian, kính khô lúc đầu và xen kẽ 5 lần là công bằng.', 'Engine off, parked in shade; same car, people, time and dry start, alternating 5 trials each, is fair.'), true]
             ],
-            q('Phép thử công bằng dùng cùng chiếc xe đậu chỗ an toàn có người lớn ngồi cùng, cùng số người, cùng số phút, bắt đầu khi kính khô, xen kẽ 5 lần đóng và 5 lần hé.',
-              'A fair test uses the same safely parked car with an adult, equal people and minutes, starting with dry glass, alternating 5 shut and 5 cracked trials.'),
+            q('Phép thử công bằng dùng cùng chiếc xe đã tắt máy, đậu chỗ mát, có người lớn ngồi cùng; cùng số người, số phút, kính khô lúc đầu; xen kẽ 5 lần đóng và 5 lần hé.', 'A fair test uses the same car, engine off, parked in shade with an adult inside; equal people and minutes, dry glass at the start; alternate 5 shut and 5 cracked runs.'),
             { svg: figA2, alt: q('Khung trắng vẽ bên trái cửa kính đóng kín, bên phải cửa kính hé một khe nhỏ, cạnh khung dấu hỏi.', 'A white frame showing a shut window on the left and a slightly cracked window on the right, beside a question mark box.') }),
           {
             id: 'p8ki-a3', type: 'open', kind: 'explain',
