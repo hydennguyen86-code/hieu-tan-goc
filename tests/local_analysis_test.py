@@ -34,6 +34,20 @@ class LocalAnalysisTest(unittest.TestCase):
         self.assertNotIn("m3-data-tables", data)
         self.assertEqual(json.loads(data)[0]["goldMedals"], 1)
 
+    def test_chinese_in_local_report_is_retried_then_refused(self):
+        tags = lambda: io.BytesIO(json.dumps({"models": [{"name": "qwen:latest", "size": 1000}]}).encode())
+        chat = lambda text: io.BytesIO(json.dumps({"message": {"content": json.dumps(
+            {"summary": text, "actions": ["Ôn lại"]}, ensure_ascii=False)}}).encode())
+        client = Mock()
+        client.open.side_effect = [tags(), chat("Bé học tốt，妈妈 vui"), tags(), chat("Bé học tốt, cả nhà vui")]
+        with patch.object(local_analysis, "build_opener", return_value=client):
+            self.assertEqual(local_analysis.analyze(self.records(), "qwen")["summary"], "Bé học tốt, cả nhà vui")
+        client = Mock()
+        client.open.side_effect = [tags(), chat("Bé 很好"), tags(), chat("Bé 很好")]
+        with patch.object(local_analysis, "build_opener", return_value=client):
+            with self.assertRaises(RuntimeError):
+                local_analysis.analyze(self.records(), "qwen")
+
     def test_declines_remote_model_before_inference(self):
         client = Mock()
         client.open.return_value = io.BytesIO(b'{"models":[{"name":"fake:latest","size":100,"remote_host":"example.org"}]}')
