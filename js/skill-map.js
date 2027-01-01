@@ -1502,6 +1502,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-he-why', 'b8-foam-nest', 'vì sao ếch cây (chẫu chàng) đẻ trứng trong một cục bọt trắng treo trên nhánh cây chứ không thả trứng xuống ao', 'why a frog leaves its eggs in a ball of foam up a tree instead of in the pond', 'b8he-c1 b8he-p1 b8he-p2 b8he-p3 b8he-a1'),
+    S('b8-he-act', 'b8-foam-nest', 'tính số nòng nọc xuống được tới nước, đọc bảng bốn cái ao và chọn ao hợp', 'working out how many tadpoles reach the water, reading a table of four ponds and choosing one', 'b8he-c2 b8he-p4 b8he-p5 b8he-p6 b8he-a2 b8he-a3'),
     S('b8-en-why', 'b8-barn-swallow', 'vì sao chim én sống hoang dã mà lại làm tổ ngay dưới mái hiên nhà người ta', 'why a wild bird chooses to raise its chicks under a roof full of people', 'b8en-c1 b8en-p1 b8en-p2 b8en-p3 b8en-a1'),
     S('b8-en-act', 'b8-barn-swallow', 'tính số côn trùng một tổ én ăn trong một ngày, đọc bảng bốn mái hiên và chọn chỗ hợp', 'working out how many insects one nest eats in a day, reading a table of four roofs and choosing one', 'b8en-c2 b8en-p4 b8en-p5 b8en-p6 b8en-a2 b8en-a3'),
     S('b8-mt-why', 'b8-peanut-worm', 'vì sao con sá sùng nằm sâu dưới cát mà trên mặt bãi vẫn có dấu', 'how a worm hidden half a metre down gives itself away on the sand', 'b8mt-c1 b8mt-p1 b8mt-p2 b8mt-p3 b8mt-a1'),
