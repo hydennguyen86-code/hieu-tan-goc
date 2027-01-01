@@ -119152,5 +119152,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 14V46H24V14ZM57 14V46H81V14Z\" fill=\"#fce7f3\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 8H24M57 8H81\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3799",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-hydrohalic",
+  "title": {
+    "vi": "Thêm nước có làm biến mất ion chloride?",
+    "en": "Does adding water remove chloride ions?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-hydrohalic",
+        "tone": "gold",
+        "label": {
+          "vi": "HCl trong nước",
+          "en": "HCl in water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-solutions",
+        "tone": "blue",
+        "label": {
+          "vi": "Lượng chất tan",
+          "en": "Amount of solute"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Nồng độ tương đối",
+          "en": "Relative concentration"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong dung dịch HCl loãng, mỗi phân tử HCl đã phân li cho một ion chloride. Mô hình chỉ vẽ chloride.",
+        "en": "In dilute HCl each dissociated HCl molecule yields one chloride ion. Only chloride is drawn."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu chỉ thêm nước, lượng chloride giữ nguyên nhưng thể tích chứa nó tăng.",
+        "en": "Adding only water leaves the chloride amount unchanged while the volume increases."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai cốc cùng tiết diện mô tả cùng mẫu trước và sau. Bốn chấm cam trải trong thể tích gấp đôi.",
+    "en": "Equal cross section vessels show the same sample before and after. Four orange dots occupy twice the volume."
+  },
+  "check": {
+    "question": {
+      "vi": "Nồng độ mol chloride còn bao nhiêu so với ban đầu?",
+      "en": "What fraction of the original chloride molarity remains?"
+    },
+    "choices": [
+      {
+        "vi": "50%",
+        "en": "50%"
+      },
+      {
+        "vi": "100%",
+        "en": "100%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nồng độ mol bằng số mol chia thể tích. Mẫu số gấp đôi còn tử số không đổi.",
+      "en": "Molarity is moles divided by volume. The denominator doubles while the numerator stays constant."
+    }
+  },
+  "apply": {
+    "vi": "Trên giấy, chia đều dung dịch bên phải đã trộn đều vào hai cốc. So lượng chloride và nồng độ mỗi cốc với mẫu ban đầu.",
+    "en": "On paper split the well mixed right sample equally. Compare chloride amount and concentration in each half with the original."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 8V50H39V8M61 8V50H93V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H38V49H8ZM62 10H92V49H62Z\" fill=\"#dbeafe\" stroke=\"#dbeafe\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"35\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"31\" cy=\"35\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"31\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"18\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"18\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3800",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-enamel",
+  "title": {
+    "vi": "Một lần đo pH có kể hết câu chuyện?",
+    "en": "Does one pH reading tell the whole story?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-enamel",
+        "tone": "gold",
+        "label": {
+          "vi": "Khoáng trong men răng",
+          "en": "Enamel minerals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-ph",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ acid thay đổi",
+          "en": "Changing acidity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng dưới ngưỡng",
+          "en": "Time below a line"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Môi trường acid có thể làm cân bằng nghiêng về phía hòa tan khoáng. pH thay đổi theo thời gian.",
+        "en": "Acidic conditions can favour mineral dissolution. The pH changes over time."
+      }
+    ],
+    [
+      {
+        "vi": "Đọc hai giao điểm với một đường mốc giả định để tìm khoảng pH thấp hơn mốc.",
+        "en": "Read both crossings of a hypothetical reference line to find the interval below it."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường lam mô phỏng pH từ phút 0 đến 20, thấp nhất ở phút 10. Đường cam là mốc toán học, không phải ngưỡng chẩn đoán.",
+    "en": "Blue models pH from minute 0 to 20 with a minimum at 10. Orange is a mathematical reference, not a diagnostic threshold."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường lam cắt mốc ở phút 5 và 15. Nó ở dưới mốc bao lâu?",
+      "en": "Blue crosses at minutes 5 and 15. How long is it below the line?"
+    },
+    "choices": [
+      {
+        "vi": "15 phút",
+        "en": "15 minutes"
+      },
+      {
+        "vi": "10 phút",
+        "en": "10 minutes"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khoảng dưới mốc bắt đầu ở phút 5 nên độ dài là 15 − 5 = 10 phút.",
+      "en": "The interval starts at minute 5, so its length is 15 − 5 = 10 minutes."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường khác có cùng điểm thấp nhất nhưng cắt mốc ở phút 8 và 12. Chỉ biết pH thấp nhất có so được thời gian dưới mốc không?",
+    "en": "Draw another curve with the same minimum but crossings at 8 and 12. Can the minimum alone tell you the time below the line?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H92\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 10L48 50L88 10\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3801",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-cement",
+  "title": {
+    "vi": "Vì sao khối bê tông lớn khó thoát nhiệt ở giữa?",
+    "en": "Why is heat harder to lose from a large concrete core?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-cement",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt thủy hóa",
+          "en": "Hydration heat"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Truyền nhiệt ra ngoài",
+          "en": "Heat transfer out"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích mặt ngoài",
+          "en": "Exposed area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xi măng phản ứng với nước và tỏa nhiệt bên trong khối. Nhiệt truyền ra môi trường qua mặt ngoài.",
+        "en": "Cement reacts with water and releases heat inside. Heat reaches the surroundings through exposed surfaces."
+      }
+    ],
+    [
+      {
+        "vi": "Cùng thể tích, chia thành khối nhỏ rồi tách rời làm lộ thêm mặt và rút ngắn đường truyền nhiệt từ tâm.",
+        "en": "At fixed volume, separating smaller cubes exposes more faces and shortens heat paths from each centre."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là khối lập phương cạnh 2 m. Phải là hình nhìn từ trước của tám khối cạnh 1 m, bốn khối sau bị che.",
+    "en": "Left is a cube of side 2 m. Right is the front view of eight 1 m cubes with four hidden behind."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi tách rời và tính cả sáu mặt mỗi khối nhỏ, tổng diện tích là bao nhiêu?",
+      "en": "Once separated, what is the total area counting all six faces of each small cube?"
+    },
+    "choices": [
+      {
+        "vi": "24 m²",
+        "en": "24 m²"
+      },
+      {
+        "vi": "48 m²",
+        "en": "48 m²"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi khối nhỏ có 6 m² nên tám khối có 48 m². Khối lớn chỉ có 6 × 4 = 24 m².",
+      "en": "Each small cube has 6 m² so eight have 48 m². The large cube has just 6 × 4 = 24 m²."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ghép kín tám khối trở lại, tô các mặt không còn tiếp xúc với không khí. Tại sao không thể lấy diện tích gấp đôi để kết luận nhiệt độ giảm một nửa?",
+    "en": "Reassemble the cubes and shade faces hidden from air. Why does doubling area alone not imply half the temperature?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H38V45H8ZM60 15H90V45H60ZM75 15V45M60 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23 12V5M23 48V55M57 30H50M93 30H98\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
