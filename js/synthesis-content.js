@@ -114664,5 +114664,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 50V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 42L87 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 27H87\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"27\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"27\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3748",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-entropy",
+  "title": {
+    "vi": "Khi nào phần entropy đủ bù năng lượng cần nhận?",
+    "en": "When does the entropy term offset an energy cost?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-entropy",
+        "tone": "gold",
+        "label": {
+          "vi": "Năng lượng Gibbs",
+          "en": "Gibbs energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt độ tuyệt đối",
+          "en": "Absolute temperature"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Dấu của hiệu",
+          "en": "Sign of a difference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét một quá trình giả định ở áp suất không đổi. Trong khoảng xét, ΔH bằng 30 kJ và ΔS bằng 0,10 kJ mỗi kelvin.",
+        "en": "Consider a model process at constant pressure. Over this range ΔH is 30 kJ and ΔS is 0.10 kJ per kelvin."
+      }
+    ],
+    [
+      {
+        "vi": "So TΔS với ΔH. Khi TΔS lớn hơn thì ΔG = ΔH − TΔS âm. T phải tính bằng kelvin.",
+        "en": "Compare TΔS with ΔH. When TΔS is larger, ΔG is negative. Use kelvin for T."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường xanh là TΔS tăng theo nhiệt độ, đường ngang là ΔH. Chấm cam ở 300 K.",
+    "en": "Teal shows TΔS rising with temperature. The horizontal line is ΔH. Orange marks 300 K."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở 320 K, ΔG bằng bao nhiêu?",
+      "en": "What is ΔG at 320 K?"
+    },
+    "choices": [
+      {
+        "vi": "+2 kJ",
+        "en": "+2 kJ"
+      },
+      {
+        "vi": "−2 kJ",
+        "en": "−2 kJ"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "320 nhân 0,10 bằng 32 kJ. Lấy 30 trừ 32 được −2 kJ. Dấu này không cho biết tốc độ.",
+      "en": "320 times 0.10 gives 32 kJ. Subtracting 32 from 30 gives −2 kJ. The sign does not specify speed."
+    }
+  },
+  "apply": {
+    "vi": "Dự đoán dấu của ΔG ở 280 K rồi kiểm tra bằng phép tính.",
+    "en": "Predict the sign at 280 K and check by calculation."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92M50 6V54\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 46L82 14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3749",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-onion",
+  "title": {
+    "vi": "Vì sao hành nguyên củ và hành vừa cắt có mùi khác nhau?",
+    "en": "Why do whole and freshly cut onions smell different?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-onion",
+        "tone": "gold",
+        "label": {
+          "vi": "Hợp chất sulfur",
+          "en": "Sulfur compounds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-cell",
+        "tone": "blue",
+        "label": {
+          "vi": "Ngăn tế bào",
+          "en": "Cell compartments"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "green",
+        "label": {
+          "vi": "Enzyme xúc tác",
+          "en": "Enzyme action"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong tế bào hành nguyên vẹn, enzyme và một số chất chứa sulfur được giữ ở các ngăn khác nhau.",
+        "en": "In intact onion cells enzymes and certain sulfur compounds occupy different compartments."
+      }
+    ],
+    [
+      {
+        "vi": "Khi cấu trúc ngăn cách bị phá vỡ, chúng tiếp xúc. Chuỗi phản ứng tạo ra các chất dễ bay hơi.",
+        "en": "When the barrier breaks they meet. A sequence of reactions produces volatile compounds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam chỉ chất ban đầu, xanh là enzyme. Bên phải có khoảng hở giữa hai ngăn.",
+    "en": "Orange marks starting material and teal enzymes. The right diagram has an opening between compartments."
+  },
+  "check": {
+    "question": {
+      "vi": "Điều gì thay đổi ngay khi vách ngăn bên trong bị rách?",
+      "en": "What changes immediately when the internal barrier breaks?"
+    },
+    "choices": [
+      {
+        "vi": "Các chất có thể gặp nhau",
+        "en": "The components can meet"
+      },
+      {
+        "vi": "Mọi enzyme được tạo mới",
+        "en": "All enzymes are newly made"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Enzyme đã hiện diện trước khi cắt. Sự tiếp xúc mới tạo điều kiện cho phản ứng.",
+      "en": "Enzymes were present before cutting. Contact enables the reaction."
+    }
+  },
+  "apply": {
+    "vi": "Trong mô phỏng, nếu bỏ hết enzyme nhưng vẫn mở ngăn, điều kiện nào cho phản ứng có xúc tác còn thiếu?",
+    "en": "In a simulation with an open barrier but no enzymes, what requirement for catalysis is missing?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 9H44V51H6ZM56 9H94V51H56ZM25 9V51M75 9V18M75 42V51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"19\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"39\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"19\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"39\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"65\" cy=\"19\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"79\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"19\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"69\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3750",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-popcandy",
+  "title": {
+    "vi": "Khí trong kẹo nổ có sẵn hay vừa sinh ra?",
+    "en": "Is the gas in popping candy already there?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-popcandy",
+        "tone": "gold",
+        "label": {
+          "vi": "Bọt khí bị giữ",
+          "en": "Trapped gas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Âm do dao động",
+          "en": "Sound from vibration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-mixtures",
+        "tone": "green",
+        "label": {
+          "vi": "Đường hòa tan",
+          "en": "Dissolving sugar"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi lớp đường mỏng đi, khí nén thoát ra và giãn nhanh. Dao động áp suất lan trong môi trường thành âm.",
+        "en": "As sugar thins the compressed gas escapes and expands rapidly. Pressure disturbances travel as sound."
+      }
+    ],
+    [
+      {
+        "vi": "Đường hòa tan giúp mở đường thoát cho khí có sẵn. Không cần phản ứng sinh thêm CO₂ để giải thích tiếng tách.",
+        "en": "Dissolving sugar lets existing gas escape. No new carbon dioxide reaction is required to explain the pop."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là túi khí kín trong đường. Bên phải mũi tên chỉ đường thoát ở một túi.",
+    "en": "Left shows sealed pockets in sugar. At right an arrow marks an escape path from one pocket."
+  },
+  "check": {
+    "question": {
+      "vi": "Dữ kiện nào ủng hộ giả thuyết khí có sẵn?",
+      "en": "Which observation supports pre-existing gas?"
+    },
+    "choices": [
+      {
+        "vi": "Ảnh viên khô đã có các túi CO₂",
+        "en": "A dry candy image already shows carbon dioxide pockets"
+      },
+      {
+        "vi": "Đường có vị ngọt",
+        "en": "Sugar tastes sweet"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có túi CO₂ trước khi đường tan cho thấy khí đã hiện diện. Vị ngọt không cho biết nguồn khí.",
+      "en": "Carbon dioxide pockets before dissolution establish prior presence. Sweetness says nothing about gas origin."
+    }
+  },
+  "apply": {
+    "vi": "Nếu so hai mẫu đường cùng khối lượng, một có túi khí nén và một không, dự đoán mẫu nào có tiếng tách rõ hơn.",
+    "en": "Compare equal masses of sugar with and without compressed gas pockets. Which should pop more clearly?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H42V50H8ZM58 10H92V50H58Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"20\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"20\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><path d=\"M82 30L94 18M85 18H94V27\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
