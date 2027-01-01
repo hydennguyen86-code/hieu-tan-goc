@@ -123376,5 +123376,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"26\" fill=\"#7c3aed\"/><circle cx=\"50\" cy=\"30\" r=\"13\" fill=\"#fef3c7\"/><path d=\"M50 30H76M63 26V34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"2\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3847",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-lighter",
+  "title": {
+    "vi": "Phần hơi chiếm nhiều chỗ hơn có nặng hơn không?",
+    "en": "Does a larger vapour space mean more mass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-lighter",
+        "tone": "gold",
+        "label": {
+          "vi": "Butane ở hai pha",
+          "en": "Two phases of butane"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng riêng",
+          "en": "Density"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "So hai đại lượng",
+          "en": "Compare two quantities"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong tranh mô phỏng bình kín, cùng một chất có thể tồn tại ở cả pha lỏng và pha hơi.",
+        "en": "In a closed vessel illustration one substance can be present as liquid and vapour."
+      }
+    ],
+    [
+      {
+        "vi": "Khối lượng bằng khối lượng riêng nhân thể tích. Chỉ so chiều cao hai vùng chưa đủ.",
+        "en": "Mass equals density times volume. Comparing region heights alone is insufficient."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bình có tiết diện đều. Hơi ở trên chiếm thể tích gấp đôi phần lỏng. Mỗi chấm cam là một đơn vị khối lượng giả định, không phải số liệu thật của butane.",
+    "en": "The vessel has constant cross section. Vapour above takes twice the liquid volume. Orange dots are fictional mass units, not actual butane data."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong mô hình, pha nào có khối lượng lớn hơn?",
+      "en": "Which phase has greater mass in this model?"
+    },
+    "choices": [
+      {
+        "vi": "Pha lỏng.",
+        "en": "Liquid."
+      },
+      {
+        "vi": "Pha hơi.",
+        "en": "Vapour."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có sáu chấm ở phần lỏng và một chấm ở phần hơi dù phần hơi chiếm nhiều chỗ hơn.",
+      "en": "Six dots are in liquid and one in vapour despite the larger vapour space."
+    }
+  },
+  "apply": {
+    "vi": "Gọi thể tích phần lỏng là một ô và phần hơi là hai ô. Tính số đơn vị khối lượng trên mỗi ô rồi so hai kết quả.",
+    "en": "Let the liquid occupy one volume unit and vapour two. Find mass per volume unit and compare the results."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M24 6H76V54H24Z\" fill=\"#e0f2fe\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 38H76V54H24Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"46\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"19\" r=\"2\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3848",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-sparkplug",
+  "title": {
+    "vi": "Năm xung trên màn hình là mấy chu kì?",
+    "en": "How many periods span five pulses?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-sparkplug",
+        "tone": "gold",
+        "label": {
+          "vi": "Xung đánh lửa",
+          "en": "Ignition pulses"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu tuần hoàn",
+          "en": "Periodic signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi đơn vị thời gian",
+          "en": "Convert time units"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một mô phỏng biểu diễn mỗi lần đánh lửa bằng một vạch. Các vạch cách đều khi nhịp lặp ổn định.",
+        "en": "A simulation marks each spark with one line. A steady repetition rate gives evenly spaced marks."
+      }
+    ],
+    [
+      {
+        "vi": "Đếm khoảng giữa các vạch để tìm chu kì rồi lấy một giây chia cho chu kì.",
+        "en": "Count gaps between marks to find the period, then divide one second by the period."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh cam dài 200 mili giây từ xung đầu tới xung thứ năm. Chiều cao vạch không biểu diễn điện áp.",
+    "en": "Orange spans 200 milliseconds from the first pulse to the fifth. Mark height does not represent voltage."
+  },
+  "check": {
+    "question": {
+      "vi": "Tần số lặp trong mô phỏng bằng bao nhiêu?",
+      "en": "What is the simulated repetition frequency?"
+    },
+    "choices": [
+      {
+        "vi": "25 Hz",
+        "en": "25 Hz"
+      },
+      {
+        "vi": "20 Hz",
+        "en": "20 Hz"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn khoảng kéo dài 200 mili giây. Mỗi khoảng là 50 mili giây nên một giây có 20 chu kì.",
+      "en": "Four gaps span 200 milliseconds. Each lasts 50 milliseconds, giving 20 cycles per second."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên nhịp và kéo dài màn hình từ xung đầu đến 300 mili giây. Nếu tính cả hai đầu thì thấy bao nhiêu vạch?",
+    "en": "Extend the display from the first pulse to 300 milliseconds at the same rate. How many marks appear including both ends?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 46H92M10 46V12M30 46V12M50 46V12M70 46V12M90 46V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 7H90M10 4V10M90 4V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3849",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-smokealarm",
+  "title": {
+    "vi": "Vì sao hai cảm biến gặp khói mà đồ thị đi ngược chiều?",
+    "en": "Why can two smoke sensor traces move in opposite directions?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-smokealarm",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai cơ chế cảm biến",
+          "en": "Two sensing principles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "blue",
+        "label": {
+          "vi": "Chiều biến thiên",
+          "en": "Direction of change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc chú giải",
+          "en": "Read the key"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình quang học, khói tán xạ ánh sáng tới đầu thu. Trong mô hình ion hóa, dòng ion giảm khi có khói.",
+        "en": "In the optical model smoke scatters light toward a detector. In the ionisation model smoke reduces the ion current."
+      }
+    ],
+    [
+      {
+        "vi": "Hai tín hiệu thô có thể biến thiên trái chiều dù cùng phản ánh một thay đổi của môi trường.",
+        "en": "Raw signals can move in opposite directions while reflecting the same environmental change."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trái sang phải lượng khói giả lập tăng. Đường cam và lam được vẽ theo thang riêng, không cùng đơn vị.",
+    "en": "Simulated smoke increases to the right. Orange and blue use separate scales with different units."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường nào phù hợp với dòng ion trong mô hình?",
+      "en": "Which trace fits the model ion current?"
+    },
+    "choices": [
+      {
+        "vi": "Đường cam đi lên.",
+        "en": "Rising orange trace."
+      },
+      {
+        "vi": "Đường lam đi xuống.",
+        "en": "Falling blue trace."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đường lam giảm khi lượng khói tăng. Đường cam biểu diễn ánh sáng tán xạ tới đầu thu.",
+      "en": "Blue falls as smoke increases. Orange represents scattered light reaching the detector."
+    }
+  },
+  "apply": {
+    "vi": "Tách hai đường thành hai biểu đồ và ghi tên trục đứng. Vì sao giao điểm ban đầu không có nghĩa là dòng điện bằng lượng ánh sáng?",
+    "en": "Split the traces into separate plots and label each vertical axis. Why does the old crossing not imply that current equals light intensity?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V52H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 42L36 40L60 16L84 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 10L36 12L60 36L84 42\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
