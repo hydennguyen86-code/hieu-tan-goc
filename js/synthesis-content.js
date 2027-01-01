@@ -104896,5 +104896,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"56\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3637",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-propositions",
+  "title": {
+    "vi": "Có một cây không ra hoa thì bác bỏ được câu nào?",
+    "en": "Which claim can one plant without flowers disprove?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-propositions",
+        "tone": "gold",
+        "label": {
+          "vi": "Mệnh đề với mọi",
+          "en": "Universal statement"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-plant-needs",
+        "tone": "blue",
+        "label": {
+          "vi": "Cây trong vườn",
+          "en": "Garden plants"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Phản ví dụ",
+          "en": "Counterexample"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba cây trong vườn đều được tưới hôm qua. Sáng nay chỉ cây 1 và 3 có hoa.",
+        "en": "All three garden plants were watered yesterday. Only plants 1 and 3 have flowers this morning."
+      }
+    ],
+    [
+      {
+        "vi": "Muốn bác bỏ câu mọi cây được tưới hôm qua đều có hoa sáng nay, tìm một cây được tưới nhưng không có hoa.",
+        "en": "To disprove the claim that every plant watered yesterday has flowers today, find one watered plant without flowers."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cột là một cây. Xanh lam chỉ đã tưới, xanh lục chỉ có hoa, dấu chéo chỉ chưa có hoa.",
+    "en": "Each column is a plant. Blue means watered, teal means flowering and a cross means no flowers."
+  },
+  "check": {
+    "question": {
+      "vi": "Cây nào là phản ví dụ?",
+      "en": "Which plant is a counterexample?"
+    },
+    "choices": [
+      {
+        "vi": "Cây 2",
+        "en": "Plant 2"
+      },
+      {
+        "vi": "Cây 3",
+        "en": "Plant 3"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cây 2 thỏa điều kiện đã tưới nhưng không thỏa kết luận có hoa. Chưa thể suy ra nguyên nhân từ bảng này.",
+      "en": "Plant 2 meets the watering condition but fails the flowering conclusion. This table cannot establish the cause."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đổi từ mọi thành ít nhất một, câu mới đúng hay sai? Chỉ cây làm bằng chứng.",
+    "en": "Replace every with at least one. Is the new claim true? Identify a witness."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"14\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"50\" cy=\"14\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"80\" cy=\"14\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"20\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"45\" r=\"5\" fill=\"#0f766e\"/><path d=\"M45 40L55 50M45 50L55 40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3638",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-photosynthesis",
+  "title": {
+    "vi": "Cây CAM lấy CO₂ vào đêm thì ban ngày làm gì?",
+    "en": "If a CAM plant takes in carbon dioxide at night, what happens by day?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-photosynthesis",
+        "tone": "gold",
+        "label": {
+          "vi": "Quang hợp CAM",
+          "en": "CAM photosynthesis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-leaf-water",
+        "tone": "blue",
+        "label": {
+          "vi": "Khí khổng",
+          "en": "Stomata"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-day-length",
+        "tone": "green",
+        "label": {
+          "vi": "Nhịp ngày đêm",
+          "en": "Day and night"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong chu kì CAM điển hình, khí khổng mở ban đêm. Carbon từ CO₂ được giữ tạm trong acid hữu cơ.",
+        "en": "In a typical CAM cycle stomata open at night. Carbon from carbon dioxide is temporarily stored in organic acids."
+      }
+    ],
+    [
+      {
+        "vi": "Ban ngày khí khổng thường đóng để hạn chế mất nước. Acid hữu cơ giải phóng CO₂ bên trong lá cho quá trình tạo đường.",
+        "en": "By day stomata usually close to reduce water loss. Organic acids release carbon dioxide inside the leaf for sugar production."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nửa tối chỉ ban đêm với khí đi vào. Nửa sáng chỉ ban ngày với carbon được chuyển tiếp trong lá.",
+    "en": "The dark half shows nighttime gas entry. The light half shows daytime carbon transfer inside the leaf."
+  },
+  "check": {
+    "question": {
+      "vi": "CO₂ được lá sử dụng ban ngày có thể đến từ đâu khi khí khổng đóng?",
+      "en": "Where can daytime carbon dioxide come from with stomata closed?"
+    },
+    "choices": [
+      {
+        "vi": "Ánh sáng biến thành carbon",
+        "en": "Light turning into carbon"
+      },
+      {
+        "vi": "Kho acid hữu cơ trong lá",
+        "en": "Organic acid stores in the leaf"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ánh sáng cung cấp năng lượng. Carbon đã được cây thu nhận và giữ lại từ đêm.",
+      "en": "Light supplies energy. The plant captured and stored carbon at night."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ đo dòng CO₂ từ ngoài vào lúc trưa, con có thể bỏ sót hoạt động nào của cây?",
+    "en": "What plant activity could a noon measurement of external carbon dioxide uptake miss?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H50V24H10Z\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 12H90V24H50Z\" fill=\"#fde68a\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 29V50L25 44M30 50L35 44M60 39H82L76 34M82 39L76 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3639",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-ecofactors",
+  "title": {
+    "vi": "Hai cây cùng trồng được ở độ ẩm đất nào?",
+    "en": "Which soil moisture levels suit both plants?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-ecofactors",
+        "tone": "gold",
+        "label": {
+          "vi": "Khoảng thích hợp",
+          "en": "Favourable range"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Giao hai tập hợp",
+          "en": "Intersection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc khoảng",
+          "en": "Reading intervals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Theo dữ liệu mô phỏng, cây A sinh trưởng tốt ở độ ẩm đất từ 10% đến 30%, cây B từ 20% đến 40%, kể cả hai đầu.",
+        "en": "In a model plant A grows well at soil moisture from 10% to 30% and B from 20% to 40%, endpoints included."
+      }
+    ],
+    [
+      {
+        "vi": "Muốn chọn mức phù hợp cho cả hai, giữ các giá trị nằm trên cả hai thanh ngang.",
+        "en": "To suit both plants keep values covered by both horizontal bars."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ ẩm tăng sang phải. Thanh trên là A, dưới là B. Hai vạch cam giới hạn đoạn chung.",
+    "en": "Moisture increases rightward. A is above B. Orange lines bound their overlap."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng chung nào phù hợp cho cả hai?",
+      "en": "Which range suits both?"
+    },
+    "choices": [
+      {
+        "vi": "10% đến 40%",
+        "en": "10% to 40%"
+      },
+      {
+        "vi": "20% đến 30%",
+        "en": "20% to 30%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy cận dưới lớn hơn là 20% và cận trên nhỏ hơn là 30%. Ngoài đoạn chung có thể chỉ một cây thích hợp.",
+      "en": "Use the higher lower bound of 20% and the lower upper bound of 30%. Outside the overlap only one may thrive."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cây C cần từ 35% đến 45%, có một mức phù hợp đồng thời cho cả ba không?",
+    "en": "If C needs 35% to 45%, can a single level suit all three?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 51H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 14H60M40 32H80\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 8V45M60 8V45\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 44H60\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
