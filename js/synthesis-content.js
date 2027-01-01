@@ -115720,5 +115720,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 38H42V50H8ZM57 38L63 21L69 38L76 13L83 38L89 22L94 38V50H57Z\" fill=\"#334155\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M63 7H89\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3760",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-curveball",
+  "title": {
+    "vi": "Đảo chiều xoáy có làm bóng cong về phía khác?",
+    "en": "Does reversing spin reverse the bend?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-curveball",
+        "tone": "gold",
+        "label": {
+          "vi": "Bóng xoáy",
+          "en": "Spinning ball"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-action-reaction",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực của không khí",
+          "en": "Air force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh đối chứng",
+          "en": "Controlled comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bóng xoáy làm lệch luồng khí. Khi bóng đẩy khí sang một phía, khí tác dụng lực lên bóng theo phía ngược lại.",
+        "en": "A spinning ball deflects air. When the ball pushes air sideways the air pushes the ball the opposite way."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô phỏng nhìn từ trên, giữ nguyên vận tốc ban đầu và độ lớn tốc độ quay. Chỉ đảo chiều quay quanh trục thẳng đứng trong không khí lặng.",
+        "en": "In a top view simulation keep initial velocity and spin magnitude fixed. Reverse only the vertical spin direction in still air."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường xám là hướng ban đầu. Xanh và cam là hai quỹ đạo đối xứng trong mô hình.",
+    "en": "Grey marks the initial direction. Teal and orange are symmetric model paths."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu bóng xanh đẩy khí về phía dưới hình, lực ngang của khí lên bóng hướng nào?",
+      "en": "If teal deflects air toward the bottom of the picture, which way is the sideways force on the ball?"
+    },
+    "choices": [
+      {
+        "vi": "Về phía dưới hình",
+        "en": "Toward the bottom"
+      },
+      {
+        "vi": "Về phía trên hình",
+        "en": "Toward the top"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai lực ngược chiều và tác dụng lên hai vật khác nhau. Bóng xanh lệch lên trong hình nhìn từ trên.",
+      "en": "The opposite forces act on different bodies. Teal bends toward the top in this overhead view."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lượt cam còn có gió ngang, vì sao khó quy toàn bộ khác biệt cho chiều xoáy?",
+    "en": "If a crosswind also occurs on orange, why is it hard to isolate the spin effect?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30Q52 30 90 8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30Q52 30 90 52\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3761",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-nerve",
+  "title": {
+    "vi": "Đường truyền ngắn hơn có bảo đảm tín hiệu đến trước?",
+    "en": "Does a shorter path guarantee earlier arrival?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "gold",
+        "label": {
+          "vi": "Xung thần kinh",
+          "en": "Nerve impulse"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Tốc độ truyền",
+          "en": "Conduction speed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian đi",
+          "en": "Travel time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình bắt bóng, so hai đoạn sợi thần kinh không có trạm chuyển tiếp. Tốc độ trên hai sợi khác nhau.",
+        "en": "In a catching model compare two nerve fibre segments without relays. Their conduction speeds differ."
+      }
+    ],
+    [
+      {
+        "vi": "Đoạn trên dài 1 m, tốc độ 50 mét mỗi giây. Đoạn dưới dài 0,5 m, tốc độ 10 mét mỗi giây.",
+        "en": "The upper segment is 1 m at 50 metres per second. The lower is 0.5 m at 10 metres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều dài nét xanh biểu diễn độ dài đoạn đường. Hai tín hiệu khởi hành cùng lúc.",
+    "en": "Teal length represents path length. Both signals start together."
+  },
+  "check": {
+    "question": {
+      "vi": "Tín hiệu nào tới cuối đoạn trước?",
+      "en": "Which signal reaches its endpoint first?"
+    },
+    "choices": [
+      {
+        "vi": "Đoạn trên",
+        "en": "Upper segment"
+      },
+      {
+        "vi": "Đoạn dưới",
+        "en": "Lower segment"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đoạn trên cần 0,02 giây, đoạn dưới cần 0,05 giây. Sợi dài hơn vẫn truyền xong sớm hơn 30 mili giây.",
+      "en": "The upper takes 0.02 seconds and the lower 0.05 seconds. The longer one finishes 30 milliseconds earlier."
+    }
+  },
+  "apply": {
+    "vi": "Đoạn dưới phải truyền với tốc độ nào để hai tín hiệu tới cùng lúc?",
+    "en": "How fast must the lower signal travel for a tie?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H88M8 44H48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"8\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"48\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3762",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-contactlens",
+  "title": {
+    "vi": "Kính nhiều nước hơn có chắc truyền oxygen tốt hơn?",
+    "en": "Does more water guarantee greater oxygen transmission?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-contactlens",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính mềm",
+          "en": "Soft lenses"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạng polymer",
+          "en": "Polymer network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh tỉ lệ",
+          "en": "Comparing fractions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Oxygen có thể đi qua pha nước hoặc qua một số vật liệu chứa silicone. Tỉ lệ nước chỉ mô tả một phần cấu tạo.",
+        "en": "Oxygen can travel through water or certain silicone materials. Water fraction describes only part of the structure."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mẫu giả định cùng độ dày và diện tích. Mẫu trên chứa 60% nước, mẫu dưới chứa 40% nước và có silicone.",
+        "en": "Two model samples have equal thickness and area. The upper contains 60% water and the lower contains 40% water plus silicone."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh lam chỉ phần trăm nước theo khối lượng. Hình chưa có số đo oxygen.",
+    "en": "Blue indicates water percentage by mass. No oxygen readings are shown."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ hai thanh có thể kết luận gì?",
+      "en": "What do the two bars establish?"
+    },
+    "choices": [
+      {
+        "vi": "Tỉ lệ nước chênh 20 điểm phần trăm",
+        "en": "Water contents differ by 20 percentage points"
+      },
+      {
+        "vi": "Mẫu trên truyền oxygen gấp rưỡi",
+        "en": "The upper transmits 1.5 times as much oxygen"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "60 trừ 40 bằng 20 điểm phần trăm. Tỉ số lượng nước không phải số đo khả năng truyền oxygen.",
+      "en": "60 minus 40 gives 20 percentage points. Water ratios do not measure oxygen transport."
+    }
+  },
+  "apply": {
+    "vi": "Cần đo thêm đại lượng nào trong cùng thời gian và cùng điều kiện để so lượng oxygen đi qua?",
+    "en": "What would you measure over equal times under identical conditions to compare oxygen passage?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 37H90V50H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H58V23H10ZM10 37H42V50H10Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
