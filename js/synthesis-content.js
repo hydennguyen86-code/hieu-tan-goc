@@ -101464,5 +101464,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V52H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12L45 44L65 29L90 40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12L90 40\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"40\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3598",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-vector-coordinates",
+  "title": {
+    "vi": "Điểm giữa hai trạm có nằm trên lối mòn?",
+    "en": "Is the midpoint between stations on the trail?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "gold",
+        "label": {
+          "vi": "Tọa độ vectơ",
+          "en": "Vector coordinates"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường đi",
+          "en": "Route"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Điểm lấy mẫu",
+          "en": "Sampling point"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai trạm A(1, 1) và B(6, 4) cách nhau một vectơ (5, 3). Lối mòn đi sang phải rồi lên trên.",
+        "en": "Stations A(1, 1) and B(6, 4) differ by vector (5, 3). The trail runs right then up."
+      }
+    ],
+    [
+      {
+        "vi": "Để lấy mẫu ở trung điểm đoạn AB, cộng nửa vectơ AB vào tọa độ A.",
+        "en": "To sample halfway along segment AB add half the displacement vector to A."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là đường thẳng nối trạm. Xanh gấp khúc là lối mòn. Mỗi đơn vị ứng với 10 m.",
+    "en": "Orange joins the stations directly. The bent teal line is the trail. Each unit represents 10 m."
+  },
+  "check": {
+    "question": {
+      "vi": "Trung điểm đoạn AB nằm ở đâu?",
+      "en": "Where is the midpoint of segment AB?"
+    },
+    "choices": [
+      {
+        "vi": "(5 và 1)",
+        "en": "(5, 1)"
+      },
+      {
+        "vi": "(3,5 và 2,5)",
+        "en": "(3.5, 2.5)"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ A đi sang 2,5 đơn vị rồi lên 1,5 đơn vị. Điểm này nằm ngoài lối mòn.",
+      "en": "From A go 2.5 units right and 1.5 up. This point is off the trail."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ đi trên lối mòn, sau 40 m con ở đâu? Giải thích vì sao hai cách hiểu giữa đường khác nhau.",
+    "en": "Where are you after 40 m on the trail? Explain why the two halfway points differ."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V50H94M20 40H70V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 40L70 10L61 11M70 10L65 18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"10\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3599",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-minerals",
+  "title": {
+    "vi": "Lá có tỉ lệ khoáng cao hơn có chứa nhiều khoáng hơn?",
+    "en": "Does a higher mineral percentage mean more mineral per leaf?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-minerals",
+        "tone": "gold",
+        "label": {
+          "vi": "Khoáng trong lá",
+          "en": "Leaf minerals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-plant-water",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước trong mô",
+          "en": "Water in tissue"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ khối lượng",
+          "en": "Mass fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước và khoáng cùng góp vào khối lượng lá tươi. Khi lá chỉ mất nước, lượng khoáng trong lá giữ nguyên.",
+        "en": "Water and minerals contribute to fresh mass. When a leaf loses only water its mineral amount stays constant."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình có 10 mg kali trong lá nặng 2 g. Khi lá còn 1 g, mẫu số của tỉ lệ giảm một nửa.",
+        "en": "A model leaf contains 10 mg of potassium in 2 g. At 1 g the denominator of the fraction halves."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh trên là trước, dưới là sau. Đoạn cam biểu diễn lượng kali, được phóng đại như nhau ở cả hai thanh.",
+    "en": "Top is before and bottom after. Orange represents potassium magnified equally in both bars."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi mất nước, kali chiếm bao nhiêu khối lượng lá?",
+      "en": "After water loss what mass percentage is potassium?"
+    },
+    "choices": [
+      {
+        "vi": "1%",
+        "en": "1%"
+      },
+      {
+        "vi": "0,5%",
+        "en": "0.5%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Một gam là 1 000 mg. Mười trên một nghìn là 1%. Lá không cần nhận thêm kali để tỉ lệ tăng.",
+      "en": "One gram is 1,000 mg. Ten out of a thousand is 1%. No extra potassium was needed."
+    }
+  },
+  "apply": {
+    "vi": "Vì sao so hàm lượng khoáng trên cùng khối lượng khô giúp giảm ảnh hưởng của độ ẩm?",
+    "en": "Why does comparing equal dry masses reduce the effect of moisture?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H18M10 44H18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3600",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-succession",
+  "title": {
+    "vi": "Khi nào cây bụi vượt cỏ ở bãi bỏ hoang?",
+    "en": "When do shrubs overtake grasses in an abandoned field?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-succession",
+        "tone": "gold",
+        "label": {
+          "vi": "Diễn thế thứ sinh",
+          "en": "Secondary succession"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-ecosystem",
+        "tone": "blue",
+        "label": {
+          "vi": "Thay đổi quần xã",
+          "en": "Community change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng thời gian",
+          "en": "Time interval"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đất vẫn còn sau khi bỏ canh tác. Cỏ và cây bụi có thể thay nhau chiếm ưu thế về độ phủ.",
+        "en": "Soil remains after cultivation stops. Grasses and shrubs can take turns dominating cover."
+      }
+    ],
+    [
+      {
+        "vi": "Năm 1, 3 và 5, cỏ phủ 80%, 48%, 16%. Cây bụi phủ 8%, 32%, 64%.",
+        "en": "In years 1, 3 and 5 grass covers 80%, 48%, 16%. Shrubs cover 8%, 32%, 64%."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là cỏ, xanh là cây bụi. Đoạn nối chỉ giúp nhìn xu hướng giữa các lần đo.",
+    "en": "Orange is grass and teal is shrubs. Lines only show trends between surveys."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai lần đo nào cho thấy thứ tự độ phủ đảo chiều?",
+      "en": "Which surveys show the ranking reversed between them?"
+    },
+    "choices": [
+      {
+        "vi": "Năm 3 và 5",
+        "en": "Years 3 and 5"
+      },
+      {
+        "vi": "Năm 1 và 3",
+        "en": "Years 1 and 3"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Năm 3 cỏ vẫn nhiều hơn. Năm 5 cây bụi đã vượt cỏ. Chưa biết chính xác ngày đổi thứ tự.",
+      "en": "Grass still leads in year 3. Shrubs lead in year 5. The exact crossover date is unknown."
+    }
+  },
+  "apply": {
+    "vi": "Nếu năm 4 cây bụi đã phủ nhiều hơn cỏ, con thu hẹp khoảng cần khảo sát thế nào?",
+    "en": "If shrubs already lead in year 4, how can you narrow the survey interval?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H92M10 50V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 10L50 26L85 42\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 46L50 34L85 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
