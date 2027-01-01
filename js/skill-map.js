@@ -2325,6 +2325,8 @@
     S('c8-ar-act', 'c8-acid-rain', 'xét tác hại của mưa acid và chọn cách giảm đúng chỗ', 'judging the harm of acid rain and choosing where to cut it', 'c8ar-c2 c8ar-p4 c8ar-p5 c8ar-p6 c8ar-a2 c8ar-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
     S('c8-sa-react', 'c8-salts', 'phản ứng và điều chế muối', 'reactions and preparation of salts', 'c8sa-p2 c8sa-a1 c8sa-a2 c8sa-a3'),
+    S('c8-qh-why', 'c8-circuit-etch', 'vì sao xưởng bỏ bớt đồng bằng một dung dịch muối để ra đường mạch', 'why copper tracks on a circuit board follow the drawing exactly', 'c8qh-c1 c8qh-p1 c8qh-p2 c8qh-p3 c8qh-a1'),
+    S('c8-qh-act', 'c8-circuit-etch', 'tính số mol muối cần để làm tan phần đồng thừa, đọc bảng bốn khay dung dịch và chọn khay hợp', 'working out how many moles of iron(III) chloride remove the spare copper, reading a table of four baths and choosing one', 'c8qh-c2 c8qh-p4 c8qh-p5 c8qh-p6 c8qh-a2 c8qh-a3'),
     S('c8-tc-why', 'c8-hydroponic-ab', 'vì sao hai chai phân thuỷ canh không được rót thẳng vô nhau', 'why hydroponic plant food comes in two separate bottles', 'c8tc-c1 c8tc-p1 c8tc-p2 c8tc-p3 c8tc-a1'),
     S('c8-tc-act', 'c8-hydroponic-ab', 'tính số gam cặn sinh ra, đọc bảng bốn bình dung dịch và chọn bình hợp cho rau', 'working out the grams of solid that form, reading a table of four nutrient solutions and choosing one', 'c8tc-c2 c8tc-p4 c8tc-p5 c8tc-p6 c8tc-a2 c8tc-a3'),
     S('c8-mm-why', 'c8-cuttlebone', 'vì sao con chim cần cục trắng ấy và chuyện gì xảy ra trong dạ dày nó', 'why bird keepers hang this white piece in the cage', 'c8mm-c1 c8mm-p1 c8mm-p2 c8mm-p3 c8mm-a1'),
