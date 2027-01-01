@@ -121792,5 +121792,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"49\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"49\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"49\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"13\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"47\" r=\"6\" fill=\"#0f766e\"/><path d=\"M5 4H93V22H5Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3829",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cancer",
+  "title": {
+    "vi": "Số tế bào không đổi có nghĩa là không có phân chia?",
+    "en": "Can cell count stay constant during division?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cancer",
+        "tone": "gold",
+        "label": {
+          "vi": "Điều hòa số tế bào",
+          "en": "Cell number control"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-cell-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân chia và mất tế bào",
+          "en": "Division and cell loss"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Thay đổi ròng",
+          "en": "Net change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô, số tế bào phụ thuộc cả phân chia lẫn mất tế bào. Một lần đếm riêng lẻ không cho biết cơ chế bên trong.",
+        "en": "Tissue cell counts reflect both division and loss. A single count does not reveal the underlying process."
+      }
+    ],
+    [
+      {
+        "vi": "Một tế bào thành hai làm tổng tăng một. Mất một tế bào làm tổng giảm một.",
+        "en": "One cell becoming two adds one to the total. Losing one cell subtracts one."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc từ trái sang phải. Hàng trên có một lần phân chia. Dấu chéo dưới là tế bào rời khỏi nhóm được đếm.",
+    "en": "Read left to right. Top shows one division. The lower cross marks a cell leaving the counted group."
+  },
+  "check": {
+    "question": {
+      "vi": "Cuối sơ đồ còn bao nhiêu tế bào trong nhóm?",
+      "en": "How many cells remain in the group at the end?"
+    },
+    "choices": [
+      {
+        "vi": "2",
+        "en": "2"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ban đầu có hai. Sau hai biến đổi, tổng là 2 + 1 − 1 = 2. Đây là mô hình đếm, không dùng để chẩn đoán.",
+      "en": "The two events give 2 + 1 − 1 = 2. This is a counting model, not a diagnostic tool."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ sơ đồ khác cũng bắt đầu và kết thúc bằng hai tế bào nhưng không có phân chia. Hai ảnh đầu và cuối bỏ sót điều gì?",
+    "en": "Draw another diagram starting and ending with two cells but with no division. What do the two snapshots miss?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 17H35L59 8M35 17L59 26M12 44H59\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"17\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"59\" cy=\"8\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"59\" cy=\"26\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"12\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><path d=\"M54 39L64 49M54 49L64 39\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3830",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-scoliosis",
+  "title": {
+    "vi": "Hai đầu thẳng hàng, đường ở giữa có thẳng không?",
+    "en": "Do aligned endpoints guarantee a straight path?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-scoliosis",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô hình cột sống",
+          "en": "Spine model"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường tham chiếu",
+          "en": "Reference line"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hình chiếu",
+          "en": "Read a projection"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một đường cong trong không gian có thể trông thẳng khi nhìn theo một hướng nhất định.",
+        "en": "A curve in space can look straight from one particular direction."
+      }
+    ],
+    [
+      {
+        "vi": "So nhiều điểm dọc mô hình với đường nối hai đầu. Một hình chiếu không cho biết đầy đủ hình dạng ba chiều.",
+        "en": "Compare several points along the model with the endpoint line. One projection cannot fully specify a three dimensional shape."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hình chiếu vuông góc của một sợi dây uốn hình chữ S trong một mặt phẳng. Chấm cam đánh dấu hai đầu mỗi hình.",
+    "en": "Two perpendicular views of a wire bent into a flat S. Orange dots mark the ends in each view."
+  },
+  "check": {
+    "question": {
+      "vi": "Chỉ nhìn hình trái có đủ khẳng định dây thẳng trong không gian không?",
+      "en": "Does the left view alone prove the wire is straight in space?"
+    },
+    "choices": [
+      {
+        "vi": "Có, vì hai đầu cùng nằm trên một đường dọc.",
+        "en": "Yes, the ends align vertically."
+      },
+      {
+        "vi": "Không, hình phải cho thấy đoạn cong.",
+        "en": "No, the right view reveals bends."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhìn cạnh mặt phẳng chứa dây làm mất thông tin về độ lệch ngang. Hình minh họa không dùng để đánh giá cột sống thật.",
+      "en": "An edge view hides sideways offsets. This sketch does not assess a real spine."
+    }
+  },
+  "apply": {
+    "vi": "Kẻ đường dọc nối hai chấm cam bên phải. Nếu độ lệch trên bản vẽ tỉ lệ 1 trên 5 là 3 mm thì dây mô hình lệch bao nhiêu?",
+    "en": "Join the orange dots on the right. A one to five scale drawing shows a 3 mm offset. What is the offset on the model?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M25 6V54M75 6C98 22 52 38 75 54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 5V55\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"6\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"54\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"6\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"54\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3831",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-mri",
+  "title": {
+    "vi": "Đếm đỉnh hay đếm chu kì của tín hiệu?",
+    "en": "Count peaks or cycles in a signal?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-mri",
+        "tone": "gold",
+        "label": {
+          "vi": "Tín hiệu MRI",
+          "en": "MRI signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Dao động lặp lại",
+          "en": "Repeated oscillation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian một chu kì",
+          "en": "Time per cycle"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máy MRI ghi tín hiệu dao động từ các hạt nhân trong từ trường. Ta dùng sóng chậm giả lập để học cách đọc thời gian.",
+        "en": "MRI detects an oscillating signal from nuclei in a magnetic field. A slowed model illustrates time measurements."
+      }
+    ],
+    [
+      {
+        "vi": "Một chu kì kéo dài từ một đỉnh đến đỉnh kế tiếp. Hai đỉnh đầu cuối cùng được tính khi đếm mốc.",
+        "en": "A cycle runs from one crest to the next. Both endpoints count as markers."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh cam kéo dài từ đỉnh thứ nhất đến đỉnh thứ tư trong 6 giây mô phỏng. Đây không phải thang thời gian của máy thật.",
+    "en": "Orange spans the first to fourth crest in six simulated seconds. This is not a scanner time scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Một chu kì trên hình kéo dài bao lâu?",
+      "en": "How long is one cycle in the picture?"
+    },
+    "choices": [
+      {
+        "vi": "1,5 giây",
+        "en": "1.5 seconds"
+      },
+      {
+        "vi": "2 giây",
+        "en": "2 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn đỉnh tạo ba khoảng. Chia 6 giây cho 3 được 2 giây.",
+      "en": "Four crests delimit three intervals. Six seconds divided by three gives two seconds."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm hai đỉnh cùng nhịp. Tính thời gian từ đỉnh thứ nhất đến đỉnh thứ sáu rồi kiểm tra bằng cách đếm khoảng.",
+    "en": "Draw two more crests at the same rate. Find the time from the first to sixth crest and verify by counting intervals."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H94\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30Q15 6 20 30T30 30T40 30T50 30T60 30T70 30T80 30T90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 10H75M15 6V14M75 6V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
