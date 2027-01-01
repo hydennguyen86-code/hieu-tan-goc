@@ -2251,6 +2251,8 @@
     S('c8-mc-act', 'c8-malt-candy', 'đọc phép thử tinh bột, tính giờ ủ và chọn cách ủ, cách cô đặc', 'reading starch tests, working out warming hours and choosing how to warm and thicken', 'c8mc-c2 c8mc-p4 c8mc-p5 c8mc-p6 c8mc-a2 c8mc-a3'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
+    S('c8-nn-why', 'c8-dark-pot', 'vì sao nồi nhôm sậm lại khi đun nước rồi sáng lên khi nấu canh chua', 'why an aluminium pot turns dark after boiling water and shiny again after sour soup', 'c8nn-c1 c8nn-p1 c8nn-p2 c8nn-p3 c8nn-a1'),
+    S('c8-nn-act', 'c8-dark-pot', 'tính số gam nước sinh ra, đọc bảng bốn cách làm sáng nồi và chọn cách hợp', 'working out the grams of water that form, reading a table of four cleaning baths and choosing one', 'c8nn-c2 c8nn-p4 c8nn-p5 c8nn-p6 c8nn-a2 c8nn-a3'),
     S('c8-vt-why', 'c8-space-air', 'vì sao hộp hạt trắng giữ được khí thở ra', 'how a box of white grains kept three astronauts breathing', 'c8vt-c1 c8vt-p1 c8vt-p2 c8vt-p3 c8vt-a1'),
     S('c8-vt-act', 'c8-space-air', 'tính số hộp lọc cho một chuyến bay, đọc bảng bốn loại hộp và chọn loại hợp', 'working out how many boxes a crew needs for the trip, reading a table of four boxes and choosing one', 'c8vt-c2 c8vt-p4 c8vt-p5 c8vt-p6 c8vt-a2 c8vt-a3'),
     S('c8-vg-why', 'c8-rust-stain', 'vì sao nước chanh làm tan vết gỉ mà xà phòng thì không', 'why lemon juice lifts a rust stain that soap cannot', 'c8vg-c1 c8vg-p1 c8vg-p2 c8vg-p3 c8vg-a1'),
