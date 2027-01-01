@@ -1382,6 +1382,8 @@
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
+    S('c8-pt-why', 'c8-shaken-soda', 'vì sao lon nước ngọt vừa bị lắc thì mở ra bọt trào tung toé, còn lon để yên chỉ xì nhẹ', 'why a shaken can of fizzy drink gushes out when opened', 'c8pt-c1 c8pt-p1 c8pt-p2 c8pt-p3 c8pt-a1'),
+    S('c8-pt-act', 'c8-shaken-soda', 'tính khối lượng khí đã thoát ra, đọc bảng bốn máy rót và chọn máy đạt', 'working out the mass of gas that escaped, reading a table of four filling machines and choosing one', 'c8pt-c2 c8pt-p4 c8pt-p5 c8pt-p6 c8pt-a2 c8pt-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
     S('c8-st-calc', 'c8-stoichiometry', 'tính lượng chất theo phương trình hoá học', 'calculating amounts from chemical equations', 'c8st-p1 c8st-p2 c8st-p4'),
