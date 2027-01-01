@@ -23,7 +23,7 @@
  *   khí trao đổi qua lại; ngủ hè thường 2 tới 6 tháng.
  * - AN TOÀN: CDC, cdc.gov/angiostrongylus/about/index.html [trích]: ốc sên có thể mang giun; không
  *   ăn ốc sống hay nấu chưa chín; chạm vô ốc thì phải rửa tay; dấu hiệu gồm nhức đầu, cứng cổ, cần
- *   đi khám.
+ *   đi khám. Nhức đầu dữ kèm cứng cổ là dấu hiệu phải gọi cấp cứu (https://www.nhs.uk/conditions/meningitis/).
  * - Nhật Ký Côn Trùng, https://www.youtube.com/watch?v=ychkTH0XlS0 [đọc trọn lời thoại, tiếng Việt]:
  *   vòng đời ốc sên, có đoạn nói ngủ hè và lớp nhầy bịt miệng vỏ.
  * - NATURE ARCHIVE DOCS, https://www.youtube.com/watch?v=HiFbgKBg1s4 [đọc gần trọn lời thoại, tiếng
@@ -467,7 +467,7 @@
                 'To separate moisture from temperature, keep all 20 boxes at one temperature and vary only humidity between 10 misted and 10 dry boxes with 5 snails each, then count after 1 day.'),
               { svg: figC2, alt: q('Hai hộp thí nghiệm đánh số 1 và 2, mỗi hộp có ốc đang nằm yên, bên phải là khung dấu hỏi.', 'Two test boxes numbered 1 and 2, each with a resting snail, beside a question mark box.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Không bắt, không ăn ốc sên: có thể mang giun. Lỡ chạm: rửa tay xà phòng. Nhức đầu dữ, cứng cổ: báo người lớn, đi khám ngay.', 'Do not catch or eat land snails: they may carry worms. If touched, wash with soap. Severe headache or stiff neck: tell an adult and see a doctor at once.') }
+          { type: 'callout', kind: 'warning', text: q('Không bắt, không ăn ốc sên: có thể mang giun. Lỡ chạm: rửa tay xà phòng. Nhức đầu dữ, cứng cổ: báo người lớn, gọi 115 hoặc 113.', 'Do not catch or eat land snails: they may carry worms. If touched, wash with soap. Severe headache or stiff neck: tell an adult, call 115 or 113.') }
         ]
       },
       summary: {
@@ -649,7 +649,7 @@
           { id: 'b8eb-r4', front: q('Ngoài độ ẩm, còn những nhân tố nào khác tác động lên quần thể ốc sên trong vườn?', 'Besides humidity, what other factors act on a garden snail population?'),
             back: q('Ngoài nhân tố vô sinh như nắng và gió khô, ốc còn chịu tác động từ vật ăn thịt (sinh vật khác như chim, kiến) và hoạt động của con người như chặt cây che bóng hay đổ xi măng lấp kẽ đất.', 'Besides abiotic factors like sun and dry wind, snails face predators (other living things like birds or ants) and human actions such as clearing shade trees or cementing soil cracks.') },
           { id: 'b8eb-r5', front: q('Cần nhớ quy tắc an toàn nào khi gặp ốc sên ngoài vườn?', 'What safety rule should you remember when you see land snails?'),
-            back: q('Không bắt, không ăn ốc sên: có thể mang giun. Lỡ chạm: rửa tay xà phòng. Nhức đầu dữ, cứng cổ: báo người lớn, đi khám ngay.', 'Do not catch or eat land snails: they may carry worms. If touched, wash with soap. Severe headache or stiff neck: tell an adult and see a doctor at once.') }
+            back: q('Không bắt, không ăn ốc sên: có thể mang giun. Lỡ chạm: rửa tay xà phòng. Nhức đầu dữ, cứng cổ: báo người lớn, gọi 115 hoặc 113.', 'Do not catch or eat land snails: they may carry worms. If touched, wash with soap. Severe headache or stiff neck: tell an adult, call 115 or 113.') }
         ]
       }
     }
