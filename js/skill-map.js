@@ -1365,6 +1365,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-qt-why', 'p8-solar-cooker', 'vì sao chảo cong bóng loáng gom nắng nấu sôi được nước', 'why a curved shiny dish can boil water with sunlight alone', 'p8qt-c1 p8qt-p1 p8qt-p2 p8qt-p3 p8qt-a1'),
+    S('p8-qt-act', 'p8-solar-cooker', 'tính thời gian bếp nắng làm nóng nồi nước, đọc bảng bốn chỗ đặt bếp và chọn chỗ hợp', 'working out how long the dish needs to heat a pot, reading a table of four yard spots and choosing one', 'p8qt-c2 p8qt-p4 p8qt-p5 p8qt-p6 p8qt-a2 p8qt-a3'),
     S('p8-tx-rule', 'p8-thermal-expansion', 'chất rắn, lỏng, khí nở ra khi nóng, co lại khi lạnh', 'solids, liquids and gases expand when heated', 'p8tx-chk1 p8tx-p1 p8tx-p4'),
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
