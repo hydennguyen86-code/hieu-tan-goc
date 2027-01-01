@@ -124168,5 +124168,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 17H41V43H8Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 17H92V43H41Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3856",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-earwax",
+  "title": {
+    "vi": "Lớp phủ chiếm bao nhiêu phần mặt cắt?",
+    "en": "How much of a cross section does a coating occupy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-earwax",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp bảo vệ ống tai",
+          "en": "Ear canal coating"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đường tròn",
+          "en": "Two circles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ diện tích",
+          "en": "Area fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ráy tai góp phần bảo vệ da ống tai. Dùng một ống giấy có lớp phủ đều để hình dung tiết diện.",
+        "en": "Earwax helps protect ear canal skin. A paper tube with an even lining models a cross section."
+      }
+    ],
+    [
+      {
+        "vi": "Muốn tìm diện tích lớp phủ, lấy diện tích toàn hình tròn trừ phần trống ở giữa.",
+        "en": "Subtract the central opening from the full disc to find the lining area."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên giấy, bán kính ngoài là 25 mm, bán kính phần trống là 20 mm. Đây không phải số đo tai thật.",
+    "en": "On paper the outer radius is 25 mm and the opening radius is 20 mm. These are not ear measurements."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần trống màu lam chiếm bao nhiêu diện tích cả hình tròn?",
+      "en": "What share of the full disc is the blue opening?"
+    },
+    "choices": [
+      {
+        "vi": "80%",
+        "en": "80%"
+      },
+      {
+        "vi": "64%",
+        "en": "64%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tỉ số bán kính là 0,8. Tỉ số diện tích là 0,8 × 0,8 = 0,64.",
+      "en": "The radius ratio is 0.8. The area ratio is 0.8 × 0.8 = 0.64."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ ống giấy lớn gấp đôi về bán kính ngoài, giữ lớp phủ dày 5 mm. Phần trăm diện tích trống tăng hay giảm?",
+    "en": "Double the outer radius of the paper tube but keep the lining 5 mm thick. Does the open percentage rise or fall?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"25\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"20\" fill=\"#dbeafe\"/><path d=\"M50 30H75M70 25V35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"2\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3857",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-pug",
+  "title": {
+    "vi": "Cùng bề rộng ngoài, đường khí có rộng như nhau?",
+    "en": "Does equal outer width mean equal airway space?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-pug",
+        "tone": "gold",
+        "label": {
+          "vi": "Mô mềm và khoảng trống",
+          "en": "Soft tissue and space"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Mặt cắt minh họa",
+          "en": "Model section"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "So phần còn lại",
+          "en": "Compare remaining space"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở chó mặt ngắn, mô mềm có thể chiếm nhiều chỗ trong đường thở. Chỉ nhìn kích thước bên ngoài dễ bỏ sót phần này.",
+        "en": "In short faced dogs soft tissue can occupy airway space. Outer measurements alone can miss this."
+      }
+    ],
+    [
+      {
+        "vi": "Dùng hai khung vuông bằng nhau, trừ phần cam để so diện tích còn lại cho không khí.",
+        "en": "Use equal square frames and subtract orange to compare space left for air."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai khung đều 4 × 4 ô. Mỗi dải cam cao một ô và rộng bốn ô. Hình chỉ mô tả diện tích.",
+    "en": "Both frames are four by four units. Each orange strip is one unit high and four wide. The sketch models area only."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần lam bên phải bằng bao nhiêu phần bên trái?",
+      "en": "How large is the right blue area relative to the left?"
+    },
+    "choices": [
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trái còn 12 ô, phải còn 8 ô. Một nửa là so 8 với cả khung 16 ô.",
+      "en": "Left has 12 units left and right has 8. One half compares 8 with the full 16 instead."
+    }
+  },
+  "apply": {
+    "vi": "Gom hai dải cam bên phải thành một dải ở trên. Diện tích lam và vị trí vùng lam thay đổi thế nào?",
+    "en": "Move both right strips together at the top. What happens to the area and position of the blue region?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 10H45V50H5ZM55 10H95V50H55Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 10H45V20H5ZM55 10H95V20H55ZM55 40H95V50H55Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3858",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-wisdom",
+  "title": {
+    "vi": "Sơ đồ bốn vị trí có bắt buộc đối xứng?",
+    "en": "Must a four position chart be symmetric?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-wisdom",
+        "tone": "gold",
+        "label": {
+          "vi": "Vị trí răng khôn",
+          "en": "Wisdom tooth positions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "blue",
+        "label": {
+          "vi": "Đối xứng qua trục",
+          "en": "Reflection symmetry"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Các vị trí đã ghi",
+          "en": "Recorded positions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Số răng khôn có thể khác nhau giữa các cá thể. Bốn vị trí trên sơ đồ không đảm bảo có đủ bốn răng.",
+        "en": "Wisdom tooth counts vary. Four positions on a chart do not guarantee four teeth."
+      }
+    ],
+    [
+      {
+        "vi": "So từng cặp ở hai phía đường dọc để kiểm tra tính đối xứng của dữ liệu.",
+        "en": "Compare positions across the vertical line to test the symmetry of the records."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên và dưới tượng trưng cho hai hàm. Chấm xanh là có răng, dấu chéo là không có trong hồ sơ giả định.",
+    "en": "Rows represent upper and lower jaws. Teal means present and a cross means absent in a fictional record."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng nào làm sơ đồ mất đối xứng qua đường dọc?",
+      "en": "Which row breaks symmetry across the vertical line?"
+    },
+    "choices": [
+      {
+        "vi": "Hàng dưới.",
+        "en": "Bottom row."
+      },
+      {
+        "vi": "Hàng trên.",
+        "en": "Top row."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cặp trên có cùng kí hiệu, cặp dưới khác nhau. Đường dọc không biến chấm thành dấu chéo.",
+      "en": "The top symbols match and the bottom ones differ. A reflection cannot turn a dot into a cross."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai sơ đồ đều có đúng hai chấm và hai dấu chéo. Một sơ đồ đối xứng qua đường dọc, sơ đồ kia không đối xứng qua đường đó.",
+    "en": "Draw two charts with two dots and two crosses each. Make one symmetric about the vertical line and the other asymmetric about it."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V55M10 30H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"16\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"16\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"44\" r=\"7\" fill=\"#0f766e\"/><path d=\"M65 37L79 51M65 51L79 37\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
