@@ -108592,5 +108592,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H92V52H8ZM50 8V52M8 30H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"29\" cy=\"19\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"19\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"41\" r=\"6\" fill=\"#475569\"/></svg>"
   }
+},
+{
+  "id": "s3679",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-respiration",
+  "title": {
+    "vi": "Mười nguyên tử oxygen có đủ cho một glucose không?",
+    "en": "Are ten oxygen atoms enough for one glucose molecule?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-respiration",
+        "tone": "gold",
+        "label": {
+          "vi": "Hô hấp hiếu khí",
+          "en": "Aerobic respiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-respiration",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân tử oxygen",
+          "en": "Oxygen molecules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm theo cặp",
+          "en": "Counting pairs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Theo phương trình tổng quát, oxi hóa hoàn toàn một phân tử glucose cần sáu phân tử O₂ từ bên ngoài.",
+        "en": "The overall equation for complete oxidation of one glucose molecule requires six external oxygen molecules."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi phân tử O₂ gồm hai nguyên tử. Cần phân biệt số nguyên tử với số phân tử khi đọc hình.",
+        "en": "Each oxygen molecule contains two atoms. Distinguish atom counts from molecule counts in the diagram."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là sáu vị trí cần O₂. Mỗi cặp cam phía dưới là một phân tử O₂ có sẵn.",
+    "en": "Top marks six required oxygen molecule slots. Each orange pair below is one available oxygen molecule."
+  },
+  "check": {
+    "question": {
+      "vi": "Mô hình còn thiếu bao nhiêu phân tử O₂?",
+      "en": "How many more oxygen molecules does the model need?"
+    },
+    "choices": [
+      {
+        "vi": "Một phân tử",
+        "en": "One molecule"
+      },
+      {
+        "vi": "Hai phân tử",
+        "en": "Two molecules"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mười nguyên tử ghép thành năm cặp. Thiếu một phân tử tức hai nguyên tử oxygen.",
+      "en": "Ten atoms form five pairs. One missing molecule means two missing oxygen atoms."
+    }
+  },
+  "apply": {
+    "vi": "Nếu có 18 phân tử O₂ và đủ glucose, mô hình cho phép oxi hóa hoàn toàn mấy phân tử glucose?",
+    "en": "With 18 oxygen molecules and enough glucose, how many glucose molecules can be fully oxidised?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"15\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"29\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"13\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"51\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"61\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"77\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3680",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-hibernate",
+  "title": {
+    "vi": "Thức giấc giữa mùa đông làm thay đổi kho mỡ thế nào?",
+    "en": "How can waking in winter affect fat reserves?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-hibernate",
+        "tone": "gold",
+        "label": {
+          "vi": "Ngủ đông",
+          "en": "Hibernation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "blue",
+        "label": {
+          "vi": "Mỡ dự trữ",
+          "en": "Fat stores"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh tốc độ",
+          "en": "Comparing rates"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình không ăn thêm, cơ thể lấy năng lượng từ mỡ. Khi hoạt động trở lại, mức tiêu hao có thể tăng.",
+        "en": "In a model with no feeding the body uses stored fat. Activity can increase energy expenditure."
+      }
+    ],
+    [
+      {
+        "vi": "Hai kịch bản đều bắt đầu với 100 đơn vị và còn 80 ở giữa kì. Cuối kì, ngủ liên tục còn 60, thức giấc và hoạt động còn 20.",
+        "en": "Both scenarios start at 100 units and reach 80 halfway. Continuous dormancy ends at 60 and waking with activity at 20."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là ngủ liên tục, cam là có hoạt động ở nửa sau. Trục đứng là dự trữ còn lại.",
+    "en": "Teal shows continuous dormancy and orange includes activity in the second half. Height shows reserves left."
+  },
+  "check": {
+    "question": {
+      "vi": "Riêng nửa sau, kịch bản cam tiêu hao gấp mấy lần xanh?",
+      "en": "In the second half alone how many times as much does orange use as teal?"
+    },
+    "choices": [
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      },
+      {
+        "vi": "3 lần",
+        "en": "3 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cam dùng 80 − 20 = 60 đơn vị. Xanh dùng 80 − 60 = 20 đơn vị trong cùng thời gian.",
+      "en": "Orange uses 80 − 20 = 60 units. Teal uses 80 − 60 = 20 in the same time."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ biết mức đầu và cuối của đường cam, có xác định được thời điểm tiêu hao tăng không?",
+    "en": "Can the start and end of orange alone reveal when consumption increased?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 18L90 26\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 18L90 42\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3681",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-glucose",
+  "title": {
+    "vi": "Đường nào được chấm ngọt hơn trong phép thử này?",
+    "en": "Which sugar scored sweeter in this comparison?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-glucose",
+        "tone": "gold",
+        "label": {
+          "vi": "Glucose và fructose",
+          "en": "Glucose and fructose"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-isomers",
+        "tone": "blue",
+        "label": {
+          "vi": "Đồng phân",
+          "en": "Isomers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh theo cặp",
+          "en": "Paired comparisons"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai đường có cùng công thức phân tử nhưng cấu tạo khác nhau. Cùng công thức chưa đủ để suy ra cảm nhận vị ngọt.",
+        "en": "These sugars share a molecular formula but differ in structure. Formula alone cannot predict perceived sweetness."
+      }
+    ],
+    [
+      {
+        "vi": "Ba người chấm hai mẫu cùng nồng độ khối lượng và nhiệt độ. Điểm glucose là 2, 3, 4 và fructose là 3, 4, 2.",
+        "en": "Three people rate samples at equal mass concentration and temperature. Glucose scores 2, 3, 4 and fructose scores 3, 4, 2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cặp cột là một người. Xanh là glucose, cam là fructose. Số liệu giả định.",
+    "en": "Each pair represents one person. Teal is glucose and orange is fructose. Scores are illustrative."
+  },
+  "check": {
+    "question": {
+      "vi": "Mấy người chấm fructose ngọt hơn glucose?",
+      "en": "How many rated fructose sweeter than glucose?"
+    },
+    "choices": [
+      {
+        "vi": "Cả ba người",
+        "en": "All three people"
+      },
+      {
+        "vi": "Hai người",
+        "en": "Two people"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cột cam cao hơn ở hai cặp đầu nhưng thấp hơn ở cặp cuối. Chưa thể khái quát cho mọi người.",
+      "en": "Orange is taller in the first two pairs but shorter in the last. This does not establish a universal preference."
+    }
+  },
+  "apply": {
+    "vi": "Cộng điểm mỗi màu rồi giải thích vì sao tổng bằng nhau vẫn có thể đi kèm hai người chọn cùng một loại.",
+    "en": "Sum each colour and explain how equal totals can coexist with two people favouring one sugar."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 50V30M46 50V20M68 50V10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 50V20M56 50V10M78 50V30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
