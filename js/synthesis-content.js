@@ -111496,5 +111496,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 38H90M28 32V14M34 32V14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"38\" r=\"6\" fill=\"#64748b\"/><circle cx=\"31\" cy=\"38\" r=\"6\" fill=\"#64748b\"/><circle cx=\"31\" cy=\"11\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"52\" cy=\"38\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"71\" cy=\"38\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"38\" r=\"6\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3712",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-vector-scalar",
+  "title": {
+    "vi": "Ba phút trôi có làm phao đổi hướng không?",
+    "en": "Does drifting for three minutes change the direction?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-vector-scalar",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhân vectơ với số",
+          "en": "Scalar multiplication"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "blue",
+        "label": {
+          "vi": "Phao trôi đều",
+          "en": "Steady drift"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "green",
+        "label": {
+          "vi": "Tọa độ mới",
+          "en": "New coordinates"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chọn đông và bắc là hai chiều dương. Mỗi phút phao dịch 4 m về đông và 2 m về bắc trong dòng chảy đều.",
+        "en": "East and north are positive. Each minute a buoy drifts 4 m east and 2 m north in a steady current."
+      }
+    ],
+    [
+      {
+        "vi": "Sau ba phút, nhân cả hai thành phần với 3 rồi cộng vào vị trí ban đầu (1, 5) tính bằng mét.",
+        "en": "After three minutes multiply both components by three then add the starting position (1, 5) in metres."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn chấm từ trái sang phải cách nhau một phút. Mũi tên biểu diễn độ dịch chuyển tổng.",
+    "en": "Four dots from left to right are one minute apart. The arrow shows total displacement."
+  },
+  "check": {
+    "question": {
+      "vi": "Tọa độ cuối của phao là gì?",
+      "en": "What are the final coordinates?"
+    },
+    "choices": [
+      {
+        "vi": "(12, 6)",
+        "en": "(12, 6)"
+      },
+      {
+        "vi": "(13, 11)",
+        "en": "(13, 11)"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Độ dịch chuyển là (12, 6). Cộng vị trí đầu được (13, 11). Nhân với số dương giữ nguyên hướng.",
+      "en": "Displacement is (12, 6). Adding the start gives (13, 11). Positive scaling preserves direction."
+    }
+  },
+  "apply": {
+    "vi": "Nếu dòng đổi hướng sau phút thứ nhất, vì sao không thể cứ nhân vectơ phút đầu với 3?",
+    "en": "If the current turns after one minute, why might tripling the first vector fail?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 48L82 12L72 11M82 12L77 21\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"24\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3713",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-jellyfish",
+  "title": {
+    "vi": "Năm lần co chuông sứa tạo mấy chu kì?",
+    "en": "How many cycles span five jellyfish pulses?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-jellyfish",
+        "tone": "gold",
+        "label": {
+          "vi": "Co chuông sứa",
+          "en": "Bell contraction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "blue",
+        "label": {
+          "vi": "Đo thời gian",
+          "en": "Timing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng giữa hai lần co",
+          "en": "Interval between pulses"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi sứa bơi, cơ chuông co đẩy nước ra. Mỗi lần bắt đầu co là một mốc trong video.",
+        "en": "As a jellyfish swims, its bell muscles contract to expel water. Each contraction onset marks a video event."
+      }
+    ],
+    [
+      {
+        "vi": "Năm lần co liên tiếp bắt đầu ở giây 0, 2, 4, 6 và 8. Một chu kì tính từ đầu lần co này đến đầu lần tiếp theo.",
+        "en": "Five successive contractions start at seconds 0, 2, 4, 6 and 8. A cycle runs from one onset to the next."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch cam là lúc bắt đầu co. Khoảng trống giữa hai vạch liên tiếp là một chu kì.",
+    "en": "Orange lines mark onsets. Each gap between consecutive lines represents a cycle."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ vạch đầu tới vạch cuối có mấy chu kì trọn vẹn?",
+      "en": "How many full cycles lie between the first and last marks?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "5",
+        "en": "5"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Năm mốc tạo bốn khoảng. Mỗi khoảng dài 8 chia 4 bằng 2 giây.",
+      "en": "Five marks form four gaps. Each lasts eight divided by four or two seconds."
+    }
+  },
+  "apply": {
+    "vi": "Nếu video phát chậm còn nửa tốc độ, một chu kì trên màn hình kéo dài bao lâu so với thực tế?",
+    "en": "At half playback speed how long does one cycle take on screen compared with real time?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 47H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 46V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 46V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 46V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 46V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3714",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-cavitation",
+  "title": {
+    "vi": "Bọt hơi quanh chân vịt có thể co lại khi nào?",
+    "en": "When can vapour bubbles near a propeller shrink?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-cavitation",
+        "tone": "gold",
+        "label": {
+          "vi": "Xâm thực",
+          "en": "Cavitation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-fluid-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Áp suất chất lỏng",
+          "en": "Liquid pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc ngưỡng",
+          "en": "Threshold crossings"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi áp suất nước hạ đủ thấp, bọt hơi có thể hình thành. Khi áp suất phục hồi, bọt có thể co sập.",
+        "en": "Vapour bubbles can form as water pressure drops low enough. As pressure recovers the bubbles can collapse."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình theo dõi áp suất quanh bọt theo thời gian ở nhiệt độ cố định. Đường xanh cắt mức áp suất hơi lúc 1 và 3 mili giây.",
+        "en": "The model tracks pressure around a bubble over time at fixed temperature. Teal crosses the vapour pressure at 1 and 3 milliseconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là áp suất hơi. Đường xanh càng cao thì áp suất nước càng lớn.",
+    "en": "Orange is vapour pressure. A higher teal line means higher water pressure."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau mốc nào áp suất nước trở lại cao hơn áp suất hơi?",
+      "en": "After which mark does water pressure rise above vapour pressure again?"
+    },
+    "choices": [
+      {
+        "vi": "3 mili giây",
+        "en": "3 milliseconds"
+      },
+      {
+        "vi": "1 mili giây",
+        "en": "1 millisecond"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lần đầu đường xanh đi xuống. Ở lần thứ hai đường xanh đi lên, tạo điều kiện để bọt co lại.",
+      "en": "Teal first crosses downwards. The second crossing is upward and favours bubble collapse."
+    }
+  },
+  "apply": {
+    "vi": "Áp suất thấp hơn ngưỡng trong bao lâu? Hình có cho biết chính xác lúc bọt biến mất không?",
+    "en": "How long is pressure below threshold? Does the trace reveal the exact instant the bubble disappears?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9V50H93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L30 30L50 44L70 30L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
