@@ -110968,5 +110968,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H88M8 30H88M8 50H88\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 10H72\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50H16\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3706",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-vault",
+  "title": {
+    "vi": "Tăng tốc chạy đà 50% thì động năng tăng bao nhiêu?",
+    "en": "What happens to kinetic energy when approach speed rises by 50%?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-vault",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhảy sào",
+          "en": "Pole vault"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Động năng",
+          "en": "Kinetic energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Bình phương tỉ số",
+          "en": "Squaring a ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cùng một vận động viên chạy đà ở 6 rồi 9 mét mỗi giây. Khối lượng không đổi nên động năng tỉ lệ với bình phương tốc độ.",
+        "en": "The same vaulter approaches at 6 then 9 metres per second. At fixed mass kinetic energy scales with speed squared."
+      }
+    ],
+    [
+      {
+        "vi": "Tỉ số tốc độ là 1,5. Bình phương tỉ số này để so năng lượng trước khi sào uốn cong.",
+        "en": "The speed ratio is 1.5. Square it to compare energy before the pole bends."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều cao cột biểu diễn động năng ở tốc độ 6 bên trái và 9 bên phải.",
+    "en": "Bar heights represent kinetic energy at speed 6 on the left and 9 on the right."
+  },
+  "check": {
+    "question": {
+      "vi": "Động năng sau bằng bao nhiêu lần ban đầu?",
+      "en": "How many times the original energy does the second run have?"
+    },
+    "choices": [
+      {
+        "vi": "1,5 lần",
+        "en": "1.5 times"
+      },
+      {
+        "vi": "2,25 lần",
+        "en": "2.25 times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "9² chia 6² bằng 81 chia 36 tức 2,25. Phần tăng thêm bằng 125% ban đầu.",
+      "en": "9 squared divided by 6 squared is 81 over 36 or 2.25. The increase is 125% of the original."
+    }
+  },
+  "apply": {
+    "vi": "Vì sao chưa thể khẳng định độ cao xà cũng tăng đúng 125%? Hãy xét năng lượng hao phí.",
+    "en": "Why might bar height fail to rise by exactly 125%? Consider energy losses."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 34H41V50H17Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 14H82V50H58Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3707",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-snakeskin",
+  "title": {
+    "vi": "Rắn có chờ lột xong mới tạo lớp da mới?",
+    "en": "Does a snake wait until after shedding to form a new layer?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-snakeskin",
+        "tone": "gold",
+        "label": {
+          "vi": "Lột da",
+          "en": "Shedding"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-animal-growth",
+        "tone": "blue",
+        "label": {
+          "vi": "Tạo lớp sừng mới",
+          "en": "New outer layer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Thứ tự sự kiện",
+          "en": "Event order"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi rắn lớn, lớp sừng cũ khó giãn theo thân. Lớp mới hình thành bên dưới trước khi lớp cũ rời đi.",
+        "en": "As a snake grows the old outer layer cannot expand enough. A new layer forms underneath before the old one detaches."
+      }
+    ],
+    [
+      {
+        "vi": "Trong sơ đồ, phần bên phải cho thấy lớp cũ đã tách nhưng lớp mới vẫn nằm trên mô bên dưới.",
+        "en": "At right the old layer has separated while the replacement remains on the underlying tissue."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là lớp cũ, xanh lam là lớp mới, xanh lục là mô phía dưới. Hình cắt ngang giản lược.",
+    "en": "Orange is old, blue is new and teal is underlying tissue. This is a schematic cross section."
+  },
+  "check": {
+    "question": {
+      "vi": "Chi tiết nào cho thấy hai lớp cùng tồn tại?",
+      "en": "Which detail shows both layers coexist?"
+    },
+    "choices": [
+      {
+        "vi": "Bên trái có cả nét cam và xanh lam",
+        "en": "Orange and blue both appear at left"
+      },
+      {
+        "vi": "Nét cam cong lên ở bên phải",
+        "en": "Orange bends upward at right"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lớp mới đã nằm dưới phần lớp cũ chưa bong. Nét cong riêng lẻ chỉ cho thấy sự tách.",
+      "en": "The replacement lies beneath the still attached portion. The bend alone shows separation."
+    }
+  },
+  "apply": {
+    "vi": "Xếp ba sự kiện theo thời gian gồm lớp cũ rời hẳn, lớp mới hình thành và hai lớp bắt đầu tách.",
+    "en": "Order these events in time—complete shedding, formation of the new layer and initial separation."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 44H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 30H44Q62 30 90 9\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 35H92\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3708",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-darwin",
+  "title": {
+    "vi": "Một cá thể có nhiều con nhất có đại diện cho cả nhóm?",
+    "en": "Does the most prolific individual represent its group?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-darwin",
+        "tone": "gold",
+        "label": {
+          "vi": "Chọn lọc tự nhiên",
+          "en": "Natural selection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-animal-repro",
+        "tone": "blue",
+        "label": {
+          "vi": "Con sống đến tuổi sinh sản",
+          "en": "Offspring reaching maturity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Trung bình nhóm",
+          "en": "Group mean"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Giả sử hai nhóm cá thể mang hai biến thể di truyền. Đếm số con sống tới tuổi sinh sản của từng cá thể trong cùng môi trường.",
+        "en": "Two groups carry different inherited variants. Count offspring reaching reproductive age per individual in the same environment."
+      }
+    ],
+    [
+      {
+        "vi": "Ba cá thể xanh có 2, 4, 3 con đạt mốc. Ba cá thể cam có 4, 1, 1 con đạt mốc.",
+        "en": "Three teal individuals have 2, 4 and 3 surviving offspring. Three orange individuals have 4, 1 and 1."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cột là kết quả của một cá thể. Màu chỉ nhóm.",
+    "en": "Each bar represents one individual and colour indicates group."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhóm nào có trung bình cao hơn?",
+      "en": "Which group has the higher mean?"
+    },
+    "choices": [
+      {
+        "vi": "Nhóm xanh",
+        "en": "Teal group"
+      },
+      {
+        "vi": "Hai nhóm bằng nhau vì cùng đạt tối đa 4",
+        "en": "Both equal because both peak at 4"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trung bình xanh là 9 chia 3 bằng 3, cam là 6 chia 3 bằng 2. Mức cao nhất không phản ánh cả nhóm.",
+      "en": "Teal averages 9 divided by 3 or 3. Orange averages 6 divided by 3 or 2. A maximum misses the group pattern."
+    }
+  },
+  "apply": {
+    "vi": "Vì sao cần quan sát thêm nhiều cá thể và thế hệ trước khi kết luận biến thể nào có lợi?",
+    "en": "Why observe more individuals and generations before concluding which variant is advantageous?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 47V37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 47V21\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 47V29\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 47V21\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 47V45\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 47V45\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
