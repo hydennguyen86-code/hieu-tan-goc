@@ -701,7 +701,7 @@
           },
           {
             type: 'callout', kind: 'warning',
-            text: q('Không uống, không nghịch dung dịch này, tránh xa ống xả. Dính mắt: rửa nước 15 phút, kêu người lớn. Lỡ nuốt, khó thở: gọi 115 hoặc 113.',
+            text: q('Không uống, không nghịch dung dịch này, tránh xa ống xả. Dính mắt: rửa nước 15 phút, kêu người lớn. Lỡ nuốt hay khó thở: gọi 115 hoặc 113.',
               'Do not drink or play with this liquid; stay clear of exhaust. In eyes: rinse with water 15 minutes, tell an adult. Swallowed or hard to breathe: call 115 or 113.')
           },
           { type: 'check', question: Q_C2 }
@@ -788,7 +788,7 @@
             id: 'c8hy-r5',
             front: q('Quy tắc an toàn với dung dịch urea và ống xả là gì?',
               'What is the safety rule for urea solution and the exhaust pipe?'),
-            back: q('Không uống, không nghịch dung dịch này, tránh xa ống xả. Dính mắt: rửa nước 15 phút, kêu người lớn. Lỡ nuốt, khó thở: gọi 115 hoặc 113.',
+            back: q('Không uống, không nghịch dung dịch này, tránh xa ống xả. Dính mắt: rửa nước 15 phút, kêu người lớn. Lỡ nuốt hay khó thở: gọi 115 hoặc 113.',
               'Do not drink or play with this liquid; stay clear of exhaust. In eyes: rinse with water 15 minutes, tell an adult. Swallowed or hard to breathe: call 115 or 113.')
           }
         ]
