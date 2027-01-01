@@ -98824,5 +98824,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M18 45L50 9L82 45Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 14L50 9L47 21M71 39L82 45L81 33M29 39L18 45L29 51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"9\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"45\" r=\"5\" fill=\"#92400e\"/><circle cx=\"82\" cy=\"45\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3568",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-pencil",
+  "title": {
+    "vi": "Vì sao bút chì để lại vệt trên giấy?",
+    "en": "Why does a pencil leave a trace on paper?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-pencil",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp than chì",
+          "en": "Graphite layers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Ma sát với giấy",
+          "en": "Friction with paper"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh vệt chì",
+          "en": "Comparing marks"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các lớp than chì dễ trượt tương đối với nhau. Khi viết, bề mặt giấy giữ lại những mảnh nhỏ.",
+        "en": "Graphite layers slide past one another easily. During writing the paper surface retains small fragments."
+      }
+    ],
+    [
+      {
+        "vi": "Muốn so ảnh hưởng của độ nhám, dùng cùng bút và giữ lực ấn, chiều dài nét và góc viết như nhau.",
+        "en": "To compare roughness use the same pencil, pressure force, stroke length and writing angle."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường xám là các lớp, đường xanh là mặt giấy phóng đại. Mũi tên chỉ hướng trượt.",
+    "en": "Grey lines represent layers and the teal line magnifies the paper surface. The arrow shows sliding."
+  },
+  "check": {
+    "question": {
+      "vi": "Liên kết nào dễ bị thắng hơn khi lớp trượt?",
+      "en": "Which attraction is easier to overcome during sliding?"
+    },
+    "choices": [
+      {
+        "vi": "Liên kết carbon trong lớp",
+        "en": "Carbon bonds within a layer"
+      },
+      {
+        "vi": "Lực hút giữa các lớp",
+        "en": "Attraction between layers"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trượt lớp chủ yếu thắng lực hút yếu giữa các lớp, không đòi hỏi phá mọi liên kết trong mỗi lớp.",
+      "en": "Sliding mainly overcomes weak attractions between layers without breaking every bond within each layer."
+    }
+  },
+  "apply": {
+    "vi": "Nếu nét trên giấy nhám đậm hơn nhưng người viết cũng ấn mạnh hơn, cần thử lại thế nào?",
+    "en": "If rough paper gives a darker line but the writer pressed harder too, how should you repeat the comparison?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H58M8 15H58M30 23H80\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 46L15 39L25 46L35 39L45 46L55 39L65 46L75 39L85 46L95 39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 32H90L84 28M90 32L84 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3569",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-ink",
+  "title": {
+    "vi": "Vì sao đầu cao su làm chữ biến mất?",
+    "en": "Why does rubbing make the writing vanish?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-ink",
+        "tone": "gold",
+        "label": {
+          "vi": "Mực nhạy nhiệt",
+          "en": "Thermochromic ink"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Cọ xát",
+          "en": "Rubbing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-thermal-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Nội năng",
+          "en": "Internal energy"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Với loại mực này, đầu cao su cọ qua nét chữ làm vùng tiếp xúc nóng lên.",
+        "en": "For this ink a rubber tip rubbing over the writing warms the contact area."
+      }
+    ],
+    [
+      {
+        "vi": "Một phần công cơ học chuyển thành nội năng. Khi đủ nóng, hệ chất màu chuyển sang trạng thái gần như không màu.",
+        "en": "Some mechanical work becomes internal energy. With enough warming the dye system becomes nearly colourless."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đoạn giữa nằm dưới đầu cọ. Hai đoạn xanh lam ở ngoài vẫn còn màu.",
+    "en": "The middle segment lies under the rubbing tip. Both outer blue segments remain coloured."
+  },
+  "check": {
+    "question": {
+      "vi": "Chỉ thấy chữ nhạt đi có chứng minh mực đã rời giấy không?",
+      "en": "Does fading alone prove the ink left the paper?"
+    },
+    "choices": [
+      {
+        "vi": "Không, mực có thể đổi màu",
+        "en": "No, the ink may change colour"
+      },
+      {
+        "vi": "Có, mất màu là mất vật chất",
+        "en": "Yes, lost colour means lost matter"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mắt nhận biết màu. Chất tạo màu vẫn có thể nằm trên giấy dù ta không thấy nét.",
+      "en": "Eyes detect colour. Dye can remain on paper even when a mark is invisible."
+    }
+  },
+  "apply": {
+    "vi": "Nếu một vùng chữ mờ đi dù không bị cọ, dữ kiện nhiệt độ nào giúp kiểm tra giả thuyết này?",
+    "en": "If untouched writing fades, what temperature records could help test this explanation?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 46H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 39H35M66 39H87\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 13H64V35H36Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 24H33M21 24L26 19M21 24L26 29M67 24H79L74 19M79 24L74 29\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3570",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-polymer",
+  "title": {
+    "vi": "Bìa vở có 30% nhựa tái chế nghĩa là gì?",
+    "en": "What does 30% recycled plastic in a notebook cover mean?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "gold",
+        "label": {
+          "vi": "Vật liệu polymer",
+          "en": "Polymer material"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-materials",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguồn nguyên liệu",
+          "en": "Material source"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ khối lượng",
+          "en": "Mass percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Bìa bằng nhựa polyethylene có thể phối hợp nhựa mới và nhựa tái chế cùng loại.",
+        "en": "A polyethylene cover can combine new and recycled plastic of the same type."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mẫu 80 g chỉ gồm hai nguồn nhựa này, nhựa tái chế chiếm 30% khối lượng.",
+        "en": "In an 80 g sample containing only these two sources, recycled plastic accounts for 30% by mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mười ô là mười phần khối lượng bằng nhau. Ba ô có chấm cam chỉ phần tái chế.",
+    "en": "Ten cells represent equal masses. Three orange dots mark the recycled share."
+  },
+  "check": {
+    "question": {
+      "vi": "Khối lượng nhựa tái chế trong bìa là bao nhiêu?",
+      "en": "How much recycled plastic is in the cover?"
+    },
+    "choices": [
+      {
+        "vi": "24 g",
+        "en": "24 g"
+      },
+      {
+        "vi": "30 g",
+        "en": "30 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi ô ứng với 8 g. Ba ô là 24 g. Các ô biểu diễn khối lượng chứ không chỉ vị trí trên bìa.",
+      "en": "Each cell represents 8 g. Three give 24 g. Cells represent mass rather than locations on the cover."
+    }
+  },
+  "apply": {
+    "vi": "Một bìa 60 g có 40% nhựa tái chế. Bìa nào dùng ít nhựa mới hơn?",
+    "en": "A 60 g cover contains 40% recycled plastic. Which uses less new plastic?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10ZM10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"20\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"20\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"20\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
