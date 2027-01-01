@@ -1282,6 +1282,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-xc-why', 'b8-winged-fruit', 'vì sao trái dầu có cánh lại có lợi cho cây con', 'how two wings help a falling fruit land away from its parent tree', 'b8xc-c1 b8xc-p1 b8xc-p2 b8xc-p3 b8xc-a1'),
+    S('b8-xc-act', 'b8-winged-fruit', 'tính số cây con mọc được xa gốc, đọc bảng bốn khoảng đất và chọn chỗ hợp', 'working out how many young trees grow away from the parent, reading a table of four planting spots and choosing one', 'b8xc-c2 b8xc-p4 b8xc-p5 b8xc-p6 b8xc-a2 b8xc-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
