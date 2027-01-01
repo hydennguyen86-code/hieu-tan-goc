@@ -1502,6 +1502,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-mt-why', 'b8-peanut-worm', 'vì sao con sá sùng nằm sâu dưới cát mà trên mặt bãi vẫn có dấu', 'how a worm hidden half a metre down gives itself away on the sand', 'b8mt-c1 b8mt-p1 b8mt-p2 b8mt-p3 b8mt-a1'),
+    S('b8-mt-act', 'b8-peanut-worm', 'ước lượng số sá sùng của một bãi từ mười ô đếm, đọc bảng bốn bãi và chọn bãi hợp', 'estimating how many worms live on a beach from ten small squares, reading a table of four beaches and choosing one', 'b8mt-c2 b8mt-p4 b8mt-p5 b8mt-p6 b8mt-a2 b8mt-a3'),
     S('b8-bs-why', 'b8-pigeon-milk', 'vì sao bồ câu cha mẹ chỉ ăn hạt mà vẫn có thức ăn mềm, giàu đạm cho con mới nở', 'how pigeon parents make their own baby food in the crop', 'b8bs-c1 b8bs-p1 b8bs-p2 b8bs-p3 b8bs-a1'),
     S('b8-bs-act', 'b8-pigeon-milk', 'tính chim non lớn bao nhiêu phần trăm mỗi ngày, đọc bảng bốn chỗ làm tổ và chọn chỗ hợp', 'working out a chick growth rate, reading a table of four nesting spots and choosing one', 'b8bs-c2 b8bs-p4 b8bs-p5 b8bs-p6 b8bs-a2 b8bs-a3'),
     S('b8-kb-why', 'b8-antlion', 'vì sao một ấu trùng bé xíu nằm yên dưới đáy hố cát mà vẫn bắt được kiến', 'how a tiny larva turns dry sand into a trap that ants cannot climb out of', 'b8kb-c1 b8kb-p1 b8kb-p2 b8kb-p3 b8kb-a1'),
