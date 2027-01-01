@@ -1390,6 +1390,8 @@
     S('c8-rr-catalyst', 'c8-reaction-rate', 'chất xúc tác', 'catalysts', 'c8rr-chk1 c8rr-p4 c8rr-a2'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
+    S('c8-ok-why', 'c8-dyed-aluminium', 'vì sao màu của nhôm nhuộm không tróc ra như sơn', 'why the colour on a dyed aluminium frame does not peel off like paint', 'c8ok-c1 c8ok-p1 c8ok-p2 c8ok-p3 c8ok-a1'),
+    S('c8-ok-act', 'c8-dyed-aluminium', 'tính số gam aluminium oxide tạo ra từ một lượng nhôm, đọc bảng bốn kiểu phủ và chọn kiểu hợp', 'working out how many grams of aluminium oxide form from a given amount of aluminium, reading a table of four coatings and choosing one', 'c8ok-c2 c8ok-p4 c8ok-p5 c8ok-p6 c8ok-a2 c8ok-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
     S('c8-sa-react', 'c8-salts', 'phản ứng và điều chế muối', 'reactions and preparation of salts', 'c8sa-p2 c8sa-a1 c8sa-a2 c8sa-a3'),
     S('c8-fe-npk', 'c8-fertilizers', 'vai trò N, P, K và đọc nhãn phân bón', 'roles of N, P, K and reading fertilizer labels', 'c8fe-chk1 c8fe-p2 c8fe-p4 c8fe-a2'),
