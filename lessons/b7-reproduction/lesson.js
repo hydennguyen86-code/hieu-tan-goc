@@ -530,7 +530,7 @@
               { text: q('Nước từ rễ theo mạch gỗ lên, bị chặn ở mép trên', 'Water moving up from the roots through xylem vessels is blocked at the upper edge'),
                 feedback: q('Mạch gỗ nằm sâu hơn bên trong thân nên nước vẫn đi lên lá bình thường; phần bị bóc đi là lớp vỏ chứa mạch rây dẫn chất hữu cơ đi xuống.', 'Xylem sits deeper inside the stem so water still flows up to leaves; stripping the bark cuts the phloem carrying organic matter downward.') },
               { text: q('Rễ mọc chỗ nào cũng được, mọc ở mép trên chỉ là ngẫu nhiên', 'New roots sprout anywhere on a stem, so the upper edge is just random'),
-                feedback: q('Rễ mọc tập trung ở mép trên không phải ngẫu nhiên mà do chất hữu cơ từ lá chuyển xuống bị dồn lại đúng vị trí mép vỏ phía trên.', 'Roots form at the upper edge not by chance, but because organic nutrients coming down from the leaves accumulate right there.') }
+                feedback: q('Rễ mọc tập trung ở mép trên không phải ngẫu nhiên. Con xem dòng vận chuyển nào bị chặn khi bóc lớp vỏ ngoài nhé.', 'Roots forming at the upper edge is not random. Check which transport pathway is blocked when the bark ring is removed.') }
             ],
             explain: q('Khi bóc khoanh vỏ để chiết cành, chất hữu cơ từ lá theo mạch rây đi xuống bị chặn lại ở mép vỏ phía trên, cung cấp nguyên liệu cho cành mọc rễ.', 'Stripping a ring of bark blocks downward phloem flow from the leaves, concentrating organic matter at the upper edge so new roots grow there.') } },
           { type: 'callout', kind: 'myth', text: q('**“Cây nào cũng mọc từ hạt.”** Không đúng. Củ khoai lang, củ khoai tây, lá bỏng, đoạn cành sắn đều mọc thành cây mới mà không cần hạt.',
@@ -785,7 +785,7 @@
               { text: q('Cam ngọt, như cây cho cành', 'Sweet oranges, like the donor tree'), correct: true,
                 feedback: q('Cành ghép giữ nguyên đặc điểm của cây đã cho cành. Gốc bưởi chỉ đưa nước và muối khoáng lên.', 'The grafted branch keeps the traits of the tree it came from. The pomelo root just supplies water and minerals.') },
               { text: q('Bưởi, vì gốc ghép là cây bưởi', 'Pomelos, because the root is pomelo'),
-                feedback: q('Gốc ghép nuôi cành, nhưng không đổi đặc điểm của cành. Quả mọc trên cành cam vẫn là cam.', 'The rootstock feeds the branch but does not change its traits. Fruit on the orange branch is still orange.') },
+                feedback: q('Gốc ghép nuôi cành bằng nước và muối khoáng, nhưng không làm đổi đặc điểm di truyền của cành ghép.', 'The rootstock supplies water and minerals, but it does not change the inherited traits of the grafted branch.') },
               { text: q('Quả lai, nửa cam nửa bưởi', 'A cross, half orange, half pomelo'),
                 feedback: q('Ghép không có giao tử kết hợp nên không tạo ra con lai. Quả lai chỉ có khi lai bằng hạt phấn.', 'Grafting joins no gametes, so it makes no hybrid. Hybrids come only from cross-pollination.') }
             ],
@@ -811,7 +811,7 @@
               { text: q('Có, cá đẻ đều quanh năm như nhau', 'Yes, carp spawn the same all year'),
                 feedback: q('Nhiệt độ ảnh hưởng đến sinh sản. Nước quá lạnh làm cá chép không đẻ.', 'Temperature affects reproduction. Water that is too cold stops carp spawning.') },
               { text: q('Có, nước lạnh làm cá đẻ nhiều hơn', 'Yes, cold water makes them spawn more'),
-                feedback: q('Ngược lại, nhiệt độ quá thấp làm cá khó đẻ trứng; cá chép cần nước trên 15 °C.', 'The opposite: too low a temperature reduces egg production; carp need water above 15 °C.') }
+                feedback: q('Ngược lại, nhiệt độ nước quá thấp không kích thích cá chép đẻ trứng. Con kiểm tra lại ngưỡng nhiệt độ đẻ của cá nhé.', 'On the contrary, water that is too cold does not trigger carp to spawn. Check the temperature threshold for spawning.') }
             ],
             explain: q('Nhiệt độ, ánh sáng, độ ẩm, thức ăn đều ảnh hưởng đến sinh sản. Nắm được điều đó, người nuôi chủ động cho vật nuôi sinh sản đúng lúc.', 'Temperature, light, humidity and food all affect reproduction. Knowing this, farmers can get their animals to breed at the right time.') },
 

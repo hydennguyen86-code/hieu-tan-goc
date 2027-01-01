@@ -402,7 +402,7 @@
                   { text: q('Bằng 0 nhưng vẫn nhận vì tử bằng 0', 'It is 0, yet keep it since the top is 0') },
                   { text: q('Bằng 6 nên vẫn nhận x = 3', 'It is 6, so x = 3 stays valid') }
                 ] } },
-              { text: q('Chỉ x = 3', 'Only x = 3'), feedback: q('Tại x = 3 mẫu x − 3 bằng 0 nên phân thức không xác định; chỉ x = −3 làm tử bằng 0 mà mẫu bằng −6 ≠ 0.', 'At x = 3 the bottom is 0 so the fraction is undefined; only x = −3 zeroes the top while the bottom is −6 ≠ 0.') }
+              { text: q('Chỉ x = 3', 'Only x = 3'), feedback: q('Tại x = 3 mẫu x − 3 bằng 0 nên phân thức không xác định; con thử kiểm tra nghiệm còn lại của tử.', 'At x = 3, the denominator x − 3 is 0, so the fraction is undefined; check the other root of the numerator.') }
             ],
             explain: q('Phân thức bằng 0 khi tử bằng 0 VÀ mẫu khác 0. Kiểm tra ĐKXĐ trước để loại nghiệm làm mẫu bằng 0.', 'A fraction equals 0 when the top is 0 AND the bottom is nonzero. Check the domain first to drop invalid roots.') } }
         ]
@@ -464,7 +464,7 @@
                   { text: q('Bằng 2, nên −1 vẫn dùng được', 'It is 2, so −1 stays allowed') },
                   { text: q('Bằng −2, nên −1 dùng được', 'It is −2, so −1 stays allowed') }
                 ] } },
-              { text: q('x ≠ −1 và x ≠ 0', 'x ≠ −1 and x ≠ 0'), feedback: q('Còn sót x = 1 (vì 1² − 1 = 0), trong khi x = 0 cho mẫu bằng −1 khác 0.', 'It misses x = 1 (since 1² − 1 = 0), while x = 0 gives bottom −1 ≠ 0.') },
+              { text: q('x ≠ −1 và x ≠ 0', 'x ≠ −1 and x ≠ 0'), feedback: q('Tại x = 0 mẫu bằng −1 ≠ 0 nên không cần loại 0; con tìm nghiệm còn lại làm x² − 1 = 0.', 'At x = 0, the denominator is −1 ≠ 0 so 0 need not be excluded; find the other value where x² − 1 = 0.') },
               { text: q('x ≠ 1 và x ≠ −1', 'x ≠ 1 and x ≠ −1'), correct: true, feedback: q('Đúng. x² − 1 = (x − 1)(x + 1), mỗi nhân tử cho một giá trị phải loại.', 'Right. x² − 1 = (x − 1)(x + 1); each factor bans one value.') }
             ],
             explain: q('Cho mẫu bằng 0, giải ra bao nhiêu nghiệm thì loại bấy nhiêu giá trị.', 'Set the bottom to 0 and ban every solution you get.'),
@@ -590,7 +590,7 @@
                   { text: q('9x', '9x') },
                   { text: q('3x', '3x') }
                 ] } },
-              { text: q('2x/3', '2x/3'), feedback: q('Quên hạng tử 3x: tử còn 2x + 1 sau khi cắt.', 'The term 3x was dropped: after crossing, the top is 2x + 1.') }
+              { text: q('2x/3', '2x/3'), feedback: q('Con quên hạng tử 3x ở tử: khi chia cả tử cho 3x, 3x : 3x bằng bao nhiêu?', 'You missed the 3x term in the numerator: when dividing the numerator by 3x, what is 3x ÷ 3x?') }
             ],
             explain: q('Đặt nhân tử chung 3x ở tử, rồi cắt 3 và x khỏi cả hai bên.', 'Pull out 3x from the top, then cross 3 and x from both sides.') },
           { id: 'a-quiz', type: 'mcq', kind: 'predict', skills: ['apply'],
@@ -598,8 +598,8 @@
             figure: { svg: picCommonQuiz, alt: q('Hai phân thức 5/(2x²) và 7/(6xy) chỉ mũi tên xuống ô dấu hỏi tìm mẫu thức chung.', 'Two fractions 5/(2x²) and 7/(6xy) with arrows to a question-mark box for the LCD.') },
             options: [
               { text: q('6x²y', '6x²y'), correct: true, feedback: q('BCNN(2, 6) = 6; lấy x² vì 2 ≥ 1; lấy y vì mẫu sau có y.', 'LCM(2, 6) = 6; keep x² since 2 ≥ 1; bring in y from the second bottom.') },
-              { text: q('12x²y', '12x²y'), feedback: q('Vẫn dùng được nhưng lớn hơn 6x²y. Số ở mẫu chung lấy nhỏ nhất.', 'It works but is bigger than 6x²y; the common number should be the smallest.') },
-              { text: q('6x³y', '6x³y'), feedback: q('Con cộng số mũ của x: 2 + 1 = 3. Mẫu chung lấy số mũ cao nhất, là x².', 'You added the powers of x: 2 + 1 = 3. The common bottom takes the highest power, x².') }
+              { text: q('12x²y', '12x²y'), feedback: q('Vẫn chia hết cho cả hai mẫu nhưng chưa gọn nhất. Con tìm BCNN của 2 và 6 nhé.', 'It is divisible by both denominators, but not the simplest. Find the LCM of 2 and 6.') },
+              { text: q('6x³y', '6x³y'), feedback: q('Con cộng số mũ của x: 2 + 1 = 3. Mẫu chung chỉ lấy số mũ cao nhất của x trong hai mẫu.', 'You added the powers of x: 2 + 1 = 3. Take only the highest power of x across the two denominators.') }
             ],
             explain: q('Mẫu chung = 6x²y, nhân tử phụ theo thứ tự là 3y và x.', 'The common bottom is 6x²y, with auxiliary factors 3y and x.') },
 

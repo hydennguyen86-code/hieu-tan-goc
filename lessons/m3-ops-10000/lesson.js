@@ -466,8 +466,8 @@
             figure: { svg: picShop, alt: q('Hai thẻ ghi bánh 4 890 và kẹo 2 120 nối bằng dấu cộng, phía dưới ghi ước lượng dấu hỏi.', 'Two cards showing Biscuits 4 890 and Candy 2 120 with a plus sign and Estimate: ? below.') },
             options: [
               { text: q('7 000 gói', '7 000 packs'), correct: true, feedback: q('Đúng rồi. 4 890 gần 5 000, 2 120 gần 2 000. Tổng gần 5 000 + 2 000 = 7 000 gói.', 'Right. 4 890 is near 5 000 and 2 120 is near 2 000. The total is near 7 000 packs.') },
-              { text: q('6 000 gói', '6 000 packs'), feedback: q('Chưa đúng. 4 890 gần 5 000 hơn là 4 000, nên tổng gần 5 000 + 2 000 = 7 000.', 'Not yet. 4 890 is closer to 5 000 than 4 000, so the sum is near 7 000.') },
-              { text: q('8 000 gói', '8 000 packs'), feedback: q('Chưa đúng. 2 120 gần 2 000 hơn là 3 000, nên tổng gần 5 000 + 2 000 = 7 000.', 'Not yet. 2 120 is closer to 2 000 than 3 000, so the sum is near 5 000 + 2 000 = 7 000.') }
+              { text: q('6 000 gói', '6 000 packs'), feedback: q('Chưa đúng. 4 890 gần 5 000 hơn là 4 000, con làm tròn lại rồi cộng nhé.', 'Not quite. 4 890 is closer to 5 000 than 4 000, so round again and add.') },
+              { text: q('8 000 gói', '8 000 packs'), feedback: q('Chưa đúng. 2 120 gần 2 000 hơn là 3 000, con làm tròn lại rồi cộng nhé.', 'Not quite. 2 120 is closer to 2 000 than 3 000, so round again and add.') }
             ],
             explain: q('Lấy số tròn nghìn gần nhất: 5 000 + 2 000 = 7 000 (tổng đúng là 7 010 gói).', 'Use the nearest whole thousands: 5 000 + 2 000 = 7 000 (the exact total is 7 010 packs).') },
 

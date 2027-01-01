@@ -540,7 +540,7 @@
               },
               {
                 text: { vi: 'AC = 10 cm và BD = 12 cm', en: 'AC = 10 cm and BD = 12 cm' },
-                feedback: { vi: 'Hai đường chéo hình chữ nhật luôn bằng nhau nên BD cũng bằng 10 cm.', en: 'Rectangle diagonals are always equal, so BD is also 10 cm.' }
+                feedback: { vi: 'Hai đường chéo hình chữ nhật luôn bằng nhau, nên AC và BD không thể khác nhau.', en: 'The diagonals of a rectangle are always equal, so AC and BD cannot have different lengths.' }
               }
             ]
           },

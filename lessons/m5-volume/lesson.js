@@ -409,12 +409,12 @@
                 {
                   text: bi('Thể tích dùng cm², diện tích dùng cm³', 'Use cm² for volume, cm³ for area'),
                   correct: false,
-                  feedback: bi('Con bị đổi ngược hai đơn vị: cm² đo mặt phẳng (diện tích), cm³ đo không gian (thể tích).', 'Those are swapped: cm² measures flat area and cm³ measures 3D volume.')
+                  feedback: bi('Con đang đổi ngược hai đơn vị rồi. Hãy nhớ lại đơn vị nào đo mặt phẳng, đơn vị nào đo không gian.', 'You have swapped the two units. Remember which unit measures flat surfaces and which measures space.')
                 },
                 {
                   text: bi('Cả hai đều đo bằng đơn vị cm³', 'Use cm³ for both measurements'),
                   correct: false,
-                  feedback: bi('Tờ giấy bọc nắp là mặt phẳng nên đo diện tích bằng cm², không dùng cm³.', 'Paper on the lid is a flat surface, so it uses cm², not cm³.')
+                  feedback: bi('Tờ giấy bọc nắp là mặt phẳng chứ không phải khoảng không gian, nên không dùng cm³.', 'The paper covering the lid is a flat surface, not a space, so do not use cm³.')
                 }
               ],
               explain: bi('Diện tích mặt phẳng dùng cm², còn thể tích không gian dùng cm³.', 'Flat area uses cm², while 3D volume uses cm³.')

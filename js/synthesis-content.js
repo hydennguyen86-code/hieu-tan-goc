@@ -37277,7 +37277,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Nhân 0,1 với 1 000 để đổi milimet sang micromet",
-        "en": "Multiply 0.1 by 1,000 to convert millimetres to micrometers"
+        "en": "Multiply 0.1 by 1,000 to convert millimetres to micrometres"
       },
       {
         "vi": "Tách 100 thành tích của hai thừa số 10",
@@ -37306,7 +37306,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Dưới kính hiển vi, một dải mô thực vật gồm nhiều tế bào nối tiếp dài đúng một xentimét. Đổi sang micromet (đơn vị đo kích thước tế bào) rồi viết dưới dạng luỹ thừa cơ số mười, số mũ là bao nhiêu?",
-      "en": "Under a microscope, a strip of plant tissue made of cells lined up end-to-end is exactly one centimetre long. Converting this to micrometers (the unit for cell size) and writing it as a power of ten, what is the exponent?"
+      "en": "Under a microscope, a strip of plant tissue made of cells lined up end-to-end is exactly one centimetre long. Converting this to micrometres (the unit for cell size) and writing it as a power of ten, what is the exponent?"
     },
     "choices": [
       {
@@ -37321,7 +37321,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Ta có 1 cm = 10 mm, mà mỗi milimét bằng 1 000 micromet nên 1 cm = 10 000 µm = 10⁴ µm, suy ra số mũ là 4. Chọn số mũ là 5 là do đổi nhầm 1 cm thành 100 mm hoặc đếm thừa một chữ số 0 khi viết luỹ thừa.",
-      "en": "Since 1 cm = 10 mm and each millimetre equals 1,000 micrometers, 1 cm = 10,000 µm = 10⁴ µm, giving an exponent of 4. Choosing 5 comes from mistakenly converting 1 cm to 100 mm or counting an extra zero in the power of ten."
+      "en": "Since 1 cm = 10 mm and each millimetre equals 1,000 micrometres, 1 cm = 10,000 µm = 10⁴ µm, giving an exponent of 4. Choosing 5 comes from mistakenly converting 1 cm to 100 mm or counting an extra zero in the power of ten."
     }
   },
   "apply": {
@@ -41841,8 +41841,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Đảo ngược một pin làm hai pin đẩy dòng điện ngược chiều nhau nên hiệu điện thế tổng triệt tiêu về gần 0 V (1,5 − 1,5 = 0 V), bóng đèn gần như không sáng. Chọn phải sai vì chỉ khi ghép nối tiếp cùng chiều thì hiệu điện thế mới cộng thành 3 V.",
-      "en": "Reversing one battery makes the two 1.5 V cells push in opposite directions, cancelling their voltages to about 0 V (1.5 − 1.5 = 0 V), so the bulb barely lights. The right option is wrong because voltages add to 3 V only when aligned in series."
+      "vi": "Đảo ngược một pin làm hai pin đẩy dòng điện ngược chiều nhau nên hiệu điện thế tổng triệt tiêu về gần 0 V (1,5 − 1,5 = 0 V), bóng đèn gần như không sáng. Lựa chọn còn lại sai vì chỉ khi ghép nối tiếp cùng chiều thì hiệu điện thế mới cộng thành 3 V.",
+      "en": "Reversing one battery makes the two 1.5 V cells push in opposite directions, cancelling their voltages to about 0 V (1.5 − 1.5 = 0 V), so the bulb barely lights. The other option is wrong because voltages add to 3 V only when aligned in series."
     }
   },
   "apply": {
@@ -44072,7 +44072,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Hộp nhựa trong suốt không màu cho ánh sáng truyền qua, nên cây vẫn nhận đủ sáng để quang hợp và sinh trưởng bình thường với thân ngắn, lá xanh như ngoài sáng. Lựa chọn còn lại sai vì cây chỉ mọc vống dài, thân trắng khi bị hộp đen cản sáng.",
-      "en": "A clear colourless plastic box lets light pass through, so the seedlings still get enough light to photosynthesize and grow normally with short stems and green leaves like in open light. The other choice is wrong because sprouts only grow tall and pale when a black box blocks light."
+      "en": "A clear colourless plastic box lets light pass through, so the seedlings still get enough light to photosynthesise and grow normally with short stems and green leaves like in open light. The other choice is wrong because sprouts only grow tall and pale when a black box blocks light."
     }
   },
   "apply": {
@@ -46743,8 +46743,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Bể mới vẫn 60 lít, nhưng mặt thoáng chỉ 30 × 25 = 750 cm², bằng nửa bể cũ (1 500 cm²). O₂ hoà vào nước chủ yếu qua mặt thoáng nên bể hẹp bổ sung O₂ chậm, cá dễ thiếu oxygen. Chọn phải sai vì cùng thể tích không có tốc độ hoà tan O₂ như nhau.",
-      "en": "The new tank still holds 60 litres, but its surface area is only 30 × 25 = 750 cm², half the old tank's (1,500 cm²). Since O₂ dissolves into water mainly through the surface, the narrow tank replenishes O₂ more slowly, leaving fish short of oxygen. The right choice is wrong because equal volumes do not mean equal O₂ dissolution rates."
+      "vi": "Bể mới vẫn 60 lít, nhưng mặt thoáng chỉ 30 × 25 = 750 cm², bằng nửa bể cũ (1 500 cm²). O₂ hoà vào nước chủ yếu qua mặt thoáng nên bể hẹp bổ sung O₂ chậm, cá dễ thiếu oxygen. Lựa chọn còn lại sai vì cùng thể tích không có tốc độ hoà tan O₂ như nhau.",
+      "en": "The new tank still holds 60 litres, but its surface area is only 30 × 25 = 750 cm², half the old tank's (1,500 cm²). Since O₂ dissolves into water mainly through the surface, the narrow tank replenishes O₂ more slowly, leaving fish short of oxygen. The other choice is wrong because equal volumes do not mean equal O₂ dissolution rates."
     }
   },
   "apply": {

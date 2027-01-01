@@ -251,7 +251,7 @@
               options: [
                 opt('Ngày 11 tháng 6 năm 2026', '11 June 2026', 'Nhãn Việt Nam ghi ngày trước, tháng sau (ngày/tháng/năm), không ghi tháng trước.', 'Vietnamese labels put day before month (day/month/year), not month first.'),
                 opt('Ngày 6 tháng 11 năm 2026', '6 November 2026', 'Đúng. Theo thứ tự ngày/tháng/năm, 06/11/2026 là ngày 6 tháng 11 năm 2026.', 'Right. In day/month/year order, 06/11/2026 is 6 November 2026.', true),
-                opt('Ngày 20 tháng 11 năm 2026', '20 November 2026', 'Số 20 là phần đầu của năm 2026. Ngày là số đứng đầu tiên: 06.', 'The 20 is part of the year 2026. The day is the first number: 06.')
+                opt('Ngày 20 tháng 11 năm 2026', '20 November 2026', 'Số 20 là phần đầu của năm 2026. Con nhìn lại số đứng đầu tiên chỉ ngày.', '20 is the first part of the year 2026. Look again at the first number for the day.')
               ],
               explain: b('Nhãn hàng hoá Việt Nam ghi ngày trước, tháng sau (ngày/tháng/năm), nên HSD 06/11/2026 là ngày 6 tháng 11 năm 2026.', 'Vietnamese labels use day/month/year order, so HSD 06/11/2026 means 6 November 2026.')
             }
@@ -317,7 +317,7 @@
             options: [
               opt('Hộp B, còn 8 ngày', 'Cup B, 8 days left', 'Ăn hộp hạn xa trước dễ khiến hộp sắp hết hạn bị quá ngày và lãng phí.', 'Eating the later-expiring cup first risks letting the sooner one expire.'),
               opt('Hộp A, còn 3 ngày', 'Cup A, 3 days left', 'Đúng. 17 − 14 = 3 ngày; ưu tiên dùng món sắp hết hạn trước để tránh lãng phí.', 'Right. 17 − 14 = 3 days left; eat the sooner-expiring item first.', true),
-              opt('Hộp A, còn 4 ngày', 'Cup A, 4 days left', 'Từ 14/03 đến 17/03 là 17 − 14 = 3 ngày, không phải 4 ngày.', 'From 14 Mar to 17 Mar is 17 − 14 = 3 days, not 4 days.')
+              opt('Hộp A, còn 4 ngày', 'Cup A, 4 days left', 'Hộp A đúng rồi, nhưng con tính lại hiệu 17 − 14 xem còn mấy ngày.', 'Box A is right, but recalculate 17 − 14 to see how many days are left.')
             ],
             explain: b('Cả hai hộp đều còn hạn (14/03 < 17/03 < 22/03). Hộp A chỉ còn 17 − 14 = 3 ngày nên ăn trước.', 'Both are in date; Cup A has 17 − 14 = 3 days left, so eat it first.')
           },

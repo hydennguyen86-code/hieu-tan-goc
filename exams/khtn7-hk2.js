@@ -252,7 +252,7 @@
           'Why can water dissolve many minerals and nutrients for transport inside organisms?',
           [
             o('Vì phân tử nước có tính phân cực', 'Because water molecules are polar', 'Tính phân cực giúp phân tử nước liên kết và hoà tan được nhiều chất.', 'Polarity allows water molecules to attract and dissolve many substances.', true),
-            o('Vì nước không màu và không mùi', 'Because water is colourless and odourless', 'Không màu, không mùi không quyết định khả năng hoà tan của nước.', 'Being colourless and odorless does not cause water’s dissolving power.'),
+            o('Vì nước không màu và không mùi', 'Because water is colourless and odourless', 'Không màu, không mùi không quyết định khả năng hoà tan của nước.', 'Being colourless and odourless does not cause water’s dissolving power.'),
             o('Vì nước chỉ cấu tạo từ nguyên tố oxygen', 'Because water contains only oxygen', 'Nước được cấu tạo từ hai nguyên tố là hydrogen và oxygen.', 'Water is made of two elements: hydrogen and oxygen.'),
             o('Vì nước luôn ở thể rắn trong tế bào', 'Because water stays solid inside cells', 'Trong cơ thể sống, nước chủ yếu ở thể lỏng để hoà tan và vận chuyển chất.', 'Water stays liquid in living cells so it can transport dissolved substances.')
           ],
@@ -340,8 +340,8 @@
           [
             o('Chất dinh dưỡng', 'Nutrients', 'Phân bón cung cấp chất khoáng cần thiết giúp cây lúa sinh trưởng, phát triển tốt.', 'Fertiliser supplies mineral nutrients needed for healthy rice growth.', true),
             o('Từ trường của đất ruộng', 'Magnetic field of the soil', 'Phân bón cung cấp chất dinh dưỡng, không tạo ra từ trường.', 'Fertiliser supplies nutrients, not a magnetic field.'),
-            o('Tập tính bẩm sinh của cây lúa', 'Innate behaviour of rice', 'Thực vật không có tập tính; bón phân tác động vào dinh dưỡng.', 'Plants do not have behaviours; fertilizing adjusts nutrition.'),
-            o('Độ dài ngày và đêm trong năm', 'Day and night length', 'Bón phân không làm thay đổi thời gian chiếu sáng của Mặt Trời.', 'Fertilizing does not change daylight duration.')
+            o('Tập tính bẩm sinh của cây lúa', 'Innate behaviour of rice', 'Thực vật không có tập tính; bón phân tác động vào dinh dưỡng.', 'Plants do not have behaviours; fertilising adjusts nutrition.'),
+            o('Độ dài ngày và đêm trong năm', 'Day and night length', 'Bón phân không làm thay đổi thời gian chiếu sáng của Mặt Trời.', 'Fertilising does not change daylight duration.')
           ],
           'Chất dinh dưỡng là nhân tố chủ yếu ảnh hưởng sinh trưởng và phát triển; bón phân hợp lí giúp tăng năng suất.',
           'Nutrients strongly affect growth and development; balanced fertilising raises crop yields.')

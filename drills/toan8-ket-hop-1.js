@@ -319,7 +319,7 @@
         q("m8-fc-common-tt5", "m8-factoring", 1,
           {"vi":"Rút gọn phân thức (6x² − 12x)/(3x − 6) với x khác 2 bằng cách đặt nhân tử chung, rồi tính giá trị của phân thức tại x = 9.","en":"Simplify (6x² − 12x)/(3x − 6) for x not equal to 2 by factoring out the common factor, then find its value at x = 9."},
           {"vi":"18","en":"18"},
-          [{"vi":"9","en":"9","loi":{"vi":"Số này quên chia hệ số 6 cho 3 sau khi rút gọn nhân tử (x − 2). Kiểm tra lại tỉ số giữa hai hệ số đặt ra ngoài ngoặc.","en":"This forgets the ratio 6 : 3 after cancelling (x − 2). Check the coefficients factored out of numerator and denominator."}},
+          [{"vi":"9","en":"9","loi":{"vi":"Số này bỏ sót tỉ số hệ số 6 : 3 sau khi rút gọn nhân tử (x − 2) nên chỉ còn x. Kiểm tra lại tỉ số hai hệ số ngoài ngoặc.","en":"This misses the coefficient ratio 6 : 3 after cancelling (x − 2), leaving only x. Check the ratio of the two outside coefficients."}},
             {"vi":"54","en":"54","loi":{"vi":"Cách này bỏ quên nhân tử 3 ở mẫu. Thay x = 9 thẳng vào phân thức ban đầu để thử.","en":"This leaves out the factor 3 in the denominator. Substitute x = 9 straight into the original fraction to test."}},
             {"vi":"36","en":"36","loi":{"vi":"Cách này chia từng hạng tử của tử cho từng hạng tử của mẫu rồi cộng lại. Hãy phân tích cả tử và mẫu thành nhân tử trước.","en":"This divides term by term and adds the results. Factorise the whole numerator and denominator first."}}],
           {"vi":"Đặt nhân tử chung: (6x² − 12x)/(3x − 6) = [6x·(x − 2)]/[3·(x − 2)] = 2x (với x khác 2). Tại x = 9, giá trị phân thức là 2·9 = 18.","en":"Factoring gives [6x·(x − 2)]/[3·(x − 2)] = 2x for x not equal to 2. At x = 9, the value is 2·9 = 18."}),

@@ -429,7 +429,7 @@
             options: [
               { text: q('Từ hơi nước trong không khí', 'From water vapour in the air'), correct: true, feedback: q('Chính xác! Hơi nước trong không khí gặp cốc lạnh nên ngưng tụ thành giọt nước.', 'Yes. Water vapour in the air meets the cold glass and condenses into drops.') },
               { text: q('Nước cam thấm qua thành cốc', 'Orange juice soaks through it'), feedback: q('Thuỷ tinh không cho nước thấm qua. Hơn nữa, giọt nước ngoài cốc không có màu cam nên không phải nước cam.', 'Glass does not let water through. And the drops are clear, not orange, so they are not juice.') },
-              { text: q('Đá tan làm nước tràn ra ngoài', 'Melting ice makes it overflow'), feedback: q('Nước trong cốc không đầy tới miệng, mà giọt nước vẫn bám khắp mặt ngoài. Nước đó là từ không khí.', 'The glass is not full to the top, yet drops cover the whole outside. That water comes from the air.') }
+              { text: q('Đá tan làm nước tràn ra ngoài', 'Melting ice makes it overflow'), feedback: q('Nước trong cốc không đầy tới miệng, mà giọt nước vẫn bám khắp mặt ngoài. Con nghĩ xem nước đó đến từ đâu.', 'The drink is not up to the rim, yet drops cover the outside. Think about where that water came from.') }
             ],
             explain: q('Trong không khí quanh ta luôn có hơi nước. Gặp vật lạnh, hơi nước ngưng tụ thành giọt.', 'There is water vapour in the air around us. On something cold, it condenses into drops.') } },
           { type: 'figure', svg: figSteam,
@@ -514,7 +514,7 @@
             prompt: q('Hai cái áo ướt như nhau. Nếu phơi một cái ngoài nắng gió, một cái trong phòng kín thì sao?', 'Two shirts are equally wet. What if one dries outside in sun and wind, and one in a closed room?'),
             options: [
               { text: q('Áo ngoài nắng gió khô nhanh hơn', 'The shirt in sun and wind dries first'), correct: true, feedback: q('Chuẩn rồi! Có nắng và gió thì nước bay hơi nhanh hơn.', 'Yes. Sun and wind make water evaporate faster.') },
-              { text: q('Cả hai chiếc áo đều khô cùng lúc', 'Both shirts dry at the same time'), feedback: q('Không giống nhau đâu. Nắng làm nước ấm lên, còn gió thổi hơi nước đi nên áo ngoài trời khô nhanh hơn.', 'The sun warms the water and the wind carries the vapour away. So the shirt outside dries faster.') },
+              { text: q('Cả hai chiếc áo đều khô cùng lúc', 'Both shirts dry at the same time'), feedback: q('Không giống nhau đâu. Con nghĩ xem nắng và gió ảnh hưởng thế nào đến tốc độ bay hơi của nước.', 'They do not dry at the same speed. Think about how sun and wind affect how fast water evaporates.') },
               { text: q('Không áo nào khô nếu chưa sôi', 'Neither dries, since water has to boil'), feedback: q('Nước bay hơi cả khi không sôi. Quần áo phơi ngày nào cũng khô mà có sôi đâu.', 'Water evaporates without boiling. Washing dries every day, and it never boils.') }
             ],
             explain: q('Nước bay hơi mọi lúc. Có nắng và gió thì nước bay hơi nhanh hơn.', 'Water evaporates all the time. Sun and wind make it faster.') },
@@ -584,7 +584,7 @@
             options: [
               { text: q('Hơi nước đọng ở nắp rồi rơi lại', 'Vapour turns to drops and falls back'), correct: true, feedback: q('Đúng thế! Hơi nước gặp nắp mát ngưng tụ thành giọt rồi rơi ngược xuống nồi. Nhớ đứng xa bếp, để người lớn mở vung nhé.', 'Yes! Vapour condenses on the cooler lid and drips back into the pot. Stand back and let an adult lift hot lids.') },
               { text: q('Nắp giữ cho canh không nóng lên', 'The lid keeps the soup from getting hot'), feedback: q('Ngược lại, đậy nắp giúp nồi giữ nóng và sôi nhanh hơn.', 'It is the other way round: a lid keeps the heat in, so the soup boils sooner.') },
-              { text: q('Nắp nóng tự sinh ra thêm nước', 'The hot lid makes some new water'), feedback: q('Cái nắp không tự tạo ra nước. Giọt nước ở nắp chính là hơi nước từ nồi canh ngưng tụ lại.', 'A lid cannot make water. The drops on it come from soup vapour condensing on the lid.') }
+              { text: q('Nắp nóng tự sinh ra thêm nước', 'The hot lid makes some new water'), feedback: q('Cái nắp không tự tạo ra nước. Con nghĩ xem các giọt nước bám dưới nắp nồi từ đâu mà có.', 'The lid cannot make water on its own. Think about where the drops under the lid come from.') }
             ],
             explain: q('Hơi nước ngưng tụ dưới nắp rồi nhỏ ngược lại nồi nên canh ít cạn. Con đứng xa bếp, để người lớn mở nắp nồi nóng.', 'Vapour condenses under the lid and drips back in. Always stand back and let an adult lift a hot lid.') },
 

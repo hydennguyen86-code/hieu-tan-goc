@@ -300,8 +300,7 @@ test('p-sand-salt-order: filter, sand stays, collect the salt water, leave it in
   assert.equal(q.type, 'order');
   same(q.items.map((i) => i.text.en), [
     'Pour the mixture through filter paper',
-    'The sand stays on the paper',
-    'Catch the salt water in a glass',
+    'The sand stays on the paper; the salt water runs into a glass',
     'Pour the salt water onto a tray in the sun',
     'The water evaporates; the salt is left'
   ]);

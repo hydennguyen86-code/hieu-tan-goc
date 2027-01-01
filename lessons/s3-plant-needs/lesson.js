@@ -223,7 +223,7 @@
             prompt: { vi: 'Nhìn bảng 4 chậu, chậu nào cao thêm ít nhất từ ngày 3 đến ngày 9?', en: 'From the 4-pot table, which pot grew the least from Day 3 to Day 9?' },
             options: [
               { text: { vi: 'Chậu B (thiếu nước)', en: 'Pot B (short of water)' }, correct: true, feedback: { vi: 'Đúng! Chậu B chỉ tăng 5 − 2 = 3 cm trong 6 ngày vì thiếu nước.', en: 'Right! Pot B grew only 5 − 2 = 3 cm because it lacked water.' } },
-              { text: { vi: 'Chậu D (trên giấy ướt)', en: 'Pot D (on wet paper)' }, feedback: { vi: 'Chậu D tăng 12 − 4 = 8 cm, vẫn nhiều hơn Chậu B (3 cm).', en: 'Pot D grew 12 − 4 = 8 cm, more than Pot B (3 cm).' } },
+              { text: { vi: 'Chậu D (trên giấy ướt)', en: 'Pot D (on wet paper)' }, feedback: { vi: 'Chậu D tăng 12 − 4 = 8 cm, chưa phải mức tăng ít nhất. Con so lại nhé.', en: 'Pot D grew 12 − 4 = 8 cm, not the least. Compare all four pots again.' } },
               { text: { vi: 'Chậu A (đủ mọi thứ)', en: 'Pot A (has everything)' }, feedback: { vi: 'Chậu A tăng 19 − 4 = 15 cm, lớn khoẻ và xanh đậm.', en: 'Pot A grew 19 − 4 = 15 cm and stayed healthy.' } },
               { text: { vi: 'Chậu C (ở trong tối)', en: 'Pot C (kept in the dark)' }, feedback: { vi: 'Chậu C tăng vống 22 − 5 = 17 cm nhưng yếu và vàng lá.', en: 'Pot C stretched 22 − 5 = 17 cm, though weak and yellow.' } }
             ],

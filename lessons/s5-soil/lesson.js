@@ -463,7 +463,7 @@
             options: [
               { text: q('Mẫu A có màu nâu sẫm và tơi xốp hơn', 'Sample A, which is darker and more crumbly'), correct: true, feedback: q('Đúng đấy. Mùn màu sẫm, nên đất nhiều mùn thường sẫm và tơi xốp hơn.', 'Yes. Humus is dark, so humus-rich soil is usually darker and more crumbly.') },
               { text: q('Mẫu B có màu vàng nhạt và nén chặt hơn', 'Sample B, which looks paler and more packed'), feedback: q('Đất màu nhạt và chặt thường ít mùn hơn. Mùn có màu sẫm.', 'Paler, packed soil usually has less humus. Humus is dark in colour.') },
-              { text: q('Cả hai mẫu có lượng mùn bằng nhau', 'Both samples hold the exact same humus'), feedback: q('Hai mẫu khác màu và độ tơi rõ rệt. Mẫu sẫm và tơi thường nhiều mùn hơn.', 'The two samples differ clearly in colour and texture. Darker, crumbly soil usually has more humus.') }
+              { text: q('Cả hai mẫu có lượng mùn bằng nhau', 'Both samples hold the exact same humus'), feedback: q('Hai mẫu khác màu và độ tơi rõ rệt. Con nhớ lại đất nhiều mùn có đặc điểm gì.', 'The two samples clearly differ in colour and looseness. Remember what humus-rich soil looks like.') }
             ],
             explain: q('Đất nhiều mùn thường sẫm màu và tơi xốp hơn.', 'Soil with more humus is usually darker and more crumbly.') },
 
@@ -500,8 +500,8 @@
             prompt: q('Vì sao bố mẹ hay xới đất quanh gốc cây trong vườn?', 'Why do parents often loosen the soil around garden plants?'),
             options: [
               { text: q('Để đất tơi, có thêm không khí', 'To make it loose, with more air'), correct: true, feedback: q('Đúng rồi. Xới đất làm đất tơi xốp, có thêm khe chứa không khí và nước cho rễ.', 'Yes. Loosening makes the soil crumbly, with more gaps for air and water for the roots.') },
-              { text: q('Để đất nén chặt, giữ cây hơn', 'To pack it hard, to hold the plant'), feedback: q('Đất nén chặt thì hết khe chứa không khí và nước. Xới là để đất tơi ra.', 'Packed soil has no gaps for air and water. Loosening does the opposite.') },
-              { text: q('Để đất khô, bỏ bớt nước đi', 'To dry it out and remove water'), feedback: q('Rễ vẫn cần nước. Xới đất là để có chỗ cho cả nước và không khí.', 'Roots still need water. Loosening makes room for both water and air.') }
+              { text: q('Để đất nén chặt, giữ cây hơn', 'To pack it hard, to hold the plant'), feedback: q('Xới đất không làm đất nén chặt lại. Con nghĩ xem xới đất giúp khe đất thay đổi thế nào.', 'Loosening soil does not pack it tight. Think about how it changes the spaces in the soil.') },
+              { text: q('Để đất khô, bỏ bớt nước đi', 'To dry it out and remove water'), feedback: q('Rễ vẫn cần nước, không phải làm khô đất. Con nghĩ xem xới đất giúp rễ có thêm gì.', 'Roots still need water, not dry soil. Think about what loosening soil gives the roots.') }
             ],
             explain: q('Đất tơi xốp có nhiều khe chứa nước và không khí, rễ phát triển tốt.', 'Loose, crumbly soil has many gaps for water and air, so roots grow well.') },
 
@@ -509,7 +509,7 @@
             prompt: q('Mẹ trộn lá rau đã ủ mục vào đất trồng rau. Vì sao?', 'Mum mixes rotted vegetable leaves into the vegetable bed. Why?'),
             options: [
               { text: q('Để bổ sung thêm mùn cho đất tơi xốp', 'To add humus and keep the soil crumbly'), correct: true, feedback: q('Đúng vậy. Lá ủ mục thành mùn, làm đất tơi xốp và có thêm chất khoáng cho cây.', 'Yes. Rotted leaves become humus, which makes the soil crumbly and adds minerals for the plants.') },
-              { text: q('Để cây rau ăn trực tiếp lá mục mà lớn', 'So the vegetable plants eat rotted leaves'), feedback: q('Cây không ăn lá mục. Lá mục thành mùn, cho đất thêm chất khoáng mà rễ hút được.', 'Plants do not eat rotted leaves. They turn into humus, which adds minerals the roots can take up.') },
+              { text: q('Để cây rau ăn trực tiếp lá mục mà lớn', 'So the vegetable plants eat rotted leaves'), feedback: q('Cây không ăn trực tiếp lá mục. Con nhớ lại lá ủ mục biến thành thành phần nào của đất.', 'Plants do not eat dead leaves directly. Remember which part of soil composted leaves become.') },
               { text: q('Để lớp lá chặn nước, giữ cho đất khô', 'To block water and keep the soil dry'), feedback: q('Ngược lại: đất nhiều mùn giữ nước tốt hơn, mà vẫn thoáng.', 'The opposite: humus helps soil hold water and stay airy.') }
             ],
             explain: q('Mùn làm đất màu mỡ và tơi xốp hơn, cây trồng tốt hơn.', 'Humus makes soil richer and more crumbly, so crops grow better.') }

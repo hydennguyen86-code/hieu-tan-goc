@@ -294,12 +294,12 @@
               },
               {
                 text: q('Là ông ngoại của em Bi.', 'He is Bi’s maternal grandpa.'),
-                feedback: q('Chú là bố của Bi; bố của chú thuộc họ nội nên là ông nội của Bi.', 'Uncle is Bi’s father, so his dad is Bi’s paternal grandfather, not maternal.'),
+                feedback: q('Chú là bố của Bi, nên bố của chú thuộc bên nội chứ không phải bên ngoại.', 'Your uncle is Bi\'s father, so his father is on the father\'s side, not the mother\'s.'),
                 correct: false
               },
               {
                 text: q('Là bác ruột của em Bi.', 'He is Bi’s older uncle.'),
-                feedback: q('Ông thuộc thế hệ sinh ra bố và chú, nên em Bi gọi là ông nội.', 'He belongs to the grandparent generation, so Bi calls him grandpa.'),
+                feedback: q('Ông thuộc thế hệ sinh ra bố và chú, không cùng thế hệ với bác ruột.', 'Grandfather is in the generation above father and uncle, not an uncle.'),
                 correct: false
               }
             ],

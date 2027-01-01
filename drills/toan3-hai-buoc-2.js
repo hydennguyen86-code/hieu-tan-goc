@@ -475,7 +475,7 @@
             {"vi":"5 ô vuông","en":"5 squares","loi":{"vi":"Luống hoa đã bị thu hẹp, vậy lúc đầu phải nhiều ô hơn hay ít ô hơn hình?","en":"The bed got smaller. So did it have more or fewer squares at first?"}},
             {"vi":"12 ô vuông","en":"12 squares","loi":{"vi":"Cách này mới tính một hàng của hình. Hãy đếm lại tất cả các ô.","en":"This uses only one row of the picture. Count all the squares again."}}],
           {"vi":"Luống hoa còn 4 × 2 = 8 (ô vuông). Số ô đã giảm đi 3 lần, nên lúc đầu có 8 × 3 = 24 (ô vuông).","en":"The bed now has 4 × 2 = 8 squares. It became 3 times smaller, so at first it had 8 × 3 = 24 squares."},
-          {"loai":"luoi","dong":["####","####"],"alt":{"vi":"Lưới 2 hàng, mỗi hàng 4 ô vuông tô kín biểu diễn luống hoa ban đầu.","en":"Grid of 2 rows with 4 shaded squares each showing the original flower bed."}}),
+          {"loai":"luoi","dong":["####","####"],"alt":{"vi":"Lưới 2 hàng, mỗi hàng 4 ô vuông tô kín biểu diễn luống hoa sau khi thu hẹp.","en":"Grid of 2 rows with 4 shaded squares each showing the flower bed after being made smaller."}}),
         q("tm-scale-tt4", "m3-times-more-less", 0,
           {"vi":"Biểu đồ ghi thời gian chạy bộ sáng nay của ba bạn (giả sử). Bạn Bình nói: \"Thời gian chạy của mình giảm đi 3 lần so với bạn Chi.\" Bạn Bình nói đúng hay sai?","en":"The bar chart shows morning jogging times for three friends. Binh says: \"My jogging time is 3 times less than Chi's.\" Is Binh right or wrong?"},
           {"vi":"Sai, thời gian của An mới giảm đi 3 lần so với Chi","en":"Wrong, An's time is 3 times less than Chi's"},

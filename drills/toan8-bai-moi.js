@@ -119,8 +119,8 @@
       s += line([x0, 58], [x0, y0], { w: 2 }) + line([x0, y0], [x1, y0], { w: 2 }) + text([x0 - 6, 28], 'mm', { color: BLUE }) + text([x0 + 69, 28], p[0]);
     });
     s += bi([200, y0 + 52], 'tháng', 'month');
-    FIG['m8-cc-read-de2'] = svg(294, s, 'Hai biểu đồ cột cao bằng nhau, ghi lượng mưa tháng 6, 7, 8 ở nơi A và nơi B. Trục của A từ 0 đến 100 mm, trục của B từ 0 đến 400 mm.',
-      'Two bar charts of equal height with the rainfall of months 6, 7 and 8 in places A and B. The axis of A runs from 0 to 100 mm, the axis of B from 0 to 400 mm.');
+    FIG['m8-cc-read-de2'] = svg(294, s, 'Hai biểu đồ cột có khung cao bằng nhau, các cột cao thấp khác nhau, ghi lượng mưa tháng 6, 7, 8 ở nơi A và nơi B. Trục của A từ 0 đến 100 mm, trục của B từ 0 đến 400 mm.',
+      'Two bar charts with frames of equal height and bars of different heights, showing the rainfall of months 6, 7 and 8 in places A and B. The axis of A runs from 0 to 100 mm, the axis of B from 0 to 400 mm.');
   })();
   (function () {
     var c = combo([1, 2, 3, 4, 5, 6], [25, 25, 50, 75, 125, 150], [24, 25, 26, 28, 30, 32], [0, 50, 100, 150], [20, 24, 28, 32], 48);

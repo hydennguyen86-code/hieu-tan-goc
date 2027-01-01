@@ -251,7 +251,7 @@
           {"vi":"8 giờ 25 phút","en":"8:25"},
           [{"vi":"8 giờ 35 phút","en":"8:35","loi":{"vi":"Cách tính này bỏ sót thời gian tàu dừng giữa đường. Hãy gộp cả thời gian chạy và dừng rồi kiểm tra lại.","en":"This leaves out the stop along the way. Combine travel and stop times, then recheck."}},
             {"vi":"9 giờ 55 phút","en":"9:55","loi":{"vi":"Giờ rời ga đầu phải sớm hơn giờ đến ga cuối. Hãy kiểm tra lại chiều tính thời gian.","en":"Departure must be earlier than arrival. Check which direction you moved on the clock."}},
-            {"vi":"8 giờ 45 phút","en":"8:45","loi":{"vi":"Từ giờ này cộng thêm tổng thời gian đi và dừng sẽ chưa tới đúng giờ trên đồng hồ. Hãy thử đếm nhảy qua mốc 9 giờ.","en":"Adding the full trip and stop time from here does not reach the clock time. Try jumping across 9:00."}}],
+            {"vi":"8 giờ 45 phút","en":"8:45","loi":{"vi":"Từ giờ này cộng thêm tổng thời gian đi và dừng sẽ quá giờ trên đồng hồ. Hãy thử đếm nhảy qua mốc 9 giờ.","en":"Adding the full trip and stop time from here goes past the clock time. Try jumping across 9:00."}}],
           {"vi":"Tổng thời gian cả đi và dừng là 35 + 10 = 45 phút. Từ 9 giờ 10 phút lùi 10 phút về 9 giờ, lùi tiếp 35 phút được 8 giờ 25 phút.","en":"Total time is 35 + 10 = 45 minutes. From 9:10, go back 10 minutes to 9:00, then 35 more minutes to 8:25."},
           {"loai":"dong-ho","mat":[{"gio":9,"phut":10,"nhan":{"vi":"Giờ đến ga (sáng)","en":"Arrival time (AM)"}}],"alt":{"vi":"Đồng hồ kim buổi sáng chỉ 9 giờ 10 phút với nhãn Giờ đến ga (sáng).","en":"A morning analogue clock showing 9:10 labelled Arrival time (AM)."}}),
         q("ck-dur-tt4", "m3-clock", 2,

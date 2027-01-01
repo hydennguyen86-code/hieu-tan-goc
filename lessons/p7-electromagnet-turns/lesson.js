@@ -191,7 +191,7 @@
             prompt: { vi: 'Với bảng thí nghiệm giả sử: 20 vòng → 4 ghim, 40 vòng → 8 ghim, 60 vòng → 12 ghim, hệ số tỉ lệ k = y/x bằng bao nhiêu?', en: 'From the assumed table (20→4, 40→8, 60→12), what is the constant k = y/x?' },
             options: [
               { text: { vi: 'k = 0,2', en: 'k = 0.2' }, correct: true, feedback: { vi: 'Chuẩn! 4/20 = 8/40 = 12/60 = 0,2 (mỗi 5 vòng thêm 1 ghim).', en: 'Right! 4/20 = 8/40 = 12/60 = 0.2.' } },
-              { text: { vi: 'k = 5', en: 'k = 5' }, feedback: { vi: '5 là tỉ số x/y (số vòng trên 1 ghim), còn k = y/x = 4/20 = 0,2.', en: '5 is x/y; the question asks for k = y/x = 0.2.' } },
+              { text: { vi: 'k = 5', en: 'k = 5' }, feedback: { vi: '5 là tỉ số x/y (số vòng trên 1 ghim); đề hỏi k = y/x, con chia ngược lại nhé.', en: '5 is the ratio x/y (turns per clip); the question asks for k = y/x, so divide the other way round.' } },
               { text: { vi: 'k = 80', en: 'k = 80' }, feedback: { vi: '80 là tích 20 × 4 (dùng cho tỉ lệ nghịch), ở đây ta chia y/x.', en: '80 is 20 × 4 (inverse proportion); divide y/x instead.' } },
               { text: { vi: 'k = 4', en: 'k = 4' }, feedback: { vi: '4 là số ghim ở 20 vòng, chưa chia cho 20.', en: '4 is the clip count at 20 turns; divide by 20.' } }
             ],
@@ -244,7 +244,7 @@
             prompt: { vi: 'Nhìn bảng số liệu giả sử trên (khoảng 20–60 vòng). Công thức nào biểu diễn đúng mối liên hệ giữa số ghim y và số vòng x?', en: 'From the assumed table (20–60 turns), which formula relates clips y to turns x?' },
             options: [
               { text: { vi: 'y = 0,2x', en: 'y = 0.2x' }, correct: true, feedback: { vi: 'Chuẩn! Vì y/x = 0,2 không đổi nên y = 0,2x.', en: 'Right! Constant y/x = 0.2 gives y = 0.2x.' } },
-              { text: { vi: 'y = 5x', en: 'y = 5x' }, feedback: { vi: 'Nếu y = 5x thì 20 vòng sẽ ra 100 ghim (sai); đúng là x = 5y hay y = 0,2x.', en: 'y = 5x would give 100 clips at 20 turns; correct is y = 0.2x.' } },
+              { text: { vi: 'y = 5x', en: 'y = 5x' }, feedback: { vi: 'Nếu y = 5x thì 20 vòng sẽ ra 100 ghim, trái với bảng (4 ghim); con tính lại y/x.', en: 'If y = 5x, 20 turns would give 100 clips, which disagrees with the table (4 clips); recalculate y/x.' } },
               { text: { vi: 'y = 80 / x', en: 'y = 80 / x' }, feedback: { vi: 'y = 80/x là tỉ lệ nghịch (x tăng thì y giảm), trái với bảng.', en: 'y = 80/x is inverse proportion, contradicting the table.' } },
               { text: { vi: 'y = x − 16', en: 'y = x − 16' }, feedback: { vi: 'Thử x = 60: 60 − 16 = 44 ≠ 12; không đúng quy luật tỉ lệ thuận.', en: 'At x = 60, 60 − 16 = 44 ≠ 12; it fails direct proportion.' } }
             ],

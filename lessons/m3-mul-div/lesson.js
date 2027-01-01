@@ -623,8 +623,8 @@
     "items": [
      {
       "text": {
-       "vi": "13 bạn, xe 4",
-       "en": "13 kids, 4 per car"
+       "vi": "13 bạn đi hết, xe 4",
+       "en": "All 13 kids go, 4 per car"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M22,74 L34,44 L94,44 L108,74 Z\" fill=\"#dbeafe\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"14\" y=\"72\" width=\"104\" height=\"24\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"96\" r=\"9\" fill=\"#334155\"/><circle cx=\"94\" cy=\"96\" r=\"9\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"64\" y=\"65\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4 chỗ</text><text class=\"en en-swap\" x=\"64\" y=\"65\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4 seats</text></g><circle cx=\"158\" cy=\"52\" r=\"11\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"148\" y=\"64\" width=\"20\" height=\"24\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"153\" y1=\"88\" x2=\"153\" y2=\"100\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"163\" y1=\"88\" x2=\"163\" y2=\"100\" stroke=\"#475569\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">13 bạn, xe 4 chỗ</text><text class=\"en en-swap\" x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">13 kids, 4 per car</text></g></svg>",
       "alt": {
@@ -639,8 +639,8 @@
      },
      {
       "text": {
-       "vi": "22 bánh, hộp 4",
-       "en": "22 cakes, 4 per box"
+       "vi": "22 bánh, đếm hộp đủ 4",
+       "en": "22 cakes, full boxes of 4"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"28\" width=\"84\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"49\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"78\" cy=\"49\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"76\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"78\" cy=\"76\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"138\" cy=\"64\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"166\" cy=\"64\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">22 bánh, hộp 4</text><text class=\"en en-swap\" x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">22 cakes, 4 per box</text></g></svg>",
       "alt": {
@@ -655,8 +655,8 @@
      },
      {
       "text": {
-       "vi": "15 lít, can 4",
-       "en": "15 L oil, 4 L cans"
+       "vi": "Rót hết 15 lít, can 4",
+       "en": "Pour all 15 L, 4 L cans"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"22\" width=\"20\" height=\"10\" rx=\"2\" fill=\"#475569\"/><rect x=\"30\" y=\"32\" width=\"56\" height=\"66\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.2\"/><path d=\"M86,44 Q102,44 102,64 Q102,84 86,84\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"4\"/><text x=\"58\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4 l</text><rect x=\"120\" y=\"48\" width=\"56\" height=\"50\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"122\" y=\"66\" width=\"52\" height=\"30\" rx=\"4\" fill=\"#bae6fd\"/><text x=\"148\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3 l</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">15 lít, can 4 lít</text><text class=\"en en-swap\" x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">15 L oil, 4 L cans</text></g></svg>",
       "alt": {

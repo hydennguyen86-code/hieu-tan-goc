@@ -217,9 +217,9 @@
             prompt: { vi: 'Từ tỉ lệ thức 5 / 10 = x / 16, giá trị của x bằng bao nhiêu?', en: 'In the proportion 5 / 10 = x / 16, what is the value of x?' },
             options: [
               { text: { vi: 'x = 8', en: 'x = 8' }, correct: true, feedback: { vi: 'Đúng! Nhân chéo: 10x = 5 × 16 = 80 → x = 8.', en: 'Right! 10x = 80 → x = 8.' } },
-              { text: { vi: 'x = 32', en: 'x = 32' }, feedback: { vi: '5/10 = 1/2 nên x bằng một nửa của 16 là 8, không phải gấp đôi.', en: '5/10 = 1/2, so x is half of 16 (8), not double.' } },
+              { text: { vi: 'x = 32', en: 'x = 32' }, feedback: { vi: '5/10 = 1/2 nên x chỉ bằng một nửa của 16, không phải gấp đôi; con chia lại nhé.', en: '5/10 = 1/2, so x is half of 16, not double; divide again.' } },
               { text: { vi: 'x = 11', en: 'x = 11' }, feedback: { vi: 'Tỉ lệ thức giải bằng nhân chéo (a·d = b·c), không trừ 16 − 5.', en: 'Solve proportions by cross-multiplying, not subtracting.' } },
-              { text: { vi: 'x = 10', en: 'x = 10' }, feedback: { vi: 'Thử lại: 10/16 ≠ 5/10; đúng phải là 8/16 = 5/10.', en: 'Check: 10/16 ≠ 5/10; 8/16 = 5/10.' } }
+              { text: { vi: 'x = 10', en: 'x = 10' }, feedback: { vi: 'Thử lại: 10/16 ≠ 5/10. Nhân chéo 10x = 5 · 16 rồi tính x.', en: 'Check: 10/16 != 5/10. Cross-multiply 10x = 5 × 16 and solve for x.' } }
             ],
             explain: { vi: '5 · 16 = 10 · x ⇒ x = 80 / 10 = 8.', en: 'x = (5 × 16) / 10 = 8.' } } }
         ]

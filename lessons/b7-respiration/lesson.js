@@ -396,7 +396,7 @@
               { text: q('Carbon dioxide, nước và năng lượng ATP', 'Carbon dioxide, water and ATP energy'), correct: true,
                 feedback: q('Đúng. Ti thể phân giải glucose nhờ oxygen, tạo ra carbon dioxide, nước và năng lượng ATP.', 'Right. Mitochondria break down glucose with oxygen, making carbon dioxide, water and ATP energy.') },
               { text: q('Oxygen, nước và năng lượng ATP', 'Oxygen, water and ATP energy'),
-                feedback: q('Oxygen bị dùng hết trong hô hấp chứ không sinh ra. Chất khí thải ra là carbon dioxide, như trong chuông thuỷ tinh.', 'Oxygen is used up in respiration, not made. The gas given out is carbon dioxide, as in the bell jar.') }
+                feedback: q('Oxygen bị dùng trong hô hấp chứ không sinh ra. Con nhớ lại thí nghiệm chuông thuỷ tinh xem khí nào thải ra nhé.', 'Oxygen is consumed in respiration, not produced. Recall which gas was released in the bell-jar experiment.') }
             ],
             explain: q('Nguyên liệu gồm glucose và oxygen. Sản phẩm gồm carbon dioxide, nước và năng lượng (ATP).', 'In: glucose, oxygen. Out: carbon dioxide, water, energy (ATP).') } },
           { type: 'chain', title: q('Cây hô hấp cả ngày lẫn đêm', 'Plants respire day and night'), items: [
@@ -477,7 +477,7 @@
               { text: q('Phơi hoặc sấy khô hạt rồi mới cất', 'Dry the nuts, then store them'), correct: true,
                 feedback: q('Đúng. Hạt khô ít nước nên hô hấp rất yếu, hạt ít hao chất và không nảy mầm, không mốc.', 'Right. Dry nuts have little water, so they respire very slowly, lose little food and do not sprout or go mouldy.') },
               { text: q('Cho cả bao lạc ướt vào ngăn đá', 'Put the whole wet bag in the freezer'),
-                feedback: q('Hạt ướt mà đông đá thì nước trong tế bào thành đá, làm hỏng hạt. Cách bảo quản hạt là phơi hoặc sấy khô.', 'Wet nuts that freeze turn the water in their cells to ice, which damages them. Grains and nuts are kept by drying.') },
+                feedback: q('Hạt ướt mà đông đá thì nước trong tế bào thành đá, làm hỏng hạt. Con nghĩ cách giảm lượng nước trong hạt trước khi cất nhé.', 'Freezing wet seeds turns cell water into ice and damages them. Think of how to reduce their water content before storing.') },
               { text: q('Tưới thêm nước để hạt không bị héo', 'Add water so the nuts do not shrivel'),
                 feedback: q('Hạt cần bớt nước, không phải thêm nước. Con xem lại biểu đồ nước trong hạt lúa.', 'The nuts need less water, not more. Look again at the chart of water in rice grains.') }
             ],
@@ -634,7 +634,7 @@
               { text: q('Ban đêm cây chỉ hô hấp, lấy bớt oxygen trong phòng', 'At night plants only respire, using up oxygen in the room'), correct: true,
                 feedback: q('Đúng. Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide nên tranh oxygen với người ngủ trong phòng kín.', 'Right. At night plants only respire: they take in oxygen and give out carbon dioxide, competing with the sleepers in a closed room.') },
               { text: q('Cây toả nhiều nhiệt khiến cả phòng nóng lên', 'Plants give off so much heat that the room warms up'),
-                feedback: q('Cây toả rất ít nhiệt. Vấn đề nằm ở không khí, vì khi hô hấp cây lấy oxygen và thải carbon dioxide.', 'Plants give off very little heat. The problem is the gases: when respiring, plants take oxygen and give out carbon dioxide.') }
+                feedback: q('Cây toả rất ít nhiệt. Vấn đề nằm ở sự trao đổi khí của cây trong phòng ngủ đóng kín vào ban đêm.', 'Plants release very little heat. The issue is the plant\'s gas exchange inside a closed bedroom at night.') }
             ],
             explain: q('Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide, nên phòng ngủ kín không nên có nhiều cây.', 'At night plants only respire, taking in oxygen and giving out carbon dioxide, so a closed bedroom should not be full of plants.') },
 
@@ -689,7 +689,7 @@
               { text: q('Rau vẫn quang hợp trong túi nên làm túi nóng lên', 'The greens still photosynthesise inside and warm the bag'),
                 feedback: q('Trên bàn bếp thiếu ánh sáng mạnh. Hơn nữa, quang hợp tích năng lượng vào chất hữu cơ, không làm rau ấm lên.', 'There is no strong light on a kitchen table. Besides, photosynthesis stores energy in food; it does not warm the greens.') },
               { text: q('Túi nylon buộc kín tự sinh ra nhiệt làm ấm rau', 'A tightly tied plastic bag generates heat on its own'),
-                feedback: q('Túi nylon là vật không sống, không tự sinh nhiệt. Nó chỉ giữ lại lượng nhiệt do tế bào rau bên trong hô hấp toả ra.', 'A plastic bag is non-living and cannot make heat; it only traps the heat released by respiring vegetable cells inside.') }
+                feedback: q('Túi nylon là vật không sống nên không tự sinh nhiệt; nó chỉ giữ nhiệt từ quá trình sống đang diễn ra trong rau.', 'A plastic bag is non-living and cannot produce heat itself; it only traps heat from a life process inside the vegetables.') }
             ],
             explain: q('Tế bào rau tươi vẫn tiếp tục hô hấp tế bào và toả nhiệt; buộc kín túi làm nhiệt tích tụ lại khiến rau bên trong ấm lên.', 'Fresh vegetable cells keep respiring and releasing heat; tying the bag traps that heat so the greens inside feel warm.') }
         ],

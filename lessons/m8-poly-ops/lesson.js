@@ -439,8 +439,8 @@
             options: [
               { text: q('x² + 3x − 10', 'x² + 3x − 10'), correct: true, feedback: q('Chính xác, bốn tích là x², 5x, −2x, −10 và 5x − 2x = 3x.', 'Correct. The four products are x², 5x, −2x, −10, and 5x − 2x = 3x.') },
               { text: q('x² − 10', 'x² − 10'), feedback: q('Con quên hai tích chéo x · 5 và (−2) · x rồi.', 'You forgot the two cross products x · 5 and (−2) · x.') },
-              { text: q('x² + 3x + 10', 'x² + 3x + 10'), feedback: q('Tích cuối bị sai dấu, vì (−2) · 5 = −10 (âm nhân dương ra âm).', 'The last product has the wrong sign: (−2) · 5 = −10, since negative times positive is negative.') },
-              { text: q('x² − 3x − 10', 'x² − 3x − 10'), feedback: q('Con bị nhầm dấu hai tích chéo rồi. Ta có x · 5 = 5x và (−2) · x = −2x, cộng lại thành +3x.', 'You swapped the signs of the cross products: x · 5 = 5x and (−2) · x = −2x, which add to +3x.') }
+              { text: q('x² + 3x + 10', 'x² + 3x + 10'), feedback: q('Tích cuối bị sai dấu; con kiểm tra lại dấu của (−2) · 5 (âm nhân dương) nhé.', 'The last term has the wrong sign; recheck the sign of (−2) × 5 (negative times positive).') },
+              { text: q('x² − 3x − 10', 'x² − 3x − 10'), feedback: q('Con bị nhầm dấu hai tích chéo rồi. Con tính riêng x · 5 và (−2) · x rồi cộng lại nhé.', 'You got the signs of the two cross-terms wrong. Work out x × 5 and (−2) × x separately, then add them.') }
             ],
             explain: q('Nhân đủ 2 × 2 = 4 tích, giữ đúng dấu từng tích rồi gom các hạng tử đồng dạng.', 'Get all 2 × 2 = 4 products, keep each sign, then gather like terms.') } },
           { type: 'chain', title: q('Chia đa thức cho đơn thức: chia từng hạng tử', 'Dividing by a monomial: divide each term'), items: [
@@ -461,8 +461,8 @@
             options: [
               { text: q('2x² − 1', '2x² − 1'), correct: true, feedback: q('Chuẩn rồi, 8x³ : 4x = 2x² và −4x : 4x = −1.', 'Right: 8x³ : 4x = 2x² and −4x : 4x = −1.') },
               { text: q('2x² − 4x', '2x² − 4x'), feedback: q('Con mới chia hạng tử đầu. Hạng tử −4x cũng phải chia cho 4x.', 'You divided only the first term. −4x must be divided by 4x too.') },
-              { text: q('2x³ − 1', '2x³ − 1'), feedback: q('Con chia hệ số rồi nhưng quên trừ số mũ. Ta có x³ : x = x², vì 3 − 1 = 2.', 'You divided the numbers but did not subtract the exponents: x³ : x = x², since 3 − 1 = 2.') },
-              { text: q('2x²', '2x²'), feedback: q('−4x : 4x = −1, không phải 0, vì một số khác 0 chia cho chính nó thì bằng 1.', '−4x : 4x = −1, not 0: a non-zero number divided by itself is 1.') }
+              { text: q('2x³ − 1', '2x³ − 1'), feedback: q('Con chia hệ số rồi nhưng quên trừ số mũ của x³ : x; con tính lại số mũ mới nhé.', 'You divided the coefficients but forgot to subtract the powers in x³ ÷ x; recalculate the new power.') },
+              { text: q('2x²', '2x²'), feedback: q('Con thiếu thương của −4x : 4x; một biểu thức khác 0 chia cho chính nó không bằng 0 đâu.', 'You missed the quotient of −4x ÷ 4x; a non-zero expression divided by itself is not 0.') }
             ],
             explain: q('Khi chia từng hạng tử, con chia hệ số, trừ số mũ và giữ đúng dấu.', 'Divide each term: divide the coefficients, subtract the exponents, keep the sign.') } },
           { type: 'callout', kind: 'model', text: q('Hình chữ nhật và thẻ chỉ vẽ được khi x và các hạng tử dương, vì cạnh là độ dài. Quy tắc nhân, chia thì vẫn đúng với mọi số, kể cả số âm.',
@@ -510,7 +510,7 @@
             prompt: q('x⁴ · x⁶ bằng bao nhiêu?', 'What is x⁴ · x⁶?'),
             options: [
               { text: q('x¹⁰', 'x¹⁰'), correct: true, feedback: q('Chính xác, 4 thừa số x nhân 6 thừa số x là 10 thừa số x.', 'Correct: 4 factors x times 6 factors x make 10 factors x.') },
-              { text: q('x²⁴', 'x²⁴'), feedback: q('Con nhân nhầm hai số mũ 4 · 6 rồi. Đếm số thừa số x thì chỉ có 4 + 6 = 10.', 'You multiplied the exponents, 4 · 6. Counting the factors x gives only 4 + 6 = 10.') },
+              { text: q('x²⁴', 'x²⁴'), feedback: q('Con nhân nhầm hai số mũ 4 · 6 rồi. Đếm tổng số thừa số x bằng phép cộng số mũ nhé.', 'You multiplied the powers 4 × 6 by mistake. Count the total factors of x by adding the powers.') },
               { text: q('2x¹⁰', '2x¹⁰'), feedback: q('Hệ số của mỗi đơn thức là 1, mà 1 · 1 = 1. Số 2 chỉ có khi cộng x¹⁰ + x¹⁰.', 'Each coefficient is 1, and 1 · 1 = 1. A 2 appears only when you add x¹⁰ + x¹⁰.') }
             ],
             explain: q('Nhân luỹ thừa cùng cơ số thì cộng số mũ, tức là xᵐ · xⁿ = xᵐ⁺ⁿ.', 'xᵐ · xⁿ = xᵐ⁺ⁿ: to multiply powers of the same base, add the exponents.') },
@@ -547,7 +547,7 @@
             options: [
               { text: q('Gộp 6x và x thành 7x', 'Combine 6x and x into 7x'), correct: true, feedback: q('Chuẩn rồi, 6x và x đồng dạng nên cộng hệ số 6 + 1 = 7, như thu gọn ở bài trước.', 'Right. 6x and x are like terms, so add the coefficients 6 + 1 = 7, as when simplifying in the last lesson.') },
               { text: q('Gộp 2x² và 6x thành 8x³', 'Combine 2x² and 6x into 8x³'), feedback: q('2x² và 6x khác phần biến nên không gộp được. Phép cộng cũng không cộng số mũ.', '2x² and 6x have different variable parts, so they do not combine. Adding never adds exponents.') },
-              { text: q('Để nguyên là xong', 'Leave it as written'), feedback: q('Còn hai hạng tử đồng dạng là chưa thu gọn. Kết quả cuối là 2x² + 7x + 3.', 'Two like terms are still there, so it is not simplified. The final answer is 2x² + 7x + 3.') }
+              { text: q('Để nguyên là xong', 'Leave it as written'), feedback: q('Vẫn còn hai hạng tử đồng dạng chưa thu gọn; con tìm và cộng hệ số của chúng nhé.', 'There are still two like terms to collect; find them and add their coefficients.') }
             ],
             explain: q('Nhân xong luôn thu gọn, gom các hạng tử đồng dạng như ở bài Đơn thức và đa thức.', 'After multiplying, always simplify by gathering like terms, as in the lesson on monomials and polynomials.') },
 
@@ -577,7 +577,7 @@
             prompt: q('(9x⁴ − 6x³ + 3x²) : 3x² bằng bao nhiêu?', 'What is (9x⁴ − 6x³ + 3x²) : 3x²?'),
             options: [
               { text: q('3x² − 2x + 1', '3x² − 2x + 1'), correct: true, feedback: q('Đúng rồi, ba thương là 3x², −2x và 3x² : 3x² = 1.', 'Right: the three quotients are 3x², −2x and 3x² : 3x² = 1.') },
-              { text: q('3x² − 2x', '3x² − 2x'), feedback: q('3x² : 3x² = 1, không phải 0. Thiếu số 1 thì nhân lại chỉ được 9x⁴ − 6x³.', '3x² : 3x² = 1, not 0. Without the 1, multiplying back gives only 9x⁴ − 6x³.') },
+              { text: q('3x² − 2x', '3x² − 2x'), feedback: q('Hạng tử cuối 3x² : 3x² không bằng 0; con chia lại rồi nhân thử với 3x² nhé.', 'The last term 3x² ÷ 3x² is not 0; divide it again and check by multiplying back by 3x².') },
               { text: q('3x² − 6x³ + 3x²', '3x² − 6x³ + 3x²'), feedback: q('Con mới chia hạng tử đầu, hai hạng tử sau cũng phải chia cho 3x².', 'You divided only the first term. The other two must be divided by 3x² as well.') },
               { text: q('3x⁶ − 2x⁵ + x⁴', '3x⁶ − 2x⁵ + x⁴'), feedback: q('Con cộng nhầm số mũ như phép nhân rồi. Phép chia thì trừ số mũ, ví dụ 4 − 2 = 2.', 'You added the exponents as in multiplication. Division subtracts them: 4 − 2 = 2.') }
             ],
@@ -598,7 +598,7 @@
               { text: q('6x + 8', '6x + 8'), correct: true, feedback: q('Chuẩn rồi, (x + 4)(x + 2) = x² + 6x + 8, bỏ sân cũ x² còn 6x + 8.', 'Right: (x + 4)(x + 2) = x² + 6x + 8; take away the old x² and 6x + 8 is left.') },
               { text: q('8', '8'), feedback: q('8 chỉ là mảnh góc 4 × 2. Hai dải 4x và 2x dọc hai cạnh cũng là phần thêm.', '8 is only the 4 × 2 corner. The strips 4x and 2x along the sides are added too.') },
               { text: q('x² + 6x + 8', 'x² + 6x + 8'), feedback: q('Đó là diện tích cả sân mới. Phần tăng thêm phải trừ đi sân cũ x².', 'That is the whole new yard. For the added part, subtract the old x².') },
-              { text: q('6x', '6x'), feedback: q('Con quên mảnh góc 4 × 2 = 8 m² ở chỗ hai dải gặp nhau.', 'You forgot the 4 × 2 = 8 m² corner where the strips meet.') }
+              { text: q('6x', '6x'), feedback: q('Con quên mảnh góc kích thước 4 m × 2 m ở chỗ hai dải gặp nhau rồi.', 'You missed the corner piece measuring 4 m × 2 m where the two strips meet.') }
             ],
             explain: q('Phần thêm = diện tích mới − diện tích cũ = (x + 4)(x + 2) − x².', 'Added part = new area − old area = (x + 4)(x + 2) − x².') },
 
@@ -617,8 +617,8 @@
             prompt: q('Tấm vải hình chữ nhật có diện tích 6x² + 3x (dm²), chiều rộng 3x dm. Chiều dài tấm vải là bao nhiêu?', 'A rectangle of cloth has area 6x² + 3x (dm²) and width 3x dm. How long is it?'),
             options: [
               { text: q('2x + 1 (dm)', '2x + 1 (dm)'), correct: true, feedback: q('Rất tốt, (6x² + 3x) : 3x = 2x + 1. Thử lại: 3x(2x + 1) = 6x² + 3x.', 'Right: (6x² + 3x) : 3x = 2x + 1. Check: 3x(2x + 1) = 6x² + 3x.') },
-              { text: q('2x + 3x (dm)', '2x + 3x (dm)'), feedback: q('Con mới chia 6x² cho 3x thôi. Hạng tử 3x cũng phải chia, được 3x : 3x = 1.', 'You divided only 6x² by 3x. The term 3x must be divided too: 3x : 3x = 1.') },
-              { text: q('2x (dm)', '2x (dm)'), feedback: q('3x : 3x = 1, không phải 0. Thiếu 1 thì diện tích chỉ còn 6x².', '3x : 3x = 1, not 0. Without it the area would only be 6x².') }
+              { text: q('2x + 3x (dm)', '2x + 3x (dm)'), feedback: q('Con mới chia 6x² cho 3x thôi. Hạng tử 3x ở sau cũng phải chia cho 3x nhé.', 'You only divided 6x² by 3x. Divide the remaining 3x term by 3x as well.') },
+              { text: q('2x (dm)', '2x (dm)'), feedback: q('Con thiếu thương của 3x : 3x; một biểu thức khác 0 chia cho chính nó không bằng 0.', 'You missed the quotient of 3x ÷ 3x; a non-zero expression divided by itself is not 0.') }
             ],
             explain: q('Chiều dài = diện tích : chiều rộng, chia từng hạng tử.', 'Length = area : width, dividing term by term.') },
 

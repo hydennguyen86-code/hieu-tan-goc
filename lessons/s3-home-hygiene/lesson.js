@@ -296,7 +296,7 @@
               { text: b('Lăng quăng (bọ gậy)', 'Mosquito larva'), correct: true,
                 feedback: b('Trứng nở ra lăng quăng sống trong nước đọng rồi biến thành quăng và muỗi.', 'Eggs hatch into larvae in standing water, then become pupae and mosquitoes.') },
               { text: b('Quăng (nhộng muỗi)', 'Mosquito pupa'), correct: false,
-                feedback: b('Quăng có sau lăng quăng, ngay trước khi thành muỗi.', 'The pupa comes after the larva, just before the adult mosquito.') }
+                feedback: b('Quăng là giai đoạn ngay trước khi thành muỗi, chưa phải ngay sau trứng.', 'The pupa is the stage just before the adult mosquito, not right after hatching.') }
             ],
             explain: b('Vòng đời muỗi gồm 4 giai đoạn: trứng → lăng quăng → quăng → muỗi.', 'The mosquito life cycle has 4 stages: egg -> larva -> pupa -> mosquito.')
           },

@@ -400,7 +400,7 @@
             prompt: q('Cây B trồng trong cát thiếu khoáng. Đủ nước, đủ nắng. Sau 10 ngày, cây thế nào?', 'Plant B grows in poor sand, with enough water and sun. What is it like after 10 days?'),
             options: [
               { text: q('Còi hơn, lá vàng nhạt', 'Smaller, with pale yellow leaves'), correct: true, feedback: q('Đúng. Đủ nước và nắng vẫn chưa đủ. Cây còn cần chất khoáng.', 'Yes. Water and sun are not enough. A plant also needs minerals.') },
-              { text: q('Khoẻ như cây A, vì đủ nước và nắng', 'As healthy as A, with water and sun'), feedback: q('Mấy ngày đầu thì giống. Nhưng ở trò 2, đến ngày 10 cây B còi và vàng. Cây còn cần chất khoáng.', 'For the first days, yes. But in game 2, by day 10 plant B was small and yellow. It needs minerals too.') },
+              { text: q('Khoẻ như cây A, vì đủ nước và nắng', 'As healthy as A, with water and sun'), feedback: q('Mấy ngày đầu thì giống, nhưng sau đó cây B kém đi vì thiếu chất khoáng. Con xem lại nhé.', 'At first it looks similar, but later plant B weakens without minerals. Check again.') },
               { text: q('Héo khô ngay hôm sau', 'Wilts and dries out the next day'), feedback: q('Cây vẫn có nước nên không héo ngay. Thiếu chất khoáng làm cây lớn chậm, lá vàng dần.', 'The plant still has water, so it does not wilt at once. Few minerals make it grow slowly and turn yellow.') }
             ],
             explain: q('Cây cần đủ cả nước, ánh sáng, không khí và chất khoáng.', 'A plant needs enough water, light, air and minerals, all together.') } },

@@ -241,7 +241,7 @@
             prompt: q('Dấu nào điền vào chỗ chấm: 67 000 + 5 000 … 73 000?', 'Which sign goes in the gap: 67 000 + 5 000 … 73 000?'),
             options: [
               opt('<', 'Đúng! Vế trái là 67 nghìn + 5 nghìn = 72 nghìn, bé hơn 73 nghìn.', 'Yes! The left side is 67 thousand + 5 thousand = 72 thousand, less than 73 thousand.', true),
-              opt('>', 'Bên trái có hai số nhưng chưa chắc lớn hơn. Tính tổng trước: 72 000 < 73 000.', 'Two numbers on the left do not make it bigger. Work out the sum first: 72 000 < 73 000.'),
+              opt('>', 'Bên trái có hai số nhưng chưa chắc lớn hơn. Con tính tổng trước rồi so sánh nhé.', 'Having two numbers on the left does not make it larger. Find the sum first, then compare.'),
               opt('=', 'Con cộng nhầm 67 + 5 thành 73. Đếm lại: 67 nghìn thêm 5 nghìn là 72 nghìn.', 'You made 67 + 5 into 73. Count again: 67 thousand and 5 thousand is 72 thousand.')
             ],
             explain: q('Có phép tính ở một vế thì tính ra số trước, rồi mới so sánh.', 'When one side has a sum, work it out first, then compare.') } },
@@ -307,7 +307,7 @@
             options: [
               { text: q('Lan quên cộng thêm số nhớ', 'Lan forgot to add the carries'), correct: true, feedback: q('Đúng! 9 + 6 = 15 thì viết 5, nhớ 1. Lan bỏ mất mọi số nhớ. Tổng đúng là 84 245.', 'Yes! 9 + 6 = 15: write 5, carry 1. Lan dropped every carry. The right sum is 84 245.') },
               { text: q('Lan đặt các số lệch cột', 'Lan did not line up the places'), feedback: q('Các chữ số đã thẳng cột rồi. Con xem hàng đơn vị: 9 + 6 = 15, số 1 đi đâu?', 'The digits are lined up. Look at the ones: 9 + 6 = 15. Where did the 1 go?') },
-              { text: q('Lan cộng từ trái sang phải', 'Lan added from left to right'), feedback: q('Hướng cộng không làm sai chữ số. Lỗi là cứ được 10 trở lên mà không nhớ 1.', 'The direction is not the problem. The mistake is reaching 10 or more without carrying 1.') }
+              { text: q('Lan cộng từ trái sang phải', 'Lan added from left to right'), feedback: q('Hướng cộng không làm sai chữ số. Con hãy kiểm tra lại các bước cộng có nhớ nhé.', 'The direction does not change the digits. Check the carrying steps in Lan\'s addition.') }
             ],
             explain: q('Tổng mỗi hàng được 10 trở lên thì phải nhớ 1, nếu không kết quả bị thiếu.', 'A place that reaches 10 or more must carry 1, or the answer comes out too small.') },
 
@@ -328,7 +328,7 @@
             options: [
               { text: q('Hà lấy 6 − 0 thay cho 10 − 6', 'Ha did 6 − 0 instead of 10 − 6'), correct: true, feedback: q('Đúng! Ở trên là 0 thì phải lấy 10 − 6 = 4, nhớ 1. Kết quả đúng là 24 340.', 'Yes! With 0 on top, take 10 − 6 = 4 and carry 1. The right answer is 24 340.') },
               { text: q('Hà đặt tính lệch hàng', 'Ha did not line up the places'), feedback: q('Hai số đều có năm chữ số nên thẳng cột rồi. Lỗi ở chỗ gặp số 0 ở trên.', 'Both numbers have five digits, so they line up. The mistake is with the 0 on top.') },
-              { text: q('Hà lấy 10 trừ nhưng quên nhớ 1', 'Ha took 10 but forgot to carry 1'), feedback: q('Nếu chỉ quên nhớ thì hàng chục phải là 10 − 6 = 4. Hà lại viết 6, tức là đã lấy 6 − 0.', 'If Ha had only forgotten the carry, the tens would be 10 − 6 = 4. Ha wrote 6, so Ha did 6 − 0.') }
+              { text: q('Hà lấy 10 trừ nhưng quên nhớ 1', 'Ha took 10 but forgot to carry 1'), feedback: q('Nếu chỉ quên nhớ thì hàng chục phải là 4. Con xem lại cách Hà tính hàng chục nhé.', 'If she only forgot to carry, the tens digit would be 4. Recheck how Ha subtracted the tens.') }
             ],
             variants: [
               { prompt: q('Tú tính 70 400 − 28 150 = 52 350. Tú sai ở đâu?', 'Tu works out 70 400 − 28 150 = 52 350. What went wrong?'),
@@ -415,7 +415,7 @@
             options: [
               { text: q('Viết 2, nhớ 1 sang hàng chục nghìn', 'Write 2, carry 1 to the ten thousands'), correct: true, feedback: q('Đúng! 12 nghìn là 1 chục nghìn và 2 nghìn. Nhớ 1 chính là đổi 10 thẻ 1 000 lấy 1 thẻ 10 000.', 'Yes! 12 thousand is 1 ten thousand and 2 thousand. Carrying 1 is trading ten 1 000 cards for one 10 000 card.') },
               { text: q('Viết cả 12 vào hàng nghìn', 'Write all of 12 in the thousands'), feedback: q('Mỗi hàng chỉ ghi một chữ số, như mỗi phòng trong ngôi nhà ở bài trước.', 'Each place holds one digit, like each room of the house last lesson.') },
-              { text: q('Viết 1, nhớ 2 sang hàng chục nghìn', 'Write 1, carry 2 to the ten thousands'), feedback: q('12 nghìn có 1 chục nghìn và 2 nghìn, nên viết 2 và nhớ 1, không đảo ngược.', '12 thousand is 1 ten thousand and 2 thousand: write 2, carry 1, not the other way.') }
+              { text: q('Viết 1, nhớ 2 sang hàng chục nghìn', 'Write 1, carry 2 to the ten thousands'), feedback: q('12 nghìn gồm 1 chục nghìn và 2 nghìn. Con viết phần nghìn, nhớ phần chục nghìn nhé.', '12 thousands is 1 ten-thousand and 2 thousands. Write the thousands and carry the ten-thousand.') }
             ],
             explain: q('Nhớ 1 sang hàng bên trái chính là đổi 10 của hàng này lấy 1 của hàng trên.', 'Carrying 1 to the left is trading 10 of one place for 1 of the next.') },
 
@@ -520,7 +520,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"26\" y=\"36\" width=\"348\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">54 000 − 9 000 = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">54 nghìn − 9 nghìn</text><text class=\"en\" x=\"200\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">54 thousand − 9 thousand</text></g></svg>",
    "alt": {
     "vi": "Thẻ nhẩm 54 000 − 9 000 = ?",
-    "en": "Mental maths card 54 000 - 9 000 = ?"
+    "en": "Mental maths card 54 000 − 9 000 = ?"
    }
   },
   "p-whatif": {

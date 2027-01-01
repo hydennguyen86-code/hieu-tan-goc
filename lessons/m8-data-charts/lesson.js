@@ -429,7 +429,7 @@
               },
               {
                 text: { vi: '35% và 35°', en: '35% and 35°' },
-                feedback: { vi: 'Một vòng tròn là 360° chứ không phải 100°, nên 35% tương ứng 0,35 × 360° = 126°.', en: 'A full circle is 360°, not 100°, so 35% corresponds to 0.35 × 360° = 126°.' }
+                feedback: { vi: 'Một vòng tròn là 360° chứ không phải 100°; con tính lại 35% của 360° nhé.', en: 'A full circle is 360°, not 100°; recalculate 35% of 360°.' }
               },
               {
                 text: { vi: '14% và 50,4°', en: '14% and 50.4°' },

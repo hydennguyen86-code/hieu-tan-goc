@@ -380,7 +380,7 @@
             options: [
               { text: q('Xét cho 2 phải xem chữ số tận cùng', 'For 2, look at the last digit'), correct: true, feedback: q('Đúng. 349 tận cùng là 9 nên không chia hết cho 2. Cộng các chữ số chỉ dùng cho 3 và 9.', 'Right. 349 ends in 9, so it is not divisible by 2. Adding digits works only for 3 and 9.') },
               { text: q('Lan cộng sai, tổng phải là 17 mới đúng', 'The digit sum should be 17'), feedback: q('3 + 4 + 9 = 16, Lan cộng đúng. Con xem lại cách Lan dùng tổng ấy.', '3 + 4 + 9 = 16, so the sum is right. Look at how Lan uses it.') },
-              { text: q('Lan không sai, vì tổng 16 là số chẵn', 'Nothing, as 16 is an even sum'), feedback: q('349 : 2 = 174 (dư 1). Vậy tổng chẵn chưa đủ để kết luận.', '349 ÷ 2 = 174 remainder 1. So an even digit sum is not enough.') }
+              { text: q('Lan không sai, vì tổng 16 là số chẵn', 'Nothing, as 16 is an even sum'), feedback: q('349 : 2 = 174 (dư 1). Vậy tổng chẵn chưa đủ để kết luận.', '349 ÷ 2 = 174 (remainder 1). So an even sum is not enough to conclude.') }
             ],
             explain: q('Chia hết cho 2, cho 5: xem chữ số tận cùng. Chia hết cho 3, cho 9: cộng các chữ số.', 'By 2 and 5: look at the last digit. By 3 and 9: add the digits.') },
 

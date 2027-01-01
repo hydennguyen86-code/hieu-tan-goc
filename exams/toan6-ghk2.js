@@ -177,7 +177,7 @@
       ], 'Nhân trước: 1/8 · 2 = 2/8. Sau đó trừ: 5/8 − 2/8 = 3/8.', 'Multiply first: 1/8 · 2 = 2/8. Then subtract: 5/8 − 2/8 = 3/8.'),
       // q09 · đời sống · 9/2 : 3/4 = 6.
       q('q09', 'real-world', FO, 'Bà có 4 1/2 lít mật ong, rót đầy vào các chai 3/4 lít. Bà rót được bao nhiêu chai?', 'Grandma has 4 1/2 litres of honey and fills bottles that hold 3/4 litre each. How many bottles can she fill?', [
-        o('3 chai', '3 bottles', 'Cách này lấy 4 1/2 nhân 3/4. Muốn biết có bao nhiêu phần 3/4, con dùng phép tính nào?', 'This multiplies 4 1/2 by 3/4. Which operation tells how many lots of 3/4 there are?'),   // lỗi: 9/2 · 3/4 = 3 3/8
+        o('3 chai', '3 bottles', 'Cách này lấy 4 1/2 nhân 3/4 rồi bỏ phần lẻ. Muốn biết có bao nhiêu phần 3/4, con dùng phép tính nào?', 'This multiplies 4 1/2 by 3/4 and drops the fraction. Which operation tells how many lots of 3/4 there are?'),   // lỗi: 9/2 · 3/4 = 3 3/8
         o('5 chai', '5 bottles', 'Cách này chỉ rót 4 lít. Con đổi cả hỗn số 4 1/2 ra phân số.', 'This only uses 4 litres. Change the whole mixed number 4 1/2 into a fraction.'),   // lỗi: 4 : 3/4
         o('18 chai', '18 bottles', 'Số này đúng khi mỗi chai chỉ đựng 1/4 lít. Con đọc lại dung tích của chai.', 'This fits bottles that hold only 1/4 litre. Read the size of the bottle again.'),   // lỗi: chia cho 1/4
         o('6 chai', '6 bottles', '9/2 : 3/4 = 9/2 · 4/3.', '9/2 : 3/4 = 9/2 · 4/3.', true)

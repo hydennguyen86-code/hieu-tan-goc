@@ -395,8 +395,8 @@
             options: [
               { text: q('Chưa đủ (thiếu 4 tờ), mang thêm 1 gói.', 'Short by 4, so bring one more pack.'), correct: true, feedback: q('Chính xác! 4 × 5 = 20 tờ cần dùng, mà 2 × 8 = 16 tờ (thiếu 4 tờ); mang thêm 1 gói giúp mọi bạn luôn có khăn sạch dùng một lần.', 'Correct! 4 × 5 = 20 needed vs 2 × 8 = 16 packed (short by 4); bringing 1 extra pack keeps everyone supplied.') },
               { text: q('Đã đủ rồi vì 16 tờ chia 4 được 5 tờ.', 'Enough since 16 split by 4 gives 5.'), feedback: q('16 : 4 chỉ được 4 tờ mỗi bạn, thiếu so với 5 tờ (4 × 5 = 20 tờ); cần mang thêm 1 gói nữa.', '16 ÷ 4 is only 4 tissues each, short of 5 (4 × 5 = 20 total); pack 1 extra pack.') },
-              { text: q('Chưa đủ nhưng gấp khăn cũ dùng lại.', 'Short, so fold and reuse damp paper.'), feedback: q('Không nên dùng lại khăn giấy đã bẩn; cần mang thêm ít nhất 4 tờ (1 gói nhỏ) để ai cũng có khăn mới.', 'Do not reuse dirty tissues; bring at least 4 more (1 small pack) so everyone uses fresh paper.') },
-              { text: q('Đã thừa vì 2 gói 8 tờ là 28 tờ giấy.', 'Plenty since 2 packs of 8 make 28.'), feedback: q('2 × 8 = 16 tờ chứ không phải 28 tờ; cả tổ cần 4 × 5 = 20 tờ nên vẫn thiếu 4 tờ.', '2 × 8 = 16 tissues, not 28; the group needs 4 × 5 = 20 tissues, so they are short by 4.') }
+              { text: q('Chưa đủ nhưng gấp khăn cũ dùng lại.', 'Short, so fold and reuse damp paper.'), feedback: q('Không nên dùng lại khăn giấy đã bẩn; tổ cần mang thêm khăn sạch cho đủ nhé.', 'Do not reuse dirty tissues; the group needs to bring more clean ones.') },
+              { text: q('Đã thừa vì 2 gói 8 tờ là 28 tờ giấy.', 'Plenty since 2 packs of 8 make 28.'), feedback: q('2 × 8 = 16 tờ chứ không phải 28 tờ; con so 16 với 4 × 5 nhé.', '2 × 8 = 16 tissues, not 28; compare 16 with 4 × 5.') }
             ],
             explain: q('Cả tổ cần 4 × 5 = 20 tờ, mới có 2 × 8 = 16 tờ (thiếu 4 tờ) nên cần mang thêm 1 gói dự phòng để không ai dùng lại khăn bẩn.', 'The group needs 4 × 5 = 20 tissues and has 2 × 8 = 16 (short by 4), so pack 1 extra pack to avoid reusing dirty tissues.')
           }

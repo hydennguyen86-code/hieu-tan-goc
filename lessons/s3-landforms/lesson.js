@@ -165,7 +165,7 @@
           question('a-asia', 'real-world', q('Muốn tìm Việt Nam trên bản đồ thế giới, con nhìn châu lục nào?', 'Which continent should you look at to find Viet Nam?'), [
             choice(q('Châu Âu', 'Europe'), q('Việt Nam ở Đông Nam Á.', 'Viet Nam is in Southeast Asia.')),
             choice(q('Châu Á', 'Asia'), q('Đông Nam Á là một phần của châu Á.', 'Southeast Asia is part of Asia.'), true),
-            choice(q('Châu Phi', 'Africa'), q('Việt Nam nằm ở châu Á, phía đông châu Phi.', 'Viet Nam is in Asia, east of Africa.'))
+            choice(q('Châu Phi', 'Africa'), q('Việt Nam ở phía đông châu Phi. Con xem lại châu lục khác nhé.', 'Vietnam is east of Africa. Look at another continent.'))
           ], q('Việt Nam nằm ở châu Á.', 'Viet Nam is in Asia.'))
         ],
         mission: q('Cùng người lớn xem lược đồ Việt Nam. Tìm một con sông và một vùng biển. Lần theo mỗi vùng bằng ngón tay.', 'With a grown-up, look at a map of Viet Nam. Find a river and part of a sea. Trace each one with your finger.')

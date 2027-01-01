@@ -433,7 +433,7 @@
             prompt: { vi: 'Quan hệ giữa 0,(3) và 1/3 là gì?', en: 'How do 0.(3) and 1/3 compare?' },
             options: [
               { text: { vi: 'Bằng nhau, vì 1 : 3 ra đúng 0,333…', en: 'Equal, since 1 ÷ 3 gives exactly 0.333…' }, correct: true, feedback: { vi: 'Phép chia 1 cho 3 lặp chữ số 3 vô hạn lần, nên 0,(3) chính là 1/3, không thừa không thiếu.', en: 'Dividing 1 by 3 repeats the digit 3 for ever, so 0.(3) IS 1/3, exactly.' } },
-              { text: { vi: '0,(3) nhỏ hơn 1/3 một chút.', en: '0.(3) is a little less than 1/3.' }, feedback: { vi: 'Nếu nhỏ hơn thì 1 : 3 phải để lại dư, nhưng dư luôn quay lại bằng 1. 0,(3) không thiếu chỗ nào: nó bằng đúng 1/3.', en: 'If it were smaller, the division would leave a remainder, but the remainder keeps returning as 1. 0.(3) is exactly 1/3.' } },
+              { text: { vi: '0,(3) nhỏ hơn 1/3 một chút.', en: '0.(3) is a little less than 1/3.' }, feedback: { vi: 'Con thử chia 1 cho 3: dư luôn là 1 nên chữ số 3 lặp mãi, không dừng ở đâu cả. Vậy có phần nào bị thiếu không?', en: 'Try dividing 1 by 3: the remainder is always 1, so the 3s never stop. Is any part really missing?' } },
               { text: { vi: '0,(3) lớn hơn 1/3 vì nhiều chữ số hơn.', en: '0.(3) is more than 1/3 because it has more digits.' }, feedback: { vi: 'Số chữ số dài không làm số lớn lên. 0,(3) và 3/4 dài khác nhau nhưng 3/4 vẫn lớn hơn.', en: 'More digits do not make a number bigger. 0.(3) and 3/4 differ in length, yet 3/4 is larger.' } }
             ],
             explain: { vi: 'Mỗi số thập phân vô hạn tuần hoàn đều biểu diễn một số hữu tỉ.', en: 'Every recurring decimal stands for a rational number.' } } },
@@ -457,7 +457,7 @@
             prompt: { vi: 'Căn bậc hai số học của 25 là số nào?', en: 'Which number is the arithmetic square root of 25?' },
             options: [
               { text: { vi: '5', en: '5' }, correct: true, feedback: { vi: '5 ≥ 0 và 5² = 25, đúng cả hai điều kiện của định nghĩa.', en: '5 ≥ 0 and 5² = 25: both conditions of the definition hold.' } },
-              { text: { vi: '+5 và −5', en: '+5 and −5' }, feedback: { vi: '−5 bình phương đúng bằng 25 nhưng −5 < 0. Dấu √ chỉ lấy số không âm, nên căn bậc hai số học của 25 chỉ có một giá trị là 5.', en: '(-5)² is 25, but -5 < 0. The sign √ keeps only the non-negative one, so the arithmetic root is 5 alone.' } },
+              { text: { vi: '+5 và −5', en: '+5 and −5' }, feedback: { vi: '−5 bình phương bằng 25 nhưng −5 < 0. Căn bậc hai số học chỉ lấy giá trị không âm thôi nhé.', en: '(−5)² equals 25, but −5 < 0. The principal square root only takes the non-negative value.' } },
               { text: { vi: '12,5', en: '12.5' }, feedback: { vi: '12,5 là 25 chia 2. Con phải tìm số mà bình phương ra 25; 12,5² = 156,25 thì xa 25 lắm.', en: '12.5 is 25 divided by 2. You need a number whose square is 25, and 12.5² = 156.25 is nowhere near it.' } }
             ],
             explain: { vi: 'Căn bậc hai số học của a ≥ 0 là số x ≥ 0 sao cho x² = a. Nó luôn duy nhất.', en: 'The arithmetic square root of a ≥ 0 is the single number x ≥ 0 with x² = a.' } } },
@@ -466,7 +466,7 @@
             figure: { svg: picApproxR2, alt: { vi: 'Trục số từ 1,4 đến 1,5 với mốc giữa 1,45, kèm các bình phương 1,96, 2,1025 và 2,25.', en: 'A number line from 1.4 to 1.5 with midpoint 1.45, labelled with squares 1.96, 2.1025 and 2.25.' } },
             options: [
               { text: { vi: '1,4', en: '1.4' }, correct: true, feedback: { vi: 'Đúng. Vì 1,4² = 1,96 < 2 < 2,1025 = 1,45² nên 1,4 < √2 < 1,45, làm tròn đến hàng phần mười là 1,4.', en: 'Right. Since 1.4² = 1.96 < 2 < 2.1025 = 1.45², we have 1.4 < √2 < 1.45, rounding to 1.4.' } },
-              { text: { vi: '1,5', en: '1.5' }, feedback: { vi: 'So với mốc giữa 1,45: vì 1,45² = 2,1025 > 2 nên √2 < 1,45, nằm gần 1,4 hơn 1,5.', en: 'Compare with the midpoint 1.45: since 1.45² = 2.1025 > 2, √2 < 1.45, so it is closer to 1.4 than 1.5.' } },
+              { text: { vi: '1,5', en: '1.5' }, feedback: { vi: 'Hãy so với mốc giữa 1,45: vì 1,45² = 2,1025 > 2 nên √2 nhỏ hơn 1,45, con làm tròn lại nhé.', en: 'Compare with the midpoint 1.45: since 1.45² = 2.1025 > 2, √2 is below 1.45, so round again.' } },
               { text: { vi: '1,45', en: '1.45' }, feedback: { vi: '1,45 có hai chữ số thập phân (hàng phần trăm), và 1,45² = 2,1025 vẫn lớn hơn 2.', en: '1.45 has two decimal places (hundredths), and 1.45² = 2.1025 is still greater than 2.' } }
             ],
             explain: { vi: 'Muốn biết √2 gần 1,4 hay 1,5 hơn, so với trung điểm 1,45: vì 1,45² = 2,1025 > 2 nên √2 < 1,45, làm tròn thành 1,4.', en: 'To see whether √2 is closer to 1.4 or 1.5, test the midpoint 1.45: since 1.45² = 2.1025 > 2, √2 < 1.45, rounding to 1.4.' } } },
@@ -591,7 +591,7 @@
             prompt: { vi: 'Làm tròn 2,35 đến hàng phần mười được 2,4. Nếu số đó là 2,34 thì kết quả thế nào?', en: 'Rounding 2.35 to tenths gives 2.4. What happens with 2.34?' },
             options: [
               { text: { vi: 'Thành 2,3, vì 4 < 5', en: 'It becomes 2.3, because 4 < 5' }, correct: true, feedback: { vi: 'Chữ số sau hàng phần mười là 4, nhỏ hơn 5 nên chữ số 3 giữ nguyên: 2,34 ≈ 2,3.', en: 'The digit after the tenths place is 4, below 5, so the 3 stays: 2.34 ≈ 2.3.' } },
-              { text: { vi: 'Vẫn 2,4, vì gần 2,35', en: 'Still 2.4, close to 2.35' }, feedback: { vi: 'Hai số sát nhau vẫn có thể rơi vào hai ô làm tròn khác nhau. Ranh giới ngay tại 2,35: từ đó trở lên thì lên 2,4, dưới đó thì xuống 2,3.', en: 'Neighbouring numbers can still land in different rounding cells. The boundary is exactly 2.35: at or above it goes to 2.4, below it goes to 2.3.' } },
+              { text: { vi: 'Vẫn 2,4, vì gần 2,35', en: 'Still 2.4, close to 2.35' }, feedback: { vi: 'Hai số sát nhau vẫn có thể rơi vào hai ô làm tròn khác nhau. Ranh giới nằm ở 2,35, con xem lại 2,34 nhé.', en: 'Two close numbers can round differently. The cutoff is at 2.35, so check which side 2.34 falls on.' } },
               { text: { vi: 'Giữ nguyên 2,34', en: 'Keep 2.34 as written' }, feedback: { vi: 'Làm tròn đến hàng phần mười thì kết quả chỉ còn MỘT chữ số thập phân. Giữ hai chữ số là làm tròn đến hàng phần trăm.', en: 'Rounding to tenths leaves ONE decimal digit. Keeping two digits would be rounding to hundredths.' } }
             ],
             explain: { vi: 'Chỉ một chữ số quyết định: chữ số ngay sau hàng làm tròn. Bằng 5 là ngả lên.', en: 'One digit decides: the one right after the place. Exactly 5 goes up.' } },
@@ -631,7 +631,7 @@
             prompt: { vi: 'Sàn thi đấu cử tạ là hình vuông diện tích 144 m². Chu vi sàn bằng bao nhiêu?', en: 'A weightlifting floor is a square of area 144 m². What is its perimeter?' },
             options: [
               { text: { vi: '48 m', en: '48 m' }, correct: true, feedback: { vi: 'Cạnh là √144 = 12 m vì 12 ≥ 0 và 12² = 144. Chu vi = 4 · 12 = 48 m.', en: 'The side is √144 = 12 m since 12 ≥ 0 and 12² = 144. Perimeter = 4 × 12 = 48 m.' } },
-              { text: { vi: '12 m', en: '12 m' }, feedback: { vi: '12 m mới là MỘT cạnh. Chu vi phải đi hết bốn cạnh: 12 · 4 = 48 m.', en: '12 m is only ONE side. The perimeter walks all four: 12 × 4 = 48 m.' } },
+              { text: { vi: '12 m', en: '12 m' }, feedback: { vi: '12 m mới là độ dài một cạnh. Chu vi hình vuông phải đi hết cả bốn cạnh, con nhân thêm 4 nhé.', en: '12 m is just one side. The perimeter of a square goes around all four sides, so multiply by 4.' } },
               { text: { vi: '576 m', en: '576 m' }, feedback: { vi: '576 = 144 · 4, tức con lấy diện tích nhân 4. Phải khai căn trước để có cạnh rồi mới nhân 4.', en: '576 = 144 × 4, so you multiplied the area by 4. Take the root first to get the side, then multiply by 4.' } },
               { text: { vi: '36 m', en: '36 m' }, feedback: { vi: '36 là 144 chia 4, không phải căn. Cạnh phải thoả cạnh² = 144, tức 12 m.', en: '36 is 144 ÷ 4, not a root. The side must satisfy side² = 144, so it is 12 m.' } }
             ],
@@ -652,7 +652,7 @@
             prompt: { vi: 'Bạn Nam nói điểm √2 nằm giữa 1 và 2 và gần 1 hơn. Bạn ấy nói vậy đúng chưa?', en: 'Nam says the point √2 lies between 1 and 2 and is nearer to 1. Is that right?' },
             options: [
               { text: { vi: 'Nam nói đúng: √2 ≈ 1,414', en: 'Nam is right: √2 ≈ 1.414' }, correct: true, feedback: { vi: '1² = 1 < 2 < 4 = 2² nên 1 < √2 < 2. Trung điểm là 1,5 mà √2 nhỏ hơn 1,5 nên nó gần 1 hơn.', en: '1² = 1 < 2 < 4 = 2² gives 1 < √2 < 2. The midpoint is 1.5 and √2 is below it, so it is nearer to 1.' } },
-              { text: { vi: 'Sai, vì 2 > 1 nên gần 2 hơn', en: 'Wrong, since 2 > 1 it nears 2' }, feedback: { vi: 'Số lớn hơn không tự động gần hơn. Chỉ cần so với trung điểm 1,5: √2 ≈ 1,414 < 1,5 nên gần 1.', en: 'The bigger endpoint is not automatically nearer. Compare with the midpoint 1.5: √2 ≈ 1.414 < 1.5, so it is closer to 1.' } },
+              { text: { vi: 'Sai, vì 2 > 1 nên gần 2 hơn', en: 'Wrong, since 2 > 1 it nears 2' }, feedback: { vi: 'Số lớn hơn không tự động gần hơn. Con hãy tính bình phương trung điểm 1,5 rồi so với 2 nhé.', en: 'A larger endpoint is not automatically closer. Square the midpoint 1.5 and compare it with 2.' } },
               { text: { vi: 'Sai, vì √2 nằm giữa 2 và 3', en: 'Wrong, √2 lies between 2 and 3' }, feedback: { vi: 'Nếu √2 > 2 thì bình phương phải lớn hơn 4, mà 2 nhỏ hơn 4. Vậy √2 < 2.', en: 'If √2 > 2 then its square would exceed 4, but 2 < 4. So √2 < 2.' } },
               { text: { vi: 'Sai, √2 = 1,5 ở chính giữa', en: 'Wrong, √2 = 1.5, the midpoint' }, feedback: { vi: '1,5² = 2,25 > 2 nên √2 < 1,5, gần 1 hơn.', en: '1.5² = 2.25 > 2, so √2 < 1.5, nearer to 1.' } }
             ],
@@ -663,7 +663,7 @@
             figure: { svg: picCarpet42, alt: { vi: 'Tấm thảm hình vuông diện tích 42 m² cạnh √42 m đặt cạnh ba thẻ 6² = 36, 6,5² = 42,25 và 7² = 49.', en: 'A 42 m² square rug with side √42 m beside three cards showing 6² = 36, 6.5² = 42.25 and 7² = 49.' } },
             options: [
               { text: { vi: '6 m', en: '6 m' }, correct: true, feedback: { vi: 'Đúng. 6² = 36 < 42 < 42,25 = 6,5², nên 6 < √42 < 6,5, làm tròn được 6 m.', en: 'Right. 6² = 36 < 42 < 42.25 = 6.5², so 6 < √42 < 6.5, rounding to 6 m.' } },
-              { text: { vi: '7 m', en: '7 m' }, feedback: { vi: '42 nằm giữa 36 và 49, nhưng phải so với mốc giữa: 6,5² = 42,25 > 42 nên √42 < 6,5, làm tròn được 6 m.', en: '42 lies between 36 and 49, but check the midpoint: 6.5² = 42.25 > 42 so √42 < 6.5, rounding to 6 m.' } },
+              { text: { vi: '7 m', en: '7 m' }, feedback: { vi: '42 nằm giữa 36 và 49, nhưng hãy so với mốc giữa: 6,5² = 42,25 > 42 nên √42 < 6,5, con làm tròn lại nhé.', en: '42 lies between 36 and 49, but check the midpoint: 6.5² = 42.25 > 42 so √42 < 6.5; round again.' } },
               { text: { vi: '21 m', en: '21 m' }, feedback: { vi: 'Con lấy 42 : 2. Cạnh hình vuông là √42, số có bình phương bằng 42. Thử lại 21² = 441, quá xa 42.', en: 'You computed 42 ÷ 2. The side of a square is √42, whose square is 42. Note 21² = 441, far from 42.' } }
             ],
             explain: { vi: 'Ta có 6² = 36 < 42 < 42,25 = 6,5² < 49 = 7², nên 6 < √42 < 6,5. Cạnh thảm gần 6 m hơn (≈ 6,48 m).', en: 'Since 6² = 36 < 42 < 42.25 = 6.5² < 49 = 7², we get 6 < √42 < 6.5. The side is closer to 6 m (≈ 6.48 m).' } }

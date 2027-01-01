@@ -501,7 +501,7 @@
                     { text: q('Nhìn kết quả của y.', 'Look at the value of y.') }
                   ]
                 } },
-              { text: q('a = 3, b = 1', 'a = 3, b = 1'), feedback: q('Trước 3x có dấu trừ, nên a = −3.', 'There is a minus before 3x, so a = −3.') }
+              { text: q('a = 3, b = 1', 'a = 3, b = 1'), feedback: q('Trước 3x có dấu trừ, con nhớ giữ cả dấu của hệ số a nhé.', 'There is a minus sign in front of 3x; remember to include the sign in a.') }
             ]
           },
           {
@@ -566,7 +566,7 @@
             options: [
               { text: q('(−2; 8)', '(−2; 8)'), feedback: q('Tung độ phải bằng y vừa tính được.', 'The second coordinate must equal the y you found.'), correct: true },
               { text: q('(2; 8)', '(2; 8)'), feedback: q('Quên dấu của a: −3 · 2 + 2 = −4, không phải 8.', 'You dropped the sign of a: −3 · 2 + 2 = −4, not 8.') },
-              { text: q('(−2; 4)', '(−2; 4)'), feedback: q('−3 · (−2) = 6 rồi còn cộng 2, được 8.', '−3 · (−2) = 6, then add 2 to get 8.') },
+              { text: q('(−2; 4)', '(−2; 4)'), feedback: q('−3 · (−2) = 6, con nhớ cộng thêm 2 theo công thức y = −3x + 2 rồi đối chiếu tung độ.', '−3 × (−2) = 6; remember to add 2 from y = −3x + 2 and compare with the y-coordinate.') },
               { text: q('(2; −8)', '(2; −8)'), feedback: q('−3 · 2 = −6, rồi cộng 2 được −4. Con đã trừ 2.', '−3 · 2 = −6, then add 2 to get −4. You took 2 away.') }
             ]
           },
@@ -602,7 +602,7 @@
             options: [
               { text: q('−1', '−1'), feedback: q('Thay x = −3 vào g(x) = 2x + 5 ta có 2·(−3) + 5 = −6 + 5 = −1.', 'Plugging x = −3 into g(x) = 2x + 5 gives 2·(−3) + 5 = −6 + 5 = −1.'), correct: true },
               { text: q('11', '11'), feedback: q('11 là giá trị của f(−3) khi a = −2. Khi a = 2 thì 2·(−3) = −6 âm, không phải +6.', '11 is f(−3) when a = −2. With a = 2, 2·(−3) = −6 is negative, not +6.') },
-              { text: q('−11', '−11'), feedback: q('Đổi dấu hệ số a không làm đổi dấu của cả kết quả. Ta cộng −6 + 5 = −1, không phải −11.', 'Flipping the sign of a does not flip the whole result. Adding −6 + 5 gives −1, not −11.') }
+              { text: q('−11', '−11'), feedback: q('Đổi dấu hệ số a không làm đổi dấu của cả kết quả; con tính lại −6 + 5 nhé.', 'Changing the sign of a does not flip the sign of the whole answer; recalculate −6 + 5.') }
             ]
           }
         ]

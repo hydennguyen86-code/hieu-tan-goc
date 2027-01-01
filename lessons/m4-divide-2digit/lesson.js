@@ -226,8 +226,8 @@
             prompt: q('Để ước lượng thương của 288 : 32, con làm tròn 32 thành số nào?', 'To estimate the quotient of 288 ÷ 32, what should you round 32 to?'),
             options: [
               { text: q('30', '30'), correct: true, feedback: q('Đúng rồi! 32 gần 30 nhất; nhẩm 270 : 30 = 9, và thử lại 32 × 9 = 288 vừa khít.', 'Yes! 32 is closest to 30; 270 ÷ 30 = 9, and 32 × 9 = 288 fits exactly.') },
-              { text: q('40', '40'), feedback: q('32 cách 30 chỉ 2 đơn vị nhưng cách 40 tới 8 đơn vị. Làm tròn về chục gần nhất là 30.', '32 is only 2 away from 30 but 8 away from 40. Round to the nearest ten: 30.') },
-              { text: q('20', '20'), feedback: q('20 quá xa 32 nên thương ước lượng sẽ quá lớn. Số tròn chục gần 32 nhất là 30.', '20 is too far from 32 and makes the estimate too big. Nearest ten is 30.') }
+              { text: q('40', '40'), feedback: q('32 cách 40 tới 8 đơn vị, chưa phải số tròn chục gần nhất. Con tìm số tròn chục gần 32 hơn nhé.', '32 is 8 away from 40, so 40 is not the nearest ten. Find the multiple of 10 closer to 32.') },
+              { text: q('20', '20'), feedback: q('20 quá xa 32 nên thương ước lượng sẽ quá lớn. Con chọn số tròn chục gần 32 nhất nhé.', '20 is too far from 32, making the estimated quotient too large. Pick the nearest ten to 32.') }
             ],
             explain: q('Làm tròn số chia về số tròn chục gần nhất (32 → 30), nhẩm 270 : 30 = 9 rồi thử 32 × 9 = 288.', 'Round the divisor to the nearest ten (32 → 30), estimate 270 ÷ 30 = 9, then test 32 × 9 = 288.')
           } },
@@ -247,8 +247,8 @@
             prompt: q('Chia 218 : 36, Bình thử 5 được 180 và dư 38. Bước tiếp theo là gì?', 'For 218 ÷ 36, Binh tries 5, gets 180, rem 38. What is the next step?'),
             options: [
               { text: q('Tăng thương lên 6', 'Raise quotient to 6'), correct: true, feedback: q('Đúng! Còn 38 thì đủ chia thêm 1 lần 36 nữa: 36 × 6 = 216, dư 2 (< 36).', 'Yes! 38 fits one more 36: 36 × 6 = 216, remainder 2 (< 36).') },
-              { text: q('Giữ thương 5, dư 38', 'Keep 5, remainder 38'), feedback: q('Số dư không bao giờ được lớn hơn hoặc bằng số chia 36. Con phải tăng thương lên 6.', 'A remainder can never be 36 or bigger. Raise the quotient to 6.') },
-              { text: q('Giảm thương xuống 4', 'Lower quotient to 4'), feedback: q('Giảm thương làm phần dư tăng vọt lên 74, càng sai hơn. Phải tăng thương.', 'Lowering the quotient makes the remainder grow to 74. Raise it instead.') }
+              { text: q('Giữ thương 5, dư 38', 'Keep 5, remainder 38'), feedback: q('Số dư không bao giờ được lớn hơn hoặc bằng số chia 36. Con cần điều chỉnh thương thế nào?', 'A remainder can never be greater than or equal to the divisor 36. How should you adjust the quotient?') },
+              { text: q('Giảm thương xuống 4', 'Lower quotient to 4'), feedback: q('Giảm thương làm phần dư tăng vọt lên 74, càng sai hơn. Con xem cần đổi thương theo hướng nào nhé.', 'Lowering the quotient makes the remainder jump to 74, which is worse. Think which way to adjust the quotient.') }
             ],
             explain: q('Khi số dư lớn hơn hoặc bằng số chia, con tăng thương thêm 1 rồi thử lại.', 'When the remainder is at least the divisor, raise the quotient by 1 and test again.')
           } },
@@ -307,7 +307,7 @@
             prompt: q('Biết 335 : 43 = 7 (dư 34). Nếu tăng số bị chia thêm 9 thành 344 thì 344 : 43 ra sao?', 'Given 335 ÷ 43 = 7 (rem 34). If the dividend grows by 9 to 344, what is 344 ÷ 43?'),
             options: [
               { text: q('Thương 8, chia hết', 'Quotient 8, no rem'), correct: true, feedback: q('Chính xác! Phần dư 34 cộng thêm 9 vừa đủ 43, tạo thêm 1 lần chia nữa: 43 × 8 = 344 (dư 0).', 'Right! Remainder 34 plus 9 makes 43, one full extra group: 43 × 8 = 344 (rem 0).') },
-              { text: q('Thương 7, còn dư 43', 'Quotient 7, rem 43'), feedback: q('Số dư không được bằng số chia 43! Có 43 thì chia thêm được 1 lần nữa thành thương 8, chia hết.', 'A remainder cannot equal the divisor 43! That 43 makes one more group: quotient 8, rem 0.') },
+              { text: q('Thương 7, còn dư 43', 'Quotient 7, rem 43'), feedback: q('Số dư không được bằng số chia 43! Có 43 thì chia thêm được 1 lần nữa, con tính thương và số dư mới nhé.', 'A remainder cannot equal the divisor 43! With 43 you can divide one more time, so find the new quotient and remainder.') },
               { text: q('Thương 8, còn dư 9', 'Quotient 8, rem 9'), feedback: q('Số 9 thêm vào đã gộp với 34 thành đúng 43 để tăng thương lên 8, không còn dư 9 nữa.', 'The added 9 combined with 34 to make 43 for the 8th group, leaving 0, not 9.') },
               { text: q('Thương 7, còn dư 25', 'Quotient 7, rem 25'), feedback: q('Tăng số bị chia thêm 9 thì phần dư phải tăng thêm chứ không trừ bớt 9. 34 + 9 = 43 nên thương lên 8.', 'Adding 9 to the dividend increases the remainder rather than subtracting 9. 34 + 9 = 43 gives quotient 8.') }
             ],
@@ -372,8 +372,8 @@
             options: [
               { text: q('15 xe buýt', '15 buses'), correct: true, feedback: q('Chính xác! 670 : 46 = 14 (dư 26 bạn). Vì không thể bỏ lại 26 bạn nên phải thuê thêm 1 xe nữa, tổng cộng 15 xe.', 'Right! 670 ÷ 46 = 14 r 26. Those 26 students still need a bus, so round up by 1 to 15 buses.') },
               { text: q('14 xe buýt', '14 buses'), feedback: q('14 xe chỉ chở được 14 × 46 = 644 bạn, sẽ bị bỏ lại 26 bạn! Bài chở người luôn phải thêm 1 xe cho phần dư.', '14 buses carry only 14 × 46 = 644 students, leaving 26 behind! Carrying people always needs 1 extra bus for a remainder.') },
-              { text: q('13 xe buýt', '13 buses'), feedback: q('13 xe chỉ chở 13 × 46 = 598 bạn, còn dư 72 bạn cần thêm 2 xe nữa, tổng 15 xe.', '13 buses hold only 13 × 46 = 598 students, leaving 72 who need 2 more buses (15 in all).') },
-              { text: q('16 xe buýt', '16 buses'), feedback: q('Chia đúng 670 : 46 = 14 dư 26, chỉ cần thêm 1 xe cho 26 bạn dư nên 15 xe là vừa đủ.', 'Exact division gives 14 r 26; adding 1 bus for the 26 extra students means 15 buses suffice.') }
+              { text: q('13 xe buýt', '13 buses'), feedback: q('13 xe chỉ chở 13 × 46 = 598 bạn, còn dư 72 bạn. Con tính xem cần thêm mấy xe nữa nhé.', '13 buses only carry 13 × 46 = 598 students, leaving 72 behind. Work out how many more buses are needed.') },
+              { text: q('16 xe buýt', '16 buses'), feedback: q('Chia đúng 670 : 46 = 14 dư 26, chỉ cần thêm 1 xe cho 26 bạn dư thôi. Con cộng lại số xe nhé.', '670 ÷ 46 = 14 remainder 26, so you only need 1 extra bus for the remaining 26 students. Add the buses again.') }
             ],
             explain: q('670 : 46 = 14 (dư 26). Vì 26 bạn còn dư vẫn cần xe nên trường phải làm tròn lên: 14 + 1 = 15 xe.', '670 ÷ 46 = 14 r 26. Since the remaining 26 students need a bus, round up to 14 + 1 = 15 buses.')
           },

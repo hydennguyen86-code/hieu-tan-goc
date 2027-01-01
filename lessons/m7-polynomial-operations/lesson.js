@@ -552,7 +552,7 @@
             options: [
               { text: q('Cùng bằng 14', 'Both give 14'), correct: true, feedback: q('Đúng: (5 + 2)(5 − 3) = 7 · 2 = 14 và 5² − 5 − 6 = 14. Đây là giá trị của đa thức ở bài trước.', 'Right: 7 · 2 = 14 and 25 − 5 − 6 = 14. These are polynomial values from the last lesson.') },
               { text: q('Bằng 14 và −6', 'Give 14 and −6'), feedback: q('−6 là giá trị của x² − 5x − 6 tại 5, tức kết quả sai. Vậy thay số đã bắt được lỗi.', '−6 is the value of x² − 5x − 6 at 5, a wrong product. Substituting caught the error.') },
-              { text: q('Bằng 7 và 2', 'Give 7 and 2'), feedback: q('7 và 2 là hai THỪA SỐ tại x = 5, chưa nhân. Tích của chúng mới là 14.', '7 and 2 are the two factors at x = 5, not yet multiplied. Their product is 14.') }
+              { text: q('Bằng 7 và 2', 'Give 7 and 2'), feedback: q('7 và 2 mới là hai thừa số tại x = 5, chưa nhân với nhau. Con nhân lại rồi so với vế phải nhé.', '7 and 2 are only the two factors at x = 5, not yet multiplied. Multiply them and compare with the right-hand side.') }
             ],
             explain: q('Giá trị của đa thức là công cụ kiểm tra: hai vế của một đẳng thức phải cho cùng một số.', 'A polynomial value is a checking tool: both sides of an identity must give the same number.') },
 
@@ -608,7 +608,7 @@
             explain: q('Lấy hình lớn trừ hình nhỏ: (x + 2)(x + 2) − x² = 4x + 4. Đây là nhân rồi trừ đa thức.', 'Big square minus small: (x + 2)(x + 2) − x² = 4x + 4. That is multiplying, then subtracting.') },
 
           { id: 'a-age', type: 'mcq', kind: 'real-world',
-            prompt: q('Em gái làm bài toán đoán tuổi và đọc kết quả 52. Anh Pi nói ngay một số tuổi. Số nào?', 'Your sister does the age trick and says the result is 52. Your brother names an age at once. Which one?'),
+            prompt: q('Trò đoán tuổi: lấy bình phương của (tuổi + 1) trừ bình phương của (tuổi − 1). Em gái đọc kết quả 52. Anh Pi nói ngay một số tuổi. Số nào?', 'Age trick: take the square of (age + 1) minus the square of (age − 1). Your sister says the result is 52. Your brother names an age at once. Which one?'),
             options: [
               { text: q('13 tuổi', '13'), correct: true, feedback: q('Đúng. Hiệu luôn bằng 4x, nên x = 52 : 4 = 13. Thử lại: 14² − 12² = 196 − 144 = 52.', 'Right. The difference is always 4x, so x = 52 ÷ 4 = 13. Check: 196 − 144 = 52.') },
               { text: q('26 tuổi', '26'), feedback: q('Con chia 2. Kiểm tra: 27² − 25² = 729 − 625 = 104, không phải 52.', 'You divided by 2. Check: 729 − 625 = 104, not 52.') },
