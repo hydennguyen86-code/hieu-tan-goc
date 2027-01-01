@@ -90112,5 +90112,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 14H92M8 46H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"46\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3469",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-projectile",
+  "title": {
+    "vi": "Hai giọt ở cùng độ cao có bay cùng hướng?",
+    "en": "Do two drops at the same height move the same way?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-projectile",
+        "tone": "gold",
+        "label": {
+          "vi": "Tia nước đài phun",
+          "en": "Fountain jet"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-symmetry",
+        "tone": "blue",
+        "label": {
+          "vi": "Đối xứng qua đỉnh",
+          "en": "Symmetry about the peak"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "green",
+        "label": {
+          "vi": "Động năng và độ cao",
+          "en": "Kinetic energy and height"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các giọt rời vòi với cùng vận tốc ban đầu. Bỏ qua lực cản, một giọt đi lên bên trái và giọt đi trước đang rơi bên phải.",
+        "en": "Drops leave the nozzle with the same initial velocity. Ignoring drag, one rises on the left while an earlier one falls on the right."
+      }
+    ],
+    [
+      {
+        "vi": "Hai chấm cam ở cùng độ cao nên hai giọt cùng khối lượng có cùng thế năng. Cơ năng mỗi giọt được bảo toàn nên tốc độ bằng nhau.",
+        "en": "At equal height the two equal-mass drops have equal potential energy. Conservation of mechanical energy gives equal speeds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường dọc đi qua đỉnh. Tốc độ chỉ độ nhanh, còn vận tốc có cả hướng.",
+    "en": "The vertical line passes through the peak. Speed describes how fast, while velocity also includes direction."
+  },
+  "check": {
+    "question": {
+      "vi": "Đại lượng nào trái dấu giữa hai giọt nếu chọn chiều lên là dương?",
+      "en": "Which quantity has opposite signs for the drops if upwards is positive?"
+    },
+    "choices": [
+      {
+        "vi": "Thành phần vận tốc thẳng đứng",
+        "en": "Vertical velocity component"
+      },
+      {
+        "vi": "Thành phần vận tốc ngang",
+        "en": "Horizontal velocity component"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai cùng đi sang phải. Giọt trái đang lên nên thành phần đứng dương, giọt phải đang xuống nên âm.",
+      "en": "Both travel right. The left drop rises with positive vertical velocity and the right falls with negative vertical velocity."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ mũi tên vận tốc ở hai chấm cam và tại đỉnh. Ở đỉnh, giọt có đứng yên không? Vì sao?",
+    "en": "Draw velocity arrows at the dots and peak. Is the drop stationary at the peak? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 48H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48Q50 -32 90 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 8V48\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3470",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-oscillation",
+  "title": {
+    "vi": "Xích đu chạy nhanh nhất ở lúc nào?",
+    "en": "When is the swing fastest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "gold",
+        "label": {
+          "vi": "Một chu kì đu",
+          "en": "One swing cycle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Đổi thế năng thành động năng",
+          "en": "Potential to kinetic energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc đồng hồ",
+          "en": "Read the clock"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xích đu bắt đầu ở biên trái rồi trở về biên trái sau 4 giây. Hai chấm cam là hai biên. Bỏ qua hao phí.",
+        "en": "The swing starts at the left extreme and returns there after 4 seconds. Orange marks both extremes. Ignore energy losses."
+      }
+    ],
+    [
+      {
+        "vi": "Ở điểm thấp nhất, thế năng nhỏ nhất và động năng lớn nhất. Từ một biên đến điểm thấp nhất mất một phần tư chu kì.",
+        "en": "At the lowest point potential energy is smallest and kinetic energy largest. The journey there from either extreme takes a quarter cycle."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tính thời gian từ lúc thả. Chấm xanh là vị trí thấp nhất.",
+    "en": "Time starts at release. Teal marks the lowest position."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong chu kì đầu, lần thứ hai đạt tốc độ lớn nhất là lúc nào?",
+      "en": "When does the swing reach top speed for the second time in its first cycle?"
+    },
+    "choices": [
+      {
+        "vi": "Giây thứ 2",
+        "en": "At 2 seconds"
+      },
+      {
+        "vi": "Giây thứ 3",
+        "en": "At 3 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Qua đáy lần đầu sau 1 giây, tới biên phải sau 2 giây rồi trở qua đáy sau 3 giây.",
+      "en": "It crosses the bottom at 1 second, reaches the right extreme at 2 and returns through the bottom at 3."
+    }
+  },
+  "apply": {
+    "vi": "Ghi hướng chuyển động khi qua đáy ở giây thứ 1 và thứ 3. Vận tốc hai lần có bằng nhau không?",
+    "en": "Mark the direction at the bottom at seconds 1 and 3. Are the two velocities equal?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 44Q50 64 80 44\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 44L50 4L80 44M50 4V54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"54\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3471",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-balloon",
+  "title": {
+    "vi": "Cùng một khí cầu, sao lực nâng ở hai nơi khác nhau?",
+    "en": "Why does the same balloon experience different buoyancy in two places?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-balloon",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí cầu mô hình",
+          "en": "Model balloon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-buoyancy",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực đẩy của không khí",
+          "en": "Air buoyancy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng riêng không khí",
+          "en": "Air density"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cùng một thể tích chiếm chỗ, không khí càng đặc thì khối lượng không khí bị chiếm chỗ càng lớn và lực đẩy càng mạnh.",
+        "en": "For the same displaced volume, denser air means more displaced mass and greater buoyancy."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mô hình cùng thể tích và trọng lượng 11 N màu cam. Lực đẩy xanh ở nơi A là 12 N, ở nơi B là 10 N.",
+        "en": "Both models have equal volume and weigh 11 N in orange. Teal buoyancy is 12 N at site A and 10 N at site B."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xét lúc vừa thả từ trạng thái nghỉ, chỉ có trọng lực và lực đẩy. Hàng trên là A.",
+    "en": "Consider release from rest with only weight and buoyancy acting. The upper pair is A."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở nơi B, hợp lực hướng nào?",
+      "en": "Which way does the net force point at B?"
+    },
+    "choices": [
+      {
+        "vi": "Lên trên",
+        "en": "Upwards"
+      },
+      {
+        "vi": "Xuống dưới",
+        "en": "Downwards"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lực đẩy 10 N nhỏ hơn trọng lượng 11 N nên hợp lực 1 N hướng xuống. Tại A hợp lực 1 N hướng lên.",
+      "en": "At B buoyancy is 10 N against 11 N of weight so the net force is 1 N down. At A it is 1 N up."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm cặp thanh cho vị trí C nơi khí cầu cân bằng. Khối lượng riêng không khí ở C nằm ở đâu so với A và B?",
+    "en": "Draw a pair of bars for a balanced site C. How does its air density compare with A and B?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H82M10 42H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H76M10 50H76\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
