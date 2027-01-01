@@ -99352,5 +99352,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 12H88V48H12ZM12 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"21.5\" cy=\"21\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"40.5\" cy=\"21\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"59.5\" cy=\"21\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"78.5\" cy=\"21\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3574",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-argon",
+  "title": {
+    "vi": "Có thể tính lượng argon chỉ bằng cách trừ oxygen không?",
+    "en": "Can subtracting oxygen alone give the amount of argon?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-argon",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí hiếm",
+          "en": "Noble gases"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-oxygen-air",
+        "tone": "blue",
+        "label": {
+          "vi": "Không khí khô",
+          "en": "Dry air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần còn lại",
+          "en": "Remainder"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Argon ít phản ứng nhưng vẫn là một thành phần của không khí. Khí nitrogen cũng có mặt với lượng lớn.",
+        "en": "Argon reacts very little but is still present in air. Nitrogen is also present in large amounts."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình 100 lít khí khô, nitrogen chiếm 78 lít và oxygen chiếm 21 lít. Phần còn lại gồm argon và các khí khác.",
+        "en": "In a model of 100 litres of dry air, nitrogen occupies 78 litres and oxygen 21. The rest includes argon and other gases."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh biểu diễn tổng thể tích. Cam chỉ oxygen, xanh là tất cả khí còn lại.",
+    "en": "The bar shows total volume. Orange represents oxygen and teal represents all other gases."
+  },
+  "check": {
+    "question": {
+      "vi": "Có thể gán toàn bộ 79 lít màu xanh cho argon không?",
+      "en": "Can all 79 teal litres be assigned to argon?"
+    },
+    "choices": [
+      {
+        "vi": "Có, vì đã loại oxygen",
+        "en": "Yes, oxygen was excluded"
+      },
+      {
+        "vi": "Không, phần lớn là nitrogen",
+        "en": "No, most is nitrogen"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sau khi trừ cả hai khí chính còn 1 lít cho nhiều khí. Chưa biết riêng lượng argon.",
+      "en": "Removing both main gases leaves one litre shared by several gases. Argon alone is still unknown."
+    }
+  },
+  "apply": {
+    "vi": "Nếu các khí ngoài ba khí trên chiếm 0,07 lít, hãy tính thể tích argon trong mô hình.",
+    "en": "If gases other than those three occupy 0.07 litres, find the argon volume in this model."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 24H90V36H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24H26.8V36H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3575",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-separation",
+  "title": {
+    "vi": "Hai lớp chất lỏng có tách được bằng lọc giấy?",
+    "en": "Can paper filtration separate two liquid layers?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-separation",
+        "tone": "gold",
+        "label": {
+          "vi": "Chiết lỏng",
+          "en": "Separating liquids"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-mixtures",
+        "tone": "blue",
+        "label": {
+          "vi": "Dầu và nước muối",
+          "en": "Oil and brine"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc mức phân lớp",
+          "en": "Reading layers"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dầu nhẹ hơn nước muối và không hòa lẫn với nước muối. Khi để yên, dầu nổi lên trên.",
+        "en": "Oil is less dense than brine and does not mix with it. At rest oil floats on top."
+      }
+    ],
+    [
+      {
+        "vi": "Bể có tiết diện đều. Lớp dầu cao 2 cm và lớp nước muối cao 4 cm. Có thể tách hai lớp bằng cách chiết.",
+        "en": "The tank has constant cross section. Oil is 2 cm deep and brine 4 cm. The layers can be separated by draining one phase."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu vàng chỉ dầu. Chấm xanh là vị trí lấy mẫu trước khi mực chất lỏng thay đổi.",
+    "en": "Yellow indicates oil. The dot marks a sampling point before the levels change."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu lấy tại chấm xanh thuộc lớp nào?",
+      "en": "Which layer is sampled at the dot?"
+    },
+    "choices": [
+      {
+        "vi": "Nước muối",
+        "en": "Brine"
+      },
+      {
+        "vi": "Dầu",
+        "en": "Oil"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Điểm lấy mẫu ở dưới mặt phân cách. Muối vẫn hòa tan trong nước dù dầu đã tách lớp.",
+      "en": "The point is below the interface. Salt remains dissolved even though the oil has separated."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bể loe rộng ở trên, có còn suy ra tỉ lệ thể tích từ tỉ lệ chiều cao được không?",
+    "en": "If the tank widens upwards, can height ratios still give volume ratios directly?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M16 7V51H84V7\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 14H82V25H18Z\" fill=\"#fef3c7\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 26H82V49H18Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"38\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3576",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-desalination",
+  "title": {
+    "vi": "Vì sao mái nghiêng giúp gom nước ngọt?",
+    "en": "Why does a sloping cover help collect fresh water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-desalination",
+        "tone": "gold",
+        "label": {
+          "vi": "Chưng cất nước biển",
+          "en": "Seawater distillation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Bay hơi và ngưng tụ",
+          "en": "Evaporation and condensation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "green",
+        "label": {
+          "vi": "Truyền nhiệt",
+          "en": "Heat transfer"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước bay hơi khỏi khay bên trái, để lại muối hòa tan. Hơi nước gặp mái mát có thể ngưng thành giọt.",
+        "en": "Water evaporates from the left tray leaving dissolved salt behind. Vapour can condense on the cool cover."
+      }
+    ],
+    [
+      {
+        "vi": "Khi ngưng tụ, hơi nước truyền nhiệt cho mái. Độ dốc giúp giọt nước chảy về máng riêng.",
+        "en": "Condensing vapour releases heat to the cover. The slope guides droplets towards a separate gutter."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên cam chỉ hơi đi lên. Giọt xanh ở mép thấp rơi vào máng bên phải.",
+    "en": "Orange shows rising vapour. The blue drop at the low edge falls into the right gutter."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu giọt ngưng rơi trở lại khay mặn, điều gì giảm?",
+      "en": "If condensate falls back into the salty tray, what decreases?"
+    },
+    "choices": [
+      {
+        "vi": "Lượng nước ngọt thu riêng",
+        "en": "Fresh water collected separately"
+      },
+      {
+        "vi": "Khối lượng muối trong khay",
+        "en": "Salt mass in the tray"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nước quay về hòa với nước mặn. Muối không rời khay theo hơi nước trong mô hình.",
+      "en": "Water rejoins the brine. In this model salt does not leave with water vapour."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại vị trí máng nếu đảo chiều dốc của mái. Bước chuyển thể nào vẫn giữ nguyên?",
+    "en": "Redraw the gutter if the slope reverses. Which phase changes stay the same?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 22V48H58V22M7 10L92 27M71 34V51H93V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 40H55M74 46H90\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 34V20L24 25M29 20L34 25\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"30\" r=\"3\" fill=\"#0284c7\"/></svg>"
+  }
 }
 ];
