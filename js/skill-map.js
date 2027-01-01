@@ -1392,6 +1392,8 @@
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
     S('c8-sa-react', 'c8-salts', 'phản ứng và điều chế muối', 'reactions and preparation of salts', 'c8sa-p2 c8sa-a1 c8sa-a2 c8sa-a3'),
+    S('c8-tc-why', 'c8-hydroponic-ab', 'vì sao hai chai phân thuỷ canh không được rót thẳng vô nhau', 'why hydroponic plant food comes in two separate bottles', 'c8tc-c1 c8tc-p1 c8tc-p2 c8tc-p3 c8tc-a1'),
+    S('c8-tc-act', 'c8-hydroponic-ab', 'tính số gam cặn sinh ra, đọc bảng bốn bình dung dịch và chọn bình hợp cho rau', 'working out the grams of solid that form, reading a table of four nutrient solutions and choosing one', 'c8tc-c2 c8tc-p4 c8tc-p5 c8tc-p6 c8tc-a2 c8tc-a3'),
     S('c8-fe-npk', 'c8-fertilizers', 'vai trò N, P, K và đọc nhãn phân bón', 'roles of N, P, K and reading fertilizer labels', 'c8fe-chk1 c8fe-p2 c8fe-p4 c8fe-a2'),
     S('c8-fe-safe', 'c8-fertilizers', 'bón phân đúng cách và bảo vệ môi trường', 'using fertilizers safely for the environment', 'c8fe-p1 c8fe-p3 c8fe-a1 c8fe-a3'),
     S('c8-ls-chem', 'c8-lab-safety', 'đọc nhãn và dùng hoá chất, dụng cụ an toàn', 'reading labels and handling chemicals and glassware safely', 'c8ls-c1 c8ls-p1 c8ls-p2 c8ls-p3 c8ls-p4'),
