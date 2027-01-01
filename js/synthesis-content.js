@@ -102784,5 +102784,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H42V50H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 10V50M56 10H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 10V50M56 18H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 10V50M56 26H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 10V50M56 34H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M92 10V50M56 42H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3613",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bladeless",
+  "title": {
+    "vi": "Khe quạt hẹp hơn có nhất thiết thổi được nhiều khí hơn?",
+    "en": "Does a narrower fan slot always deliver more air?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bladeless",
+        "tone": "gold",
+        "label": {
+          "vi": "Khe thoát gió",
+          "en": "Air outlet"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích tiết diện",
+          "en": "Cross section"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Tốc độ dòng khí",
+          "en": "Air speed"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi giây luồng khí đều đi được một đoạn bằng tốc độ nhân một giây. Nhân đoạn đó với diện tích khe để tính thể tích khí.",
+        "en": "A steady stream travels its speed times one second each second. Multiply that length by the slot area to find air volume."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, khe trên rộng 2 cm² và khí đi 40 cm mỗi giây. Khe dưới rộng 4 cm² và khí đi 20 cm mỗi giây.",
+        "en": "In the model the top opening is 2 cm² with air moving 40 cm each second. The lower is 4 cm² at 20 cm each second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai khối khí nhìn ngang có cùng chiều sâu. Mũi tên chỉ quãng đường trong một giây theo cùng tỉ lệ.",
+    "en": "The side views have equal depth. Arrows show one second of travel to the same scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Khe nào cho nhiều khí hơn trong một giây?",
+      "en": "Which opening passes more air in a second?"
+    },
+    "choices": [
+      {
+        "vi": "Hai khe bằng nhau",
+        "en": "They are equal"
+      },
+      {
+        "vi": "Khe trên vì gió nhanh hơn",
+        "en": "The upper one because air moves faster"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai tích 2 × 40 và 4 × 20 cùng bằng 80 cm³ trong một giây.",
+      "en": "Both 2 × 40 and 4 × 20 give 80 cubic centimetres in one second."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tốc độ ở khe trên giảm một nửa còn diện tích không đổi, thể tích mỗi giây thay đổi thế nào?",
+    "en": "If speed at the upper opening halves at fixed area, how does volume per second change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8H86V20H10ZM10 30H48V54H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 14H71L66 11M71 14L66 17M15 42H43L38 37M43 42L38 47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3614",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-essential-oil",
+  "title": {
+    "vi": "Lớp tinh dầu có phải toàn bộ lượng dầu ban đầu?",
+    "en": "Is the oil layer all the oil originally present?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-essential-oil",
+        "tone": "gold",
+        "label": {
+          "vi": "Tinh dầu",
+          "en": "Essential oil"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-separation",
+        "tone": "blue",
+        "label": {
+          "vi": "Tách lớp",
+          "en": "Phase separation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu suất thu hồi",
+          "en": "Recovery percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, dầu nhẹ hơn nước và ít tan nên nổi thành lớp sau khi hơi ngưng tụ.",
+        "en": "In this model the oil is less dense than water and barely soluble, so it forms a top layer after condensation."
+      }
+    ],
+    [
+      {
+        "vi": "Nguyên liệu ban đầu có 5 g dầu. Lớp dầu tách riêng cân được 4 g sau khi trừ khối lượng bình.",
+        "en": "The starting material contains 5 g of oil. The separated oil weighs 4 g after subtracting the container mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là lớp dầu, xanh nhạt là nước. Số gam lấy từ cân, không suy từ màu.",
+    "en": "Orange denotes oil and pale blue denotes water. Mass comes from weighing, not colour."
+  },
+  "check": {
+    "question": {
+      "vi": "Đã thu hồi bao nhiêu phần trăm lượng dầu ban đầu?",
+      "en": "What percentage of the original oil was recovered?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "80%",
+        "en": "80%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn trong năm gam được thu riêng. Chưa biết một gam còn lại ở đâu.",
+      "en": "Four of five grams were collected separately. The location of the remaining gram is unknown."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tìm thấy 0,6 g dầu trong bã, còn bao nhiêu gam chưa xác định được vị trí?",
+    "en": "If 0.6 g is found in the residue, how much remains unaccounted for?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 8V50H85V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 10H83V18H17Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 19H83V48H17Z\" fill=\"#bae6fd\" stroke=\"#bae6fd\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3615",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-lotus",
+  "title": {
+    "vi": "Giọt nước cuốn bụi có phải vì bụi tan?",
+    "en": "Does a rolling drop remove dust by dissolving it?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-lotus",
+        "tone": "gold",
+        "label": {
+          "vi": "Bề mặt lá sen",
+          "en": "Lotus surface"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-surface",
+        "tone": "blue",
+        "label": {
+          "vi": "Giọt nước",
+          "en": "Water drop"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Theo dõi hạt bụi",
+          "en": "Tracking dust"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lớp sáp và các gò nhỏ giúp nước ít bám lên mặt lá. Giọt có thể lăn qua hạt bụi.",
+        "en": "Wax and tiny bumps reduce adhesion to the leaf. A drop can roll over a dust grain."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu hạt bám vào giọt mạnh hơn vào lá, nó có thể được mang đi dù vẫn còn nguyên hình dạng.",
+        "en": "A grain sticking more strongly to the drop than to the leaf can travel intact."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Gò xanh được phóng đại. Chấm cam là hạt bụi trước khi giọt lăn tới.",
+    "en": "Teal bumps are enlarged. Orange marks dust before the drop reaches it."
+  },
+  "check": {
+    "question": {
+      "vi": "Dấu hiệu nào ủng hộ việc hạt được mang đi nguyên vẹn?",
+      "en": "Which observation supports intact transport?"
+    },
+    "choices": [
+      {
+        "vi": "Chỉ thấy lá sạch hơn",
+        "en": "The leaf merely looks cleaner"
+      },
+      {
+        "vi": "Thấy cùng hạt di chuyển theo giọt",
+        "en": "The same grain travels with the drop"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bề mặt sạch chưa nói rõ hạt đã đi đâu. Theo dõi chính hạt đó giúp phân biệt hai cách giải thích.",
+      "en": "A clean surface alone cannot locate the grain. Tracking it helps distinguish the explanations."
+    }
+  },
+  "apply": {
+    "vi": "Nếu so hai mặt lá, vì sao cần giữ kích thước giọt và góc nghiêng giống nhau?",
+    "en": "Why match drop size and slope when comparing two leaf surfaces?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 47H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 46V39\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 37C16 6 84 6 60 37Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"74\" cy=\"35\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
