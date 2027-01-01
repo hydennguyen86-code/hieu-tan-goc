@@ -1261,6 +1261,8 @@
     S('b8-ec-components', 'b8-ecosystem', 'quần thể, quần xã, hệ sinh thái và ba nhóm sinh vật', 'levels of organisation and ecosystem roles', 'p-roles p-ecosystem p-no-decomposers a-compost a-levels-link'),
     S('b8-ec-chains', 'b8-ecosystem', 'chuỗi thức ăn, chiều mũi tên và bậc tiêu thụ', 'food chains, arrow direction and consumer levels', 'c-arrow p-arrow-error p-pond-order p-level a-photosynthesis'),
     S('b8-ec-web-balance', 'b8-ecosystem', 'lưới thức ăn, cân bằng tự nhiên và đa dạng sinh học', 'food webs, natural balance and biodiversity', 'c-spray p-no-frogs a-natural-enemy a-diverse b8-eco-whatif-drought-rice'),
+    S('b8-nk-why', 'b8-anemonefish', 'cá hề sống giữa các tua chích của hải quỳ bằng cách nào, và hai bên giúp nhau ra sao', 'how a small fish lives safely among stinging tentacles', 'b8nk-c1 b8nk-p1 b8nk-p2 b8nk-p3 b8nk-a1'),
+    S('b8-nk-act', 'b8-anemonefish', 'tính diện tích của hải quỳ sau hai năm, đọc bảng bốn rạn san hô và chọn chỗ hợp cho cá hề', 'working out how large a sea anemone grows in two years, reading a table of four reef sites and choosing one', 'b8nk-c2 b8nk-p4 b8nk-p5 b8nk-p6 b8nk-a2 b8nk-a3'),
     S('b8-en-balance', 'b8-environment', 'cân bằng tự nhiên và khống chế sinh học', 'natural balance and biological control', 'b8-en-c1 b8-en-p1 b8-en-p2 b8-en-a1 b8-en-whatif-duck-snails'),
     S('b8-en-impact', 'b8-environment', 'tác động của con người, ô nhiễm và biến đổi khí hậu', 'human impact, pollution and climate change', 'b8-en-c2 b8-en-p4 b8-en-p6 b8-en-a4 b8-en-err-instant-recovery'),
     S('b8-aq-read', 'b8-air-quality', 'đọc biểu đồ VN_AQI theo giờ và xếp chỉ số vào đúng mức', 'reading hourly VN_AQI charts and placing readings in bands', 'b8aq-p1 b8aq-p2 b8aq-a1 b8aq-a3'),
