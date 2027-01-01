@@ -99616,5 +99616,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 22V48H58V22M7 10L92 27M71 34V51H93V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 40H55M74 46H90\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 34V20L24 25M29 20L34 25\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"30\" r=\"3\" fill=\"#0284c7\"/></svg>"
   }
+},
+{
+  "id": "s3577",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-vectors",
+  "title": {
+    "vi": "Đi một vòng về trại, vectơ nào khép đường đi?",
+    "en": "Which vector closes the loop back to camp?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-vectors",
+        "tone": "gold",
+        "label": {
+          "vi": "Vectơ đối",
+          "en": "Opposite vectors"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-coordinates",
+        "tone": "blue",
+        "label": {
+          "vi": "Tọa độ trên bản đồ",
+          "en": "Map coordinates"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-displacement-velocity",
+        "tone": "green",
+        "label": {
+          "vi": "Độ dịch chuyển",
+          "en": "Displacement"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Từ trại, nhóm đi 60 m về đông rồi 33 m về bắc. Chọn đông và bắc là hai chiều dương.",
+        "en": "From camp the group goes 60 m east then 33 m north. Take east and north as positive."
+      }
+    ],
+    [
+      {
+        "vi": "Cộng hai chặng được (60, 33) theo mét. Vectơ về trại phải triệt tiêu cả hai thành phần.",
+        "en": "The two legs sum to (60, 33) in metres. The return vector must cancel both components."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mũi tên xanh chỉ lượt đi. Cam chỉ đường thẳng về trại, phía trên là bắc.",
+    "en": "Teal arrows show the outward trip. Orange goes directly back to camp. North is up."
+  },
+  "check": {
+    "question": {
+      "vi": "Tọa độ vectơ màu cam theo mét là gì?",
+      "en": "What are the orange vector components in metres?"
+    },
+    "choices": [
+      {
+        "vi": "(−60, −33)",
+        "en": "(−60, −33)"
+      },
+      {
+        "vi": "(−60, 33)",
+        "en": "(−60, 33)"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trở về cần đi về tây và nam. Tổng ba vectơ bằng vectơ không.",
+      "en": "Returning requires westward and southward movement. All three vectors sum to zero."
+    }
+  },
+  "apply": {
+    "vi": "Nếu về theo đúng hai đoạn cũ theo chiều ngược lại, độ dịch chuyển và quãng đường về thay đổi ra sao?",
+    "en": "Retrace the two legs in reverse. What changes in return displacement and distance?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 45H75L69 40M75 45L69 50M75 45V12L70 18M75 12L80 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 12L15 45L20 36M15 45L25 46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3578",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-owl",
+  "title": {
+    "vi": "Bay êm có nghĩa là âm trầm hơn không?",
+    "en": "Does quieter flight mean lower pitch?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-owl",
+        "tone": "gold",
+        "label": {
+          "vi": "Lông cánh cú",
+          "en": "Owl feathers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Biên độ âm",
+          "en": "Sound amplitude"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh bản ghi",
+          "en": "Comparing recordings"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mép lông đặc biệt giúp giảm tiếng khí động khi cú bay. Mô hình minh họa hai âm đơn để tách độ to khỏi độ cao.",
+        "en": "Special feather edges reduce flight noise. Two simple model tones separate loudness from pitch."
+      }
+    ],
+    [
+      {
+        "vi": "Hai bản ghi dùng cùng thang đo, khoảng thời gian và độ nhạy. So độ lệch khỏi đường giữa và số chu kì.",
+        "en": "Both traces share scale, duration and sensitivity. Compare excursions from the centre lines and cycle counts."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là tín hiệu minh họa, không phải bản thu tiếng cú thật.",
+    "en": "These illustrative signals are not actual owl recordings."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường xanh khác đường cam ở điểm nào?",
+      "en": "How does the teal trace differ from orange?"
+    },
+    "choices": [
+      {
+        "vi": "Tần số thấp hơn, cùng biên độ",
+        "en": "Lower frequency, same amplitude"
+      },
+      {
+        "vi": "Biên độ nhỏ hơn, cùng tần số",
+        "en": "Smaller amplitude, same frequency"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai đường có khoảng cách giữa các đỉnh liên tiếp bằng nhau. Đỉnh xanh gần đường giữa hơn.",
+      "en": "Successive peaks have equal spacing on both traces. Teal peaks are closer to the centre line."
+    }
+  },
+  "apply": {
+    "vi": "Nếu micro ghi đường xanh đặt xa hơn, còn kết luận nguồn âm xanh phát yếu hơn được không?",
+    "en": "If the teal microphone was farther away, can we still conclude its source was weaker?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 16H94M6 44H94\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 16L18 6L28 26L38 6L48 26L58 6L68 26L78 6L88 16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 44L18 41L28 47L38 41L48 47L58 41L68 47L78 41L88 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3579",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-biosphere",
+  "title": {
+    "vi": "Ban đêm carbon đi từ cây về đâu?",
+    "en": "Where does carbon from trees go at night?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-biosphere",
+        "tone": "gold",
+        "label": {
+          "vi": "Chu trình carbon",
+          "en": "Carbon cycle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-respiration",
+        "tone": "blue",
+        "label": {
+          "vi": "Hô hấp ở cây",
+          "en": "Plant respiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-photosynthesis",
+        "tone": "green",
+        "label": {
+          "vi": "Quang hợp",
+          "en": "Photosynthesis"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi hô hấp, cây phân giải chất hữu cơ và thải CO₂. Quá trình này diễn ra cả ngày lẫn đêm.",
+        "en": "During respiration plants break down organic matter and release carbon dioxide. This happens day and night."
+      }
+    ],
+    [
+      {
+        "vi": "Ở cây đậu, quang hợp ban ngày lấy CO₂ từ không khí. Trong tối hoàn toàn, dòng hấp thụ do quang hợp dừng lại.",
+        "en": "In a bean plant daytime photosynthesis takes carbon dioxide from air. In complete darkness this photosynthetic uptake stops."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là không khí, dưới là cây đậu. Cam chỉ CO₂ thải ra, xanh chỉ CO₂ đi vào khi quang hợp.",
+    "en": "Air is above the bean plant. Orange shows carbon dioxide release and teal shows photosynthetic uptake."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong đêm tối, mũi tên nào vẫn mô tả hô hấp của cây?",
+      "en": "Which arrow still represents plant respiration in darkness?"
+    },
+    "choices": [
+      {
+        "vi": "Xanh hướng xuống",
+        "en": "Teal pointing down"
+      },
+      {
+        "vi": "Cam hướng lên",
+        "en": "Orange pointing up"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Carbon trong chất hữu cơ có thể trở về khí quyển dưới dạng CO₂ dù không có ánh sáng.",
+      "en": "Carbon in organic matter can return to the atmosphere as carbon dioxide even without light."
+    }
+  },
+  "apply": {
+    "vi": "Ban ngày cây hấp thụ 9 đơn vị carbon và thải 4 trong cùng khoảng thời gian. Cây nhận ròng bao nhiêu?",
+    "en": "In daylight the plant takes up 9 carbon units and releases 4 over the same interval. What is its net gain?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 12H88V48H12Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 39V20L24 26M30 20L36 26\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 20V39L64 33M70 39L76 33\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
