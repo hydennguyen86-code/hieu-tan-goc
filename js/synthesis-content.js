@@ -105688,5 +105688,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 5V51H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 11H30V51H10Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 47H90V51H30Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3646",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-rainsmell",
+  "title": {
+    "vi": "Mưa tạo ra mùi đất hay giúp mùi thoát ra?",
+    "en": "Does rain create the earthy smell or help release it?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-rainsmell",
+        "tone": "gold",
+        "label": {
+          "vi": "Mùi đất",
+          "en": "Earthy smell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-air",
+        "tone": "blue",
+        "label": {
+          "vi": "Bọt khí",
+          "en": "Air bubbles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm tra giả thuyết",
+          "en": "Testing a hypothesis"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Geosmin có thể đã có trong đất trước cơn mưa. Giọt nước va vào bề mặt xốp có thể giữ lại bọt khí.",
+        "en": "Geosmin can already be present before rain. A drop hitting a porous surface can trap air bubbles."
+      }
+    ],
+    [
+      {
+        "vi": "Khi bọt vỡ, các giọt nhỏ mang chất mùi có thể bay lên. Cần phân biệt lúc chất hình thành với lúc nó phát tán.",
+        "en": "Bursting bubbles can eject tiny droplets carrying the scent. Formation and dispersal can happen at different times."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là bọt trắng trong giọt nước, phải là các giọt nhỏ sau khi bọt vỡ. Hình phóng đại.",
+    "en": "Left shows a white bubble inside a drop. Right shows tiny droplets after bursting. The view is enlarged."
+  },
+  "check": {
+    "question": {
+      "vi": "Phát hiện geosmin trong đất trước mưa bác bỏ ý nào?",
+      "en": "Finding geosmin before rain rules out which claim?"
+    },
+    "choices": [
+      {
+        "vi": "Mưa có thể giúp phát tán mùi",
+        "en": "Rain can help spread the scent"
+      },
+      {
+        "vi": "Toàn bộ geosmin chỉ xuất hiện sau mưa",
+        "en": "All geosmin appeared only after rain"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chất đã hiện diện trước mưa vẫn có thể được đưa vào không khí khi mưa tới.",
+      "en": "A substance already present can still enter the air when rain arrives."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ ghi lúc con ngửi thấy mùi, còn thiếu bằng chứng gì về thời điểm chất đó hình thành?",
+    "en": "If you record only when you notice the smell, what evidence about its formation is missing?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 42H94M6 50H94\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"#0284c7\"/><circle cx=\"24\" cy=\"26\" r=\"4\" fill=\"white\"/><circle cx=\"60\" cy=\"27\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"13\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"23\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3647",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-dognose",
+  "title": {
+    "vi": "Hai mùi có tổng tín hiệu bằng nhau thì phân biệt được không?",
+    "en": "Can equal total signals encode different smells?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-dognose",
+        "tone": "gold",
+        "label": {
+          "vi": "Khứu giác chó",
+          "en": "Canine smell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-nerves-senses",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu thần kinh",
+          "en": "Neural signals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh từng cột",
+          "en": "Comparing bars"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, ba nhóm thụ thể cùng phản ứng với hai mùi nhưng mức phản ứng có thể khác nhau.",
+        "en": "In this model three receptor groups respond to both smells but their response strengths can differ."
+      }
+    ],
+    [
+      {
+        "vi": "Mùi xanh có điểm phản ứng 6, 2, 4. Mùi cam có 2, 6, 4. Cả hai đều có tổng 12.",
+        "en": "Teal scores 6, 2, 4 and orange scores 2, 6, 4. Both totals are 12."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cặp cột là một nhóm thụ thể. Chiều cao là điểm phản ứng giả định.",
+    "en": "Each pair represents one receptor group. Height shows a model response score."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhóm nào riêng lẻ không phân biệt được hai mẫu này?",
+      "en": "Which group alone cannot distinguish these samples?"
+    },
+    "choices": [
+      {
+        "vi": "Nhóm thứ ba",
+        "en": "Third group"
+      },
+      {
+        "vi": "Nhóm thứ nhất",
+        "en": "First group"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhóm ba cùng cho 4 điểm. Hai nhóm đầu cho mẫu tín hiệu khác nhau dù tổng không đổi.",
+      "en": "Group three scores 4 for both. The first two have different patterns despite equal totals."
+    }
+  },
+  "apply": {
+    "vi": "Nếu máy chỉ lưu tổng điểm, hãy tạo một bộ ba khác cũng bị máy ghi thành 12.",
+    "en": "If a device saves only the total, invent another triple it would record as 12."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 49V13\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23 49V37\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 49V37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M53 49V13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 49V25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M83 49V25\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 52H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3648",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-amber",
+  "title": {
+    "vi": "Nhựa cây cứng lại có cần thêm nhiều phân tử nhỏ không?",
+    "en": "Must resin gain more small molecules to harden?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-amber",
+        "tone": "gold",
+        "label": {
+          "vi": "Hổ phách",
+          "en": "Amber"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạng polymer",
+          "en": "Polymer network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm liên kết",
+          "en": "Counting links"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong quá trình tạo hổ phách, một số thành phần nhựa cây có thể liên kết thành mạng theo thời gian.",
+        "en": "During amber formation some resin components can become linked into a network over time."
+      }
+    ],
+    [
+      {
+        "vi": "So hai mô hình có cùng số đơn vị. Khi có thêm liên kết, các đơn vị khó di chuyển độc lập hơn.",
+        "en": "Compare models with equal unit counts. Extra links make independent movement harder."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi bên có bốn đơn vị xanh. Nét cam là liên kết mô phỏng, không phải công thức cấu tạo.",
+    "en": "Each side has four teal units. Orange lines are model links rather than a structural formula."
+  },
+  "check": {
+    "question": {
+      "vi": "Mạng bên phải có mấy đường nối trực tiếp?",
+      "en": "How many direct links are on the right?"
+    },
+    "choices": [
+      {
+        "vi": "5",
+        "en": "5"
+      },
+      {
+        "vi": "4",
+        "en": "4"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn cạnh và một đường chéo tạo năm liên kết giữa bốn đơn vị.",
+      "en": "Four sides and one diagonal give five links among four units."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bỏ đường chéo, từ mỗi chấm còn lần theo các nét tới mọi chấm khác được không?",
+    "en": "Remove the diagonal. Can you still follow links from each dot to every other dot?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"12\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"12\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"17\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/><path d=\"M66 17H88V43H66V17M66 17L88 43\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
