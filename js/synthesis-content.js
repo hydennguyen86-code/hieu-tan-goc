@@ -91960,5 +91960,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q20 -4 30 16T50 16T70 16T90 16M10 44Q20 34 30 44T50 44T70 44T90 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 6V16M20 39V44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3490",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-planets",
+  "title": {
+    "vi": "Hai vệt sao dài khác nhau có quét cùng góc?",
+    "en": "Can star trails of different lengths sweep the same angle?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-planets",
+        "tone": "gold",
+        "label": {
+          "vi": "Bầu trời biểu kiến",
+          "en": "Apparent sky motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Quay quanh thiên cực",
+          "en": "Rotation about a celestial pole"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "green",
+        "label": {
+          "vi": "Góc và độ dài cung",
+          "en": "Angle and arc length"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máy ảnh cố định ghi các vệt sao vì Trái Đất tự quay. Trong mô hình quanh thiên cực màu cam, hai sao cùng quét khoảng 30° trong hai giờ.",
+        "en": "A fixed camera records star trails as Earth rotates. In this model two stars sweep about 30° around the orange celestial pole in two hours."
+      }
+    ],
+    [
+      {
+        "vi": "Hai tia xám giới hạn cả hai cung. Trên bản vẽ phẳng, bán kính cung ngoài gấp đôi bán kính cung trong.",
+        "en": "The two grey rays bound both arcs. On this flat diagram the outer radius is twice the inner radius."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xem các vệt là cung tròn đồng tâm. Ta so độ dài trên ảnh, không so kích thước thật của sao.",
+    "en": "Treat the trails as concentric arcs. Compare image lengths, not actual star sizes."
+  },
+  "check": {
+    "question": {
+      "vi": "Vệt ngoài dài gấp mấy lần vệt trong?",
+      "en": "How many times as long is the outer trail?"
+    },
+    "choices": [
+      {
+        "vi": "Bằng nhau",
+        "en": "Equal lengths"
+      },
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cùng góc quét thì độ dài cung tỉ lệ với bán kính. Vệt dài hơn không có nghĩa là máy chụp lâu hơn.",
+      "en": "At equal angles arc length scales with radius. A longer trail need not mean a longer exposure."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ chụp một giờ, vẽ lại hai cung. Tỉ số độ dài có thay đổi không?",
+    "en": "Redraw both arcs for a one-hour exposure. Does their length ratio change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><path d=\"M20 12A32 32 0 0 1 36 16.287M20 28A16 16 0 0 1 28 30.144\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 44V7M20 44L38.5 11.957\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3491",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-gps",
+  "title": {
+    "vi": "Ghi sai giờ nhận, khoảng cách tới vệ tinh lệch bao xa?",
+    "en": "How does a tiny clock error affect ranging?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-gps",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồng hồ GPS",
+          "en": "GPS timing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-em-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Tốc độ sóng vô tuyến",
+          "en": "Radio wave speed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Sai số khoảng cách",
+          "en": "Range error"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tín hiệu vệ tinh đi gần 300 mét mỗi micro giây. Máy thu dùng thời gian truyền để ước lượng khoảng cách.",
+        "en": "Satellite signals travel nearly 300 metres per microsecond. A receiver uses travel time to estimate range."
+      }
+    ],
+    [
+      {
+        "vi": "Hình phóng to phần cuối hai dòng thời gian. Mốc nhận bị ghi muộn 2 micro giây ở hàng dưới. Đoạn cam là phần thời gian thừa.",
+        "en": "The diagram zooms in on the ends of two timelines. The lower arrival is logged two microseconds late. Orange marks the excess time."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét sai số đo tới một vệ tinh trước khi hiệu chỉnh đồng hồ. Đây không phải độ lệch vị trí cuối cùng.",
+    "en": "Consider one satellite range before clock correction. This is not the final position error."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng cách ước lượng tới vệ tinh thay đổi thế nào?",
+      "en": "How does the estimated satellite range change?"
+    },
+    "choices": [
+      {
+        "vi": "Dài hơn khoảng 600 m",
+        "en": "About 600 m too long"
+      },
+      {
+        "vi": "Ngắn hơn khoảng 600 m",
+        "en": "About 600 m too short"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ghi muộn làm thời gian truyền có vẻ dài hơn. Nhân 2 với 300 được 600 m.",
+      "en": "A late timestamp makes travel seem longer. Two times 300 gives 600 m."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đồng hồ ghi sớm 0,5 micro giây, vẽ mốc nhận mới và tính cả độ lớn lẫn chiều sai lệch.",
+    "en": "For a timestamp half a microsecond early, draw the new arrival and find the size and direction of the error."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H70M10 44H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 44H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 6V52\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3492",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-em-waves",
+  "title": {
+    "vi": "Vì sao đo khoảng cách tới Mặt Trăng phải chia đôi thời gian?",
+    "en": "Why halve the time when ranging the Moon?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-em-waves",
+        "tone": "gold",
+        "label": {
+          "vi": "Sóng điện từ",
+          "en": "Electromagnetic waves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu phản xạ",
+          "en": "Reflected signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Quãng đường một chiều",
+          "en": "One-way distance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ánh sáng truyền được trong chân không. Xung sáng từ Trái Đất tới gương phản xạ trên Mặt Trăng rồi quay về, tương tự hành trình đi và về của tiếng vang.",
+        "en": "Light crosses a vacuum. A light pulse goes from Earth to a lunar reflector and back, like the round trip of an echo."
+      }
+    ],
+    [
+      {
+        "vi": "Trong ví dụ, cả hai mũi tên mất tổng cộng 2,56 giây. Lấy tốc độ ánh sáng gần bằng 300 000 km mỗi giây.",
+        "en": "In this example both arrows together take 2.56 seconds. Approximate light speed as 300,000 kilometres per second."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Coi hai lượt dài bằng nhau. Kích thước thiên thể không theo tỉ lệ.",
+    "en": "Assume equal path lengths. The bodies are not drawn to scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng cách một chiều trong ví dụ là bao nhiêu?",
+      "en": "What is the one-way distance here?"
+    },
+    "choices": [
+      {
+        "vi": "384 000 km",
+        "en": "384,000 km"
+      },
+      {
+        "vi": "768 000 km",
+        "en": "768,000 km"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Một lượt mất 1,28 giây. Nhân với 300 000 được 384 000 km. Kết quả gấp đôi tính cả đường về.",
+      "en": "One leg takes 1.28 seconds. Multiplying by 300,000 gives 384,000 km. Twice that includes the return."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lần sau tín hiệu về muộn thêm 0,02 giây so với lần trước, khoảng cách một chiều tăng bao nhiêu?",
+    "en": "If the next round trip takes 0.02 seconds longer, how much has the one-way distance increased?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"12\" cy=\"30\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"88\" cy=\"30\" r=\"5\" fill=\"#64748b\"/><path d=\"M16 18H84L78 13M84 18L78 23\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 42H16L22 37M16 42L22 47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
