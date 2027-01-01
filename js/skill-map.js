@@ -1912,6 +1912,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-pb-why', 'p8-launch-airbag', 'vì sao mấy túi cao su đầy hơi đỡ nổi cả chiếc sà lan thép', 'why soft rubber bags full of air can hold up a steel barge', 'p8pb-c1 p8pb-p1 p8pb-p2 p8pb-p3 p8pb-a1'),
+    S('p8-pb-act', 'p8-launch-airbag', 'tính số túi khí cần để đỡ sà lan, đọc bảng bốn loại túi và chọn loại hợp', 'working out how many air bags a barge needs, reading a table of four bags and choosing one', 'p8pb-c2 p8pb-p4 p8pb-p5 p8pb-p6 p8pb-a2 p8pb-a3'),
     S('p8-gn-why', 'p8-boot-studs', 'vì sao giày ít đinh dài bám đất mềm mà giày nhiều gai lùn lại hợp sân cứng', 'why studded football boots grip soft ground but feel awkward on a hard pitch', 'p8gn-c1 p8gn-p1 p8gn-p2 p8gn-p3 p8gn-a1'),
     S('p8-gn-act', 'p8-boot-studs', 'tính áp suất dưới các đầu đinh, đọc bảng bốn đôi giày và chọn đôi hợp', 'working out the pressure under the stud tips, reading a table of four pairs of boots and choosing one', 'p8gn-c2 p8gn-p4 p8gn-p5 p8gn-p6 p8gn-a2 p8gn-a3'),
     S('p8-cr-why', 'p8-freezer-door', 'vì sao cửa tủ đông vừa đóng xong lại khó kéo ra', 'why a freezer door is hard to open again just after it is closed', 'p8cr-c1 p8cr-p1 p8cr-p2 p8cr-p3 p8cr-a1'),
