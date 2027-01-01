@@ -117304,5 +117304,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V50H38V8M62 8V50H90V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 30H37V49H11ZM63 10H89V49H63Z\" fill=\"#bae6fd\" stroke=\"#bae6fd\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"35\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"35\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"17\" cy=\"44\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"44\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"17\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"17\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"29\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"29\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"42\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"42\" r=\"2\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3778",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-fireworks",
+  "title": {
+    "vi": "Vì sao thấy pháo hoa trước khi nghe tiếng nổ?",
+    "en": "Why do fireworks flash before the bang arrives?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-fireworks",
+        "tone": "gold",
+        "label": {
+          "vi": "Chớp sáng và âm thanh",
+          "en": "Flash and sound"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Âm truyền trong không khí",
+          "en": "Sound in air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Ước lượng khoảng cách",
+          "en": "Estimate distance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cùng một vụ nổ trên trời phát ra ánh sáng và âm thanh gần như đồng thời.",
+        "en": "One burst in the sky produces light and sound almost simultaneously."
+      }
+    ],
+    [
+      {
+        "vi": "Thời gian ánh sáng đến mắt rất nhỏ so với thời gian âm đến tai. Lấy tốc độ âm nhân với độ trễ.",
+        "en": "Light travel time is tiny compared with sound travel time. Multiply sound speed by the delay."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba hàng là cùng đường truyền từ trái sang phải sau 0, 1 và 2 giây. Chấm cam đánh dấu mặt sóng âm.",
+    "en": "Rows show the same path from left to right after 0, 1 and 2 seconds. Orange marks the sound front."
+  },
+  "check": {
+    "question": {
+      "vi": "Âm đi 340 m mỗi giây. Trễ 2 giây ứng với khoảng cách nào tới điểm nổ?",
+      "en": "Sound travels 340 m each second. How far away is the burst for a two second delay?"
+    },
+    "choices": [
+      {
+        "vi": "Khoảng 170 m",
+        "en": "About 170 m"
+      },
+      {
+        "vi": "Khoảng 680 m",
+        "en": "About 680 m"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trong hai giây, âm đi hai đoạn dài 340 m. Đây là đường đi một chiều.",
+      "en": "In two seconds sound covers two stretches of 340 m. This is a one way trip."
+    }
+  },
+  "apply": {
+    "vi": "Nếu video phát chậm bằng nửa tốc độ, độ trễ trên màn hình là 6 giây. Tìm độ trễ thật rồi ước lượng khoảng cách.",
+    "en": "At half playback speed the delay is six seconds on screen. Find the real delay and estimate the distance."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 31H90M10 50H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"31\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"50\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3779",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-tears",
+  "title": {
+    "vi": "Vì sao vệt sáng trên mặt nước gợn bị đứt đoạn?",
+    "en": "Why does a ripple break up a reflection?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-tears",
+        "tone": "gold",
+        "label": {
+          "vi": "Màng nước mắt",
+          "en": "Tear film"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Hướng phản xạ",
+          "en": "Reflection direction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "green",
+        "label": {
+          "vi": "Ánh sáng tới mắt",
+          "en": "Light reaching the eye"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Màng nước mắt phủ bề mặt trước của mắt. Dùng mặt nước để hình dung phần ánh sáng phản xạ từ bề mặt ấy.",
+        "en": "Tears coat the front of the eye. Use water as a model for the light reflected off that surface."
+      }
+    ],
+    [
+      {
+        "vi": "Khi mặt đổi độ nghiêng, pháp tuyến đổi hướng. Tia phản xạ có thể không còn đi về cùng người quan sát.",
+        "en": "A local tilt changes the normal. Reflected rays may no longer reach the same observer."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bên trái là mặt phẳng. Bên phải là các mặt nhỏ nghiêng khác nhau. Nét cam minh họa đường sáng.",
+    "en": "Left is a flat surface. Right shows differently tilted patches. Orange traces light paths."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng hướng chiếu tới, hai mặt nghiêng khác nhau có nhất thiết phản xạ cùng hướng?",
+      "en": "Must differently tilted patches reflect parallel incoming rays in the same direction?"
+    },
+    "choices": [
+      {
+        "vi": "Không, mỗi mặt có pháp tuyến riêng.",
+        "en": "No, each patch has its own normal."
+      },
+      {
+        "vi": "Có, vì đều là nước.",
+        "en": "Yes, both are water."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Góc phản xạ bằng góc tới khi đo từ pháp tuyến tại từng điểm.",
+      "en": "Reflection and incidence angles are equal relative to the local normal."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ tia tới thẳng đứng xuống hai mặt nghiêng trái và phải. Dựng pháp tuyến để tìm tia nào đi về phía người đứng bên trái.",
+    "en": "Draw vertical rays onto two oppositely tilted patches. Draw normals to find which ray goes toward a viewer on the left."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 44H44M54 46L70 38M76 38L92 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 16L25 44L41 16M62 22V42L46 30M84 22V42L96 33\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3780",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-indigo",
+  "title": {
+    "vi": "Tấm vải chàm có luôn trông xanh?",
+    "en": "Does indigo fabric always look blue?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-indigo",
+        "tone": "gold",
+        "label": {
+          "vi": "Chàm trên sợi vải",
+          "en": "Indigo on fibres"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng chiếu tới",
+          "en": "Incident light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "green",
+        "label": {
+          "vi": "Màu mắt nhận được",
+          "en": "Perceived colour"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vải chàm dưới ánh sáng trắng thường phản xạ ánh sáng xanh lam mạnh hơn ánh sáng đỏ.",
+        "en": "Under white light indigo fabric typically reflects blue more strongly than red."
+      }
+    ],
+    [
+      {
+        "vi": "Mắt nhận phần ánh sáng trở lại từ vải. Nếu nguồn thiếu ánh sáng xanh, vải khó hiện màu xanh quen thuộc.",
+        "en": "The eye receives light returning from the cloth. Without blue illumination its familiar blue is hard to see."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình giản lược cho tia xanh trở lại và tia đỏ bị hấp thụ. Vải thật vẫn có thể phản xạ một ít ánh sáng đỏ.",
+    "en": "The model returns blue and absorbs red. Real cloth may still reflect some red."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chỉ bật đèn đỏ, vải chàm hấp thụ mạnh ánh đỏ sẽ trông thế nào?",
+      "en": "Under red light alone, how will strongly red absorbing indigo cloth look?"
+    },
+    "choices": [
+      {
+        "vi": "Khá tối.",
+        "en": "Quite dark."
+      },
+      {
+        "vi": "Xanh lam sáng hơn.",
+        "en": "Brighter blue."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Vải phản xạ ít ánh đỏ và không có ánh xanh lam tới để phản xạ.",
+      "en": "It returns little red and receives no blue to reflect."
+    }
+  },
+  "apply": {
+    "vi": "Đặt thêm giấy trắng cạnh vải trong mô hình. Dự đoán màu và độ sáng tương đối của hai vật dưới đèn đỏ rồi đèn trắng.",
+    "en": "Add white paper beside the fabric. Predict both colours and relative brightness under red and then white light."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 48H93\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 9L28 44L48 9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 9L80 44\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
