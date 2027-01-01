@@ -126544,5 +126544,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M16 10V50M35 10V50M56 10L72 50M72 10L56 50M80 10L96 50M96 10L80 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3883",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-pain",
+  "title": {
+    "vi": "Ô trống trong nhật ký có nghĩa là hết đau?",
+    "en": "Does a blank diary entry mean no pain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-pain",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm giác được ghi lại",
+          "en": "Reported sensation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Dữ liệu bị thiếu",
+          "en": "Missing data"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm lần trả lời",
+          "en": "Count responses"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhật ký ghi điều nhân vật tự thuật ở từng thời điểm. Một khoảng không ghi không cho biết nhân vật cảm thấy gì.",
+        "en": "A diary records what a character reports at each time. A missing entry tells us nothing about the sensation then."
+      }
+    ],
+    [
+      {
+        "vi": "Tách số lần được hỏi khỏi số lần có câu trả lời trước khi tính tỉ lệ.",
+        "en": "Separate scheduled questions from actual responses before calculating a fraction."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn ô là bốn lần hỏi trong truyện. Cam là có đau, xanh là không đau, ô trống là chưa có câu trả lời.",
+    "en": "Four boxes represent four prompts in a story. Orange means pain reported, teal no pain and blank no response."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong các lần có câu trả lời, phần nào ghi có đau?",
+      "en": "Among answered prompts, what fraction report pain?"
+    },
+    "choices": [
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có ba lần trả lời và hai chấm cam. Chia cho bốn là tính trên tất cả lần hỏi.",
+      "en": "Three responses include two orange dots. Dividing by four would use all scheduled prompts."
+    }
+  },
+  "apply": {
+    "vi": "Điền thử ô trống bằng từng màu. Với mỗi trường hợp, đếm số lần ghi có đau và giải thích vì sao không tự điền khi chưa biết.",
+    "en": "Try filling the blank with each colour. Count reports in each case and explain why guessing the missing value is misleading."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90V48H10ZM30 12V48M50 12V48M70 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3884",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-aspirin",
+  "title": {
+    "vi": "Một thẻ aspirin có thể nằm trong hai tập hợp?",
+    "en": "Can one aspirin card belong to two sets?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-aspirin",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân tử aspirin",
+          "en": "Aspirin molecule"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-functional-groups",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhóm chức",
+          "en": "Functional groups"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Giao hai tập hợp",
+          "en": "Set intersection"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong aspirin, cùng một vòng thơm mang nhóm carboxyl và một nhánh chứa nhóm ester.",
+        "en": "In aspirin one aromatic ring bears a carboxyl group and a branch containing an ester group."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu tập A gồm chất có nhóm carboxyl và tập B gồm chất có nhóm ester thì một chất có thể thỏa cả hai điều kiện.",
+        "en": "If set A contains compounds with a carboxyl group and B those with an ester group, one compound can meet both conditions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lục giác tượng trưng cho vòng thơm. Cam chỉ nhóm carboxyl, lam chỉ nhánh chứa ester. Chấm là nhãn nhóm, không phải nguyên tử.",
+    "en": "The hexagon stands for an aromatic ring. Orange labels carboxyl and blue the ester branch. Dots label groups, not atoms."
+  },
+  "check": {
+    "question": {
+      "vi": "Đặt thẻ aspirin ở đâu trên sơ đồ hai tập?",
+      "en": "Where should the aspirin card go in the two set diagram?"
+    },
+    "choices": [
+      {
+        "vi": "Chỉ ở phần riêng của B.",
+        "en": "Only in B outside A."
+      },
+      {
+        "vi": "Phần giao của A và B.",
+        "en": "Intersection of A and B."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có nhóm ester không làm mất nhóm carboxyl còn lại trên cùng phân tử.",
+      "en": "Having an ester group does not remove the separate carboxyl group on the same molecule."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai vòng tròn giao nhau. Thêm thẻ acetic acid chỉ có nhóm carboxyl trong hai nhóm đang xét. Đếm số thẻ riêng biệt trong hợp hai tập.",
+    "en": "Draw overlapping circles. Add acetic acid, which has only the carboxyl group of the two. Count distinct cards in the union."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30L23 11H45L56 30L45 49H23ZM45 11H69M56 30L70 44H89\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"69\" cy=\"11\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"89\" cy=\"44\" r=\"7\" fill=\"#2563eb\"/></svg>"
+  }
+},
+{
+  "id": "s3885",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-binding",
+  "title": {
+    "vi": "Vì sao mức năng lượng âm mà năng lượng liên kết dương?",
+    "en": "Why is the level negative but binding energy positive?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-binding",
+        "tone": "gold",
+        "label": {
+          "vi": "Trạng thái liên kết",
+          "en": "Bound state"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Mốc năng lượng",
+          "en": "Energy reference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Hiệu hai số có dấu",
+          "en": "Signed differences"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chọn năng lượng của các nucleon tách xa và đứng yên làm mốc 0. Trạng thái liên kết nằm thấp hơn mốc đó.",
+        "en": "Set the energy of separated nucleons at rest to zero. The bound state lies below this reference."
+      }
+    ],
+    [
+      {
+        "vi": "Năng lượng liên kết là năng lượng cần cung cấp để tách hệ lên mốc các hạt tự do.",
+        "en": "Binding energy is the energy required to separate the system to the free particle level."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình có mức trên 0 và mức dưới −9 đơn vị. Mũi tên đi lên chỉ quá trình tách.",
+    "en": "The upper model level is zero and the lower is −9 units. The upward arrow indicates separation."
+  },
+  "check": {
+    "question": {
+      "vi": "Cần cung cấp bao nhiêu đơn vị để đi từ mức dưới lên mức trên?",
+      "en": "How many units must be supplied to reach the upper level?"
+    },
+    "choices": [
+      {
+        "vi": "−9",
+        "en": "−9"
+      },
+      {
+        "vi": "9",
+        "en": "9"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy mức cuối trừ mức đầu được 0 − (−9) = 9. Dấu âm của mức dưới phụ thuộc mốc đã chọn.",
+      "en": "Final minus initial gives 0 − (−9) = 9. The negative lower level depends on the chosen reference."
+    }
+  },
+  "apply": {
+    "vi": "Cộng 12 vào cả hai mức rồi vẽ lại. Tính năng lượng cần cung cấp và giải thích vì sao đổi mốc không đổi kết quả.",
+    "en": "Add twelve to both levels and redraw. Compute the energy required and explain why changing the reference leaves it unchanged."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 16V40M26 34L32 40L38 34M68 40V16M62 22L68 16L74 22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
