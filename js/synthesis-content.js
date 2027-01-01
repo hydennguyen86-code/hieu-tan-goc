@@ -91432,5 +91432,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6h18v14h-18Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 6h18v14h-18Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 6h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 6h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 22h18v14h-18Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 22h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 22h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 22h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38h18v14h-18Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 38h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 38h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 38h18v14h-18Z\" fill=\"#0369a1\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3484",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-moment",
+  "title": {
+    "vi": "Cân ở chợ có hai cánh tay đòn không bằng nhau",
+    "en": "Unequal arms on a market scale"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "gold",
+        "label": {
+          "vi": "Moment lực",
+          "en": "Torque"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "blue",
+        "label": {
+          "vi": "Điểm tựa",
+          "en": "Fulcrum"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ hai tải",
+          "en": "Load ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình cân có thanh ngang rất nhẹ. Túi quả kéo xuống 20 N ở bên trái, cách điểm tựa cam 15 cm.",
+        "en": "A model scale has a very light horizontal beam. Fruit pulls down with 20 N on the left, 15 cm from the orange pivot."
+      }
+    ],
+    [
+      {
+        "vi": "Quả cân bên phải cách điểm tựa 30 cm. Muốn cân bằng, hai lực phải tạo moment ngược chiều có độ lớn bằng nhau.",
+        "en": "The right weight is 30 cm from the pivot. Balance requires equal moments in opposite directions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ dài hai mũi tên biểu diễn độ lớn lực. Bỏ qua trọng lượng thanh.",
+    "en": "Arrow lengths represent force magnitudes. Ignore the weight of the beam."
+  },
+  "check": {
+    "question": {
+      "vi": "Quả cân phải kéo xuống bao nhiêu để thanh nằm ngang?",
+      "en": "What downward force on the right balances the beam?"
+    },
+    "choices": [
+      {
+        "vi": "40 N",
+        "en": "40 N"
+      },
+      {
+        "vi": "10 N",
+        "en": "10 N"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bên trái có moment 20 × 0,15 = 3 N·m. Chia 3 cho 0,30 m được 10 N.",
+      "en": "The left moment is 20 × 0.15 = 3 N·m. Divide 3 by 0.30 m to get 10 N."
+    }
+  },
+  "apply": {
+    "vi": "Giữ hai lực như cũ nhưng dời quả cân phải vào gần điểm tựa 5 cm. Bên nào hạ xuống trước?",
+    "en": "Move the right weight 5 cm closer without changing either force. Which side drops first?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 17H92M36 17L29 30H43Z\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 17V41M84 17V29\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 41L8 36M12 41L16 36M84 29L80 24M84 29L88 24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"17\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3485",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-shoulderpole",
+  "title": {
+    "vi": "Nhịp chân và nhịp đòn gánh gặp lại khi nào?",
+    "en": "When do footsteps and pole motion line up again?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-shoulderpole",
+        "tone": "gold",
+        "label": {
+          "vi": "Đòn gánh đàn hồi",
+          "en": "Flexible carrying pole"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "blue",
+        "label": {
+          "vi": "Dao động lặp lại",
+          "en": "Repeating motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Mốc trùng nhau",
+          "en": "Coincident events"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đòn gánh tre có thể nhún lên xuống. Trong đoạn phim giả lập, mỗi chấm xanh đánh dấu lúc đầu đòn lên cao nhất, mỗi chấm cam là một bước chân.",
+        "en": "A bamboo pole can bounce. In this simulated clip teal dots mark the highest position of one end and orange dots mark footsteps."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hàng bắt đầu cùng lúc. Đỉnh dao động cách nhau 0,5 giây, các bước chân cách nhau 0,4 giây.",
+        "en": "Both rows start together. Peaks occur every 0.5 seconds and steps every 0.4 seconds."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai chấm thẳng cột là hai sự kiện cùng lúc. Hình không cho biết lực lên vai.",
+    "en": "Vertically aligned dots mark simultaneous events. The diagram does not measure shoulder force."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau mốc đầu, phải chờ bao lâu để hai sự kiện trùng lại lần đầu?",
+      "en": "After the start, how long until the first new coincidence?"
+    },
+    "choices": [
+      {
+        "vi": "2 giây",
+        "en": "2 seconds"
+      },
+      {
+        "vi": "0,1 giây",
+        "en": "0.1 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn chu kì dài 4 × 0,5 = 2 giây, vừa bằng năm khoảng bước 5 × 0,4. Chênh lệch hai chu kì không phải thời gian chờ.",
+      "en": "Four cycles take 4 × 0.5 = 2 seconds, matching five step intervals of 5 × 0.4. Their period difference is not the wait."
+    }
+  },
+  "apply": {
+    "vi": "Nếu khoảng bước thành 0,25 giây, vẽ lại hàng cam trong một giây. Đếm các mốc trùng sau lúc bắt đầu.",
+    "en": "Change the step interval to 0.25 seconds and redraw the orange row for one second. Count matches after the start."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3486",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-latent",
+  "title": {
+    "vi": "Đá trong thùng hàng còn hấp thụ được bao nhiêu nhiệt khi tan?",
+    "en": "How much more heat can the ice absorb by melting?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-latent",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt nóng chảy",
+          "en": "Latent heat of fusion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt đi vào thùng",
+          "en": "Heat entering the box"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Phần đá còn lại",
+          "en": "Remaining ice fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thùng ở chợ có cả nước và đá ở 0 °C. Nhiệt truyền vào có thể làm đá tan mà nhiệt độ hỗn hợp vẫn giữ ở 0 °C.",
+        "en": "A market cooler contains ice and water at 0 °C. Heat entering can melt ice while the mixture remains at 0 °C."
+      }
+    ],
+    [
+      {
+        "vi": "Sáu ô là sáu phần ban đầu, mỗi phần 100 g. Hai ô cam đã tan. Bốn ô xanh còn là đá. Lấy nhiệt nóng chảy riêng là 334 kJ mỗi kg.",
+        "en": "Each of six original portions is 100 g. Two orange portions melted. Four teal portions remain solid. Use 334 kJ per kilogram for fusion."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử toàn bộ nhiệt nhận thêm dùng để làm tan đá còn lại.",
+    "en": "Assume all further heat goes into melting the remaining ice."
+  },
+  "check": {
+    "question": {
+      "vi": "Cần thêm bao nhiêu nhiệt để tan hết đá?",
+      "en": "How much more heat melts all the remaining ice?"
+    },
+    "choices": [
+      {
+        "vi": "133,6 kJ",
+        "en": "133.6 kJ"
+      },
+      {
+        "vi": "200,4 kJ",
+        "en": "200.4 kJ"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn phần nặng 400 g tức 0,4 kg. Nhân 0,4 với 334 được 133,6 kJ. Hai phần đã tan không tính lại.",
+      "en": "Four portions weigh 400 g or 0.4 kg. Multiply 0.4 by 334 for 133.6 kJ. Do not recount melted portions."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thùng nhận đều 33,4 kJ mỗi giờ, vẽ lại màu sáu ô sau hai giờ nữa.",
+    "en": "If the box gains 33.4 kJ each hour, recolour the six cells after two more hours."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15h12v30h-12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 15h12v30h-12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 15h12v30h-12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 15h12v30h-12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 15h12v30h-12Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 15h12v30h-12Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
