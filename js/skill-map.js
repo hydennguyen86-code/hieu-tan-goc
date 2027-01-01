@@ -1261,6 +1261,8 @@
     S('b8-ec-components', 'b8-ecosystem', 'quần thể, quần xã, hệ sinh thái và ba nhóm sinh vật', 'levels of organisation and ecosystem roles', 'p-roles p-ecosystem p-no-decomposers a-compost a-levels-link'),
     S('b8-ec-chains', 'b8-ecosystem', 'chuỗi thức ăn, chiều mũi tên và bậc tiêu thụ', 'food chains, arrow direction and consumer levels', 'c-arrow p-arrow-error p-pond-order p-level a-photosynthesis'),
     S('b8-ec-web-balance', 'b8-ecosystem', 'lưới thức ăn, cân bằng tự nhiên và đa dạng sinh học', 'food webs, natural balance and biodiversity', 'c-spray p-no-frogs a-natural-enemy a-diverse b8-eco-whatif-drought-rice'),
+    S('b8-ke-why', 'b8-otter-river', 'vì sao rái cá quay về con sông giữa thành phố', 'why wild otters came back to a city river after thirty years', 'b8ke-c1 b8ke-p1 b8ke-p2 b8ke-p3 b8ke-a1'),
+    S('b8-ke-act', 'b8-otter-river', 'tính lượng cá mấy đàn rái cá cần, đọc bảng bốn khúc sông và chọn khúc hợp', 'working out how much fish several otter families need, reading a table of four river stretches and choosing one', 'b8ke-c2 b8ke-p4 b8ke-p5 b8ke-p6 b8ke-a2 b8ke-a3'),
     S('b8-en-balance', 'b8-environment', 'cân bằng tự nhiên và khống chế sinh học', 'natural balance and biological control', 'b8-en-c1 b8-en-p1 b8-en-p2 b8-en-a1 b8-en-whatif-duck-snails'),
     S('b8-en-impact', 'b8-environment', 'tác động của con người, ô nhiễm và biến đổi khí hậu', 'human impact, pollution and climate change', 'b8-en-c2 b8-en-p4 b8-en-p6 b8-en-a4 b8-en-err-instant-recovery'),
     S('b8-aq-read', 'b8-air-quality', 'đọc biểu đồ VN_AQI theo giờ và xếp chỉ số vào đúng mức', 'reading hourly VN_AQI charts and placing readings in bands', 'b8aq-p1 b8aq-p2 b8aq-a1 b8aq-a3'),
