@@ -1359,6 +1359,8 @@
     S('p8-ce-use', 'p8-current-effects', 'lợi ích, tác hại và an toàn khi dùng điện', 'benefits, harms and electrical safety', 'p8ce-p2 p8ce-p4 p8ce-a1 p8ce-a3'),
     S('p8-me-connect', 'p8-meters', 'mắc ampe kế nối tiếp, vôn kế song song', 'connecting ammeters in series and voltmeters in parallel', 'p8me-chk1 p8me-p1 p8me-p3 p8me-p4'),
     S('p8-me-values', 'p8-meters', 'đơn vị, số ghi trên thiết bị và điện áp an toàn', 'units, device ratings and safe voltage', 'p8me-p2 p8me-a1 p8me-a2 p8me-a3'),
+    S('p8-dt-why', 'p8-battery-flip', 'vì sao đồ chơi ba viên pin lắp ngược một viên vẫn chạy mà yếu', 'why a three-cell toy still runs, only weakly, with one cell put in backwards', 'p8dt-c1 p8dt-p1 p8dt-p2 p8dt-p3 p8dt-a1'),
+    S('p8-dt-act', 'p8-battery-flip', 'tính hiệu điện thế của hộp pin có một viên lắp ngược, đọc bảng bốn hộp pin và chọn hộp hợp', 'working out the total voltage of a box with one reversed cell, reading a table of four battery boxes and choosing one', 'p8dt-c2 p8dt-p4 p8dt-p5 p8dt-p6 p8dt-a2 p8dt-a3'),
     S('p8-te-internal', 'p8-thermal-energy', 'nội năng và chuyển động phân tử', 'internal energy and particle motion', 'p8te-chk1 p8te-p1 p8te-a1 p8te-a2'),
     S('p8-te-measure', 'p8-thermal-energy', 'năng lượng nhiệt theo lượng chất và cách đo', 'thermal energy, amount of matter and measuring it', 'p8te-p2 p8te-p3 p8te-p4 p8te-a3'),
     S('p8-bm-balance', 'p8-bath-mix', 'cân bằng nhiệt khi pha nước nóng lạnh, lập phương trình', 'heat balance when mixing hot and cold water, with an equation', 'p8bm-w1 p8bm-p1 p8bm-p2 p8bm-p4 p8bm-p5 p8bm-a2'),
