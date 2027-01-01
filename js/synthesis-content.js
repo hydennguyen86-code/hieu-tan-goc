@@ -127864,5 +127864,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 14H42M36 8L42 14L36 20M58 46H80M74 40L80 46L74 52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"14\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"14\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"46\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/><path d=\"M50 22V38\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3898",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-epidemic",
+  "title": {
+    "vi": "Nơi ghi nhận nhiều ca hơn có tỉ lệ cao hơn không?",
+    "en": "Does a larger case count mean a higher proportion?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-epidemic",
+        "tone": "gold",
+        "label": {
+          "vi": "Bản tin giả định",
+          "en": "Fictional bulletin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Quy mô nhóm",
+          "en": "Group size"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ cùng kỳ",
+          "en": "Same period comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai khu phố trong trò chơi ghi số người có báo cáo mới trong cùng một tuần. Mỗi người chỉ tính một lần.",
+        "en": "Two fictional districts count newly reported people in the same week. Each person counts once."
+      }
+    ],
+    [
+      {
+        "vi": "So số người được ghi nhận với tổng số người trong chính khu phố đó.",
+        "en": "Divide the reported count by the population of its own district."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh trên có 4 người được ghi nhận trong 20 người. Thanh dưới có 6 trong 40. Màu cam là phần được ghi nhận.",
+    "en": "Orange indicates reports. The upper bar shows four of twenty people and the lower six of forty."
+  },
+  "check": {
+    "question": {
+      "vi": "Khu nào có tỉ lệ được ghi nhận cao hơn?",
+      "en": "Which district has the higher reported proportion?"
+    },
+    "choices": [
+      {
+        "vi": "Khu dưới.",
+        "en": "Lower district."
+      },
+      {
+        "vi": "Khu trên.",
+        "en": "Upper district."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bốn trong 20 là 20%, còn sáu trong 40 là 15%. Tỉ lệ báo cáo chưa cho biết mọi trường hợp chưa ghi nhận.",
+      "en": "Four of twenty is 20% and six of forty is 15%. Reports alone cannot count unreported cases."
+    }
+  },
+  "apply": {
+    "vi": "Gộp hai khu không trùng người. Tính tỉ lệ chung rồi giải thích vì sao lấy trung bình đơn giản của hai phần trăm lại sai.",
+    "en": "Pool the disjoint groups. Find the combined proportion and explain why a simple average of the percentages fails."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H50V22H10ZM10 36H90V48H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H18V22H10ZM10 36H22V48H10Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3899",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-ulcer",
+  "title": {
+    "vi": "Biết độ acid đã đủ mô tả lớp bảo vệ chưa?",
+    "en": "Does acidity alone describe the protective layer?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-ulcer",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp nhầy dạ dày",
+          "en": "Stomach mucus"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-ph",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ acid của dịch",
+          "en": "Fluid acidity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "So từng yếu tố",
+          "en": "Compare one factor at a time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình dạ dày, độ acid của dịch và trạng thái lớp nhầy là hai thông tin riêng.",
+        "en": "In a stomach model fluid acidity and mucus condition are distinct pieces of information."
+      }
+    ],
+    [
+      {
+        "vi": "Để so hai lớp phủ ở cùng độ acid, tìm hai hàng giống nhau ở cột pH nhưng khác ở cột lớp phủ.",
+        "en": "To compare coatings at equal acidity find rows matching in pH but differing in coating."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba hàng A, B, C từ trên xuống. Cột trái cam là pH 2, xanh là pH 4. Cột phải cam là lớp mỏng, xanh là lớp dày. Đây là thẻ mô phỏng.",
+    "en": "Rows A, B, C run downward. Left orange means pH 2 and teal pH 4. Right orange means thin and teal thick. These are model cards."
+  },
+  "check": {
+    "question": {
+      "vi": "Cặp nào chỉ khác độ dày lớp phủ?",
+      "en": "Which pair differs only in coating thickness?"
+    },
+    "choices": [
+      {
+        "vi": "A và C",
+        "en": "A and C"
+      },
+      {
+        "vi": "A và B",
+        "en": "A and B"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "A và C cùng pH 2. So A với B sẽ thay đổi cả hai yếu tố.",
+      "en": "A and C share pH 2. Comparing A with B changes both factors."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hàng D cho tổ hợp còn thiếu. Chỉ ra hai cặp có thể dùng để so pH khi giữ nguyên độ dày lớp phủ.",
+    "en": "Draw the missing combination as row D. Find two pairs for comparing pH at fixed coating thickness."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10ZM10 23H90M10 36H90M50 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"16\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"43\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3900",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-mutation",
+  "title": {
+    "vi": "Phát hiện thay đổi có đồng nghĩa biết tác động?",
+    "en": "Does spotting a change reveal its effect?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-mutation",
+        "tone": "gold",
+        "label": {
+          "vi": "Biến đổi trong DNA",
+          "en": "DNA change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân nhóm bằng chứng",
+          "en": "Group evidence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Trạng thái chưa biết",
+          "en": "Unknown status"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một thay đổi trong DNA không tự cho biết liệu đặc điểm đang quan sát có thay đổi hay không.",
+        "en": "A DNA difference alone does not tell us whether the observed trait changes."
+      }
+    ],
+    [
+      {
+        "vi": "Tách những hồ sơ đã có thông tin về đặc điểm khỏi hồ sơ chỉ ghi nhận thay đổi DNA.",
+        "en": "Separate records with trait data from those reporting only a DNA difference."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc từ trái sang phải. Tại chấm cam đã biết có thay đổi DNA. Nhánh trên có dữ liệu đặc điểm, nhánh xám chưa có.",
+    "en": "Read left to right. Orange marks a known DNA difference. The upper branch has trait data and the grey branch lacks it."
+  },
+  "check": {
+    "question": {
+      "vi": "Có thể xếp nhánh xám vào nhóm chắc chắn không có tác động không?",
+      "en": "Can grey be classified as definitely having no effect?"
+    },
+    "choices": [
+      {
+        "vi": "Chưa thể vì thiếu dữ liệu.",
+        "en": "No, evidence is missing."
+      },
+      {
+        "vi": "Có vì không ghi tác động.",
+        "en": "Yes, no effect was recorded."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chưa quan sát và đã quan sát nhưng không thấy khác biệt là hai tình huống khác nhau.",
+      "en": "Not observing and observing no difference are distinct situations."
+    }
+  },
+  "apply": {
+    "vi": "Tách nhánh trên thành hai ô ghi có và không thấy khác biệt trong đặc điểm đã xét. Giải thích vì sao vẫn cần ô xám.",
+    "en": "Split the upper branch into observed difference and no observed difference for the trait. Explain why grey still matters."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 28H44L75 12M44 28L75 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"28\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"28\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"12\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"46\" r=\"6\" fill=\"#94a3b8\"/></svg>"
+  }
 }
 ];
