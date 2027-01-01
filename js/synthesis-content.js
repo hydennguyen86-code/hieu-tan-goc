@@ -125752,5 +125752,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V51H93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"11\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"19\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"31\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"65\" cy=\"19\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"43\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3874",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-heatstroke",
+  "title": {
+    "vi": "Cùng lượng nước ban đầu, khăn nào mất nhiều nhiệt do bay hơi hơn?",
+    "en": "With equal starting water, which cloth loses more heat by evaporation?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-heatstroke",
+        "tone": "gold",
+        "label": {
+          "vi": "Mồ hôi và sự bay hơi",
+          "en": "Sweat and evaporation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt hóa hơi",
+          "en": "Heat of vaporisation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Cân bằng khối lượng",
+          "en": "Mass balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mồ hôi bay hơi lấy nhiệt từ xung quanh. Dùng hai khăn ẩm để mô hình hóa riêng cơ chế này.",
+        "en": "Evaporating sweat takes heat from its surroundings. Two damp cloths model this mechanism alone."
+      }
+    ],
+    [
+      {
+        "vi": "Giả sử chỉ bay hơi làm mất nước và mỗi gam bay hơi cần cùng nhiệt lượng. So lượng nước đã mất.",
+        "en": "Assume only evaporation removes water and each gram needs the same heat. Compare water lost."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi khăn ban đầu có 8 g nước. Phần lam còn lại ở khăn trên là 2 g, khăn dưới là 6 g. Cam là phần bay hơi.",
+    "en": "Each cloth starts with 8 g of water. Blue shows 2 g left above and 6 g below. Orange shows evaporation."
+  },
+  "check": {
+    "question": {
+      "vi": "Khăn trên cần nhiệt cho bay hơi gấp mấy lần khăn dưới?",
+      "en": "How many times as much heat does evaporation require for the upper cloth?"
+    },
+    "choices": [
+      {
+        "vi": "Gấp bốn",
+        "en": "Four times"
+      },
+      {
+        "vi": "Gấp ba",
+        "en": "Three times"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trên bay hơi 6 g, dưới bay hơi 2 g. Tỉ số là 6 chia 2.",
+      "en": "The upper cloth loses 6 g by evaporation and the lower 2 g. Their ratio is six divided by two."
+    }
+  },
+  "apply": {
+    "vi": "Nếu trong 6 g nước mất ở khăn trên có 2 g nhỏ xuống bàn, vẽ lại thanh bằng ba màu. Tỉ số nhiệt hóa hơi thay đổi thế nào?",
+    "en": "If 2 of the upper 6 g dripped onto the table, redraw its bar in three colours. How does the heat ratio change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H88V24H8ZM8 36H88V48H8Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 12H68V24H8ZM8 36H28V48H8Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3875",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-fireproof",
+  "title": {
+    "vi": "Nhiều cặn hơn có nghĩa là giữ lại tỉ lệ lớn hơn?",
+    "en": "Does more residue mean a larger retained fraction?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-fireproof",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp than bảo vệ",
+          "en": "Protective char"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Vật liệu polymer",
+          "en": "Polymer materials"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ chất rắn còn lại",
+          "en": "Residual solid fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một số vật liệu polymer có thể tạo lớp than cản truyền nhiệt. Hai mẫu ban đầu không nhất thiết nặng bằng nhau.",
+        "en": "Some polymers form char that impedes heat transfer. Starting masses may differ."
+      }
+    ],
+    [
+      {
+        "vi": "Chia khối lượng cặn cho khối lượng mẫu ban đầu. Tỉ lệ này chỉ mô tả lượng cặn.",
+        "en": "Divide residue mass by starting mass. This fraction describes residue yield alone."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu mô phỏng. Thanh trên từ 10 g còn 6 g, thanh dưới từ 16 g còn 8 g. Phần xám là cặn.",
+    "en": "Simulated data. Top starts at 10 g and leaves 6 g. Bottom starts at 16 g and leaves 8 g. Grey marks residue."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào có tỉ lệ cặn cao hơn?",
+      "en": "Which has the higher residue fraction?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu trên.",
+        "en": "Top sample."
+      },
+      {
+        "vi": "Mẫu dưới.",
+        "en": "Bottom sample."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mẫu trên còn 60%, mẫu dưới còn 50%. Khối lượng cặn riêng lẻ chưa cho biết khả năng cách nhiệt.",
+      "en": "Top retains 60% and bottom 50%. Residue mass alone does not establish insulation performance."
+    }
+  },
+  "apply": {
+    "vi": "Quy hai mẫu về 100 g với cùng tỉ lệ đã cho. Cần thêm số đo nhiệt độ ở phía nào của tấm vải để so nhiệt truyền qua?",
+    "en": "Scale both samples to 100 g at the given fractions. On which side of the cloth would you compare temperatures to assess transmitted heat?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H58V24H8ZM8 36H88V50H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 10H38V24H8ZM8 36H48V50H8Z\" fill=\"#475569\" stroke=\"#475569\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3876",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-lacquer",
+  "title": {
+    "vi": "Sơn đóng rắn mà số cân vẫn đứng yên được không?",
+    "en": "Can lacquer harden without a net mass change?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-lacquer",
+        "tone": "gold",
+        "label": {
+          "vi": "Sơn ta đóng rắn",
+          "en": "Lacquer curing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-conservation",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi với không khí",
+          "en": "Exchange with air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Tìm lượng chưa biết",
+          "en": "Find the unknown amount"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi màng sơn hình thành, oxygen có thể tham gia phản ứng trong khi một số chất bay hơi ra ngoài.",
+        "en": "As lacquer cures, oxygen can take part in reactions while volatile substances escape."
+      }
+    ],
+    [
+      {
+        "vi": "Chỉ cân lớp sơn thì phải cộng lượng đi vào và trừ lượng đi ra. Hai dòng có thể bù nhau.",
+        "en": "For the film alone add incoming mass and subtract outgoing mass. The flows can balance."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên xuống là phần nhận thêm, mũi tên lên là phần thoát ra. Số liệu giả định chỉ xét hai dòng này.",
+    "en": "Down marks incoming mass and up marks escaping mass. The fictional balance includes only these two flows."
+  },
+  "check": {
+    "question": {
+      "vi": "Màng sơn từ 50 g còn 49 g dù nhận thêm 2 g. Bao nhiêu gam đã thoát ra?",
+      "en": "A film starts at 50 g and ends at 49 g despite gaining 2 g. How much escaped?"
+    },
+    "choices": [
+      {
+        "vi": "3 g",
+        "en": "3 g"
+      },
+      {
+        "vi": "1 g",
+        "en": "1 g"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Vì 50 + 2 − 3 = 49. Chênh lệch hai lần cân chỉ cho biết mức giảm ròng.",
+      "en": "Since 50 + 2 − 3 = 49, the difference between weighings shows only net loss."
+    }
+  },
+  "apply": {
+    "vi": "Giữ dòng vào 2 g. Chọn dòng ra để số cân không đổi rồi giải thích vì sao điều đó không chứng minh phản ứng đã dừng.",
+    "en": "Keep inflow at 2 g. Choose an outflow that leaves the reading unchanged. Why would this not prove that reactions stopped?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 33H90V48H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 7V29M22 23L28 29L34 23M69 29V7M63 13L69 7L75 13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
