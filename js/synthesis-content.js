@@ -125224,5 +125224,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 30H45M27 12V48M55 30H91M73 12V48\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"48\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"9\" cy=\"30\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"73\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"48\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"55\" cy=\"30\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"91\" cy=\"30\" r=\"5\" fill=\"#2563eb\"/></svg>"
   }
+},
+{
+  "id": "s3868",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-blood-match",
+  "title": {
+    "vi": "Nhiều thẻ nhóm A hơn có nghĩa tỉ lệ cao hơn?",
+    "en": "Do more group A cards mean a higher share?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-blood-match",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhãn nhóm máu ABO",
+          "en": "ABO group labels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Tỉ lệ trong bộ thẻ",
+          "en": "Share within a deck"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Chiều dài thanh",
+          "en": "Bar length"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong trò chơi ABO, thẻ nhóm A được đếm riêng với thẻ AB dù cả hai cùng có dấu A.",
+        "en": "In this ABO game group A cards are counted separately from AB cards even though both carry the A marker."
+      }
+    ],
+    [
+      {
+        "vi": "Muốn so tỉ lệ, chia số thẻ nhóm A cho số thẻ trong chính bộ đó.",
+        "en": "For a fair share comparison divide the A count by the size of its own deck."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu cam chỉ nhóm A. Bộ trên có 4 trong 8 thẻ, bộ dưới có 6 trong 16 thẻ. Đây là hai bộ thẻ giả định.",
+    "en": "Orange marks group A. The upper deck has four of eight cards and the lower six of sixteen. Both decks are fictional."
+  },
+  "check": {
+    "question": {
+      "vi": "Bộ nào có tỉ lệ nhóm A cao hơn?",
+      "en": "Which deck has a higher group A share?"
+    },
+    "choices": [
+      {
+        "vi": "Bộ dưới.",
+        "en": "Lower deck."
+      },
+      {
+        "vi": "Bộ trên.",
+        "en": "Upper deck."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bộ trên có 50% thẻ A, bộ dưới có 37,5%. Đoạn cam dài hơn chỉ cho biết số lượng lớn hơn.",
+      "en": "The upper share is 50% and the lower 37.5%. A longer orange segment shows a larger count only."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai thanh cùng dài 8 cm để mỗi thanh biểu diễn 100%. Đoạn cam của mỗi thanh dài bao nhiêu?",
+    "en": "Redraw both bars 8 cm long to represent 100% each. How long is each orange segment?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H50V22H10ZM10 36H90V48H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H30V22H10ZM10 36H40V48H10Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3869",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-cytoplasmic",
+  "title": {
+    "vi": "Đổi vai hai cây, dấu lục lạp có đổi không?",
+    "en": "Does swapping plant roles change the chloroplast marker?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-cytoplasmic",
+        "tone": "gold",
+        "label": {
+          "vi": "DNA ngoài nhân",
+          "en": "Extranuclear DNA"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Lục lạp của cây",
+          "en": "Plant chloroplasts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "So hai hàng đảo vai",
+          "en": "Compare reciprocal rows"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lục lạp thực hiện quang hợp và có DNA riêng. Xét một loài giả định chỉ nhận lục lạp từ cây mẹ.",
+        "en": "Chloroplasts perform photosynthesis and have their own DNA. Consider a model species inheriting chloroplasts only from the maternal plant."
+      }
+    ],
+    [
+      {
+        "vi": "Giữ nguyên hai cây nhưng đổi cây cho noãn và cây cho phấn. Đối chiếu dấu lục lạp ở cây con.",
+        "en": "Keep the same two plants but switch which supplies ovules and which supplies pollen. Compare offspring chloroplast markers."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trái sang phải là cây cho noãn, cây cho phấn và cây con. Màu là mã DNA lục lạp, không phải màu lá.",
+    "en": "Left to right are the ovule parent, pollen parent and offspring. Colours code chloroplast DNA, not leaf colour."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng dưới cho biết cây con mang dấu của cây nào?",
+      "en": "Whose marker appears in the bottom offspring?"
+    },
+    "choices": [
+      {
+        "vi": "Cây cho noãn màu cam.",
+        "en": "Orange ovule parent."
+      },
+      {
+        "vi": "Cây cho phấn màu xanh.",
+        "en": "Teal pollen parent."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trong mô hình này dấu đi theo cột đầu. Không thể áp dụng quy tắc đó cho mọi gene trong nhân.",
+      "en": "Here the marker follows the first column. That rule cannot be extended to all nuclear genes."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ở một loài giả định khác lục lạp chỉ theo phấn, hãy vẽ lại hai chấm cuối. Cột nào sẽ dự báo đúng cả hai hàng?",
+    "en": "In another model species chloroplasts come only through pollen. Redraw both final dots. Which column now predicts both rows?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"12\" cy=\"15\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"15\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"45\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"45\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"15\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"45\" r=\"6\" fill=\"#c2410c\"/><path d=\"M47 15H69M63 10L69 15L63 20M47 45H69M63 40L69 45L63 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3870",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-sex-linked",
+  "title": {
+    "vi": "Hai tế bào có tổng cộng mấy bản gene trên X?",
+    "en": "How many copies of an X gene are in two cells? "
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-sex-linked",
+        "tone": "gold",
+        "label": {
+          "vi": "Gene trên X",
+          "en": "X gene"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-chromosome",
+        "tone": "blue",
+        "label": {
+          "vi": "Cặp nhiễm sắc thể",
+          "en": "Chromosome pair"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm theo cột",
+          "en": "Count by column"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét một gene có một vị trí trên X và không có vị trí tương ứng trên Y.",
+        "en": "Consider a gene with one locus on X and no counterpart on Y."
+      }
+    ],
+    [
+      {
+        "vi": "Đếm bản DNA trong hai tế bào cơ thể trước khi nhân đôi. Số cặp nhiễm sắc thể không phải số bản gene.",
+        "en": "Count DNA copies in two body cells before replication. Pair count is not gene copy count."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là XX, phải là XY. Thanh xanh là X, thanh xám là Y. Chấm cam đánh dấu vị trí gene, không biểu thị hoạt động.",
+    "en": "Left is XX and right XY. Teal bars are X and grey is Y. Orange marks a gene location, not activity."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai tế bào trong hình có tổng cộng mấy bản gene đang xét?",
+      "en": "How many copies of the specified gene appear across the two cells?"
+    },
+    "choices": [
+      {
+        "vi": "3",
+        "en": "3"
+      },
+      {
+        "vi": "4",
+        "en": "4"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "XX có hai vị trí, XY có một. Đếm đủ bốn thanh sẽ tính nhầm cả Y.",
+      "en": "XX has two sites and XY has one. Counting all four bars would wrongly include Y."
+    }
+  },
+  "apply": {
+    "vi": "Đổi sang gene có một vị trí trên mỗi nhiễm sắc thể của một cặp thường. Vẽ lại hai cặp và đếm số bản trước nhân đôi.",
+    "en": "Switch to a gene present once on each member of an autosomal pair. Draw both pairs and count copies before replication."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 9V51M30 9V51M62 9V51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 9V31\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"41\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"41\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"41\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
