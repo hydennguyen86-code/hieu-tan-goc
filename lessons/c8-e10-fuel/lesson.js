@@ -420,7 +420,7 @@
           {
             type: 'callout',
             kind: 'warning',
-            text: q('Xăng và hơi xăng dễ cháy; trẻ không cầm, ngửi hay pha; tắt máy, không bật lửa ở cây xăng; dính xăng rửa nước, xà bông rồi báo người lớn.', 'Petrol and vapor ignite easily; kids must not touch, sniff, or mix it; cut engines, no flames at pumps; wash spills with soap and tell an adult.')
+            text: q('Xăng và hơi xăng dễ cháy; trẻ không cầm, ngửi hay pha; tắt máy, không bật lửa ở cây xăng; dính xăng: báo người lớn, thay đồ, rửa xà bông.', 'Petrol and vapor ignite easily; kids must not touch, sniff, or mix it; cut engines, no flames at pumps; if splashed, tell an adult, change clothes, and wash with soap.')
           },
           {
             type: 'check',

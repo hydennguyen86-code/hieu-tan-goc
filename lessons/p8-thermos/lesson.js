@@ -427,10 +427,7 @@
           {
             type: 'callout',
             kind: 'warning',
-            text: q(
-              'Nước sôi để người lớn rót; không ghé mặt vô miệng phích; phích vỡ thì đứng yên gọi người lớn, đừng nhặt mảnh thuỷ tinh.',
-              'Let adults pour boiling water; keep your face away from the mouth; if a flask breaks, stay put and call an adult.'
-            )
+            text: q('Để người lớn rót nước sôi; không ghé mặt vô miệng phích; phích vỡ đừng nhặt mảnh thuỷ tinh; phỏng thì xả nước mát, gọi người lớn.', 'Let adults pour boiling water; keep your face away from the mouth; never pick up broken glass; cool a scald under running water and call an adult.')
           },
           {
             type: 'check',
@@ -608,8 +605,8 @@
               }
             ],
             explain: q(
-              'Khi không khí lọt vô khe giữa hai lớp thuỷ tinh, khoảng chân không không còn nữa. Nhiệt năng truyền qua khe trở lại bằng dẫn nhiệt và đối lưu nên nước nguội mau hơn hẳn.',
-              'Once air enters the gap between glass walls, the vacuum is lost. Conduction and convection cross the gap again, so the water cools much faster.'
+              'Khi không khí lọt vô khe giữa hai lớp thuỷ tinh, khoảng chân không không còn nữa. Nhiệt năng truyền qua khe trở lại bằng dẫn nhiệt và đối lưu nên nước nguội mau hơn hẳn. Phích đã nứt thì bỏ, đừng rót nước sôi vô vì ruột có thể vỡ.',
+              'Once air enters the gap between glass walls, the vacuum is lost. Conduction and convection cross the gap again, so the water cools much faster. Throw a cracked flask away; never pour boiling water in, as the liner may shatter.'
             )
           },
           {
@@ -811,8 +808,8 @@
               'Don\'t lean close! Fresh boiling water sends hot steam straight up that can scald your face and eyes. Step back now, and when the thermos is empty and cool we\'ll ask Grandma to tilt it so you can look safely.'
             ),
             explain: q(
-              'Câu trả lời cần nêu đủ ba ý: ngăn em vì hơi nước nóng gây phỏng mặt và mắt, nhắc đứng xa, và hẹn chờ phích trống, nguội rồi nhờ bà cầm cho xem.',
-              'A complete answer covers three points: stop them due to steam scalds to face and eyes, ask them to step back, and wait until the flask is empty and cool with Grandma holding it.'
+              'Câu trả lời cần nêu đủ ba ý: ngăn em vì hơi nước nóng gây phỏng mặt và mắt, nhắc đứng xa, và hẹn chờ phích trống, nguội rồi nhờ bà cầm cho xem. Lỡ bị phỏng thì xả nước mát 15–20 phút, không chườm đá, báo người lớn ngay.',
+              'A complete answer covers three points: stop them due to steam scalds to face and eyes, ask them to step back, and wait until the flask is empty and cool with Grandma holding it. For a scald, run cool water over it for 15–20 minutes, use no ice, and tell an adult at once.'
             )
           }
         ],

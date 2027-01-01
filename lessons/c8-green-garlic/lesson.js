@@ -435,8 +435,7 @@
           },
           {
             type: 'callout', kind: 'warning',
-            text: q('Giấm đậm làm cay mắt, xót da nên để người lớn rót; không nếm hũ lạ; dao cắt tỏi để người lớn cầm.',
-              'Strong vinegar stings eyes and skin, so let an adult pour; never taste unknown jars; let an adult handle knives.')
+            text: q('Giấm đậm làm cay mắt, xót da nên để người lớn rót; không nếm hũ lạ, không chắc thì bỏ; dao cắt tỏi để người lớn cầm.', 'Strong vinegar stings eyes and skin, so let an adult pour; never taste unknown jars, and if unsure throw it out; let an adult handle knives.')
           },
           {
             type: 'check',
@@ -629,8 +628,8 @@
               [q('Nắp hũ phải đậy quá chặt nên không khí không vào; mở hé nắp hũ phải ra rồi chờ thêm nửa tháng xem có xanh không', 'The right lid was too tight for air; crack the right lid open and wait two more weeks to see if it turns green'),
                 q('Đề có nói nắp hai hũ khác nhau không? Con đọc lại coi hũ phải bị làm gì thêm?', 'Does the question say the lids differ? Read again: what else was done to the right jar?')]
             ],
-            q('Châm nhiều nước làm nồng độ acetic acid giảm mạnh nên không đủ mở ngăn tế bào. Muốn kiểm chắc, ngâm nhiều hũ cùng bao tỏi, chia đôi giấm nguyên và giấm pha nước, để cùng chỗ và đếm tép xanh mỗi ngày.',
-              'Adding lots of water drops acetic acid concentration too low. To test it cleanly, soak several jars from one garlic bag—half neat vinegar, half diluted as before—side by side and count green cloves daily.'),
+            q('Châm nhiều nước làm nồng độ acetic acid giảm mạnh nên không đủ mở ngăn tế bào. Muốn kiểm chắc, ngâm nhiều hũ cùng bao tỏi, chia đôi giấm nguyên và giấm pha nước, để cùng chỗ và đếm tép xanh mỗi ngày. Các hũ thử dán nhãn không ăn: giấm pha loãng không đủ chua để giữ tỏi an toàn.',
+              'Adding lots of water drops acetic acid concentration too low. To test it cleanly, soak several jars from one garlic bag—half neat vinegar, half diluted as before—side by side and count green cloves daily. Label the test jars do not eat: watered vinegar is not sour enough to keep garlic safe.'),
             {
               svg: figA1,
               alt: q('Hai hũ tỏi: hũ trái ngâm giấm có tép xanh ngọc, hũ phải pha nhiều nước có tép trắng, bên phải có dấu hỏi.',
@@ -668,12 +667,10 @@
             points: [
               q('Đừng nếm để thử xem thức ăn còn tốt hay đã hư.', 'Never taste food just to test whether it has spoiled.'),
               q('Màu xanh có thể do phản ứng tự nhiên, nhưng nhìn màu không biết tốt hay hư.', 'Green can be natural, yet colour alone cannot tell safe from spoiled.'),
-              q('Đưa người lớn coi ngày làm, mùi, mốc, nhớt rồi người lớn quyết định.', 'Let an adult check date, smell, mould, or slime and decide.')
+              q('Đưa người lớn coi; không rõ cách làm hay thấy mốc, nhớt, mùi lạ thì bỏ cả hũ.', 'Show an adult; if the recipe is unknown or you see mould, slime, or odd smell, bin it.')
             ],
-            model: q('Đừng bốc nếm thử nhé em! Tỏi hoá xanh có thể chỉ là phản ứng tự nhiên với giấm, nhưng nhìn màu không biết được hũ này còn tốt hay đã hư. Mình đem cho người lớn coi ngày làm, mùi, coi có mốc hay nhớt không rồi người lớn quyết định.',
-              'Do not taste it to check! Garlic can turn green naturally in vinegar, yet colour alone cannot tell whether a jar is still good or spoiled. Bring it to an adult to check the date, smell, mould, or slime and decide.'),
-            explain: q('Câu trả lời tốt nêu đủ ba ý: không nếm để thử; màu xanh có thể tự nhiên nhưng nhìn màu không biết còn tốt hay hư; nhờ người lớn kiểm ngày làm, mùi, mốc, nhớt để quyết định.',
-              'A strong answer covers all three points: do not taste to test, green can be natural yet colour cannot prove safety, and let an adult check date, smell, mould, and slime to decide.')
+            model: q('Đừng nếm thử nhé em! Tỏi hoá xanh có thể chỉ do phản ứng tự nhiên với giấm, nhưng nhìn màu không biết hũ còn tốt không. Có chất độc không mùi, không vị. Mình đưa người lớn coi; không chắc hũ làm đúng cách thì bỏ luôn.', 'Do not taste it! Garlic can turn green naturally in vinegar, yet colour cannot tell whether a jar is good. Some toxins have no smell or taste. Show an adult; if nobody is sure it was made properly, throw it all out.'),
+            explain: q('Câu trả lời tốt nêu đủ ba ý: không nếm để thử; màu xanh có thể tự nhiên nhưng nhìn màu không biết còn tốt hay hư; đưa người lớn coi, không chắc thì bỏ, vì chất độc có thể không mùi, không vị.', 'A strong answer covers all three points: do not taste to test; green can be natural yet colour cannot prove safety; show an adult and throw it out if unsure, since a toxin may have no smell or taste.')
           }
         ],
         mission: q(
