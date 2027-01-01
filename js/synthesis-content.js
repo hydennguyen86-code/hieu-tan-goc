@@ -124696,5 +124696,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 20L90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20L50 25L90 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3862",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-numb",
+  "title": {
+    "vi": "Tín hiệu đến muộn hay nhịp gửi chậm đi?",
+    "en": "Delayed arrival or slower sending rhythm?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-numb",
+        "tone": "gold",
+        "label": {
+          "vi": "Tín hiệu thần kinh",
+          "en": "Nerve signals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Truyền dọc đường dây",
+          "en": "Travel along a line"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng thời gian",
+          "en": "Time intervals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Để phân biệt tín hiệu đến muộn với tín hiệu thưa hơn, hãy dùng mô hình dây đèn thay cho dây thần kinh.",
+        "en": "Use a string of lights as a nerve analogy to distinguish a delay from less frequent signals."
+      }
+    ],
+    [
+      {
+        "vi": "Trên cùng trục thời gian, so hai chấm tương ứng để tìm độ trễ. So hai chấm cùng hàng để tìm khoảng lặp.",
+        "en": "Compare matching dots across rows for delay and consecutive dots within a row for spacing."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng xanh gửi ở giây 1, 5, 9. Hàng cam nhận ở giây 3, 7, 11. Đây là đồng hồ mô phỏng.",
+    "en": "Teal sends at seconds 1, 5, 9. Orange receives at seconds 3, 7, 11. Times are simulated."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng giữa hai lần nhận liên tiếp là bao lâu?",
+      "en": "How far apart are consecutive arrivals?"
+    },
+    "choices": [
+      {
+        "vi": "2 giây",
+        "en": "2 seconds"
+      },
+      {
+        "vi": "4 giây",
+        "en": "4 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi tín hiệu đến muộn 2 giây nhưng khoảng cách giữa hai lần nhận là 7 − 3 = 4 giây.",
+      "en": "Each signal arrives two seconds later but the gap between arrivals is 7 − 3 = 4 seconds."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nhịp gửi và tăng độ trễ cố định lên 3 giây. Ghi ba mốc nhận mới rồi so khoảng lặp.",
+    "en": "Keep the sending rhythm and increase the fixed delay to three seconds. Mark the three new arrival times and compare spacing."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 45H90M50 10V50\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"15\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"52\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3863",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-whole-body",
+  "title": {
+    "vi": "Hai đường nào cùng dẫn tới chiếc lá?",
+    "en": "Which two paths meet at a leaf?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-whole-body",
+        "tone": "gold",
+        "label": {
+          "vi": "Cây là một hệ thống",
+          "en": "Plant as a system"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-plant-water",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước từ rễ",
+          "en": "Water from roots"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đối chiếu nguồn vào",
+          "en": "Compare inputs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước đi từ rễ qua mạch gỗ tới lá. Carbon dioxide từ không khí đi vào lá chủ yếu qua khí khổng.",
+        "en": "Water travels from roots through xylem to leaves. Carbon dioxide enters mainly through stomata from the air."
+      }
+    ],
+    [
+      {
+        "vi": "Cả hai đều tham gia quang hợp nhưng đi theo hai đường khác nhau. Lập bảng nguồn và đường đi cho từng chất.",
+        "en": "Both participate in photosynthesis but take different routes. Tabulate source and route for each."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nhánh lam theo nước, nhánh cam theo CO₂. Chấm xanh là lá. Mũi tên phải chỉ quá trình tạo chất hữu cơ khi có ánh sáng.",
+    "en": "Blue tracks water and orange tracks CO₂. Teal marks the leaf. The right arrow represents organic matter production in light."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi khí khổng khép lại, đường nào đưa nguyên liệu từ không khí vào lá bị hạn chế trực tiếp?",
+      "en": "When stomata close, which route bringing material from air into the leaf is directly restricted?"
+    },
+    "choices": [
+      {
+        "vi": "Nhánh cam.",
+        "en": "Orange branch."
+      },
+      {
+        "vi": "Nhánh lam từ rễ.",
+        "en": "Blue branch from roots."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "CO₂ đi qua khí khổng. Khí khổng khép cũng hạn chế hơi nước thoát ra, một dòng chưa vẽ trên hình.",
+      "en": "CO₂ passes through stomata. Closure also limits water vapour loss, a flow omitted here."
+    }
+  },
+  "apply": {
+    "vi": "Thêm mũi tên hơi nước từ lá ra ngoài. Trong bảng, đánh dấu hai dòng qua khí khổng có chiều ngược nhau.",
+    "en": "Add a water vapour arrow out of the leaf. Mark the two opposite flows through stomata in the table."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H38L53 30H88M10 46H38L53 30M81 23L88 30L81 37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"14\" r=\"6\" fill=\"#2563eb\"/><circle cx=\"10\" cy=\"46\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"53\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3864",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-regulation",
+  "title": {
+    "vi": "Cùng tổng số bản phiên mã, tế bào có hoạt động giống nhau?",
+    "en": "Do equal transcript totals imply identical activity?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-regulation",
+        "tone": "gold",
+        "label": {
+          "vi": "Điều hòa biểu hiện gene",
+          "en": "Gene expression regulation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "blue",
+        "label": {
+          "vi": "Cột theo từng gene",
+          "en": "Bars by gene"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ trọng trong tổng",
+          "en": "Share of total"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai tế bào có thể mang cùng gene nhưng số bản phiên mã của từng gene khác nhau.",
+        "en": "Two cells may carry the same genes yet have different transcript counts for each."
+      }
+    ],
+    [
+      {
+        "vi": "Ghép cột theo tế bào và giữ màu cố định cho từng gene để so cơ cấu thay vì chỉ so tổng.",
+        "en": "Group bars by cell and keep gene colours fixed to compare composition as well as totals."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét hai gene giả định. Tế bào trái có 8 bản xanh và 2 cam. Tế bào phải có 4 xanh và 6 cam.",
+    "en": "Only two fictional genes are shown. Left has eight teal and two orange transcripts. Right has four teal and six orange."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở tế bào phải, gene cam chiếm bao nhiêu trong tổng hai loại bản phiên mã?",
+      "en": "In the right cell what share of these transcripts is orange?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "30%",
+        "en": "30%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Riêng tế bào phải có 6 trong 10 bản màu cam. Chia cho 20 sẽ dùng nhầm tổng cả hai tế bào.",
+      "en": "The right cell has six orange out of ten. Dividing by twenty would mix both cells."
+    }
+  },
+  "apply": {
+    "vi": "Cộng từng màu qua hai tế bào rồi vẽ một cặp cột chung. Thông tin nào về từng tế bào bị mất?",
+    "en": "Pool the two cells by colour and draw one pair of bars. Which information about individual cells disappears?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 50V10h12V50Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 50V40h12V50Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 50V30h12V50Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 50V20h12V50Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
