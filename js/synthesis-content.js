@@ -95392,5 +95392,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H92M8 44H92\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 9v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 9v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 9v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 37v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 37v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 37v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3529",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-deform",
+  "title": {
+    "vi": "Khi nào vành loa không còn giống lò xo lí tưởng?",
+    "en": "When does a speaker surround stop acting like an ideal spring?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-deform",
+        "tone": "gold",
+        "label": {
+          "vi": "Vành đàn hồi",
+          "en": "Elastic surround"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-oscillation",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực kéo về",
+          "en": "Restoring force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So mức tăng",
+          "en": "Compare increments"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vành mềm giúp đưa màng loa về vị trí cân bằng. Trong mô hình lò xo tuyến tính, tăng độ lệch thêm cùng một đoạn làm độ lớn lực kéo về tăng cùng một lượng.",
+        "en": "A flexible surround helps return the cone to equilibrium. In a linear spring model equal displacement increments give equal increases in restoring force magnitude."
+      }
+    ],
+    [
+      {
+        "vi": "Độ lệch từ trái sang phải là 0, 1, 2, 3, 4 mm. Độ lớn lực tương ứng là 0, 5, 10, 15, 17 đơn vị.",
+        "en": "Displacements are 0, 1, 2, 3 and 4 mm from left to right. Force magnitudes are 0, 5, 10, 15 and 17 units."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các điểm là dữ liệu mô phỏng. Chưa có dữ liệu khi bỏ lực.",
+    "en": "The points are simulated. There are no unloading measurements."
+  },
+  "check": {
+    "question": {
+      "vi": "Điểm nào đầu tiên lệch khỏi quy luật tăng 5 đơn vị mỗi milimét?",
+      "en": "Which point first departs from the rise of five units per millimetre?"
+    },
+    "choices": [
+      {
+        "vi": "4 mm",
+        "en": "4 mm"
+      },
+      {
+        "vi": "3 mm",
+        "en": "3 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ở 3 mm lực vẫn bằng 15. Tại 4 mm mô hình dự đoán 20 nhưng số đo chỉ là 17.",
+      "en": "At 3 mm the force is still 15. At 4 mm the model predicts 20 but the reading is 17."
+    }
+  },
+  "apply": {
+    "vi": "Kéo dài đoạn thẳng đầu trên giấy. Đánh dấu khoảng cách giữa điểm dự đoán và điểm ghi nhận ở 4 mm.",
+    "en": "Extend the initial straight line on paper. Mark the gap between prediction and observation at 4 mm."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L30 40L50 30L70 20L90 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"40\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"20\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3530",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-timbre",
+  "title": {
+    "vi": "Loa có giữ nguyên tỉ lệ các hoạ âm không?",
+    "en": "Does a speaker preserve harmonic ratios?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-timbre",
+        "tone": "gold",
+        "label": {
+          "vi": "Âm sắc",
+          "en": "Timbre"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Thành phần âm",
+          "en": "Sound components"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So biên độ",
+          "en": "Compare amplitudes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cùng một âm cơ bản có thể đi kèm nhiều hoạ âm. Khi loa làm yếu một số thành phần hơn các thành phần khác, âm sắc có thể thay đổi.",
+        "en": "The same fundamental can have several harmonics. If a speaker attenuates some components more than others the timbre can change."
+      }
+    ],
+    [
+      {
+        "vi": "Ba cặp cột lần lượt ứng với 200, 400 và 600 Hz. Biên độ đầu vào màu xanh là 10, 6, 4. Bản thu màu cam là 10, 3, 2.",
+        "en": "Pairs represent 200, 400 and 600 Hz. Teal input amplitudes are 10, 6, 4. Orange recorded amplitudes are 10, 3, 2."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai bộ số đã chuẩn hoá để âm cơ bản cùng đạt 10. Không so độ to tuyệt đối.",
+    "en": "Both sets are normalised to a fundamental of 10. Absolute loudness is not compared."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong bản thu, biên độ 400 Hz bằng bao nhiêu phần biên độ 200 Hz?",
+      "en": "In the recording what fraction of the 200 Hz amplitude remains at 400 Hz?"
+    },
+    "choices": [
+      {
+        "vi": "Sáu phần mười",
+        "en": "Six tenths"
+      },
+      {
+        "vi": "Ba phần mười",
+        "en": "Three tenths"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đọc hai cột cam đầu tiên. Tỉ số là 3 chia 10. Sáu phần mười thuộc tín hiệu đầu vào.",
+      "en": "Read the first two orange bars. The ratio is 3 divided by 10. Six tenths belongs to the input."
+    }
+  },
+  "apply": {
+    "vi": "Nhân đôi mọi cột cam. Tỉ lệ giữa các thành phần có trở về như đầu vào không? Giải thích.",
+    "en": "Double every orange bar. Does this restore the input ratios? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 48V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 48V8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 48V24\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M51 48V36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 48V32\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 48V40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3531",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-magnetic-force",
+  "title": {
+    "vi": "Vì sao màng loa có thể đổi chiều chuyển động?",
+    "en": "How can a speaker cone reverse its motion?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-magnetic-force",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực từ lên dây",
+          "en": "Magnetic force on a wire"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-current",
+        "tone": "blue",
+        "label": {
+          "vi": "Dòng điện đổi chiều",
+          "en": "Reversing current"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "green",
+        "label": {
+          "vi": "Màng loa dao động",
+          "en": "Speaker vibration"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dòng điện trong cuộn dây đặt trong từ trường chịu lực từ. Cuộn dây gắn với màng loa nên lực này có thể làm màng rung và phát âm.",
+        "en": "A current-carrying coil in a magnetic field experiences a force. The attached speaker cone can vibrate and produce sound."
+      }
+    ],
+    [
+      {
+        "vi": "Hai hình cắt cùng một đoạn dây ở hai thời điểm. Từ trường hướng sang phải. Chấm trắng là dòng đi ra khỏi trang, dấu chéo là dòng đi vào.",
+        "en": "Two cross sections show the same wire at different times. The field points right. A white dot means current out of the page and a cross means current into it."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên xanh chỉ lực từ, không chỉ vận tốc tức thời của màng.",
+    "en": "Teal arrows show magnetic force, not the instantaneous velocity of the cone."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi chỉ đảo chiều dòng điện, lực từ thay đổi ra sao?",
+      "en": "What happens when only the current reverses?"
+    },
+    "choices": [
+      {
+        "vi": "Giữ nguyên hướng",
+        "en": "Keeps its direction"
+      },
+      {
+        "vi": "Đảo chiều, giữ độ lớn",
+        "en": "Reverses at the same magnitude"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Với cùng độ lớn dòng điện và từ trường cố định, lực đổi từ hướng lên sang hướng xuống mà không đổi độ lớn.",
+      "en": "For equal current magnitude in a fixed field the force flips from up to down with unchanged magnitude."
+    }
+  },
+  "apply": {
+    "vi": "Bắt đầu ở hình trái rồi đảo cả dòng điện lẫn từ trường. Vẽ hướng lực và giải thích hai lần đảo chiều.",
+    "en": "Start on the left and reverse both current and field. Draw the force and explain the two reversals."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 30V7L20 12M25 7L30 12M75 30V53L70 48M75 53L80 48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"30\" r=\"2\" fill=\"white\"/><path d=\"M72 27L78 33M72 33L78 27\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
