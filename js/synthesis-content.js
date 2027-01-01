@@ -107536,5 +107536,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 16H88M12 44H88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 16H66M12 44H36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"78\" cy=\"16\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"44\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3667",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-membrane",
+  "title": {
+    "vi": "Qua protein màng có luôn cần ATP không?",
+    "en": "Does crossing a membrane protein always require ATP?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-membrane",
+        "tone": "gold",
+        "label": {
+          "vi": "Khuếch tán được hỗ trợ",
+          "en": "Facilitated diffusion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-lipids",
+        "tone": "blue",
+        "label": {
+          "vi": "Lớp lipid",
+          "en": "Lipid layer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "green",
+        "label": {
+          "vi": "Kênh protein",
+          "en": "Protein channel"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một số phân tử phân cực khó đi qua lõi kị nước của màng. Kênh phù hợp tạo lối đi xuyên màng.",
+        "en": "Some polar molecules cross the hydrophobic core poorly. A suitable channel provides a passage."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình xét chất không mang điện đi qua kênh mở từ nơi nồng độ cao đến thấp. Kênh không trực tiếp dùng ATP để đẩy chất.",
+        "en": "The model shows neutral molecules moving down a concentration gradient through an open channel. The channel does not directly use ATP to push them."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là màng, xám là kênh và cam là chất tan. Hai phía có cùng thể tích.",
+    "en": "Teal denotes membrane, grey the channel and orange solute. Both sides have equal volumes."
+  },
+  "check": {
+    "question": {
+      "vi": "Chiều di chuyển ròng trong hình là chiều nào?",
+      "en": "Which way is net movement in the model?"
+    },
+    "choices": [
+      {
+        "vi": "Từ trên xuống",
+        "en": "Downwards"
+      },
+      {
+        "vi": "Từ dưới lên",
+        "en": "Upwards"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Phía trên có nồng độ lớn hơn. Protein giúp chất đi qua chứ không đảo chiều chênh lệch nồng độ.",
+      "en": "Concentration is higher above. A channel facilitates passage down the gradient."
+    }
+  },
+  "apply": {
+    "vi": "Khi nồng độ bằng nhau, các phân tử còn có thể đi qua kênh theo hai chiều không?",
+    "en": "At equal concentrations can molecules still cross in both directions?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 24H40M60 24H94M6 36H40M60 36H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 17V43M60 17V43\" fill=\"none\" stroke=\"#475569\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"11\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"13\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"29\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"51\" r=\"3\" fill=\"#c2410c\"/><path d=\"M50 36V51L46 46M50 51L54 46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3668",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-eel",
+  "title": {
+    "vi": "Vì sao lươn điện cần nhiều tế bào hoạt động cùng lúc?",
+    "en": "Why must electric eel cells activate together?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-eel",
+        "tone": "gold",
+        "label": {
+          "vi": "Tế bào điện",
+          "en": "Electric cells"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-membrane",
+        "tone": "blue",
+        "label": {
+          "vi": "Kênh ion",
+          "en": "Ion channels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc khoảng thời gian",
+          "en": "Reading intervals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Kênh ion mở làm thay đổi điện thế màng. Trong mô hình, mỗi tế bào góp một xung điện áp ngắn cùng chiều.",
+        "en": "Ion channels opening change membrane potential. Each model cell contributes a short voltage pulse of the same polarity."
+      }
+    ],
+    [
+      {
+        "vi": "Ba xung kéo dài từ 0 đến 2, từ 1 đến 3 và từ 2 đến 4 mili giây. Tại mốc kết thúc, xung đã tắt.",
+        "en": "The pulses span 0 to 2, 1 to 3 and 2 to 4 milliseconds. Each pulse is off at its end time."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng là một tế bào. Đoạn nhô lên là lúc góp điện áp, vạch cam ở 2 mili giây.",
+    "en": "Each row is a cell. Raised segments contribute voltage and the orange line marks 2 milliseconds."
+  },
+  "check": {
+    "question": {
+      "vi": "Ngay sau mốc cam, những hàng nào còn góp điện áp?",
+      "en": "Which rows contribute just after orange?"
+    },
+    "choices": [
+      {
+        "vi": "Cả ba hàng",
+        "en": "All three rows"
+      },
+      {
+        "vi": "Hàng 2 và 3",
+        "en": "Rows 2 and 3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Xung đầu đã kết thúc khi xung thứ ba bắt đầu. Ba xung không cùng hoạt động trong một khoảng nào.",
+      "en": "The first pulse ends as the third begins. No interval contains all three pulses."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cả ba cùng bắt đầu ở mốc 0, số xung đồng thời lớn nhất thay đổi thế nào?",
+    "en": "If all three start at zero, how does the maximum simultaneous count change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 18H22V7H38V18H92M8 35H30V24H46V35H92M8 52H38V41H54V52H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 4V56\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3669",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-peptide",
+  "title": {
+    "vi": "Đếm đủ amino acid đã xác định được peptide chưa?",
+    "en": "Do amino acid counts identify a peptide?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-peptide",
+        "tone": "gold",
+        "label": {
+          "vi": "Trình tự peptide",
+          "en": "Peptide sequence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Cấu trúc protein",
+          "en": "Protein structure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc vị trí",
+          "en": "Reading positions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các gốc amino acid trong một chuỗi có thứ tự xác định. Đọc cả hai chuỗi từ đầu N bên trái đến đầu C bên phải.",
+        "en": "A chain has an ordered set of amino acid residues. Read both from the N terminus on the left to the C terminus on the right."
+      }
+    ],
+    [
+      {
+        "vi": "Hai chuỗi đều có hai gốc loại xanh và hai gốc loại cam. So từng vị trí thay vì chỉ cộng số lượng.",
+        "en": "Both chains contain two teal and two orange residues. Compare positions rather than totals alone."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một gốc. Hai màu biểu diễn hai loại khác nhau.",
+    "en": "Each dot represents one residue. Colours distinguish two types."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai chuỗi trùng loại amino acid ở bao nhiêu vị trí tương ứng?",
+      "en": "At how many corresponding positions do the residues match?"
+    },
+    "choices": [
+      {
+        "vi": "Cả bốn vị trí",
+        "en": "All four"
+      },
+      {
+        "vi": "Không vị trí nào",
+        "en": "None"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ở mỗi cột, chấm trên và dưới khác màu. Đảo thứ tự đọc một hàng sẽ làm lẫn hai đầu hóa học.",
+      "en": "Each column pairs different colours. Reversing one row would confuse the chemical ends."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên số chấm mỗi màu, sắp xếp một chuỗi thứ ba khác cả hai chuỗi đã vẽ.",
+    "en": "Keep both colour counts and arrange a third sequence different from either example."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 16H86M14 44H86\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><path d=\"M5 16H8M5 44H8\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
