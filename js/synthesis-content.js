@@ -122056,5 +122056,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H94\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30Q15 6 20 30T30 30T40 30T50 30T60 30T70 30T80 30T90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 10H75M15 6V14M75 6V14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3832",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-virus",
+  "title": {
+    "vi": "Vòng ngoài cùng có luôn là cùng một lớp?",
+    "en": "Does the outermost ring always mean the same layer?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-virus",
+        "tone": "gold",
+        "label": {
+          "vi": "Cấu trúc virus",
+          "en": "Virus structure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Đặc điểm chung",
+          "en": "Shared features"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Bảng có và không",
+          "en": "Presence table"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong hai sơ đồ đơn giản, cả hai hạt virus có vật chất di truyền và vỏ protein. Chỉ một hạt có thêm màng bao.",
+        "en": "Both simplified particles contain genetic material and a protein coat. Only one also has an envelope."
+      }
+    ],
+    [
+      {
+        "vi": "So màu theo chú giải để tìm phần giao của hai tập đặc điểm thay vì chỉ so vị trí vòng ngoài.",
+        "en": "Use the colour key to find the intersection of the two feature sets instead of matching outer positions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam là vật chất di truyền, xanh lục là vỏ protein, xanh lam là màng bao. Khoảng trắng chỉ để tách nét.",
+    "en": "Orange marks genetic material, teal the protein coat and blue the envelope. White space separates symbols."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong ba đặc điểm, hai hình có chung mấy đặc điểm?",
+      "en": "How many of the three features are shared?"
+    },
+    "choices": [
+      {
+        "vi": "Một",
+        "en": "One"
+      },
+      {
+        "vi": "Hai",
+        "en": "Two"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai có cam và xanh lục. Vỏ protein bên phải nằm bên trong màng bao.",
+      "en": "Both show orange and teal. The right protein coat lies inside the envelope."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng hai hàng ba cột rồi che chú giải màu. Đề xuất ba kiểu nét giúp người xem phân biệt các lớp khi in đen trắng.",
+    "en": "Make a two row, three column table. Hide the colour key and suggest three patterns for a monochrome print."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"23\" cy=\"30\" r=\"20\" fill=\"#0f766e\"/><circle cx=\"23\" cy=\"30\" r=\"15\" fill=\"#fff\"/><circle cx=\"23\" cy=\"30\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"30\" r=\"23\" fill=\"#2563eb\"/><circle cx=\"74\" cy=\"30\" r=\"20\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"30\" r=\"15\" fill=\"#fff\"/><circle cx=\"74\" cy=\"30\" r=\"7\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3833",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-hiccup",
+  "title": {
+    "vi": "Tiếng nấc nằm ở đầu hay cuối luồng khí vào?",
+    "en": "Where does the hiccup sound fall relative to the inrush of air?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-hiccup",
+        "tone": "gold",
+        "label": {
+          "vi": "Cơ hoành co đột ngột",
+          "en": "Sudden diaphragm contraction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Luồng khí bị ngắt",
+          "en": "Airflow interrupted"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Ghép ba dòng thời gian",
+          "en": "Align three timelines"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong phản xạ nấc, cơ hoành co đột ngột làm không khí đi vào. Thanh môn khép nhanh làm ngắt luồng khí.",
+        "en": "In a hiccup the diaphragm contracts abruptly and air enters. Rapid closure of the glottis cuts off airflow."
+      }
+    ],
+    [
+      {
+        "vi": "Để ghép tiếng với chuyển động, đọc cùng một vị trí ngang trên ba hàng.",
+        "en": "Match sound and motion by reading the same horizontal position across all three rows."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc từ trái sang phải. Trên là cơ co, giữa là luồng khí vào, dưới là tiếng nấc. Độ dài chỉ minh họa.",
+    "en": "Read left to right. Top shows contraction, middle incoming air and bottom the sound. Durations are schematic."
+  },
+  "check": {
+    "question": {
+      "vi": "Vạch đứng qua đầu nét cam gặp vị trí nào trên hàng giữa?",
+      "en": "Where does a vertical line through the start of orange meet the middle row?"
+    },
+    "choices": [
+      {
+        "vi": "Cuối đoạn khí vào.",
+        "en": "End of the air segment."
+      },
+      {
+        "vi": "Đầu đoạn khí vào.",
+        "en": "Start of the air segment."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đầu tín hiệu âm trùng lúc luồng khí bị ngắt trong mô hình.",
+      "en": "The sound begins at the interruption of airflow in this model."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hàng âm bị dịch sang trái tới đầu đoạn khí vào, người đọc sẽ hiểu sai thứ tự nào? Vẽ mốc đồng bộ để sửa.",
+    "en": "If the sound row shifts left to the start of inflow, what order would be misread? Add an alignment mark to correct it."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 14H91M9 30H91M9 46H91\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 14H42M32 30H64\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 46L68 38L72 54L76 46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3834",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-knuckle",
+  "title": {
+    "vi": "Áp suất giảm mạnh có nghĩa là về không?",
+    "en": "Does a steep pressure drop mean zero pressure?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-knuckle",
+        "tone": "gold",
+        "label": {
+          "vi": "Khoang dịch khớp",
+          "en": "Joint fluid cavity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-fluid-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Áp suất tuyệt đối",
+          "en": "Absolute pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc trục đứng",
+          "en": "Read the vertical scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi hai mặt khớp tách nhanh, áp suất trong dịch có thể giảm và một khoang khí có thể xuất hiện.",
+        "en": "Rapid separation of joint surfaces can lower fluid pressure and allow a cavity to form."
+      }
+    ],
+    [
+      {
+        "vi": "Độ giảm là hiệu hai giá trị. Muốn biết áp suất còn lại cần đọc cả mốc ban đầu.",
+        "en": "A drop is a difference. Finding the remaining pressure also requires the initial value."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đồ thị giả lập bắt đầu ở 19 đơn vị, xuống 4 rồi lên 14. Trục ngang đặt ở mức 0. Đây không phải số đo cơ thể.",
+    "en": "The model starts at 19 units, falls to 4 and rises to 14. The horizontal axis is at zero. These are not body measurements."
+  },
+  "check": {
+    "question": {
+      "vi": "Độ giảm từ đầu đến đáy là bao nhiêu?",
+      "en": "What is the drop from start to minimum?"
+    },
+    "choices": [
+      {
+        "vi": "15 đơn vị",
+        "en": "15 units"
+      },
+      {
+        "vi": "4 đơn vị",
+        "en": "4 units"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Áp suất thấp nhất là 4. Độ giảm là 19 − 4 = 15.",
+      "en": "Minimum pressure is 4. The drop is 19 − 4 = 15."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường ngang qua mức ban đầu. Từ đáy đến cuối đã bù lại bao nhiêu phần của độ giảm? Ghi dưới dạng phân số tối giản.",
+    "en": "Draw the starting level across the graph. What fraction of the drop is recovered by the end? Reduce the fraction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 7V52H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H34L46 44L82 24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44H41\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
