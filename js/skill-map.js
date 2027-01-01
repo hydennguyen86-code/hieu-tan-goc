@@ -1854,6 +1854,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-ph-why', 'p8-truck-hiss', 'vì sao xe buýt, xe tải lớn cứ dừng là nghe tiếng xì, còn xe máy thì không', 'why big trucks and buses let out a long hiss when the driver lets go of the brake', 'p8ph-c1 p8ph-p1 p8ph-p2 p8ph-p3 p8ph-a1'),
+    S('p8-ph-act', 'p8-truck-hiss', 'tính lực đẩy của khí nén, đọc bảng bốn chiếc xe và chọn chiếc đạt', 'working out the push of squeezed air, reading a table of four trucks and choosing one', 'p8ph-c2 p8ph-p4 p8ph-p5 p8ph-p6 p8ph-a2 p8ph-a3'),
     S('p8-vx-why', 'p8-fuel-nozzle', 'vì sao không ai buông tay mà vòi bơm vẫn kêu tạch rồi ngưng đúng lúc bình gần đầy', 'why a fuel nozzle clicks off by itself just before the tank overflows', 'p8vx-c1 p8vx-p1 p8vx-p2 p8vx-p3 p8vx-a1'),
     S('p8-vx-act', 'p8-fuel-nozzle', 'tính thời gian bơm, đọc bảng bốn cái vòi và chọn cái hợp', 'working out how long a fill takes, reading a table of four nozzles and choosing one', 'p8vx-c2 p8vx-p4 p8vx-p5 p8vx-p6 p8vx-a2 p8vx-a3'),
     S('p8-mk-why', 'p8-sewing-machine', 'vì sao kim máy may xuống rồi rút lên đúng lỗ cũ mà sợi chỉ vẫn nằm lại trong vải', 'how a needle that never lets go of the cloth can still leave a stitch behind', 'p8mk-c1 p8mk-p1 p8mk-p2 p8mk-p3 p8mk-a1'),
