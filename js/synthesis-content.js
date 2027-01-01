@@ -117568,5 +117568,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 48H93\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 9L28 44L48 9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 9L80 44\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3781",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-iodate",
+  "title": {
+    "vi": "Một miligam potassium iodate có phải một miligam iodine?",
+    "en": "Is one milligram of potassium iodate one milligram of iodine?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-iodate",
+        "tone": "gold",
+        "label": {
+          "vi": "KIO₃ trong muối",
+          "en": "KIO₃ in salt"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng nguyên tử",
+          "en": "Atomic mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần trăm khối lượng",
+          "en": "Mass percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một đơn vị công thức KIO₃ có một K, một I và ba O.",
+        "en": "One formula unit of KIO₃ contains one K, one I and three O atoms."
+      }
+    ],
+    [
+      {
+        "vi": "Dùng khối lượng nguyên tử gần đúng 39, 127 và 16 amu. Chia phần của I cho tổng khối lượng.",
+        "en": "Use approximate atomic masses of 39, 127 and 16 amu. Divide the iodine share by the total mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh lục là K, cam là I, ba chấm lam là O. Hình chỉ đếm nguyên tử, không biểu diễn liên kết.",
+    "en": "Green marks K, orange I and blue O. This is a count diagram, not a bonding model."
+  },
+  "check": {
+    "question": {
+      "vi": "Iodine chiếm khoảng bao nhiêu khối lượng KIO₃?",
+      "en": "Roughly what fraction of KIO₃ mass is iodine?"
+    },
+    "choices": [
+      {
+        "vi": "59%",
+        "en": "59%"
+      },
+      {
+        "vi": "20%",
+        "en": "20%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổng là 39 + 127 + 48 = 214 amu. I chiếm 127 trên 214, còn 1 trên 5 là tỉ lệ theo số nguyên tử.",
+      "en": "Total mass is 39 + 127 + 48 = 214 amu. I contributes 127 of 214 by mass but one of five by count."
+    }
+  },
+  "apply": {
+    "vi": "Trên nhãn giả định ghi 21,4 mg KIO₃. Đổi sang mg iodine rồi giải thích vì sao cần đọc cả tên chất sau đơn vị.",
+    "en": "A sample label lists 21.4 mg KIO₃. Convert to mg of iodine and explain why the chemical name matters."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 49H91\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"30\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"30\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"30\" r=\"6\" fill=\"#2563eb\"/><circle cx=\"74\" cy=\"30\" r=\"6\" fill=\"#2563eb\"/><circle cx=\"88\" cy=\"30\" r=\"6\" fill=\"#2563eb\"/></svg>"
+  }
+},
+{
+  "id": "s3782",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-taste",
+  "title": {
+    "vi": "Ớt làm miệng nóng hay làm nhiệt kế tăng?",
+    "en": "Does chilli heat your mouth or raise a thermometer reading?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-taste",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm giác cay",
+          "en": "Burning sensation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-nerve",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu thần kinh",
+          "en": "Nerve signals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Hai cột quan sát",
+          "en": "Two observations"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Capsaicin trong ớt kích hoạt thụ thể cũng đáp ứng với nhiệt cao.",
+        "en": "Capsaicin in chilli activates receptors that also respond to high heat."
+      }
+    ],
+    [
+      {
+        "vi": "Não có thể nhận tín hiệu nóng rát dù nhiệt độ món ăn không đổi. Ghi riêng số đo và cảm giác.",
+        "en": "The brain can receive a burning signal even at unchanged food temperature. Record measurement and sensation separately."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hàng đầu đánh dấu cùng nhiệt độ của hai món. Hàng cuối là mức cay của món thứ hai trên thang riêng.",
+    "en": "The top rows show equal temperatures for two dishes. The bottom shows the second dish’s pungency on a separate scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai món đều 25 °C. Một món cay hơn có mâu thuẫn với số đo không?",
+      "en": "Both dishes are at 25 °C. Does greater pungency contradict the readings?"
+    },
+    "choices": [
+      {
+        "vi": "Có, món cay phải nóng hơn.",
+        "en": "Yes, chilli must be hotter."
+      },
+      {
+        "vi": "Không, hai thang đo khác nhau.",
+        "en": "No, these are different scales."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhiệt kế đo nhiệt độ. Cảm giác cay còn phụ thuộc chất kích thích thụ thể.",
+      "en": "A thermometer measures temperature. Pungency also depends on chemicals stimulating receptors."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng cho ba món giả định gồm súp nóng không cay, súp nguội có ớt và súp nguội không cay. Chọn cặp để tách riêng tác động của ớt.",
+    "en": "Tabulate hot plain soup, cool chilli soup and cool plain soup. Pick a pair to isolate chilli’s effect."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H88M10 29H88M10 46H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"41\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"41\" cy=\"29\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3783",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-sweetener",
+  "title": {
+    "vi": "Cùng điểm ngọt trung bình, ai đồng ý với ai?",
+    "en": "Same average sweetness, but who agrees?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-sweetener",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm nhận vị ngọt",
+          "en": "Perceived sweetness"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "blue",
+        "label": {
+          "vi": "Vị trí các điểm",
+          "en": "Dot positions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Mức phân tán",
+          "en": "Spread"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi người chấm độ ngọt trên thang 1 đến 5. Cùng một mẫu có thể nhận điểm khác nhau.",
+        "en": "Each person rates sweetness from 1 to 5. One sample can receive different scores."
+      }
+    ],
+    [
+      {
+        "vi": "Đặt từng điểm lên trục để thấy điều số trung bình che khuất.",
+        "en": "Plot each score to reveal what the mean hides."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mẫu trên nhận hai điểm 3 xếp chồng. Mẫu dưới nhận điểm 1 và 5. Trục tăng từ trái sang phải.",
+    "en": "The upper sample has two stacked scores of 3. The lower has 1 and 5. Scores increase to the right."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào có hai người chấm thống nhất hơn?",
+      "en": "Which sample shows closer agreement?"
+    },
+    "choices": [
+      {
+        "vi": "Hai mẫu như nhau.",
+        "en": "Equal agreement."
+      },
+      {
+        "vi": "Mẫu trên.",
+        "en": "Upper sample."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai trung bình 3 nhưng khoảng cách giữa hai điểm lần lượt là 0 và 4.",
+      "en": "Both average 3 but the gaps are zero and four."
+    }
+  },
+  "apply": {
+    "vi": "Thêm người thứ ba chấm 3 cho cả hai mẫu. Vẽ lại bằng cách xếp chồng các điểm trùng. Kết luận về độ thống nhất có đổi không?",
+    "en": "A third person gives both samples 3. Redraw with matching dots stacked. Does the agreement comparison change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"7\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"18\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"42\" r=\"5\" fill=\"#c2410c\"/><path d=\"M10 27H90M10 53H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
