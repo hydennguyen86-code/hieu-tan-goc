@@ -1769,6 +1769,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-ts-why', 'b8-giant-clam', 'vì sao trai tai tượng nằm yên mà vẫn đủ ăn nhờ ánh sáng và tảo', 'why a giant clam that never moves depends on sunlight to eat', 'b8ts-c1 b8ts-p1 b8ts-p2 b8ts-p3 b8ts-a1'),
+    S('b8-ts-act', 'b8-giant-clam', 'cộng phần thức ăn trai nhận trong một tuần, đọc bảng bốn chỗ thả trai và chọn chỗ hợp', 'adding up the food a clam gets in a week, reading a table of four reef sites and choosing one', 'b8ts-c2 b8ts-p4 b8ts-p5 b8ts-p6 b8ts-a2 b8ts-a3'),
     S('b8-ss-why', 'b8-mud-butterfly', 'vì sao bướm đậu thành đàn trên đất ẩm để hút nước có muối khoáng', 'why butterflies crowd on damp ground instead of flowers', 'b8ss-c1 b8ss-p1 b8ss-p2 b8ss-p3 b8ss-a1'),
     S('b8-ss-act', 'b8-mud-butterfly', 'ước lượng số bướm trên một bãi đất, đọc bảng bốn chỗ và chọn chỗ hợp', 'estimating how many butterflies are on a damp patch, reading a table of four sites and choosing one', 'b8ss-c2 b8ss-p4 b8ss-p5 b8ss-p6 b8ss-a2 b8ss-a3'),
     S('b8-eb-why', 'b8-land-snail', 'vì sao ốc sên nằm yên suốt mùa khô rồi bò ra khi có mưa', 'why land snails disappear in the dry season and come back after rain', 'b8eb-c1 b8eb-p1 b8eb-p2 b8eb-p3 b8eb-a1'),
