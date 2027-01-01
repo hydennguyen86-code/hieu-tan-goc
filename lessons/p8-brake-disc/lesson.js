@@ -282,12 +282,12 @@
         widget: 'p8-brake-disc/lab',
         tasks: [
           {
-            id: 'p8td-t1',
+            id: 'p8td-t1', auto: true,
             text: q('Đoán đúng ngay lần đầu ở 4 câu trong trò "Đĩa nóng hơn hay mát hơn?".',
               'Guess right on the first try in 4 cases of "Hotter or cooler disc?".')
           },
           {
-            id: 'p8td-t2',
+            id: 'p8td-t2', auto: true,
             text: q('Đoán đúng ngay lần đầu ở 4 câu trong trò "Dấu này nói gì?".',
               'Guess right on the first try in 4 cases of "What does this clue say?".')
           }

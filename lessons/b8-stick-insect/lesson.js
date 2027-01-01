@@ -302,12 +302,12 @@
         widget: 'b8-stick-insect/lab',
         tasks: [
           {
-            id: 'b8bq-t1',
+            id: 'b8bq-t1', auto: true,
             text: q('Đoán đúng ngay lần đầu ở 4 câu trong trò "Chim tìm lâu hơn hay mau hơn?".',
               'Guess right on the first try in 4 cases of "Does the bird spot it sooner or later?".')
           },
           {
-            id: 'b8bq-t2',
+            id: 'b8bq-t2', auto: true,
             text: q('Đoán đúng ngay lần đầu ở 4 câu trong trò "Dấu này nói gì?".',
               'Guess right on the first try in 4 cases of "What does this clue tell?".')
           }

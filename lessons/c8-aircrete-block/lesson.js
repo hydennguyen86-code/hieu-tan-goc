@@ -281,11 +281,11 @@
         widget: 'c8-aircrete-block/lab',
         tasks: [
           {
-            id: 'c8kt-t1',
+            id: 'c8kt-t1', auto: true,
             text: bi('Trò “Hồ phồng thấp hơn hay cao hơn?”: đoán đúng ngay lần đầu ở 4 câu.', 'Game “Does the slurry rise lower or higher?”: get 4 cases right on the first try.')
           },
           {
-            id: 'c8kt-t2',
+            id: 'c8kt-t2', auto: true,
             text: bi('Trò “Trong phản ứng sinh khí, nó là gì?”: đoán đúng ngay lần đầu ở 4 câu.', 'Game “In the gas-making reaction, what is it?”: get 4 cases right on the first try.')
           }
         ]

@@ -302,12 +302,12 @@
         widget: 'b8-scorpion/lab',
         tasks: [
           {
-            id: 'b8bc-t1',
+            id: 'b8bc-t1', auto: true,
             text: q('Đoán đúng ngay lần đầu ở 4 câu trong trò "Ra ngoài nhiều hơn hay ít hơn?".',
               'Guess right on the first try in 4 cases of "More or fewer out tonight?".')
           },
           {
-            id: 'b8bc-t2',
+            id: 'b8bc-t2', auto: true,
             text: q('Đoán đúng ngay lần đầu ở 4 câu trong trò "Dấu này nói gì?".',
               'Guess right on the first try in 4 cases of "What does this clue tell?".')
           }

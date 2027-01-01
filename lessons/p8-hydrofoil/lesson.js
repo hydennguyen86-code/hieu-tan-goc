@@ -377,14 +377,14 @@
         widget: 'p8-hydrofoil/lab',
         tasks: [
           {
-            id: 'p8nh-t1',
+            id: 'p8nh-t1', auto: true,
             text: q(
               'Trò "Thân tàu nhô thấp hơn hay cao hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Does the hull ride lower or higher?": get 4 cases right on the first try.'
             )
           },
           {
-            id: 'p8nh-t2',
+            id: 'p8nh-t2', auto: true,
             text: q(
               'Trò "Cái gì đang đỡ nó?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "What is holding it up?": get 4 cases right on the first try.'

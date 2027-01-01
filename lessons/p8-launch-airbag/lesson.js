@@ -370,14 +370,14 @@
         widget: 'p8-launch-airbag/lab',
         tasks: [
           {
-            id: 'p8pb-t1',
+            id: 'p8pb-t1', auto: true,
             text: {
               vi: 'Ở trò “Mỗi túi bẹp ít hơn hay nhiều hơn?”, đoán đúng ngay lần đầu ở 4 câu.',
               en: 'In “Does each bag flatten less or more?”, get 4 cases right on the first guess.'
             }
           },
           {
-            id: 'p8pb-t2',
+            id: 'p8pb-t2', auto: true,
             text: {
               vi: 'Ở trò “Cái gì đang đỡ vật?”, đoán đúng ngay lần đầu ở 4 câu.',
               en: 'In “What is holding the object up?”, get 4 cases right on the first guess.'

@@ -394,14 +394,14 @@
         widget: 'c8-circuit-etch/lab',
         tasks: [
           {
-            id: 'c8qh-t1',
+            id: 'c8qh-t1', auto: true,
             text: q(
               'Trò "Phần đồng hở tan chậm hơn hay nhanh hơn?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Does the exposed copper dissolve slower or faster?": get 4 cases right on the first try.'
             )
           },
           {
-            id: 'c8qh-t2',
+            id: 'c8qh-t2', auto: true,
             text: q(
               'Trò "Chất này thuộc nhóm nào?": đoán đúng ngay lần đầu ở 4 câu.',
               'Game "Which group does this substance belong to?": get 4 cases right on the first try.'

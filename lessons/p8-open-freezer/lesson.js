@@ -311,11 +311,11 @@
         widget: 'p8-open-freezer/lab',
         tasks: [
           {
-            id: 'p8tk-t1',
+            id: 'p8tk-t1', auto: true,
             text: q('Đoán đúng ngay lần đầu ở 4 câu trong trò "Hộp kem trên cùng ấm lên hay lạnh thêm?".', 'Get 4 cases right on the first try in "Does the top ice-cream tub get warmer or colder?".')
           },
           {
-            id: 'p8tk-t2',
+            id: 'p8tk-t2', auto: true,
             text: q('Đoán đúng ngay lần đầu ở 4 câu trong trò "Dấu này nói gì?".', 'Get 4 cases right on the first try in "What does this clue say?".')
           }
         ]

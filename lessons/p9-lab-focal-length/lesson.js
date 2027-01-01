@@ -191,9 +191,9 @@
         intro: T('Bài này có ba phần, bấm nút để đổi phần. Con luôn đoán hoặc tính trước, rồi mới bấm **Kiểm tra**. Mỗi ca chỉ tính lần đầu tiên.', 'There are three parts; use the buttons to switch. Always guess or work it out first, then press **Check**. Only the first try of each case counts.'),
         widget: 'p9-lab-focal-length/optical-bench',
         tasks: [
-          { id: 'p9lf-t1', text: T('Phần **Ảnh ở đâu**: đoán đúng ngay lần đầu ở 4 ca khác nhau.', 'Part **Where is the image**: guess right the first time in 4 different cases.') },
-          { id: 'p9lf-t2', text: T('Phần **Đo tiêu cự**: kéo tới khi ảnh nét, rồi gõ đúng tiêu cự ngay lần đầu cho 2 thấu kính.', 'Part **Measure f**: drag until the image is sharp, then type the right focal length the first time for 2 lenses.') },
-          { id: 'p9lf-t3', text: T('Phần **Soát bảng đo**: chọn đúng ngay lần đầu ở 3 bảng.', 'Part **Check a table**: choose right the first time for 3 tables.') }
+          { id: 'p9lf-t1', auto: true, text: T('Phần **Ảnh ở đâu**: đoán đúng ngay lần đầu ở 4 ca khác nhau.', 'Part **Where is the image**: guess right the first time in 4 different cases.') },
+          { id: 'p9lf-t2', auto: true, text: T('Phần **Đo tiêu cự**: kéo tới khi ảnh nét, rồi gõ đúng tiêu cự ngay lần đầu cho 2 thấu kính.', 'Part **Measure f**: drag until the image is sharp, then type the right focal length the first time for 2 lenses.') },
+          { id: 'p9lf-t3', auto: true, text: T('Phần **Soát bảng đo**: chọn đúng ngay lần đầu ở 3 bảng.', 'Part **Check a table**: choose right the first time for 3 tables.') }
         ]
       },
 
