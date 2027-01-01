@@ -96448,5 +96448,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 12H90M30 48H90\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3541",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-coriolis",
+  "title": {
+    "vi": "Cùng bay về đông, hai mũi tên lệch có cùng hướng?",
+    "en": "Does eastward motion deflect the same way in both hemispheres?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-coriolis",
+        "tone": "gold",
+        "label": {
+          "vi": "Bản đồ gió",
+          "en": "Wind map"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vectors",
+        "tone": "blue",
+        "label": {
+          "vi": "Hướng vận tốc",
+          "en": "Velocity direction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "green",
+        "label": {
+          "vi": "Góc vuông trên bản đồ",
+          "en": "Right angles on a map"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên bản đồ bảo tàng, bắc ở trên và đông bên phải. Hai luồng khí màu xanh đều đi về đông, một ở mỗi bán cầu.",
+        "en": "On the museum map north is up and east is right. Both teal air currents travel east, one in each hemisphere."
+      }
+    ],
+    [
+      {
+        "vi": "Đường xám là xích đạo. Thành phần ngang của gia tốc Coriolis lệch phải theo hướng chuyển động ở bán cầu Bắc và lệch trái ở bán cầu Nam.",
+        "en": "Grey marks the equator. Horizontal Coriolis acceleration points right of motion in the Northern Hemisphere and left in the Southern Hemisphere."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên cam chỉ hướng lệch tức thời nhìn từ Trái Đất, không vẽ toàn bộ đường đi.",
+    "en": "Orange arrows show instantaneous deflections in the Earth frame, not complete paths."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở bán cầu Nam, khi quay mặt về đông, bên trái là hướng nào?",
+      "en": "In the Southern Hemisphere, which direction is left when facing east?"
+    },
+    "choices": [
+      {
+        "vi": "Bắc",
+        "en": "North"
+      },
+      {
+        "vi": "Nam",
+        "en": "South"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đứng theo hướng mũi tên xanh rồi quay trái 90° sẽ nhìn lên phía bắc trên bản đồ.",
+      "en": "Face along the teal arrow and turn left by 90° to look north on the map."
+    }
+  },
+  "apply": {
+    "vi": "Đổi cả hai luồng khí thành hướng tây. Vẽ lại các mũi tên cam và so với xích đạo.",
+    "en": "Reverse both currents to the west. Redraw the orange arrows relative to the equator."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 30H95\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 15H53L48 10M53 15L48 20M15 45H53L48 40M53 45L48 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 6V24L66 20M70 24L74 20M70 54V36L66 40M70 36L74 40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3542",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-black-hole",
+  "title": {
+    "vi": "Lỗ đen gấp đôi khối lượng có đường kính gấp đôi không?",
+    "en": "Does doubling black hole mass double its diameter?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-black-hole",
+        "tone": "gold",
+        "label": {
+          "vi": "Chân trời sự kiện",
+          "en": "Event horizon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-gravity-field",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng nguồn hấp dẫn",
+          "en": "Gravitating mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ thuận",
+          "en": "Direct proportion"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Với lỗ đen không quay và không mang điện, bán kính chân trời sự kiện tỉ lệ thuận với khối lượng. Đây là ranh giới mà ánh sáng từ bên trong không thể vượt ra ngoài.",
+        "en": "For an uncharged nonrotating black hole the event horizon radius is proportional to mass. Light from inside cannot escape across this boundary."
+      }
+    ],
+    [
+      {
+        "vi": "Hai vòng trên bảng mô hình biểu diễn hai khối lượng theo tỉ lệ 1 và 2. Đoạn cam là bán kính, không phải đường kính.",
+        "en": "The model circles represent masses in the ratio one to two. Orange marks radii, not diameters."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình minh hoạ ranh giới hình học, không phải ảnh bóng lỗ đen qua kính thiên văn.",
+    "en": "These are geometric boundaries, not telescopic images of black hole shadows."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu đường kính vòng nhỏ trên bảng là 6 cm, bán kính vòng lớn bằng bao nhiêu?",
+      "en": "If the small circle has diameter 6 cm on the display, what is the large radius?"
+    },
+    "choices": [
+      {
+        "vi": "12 cm",
+        "en": "12 cm"
+      },
+      {
+        "vi": "6 cm",
+        "en": "6 cm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bán kính nhỏ là 3 cm. Gấp đôi được 6 cm. Số 12 cm là đường kính lớn.",
+      "en": "The smaller radius is 3 cm. Doubling gives 6 cm. The larger diameter is 12 cm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm vòng ứng với khối lượng gấp ba vòng nhỏ. So chu vi và diện tích hình tròn mới với hình ban đầu.",
+    "en": "Draw a circle for triple the smaller mass. Compare the new circumference and disk area with the original."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"21\" cy=\"30\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"21\" cy=\"30\" r=\"8\" fill=\"#e2e8f0\"/><circle cx=\"68\" cy=\"30\" r=\"20\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"30\" r=\"18\" fill=\"#e2e8f0\"/><path d=\"M21 30H31M68 30H88\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3543",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-radioactivity",
+  "title": {
+    "vi": "Thanh gỗ nào trong bảo tàng có tuổi lớn hơn?",
+    "en": "Which museum timber is older?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-radioactivity",
+        "tone": "gold",
+        "label": {
+          "vi": "Carbon phóng xạ",
+          "en": "Radioactive carbon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "blue",
+        "label": {
+          "vi": "Phần còn lại",
+          "en": "Fraction remaining"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Ước lượng tuổi",
+          "en": "Age estimate"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi cây ngừng trao đổi carbon với môi trường, lượng carbon 14 giảm dần do phân rã. Mô hình dùng chu kì bán rã 5 730 năm.",
+        "en": "Once a tree stops exchanging carbon with its surroundings, carbon-14 declines through decay. The model uses a 5,730-year half-life."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh đầu là mức chuẩn ban đầu. Phần xanh của mẫu A ở giữa còn một nửa, mẫu B dưới cùng còn một phần tư so với chuẩn cho cùng lượng carbon.",
+        "en": "The top bar is the initial reference. Teal shows half remaining for sample A in the middle and one quarter for B below, normalised to equal carbon amounts."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử cùng tỉ lệ ban đầu và không nhiễm carbon mới. Đây là ước lượng đơn giản, chưa hiệu chỉnh tuổi lịch.",
+    "en": "Assume equal starting ratios and no new carbon contamination. These estimates are not calibrated calendar ages."
+  },
+  "check": {
+    "question": {
+      "vi": "Theo mô hình, B già hơn A khoảng bao nhiêu năm?",
+      "en": "In the model how much older is B than A?"
+    },
+    "choices": [
+      {
+        "vi": "11 460 năm",
+        "en": "11,460 years"
+      },
+      {
+        "vi": "5 730 năm",
+        "en": "5,730 years"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "A trải qua một chu kì, B trải qua hai. Chênh lệch là một chu kì. 11 460 năm là tuổi ước tính của B.",
+      "en": "A spans one half-life and B two. Their difference is one half-life. The estimated age of B is 11,460 years."
+    }
+  },
+  "apply": {
+    "vi": "Nếu gỗ cũ được tái dùng làm khung tranh mới, phép đo cho biết tuổi của gỗ hay thời điểm đóng khung? Giải thích.",
+    "en": "If old wood becomes a new picture frame, does this date the wood or the framing event? Explain."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 30H50M10 50H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30H90M30 50H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
