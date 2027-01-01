@@ -1954,6 +1954,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-qc-why', 'p8-roof-spinner', 'quả cầu thông gió trên mái xưởng đưa không khí nóng ra ngoài bằng cách nào khi không có dây điện', 'how the silver ball on a factory roof spins and lets hot air out without electricity', 'p8qc-c1 p8qc-p1 p8qc-p2 p8qc-p3 p8qc-a1'),
+    S('p8-qc-act', 'p8-roof-spinner', 'tính thời gian quả cầu thay hết không khí trong phòng, đọc bảng bốn loại quả cầu và chọn loại đạt', 'working out how long the vent needs to change the air in a room, reading a table of four roof vents and choosing one', 'p8qc-c2 p8qc-p4 p8qc-p5 p8qc-p6 p8qc-a2 p8qc-a3'),
     S('p8-td-why', 'p8-brake-disc', 'vì sao miếng sắt tròn ở bánh xe máy lại có nhiều lỗ nhỏ xếp đều nhau', 'why a motorbike brake disc is drilled full of small holes', 'p8td-c1 p8td-p1 p8td-p2 p8td-p3 p8td-a1'),
     S('p8-td-act', 'p8-brake-disc', 'tính phần nhiệt đi vô đĩa, đọc bảng bốn cái đĩa và chọn đĩa đạt', 'working out the heat that goes into the disc, reading a table of four discs and choosing one', 'p8td-c2 p8td-p4 p8td-p5 p8td-p6 p8td-a2 p8td-a3'),
     S('p8-ki-why', 'p8-window-fog', 'vì sao trời mưa, xe đóng kín cửa mà mặt trong kính lại phủ một lớp trắng mờ', 'where the white mist inside a car window comes from on a rainy day', 'p8ki-c1 p8ki-p1 p8ki-p2 p8ki-p3 p8ki-a1'),
