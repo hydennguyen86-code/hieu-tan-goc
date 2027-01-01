@@ -104104,5 +104104,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30L50 10L88 30M12 30H88M29 16L38 16L33 23M67 14L76 24L66 24M66 25L73 30L66 35\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"10\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"30\" r=\"7\" fill=\"#db2777\"/></svg>"
   }
+},
+{
+  "id": "s3628",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-rate",
+  "title": {
+    "vi": "Cùng lượng đá vôi, vì sao chia nhỏ lại tăng diện tích tiếp xúc?",
+    "en": "Why does splitting limestone expose more surface?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-rate",
+        "tone": "gold",
+        "label": {
+          "vi": "Tốc độ phản ứng",
+          "en": "Reaction rate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-salts",
+        "tone": "blue",
+        "label": {
+          "vi": "Calcium carbonate",
+          "en": "Calcium carbonate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích các mặt",
+          "en": "Face area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi đá vôi phản ứng với dung dịch acid, chia nhỏ và tách rời các mảnh giúp dung dịch tiếp xúc thêm nhiều mặt.",
+        "en": "When limestone reacts with acid solution, splitting and separating pieces exposes more faces to the solution."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, khối lập phương cạnh 2 cm tách thành tám khối cạnh 1 cm. Cộng diện tích sáu mặt mỗi khối.",
+        "en": "A model cube of side 2 cm splits into eight cubes of side 1 cm. Add all six faces of each cube."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình nhìn từ trên. Bên phải có hai tầng, mỗi tầng bốn khối nhỏ. Nét cam chỉ đường chia.",
+    "en": "Top view. The right stack has two layers of four small cubes. Orange marks divisions."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi tách rời cả tám khối, tổng diện tích bề mặt là bao nhiêu?",
+      "en": "What is the total surface area after separating all eight cubes?"
+    },
+    "choices": [
+      {
+        "vi": "24 cm²",
+        "en": "24 cm²"
+      },
+      {
+        "vi": "48 cm²",
+        "en": "48 cm²"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi khối nhỏ có 6 cm² nên tám khối có 48 cm². Khối ban đầu chỉ có 6 × 4 = 24 cm².",
+      "en": "Each small cube has 6 cm² so eight have 48 cm². The initial cube has only 6 × 4 = 24 cm²."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ép các khối khít lại như cũ, những mặt nào không còn tiếp xúc với dung dịch bên ngoài?",
+    "en": "If the cubes fit tightly together again, which faces lose contact with the outside solution?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 12H43V48H7ZM57 12H93V48H57ZM75 12V48M57 30H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 30H93M75 12V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3629",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-ph",
+  "title": {
+    "vi": "pH giảm thì nước đã có tính acid chưa?",
+    "en": "Does a pH decrease mean water is already acidic?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-ph",
+        "tone": "gold",
+        "label": {
+          "vi": "Thang pH",
+          "en": "pH scale"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-acids-bases",
+        "tone": "blue",
+        "label": {
+          "vi": "Mốc trung tính",
+          "en": "Neutral point"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc chuỗi số đo",
+          "en": "Reading a series"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Với mẫu nước ở 25 °C, pH 7 là trung tính. Giá trị giảm nhưng vẫn trên 7 thì nước vẫn có tính base.",
+        "en": "At 25 °C neutral water has pH 7. A falling value above 7 still indicates basic conditions."
+      }
+    ],
+    [
+      {
+        "vi": "Ba lần đo ở 25 °C lần lượt là 8,0 rồi 7,5 rồi 6,5. So từng lần với mốc 7.",
+        "en": "Three readings at 25 °C are 8.0, 7.5 and 6.5. Compare each with 7."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường ngang giữa là pH 7. Các chấm biểu diễn lần đo từ trái sang phải.",
+    "en": "The middle horizontal line is pH 7. Dots show readings from left to right."
+  },
+  "check": {
+    "question": {
+      "vi": "Lần nào ghi nhận nước có tính acid?",
+      "en": "Which reading shows acidic water?"
+    },
+    "choices": [
+      {
+        "vi": "Chỉ lần thứ ba",
+        "en": "Only the third"
+      },
+      {
+        "vi": "Cả lần hai và lần ba",
+        "en": "Both second and third"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lần hai giảm nhưng 7,5 vẫn lớn hơn 7. Chỉ 6,5 nằm dưới mốc trung tính.",
+      "en": "The second reading fell but 7.5 is still above 7. Only 6.5 is below neutral."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lần tiếp theo là 7,0 ở cùng nhiệt độ, con mô tả mẫu nước thế nào?",
+    "en": "How would you classify the next sample at 7.0 and the same temperature?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10V50H92M10 30H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 14L50 22L85 38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"22\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"38\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3630",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-pearl",
+  "title": {
+    "vi": "Bọt khí trong mô hình xà cừ đến từ đâu?",
+    "en": "Where do bubbles in a nacre model come from?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-pearl",
+        "tone": "gold",
+        "label": {
+          "vi": "Khoáng trong xà cừ",
+          "en": "Nacre mineral"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-acids-bases",
+        "tone": "blue",
+        "label": {
+          "vi": "Acid và carbonate",
+          "en": "Acid and carbonate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm nguyên tử",
+          "en": "Counting atoms"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xà cừ chứa calcium carbonate. Trong mô hình phản ứng với acid, ion carbonate nhận hai ion H⁺ tạo CO₂ và nước.",
+        "en": "Nacre contains calcium carbonate. In the acid reaction model a carbonate ion combines with two hydrogen ions to form carbon dioxide and water."
+      }
+    ],
+    [
+      {
+        "vi": "Một ion carbonate chứa một nguyên tử carbon. Theo dõi nguyên tử này sang một phân tử CO₂.",
+        "en": "One carbonate ion contains one carbon atom. Track it into one carbon dioxide molecule."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh chỉ lớp khoáng. Chấm cam tượng trưng cho bọt khí, không biểu diễn từng phân tử.",
+    "en": "Teal represents mineral layers. Orange dots stand for gas bubbles rather than individual molecules."
+  },
+  "check": {
+    "question": {
+      "vi": "Carbon trong CO₂ của phản ứng này đến từ đâu?",
+      "en": "Where does the carbon in this reaction product come from?"
+    },
+    "choices": [
+      {
+        "vi": "Ion carbonate trong lớp khoáng",
+        "en": "Carbonate ions in the mineral"
+      },
+      {
+        "vi": "Các ion H⁺",
+        "en": "Hydrogen ions"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "H⁺ không chứa carbon. Carbon trong carbonate được bảo toàn khi tạo CO₂.",
+      "en": "Hydrogen ions contain no carbon. Carbon in carbonate is conserved as carbon dioxide forms."
+    }
+  },
+  "apply": {
+    "vi": "Vì sao không thể đếm bốn bọt rồi kết luận chỉ bốn ion carbonate đã phản ứng?",
+    "en": "Why can four bubbles not establish that only four carbonate ions reacted?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 45H92M8 31H92M8 17H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"19\" cy=\"9\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"6\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"6\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
