@@ -115984,5 +115984,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 37H90V50H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H58V23H10ZM10 37H42V50H10Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3763",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-catfall",
+  "title": {
+    "vi": "Co chân làm thay đổi đại lượng nào khi xoay người?",
+    "en": "What changes when limbs tuck inward during rotation?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-catfall",
+        "tone": "gold",
+        "label": {
+          "vi": "Mèo xoay người",
+          "en": "Cat rotation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "blue",
+        "label": {
+          "vi": "Quán tính quay",
+          "en": "Rotational inertia"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Bình phương khoảng cách",
+          "en": "Squared distance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình một phần thân mèo bằng hai khối lượng bằng nhau trên thanh nhẹ. Khi chân co lại, khối lượng ở gần trục hơn.",
+        "en": "Model part of a cat with two equal masses on a light rod. Tucking the limbs brings mass closer to the axis."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi khối góp m nhân r² vào moment quán tính với r là khoảng cách đến trục. Ở hàng trên r bằng nửa hàng dưới.",
+        "en": "Each mass contributes m times r squared to rotational inertia where r is distance to the axis. Upper distances are half the lower ones."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm cam là tâm quay nhìn dọc theo trục. Xanh là hai khối lượng. Hai hàng là hai tư thế.",
+    "en": "Orange marks the rotation centre viewed along the axis. Teal marks the two masses in two poses."
+  },
+  "check": {
+    "question": {
+      "vi": "Moment quán tính của hai khối ở hàng trên bằng bao nhiêu so với hàng dưới?",
+      "en": "What fraction of the lower inertia do the upper masses have?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi khoảng cách giảm một nửa nên bình phương giảm còn một phần tư. Khối lượng không đổi.",
+      "en": "Halving each distance leaves one quarter of its square. Mass is unchanged."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ một khối co vào còn nửa khoảng cách, khối nào góp nhiều hơn vào moment quán tính?",
+    "en": "If only one mass moves to half its distance, which contributes more to rotational inertia?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H92M8 44H92M50 6V54\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"16\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"16\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"16\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3764",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-synapse",
+  "title": {
+    "vi": "Sáu phân tử tín hiệu có nghĩa sáu thụ thể đã gắn chất?",
+    "en": "Do six signal molecules mean six occupied receptors?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-synapse",
+        "tone": "gold",
+        "label": {
+          "vi": "Khe synapse",
+          "en": "Synaptic cleft"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-signals",
+        "tone": "blue",
+        "label": {
+          "vi": "Thụ thể màng",
+          "en": "Membrane receptors"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm vị trí gắn",
+          "en": "Counting occupied sites"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tín hiệu hóa học đi qua khe synapse. Một số phân tử gắn với thụ thể phù hợp trên màng sau.",
+        "en": "Chemical messengers cross the synaptic cleft. Some bind to matching receptors on the receiving membrane."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình có bốn vị trí gắn. Chỉ đếm vị trí đang chứa chấm cam, bỏ qua chấm còn tự do trong khe.",
+        "en": "The model has four sites. Count only sites holding orange dots and ignore free dots in the gap."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét xanh hình chữ U đánh dấu vị trí gắn. Đây là ảnh tại một thời điểm.",
+    "en": "Teal U shapes mark binding sites. This is a snapshot."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu trong bốn vị trí đang có phân tử gắn?",
+      "en": "How many of the four sites are occupied?"
+    },
+    "choices": [
+      {
+        "vi": "Bốn",
+        "en": "Four"
+      },
+      {
+        "vi": "Ba",
+        "en": "Three"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Vị trí thứ hai từ trái còn trống. Ba chấm ngoài các chữ U không được tính là đã gắn.",
+      "en": "The second site from the left is empty. Three dots outside the U shapes are not bound."
+    }
+  },
+  "apply": {
+    "vi": "Nếu một phân tử rời thụ thể nhưng vẫn ở trong khe, số chấm và số vị trí có chất gắn thay đổi thế nào?",
+    "en": "If a molecule unbinds but stays in the gap, what changes in total dots and occupied sites?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 12H91M9 48H91\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 34V44H25V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 34V44H45V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 34V44H65V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M75 34V44H85V34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"39\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"39\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"39\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"22\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"47\" cy=\"27\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"69\" cy=\"19\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3765",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-diaper",
+  "title": {
+    "vi": "Gel hút được cùng lượng nước ngọt và nước muối không?",
+    "en": "Does gel absorb equal amounts of fresh and salt water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-diaper",
+        "tone": "gold",
+        "label": {
+          "vi": "Gel siêu thấm",
+          "en": "Absorbent gel"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạng polymer tích điện",
+          "en": "Charged polymer network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Đối chứng",
+          "en": "Controlled comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ion trong dung dịch muối có thể làm giảm độ trương của mạng polymer tích điện so với trong nước tinh khiết.",
+        "en": "Ions in salt solution can reduce swelling of a charged polymer network compared with pure water."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mẫu mô hình có cùng khối lượng gel khô, thời gian và nhiệt độ. Mẫu trái giữ 36 g nước tinh khiết, mẫu phải giữ 18 g dung dịch muối.",
+        "en": "Equal dry gel masses are compared at equal times and temperatures. Left retains 36 g of pure water and right retains 18 g of salt solution."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cột chỉ khối lượng chất lỏng giữ lại, đã loại khối lượng gel khô.",
+    "en": "Bars show retained liquid mass excluding dry gel mass."
+  },
+  "check": {
+    "question": {
+      "vi": "So với mẫu nước tinh khiết, lượng dung dịch muối giữ lại giảm bao nhiêu phần trăm?",
+      "en": "Relative to pure water what is the percentage drop in retained liquid?"
+    },
+    "choices": [
+      {
+        "vi": "18%",
+        "en": "18%"
+      },
+      {
+        "vi": "50%",
+        "en": "50%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Giảm 18 g trên mức gốc 36 g, tức một nửa. Số gam giảm khác với tỉ lệ phần trăm.",
+      "en": "The decrease is 18 g out of 36 g or one half. Grams lost and percentage decrease use different units."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai mẫu gel khô có khối lượng khác nhau, nên tính lượng chất lỏng trên mỗi gam nào để so sánh?",
+    "en": "If dry sample masses differ, what mass should be used to compare liquid retention per gram?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 50H91\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 14H40V50H16ZM60 32H84V50H60Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
