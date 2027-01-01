@@ -1369,6 +1369,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-gh-why', 'p8-barber-chair', 'vì sao chỉ đạp nhẹ mà ghế hớt tóc nâng nổi người ngồi, rồi đứng yên ở đó', 'how a few light pedal pushes lift a barber chair with a person in it', 'p8gh-c1 p8gh-p1 p8gh-p2 p8gh-p3 p8gh-a1'),
+    S('p8-gh-act', 'p8-barber-chair', 'tính số lần đạp để ghế lên đủ cao, đọc bảng bốn cái ghế và chọn ghế đạt', 'working out how many pedal pushes raise the chair, reading a table of four chairs and choosing one', 'p8gh-c2 p8gh-p4 p8gh-p5 p8gh-p6 p8gh-a2 p8gh-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
