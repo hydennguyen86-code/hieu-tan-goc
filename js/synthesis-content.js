@@ -95920,5 +95920,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M8 8V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46L30 34L50 10L70 34L90 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"34\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"34\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"46\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3535",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-acceleration",
+  "title": {
+    "vi": "Hai xe cùng đạt 4 mét mỗi giây, xe nào về trước?",
+    "en": "Two cars reach the same speed. Which finishes first?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-acceleration",
+        "tone": "gold",
+        "label": {
+          "vi": "Xe mô hình tăng tốc",
+          "en": "Accelerating model cars"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Quãng đường và tốc độ",
+          "en": "Distance and speed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích dưới đồ thị",
+          "en": "Area under a graph"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai xe cùng xuất phát tại một vạch khi đồng hồ chạy. Xe xanh tăng đều từ 0 tới 4 mét mỗi giây trong 2 giây rồi giữ tốc độ. Xe cam chờ 2 giây mới tăng tốc như vậy.",
+        "en": "Both cars start at the same line. Teal accelerates uniformly from rest to 4 metres per second in 2 seconds then holds speed. Orange waits 2 seconds before accelerating identically."
+      }
+    ],
+    [
+      {
+        "vi": "Trục ngang từ 0 đến 4 giây. Diện tích dưới mỗi đường tốc độ cho quãng đường đã đi. Hai tam giác tăng tốc có diện tích bằng nhau.",
+        "en": "Time runs from 0 to 4 seconds. Area under each speed trace gives distance. The two acceleration triangles have equal area."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xe chỉ chạy theo một hướng. Điểm cuối hai đường trùng nhau về tốc độ, không nhất thiết về vị trí.",
+    "en": "Both move in one direction. Equal final speeds need not mean equal positions."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau 4 giây, xe xanh đi xa hơn bao nhiêu?",
+      "en": "After four seconds how much farther has teal travelled?"
+    },
+    "choices": [
+      {
+        "vi": "8 m",
+        "en": "8 m"
+      },
+      {
+        "vi": "0 m",
+        "en": "0 m"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi xe đi 4 m khi tăng tốc. Xe xanh còn đi thêm 2 × 4 = 8 m ở tốc độ không đổi.",
+      "en": "Each travels 4 m while accelerating. Teal also covers 2 × 4 = 8 m at constant speed."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cả hai cùng giữ tốc độ cuối, xe cam còn cần bao nhiêu giây để tới vạch 12 m mà xe xanh vừa qua?",
+    "en": "If both maintain their final speed, how many more seconds does orange need to reach the 12 m line just reached by teal?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L50 10H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50H50L90 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3536",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-emf",
+  "title": {
+    "vi": "Năng lượng từ pin xe mô hình đi đâu?",
+    "en": "Where does the energy from a model car battery go?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-emf",
+        "tone": "gold",
+        "label": {
+          "vi": "Suất điện động",
+          "en": "Electromotive force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Năng lượng tới mạch ngoài",
+          "en": "Energy to the external circuit"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ hao phí",
+          "en": "Loss fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình pin đang cấp điện, suất điện động là 8 V còn hiệu điện thế hai cực là 6 V. Mỗi coulomb nhận 8 J từ nguồn.",
+        "en": "In a discharging battery model the electromotive force is 8 V and terminal voltage is 6 V. Each coulomb receives 8 J from the source."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh xanh lá là tổng năng lượng trên mỗi coulomb. Xanh dương là 6 J ra mạch ngoài, cam là 2 J chuyển thành nhiệt bên trong pin.",
+        "en": "Teal is total energy per coulomb. Blue is 6 J delivered externally and orange is 2 J converted to heat inside the battery."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét hao phí trong pin. Không mặc định động cơ biến hết điện năng thành chuyển động.",
+    "en": "Only battery losses are counted. The motor need not convert all delivered energy into motion."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm năng lượng nguồn bị hao phí bên trong pin?",
+      "en": "What percentage of source energy is lost inside the battery?"
+    },
+    "choices": [
+      {
+        "vi": "Khoảng 33%",
+        "en": "About 33%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chia 2 J hao phí cho 8 J ban đầu được 25%. Mẫu số là tổng trước hao phí.",
+      "en": "Divide 2 J lost by the initial 8 J to get 25%. The denominator is the total before losses."
+    }
+  },
+  "apply": {
+    "vi": "Nếu 5 coulomb đi qua khi hai số chỉ không đổi, tính năng lượng mạch ngoài nhận và nhiệt sinh ra trong pin.",
+    "en": "If five coulombs pass at unchanged readings, calculate external energy delivered and internal heating."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 31H70\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3537",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-bands",
+  "title": {
+    "vi": "Đèn báo trên xe phát cùng số photon, có cùng năng lượng không?",
+    "en": "Equal photon counts on a dashboard, equal energy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-bands",
+        "tone": "gold",
+        "label": {
+          "vi": "Vùng năng lượng",
+          "en": "Energy bands"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-em-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Năng lượng photon",
+          "en": "Photon energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So hai tích",
+          "en": "Compare products"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình LED đơn giản, electron chuyển xuống mức thấp hơn và phát photon. Độ chênh năng lượng lớn hơn cho photon nhiều năng lượng hơn.",
+        "en": "In a simple LED model an electron drops to a lower level and emits a photon. A larger energy gap gives a more energetic photon."
+      }
+    ],
+    [
+      {
+        "vi": "Mũi tên đỏ biểu diễn 2 đơn vị năng lượng mỗi photon, mũi tên xanh biểu diễn 3. Tổng năng lượng ánh sáng bằng số photon nhân năng lượng mỗi photon.",
+        "en": "Red represents 2 energy units per photon and blue represents 3. Total light energy equals photon count times energy per photon."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ so năng lượng ánh sáng phát ra, không suy ra độ sáng cảm nhận bằng mắt.",
+    "en": "Compare only emitted light energy, not perceived brightness."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu photon xanh mang năng lượng bằng 12 photon đỏ?",
+      "en": "How many blue photons carry as much energy as 12 red ones?"
+    },
+    "choices": [
+      {
+        "vi": "18 photon",
+        "en": "18 photons"
+      },
+      {
+        "vi": "8 photon",
+        "en": "8 photons"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mười hai photon đỏ mang 24 đơn vị. Mỗi photon xanh mang 3 đơn vị nên cần 8 photon xanh.",
+      "en": "Twelve red photons carry 24 units. Each blue photon carries three units so eight blue photons suffice."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai nhóm cùng gồm 6 photon. Tính tổng năng lượng mỗi nhóm và giải thích vì sao số photon bằng nhau chưa đủ.",
+    "en": "Draw two groups of six photons each. Calculate both totals and explain why identical counts are not enough."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 48H42M58 48H90M10 28H42M58 18H90\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 28V48L21 43M26 48L31 43\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 18V48L69 43M74 48L79 43\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
