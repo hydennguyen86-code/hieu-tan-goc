@@ -113344,5 +113344,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"15\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3733",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-trends",
+  "title": {
+    "vi": "Vì sao nguyên tử potassium lớn hơn sodium dù nhiều proton hơn?",
+    "en": "Why is a potassium atom larger than sodium despite more protons?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-trends",
+        "tone": "gold",
+        "label": {
+          "vi": "Xu hướng bán kính",
+          "en": "Radius trend"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-periodic-table",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhóm 1",
+          "en": "Group 1"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-minerals",
+        "tone": "green",
+        "label": {
+          "vi": "Nguyên tố trong cây",
+          "en": "Plant elements"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sodium ở chu kì 3 còn potassium ở chu kì 4. Khi đi xuống nhóm 1, nguyên tử có thêm lớp electron.",
+        "en": "Sodium is in period 3 and potassium in period 4. Moving down group 1 adds an occupied electron shell."
+      }
+    ],
+    [
+      {
+        "vi": "Potassium là nguyên tố khoáng cây cần. Khi tra bảng, cần phân biệt nguyên tử K trung hòa với ion K⁺ mà rễ hấp thụ.",
+        "en": "Potassium is a plant nutrient. Distinguish the neutral atom in this comparison from the potassium ion taken up by roots."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là Na, dưới là K. Kích thước chỉ xu hướng của nguyên tử trung hòa, không theo tỉ lệ.",
+    "en": "Na above and K below. Sizes illustrate neutral atom trends only and are not to scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Điểm nào giải thích xu hướng tăng bán kính từ Na tới K?",
+      "en": "What explains the radius increase from Na to K?"
+    },
+    "choices": [
+      {
+        "vi": "Có thêm lớp electron",
+        "en": "An additional electron shell"
+      },
+      {
+        "vi": "Hạt nhân K có ít proton hơn",
+        "en": "K has fewer protons"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Electron ngoài cùng của K thuộc lớp thứ tư còn của Na thuộc lớp thứ ba.",
+      "en": "The outer electron of K occupies shell four versus shell three for Na."
+    }
+  },
+  "apply": {
+    "vi": "Khi K mất electron duy nhất ở lớp ngoài, ion còn mấy lớp có electron?",
+    "en": "When K loses its sole outer electron how many occupied shells remain?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M25 12V48M18 41L25 48L32 41\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"14\" r=\"8\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"43\" r=\"12\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3734",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-carboxylic",
+  "title": {
+    "vi": "Sau khi nhường proton, nhóm acid thay đổi thế nào?",
+    "en": "How does an acid group change after donating a proton?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-carboxylic",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhóm carboxyl",
+          "en": "Carboxyl group"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-acetic-acid",
+        "tone": "blue",
+        "label": {
+          "vi": "Acetic acid",
+          "en": "Acetic acid"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm kê nguyên tử",
+          "en": "Atom inventory"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong nước, một phân tử CH₃COOH có thể chuyển proton cho nước tạo CH₃COO⁻ và H₃O⁺.",
+        "en": "In water an acetic acid molecule can donate a proton to water, forming acetate and hydronium."
+      }
+    ],
+    [
+      {
+        "vi": "So riêng phần acid trước và sau. Số nguyên tử carbon và oxygen giữ nguyên, số hydrogen giảm một.",
+        "en": "Compare the acid species before and after. Carbon and oxygen counts stay fixed while hydrogen count drops by one."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là acid, phải là ion acetate ở một dạng biểu diễn. Cam là oxygen, chấm nhỏ là H của nhóm OH. Nhóm methyl được viết tắt bằng đầu nét trái.",
+    "en": "Left is the acid and right one representation of acetate. Orange denotes oxygen and the small dot marks the OH hydrogen. The left line end denotes methyl."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi nhường một proton, ion acetate còn bao nhiêu nguyên tử H?",
+      "en": "How many hydrogen atoms remain in acetate after donation?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba H của nhóm methyl còn lại. Proton chuyển sang nước nên không biến mất khỏi hệ.",
+      "en": "Three methyl hydrogens remain. The proton moves to water and is not lost from the system."
+    }
+  },
+  "apply": {
+    "vi": "Kiểm tra tổng số H ở hai vế khi tính cả một phân tử nước ban đầu và H₃O⁺ sau phản ứng.",
+    "en": "Check hydrogen totals on both sides including the initial water and final hydronium."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 35H45M28 30V12M33 30V12M59 35H88M70 30V12M75 30V12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"10\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"35\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"72\" cy=\"10\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"35\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"52\" cy=\"35\" r=\"2\" fill=\"#0f766e\"/><path d=\"M86 24H92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3735",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-hydrangea",
+  "title": {
+    "vi": "Đất chua có đủ để hoa cẩm tú cầu chuyển xanh?",
+    "en": "Is acidic soil alone enough for blue hydrangeas?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-hydrangea",
+        "tone": "gold",
+        "label": {
+          "vi": "Màu cẩm tú cầu",
+          "en": "Hydrangea colour"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-environment",
+        "tone": "blue",
+        "label": {
+          "vi": "Môi trường",
+          "en": "Environment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh cùng điều kiện",
+          "en": "Matched comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở giống phù hợp, nhôm cây hấp thụ có thể tạo phức với sắc tố. Đất chua giúp nhôm dễ hòa tan nhưng còn cần nguồn nhôm.",
+        "en": "In a responsive variety absorbed aluminium can complex with pigments. Acidic soil favours solubility but a source of aluminium is also needed."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình giữ cùng giống. Hàng trên là đất chua, dưới là đất gần trung tính. Cột trái thiếu nguồn nhôm, cột phải có nguồn nhôm.",
+        "en": "The model uses one variety. Top soil is acidic and bottom near neutral. Left lacks an aluminium source and right has one."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm biểu diễn màu hoa giả định trong mỗi điều kiện. Đây không phải bảng dự báo cho mọi giống.",
+    "en": "Dots show model flower colours under each condition. This is not a prediction for every variety."
+  },
+  "check": {
+    "question": {
+      "vi": "Ô nào cho thấy đất chua vẫn có thể cho hoa hồng?",
+      "en": "Which cell shows pink flowers despite acidic soil?"
+    },
+    "choices": [
+      {
+        "vi": "Dưới phải",
+        "en": "Lower right"
+      },
+      {
+        "vi": "Trên trái",
+        "en": "Upper left"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ô trên trái là đất chua thiếu nguồn nhôm. Hai ô hàng trên khác màu dù cùng pH.",
+      "en": "Upper left is acidic but lacks an aluminium source. The upper pair differs in colour despite equal pH."
+    }
+  },
+  "apply": {
+    "vi": "Muốn so tác động của pH khi có nguồn nhôm, cần so hai ô nào?",
+    "en": "Which two cells isolate pH when aluminium is supplied?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10ZM50 10V50M10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"20\" r=\"6\" fill=\"#db2777\"/><circle cx=\"70\" cy=\"20\" r=\"6\" fill=\"#2563eb\"/><circle cx=\"30\" cy=\"40\" r=\"6\" fill=\"#db2777\"/><circle cx=\"70\" cy=\"40\" r=\"6\" fill=\"#db2777\"/></svg>"
+  }
 }
 ];
