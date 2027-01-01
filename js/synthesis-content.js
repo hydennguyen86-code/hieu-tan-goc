@@ -116776,5 +116776,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 47H94V54H6Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 35C10 0 90 0 80 35Q50 38 20 35Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 41H12M18 37L12 41L18 45M55 41H88M82 37L88 41L82 45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3772",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-gyro",
+  "title": {
+    "vi": "Nâng trục lên thì mômen trọng lực đổi ra sao?",
+    "en": "How does tilting the axle affect gravitational torque?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-gyro",
+        "tone": "gold",
+        "label": {
+          "vi": "Trục con quay",
+          "en": "Gyroscope axle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-moment",
+        "tone": "blue",
+        "label": {
+          "vi": "Khoảng cách vuông góc",
+          "en": "Perpendicular distance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-trig-ratios",
+        "tone": "green",
+        "label": {
+          "vi": "Hình chiếu ngang",
+          "en": "Horizontal projection"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "So hai tư thế của con quay có điểm tựa cố định. Trọng lực luôn hướng xuống qua khối tâm.",
+        "en": "Compare two poses about a fixed pivot. Weight acts down through the centre of mass."
+      }
+    ],
+    [
+      {
+        "vi": "Cánh tay đòn bằng khoảng cách ngang từ điểm tựa đến đường tác dụng của trọng lực.",
+        "en": "The lever arm is the horizontal distance from pivot to the line of gravity."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm trái là điểm tựa. Hai chấm còn lại chỉ hai vị trí khối tâm với cùng độ dài trục (hình gần đúng).",
+    "en": "The left dot is the pivot. The other dots show centre positions for the same axle length (approximate sketch)."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu khoảng cách ngang giảm một nửa và trọng lượng giữ nguyên, mômen có độ lớn thế nào?",
+      "en": "If horizontal distance halves at fixed weight, what happens to torque magnitude?"
+    },
+    "choices": [
+      {
+        "vi": "Giữ nguyên.",
+        "en": "It stays constant."
+      },
+      {
+        "vi": "Giảm một nửa.",
+        "en": "It halves."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mômen bằng trọng lượng nhân cánh tay đòn. Độ cao không trực tiếp quyết định tích này.",
+      "en": "Torque equals weight times lever arm. Height does not directly determine this product."
+    }
+  },
+  "apply": {
+    "vi": "Với cùng một trục dài 20 cm từ điểm tựa đến khối tâm, hãy tính hình chiếu ngang khi trục nghiêng 60° so với phương ngang.",
+    "en": "For a fixed 20 cm pivot to centre distance, find its horizontal projection at 60° above horizontal."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 40H57M15 40L45 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 10V54M40 49L45 54L50 49M57 40V54M52 49L57 54L62 49\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"40\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"10\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"40\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3773",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-ecg",
+  "title": {
+    "vi": "Cùng số đỉnh có chắc đều nhịp như nhau?",
+    "en": "Do equal peak counts mean equal regularity?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-ecg",
+        "tone": "gold",
+        "label": {
+          "vi": "Đỉnh R trong mô hình",
+          "en": "Model R peaks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "blue",
+        "label": {
+          "vi": "Khoảng giữa hai đỉnh",
+          "en": "Peak intervals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "So độ đều",
+          "en": "Compare regularity"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ghi thời điểm mỗi đỉnh R rồi lấy thời điểm sau trừ thời điểm ngay trước.",
+        "en": "Record each R peak time and subtract the preceding time."
+      }
+    ],
+    [
+      {
+        "vi": "Trung bình có thể che mất chênh lệch giữa từng khoảng.",
+        "en": "An average can conceal differences between intervals."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai dải giả lập cùng thang thời gian. Đỉnh đầu và cuối cách nhau 2 giây trên mỗi dải.",
+    "en": "Both simulated strips use the same scale. First and last peaks are two seconds apart on each."
+  },
+  "check": {
+    "question": {
+      "vi": "Dải nào có hai khoảng bằng nhau?",
+      "en": "Which strip has equal intervals?"
+    },
+    "choices": [
+      {
+        "vi": "Dải trên.",
+        "en": "The upper strip."
+      },
+      {
+        "vi": "Cả hai dải.",
+        "en": "Both strips."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Trên là 1 và 1 giây. Dưới là 0,5 và 1,5 giây. Trung bình đều là 1 giây.",
+      "en": "Top intervals are 1 and 1 second. Below they are 0.5 and 1.5 seconds. Both means are 1 second."
+    }
+  },
+  "apply": {
+    "vi": "Giữ nguyên hai đỉnh ngoài. Đặt đỉnh giữa để khoảng thứ hai gấp ba khoảng đầu. Hình nào khớp?",
+    "en": "Keep the outer peaks fixed. Place the middle peak so the second gap is triple the first. Which strip matches?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 24H9L12 8L15 24H47L50 8L53 24H85L88 8L91 24H95\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 51H9L12 35L15 51H28L31 35L34 51H85L88 35L91 51H95\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3774",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-nuclear-power",
+  "title": {
+    "vi": "Vì sao cùng lượng nhiệt mà nước ấm lên khác nhau?",
+    "en": "Why can equal heat inputs give different warming?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-nuclear-power",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiệt từ bình ngưng",
+          "en": "Condenser heat"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-heat-capacity",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng nước",
+          "en": "Water mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Mức tăng nhiệt độ",
+          "en": "Temperature rise"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình nhà máy điện, hơi ngưng tụ truyền nhiệt cho nước làm mát qua vách ngăn.",
+        "en": "In a power plant model, condensing steam transfers heat through a wall to cooling water."
+      }
+    ],
+    [
+      {
+        "vi": "Với cùng nhiệt lượng và nhiệt dung riêng, độ tăng nhiệt độ tỉ lệ nghịch với khối lượng nước.",
+        "en": "At fixed heat input and specific heat, temperature rise varies inversely with water mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cột trái biểu diễn mức tăng 8 °C. Cột phải ứng với lượng nước gấp đôi, nhận cùng nhiệt lượng và không đổi thể.",
+    "en": "The left bar represents an 8 °C rise. The right uses twice the mass with equal heat input and no phase change."
+  },
+  "check": {
+    "question": {
+      "vi": "Mức tăng ở cột phải là bao nhiêu?",
+      "en": "What rise does the right bar show?"
+    },
+    "choices": [
+      {
+        "vi": "4 °C",
+        "en": "4 °C"
+      },
+      {
+        "vi": "16 °C",
+        "en": "16 °C"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Theo Q = mcΔT, tăng gấp đôi m làm ΔT giảm 50% khi Q và c cố định.",
+      "en": "By Q = mcΔT, doubling m cuts ΔT by 50% at fixed Q and c."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cả hai mẫu bắt đầu ở 20 °C, tính hai nhiệt độ cuối. Vì sao không được chia đôi nhiệt độ cuối của mẫu trái?",
+    "en": "Both samples start at 20 °C. Find both final temperatures. Why should you not halve the left final temperature?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H94M20 48V14H36V48M60 48V31H76V48\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
