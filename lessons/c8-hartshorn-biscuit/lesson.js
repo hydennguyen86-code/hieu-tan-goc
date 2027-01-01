@@ -535,7 +535,7 @@
             ],
             q('Muốn so công bằng, chỉ đổi lượng bột khai 2 g, 4 g, 6 g cho mỗi kí bột; giữ nguyên bột, bề dày, lò và thời gian, đo bề cao mỗi mức 3 lần.',
               'For a fair test, vary only 2 g, 4 g and 6 g per kg of dough; keep dough, thickness, oven and time fixed, and measure height 3 times each.'),
-            { svg: figA2, alt: q('Ba khung ghi 2 g/kg, 4 g/kg, 6 g/kg kèm dấu hỏi.', 'Three frames showing 2 g/kg, 4 g/kg and 6 g/kg with a question mark.') }),
+            { svg: figA2, alt: q('Ba khung trống có dấu hỏi, chờ con nghĩ cách thử.', 'Three empty frames with question marks, waiting for a test plan.') }),
           {
             id: 'c8vn-a3', type: 'open', kind: 'explain',
             prompt: q('Em nhỏ thấy gói bột trắng trong bếp tiệm bánh, tưởng là đường, đòi nếm thử. Con nói gì và làm gì?',
