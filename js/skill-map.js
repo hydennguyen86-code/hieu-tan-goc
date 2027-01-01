@@ -1369,6 +1369,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-ul-why', 'p8-weep-hole', 'vì sao tường kè phải chừa lỗ cho nước chảy ra', 'why a hillside retaining wall is built with holes that drip water', 'p8ul-c1 p8ul-p1 p8ul-p2 p8ul-p3 p8ul-a1'),
+    S('p8-ul-act', 'p8-weep-hole', 'tính áp suất nước ở chân tường giảm bao nhiêu, đọc bảng bốn cách làm lỗ thoát và chọn cách hợp', 'working out how much the water pressure drops at the foot of a wall, reading a table of four drainage layouts and choosing one', 'p8ul-c2 p8ul-p4 p8ul-p5 p8ul-p6 p8ul-a2 p8ul-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
