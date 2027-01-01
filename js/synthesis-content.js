@@ -122848,5 +122848,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M25 10H75M50 10V26M16 26H84M16 26V46M50 26V46M84 26V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"10\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"10\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"16\" cy=\"46\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"46\" r=\"6\" fill=\"#94a3b8\"/><circle cx=\"84\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3841",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-arene",
+  "title": {
+    "vi": "Góc 60° nằm ở đâu trong hình vòng benzene?",
+    "en": "Where is the 60° angle in a benzene diagram?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-arene",
+        "tone": "gold",
+        "label": {
+          "vi": "Khung sáu carbon",
+          "en": "Six carbon ring"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-regular-polygons",
+        "tone": "blue",
+        "label": {
+          "vi": "Lục giác đều",
+          "en": "Regular hexagon"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "green",
+        "label": {
+          "vi": "Góc tại đỉnh",
+          "en": "Vertex angle"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình phẳng đặt sáu nguyên tử carbon tại sáu đỉnh của một lục giác đều.",
+        "en": "A planar model places six carbon atoms at the vertices of a regular hexagon."
+      }
+    ],
+    [
+      {
+        "vi": "Sáu góc bằng nhau quanh tâm chia trọn 360°. Góc tại mỗi carbon lại nằm giữa hai cạnh kề.",
+        "en": "Six equal central angles divide 360°. The angle at each carbon lies between adjacent edges."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm cam là tâm hình học, không phải carbon thứ bảy. Hai đoạn từ tâm là đường phụ.",
+    "en": "Orange marks the geometric centre, not a seventh carbon. Two radii are construction lines."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai cạnh vòng gặp nhau tại một carbon tạo góc trong bao nhiêu?",
+      "en": "What interior angle do two ring edges form at a carbon?"
+    },
+    "choices": [
+      {
+        "vi": "120°",
+        "en": "120°"
+      },
+      {
+        "vi": "60°",
+        "en": "60°"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nối tâm với mọi đỉnh tạo sáu tam giác đều. Tại mỗi đỉnh vòng có hai góc 60° kề nhau.",
+      "en": "Connecting the centre to all vertices forms six equilateral triangles. Each ring vertex contains two adjacent 60° angles."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ tiếp các đường phụ rồi tô hai góc ghép thành một góc C–C–C. Giải thích vì sao cung cam không phải góc liên kết.",
+    "en": "Finish the radii and shade the two angles forming a C–C–C angle. Explain why the orange arc is not a bond angle."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M26 30L38 9.215H62L74 30L62 50.785H38ZM38 9.215L50 30L62 9.215\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 19.608A12 12 0 0 1 56 19.608\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3842",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-phenol",
+  "title": {
+    "vi": "Chữ H cuối trong C₆H₅OH có được tính không?",
+    "en": "Does the last H in C₆H₅OH count?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-phenol",
+        "tone": "gold",
+        "label": {
+          "vi": "Công thức phenol",
+          "en": "Phenol formula"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Đếm nguyên tử",
+          "en": "Count atoms"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ khối lượng",
+          "en": "Mass fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong C₆H₅OH, năm H gắn vào vòng carbon và một H thuộc nhóm OH.",
+        "en": "In C₆H₅OH five hydrogens attach to the ring and one belongs to OH."
+      }
+    ],
+    [
+      {
+        "vi": "Tổng số nguyên tử từng loại giúp tính khối lượng phân tử bằng cách nhân với khối lượng nguyên tử tương ứng.",
+        "en": "Multiply each atom count by its atomic mass to find the contributions to molecular mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng đầu là C, giữa là H với H của OH màu cam, cuối là O. Đây là bảng đếm, không phải hình liên kết.",
+    "en": "Rows count C, H and O. Orange marks the H in OH. The diagram tallies atoms rather than bonds."
+  },
+  "check": {
+    "question": {
+      "vi": "Dùng C = 12, H = 1 và O = 16 amu. Khối lượng phân tử phenol gần bằng bao nhiêu?",
+      "en": "Using C = 12, H = 1 and O = 16 amu, what is the approximate molecular mass of phenol?"
+    },
+    "choices": [
+      {
+        "vi": "93 amu",
+        "en": "93 amu"
+      },
+      {
+        "vi": "94 amu",
+        "en": "94 amu"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu C góp 72, sáu H góp 6 và một O góp 16 amu. Bỏ chấm cam sẽ thiếu 1 amu.",
+      "en": "Six C contribute 72, six H contribute 6 and one O contributes 16 amu. Omitting orange loses 1 amu."
+    }
+  },
+  "apply": {
+    "vi": "Tính phần trăm khối lượng của oxygen rồi so với phần trăm số nguyên tử oxygen. Vì sao hai mẫu số khác nhau?",
+    "en": "Compare oxygen mass percentage with oxygen atom percentage. Why do their denominators differ?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"12\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"42\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"87\" cy=\"13\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"12\" cy=\"30\" r=\"4\" fill=\"#64748b\"/><circle cx=\"27\" cy=\"30\" r=\"4\" fill=\"#64748b\"/><circle cx=\"42\" cy=\"30\" r=\"4\" fill=\"#64748b\"/><circle cx=\"57\" cy=\"30\" r=\"4\" fill=\"#64748b\"/><circle cx=\"72\" cy=\"30\" r=\"4\" fill=\"#64748b\"/><circle cx=\"87\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"47\" r=\"5\" fill=\"#2563eb\"/></svg>"
+  }
+},
+{
+  "id": "s3843",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-glaze",
+  "title": {
+    "vi": "Bốn viên gạch nhỏ có cần nhiều men hơn một viên lớn?",
+    "en": "Do four small tiles need more glaze than one large tile?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-glaze",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp men mặt trên",
+          "en": "Top glaze layer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích phủ",
+          "en": "Coated area"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "green",
+        "label": {
+          "vi": "Lượng men theo diện tích",
+          "en": "Glaze per area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình chỉ phủ mặt trên, cùng độ dày và vật liệu, lượng men tỉ lệ với diện tích được phủ.",
+        "en": "For top faces only, the same thickness and material give glaze amounts proportional to area."
+      }
+    ],
+    [
+      {
+        "vi": "Cộng diện tích các viên, không cộng chu vi. Đường ghép trong hình không có bề rộng.",
+        "en": "Add face areas rather than perimeters. Seams have zero width in this model."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là viên cạnh 20 cm. Phải là bốn viên cạnh 10 cm. Cạnh đứng không phủ men.",
+    "en": "Left is one 20 cm square. Right is four 10 cm squares. Side faces are uncoated."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng mức phủ, bên nào cần nhiều men hơn?",
+      "en": "At the same coverage rate, which needs more glaze?"
+    },
+    "choices": [
+      {
+        "vi": "Bên phải vì nhiều viên hơn.",
+        "en": "Right because it has more tiles."
+      },
+      {
+        "vi": "Hai bên bằng nhau.",
+        "en": "Equal amounts."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi bên đều có 400 cm² mặt trên. Chia nhỏ không làm tăng diện tích mặt này.",
+      "en": "Each side has 400 cm² of top surface. Subdivision does not enlarge this area."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phủ thêm bốn mặt đứng của từng viên dày 1 cm trước khi ghép, tính diện tích phủ thêm cho mỗi phương án. Kết luận có đổi không?",
+    "en": "If all four side faces of each 1 cm thick tile are also coated before assembly, find the extra area for each option. Does the conclusion change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 14H38V46H6ZM56 14H88V46H56Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 14V46M56 30H88\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
