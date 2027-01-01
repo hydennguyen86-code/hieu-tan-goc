@@ -123904,5 +123904,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 42H93V54H7Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 48h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 48h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 48h8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 30l-7 -19M20 30l7 -19\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"33\" r=\"7\" fill=\"#c2410c\"/><path d=\"M17 33h6M20 30v6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30l-7 -19M50 30l7 -19\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"33\" r=\"7\" fill=\"#c2410c\"/><path d=\"M47 33h6M50 30v6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3853",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-pidan",
+  "title": {
+    "vi": "Hai bước trên thang pH có nghĩa là gấp đôi?",
+    "en": "Do two pH steps mean twice as much?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-pidan",
+        "tone": "gold",
+        "label": {
+          "vi": "Môi trường kiềm",
+          "en": "Alkaline environment"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-ph",
+        "tone": "blue",
+        "label": {
+          "vi": "Thang pH",
+          "en": "pH scale"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Lũy thừa của 10",
+          "en": "Powers of ten"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi tìm hiểu vì sao protein trong trứng bắc thảo biến đổi, ta gặp khái niệm môi trường kiềm.",
+        "en": "The protein changes in preserved eggs introduce the idea of alkaline conditions."
+      }
+    ],
+    [
+      {
+        "vi": "Theo mô hình dung dịch loãng ở cùng nhiệt độ, tăng một đơn vị pH tương ứng nồng độ H⁺ giảm mười lần.",
+        "en": "In the dilute solution model at constant temperature, a one unit pH rise reduces hydrogen ion concentration tenfold."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Năm vạch từ trái sang phải là pH 7 đến 11. Chấm cam là hai ví dụ trên giấy, không phải số đo của trứng.",
+    "en": "Five ticks run from pH 7 to 11. Orange dots are paper examples, not egg measurements."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở pH 10, nồng độ H⁺ bằng bao nhiêu so với pH 8?",
+      "en": "At pH 10 what fraction of the pH 8 hydrogen ion concentration remains?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần trăm",
+        "en": "One hundredth"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Qua hai bước, nồng độ chia cho 10 rồi lại chia cho 10, tức chia cho 100.",
+      "en": "Two steps divide the concentration by ten twice, giving division by 100."
+    }
+  },
+  "apply": {
+    "vi": "Đi ngược từ pH 10 về pH 7. Vẽ ba mũi tên, ghi hệ số trên mỗi mũi rồi tính hệ số chung.",
+    "en": "Go back from pH 10 to 7. Draw three arrows, label each factor and find the combined factor."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M10 24V36M30 24V36M50 24V36M70 24V36M90 24V36\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3854",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-shrimp",
+  "title": {
+    "vi": "Cùng số điểm đỏ cam có tạo cùng một hình?",
+    "en": "Do equal orange counts produce identical pictures?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-shrimp",
+        "tone": "gold",
+        "label": {
+          "vi": "Màu vỏ tôm",
+          "en": "Shrimp shell colour"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "blue",
+        "label": {
+          "vi": "Vị trí màu trong ảnh",
+          "en": "Colour position"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Bảng đếm màu",
+          "en": "Colour counts"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi protein gắn với sắc tố biến đổi, màu quan sát trên vỏ tôm có thể thay đổi theo từng vùng.",
+        "en": "Changes in pigment binding proteins can alter the visible colour in different shell regions."
+      }
+    ],
+    [
+      {
+        "vi": "Bảng đếm cho biết mỗi màu xuất hiện bao nhiêu lần nhưng bỏ qua vị trí các vùng.",
+        "en": "A colour tally records how often each colour appears but discards location."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi hàng mô phỏng năm vùng bằng nhau dọc một ảnh vỏ tôm. Mỗi chấm là màu của một vùng, không phải một phân tử.",
+    "en": "Each row models five equal regions along a shell image. A dot represents regional colour, not a molecule."
+  },
+  "check": {
+    "question": {
+      "vi": "Hàng nào có đoạn cam liên tục dài nhất?",
+      "en": "Which row has the longest continuous orange run?"
+    },
+    "choices": [
+      {
+        "vi": "Cả hai bằng nhau vì cùng có ba chấm cam.",
+        "en": "Both tie because each has three orange dots."
+      },
+      {
+        "vi": "Hàng trên.",
+        "en": "Top row."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba chấm cam liền nhau ở trên. Dưới chỉ có hai chấm cam liền nhau ở cuối.",
+      "en": "Three orange dots occur in sequence above. Below the longest run is two at the end."
+    }
+  },
+  "apply": {
+    "vi": "Xếp lại năm chấm để không có hai chấm cam nào cạnh nhau. Tỉ lệ màu cam có thay đổi không?",
+    "en": "Rearrange the five dots so no two orange dots are neighbours. Does the orange fraction change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3855",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-alkali",
+  "title": {
+    "vi": "Vì sao nhãn ghi sodium ít hơn khối lượng muối?",
+    "en": "Why is sodium mass smaller than salt mass?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-alkali",
+        "tone": "gold",
+        "label": {
+          "vi": "Sodium trong NaCl",
+          "en": "Sodium in NaCl"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng mol",
+          "en": "Molar mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi gam sang miligam",
+          "en": "Grams to milligrams"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Muối NaCl chứa cả ion sodium và ion chloride. Khối lượng ghi riêng cho sodium chỉ tính phần Na.",
+        "en": "NaCl contains sodium and chloride ions. A sodium listing counts only the Na contribution."
+      }
+    ],
+    [
+      {
+        "vi": "Dùng khối lượng mol gần đúng của Na và Cl lần lượt là 23 và 35,5 gam mỗi mol. Tổng là 58,5 gam mỗi mol NaCl.",
+        "en": "Approximate molar masses are 23 and 35.5 grams per mole for Na and Cl. Together they give 58.5 grams per mole of NaCl."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh mô tả tỉ lệ khối lượng trong NaCl tinh khiết. Xanh là Na, cam là Cl.",
+    "en": "The bar shows mass shares in pure NaCl. Teal is Na and orange is Cl."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong 0,585 g NaCl tinh khiết có khoảng bao nhiêu mg sodium?",
+      "en": "About how much sodium is in 0.585 g of pure NaCl?"
+    },
+    "choices": [
+      {
+        "vi": "585 mg",
+        "en": "585 mg"
+      },
+      {
+        "vi": "230 mg",
+        "en": "230 mg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mẫu có 0,01 mol NaCl nên chứa 0,23 g Na, tức 230 mg. Phần còn lại là Cl.",
+      "en": "The sample contains 0.01 mole of NaCl and thus 0.23 g of Na, or 230 mg. The rest is Cl."
+    }
+  },
+  "apply": {
+    "vi": "Một nhãn giả định ghi 460 mg sodium, tất cả từ NaCl. Tính khối lượng NaCl bằng gam. Nếu có thêm nguồn sodium khác thì phép suy ngược còn đúng không?",
+    "en": "A sample label lists 460 mg sodium, all from NaCl. Find grams of NaCl. Would this inference hold with other sodium sources?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 17H41V43H8Z\" fill=\"#99f6e4\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 17H92V43H41Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
