@@ -110440,5 +110440,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H44V46H8ZM26 10V46M8 28H44M56 10H92V46H56ZM74 10V46M56 28H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"19\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"37\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"37\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"83\" cy=\"19\" r=\"6\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3700",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-yoyo",
+  "title": {
+    "vi": "Khi yo-yo đi xuống, năng lượng nào dễ bị bỏ sót?",
+    "en": "Which energy is easy to miss as a yo-yo descends?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-yoyo",
+        "tone": "gold",
+        "label": {
+          "vi": "Yo-yo quay",
+          "en": "Spinning yo-yo"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuyển hóa cơ năng",
+          "en": "Mechanical energy transfer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ năng lượng",
+          "en": "Energy shares"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Yo-yo thả từ nghỉ vừa hạ thấp vừa quay. Vì thế động năng gồm phần tịnh tiến và phần quay.",
+        "en": "Released from rest the yo-yo moves down and spins. Its kinetic energy includes translation and rotation."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, thế năng giảm 10 J. Chuyển động quay nhận 6 J, tịnh tiến nhận 3 J, phần còn lại thành nhiệt.",
+        "en": "In the model potential energy decreases by 10 J. Rotation takes 6 J and translation 3 J. The remainder becomes heat."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là phần quay, cam là phần tịnh tiến, trắng là phần nhiệt.",
+    "en": "Teal denotes rotation, orange translation and white heat."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chỉ tính phần quay và tịnh tiến, bao nhiêu phần trăm thế năng giảm đã thành động năng?",
+      "en": "What percentage of lost potential energy becomes kinetic energy?"
+    },
+    "choices": [
+      {
+        "vi": "60%",
+        "en": "60%"
+      },
+      {
+        "vi": "90%",
+        "en": "90%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng động năng là 6 + 3 = 9 J trong 10 J. Chỉ đo vận tốc tâm sẽ bỏ sót phần quay.",
+      "en": "Total kinetic energy is 6 + 3 = 9 J out of 10 J. Measuring centre speed alone misses rotation."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phần quay vẫn là 6 J nhưng nhiệt tăng lên 2 J, phần tịnh tiến còn bao nhiêu với cùng độ giảm thế năng?",
+    "en": "Keep rotation at 6 J and increase heat to 2 J. What remains for translation at the same potential energy loss?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90V44H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16H58V44H10Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 16H82V44H58Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3701",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-bone",
+  "title": {
+    "vi": "Tăng tạo xương có đủ để biết lượng khoáng tăng không?",
+    "en": "Does new bone formation alone show a mineral gain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-bone",
+        "tone": "gold",
+        "label": {
+          "vi": "Đổi mới xương",
+          "en": "Bone turnover"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Đọc cột ghép",
+          "en": "Reading paired bars"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Biến thiên ròng",
+          "en": "Net change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, tạo xương đưa khoáng vào mô và hủy xương giải phóng khoáng. Cần xét đồng thời hai dòng.",
+        "en": "In the model formation adds minerals to bone and resorption releases them. Both flows matter."
+      }
+    ],
+    [
+      {
+        "vi": "Kì đầu thêm 5 và mất 3 đơn vị. Kì sau thêm 3 và mất 5 đơn vị. Quy ước lượng mất mang dấu âm.",
+        "en": "Period one adds 5 and loses 3 units. Period two adds 3 and loses 5. Losses have negative signs."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cặp là một kì. Xanh hướng lên chỉ lượng thêm, cam hướng xuống chỉ lượng mất.",
+    "en": "Each pair represents one period. Upward teal denotes additions and downward orange losses."
+  },
+  "check": {
+    "question": {
+      "vi": "Riêng kì sau, lượng khoáng thay đổi thế nào?",
+      "en": "How does mineral content change in the second period alone?"
+    },
+    "choices": [
+      {
+        "vi": "Giảm 2 đơn vị",
+        "en": "Down 2 units"
+      },
+      {
+        "vi": "Tăng 3 đơn vị",
+        "en": "Up 3 units"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Biến thiên là 3 + (−5) = −2. Ba đơn vị mới chỉ là một phần của phép tính.",
+      "en": "Net change is 3 + (−5) = −2. The three added units are only part of the calculation."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ cân đối ở đầu và cuối cả hai kì, con bỏ lỡ giai đoạn nào có lượng khoáng cao nhất?",
+    "en": "If you compare only the start and end of both periods, when does the mineral amount peak between them?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 30H91\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 30V10M65 30V18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 30V42M75 30V50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3702",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-jelly",
+  "title": {
+    "vi": "Vì sao một ít gelatin có thể giữ nhiều nước?",
+    "en": "How can a little gelatin hold so much water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-jelly",
+        "tone": "gold",
+        "label": {
+          "vi": "Thạch gelatin",
+          "en": "Gelatin jelly"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạng protein",
+          "en": "Protein network"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần trăm khối lượng",
+          "en": "Mass percentage"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các chuỗi protein trong gelatin tạo mạng khi hỗn hợp nguội thích hợp. Nước bị giữ trong mạng nên thạch có thể giữ hình dạng.",
+        "en": "Gelatin protein chains form a network on suitable cooling. Water held in the network helps the gel retain shape."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu mô hình chỉ có 6 g gelatin và 194 g nước. Phải tính cả nước khi tìm khối lượng toàn mẫu.",
+        "en": "A model sample contains only 6 g of gelatin and 194 g of water. Include water in total mass."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Lưới xanh biểu diễn mạng protein, nền nhạt là nước. Diện tích nét không chỉ tỉ lệ khối lượng.",
+    "en": "Teal lines represent protein and pale areas water. Line area does not encode mass fraction."
+  },
+  "check": {
+    "question": {
+      "vi": "Gelatin chiếm bao nhiêu phần trăm khối lượng mẫu?",
+      "en": "What percentage of the sample mass is gelatin?"
+    },
+    "choices": [
+      {
+        "vi": "3%",
+        "en": "3%"
+      },
+      {
+        "vi": "6%",
+        "en": "6%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Khối lượng mẫu là 200 g. Sáu gam trên 200 g tương ứng 3 g trên 100 g.",
+      "en": "The sample weighs 200 g. Six grams per 200 g equals three per 100 g."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chia thạch đồng nhất thành bốn phần bằng nhau, số gam gelatin và tỉ lệ trong mỗi phần là bao nhiêu?",
+    "en": "Divide the uniform gel into four equal parts. Find the gelatin mass and percentage in each."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10Z\" fill=\"#dbeafe\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24H90M10 38H90M30 10V50M50 10V50M70 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
