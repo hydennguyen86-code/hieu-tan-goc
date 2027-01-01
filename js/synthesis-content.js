@@ -105424,5 +105424,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 36H90V49H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H70V23H10ZM10 36H30V49H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3643",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-catalyst",
+  "title": {
+    "vi": "Đường nào đạt cùng lượng sản phẩm sớm hơn?",
+    "en": "Which curve reaches the same product amount sooner?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-catalyst",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất xúc tác",
+          "en": "Catalyst"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-rate",
+        "tone": "blue",
+        "label": {
+          "vi": "Tốc độ phản ứng",
+          "en": "Reaction rate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc giao điểm",
+          "en": "Reading intersections"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai mô hình có cùng điều kiện ban đầu, chỉ khác việc dùng xúc tác. Xúc tác có thể rút ngắn thời gian tạo cùng lượng sản phẩm.",
+        "en": "Two models start identically except for a catalyst. Catalysis can shorten the time to produce a given amount."
+      }
+    ],
+    [
+      {
+        "vi": "Ở vạch ngang mục tiêu, đường xanh đạt mốc sau 2 phút và đường cam sau 6 phút.",
+        "en": "At the horizontal target the teal trace reaches the mark after 2 minutes and orange after 6 minutes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục đứng là lượng sản phẩm, trục ngang là thời gian. Mỗi chấm là một lần đạt mục tiêu.",
+    "en": "Height shows product amount and the horizontal axis shows time. Each dot marks reaching the target."
+  },
+  "check": {
+    "question": {
+      "vi": "Đến mốc này tốc độ tạo sản phẩm trung bình của đường xanh gấp mấy lần đường cam?",
+      "en": "Up to this target how many times as fast is the average teal production rate?"
+    },
+    "choices": [
+      {
+        "vi": "3 lần",
+        "en": "3 times"
+      },
+      {
+        "vi": "4 lần",
+        "en": "4 times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cùng lượng sản phẩm từ mức 0 nên tỉ số tốc độ là 6 chia 2 bằng 3. Bốn phút là thời gian tiết kiệm.",
+      "en": "Starting at zero the same amount gives a rate ratio of 6 divided by 2 or 3. Four minutes is the time saved."
+    }
+  },
+  "apply": {
+    "vi": "Chỉ nhìn hai chấm, có thể kết luận sau cùng mẫu xanh cho nhiều sản phẩm hơn không?",
+    "en": "Can the two dots alone establish a higher final yield for teal?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H93M10 26H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L30 26L50 10H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L70 26L90 16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"26\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"26\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3644",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-equilibrium",
+  "title": {
+    "vi": "Đến cân bằng sớm hơn có nghĩa là thu được nhiều hơn?",
+    "en": "Does earlier equilibrium mean a higher yield?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-equilibrium",
+        "tone": "gold",
+        "label": {
+          "vi": "Cân bằng hóa học",
+          "en": "Chemical equilibrium"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-catalyst",
+        "tone": "blue",
+        "label": {
+          "vi": "Xúc tác",
+          "en": "Catalysis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh mức ổn định",
+          "en": "Comparing plateaus"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong hệ kín ở nhiệt độ cố định, chất xúc tác làm nhanh cả hai chiều của phản ứng thuận nghịch.",
+        "en": "In a closed system at fixed temperature a catalyst accelerates both directions of a reversible reaction."
+      }
+    ],
+    [
+      {
+        "vi": "Với cùng thành phần đầu và thể tích, hai mẫu đạt cùng nồng độ sản phẩm cân bằng. Mẫu có xúc tác đạt gần mức đó sớm hơn.",
+        "en": "With equal starting composition and volume both reach the same equilibrium product concentration. The catalysed sample approaches it sooner."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là thời gian, trục đứng là nồng độ sản phẩm. Hai đường chồng nhau ở đoạn cuối.",
+    "en": "Time runs horizontally and height shows product concentration. The curves overlap at the end."
+  },
+  "check": {
+    "question": {
+      "vi": "Đại lượng nào khác nhau giữa hai đường mô phỏng?",
+      "en": "Which quantity differs between the two simulated traces?"
+    },
+    "choices": [
+      {
+        "vi": "Nồng độ sản phẩm ở cân bằng",
+        "en": "Equilibrium product concentration"
+      },
+      {
+        "vi": "Thời gian tới vùng ổn định",
+        "en": "Time to reach the plateau"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai chấm có cùng độ cao nhưng khác vị trí ngang. Xúc tác không làm đổi hằng số cân bằng ở cùng nhiệt độ.",
+      "en": "Dots share height but differ horizontally. A catalyst does not change the equilibrium constant at fixed temperature."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ lấy mẫu ở thời điểm chấm xanh, con có thể kết luận nhầm điều gì về đường cam?",
+    "en": "If you sample only at the teal dot, what might you mistakenly infer about the orange curve?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 43L30 22L50 15H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 43L30 32L50 23L70 15H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"15\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"15\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3645",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-ricecooker",
+  "title": {
+    "vi": "Giữ ấm lâu hơn có luôn tốn điện hơn nấu cơm?",
+    "en": "Does a longer warm phase always use more energy than cooking?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-ricecooker",
+        "tone": "gold",
+        "label": {
+          "vi": "Chuyển chế độ",
+          "en": "Mode switch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Công suất điện",
+          "en": "Electrical power"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian sử dụng",
+          "en": "Operating time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi nồi chuyển sang giữ ấm, công suất trung bình giảm. Muốn biết điện năng phải tính cả thời gian.",
+        "en": "Average power falls when the cooker switches to warm. Energy also depends on duration."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình nấu ở 600 W trong 20 phút rồi giữ ấm trung bình 60 W trong 60 phút.",
+        "en": "The model cooks at 600 W for 20 minutes and keeps warm at an average 60 W for 60 minutes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều cao là công suất, chiều rộng là thời gian. Diện tích cam và xanh biểu diễn điện năng từng giai đoạn.",
+    "en": "Height is power and width is time. Orange and teal areas represent energy in each phase."
+  },
+  "check": {
+    "question": {
+      "vi": "Giai đoạn nào dùng nhiều điện hơn?",
+      "en": "Which phase consumes more energy?"
+    },
+    "choices": [
+      {
+        "vi": "Giữ ấm",
+        "en": "Keeping warm"
+      },
+      {
+        "vi": "Nấu",
+        "en": "Cooking"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nấu trong một phần ba giờ dùng 200 Wh. Giữ ấm một giờ dùng 60 Wh.",
+      "en": "Cooking for one third of an hour uses 200 Wh. Keeping warm for one hour uses 60 Wh."
+    }
+  },
+  "apply": {
+    "vi": "Ở mức trung bình 60 W, cần giữ ấm bao nhiêu phút để dùng đúng 200 Wh?",
+    "en": "At an average 60 W how many minutes of warming would use exactly 200 Wh?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 5V51H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 11H30V51H10Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 47H90V51H30Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
