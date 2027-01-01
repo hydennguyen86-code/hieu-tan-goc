@@ -2172,6 +2172,8 @@
     S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
     S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
+    S('c8-hg-why', 'c8-gas-alarm', 'vì sao máy báo gas được gắn sát sàn', 'why a cooking-gas alarm is fixed near the floor and not on the ceiling', 'c8hg-c1 c8hg-p1 c8hg-p2 c8hg-p3 c8hg-a1'),
+    S('c8-hg-act', 'c8-gas-alarm', 'tính số lít khí sinh ra từ một lượng propane, đọc bảng bốn máy báo và chọn máy hợp', 'working out the litres of gas that come from some propane, reading a table of four alarms and choosing one', 'c8hg-c2 c8hg-p4 c8hg-p5 c8hg-p6 c8hg-a2 c8hg-a3'),
     S('c8-bl-why', 'c8-balloon-lift', 'vì sao sức nâng của bóng do phần chênh giữa không khí bị chiếm chỗ và khí bên trong', 'why balloon lift is the gap between displaced air and the gas inside', 'c8bl-c1 c8bl-p1 c8bl-p2 c8bl-p3 c8bl-a1'),
     S('c8-bl-act', 'c8-balloon-lift', 'tính bóng nâng được bao nhiêu và chọn khí, cách dùng bóng an toàn', 'working out balloon lift and choosing a safe gas and safe handling', 'c8bl-c2 c8bl-p4 c8bl-p5 c8bl-p6 c8bl-a2 c8bl-a3'),
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
