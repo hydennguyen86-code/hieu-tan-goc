@@ -123814,7 +123814,7 @@ window.KL.synthesisContent = [
     "en": "Centre the teal disc in the gap. Label the two clearances. Why does this drawing alone not give a transport rate?"
   },
   "art": {
-    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V24M50 36V55\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"17\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"31\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><path d=\"M37 30H65M60 26L65 30L60 34\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V22M50 38V55\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"17\" r=\"10\" fill=\"#c2410c\"/><circle cx=\"31\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><path d=\"M37 30H65M60 26L65 30L60 34\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
 },
 {
