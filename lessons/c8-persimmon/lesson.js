@@ -360,8 +360,8 @@
                 'Splitting 20 matched fruits between 2 sealed bags at 18 °C and 28 °C while the teacher blots 1 slice each daily on tannin test paper keeps all other factors equal.'),
               { svg: figC2, alt: q('Hai bịch hồng cột kín: bên trái khung xanh 18 °C, bên phải khung cam 28 °C, cạnh dấu hỏi.', 'Two sealed persimmon bags: cool blue 18 °C left and warm amber 28 °C right, beside a question mark.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Không mở, không chui vô thùng hay phòng ủ kín: trong đó rất ít oxygen để thở. Dao gọt hồng để người lớn cầm.',
-            'Never open or enter a sealed curing bin or room: oxygen is dangerously low. Let adults handle peeling knives.') }
+          { type: 'callout', kind: 'warning', text: q('Không mở, không chui vô thùng hay phòng ủ kín: rất ít oxygen để thở. Có người ngất trong đó: không vô cứu, gọi 114, 115 hoặc 113.',
+            'Never open or enter a sealed curing bin or room: oxygen is dangerously low. If someone has collapsed inside: do not go in, call 114, 115 or 113.') }
         ]
       },
       summary: {
@@ -544,7 +544,7 @@
           { id: 'c8hn-r4', front: q('Hai con số thật về ủ hồng bằng carbon dioxide là gì?', 'What are two real numbers about treating persimmons with carbon dioxide?'),
             back: q('Ủ 95% CO₂ sau 1 ngày tannin tan giảm từ 0,917% xuống 0,229%; thường ủ 6–24 giờ ở 20–40 °C với hơn 80% CO₂.', 'In 95% CO₂, soluble tannin drops from 0.917% to 0.229% in 1 day; typical runs use >80% CO₂ for 6–24 h at 20–40 °C.') },
           { id: 'c8hn-r5', front: q('Cần nhớ nguyên tắc an toàn nào khi ở gần thùng hay phòng ủ trái cây kín?', 'What safety rule applies around sealed fruit curing bins or rooms?'),
-            back: q('Không mở, không chui vô thùng hay phòng ủ kín vì bên trong rất ít oxygen để thở; dao gọt để người lớn cầm.', 'Never open or enter sealed curing bins or rooms because oxygen is dangerously low; adults handle knives.') }
+            back: q('Không mở, không chui vô thùng hay phòng ủ kín vì rất ít oxygen để thở. Có người ngất trong đó: không vô cứu, gọi 114, 115 hoặc 113. Dao gọt để người lớn cầm.', 'Never open or enter sealed curing bins or rooms: oxygen is dangerously low. If someone has collapsed inside: do not go in, call 114, 115 or 113. Adults handle knives.') }
         ]
       }
     }

@@ -66,7 +66,7 @@ test(ID + ': skills in the map name exactly these questions', () => {
 
 test(ID + ': safety, extension, assumptions, clean style, verified sources named', () => {
   const warn = S.why.blocks.filter((b) => b.kind === 'warning').map((b) => b.text.vi).join(' ');
-  [/không chui vô thùng/i, /rất ít oxygen/i, /người lớn cầm/i].forEach((re) => assert.match(warn, re));
+  [/không chui vô thùng/i, /rất ít oxygen/i, /không vô cứu/i, /gọi 114, 115 hoặc 113/i].forEach((re) => assert.match(warn, re));
   assert.match(S.apply.mission.vi, /4 trái/i);
   assert.match(S.apply.mission.vi, /6 ngày/i);
   assert.match(S.apply.mission.vi, /2 câu/i);
