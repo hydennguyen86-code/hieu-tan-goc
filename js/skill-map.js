@@ -1386,6 +1386,8 @@
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
     S('c8-st-calc', 'c8-stoichiometry', 'tính lượng chất theo phương trình hoá học', 'calculating amounts from chemical equations', 'c8st-p1 c8st-p2 c8st-p4'),
     S('c8-st-yield', 'c8-stoichiometry', 'hiệu suất phản ứng', 'reaction yield', 'c8st-chk1 c8st-p3 c8st-a1 c8st-a2 c8st-a3'),
+    S('c8-cy-why', 'c8-air-battery', 'vì sao pin máy trợ thính phải bóc miếng dán rồi chờ một chút', 'why a hearing-aid battery must be unpeeled and left in the air first', 'c8cy-c1 c8cy-p1 c8cy-p2 c8cy-p3 c8cy-a1'),
+    S('c8-cy-act', 'c8-air-battery', 'tính khối lượng zinc oxide sinh ra, đọc bảng bốn loại pin và chọn loại hợp', 'working out the mass of zinc oxide formed, reading a table of four batteries and choosing one', 'c8cy-c2 c8cy-p4 c8cy-p5 c8cy-p6 c8cy-a2 c8cy-a3'),
     S('c8-rr-factors', 'c8-reaction-rate', 'các yếu tố ảnh hưởng tốc độ phản ứng', 'factors affecting reaction rate', 'c8rr-p1 c8rr-p2 c8rr-p3 c8rr-a1 c8rr-a3'),
     S('c8-rr-catalyst', 'c8-reaction-rate', 'chất xúc tác', 'catalysts', 'c8rr-chk1 c8rr-p4 c8rr-a2'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
