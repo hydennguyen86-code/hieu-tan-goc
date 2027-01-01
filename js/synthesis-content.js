@@ -112552,5 +112552,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M28 7H72V53H28ZM50 7V53M28 30H72\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"41\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3724",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cell-cycle",
+  "title": {
+    "vi": "Phôi có bốn tế bào sau mấy lần phân chia?",
+    "en": "How many divisions produce a four-cell embryo?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cell-cycle",
+        "tone": "gold",
+        "label": {
+          "vi": "Chu kì tế bào",
+          "en": "Cell cycle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-cell-division",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân chia tế bào",
+          "en": "Cell division"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-powers",
+        "tone": "green",
+        "label": {
+          "vi": "Lũy thừa của hai",
+          "en": "Powers of two"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình phôi sớm, mỗi tế bào chia thành hai sau mỗi vòng. Tất cả cùng phân chia và không tế bào nào mất đi.",
+        "en": "In an early embryo model every cell divides into two each round. All divide together and none are lost."
+      }
+    ],
+    [
+      {
+        "vi": "Sau hai vòng số tế bào là 2². Đếm số lần từng tế bào thực sự phân chia thì phải đếm mọi chỗ rẽ.",
+        "en": "After two rounds the cell count is two squared. To count individual division events count every fork."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cột là một thời điểm. Từ trái sang phải có một, hai rồi bốn tế bào.",
+    "en": "Each column is a snapshot. From left to right there are one, two and four cells."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng cộng có mấy sự kiện phân chia riêng lẻ trong hình?",
+      "en": "How many individual division events are shown in total?"
+    },
+    "choices": [
+      {
+        "vi": "2",
+        "en": "2"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Vòng đầu có một tế bào chia. Vòng sau có hai tế bào chia nên tổng là ba sự kiện.",
+      "en": "One cell divides in round one and two divide in round two, giving three events."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ một trong bốn tế bào bên phải chia tiếp, có bao nhiêu tế bào ngay sau đó?",
+    "en": "If only one of the four cells on the right divides next, how many cells will there be?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 30L43 16L82 8M43 16L82 23M12 30L43 44L82 37M43 44L82 52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"43\" cy=\"16\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"43\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"8\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"23\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"37\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"52\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3725",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-seahorse",
+  "title": {
+    "vi": "Nhiều phôi hơn có chắc mỗi phôi nhận thêm oxygen?",
+    "en": "Do more embryos guarantee more oxygen per embryo?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-seahorse",
+        "tone": "gold",
+        "label": {
+          "vi": "Túi ấp cá ngựa",
+          "en": "Brood pouch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-animal-exchange",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi khí",
+          "en": "Gas exchange"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Lượng trung bình",
+          "en": "Mean amount"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Túi ấp của cá ngựa đực hỗ trợ trao đổi khí cho phôi. Muốn so lượng oxygen trung bình phải biết cả số phôi.",
+        "en": "The male seahorse pouch supports gas exchange for embryos. Comparing mean oxygen supply requires embryo counts too."
+      }
+    ],
+    [
+      {
+        "vi": "Trong cùng thời gian, mô hình A cung cấp 20 đơn vị cho 5 phôi. Mô hình B cung cấp 30 đơn vị cho 10 phôi.",
+        "en": "Over equal times model A supplies 20 units to 5 embryos and model B supplies 30 to 10."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình là mô hình A. Cam là phôi, mũi tên chỉ dòng oxygen. Số liệu giả định.",
+    "en": "The drawing shows model A. Orange marks embryos and the arrow shows oxygen supply. Values are illustrative."
+  },
+  "check": {
+    "question": {
+      "vi": "Mô hình nào có lượng trung bình mỗi phôi lớn hơn?",
+      "en": "Which model supplies more per embryo on average?"
+    },
+    "choices": [
+      {
+        "vi": "A",
+        "en": "A"
+      },
+      {
+        "vi": "B",
+        "en": "B"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "A có 4 đơn vị mỗi phôi, B có 3. Tổng lớn hơn vẫn có thể cho trung bình nhỏ hơn.",
+      "en": "A gives 4 units per embryo and B gives 3. A larger total can still give a smaller average."
+    }
+  },
+  "apply": {
+    "vi": "Nếu B vẫn có 10 phôi, cần tổng bao nhiêu đơn vị để đạt trung bình của A?",
+    "en": "With ten embryos in B what total would match the average in A?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8Q10 52 50 52Q90 52 90 8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"28\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"28\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"28\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"43\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"57\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><path d=\"M50 5V18L46 13M50 18L54 13\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3726",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-cuckoo",
+  "title": {
+    "vi": "Cùng tổ có nhất thiết cùng mẹ ruột?",
+    "en": "Does sharing a nest mean sharing a biological mother?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-cuckoo",
+        "tone": "gold",
+        "label": {
+          "vi": "Chim cúc cu",
+          "en": "Cuckoos"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-animal-repro",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguồn gốc trứng",
+          "en": "Egg origin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Phân nhóm",
+          "en": "Grouping"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, chim chủ đẻ hai trứng. Một con cúc cu đẻ thêm một trứng vào tổ đó.",
+        "en": "In this model a host lays two eggs. A cuckoo lays another egg in that nest."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu phân theo tổ thì cả ba ở cùng một nhóm. Nếu phân theo chim mẹ đã đẻ, hai trứng chủ và một trứng cúc cu thuộc hai nhóm.",
+        "en": "Grouping by nest puts all three together. Grouping by laying mother separates the two host eggs from the cuckoo egg."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Màu ghi nguồn gốc đã biết trong mô hình, không mô tả màu vỏ trứng thật.",
+    "en": "Colour codes known origin in the model rather than actual shell colour."
+  },
+  "check": {
+    "question": {
+      "vi": "Có bao nhiêu chim mẹ đã đẻ ba trứng này?",
+      "en": "How many mothers laid these three eggs?"
+    },
+    "choices": [
+      {
+        "vi": "Hai",
+        "en": "Two"
+      },
+      {
+        "vi": "Một",
+        "en": "One"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổ cho biết nơi ấp. Chim ấp trứng có thể không phải chim đã đẻ trứng đó.",
+      "en": "The nest identifies the incubation site. An incubating bird need not have laid every egg there."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ có ảnh một tổ với ba trứng tương tự nhau, dữ liệu nào còn thiếu để xác định nguồn gốc?",
+    "en": "Given only a photo of three similar eggs in one nest, what evidence is missing to establish origin?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12Q8 47 45 47Q82 47 82 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"26\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"34\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"26\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
