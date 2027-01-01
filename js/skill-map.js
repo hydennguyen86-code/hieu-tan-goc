@@ -1365,6 +1365,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-td-why', 'p8-brake-disc', 'vì sao miếng sắt tròn ở bánh xe máy lại có nhiều lỗ nhỏ xếp đều nhau', 'why a motorbike brake disc is drilled full of small holes', 'p8td-c1 p8td-p1 p8td-p2 p8td-p3 p8td-a1'),
+    S('p8-td-act', 'p8-brake-disc', 'tính phần nhiệt đi vô đĩa, đọc bảng bốn cái đĩa và chọn đĩa đạt', 'working out the heat that goes into the disc, reading a table of four discs and choosing one', 'p8td-c2 p8td-p4 p8td-p5 p8td-p6 p8td-a2 p8td-a3'),
     S('p8-tx-rule', 'p8-thermal-expansion', 'chất rắn, lỏng, khí nở ra khi nóng, co lại khi lạnh', 'solids, liquids and gases expand when heated', 'p8tx-chk1 p8tx-p1 p8tx-p4'),
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
