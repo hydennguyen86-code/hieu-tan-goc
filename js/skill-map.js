@@ -1346,6 +1346,8 @@
     S('p8-dn-concept', 'p8-density', 'ý nghĩa khối lượng riêng và phân biệt với khối lượng', 'meaning of density vs mass', 'c-same p-meaning p-cut p-error p-sort'),
     S('p8-dn-units-calc', 'p8-density', 'công thức D = m/V và đổi đơn vị khối lượng riêng', 'D = m/V formula and density unit conversion', 'c-units p-calc p-same-mass a-tank p8-den-whatif-swap-copper'),
     S('p8-dn-measure', 'p8-density', 'đo khối lượng riêng và nhận biết vật liệu', 'measuring density and identifying materials', 'p-steps a-ring a-bottle a-connect'),
+    S('p8-xl-why', 'p8-road-roller', 'vì sao thợ làm đường đổ đất từng lớp mỏng rồi cho xe lu cán từng lớp', 'why road builders spread soil in thin layers and roll each one before adding the next', 'p8xl-c1 p8xl-p1 p8xl-p2 p8xl-p3 p8xl-a1'),
+    S('p8-xl-act', 'p8-road-roller', 'tính khối lượng riêng của lớp đất sau khi cán, đọc bảng bốn ô đất thử và chọn ô đạt', 'working out the density of a rolled layer, reading a table of four trial plots and choosing one', 'p8xl-c2 p8xl-p4 p8xl-p5 p8xl-p6 p8xl-a2 p8xl-a3'),
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),

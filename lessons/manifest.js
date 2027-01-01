@@ -219,6 +219,10 @@ KL.defineManifest({
       title: { vi: 'Khối lượng riêng', en: 'Density' },
       ref: { vi: 'KHTN 8 · Chương III Khối lượng riêng và áp suất', en: 'Science 8 · Chapter III Density and pressure' },
       prerequisites: [], related: ['p7-speed'] },
+    { id: 'p8-road-roller', grade: 8, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Xe lu: sao đất đổ từng lớp mỏng rồi cán, không đổ dày một lần?', en: 'Road rollers: why roll soil in thin layers instead of one thick pile?' },
+      ref: { vi: 'KHTN 8 · Chương III, khối lượng riêng (mở rộng)', en: 'Science 8 · Chapter III, density (extension)' },
+      prerequisites: ['p8-density'], related: ['p8-pressure'] },
     /* ---------- Grade 4 · đợt 2 (docs/DOT2-LOP4-LOP8.md) ---------- */
     { id: 'm4-expressions', grade: 4, subject: 'math', owner: 'Opus',
       title: { vi: 'Biểu thức chứa chữ', en: 'Expressions with letters' },
