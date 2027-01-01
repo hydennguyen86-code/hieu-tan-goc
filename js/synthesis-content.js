@@ -100144,5 +100144,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 9V41H43V9M57 9V41H91V9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 37H41\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 48H42M58 48H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3583",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-highjump",
+  "title": {
+    "vi": "Tính thế năng từ độ cao xà hay độ nâng trọng tâm?",
+    "en": "Use bar height or centre of mass rise for energy change?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-highjump",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhảy cao",
+          "en": "High jump"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Thế năng trọng trường",
+          "en": "Gravitational energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Đổi đơn vị",
+          "en": "Unit conversion"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xà cao 1,6 m nhưng trọng tâm người nhảy chỉ tăng từ 90 cm lên 150 cm.",
+        "en": "The bar is 1.6 m high but the centre of mass rises from 90 cm to 150 cm."
+      }
+    ],
+    [
+      {
+        "vi": "Độ tăng thế năng bằng trọng lượng nhân độ nâng trọng tâm theo mét. Trọng lượng trong ví dụ là 500 N.",
+        "en": "Energy gain equals weight times the vertical rise in metres. The jumper weighs 500 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai đường ngang chỉ hai mức trọng tâm. Mũi tên là phần tăng.",
+    "en": "Horizontal lines mark the two centre of mass levels. The arrow shows the rise."
+  },
+  "check": {
+    "question": {
+      "vi": "Thế năng tăng bao nhiêu?",
+      "en": "How much energy is gained?"
+    },
+    "choices": [
+      {
+        "vi": "300 J",
+        "en": "300 J"
+      },
+      {
+        "vi": "800 J",
+        "en": "800 J"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ nâng là 60 cm hay 0,6 m. Nhân với 500 N được 300 J.",
+      "en": "The rise is 60 cm or 0.6 m. Multiplying by 500 N gives 300 J."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cùng vượt một mức xà nhưng trọng tâm chỉ tăng 50 cm, số joule giảm bao nhiêu với cùng trọng lượng?",
+    "en": "At the same bar height how many joules are saved if the same weight rises only 50 cm?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 49H88M12 13H88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 49V13L44 20M50 13L56 20\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"49\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3584",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-penguin",
+  "title": {
+    "vi": "Nhiệt truyền sang máu trở về có mất ra ngoài không?",
+    "en": "Is heat passed to returning blood lost outside?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-penguin",
+        "tone": "gold",
+        "label": {
+          "vi": "Chân chim cánh cụt",
+          "en": "Penguin leg"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-heat-transfer",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi nhiệt",
+          "en": "Heat transfer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ thu hồi",
+          "en": "Recovered share"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máu đi xuống chân nhường nhiệt cho máu đang về thân. Phần nhiệt đó vẫn ở trong cơ thể.",
+        "en": "Blood going to the foot transfers heat to blood returning to the body. That heat stays inside."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, máu đi mất 20 J, trong đó máu về nhận 15 J. Phần còn lại truyền ra ngoài.",
+        "en": "In the model outgoing blood loses 20 J and returning blood receives 15 J of it. The rest escapes outside."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cam đi tới chân, xanh về thân. Mũi tên xám chỉ truyền nhiệt giữa hai dòng.",
+    "en": "Orange flows to the foot and teal returns. Grey arrows show heat transfer between streams."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần nhiệt máu đi mất đã truyền ra ngoài?",
+      "en": "What share of heat lost by outgoing blood escapes outside?"
+    },
+    "choices": [
+      {
+        "vi": "75%",
+        "en": "75%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ra ngoài 20 − 15 = 5 J, bằng một phần tư của 20 J. Phần kia được thu hồi.",
+      "en": "The external loss is 20 − 15 = 5 J or one quarter of 20 J. The rest is recovered."
+    }
+  },
+  "apply": {
+    "vi": "Nếu máu về chỉ nhận 10 J trong cùng 20 J, phần mất ra ngoài thay đổi ra sao?",
+    "en": "If returning blood receives only 10 of the same 20 J, how does external loss change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 16H90L83 10M90 16L83 22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 45H9L16 39M9 45L16 51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 22V38L26 33M30 38L34 33\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 22V38L46 33M50 38L54 33\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 22V38L66 33M70 38L74 33\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3585",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-cicada",
+  "title": {
+    "vi": "Ve xuất hiện cùng lúc có lợi gì khi chim ăn có hạn?",
+    "en": "Why emerge together when birds can eat only so many cicadas?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-cicada",
+        "tone": "gold",
+        "label": {
+          "vi": "Ve xuất hiện đồng loạt",
+          "en": "Mass emergence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-foodweb",
+        "tone": "blue",
+        "label": {
+          "vi": "Sức ăn có hạn",
+          "en": "Limited feeding capacity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ bị ăn",
+          "en": "Fraction eaten"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình một ngày, đàn chim ăn được tối đa hai con ve và luôn ăn đủ nếu có.",
+        "en": "In a one-day model birds consume at most two cicadas and take both if available."
+      }
+    ],
+    [
+      {
+        "vi": "So hai bãi độc lập có cùng sức ăn của chim. Bãi trên có 10 con ve, bãi dưới có 20 con.",
+        "en": "Compare two independent sites with equal feeding capacity. The upper has 10 cicadas and the lower 20."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng đầu là bãi trên, hai hàng cuối là bãi dưới. Cam là ve bị ăn.",
+    "en": "The first row is the upper site and the last two form the lower site. Orange marks eaten cicadas."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở bãi dưới, tỉ lệ ve bị ăn là bao nhiêu?",
+      "en": "What fraction is eaten at the lower site?"
+    },
+    "choices": [
+      {
+        "vi": "20%",
+        "en": "20%"
+      },
+      {
+        "vi": "10%",
+        "en": "10%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai trong 20 con là 10%. Cùng mất hai con nhưng bãi trên mất 20%.",
+      "en": "Two out of 20 is 10%. Losing the same two costs the upper site 20%."
+    }
+  },
+  "apply": {
+    "vi": "Nếu số chim ở bãi dưới tăng và ăn được bốn con, lợi thế về tỉ lệ còn không?",
+    "en": "If more birds at the lower site eat four cicadas, does the proportional advantage remain?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"37\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"37\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"19\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"37\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
