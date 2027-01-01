@@ -1753,6 +1753,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-ep-why', 'b8-remora', 'vì sao cá ép bám trên mình cá mập', 'why a remora sticks to a shark and what each of them gets from it', 'b8ep-c1 b8ep-p1 b8ep-p2 b8ep-p3 b8ep-a1'),
+    S('b8-ep-act', 'b8-remora', 'tính số cá ép đã ăn giáp xác nhỏ bám trên da, đọc bảng bốn con vật lớn và chọn con hợp để quá giang', 'working out how many remoras had eaten skin parasites, reading a table of four big sea animals and choosing one to ride on', 'b8ep-c2 b8ep-p4 b8ep-p5 b8ep-p6 b8ep-a2 b8ep-a3'),
     S('b8-lt-why', 'b8-fighting-fish', 'vì sao cá lia thia đực phùng mang khi gặp con đực khác', 'why two male fighting fish flare their gills when they meet in a rice field', 'b8lt-c1 b8lt-p1 b8lt-p2 b8lt-p3 b8lt-a1'),
     S('b8-lt-act', 'b8-fighting-fish', 'tính số ổ bọt trong một con mương, đọc bảng bốn khoảnh nước và chọn khoảnh hợp', 'working out how many nests a ditch may hold, reading a table of four patches of water and choosing one', 'b8lt-c2 b8lt-p4 b8lt-p5 b8lt-p6 b8lt-a2 b8lt-a3'),
     S('b8-xc-why', 'b8-winged-fruit', 'vì sao trái dầu có cánh lại có lợi cho cây con', 'how two wings help a falling fruit land away from its parent tree', 'b8xc-c1 b8xc-p1 b8xc-p2 b8xc-p3 b8xc-a1'),
