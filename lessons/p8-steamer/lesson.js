@@ -406,7 +406,7 @@
                 'To test reliably, steam multiple batches with the same dough, bun size, and time—half with cloth, half without—and count pitted buns in both groups.'),
               { svg: figC2, alt: q('Hai xửng hấp: một nắp bọc khăn vàng, một nắp trần có giọt nước, hỏi cách kiểm chắc nhất.', 'Two steamers: one with yellow cloth on lid and one bare with drops, asking which test is best.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Hơi nước nóng gây phỏng rất nặng; không tự mở nắp nồi, xửng hay lại gần hơi xì; việc bếp để người lớn làm, con đứng xa một sải tay.', 'Hot steam causes severe burns; never open pot or steamer lids or bring hands or face near escaping steam; let an adult handle the stove and stand an arm’s length away.') }
+          { type: 'callout', kind: 'warning', text: q('Hơi nước gây phỏng nặng: không tự mở nắp, đứng xa một sải tay. Lỡ phỏng: xả nước mát sạch 15–20 phút, không chườm đá, gọi người lớn.', 'Steam burns badly: never lift lids, stay an arm’s length away. If burned: cool running water for 15–20 minutes, no ice, and call an adult.') }
         ]
       },
 
@@ -609,7 +609,7 @@
           { id: 'p8xh-r4', front: q('Vì sao dì bán bánh hay bọc khăn quanh nắp xửng hấp?', 'Why do bun sellers often wrap a cloth around the steamer lid?'),
             back: q('Nắp nguội hơn hơi nên hay đọng giọt nước; khăn thấm bớt nước đọng để giọt không nhỏ xuống làm nhão mặt bánh.', 'Cooler lids collect condensation; the cloth absorbs drops so they do not drip and pit the buns.') },
           { id: 'p8xh-r5', front: q('Cần giữ quy tắc an toàn nào trước nồi hấp hay nồi đang sôi?', 'What safety rules apply near a steamer or boiling pot?'),
-            back: q('Hơi nước gây phỏng rất nặng; không tự mở nắp hay đưa tay mặt lại gần hơi xì; việc bếp để người lớn làm, con đứng xa một sải tay.', 'Steam causes severe burns; never lift lids or put hands or face near steam; let adults handle the stove and stand an arm’s length away.') }
+            back: q('Không tự mở nắp hay đưa tay, mặt lại gần hơi xì; để người lớn làm. Lỡ phỏng thì xả nước mát sạch 15–20 phút, không chườm đá, gọi người lớn.', 'Never lift lids or put hands or face near steam; let adults do it. If burned, run cool water for 15–20 minutes, use no ice, and call an adult.') }
         ]
       }
     }

@@ -365,7 +365,7 @@
                 'Use 40 identical new glasses—20 with spoons, 20 without—at the same glass and water temperatures, then count how many crack in each group.'),
               { svg: figC2, alt: q('Hai ly giống nhau: ly trái có muỗng kim loại, ly phải không có muỗng, hỏi cách kiểm nào chắc nhất.', 'Two identical glasses: left with metal spoon, right without, asking which test is best.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Con KHÔNG tự thử rót nước sôi; nước sôi và mảnh vỡ để người lớn lo; ly nứt hay mẻ thì gói giấy báo dày trước khi bỏ rác.', 'NEVER test with boiling water yourself; let adults handle boiling water and shards; wrap cracked glasses in thick newspaper before binning.') }
+          { type: 'callout', kind: 'warning', text: q('KHÔNG tự thử rót nước sôi; mảnh vỡ để người lớn gói giấy báo dày. Lỡ phỏng: xả nước mát 15–20 phút, không chườm đá, gọi người lớn.', 'NEVER pour boiling water or pick up shards; adults wrap shards in thick newspaper. If scalded: cool running water for 15–20 minutes, no ice, and call an adult.') }
         ]
       },
 

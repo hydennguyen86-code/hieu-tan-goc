@@ -174,7 +174,8 @@ test(ID + ': c1, c2, p1, p2, p3, p5 order items, p6 four-dryer table, a1 and a2 
   assert.match(H.right(a1, 'vi'), /lông bít lưới.*chùi lưới.*bấm giờ/i);
 
   const a2 = Q['p8ms-a2'];
-  assert.match(H.right(a2, 'vi'), /cùng máy.*0–2 lớp vải thưa.*chờ nguội/i);
+  assert.match(H.right(a2, 'vi'), /cùng máy.*trước và sau khi chùi bụi lưới.*chờ nguội/i);
+  assert.doesNotMatch(JSON.stringify(a2), /vải thưa|gauze/i);
 });
 
 /* ===== Pictures geometry & no leaks ===== */

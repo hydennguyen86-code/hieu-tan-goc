@@ -435,7 +435,7 @@
           {
             type: 'callout',
             kind: 'warning',
-            text: q('Không chạm hay khều bè kiến, ổ kiến; không lội nước lũ; bị chích nhiều, sưng mặt hay khó thở phải đi khám ngay.', 'Never touch or poke ant rafts or mounds; stay out of floodwater; seek medical care fast for many stings, swelling, or breathing trouble.')
+            text: q('Không chạm hay khều bè kiến, ổ kiến; không lội nước lũ. Bị chích mà khó thở, sưng mặt: báo người lớn gọi cấp cứu 113 hoặc 115 ngay.', 'Never poke ant rafts or mounds; stay out of floodwater. Facial swelling or trouble breathing after stings is an emergency: have an adult call 113 or 115 now.')
           },
           {
             type: 'check',
@@ -782,15 +782,15 @@
             points: [
               q('Ngăn ngay: đó là bè kiến lửa, khều là cả đàn bám cây bò lên chích rất rát.', 'Stop them: it is a fire ant raft; poking lets ants swarm up the stick and sting.'),
               q('Kêu em đứng xa nhìn, đi vào nhà và báo cho người lớn biết.', 'Tell them to step back, go indoors, and alert an adult.'),
-              q('Nhắc ai bị chích nhiều hay khó thở phải báo người lớn đưa đi khám liền.', 'Warn that many stings or breathing trouble need an adult to get medical help fast.')
+              q('Bị chích mà khó thở, sưng mặt: báo người lớn gọi cấp cứu 113 hoặc 115 liền.', 'Trouble breathing or a swollen face after stings: an adult calls 113 or 115 at once.')
             ],
             model: q(
-              'Đừng khều em ơi! Mảng nâu đỏ đó là bè kiến lửa, mình đụng cây vô là cả đàn bám cây bò lên tay chích rất rát. Mình đứng xa nhìn thôi rồi vô nhà báo ba mẹ biết. Lỡ ai bị chích nhiều hay thấy khó thở phải báo người lớn đưa đi khám liền đó.',
-              'Do not poke it! That reddish patch is a fire ant raft—if you touch it with a stick, they swarm up and sting badly. Step back, go indoors, and tell an adult. Anyone with many stings or trouble breathing needs an adult to get medical care right away.'
+              'Đừng khều em ơi! Mảng nâu đỏ đó là bè kiến lửa, mình đụng cây vô là cả đàn bám cây bò lên tay chích rất rát. Mình đứng xa rồi vô nhà báo ba mẹ. Lỡ ai bị chích mà khó thở, sưng mặt thì nhờ người lớn gọi cấp cứu 113 hoặc 115 liền.',
+              'Do not poke it! That reddish patch is a fire ant raft—if you touch it with a stick, they swarm up and sting badly. Step back, go indoors, and tell an adult. If anyone stung has trouble breathing or a swollen face, an adult must call 113 or 115 at once.'
             ),
             explain: q(
-              'Câu trả lời tốt nêu đủ ba ý: ngăn em khều vì kiến lửa bám cây bò lên chích rất rát; đứng xa, đi vào nhà báo người lớn; bị chích nhiều hoặc khó thở phải đưa đi khám ngay.',
-              'A strong answer covers three points: stop poking because ants climb the stick and sting; step back and tell an adult indoors; get fast medical care for many stings or breathing trouble.'
+              'Câu trả lời tốt nêu đủ ba ý: ngăn em khều vì kiến lửa bám cây bò lên chích rất rát; đứng xa, đi vào nhà báo người lớn; bị chích mà khó thở, sưng mặt thì gọi cấp cứu ngay.',
+              'A strong answer covers three points: stop poking because ants climb the stick and sting; step back and tell an adult indoors; call emergency services for trouble breathing or a swollen face.'
             ),
             hint: q('Con đoán coi đàn kiến sẽ làm gì khi bị khều? Lúc đó em nên ở đâu, và ai cần biết?', 'What would the ants do if poked? Where should the little one be then, and who should know?')
           }
@@ -807,7 +807,7 @@
           { id: 'b8kl-r2', front: q('Khối lượng riêng và thời gian kết bè của loài kiến lửa đỏ nghiên cứu ở Mỹ cỡ nào?', 'What are the raft density and build time of US-studied red fire ants?'), back: q('Đàn kết xong bè trong khoảng 100 giây; khối lượng riêng cả bè khoảng 0,2 g/cm³, chỉ bằng một phần năm của nước.', 'They build the raft in about 100 seconds; its density is around 0.2 g/cm³, one-fifth that of water.') },
           { id: 'b8kl-r3', front: q('Vì sao kiến nằm lớp dưới của bè không chết ngộp?', 'Why do ants on the bottom layer not drown?'), back: q('Vì chúng vẫn có lớp khí mỏng bám quanh thân để thở và còn đổi chỗ luân phiên với kiến ở trên.', 'They breathe from the thin air film clinging to their bodies and take turns swapping with ants on top.') },
           { id: 'b8kl-r4', front: q('Tính thể tích bè kiến từ tổng khối lượng và khối lượng riêng bằng cách nào?', 'How do you find raft volume from total mass and density?'), back: q('Đổi tổng khối lượng từ mg ra g (chia 1 000) rồi lấy khối lượng chia cho khối lượng riêng (V = m : D).', 'Convert total mass from mg to g (divide by 1 000), then divide mass by density (V = m / D).') },
-          { id: 'b8kl-r5', front: q('Gặp mảng bè kiến lửa nổi gần bờ ao thì cần làm gì?', 'What should you do if you see a fire ant raft near a pond?'), back: q('Không chạm, không khều và không lội nước; đứng xa, đi vào nhà báo người lớn; bị chích nhiều hay khó thở phải đi khám ngay.', 'Never touch, poke, or wade in; step back and tell an adult; get fast medical care for many stings or breathing trouble.') }
+          { id: 'b8kl-r5', front: q('Gặp mảng bè kiến lửa nổi gần bờ ao thì cần làm gì?', 'What should you do if you see a fire ant raft near a pond?'), back: q('Không chạm, không khều và không lội nước; đứng xa, đi vào nhà báo người lớn; bị chích mà khó thở, sưng mặt thì gọi cấp cứu 113 hoặc 115 ngay.', 'Never touch, poke, or wade in; step back and tell an adult; for trouble breathing or a swollen face after stings, call 113 or 115 at once.') }
         ]
       },
 
