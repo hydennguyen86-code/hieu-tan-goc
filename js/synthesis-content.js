@@ -96712,5 +96712,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 30H50M10 50H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30H90M30 50H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3544",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-work",
+  "title": {
+    "vi": "Cần trục hạ hàng đều thì dây có sinh công không?",
+    "en": "Does the cable do work while lowering cargo steadily?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-work",
+        "tone": "gold",
+        "label": {
+          "vi": "Công của lực căng",
+          "en": "Work by tension"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Thay đổi động năng",
+          "en": "Kinetic energy change"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng đại lượng có dấu",
+          "en": "Signed sums"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Kiện hàng đi xuống đều 3 m theo mũi tên xám. Dây kéo lên 200 N màu xanh, trọng lực kéo xuống 200 N màu cam.",
+        "en": "The crate descends 3 m at constant speed along the grey arrow. Teal tension pulls up with 200 N and orange gravity pulls down with 200 N."
+      }
+    ],
+    [
+      {
+        "vi": "Hai lực cân bằng nên động năng không đổi. Muốn tính riêng công của dây, so hướng lực căng với chiều chuyển động.",
+        "en": "Balanced forces keep kinetic energy constant. For cable work alone compare tension with the direction of motion."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chỉ xét hai lực trong lúc hạ đều, bỏ qua lúc khởi động và dừng.",
+    "en": "Consider only these forces during steady descent, excluding starting and stopping."
+  },
+  "check": {
+    "question": {
+      "vi": "Công của lực căng dây bằng bao nhiêu?",
+      "en": "How much work does tension do?"
+    },
+    "choices": [
+      {
+        "vi": "0 J",
+        "en": "0 J"
+      },
+      {
+        "vi": "−600 J",
+        "en": "−600 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lực căng ngược chiều dịch chuyển nên công là −200 × 3 = −600 J. Trọng lực sinh công 600 J nên tổng bằng 0.",
+      "en": "Tension opposes displacement so its work is −200 × 3 = −600 J. Gravity does 600 J so the total is zero."
+    }
+  },
+  "apply": {
+    "vi": "Nâng đều kiện hàng trở lại vị trí cũ. Vẽ hướng dịch chuyển mới và ghi dấu công của từng lực.",
+    "en": "Lift the crate steadily back to its starting point. Draw the new displacement and label the sign of each force’s work."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 7V53M10 7H20M10 53H20\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 22H63V38H37Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 22V5L46 10M50 5L54 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 38V55L46 50M50 55L54 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 12V48L75 42M80 48L85 42\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3545",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-potential",
+  "title": {
+    "vi": "Điện tích đi qua hai bộ phận của xe kho",
+    "en": "Charge passing through two parts of a warehouse cart"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-potential",
+        "tone": "gold",
+        "label": {
+          "vi": "Chênh lệch điện thế",
+          "en": "Potential difference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-current",
+        "tone": "blue",
+        "label": {
+          "vi": "Năng lượng mỗi coulomb",
+          "en": "Energy per coulomb"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc bậc thang",
+          "en": "Reading steps"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba chấm trên sơ đồ mạch mẫu có điện thế từ trái qua phải là 12 V, 8 V và 4 V. Một coulomb điện tích dương đi qua cả hai đoạn.",
+        "en": "The three circuit points from left to right are at 12 V, 8 V and 4 V. One coulomb of positive charge passes through both sections."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi bậc giảm 4 V nên lực điện thực hiện công 4 J trên mỗi đoạn với điện tích này.",
+        "en": "Each step drops 4 V so the electric force does 4 J of work on this charge in each section."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Độ cao biểu diễn điện thế. Chiều dài nét ngang không biểu diễn chiều dài dây.",
+    "en": "Height shows potential. Horizontal lengths do not represent wire lengths."
+  },
+  "check": {
+    "question": {
+      "vi": "Qua cả hai đoạn, lực điện thực hiện công bao nhiêu?",
+      "en": "How much work does the electric force do over both sections?"
+    },
+    "choices": [
+      {
+        "vi": "8 J",
+        "en": "8 J"
+      },
+      {
+        "vi": "12 J",
+        "en": "12 J"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Điểm cuối vẫn ở 4 V. Hiệu điện thế toàn đoạn là 12 trừ 4 bằng 8 V, tương ứng 8 J cho 1 C.",
+      "en": "The last point is still at 4 V. The total drop is 12 minus 4 or 8 V, giving 8 J for 1 C."
+    }
+  },
+  "apply": {
+    "vi": "Nếu điểm giữa chuyển xuống 6 V nhưng hai đầu giữ nguyên, chia lại công cho từng đoạn. Tổng có đổi không?",
+    "en": "Move the middle point to 6 V with unchanged endpoints. Recalculate each part. Does the total change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H30V26H62V42H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"19\" cy=\"10\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"26\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"42\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3546",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-ideal-gas",
+  "title": {
+    "vi": "Khí trong đệm đóng hàng vừa nóng lên vừa bị nén",
+    "en": "Gas in a packing cushion gets warmer and compressed"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-ideal-gas",
+        "tone": "gold",
+        "label": {
+          "vi": "Khí lí tưởng",
+          "en": "Ideal gas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt độ kelvin",
+          "en": "Kelvin temperature"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Hai tỉ số cùng lúc",
+          "en": "Two ratios together"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai ống mô phỏng cùng một lượng khí kín trong đệm hàng. Từ trái qua phải, khí nóng từ 300 K lên 330 K và thể tích giảm từ 4 L còn 3 L.",
+        "en": "The cylinders model the same trapped gas in a cushion. From left to right it warms from 300 K to 330 K and volume falls from 4 L to 3 L."
+      }
+    ],
+    [
+      {
+        "vi": "Với cùng lượng khí, áp suất tuyệt đối tỉ lệ với nhiệt độ kelvin chia cho thể tích. Nén và làm nóng đều làm áp suất tăng.",
+        "en": "For a fixed gas amount absolute pressure scales with kelvin temperature divided by volume. Compression and warming both raise pressure."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai ống có cùng tiết diện. Vạch cam là vị trí pít tông.",
+    "en": "The cylinders have equal cross sections. Orange marks piston positions."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu ban đầu là 90 kPa, áp suất cuối bằng bao nhiêu?",
+      "en": "If pressure starts at 90 kPa, what is its final value?"
+    },
+    "choices": [
+      {
+        "vi": "132 kPa",
+        "en": "132 kPa"
+      },
+      {
+        "vi": "99 kPa",
+        "en": "99 kPa"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhân 90 với 330 chia 300 được 99. Còn phải nhân với 4 phần 3 do thể tích giảm, được 132 kPa.",
+      "en": "Multiplying 90 by 330 divided by 300 gives 99. Multiply again by four thirds for compression to get 132 kPa."
+    }
+  },
+  "apply": {
+    "vi": "Giữ thể tích mới và để khí nguội về 300 K. Tính áp suất rồi giải thích vì sao nó vẫn cao hơn ban đầu.",
+    "en": "Keep the new volume and cool back to 300 K. Calculate pressure and explain why it still exceeds its initial value."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 5V54H42V5M58 5V54H92V5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H40V52H10ZM60 24H90V52H60Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 14H42M58 24H92\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
