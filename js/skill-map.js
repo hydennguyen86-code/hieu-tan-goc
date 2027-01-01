@@ -1370,7 +1370,9 @@
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
-    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
+    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-tb-why', 'p8-ice-ship', 'vì sao leo lên rồi đè lại dễ hơn húc thẳng', 'how an icebreaker breaks thick ice without ramming through it', 'p8tb-c1 p8tb-p1 p8tb-p2 p8tb-p3 p8tb-a1'),
+    S('p8-tb-act', 'p8-ice-ship', 'tính áp suất mũi tàu đè lên băng, đọc bảng bốn con tàu và chọn tàu hợp', 'working out the pressure a climbing bow puts on the ice, reading a table of four ships and choosing one', 'p8tb-c2 p8tb-p4 p8tb-p5 p8tb-p6 p8tb-a2 p8tb-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
