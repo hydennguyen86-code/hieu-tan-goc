@@ -97768,5 +97768,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M4 16H32V44H4ZM40 16H96V44H40ZM68 16V44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"12\" cy=\"36\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"24\" cy=\"36\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"48\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"36\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"24\" r=\"2.5\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"36\" r=\"2.5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3556",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-steelyard",
+  "title": {
+    "vi": "Có phải cả giỏ đều là tiền quả?",
+    "en": "Should the fruit price include the basket?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-steelyard",
+        "tone": "gold",
+        "label": {
+          "vi": "Cân đòn",
+          "en": "Steelyard"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai vị trí cân bằng",
+          "en": "Two balance points"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng tịnh",
+          "en": "Net mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Giữ nguyên móc treo. Quả cân phải dịch xa điểm tựa hơn khi thêm quả vào giỏ.",
+        "en": "Keep the hook fixed. Adding fruit moves the balancing weight farther from the pivot."
+      }
+    ],
+    [
+      {
+        "vi": "Giỏ rỗng cân được 150 g. Giỏ đầy cân được 750 g. Trừ khối lượng giỏ để tính riêng phần quả.",
+        "en": "The empty basket reads 150 g and the full basket 750 g. Subtract the basket mass to isolate the fruit."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm xanh và cam là hai vị trí của cùng một quả cân ở hai lần cân.",
+    "en": "Teal and orange show the same sliding weight in two separate weighings."
+  },
+  "check": {
+    "question": {
+      "vi": "Người bán tính tiền bao nhiêu kilôgam quả?",
+      "en": "How many kilograms of fruit should be billed?"
+    },
+    "choices": [
+      {
+        "vi": "0,75 kg",
+        "en": "0.75 kg"
+      },
+      {
+        "vi": "0,6 kg",
+        "en": "0.6 kg"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "750 − 150 = 600 g. Một kilôgam bằng 1 000 g.",
+      "en": "750 − 150 = 600 g. One kilogram equals 1,000 g."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đổi sang giỏ nặng hơn 50 g mà giữ nguyên quả, số chỉ nào thay đổi và đại lượng nào giữ nguyên?",
+    "en": "Use a basket 50 g heavier with the same fruit. Which readings change and which quantity stays fixed?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 18H94M23 18V6M11 18V40H21V18M8 40Q16 55 24 40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 18V35M83 18V35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"36\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"83\" cy=\"36\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3557",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-dried-fruit",
+  "title": {
+    "vi": "Màu lát táo có chứng minh được nguyên nhân?",
+    "en": "Can apple colour alone prove a cause?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-dried-fruit",
+        "tone": "gold",
+        "label": {
+          "vi": "Táo chuyển nâu",
+          "en": "Apple browning"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Biến đối chứng",
+          "en": "Controlled variables"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc kết quả",
+          "en": "Reading results"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Enzyme và oxygen tham gia quá trình chuyển nâu. Muốn xét riêng mức tiếp xúc với oxygen, cần giữ các điều kiện khác giống nhau.",
+        "en": "Enzymes and oxygen contribute to browning. To isolate oxygen exposure keep other conditions equal."
+      }
+    ],
+    [
+      {
+        "vi": "Nhóm cam tiếp xúc nhiều oxygen hơn nhưng cũng được quan sát lâu hơn nhóm xanh. Mỗi nhóm có ba lát.",
+        "en": "The orange group had more oxygen exposure but also more time than the teal group. Each had three slices."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm càng cao thì màu càng nâu. Mỗi chấm là một lát táo.",
+    "en": "Higher dots indicate more browning. Each dot represents one slice."
+  },
+  "check": {
+    "question": {
+      "vi": "Có thể quy toàn bộ chênh lệch cho oxygen chưa?",
+      "en": "Can the entire difference be attributed to oxygen yet?"
+    },
+    "choices": [
+      {
+        "vi": "Chưa, thời gian cũng khác",
+        "en": "No, time also varied"
+      },
+      {
+        "vi": "Có, vì hai nhóm bằng số lát",
+        "en": "Yes, both groups had equal counts"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Số lát bằng nhau vẫn để ngỏ tác động của thời gian. Cần so ở cùng thời điểm kể từ khi cắt.",
+      "en": "Equal sample counts leave a time effect possible. Compare at equal times after slicing."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai nhóm dùng hai giống táo khác nhau, con sẽ sửa thiết kế so sánh thế nào?",
+    "en": "How would you improve the comparison if the groups used different apple varieties?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"43\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"57\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"37\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3558",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-sucrose",
+  "title": {
+    "vi": "Cùng vị ngọt có chắc cùng loại đường?",
+    "en": "Does sweetness identify a sugar?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-sucrose",
+        "tone": "gold",
+        "label": {
+          "vi": "Đường đôi",
+          "en": "Disaccharides"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-lipid-sugars",
+        "tone": "blue",
+        "label": {
+          "vi": "Sản phẩm thủy phân",
+          "en": "Hydrolysis products"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ theo số phân tử",
+          "en": "Molecule fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một phân tử saccharose thủy phân hoàn toàn cho một glucose và một fructose. Maltose cho hai glucose.",
+        "en": "Complete hydrolysis of one sucrose molecule yields one glucose and one fructose. Maltose yields two glucose molecules."
+      }
+    ],
+    [
+      {
+        "vi": "Mẫu ban đầu có một phân tử saccharose và ba phân tử maltose. Đếm từng loại đường đơn sau phản ứng.",
+        "en": "Start with one sucrose and three maltose molecules. Count each type of simple sugar after hydrolysis."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tám chấm là các sản phẩm đường đơn, xanh là glucose và cam là fructose. Hai hàng chỉ để dễ đếm.",
+    "en": "Eight dots represent simple sugars, teal for glucose and orange for fructose. Rows help counting only."
+  },
+  "check": {
+    "question": {
+      "vi": "Fructose chiếm bao nhiêu phần trăm số phân tử đường đơn?",
+      "en": "What percentage of simple sugar molecules are fructose?"
+    },
+    "choices": [
+      {
+        "vi": "12,5%",
+        "en": "12.5%"
+      },
+      {
+        "vi": "25%",
+        "en": "25%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Có một fructose trong tám phân tử đường đơn. 25% là tỉ lệ saccharose trước phản ứng.",
+      "en": "One of eight simple sugars is fructose. The initial sucrose fraction was 25%."
+    }
+  },
+  "apply": {
+    "vi": "Thay một maltose bằng một saccharose. Cần đổi màu mấy chấm và vì sao?",
+    "en": "Replace one maltose with one sucrose. How many dots change colour and why?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"16\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"16\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"84\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
