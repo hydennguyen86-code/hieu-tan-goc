@@ -17,7 +17,7 @@ const L = require('./lib');
     await page.waitForSelector('.htg-hero[data-course="sinhhoc8"]');
     await page.click('[data-view="courses"] a[href="#/subject/sinhhoc8"]');
     await page.waitForSelector('.course-page[data-course="sinhhoc8"]');
-    assert.equal(await page.locator('[data-role="science-skills"] li').count(), 61);
+    assert.equal(await page.locator('[data-role="science-skills"] li').count(), 63);
     await L.assertNoHScroll(page, 'Sinh 8');
     await page.click('[data-view="subject"] a[href^="#/today/where"]');
     await page.click('[data-act="where-start"]');
@@ -54,6 +54,6 @@ const L = require('./lib');
     const report = page.locator('[data-path-report="' + child + '"][data-course="sinhhoc8"] [data-report="last-review"]');
     assert.match(await report.innerText(), /đúng/);
     assert.deepEqual(errors, []);
-    console.log('Sinh 8: 61 kỹ năng, kiểm tra đầu vào, luyện, ôn câu khác và báo cáo tại 390 px.');
+    console.log('Sinh 8: 63 kỹ năng, kiểm tra đầu vào, luyện, ôn câu khác và báo cáo tại 390 px.');
   } finally { await browser.close(); }
 })().catch((err) => { console.error(err); process.exitCode = 1; });
