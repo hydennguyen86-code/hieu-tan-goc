@@ -102256,5 +102256,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H58M10 44H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3607",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-lab",
+  "title": {
+    "vi": "Hai đầu dò có đang đo cùng một thứ?",
+    "en": "Are both probes measuring the same thing?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-lab",
+        "tone": "gold",
+        "label": {
+          "vi": "Vị trí đầu dò",
+          "en": "Probe position"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt độ trà",
+          "en": "Tea temperature"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh số đo",
+          "en": "Comparing readings"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, chỉ phần cảm biến ở đầu dò ghi nhiệt độ tại chỗ. Một đầu nằm trong trà, một đầu nằm trong không khí.",
+        "en": "In this simulation only the tip senses local temperature. One tip is in tea and the other in air."
+      }
+    ],
+    [
+      {
+        "vi": "Hai số đo khác nhau có thể do môi trường khác nhau. Muốn so dụng cụ, đặt hai đầu cạnh nhau trong cùng chất lỏng đã khuấy đều.",
+        "en": "Different readings may reflect different surroundings. Compare instruments with tips side by side in the same well mixed liquid."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường ngang là mặt trà, hai chấm cam là hai đầu cảm biến.",
+    "en": "The horizontal line is the tea surface. Orange dots are sensor tips."
+  },
+  "check": {
+    "question": {
+      "vi": "Đầu nào trực tiếp đo nhiệt độ chất lỏng?",
+      "en": "Which tip directly measures liquid temperature?"
+    },
+    "choices": [
+      {
+        "vi": "Đầu bên trái",
+        "en": "Left tip"
+      },
+      {
+        "vi": "Đầu bên phải",
+        "en": "Right tip"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đầu trái ngập trong trà. Đầu phải ghi nhiệt độ không khí phía trên trà.",
+      "en": "The left tip is immersed. The right one measures air above the tea."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lấy trung bình hai số đo trong hình, vì sao kết quả chưa đại diện cho nhiệt độ trà?",
+    "en": "Why would the mean of these two readings fail to represent tea temperature?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V50H90V8M12 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 7V40M67 7V21\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"40\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"21\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3608",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-tea",
+  "title": {
+    "vi": "Vì sao hai đường màu trà tách dần theo thời gian?",
+    "en": "Why do two tea colour curves diverge over time?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-tea",
+        "tone": "gold",
+        "label": {
+          "vi": "Oxi hóa catechin",
+          "en": "Catechin oxidation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Hoạt tính enzyme",
+          "en": "Enzyme activity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc đồ thị",
+          "en": "Reading a graph"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sau khi vò lá, enzyme xúc tác oxi hóa catechin khi có oxygen. Gia nhiệt đủ sớm có thể làm enzyme mất hoạt tính.",
+        "en": "After rolling, enzymes catalyse catechin oxidation in oxygen. Sufficient early heating can inactivate the enzymes."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, hai phần lá cùng nguồn được theo dõi sau khi vò. Một phần đã được gia nhiệt để bất hoạt enzyme.",
+        "en": "In the model two portions from one batch are observed after rolling. One was heated to inactivate enzymes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là thời gian. Đường càng cao thì chỉ số màu nâu càng lớn.",
+    "en": "Time runs horizontally. Higher values indicate more browning."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường nào phù hợp hơn với mẫu đã bất hoạt enzyme?",
+      "en": "Which trace better fits the enzyme-inactivated sample?"
+    },
+    "choices": [
+      {
+        "vi": "Đường nâu tăng nhanh",
+        "en": "Rapidly rising brown trace"
+      },
+      {
+        "vi": "Đường xanh gần ngang",
+        "en": "Nearly flat teal trace"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khi xúc tác yếu đi, màu nâu hình thành chậm hơn. Đồ thị chỉ mô tả màu, không đo trực tiếp enzyme.",
+      "en": "Weaker catalysis slows browning. The graph records colour rather than enzymes directly."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ chụp ảnh hai mẫu ở thời điểm đầu, con bỏ lỡ thông tin nào?",
+    "en": "What information is lost if both samples are photographed only at the start?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 49H92M9 49V6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 45L40 25L70 15L90 14\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 45L40 43L70 42L90 42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3609",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-boba",
+  "title": {
+    "vi": "Viên trân châu nào dễ biến dạng hơn?",
+    "en": "Which tapioca pearl deforms more easily?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-boba",
+        "tone": "gold",
+        "label": {
+          "vi": "Tinh bột ngậm nước",
+          "en": "Hydrated starch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-starch",
+        "tone": "blue",
+        "label": {
+          "vi": "Cấu trúc khi nguội",
+          "en": "Structure on cooling"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-measure",
+        "tone": "green",
+        "label": {
+          "vi": "Độ giảm chiều cao",
+          "en": "Height decrease"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các chuỗi tinh bột có thể sắp xếp lại khi nguội khiến viên cứng hơn. So hai viên cùng chiều cao ban đầu.",
+        "en": "Starch chains can rearrange on cooling and make a pearl firmer. Compare two initially equal heights."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, hai viên cao 10 mm chịu cùng lực ép trong cùng thời gian. Bên trái còn 7 mm, bên phải còn 9 mm.",
+        "en": "In the model two 10 mm pearls experience equal force for equal time. The left ends at 7 mm and the right at 9 mm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét mảnh là mức ban đầu. Thanh xanh trên mỗi viên là mặt ép.",
+    "en": "Thin lines mark initial height. The teal bar above each pearl is the pressing plate."
+  },
+  "check": {
+    "question": {
+      "vi": "Viên nào giảm chiều cao nhiều hơn?",
+      "en": "Which pearl loses more height?"
+    },
+    "choices": [
+      {
+        "vi": "Viên phải",
+        "en": "Right pearl"
+      },
+      {
+        "vi": "Viên trái",
+        "en": "Left pearl"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Viên trái giảm 3 mm còn viên phải giảm 1 mm. Mức giảm lớn hơn cho thấy dễ biến dạng hơn trong phép thử này.",
+      "en": "The left loses 3 mm and the right 1 mm. Greater compression indicates easier deformation in this test."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai viên ban đầu cao khác nhau, con sẽ tính tỉ lệ giảm chiều cao thế nào?",
+    "en": "If initial heights differ, how would you calculate the percentage height decrease?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M14 22H40M60 14H86\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 10H40M60 10H86\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 48Q14 22 27 22Q40 22 40 48ZM60 48Q60 14 73 14Q86 14 86 48Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
