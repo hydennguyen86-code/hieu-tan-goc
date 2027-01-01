@@ -107008,5 +107008,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 7H86V19H14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20H65V30H35Z\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30V53L45 48M50 53L55 48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3661",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-tail",
+  "title": {
+    "vi": "Đuôi mọc lại có giống hệt đuôi cũ không?",
+    "en": "Does a regrown tail exactly match the original?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-tail",
+        "tone": "gold",
+        "label": {
+          "vi": "Tái sinh đuôi",
+          "en": "Tail regeneration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-cell-division",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân chia tế bào",
+          "en": "Cell division"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh cấu trúc",
+          "en": "Comparing structures"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tế bào phân chia làm tăng số lượng. Khi biệt hóa, chúng tạo các mô của phần đuôi mới.",
+        "en": "Division increases cell numbers. Differentiation produces tissues in the new tail."
+      }
+    ],
+    [
+      {
+        "vi": "Ở loài thằn lằn trong mô hình, đuôi cũ có các đốt sống còn đuôi tái sinh có ống sụn liên tục.",
+        "en": "In the model lizard the original tail has vertebrae while the replacement has a continuous cartilage tube."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là các đốt tách biệt. Dưới là sụn liền. Hai hình được đặt cùng chiều dài để so cấu trúc.",
+    "en": "Separate segments above and continuous cartilage below are drawn at equal lengths to compare structures."
+  },
+  "check": {
+    "question": {
+      "vi": "Quan sát nào phân biệt hai đuôi trong hình?",
+      "en": "Which observation distinguishes the tails shown?"
+    },
+    "choices": [
+      {
+        "vi": "Cấu trúc nâng đỡ bên trong",
+        "en": "Internal support structure"
+      },
+      {
+        "vi": "Chiều dài tổng cộng",
+        "en": "Total length"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ dài bằng nhau vẫn có thể đi kèm cấu trúc khác nhau.",
+      "en": "Equal lengths can conceal different internal structures."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ có ảnh chụp ngoài, cần thêm loại hình ảnh nào để kiểm tra nhận định trên?",
+    "en": "If only exterior photos are available, what additional view would test this claim?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 14H91M9 44H91\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"74\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><path d=\"M14 44H86\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3662",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-octopus",
+  "title": {
+    "vi": "Bạch tuộc bắt đầu đổi màu vào lúc nào?",
+    "en": "When did the octopus start changing colour?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-octopus",
+        "tone": "gold",
+        "label": {
+          "vi": "Túi sắc tố",
+          "en": "Pigment sacs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "blue",
+        "label": {
+          "vi": "Khoảng thời gian",
+          "en": "Time intervals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc chuỗi ảnh",
+          "en": "Image sequence"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cơ quanh túi sắc tố co làm vùng màu rộng ra. Máy quay chỉ ghi được những thời điểm rời rạc.",
+        "en": "Muscles around a pigment sac contract to widen the coloured area. A camera samples discrete moments."
+      }
+    ],
+    [
+      {
+        "vi": "Năm ảnh cách nhau 0,1 giây, bắt đầu từ giây 0. Hai ảnh đầu như nhau, ảnh thứ ba đã đổi.",
+        "en": "Five frames are spaced by 0.1 seconds starting at zero. The first two match and the third shows a change."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là cùng một túi qua một lần chụp, đọc từ trái sang phải.",
+    "en": "Dots show the same sac at successive times from left to right."
+  },
+  "check": {
+    "question": {
+      "vi": "Ảnh đầu tiên cho thấy túi lớn hơn được chụp lúc nào?",
+      "en": "When was the first frame showing enlargement taken?"
+    },
+    "choices": [
+      {
+        "vi": "0,3 giây",
+        "en": "0.3 seconds"
+      },
+      {
+        "vi": "0,2 giây",
+        "en": "0.2 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ảnh thứ ba cách ảnh đầu hai khoảng. Thời điểm bắt đầu thực sự có thể sớm hơn ảnh thứ ba.",
+      "en": "Two intervals separate the first and third frames. Actual onset may precede the third frame."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tăng gấp đôi tốc độ ghi hình, khoảng cách thời gian giữa hai ảnh liên tiếp còn bao nhiêu?",
+    "en": "Double the frame rate. What time now separates consecutive frames?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 47H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"25\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"25\" r=\"2\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"25\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"25\" r=\"8\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"25\" r=\"8\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3663",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-pangolin",
+  "title": {
+    "vi": "Vì sao có con non mà đàn tê tê vẫn giảm?",
+    "en": "Why can a pangolin population shrink despite births?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-pangolin",
+        "tone": "gold",
+        "label": {
+          "vi": "Tê tê",
+          "en": "Pangolins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-conservation",
+        "tone": "blue",
+        "label": {
+          "vi": "Bảo tồn",
+          "en": "Conservation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối số lượng",
+          "en": "Population balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình quần thể khép kín, số con cuối năm bằng số đầu năm cộng số sinh và trừ số chết.",
+        "en": "In a closed population model the end count equals the initial count plus births minus deaths."
+      }
+    ],
+    [
+      {
+        "vi": "Ban đầu có 20 con. Mỗi năm có 2 con sinh ra. Kịch bản cam mất 5 con mỗi năm, xanh mất 2 con.",
+        "en": "Start with 20 animals and two births per year. Orange loses five animals annually and teal loses two."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang trải qua hai năm. Chiều cao chỉ số cá thể, hai đường là hai kịch bản giả định.",
+    "en": "The horizontal axis spans two years. Height shows population size in two hypothetical scenarios."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau hai năm kịch bản cam còn bao nhiêu con?",
+      "en": "How many animals remain after two years in orange?"
+    },
+    "choices": [
+      {
+        "vi": "17",
+        "en": "17"
+      },
+      {
+        "vi": "14",
+        "en": "14"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi năm giảm ròng 3 con. Sau hai năm còn 20 − 6 = 14 con.",
+      "en": "The net decline is three each year. After two years 20 − 6 = 14 remain."
+    }
+  },
+  "apply": {
+    "vi": "Nếu có thêm một con từ nơi khác tới mỗi năm, đường cam sẽ thay đổi thế nào?",
+    "en": "How would the orange line change with one immigrant each year?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 50H91M9 50V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 16L90 22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 10L90 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
