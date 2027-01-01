@@ -107800,5 +107800,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 16H86M14 44H86\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"38\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"16\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"16\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"44\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"44\" r=\"6\" fill=\"#0f766e\"/><path d=\"M5 16H8M5 44H8\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3670",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-organelles",
+  "title": {
+    "vi": "Nhiều túi hàng hơn có nghĩa là động cơ chạy nhanh hơn?",
+    "en": "Do more cargo vesicles mean faster motors?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-organelles",
+        "tone": "gold",
+        "label": {
+          "vi": "Vi ống",
+          "en": "Microtubules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-cell",
+        "tone": "blue",
+        "label": {
+          "vi": "Túi vận chuyển",
+          "en": "Transport vesicles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Số lượt đi qua",
+          "en": "Passage count"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Protein động cơ có thể đưa túi chứa vật chất dọc vi ống. Một tuyến có thể có nhiều động cơ cùng hoạt động.",
+        "en": "Motor proteins can move vesicles along microtubules. Several motors may work along one track."
+      }
+    ],
+    [
+      {
+        "vi": "Trong 6 giây, có 6 túi qua điểm quan sát ở tuyến trên và 3 túi ở tuyến dưới. Mỗi túi chỉ qua một lần.",
+        "en": "In six seconds six vesicles pass a point on the upper track and three on the lower. Each passes once."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm ghi một lượt qua, không biểu diễn vị trí đồng thời.",
+    "en": "Each dot records a passage rather than a simultaneous position."
+  },
+  "check": {
+    "question": {
+      "vi": "Đại lượng nào chắc chắn gấp đôi ở tuyến trên?",
+      "en": "Which quantity is definitely twice as high on the upper track?"
+    },
+    "choices": [
+      {
+        "vi": "Tốc độ của từng động cơ",
+        "en": "Speed of each motor"
+      },
+      {
+        "vi": "Số lượt qua trung bình mỗi giây",
+        "en": "Mean passages per second"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Số lượt mỗi giây là 1 và 0,5. Chưa biết quãng đường mỗi túi đi được trong từng giây.",
+      "en": "Rates are 1 and 0.5 passages per second. Individual distances travelled per second are unknown."
+    }
+  },
+  "apply": {
+    "vi": "Muốn đo tốc độ của một túi, con cần theo dõi thêm hai đại lượng nào?",
+    "en": "Which two quantities would you track to measure one vesicle’s speed?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 14H92M8 46H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"54\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"46\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"46\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"46\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3671",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-plant-response",
+  "title": {
+    "vi": "Vì sao chồi cong dù cả hai phía đều dài ra?",
+    "en": "Why can a shoot bend while both sides grow?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-plant-response",
+        "tone": "gold",
+        "label": {
+          "vi": "Hướng sáng",
+          "en": "Phototropism"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-plant-growth",
+        "tone": "blue",
+        "label": {
+          "vi": "Sinh trưởng không đều",
+          "en": "Unequal growth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-measure",
+        "tone": "green",
+        "label": {
+          "vi": "Đo độ dài",
+          "en": "Measuring length"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở chồi non hướng sáng dương, phía khuất sáng có thể dài ra nhanh hơn phía được chiếu sáng.",
+        "en": "In a positively phototropic shoot the shaded side can elongate faster than the illuminated side."
+      }
+    ],
+    [
+      {
+        "vi": "Ban đầu hai phía cùng dài 12 mm. Sau đó phía khuất dài 18 mm và phía sáng dài 15 mm, đo dọc theo thân.",
+        "en": "Both sides begin at 12 mm. Later the shaded side measures 18 mm and the lit side 15 mm along the stem."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là trước, phải là sau. Ánh sáng tới từ phải. Hình minh họa chiều cong, không theo tỉ lệ.",
+    "en": "Left is before and right after. Light arrives from the right. The bend is schematic, not to scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Phía khuất dài thêm nhiều hơn phía sáng bao nhiêu?",
+      "en": "How much more growth occurs on the shaded side?"
+    },
+    "choices": [
+      {
+        "vi": "3 mm",
+        "en": "3 mm"
+      },
+      {
+        "vi": "6 mm",
+        "en": "6 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai mức tăng là 6 mm và 3 mm. Phía dài hơn nằm ngoài cung cong nên chồi cong về phía sáng.",
+      "en": "The gains are 6 mm and 3 mm. The longer side lies outside the bend so the shoot turns toward light."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cả hai phía đều tăng 6 mm thì riêng cơ chế này có làm chồi thẳng ban đầu cong đi không?",
+    "en": "If both sides gain 6 mm, would this mechanism alone bend an initially straight shoot?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 50V14M25 50V14M54 50Q54 20 83 10M64 50Q64 26 86 19\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M91 30H77L82 25M77 30L82 35\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3672",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-environment",
+  "title": {
+    "vi": "Hai giống cây phản ứng với nước giống nhau không?",
+    "en": "Do two varieties respond equally to water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-environment",
+        "tone": "gold",
+        "label": {
+          "vi": "Kiểu hình",
+          "en": "Phenotype"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "So sánh có kiểm soát",
+          "en": "Controlled comparison"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Độ biến thiên",
+          "en": "Change in height"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Với mỗi giống, so hai nhóm cùng tuổi ở hai mức tưới. Ánh sáng và loại đất được giữ như nhau.",
+        "en": "For each variety compare same-age groups under two watering levels. Light and soil type stay the same."
+      }
+    ],
+    [
+      {
+        "vi": "Chiều cao trung bình ở mức tưới thấp và cao lần lượt là 11 và 37 cm với giống xanh, 17 và 21 cm với giống cam.",
+        "en": "Mean heights at low and high watering are 11 and 37 cm for teal and 17 and 21 cm for orange."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là tưới ít, phải là tưới nhiều. Mỗi đường nối hai nhóm cùng giống.",
+    "en": "Left means less water and right more. Each line connects groups of one variety."
+  },
+  "check": {
+    "question": {
+      "vi": "Giống nào thay đổi chiều cao trung bình nhiều hơn giữa hai mức tưới?",
+      "en": "Which variety shows a larger change in mean height?"
+    },
+    "choices": [
+      {
+        "vi": "Giống xanh",
+        "en": "Teal variety"
+      },
+      {
+        "vi": "Giống cam",
+        "en": "Orange variety"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Giống xanh chênh 26 cm còn giống cam chênh 4 cm. Dữ liệu chỉ mô tả hai mức đã thử.",
+      "en": "Teal differs by 26 cm and orange by 4 cm. Data cover only the tested levels."
+    }
+  },
+  "apply": {
+    "vi": "Có thể dùng hai điểm này để khẳng định cứ tưới thêm thì cây luôn cao hơn không? Vì sao?",
+    "en": "Can two points prove that more water always makes plants taller? Why?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V51H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 40L78 14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 34L78 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"34\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
