@@ -127600,5 +127600,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"30\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"29\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"29\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"29\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"20\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><path d=\"M4 21H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3895",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-aed",
+  "title": {
+    "vi": "Đồ thị dài gấp đôi, tín hiệu có chậm đi không?",
+    "en": "Does a wider plot mean a slower signal?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-aed",
+        "tone": "gold",
+        "label": {
+          "vi": "Tín hiệu điện của tim",
+          "en": "Cardiac electrical signal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-ecg",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai bản ghi mô phỏng",
+          "en": "Two simulated traces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Thước thời gian",
+          "en": "Time scale"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Máy AED phân tích tín hiệu điện. Trò chơi này chỉ minh họa cách hiển thị cùng một đoạn tín hiệu ở hai độ phóng đại.",
+        "en": "An AED analyses electrical signals. This game only illustrates two display scales for the same signal segment."
+      }
+    ],
+    [
+      {
+        "vi": "Đo khoảng ngang giữa hai đỉnh bằng thước riêng của từng hình rồi mới so thời gian.",
+        "en": "Measure peak spacing against the scale bar on each plot before comparing times."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi vạch cam biểu diễn một nhịp đồng hồ giả lập. Hình dưới kéo giãn theo chiều ngang. Đây không phải bản ghi để chẩn đoán.",
+    "en": "Each orange bar represents one simulated clock tick. The lower plot stretches horizontally. These are not diagnostic traces."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng giữa hai đỉnh trên hình dưới bằng mấy nhịp đồng hồ?",
+      "en": "How many clock ticks separate the lower peaks?"
+    },
+    "choices": [
+      {
+        "vi": "Hai nhịp",
+        "en": "Two ticks"
+      },
+      {
+        "vi": "Bốn nhịp",
+        "en": "Four ticks"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cả hai khoảng đều dài bằng hai vạch cam tương ứng. Hình dưới kéo giãn cả đường tín hiệu và thước đo.",
+      "en": "Both gaps equal two of their own scale bars. The lower trace and its scale stretch together."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ bản thứ ba với thước một nhịp dài 3 cm. Đặt hai đỉnh đúng khoảng cách rồi nêu dữ kiện còn thiếu để đổi sang giây.",
+    "en": "Draw a third version with a 3 cm tick bar. Place both peaks and identify what else is needed to convert ticks into seconds."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 22H15L19 8L23 22H35L39 8L43 22H48M8 51H22L30 37L38 51H62L70 37L78 51H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 28H19M9 57H29\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3896",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-electrolysis",
+  "title": {
+    "vi": "Dòng điện đổi giữa chừng, tính điện lượng thế nào?",
+    "en": "How do we count charge when current changes?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-electrolysis",
+        "tone": "gold",
+        "label": {
+          "vi": "Điện lượng qua bình điện phân",
+          "en": "Charge through a cell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "blue",
+        "label": {
+          "vi": "Diện tích từng khối",
+          "en": "Area of each block"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Đồ thị dòng theo thời gian",
+          "en": "Current versus time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi giây có dòng 1 A chạy qua thì điện lượng chuyển qua là 1 C.",
+        "en": "A current of one ampere transfers one coulomb each second."
+      }
+    ],
+    [
+      {
+        "vi": "Khi dòng không đổi trong từng đoạn, nhân chiều cao với chiều rộng của mỗi khối rồi cộng các diện tích.",
+        "en": "For constant current within each interval multiply height by width and add the block areas."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là giây, trục đứng là ampere. Dòng mô phỏng bằng 3 A trong 2 giây đầu và 1 A trong 2 giây sau.",
+    "en": "Horizontal is seconds and vertical is amperes. The simulated current is 3 A for two seconds then 1 A for two seconds."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng điện lượng sau 4 giây là bao nhiêu?",
+      "en": "What charge passes in four seconds?"
+    },
+    "choices": [
+      {
+        "vi": "12 C",
+        "en": "12 C"
+      },
+      {
+        "vi": "8 C",
+        "en": "8 C"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khối đầu cho 3 × 2 = 6 C, khối sau cho 1 × 2 = 2 C. Không thể dùng dòng lớn nhất cho cả lượt.",
+      "en": "First comes 3 × 2 = 6 C then 1 × 2 = 2 C. The maximum does not apply throughout."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ một hình chữ nhật rộng 4 giây có cùng diện tích với hai khối. Chiều cao cho biết dòng điện không đổi tương đương nào?",
+    "en": "Draw a four second rectangle with equal area. What equivalent constant current does its height represent?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50V14H40V38H70V50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 39V49M10 38H39\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3897",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-mechanism",
+  "title": {
+    "vi": "Vì sao một chất có mặt ở hai bước lại vắng trong phương trình tổng?",
+    "en": "Why can a substance appear twice yet vanish from the net equation?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-mechanism",
+        "tone": "gold",
+        "label": {
+          "vi": "Cơ chế hai bước",
+          "en": "Two step mechanism"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-conservation",
+        "tone": "blue",
+        "label": {
+          "vi": "Chất trung gian",
+          "en": "Intermediate"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Triệt tiêu hai vế",
+          "en": "Cancel equal terms"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình chuyển dạng, bước đầu A tạo I, bước sau I tạo B. Ba kí hiệu chỉ ba cách sắp xếp cùng nhóm nguyên tử.",
+        "en": "In a rearrangement model A forms I and I forms B. The symbols represent three arrangements of the same atoms."
+      }
+    ],
+    [
+      {
+        "vi": "Khi cộng hai phương trình, một I được tạo và một I bị tiêu thụ nên thay đổi ròng của I bằng không.",
+        "en": "Adding the equations gives one I produced and one I consumed, so the net change in I is zero."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên là A → I, hàng dưới là I → B. Hai chấm cam chỉ cùng loại chất trung gian.",
+    "en": "Top shows A → I and bottom I → B. Both orange dots represent the same intermediate species."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi cộng và rút gọn, phương trình tổng là gì?",
+      "en": "What is the simplified net equation?"
+    },
+    "choices": [
+      {
+        "vi": "A → I + B",
+        "en": "A → I + B"
+      },
+      {
+        "vi": "A → B",
+        "en": "A → B"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "I nằm ở hai vế với hệ số bằng nhau. Việc rút gọn không có nghĩa là I chưa từng xuất hiện.",
+      "en": "I has equal coefficients on both sides. Cancelling it does not mean it never existed."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bước đầu đã diễn ra ba lần còn bước sau mới diễn ra hai lần, hãy đếm số I còn lại khi ban đầu chưa có I.",
+    "en": "If step one has occurred three times and step two only twice, count the I remaining from an initial zero."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M20 14H42M36 8L42 14L36 20M58 46H80M74 40L80 46L74 52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"14\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"14\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"46\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/><path d=\"M50 22V38\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
