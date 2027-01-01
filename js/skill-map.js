@@ -1386,6 +1386,8 @@
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
     S('c8-st-calc', 'c8-stoichiometry', 'tính lượng chất theo phương trình hoá học', 'calculating amounts from chemical equations', 'c8st-p1 c8st-p2 c8st-p4'),
     S('c8-st-yield', 'c8-stoichiometry', 'hiệu suất phản ứng', 'reaction yield', 'c8st-chk1 c8st-p3 c8st-a1 c8st-a2 c8st-a3'),
+    S('c8-kt-why', 'c8-aircrete-block', 'vì sao gạch bê tông khí có đầy lỗ nhỏ và nhẹ tới mức nổi trên nước', 'why a lightweight concrete block is full of tiny holes and floats on water', 'c8kt-c1 c8kt-p1 c8kt-p2 c8kt-p3 c8kt-a1'),
+    S('c8-kt-act', 'c8-aircrete-block', 'tính khối lượng khí sinh ra từ bột nhôm, đọc bảng bốn loại gạch và chọn loại hợp', 'working out how much gas forms from aluminium powder, reading a table of four blocks and choosing one', 'c8kt-c2 c8kt-p4 c8kt-p5 c8kt-p6 c8kt-a2 c8kt-a3'),
     S('c8-rr-factors', 'c8-reaction-rate', 'các yếu tố ảnh hưởng tốc độ phản ứng', 'factors affecting reaction rate', 'c8rr-p1 c8rr-p2 c8rr-p3 c8rr-a1 c8rr-a3'),
     S('c8-rr-catalyst', 'c8-reaction-rate', 'chất xúc tác', 'catalysts', 'c8rr-chk1 c8rr-p4 c8rr-a2'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
