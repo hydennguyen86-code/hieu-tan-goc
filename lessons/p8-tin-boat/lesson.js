@@ -100,7 +100,6 @@
     rect(26, 114, 194, 42, WATER, 'none', 0, 4) +
     rect(82, 46, 86, 32, BOILER, LINE, 2, 5) + flame(125, 96, 0.85) +
     path('M82,64 L54,128 H34', SLATE, 3.2) +
-    dot(42, 120, 4, '#ffffff', SLATE, 1.2) + dot(34, 110, 4, '#ffffff', SLATE, 1.2) +
     rect(246, 36, 136, 114, '#f8fafc', SLATE, 2, 12, ' stroke-dasharray="6 4"') +
     same(314, 106, '?', RED, 38) +
     lab(200, 206, 'quên đổ nước vô ống thì sao?', 'no water in pipes: what next?', RED),
