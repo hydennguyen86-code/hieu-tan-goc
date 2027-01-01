@@ -403,6 +403,10 @@ KL.defineManifest({
       title: { vi: 'Cân bằng tự nhiên và bảo vệ môi trường', en: 'Natural balance and environmental protection' },
       ref: { vi: 'KHTN 8 · Chương VIII Bài 46–47 (tr. 188–194)', en: 'Science 8 · Chapter VIII Lessons 46–47 (pp. 188–194)' },
       prerequisites: ['b8-ecosystem', 'b8-populations-communities'], related: [] },
+    { id: 'b8-eel-lagoon', grade: 8, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cá chình đầm Trà Ổ: sao có đập ngăn mặn rồi thì cá vắng dần?', en: 'Tra O lagoon eels: why did they dwindle once a dam kept the sea out?' },
+      ref: { vi: 'KHTN 8 · Chương VIII, sinh vật và môi trường (mở rộng)', en: 'Science 8 · Chapter VIII, organisms and environment (extension)' },
+      prerequisites: ['b8-environment'], related: ['b8-populations-communities'] },
 
     /* ---------- Grade 5 (đợt 4) ---------- */
     { id: 'b8-air-quality', grade: 8, subject: 'biology', owner: 'Gemini-SGK',

@@ -1273,6 +1273,8 @@
     S('b8-fc-assume', 'b8-fish-count', 'các giả định của phương pháp: trộn đều, bắt ngang nhau, ao đóng, dấu bền', 'method assumptions: mixing, equal catchability, closed pond, lasting marks', 'b8fc-p1 b8fc-p3 b8fc-p6 b8fc-a3'),
     S('b8-fc-decide', 'b8-fish-count', 'dùng ước lượng và sai số để quyết định quản lí ao', 'using estimates and their error to manage a pond', 'b8fc-p5 b8fc-a1 b8fc-a2'),
     S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3'),
+    S('b8-tp-why', 'b8-eel-lagoon', 'vì sao cá chình vắng dần khi đường từ đầm ra biển bị chặn', 'why eels vanish from a lagoon when a dam cuts it off from the sea', 'b8tp-c1 b8tp-p1 b8tp-p2 b8tp-p3 b8tp-a1'),
+    S('b8-tp-act', 'b8-eel-lagoon', 'ước lượng số cá con đi qua lối đi trong một đêm, đọc bảng bốn kiểu lối đi và chọn kiểu hợp', 'estimating how many young eels climb a fish pass in one night, reading a table of four designs and choosing one', 'b8tp-c2 b8tp-p4 b8tp-p5 b8tp-p6 b8tp-a2 b8tp-a3'),
     S('b8-bo-parts', 'b8-body-overview', 'các phần, các lớp và khoang cơ thể', 'body parts, layers and cavities', 'b8bo-c1 b8bo-p4 b8bo-a3'),
     S('b8-bo-organs', 'b8-body-overview', 'cơ quan thuộc hệ cơ quan nào', 'which system each organ belongs to', 'b8bo-p1 b8bo-p2 b8bo-a2'),
     S('b8-bo-systems', 'b8-body-overview', 'sự phối hợp các hệ cơ quan', 'how organ systems work together', 'b8bo-p3 b8bo-p5 b8bo-p6 b8bo-a1'),
