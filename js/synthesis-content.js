@@ -97240,5 +97240,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M18 9V51\" fill=\"none\" stroke=\"#172554\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 13V47\" fill=\"none\" stroke=\"#172554\" stroke-width=\"16\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 30H94L87 24M94 30L87 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3550",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-sets",
+  "title": {
+    "vi": "Đặt máy ở đâu để theo dõi chim cả hai mùa?",
+    "en": "Where can a camera track birds in both seasons?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "gold",
+        "label": {
+          "vi": "Giao hai tập hợp",
+          "en": "Set intersection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-migration",
+        "tone": "blue",
+        "label": {
+          "vi": "Điểm dừng di cư",
+          "en": "Migration stops"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Bảng ghi nhận",
+          "en": "Sighting records"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tập A gồm các điểm thấy đàn chim vào mùa xuân. Tập B ghi các điểm vào mùa thu.",
+        "en": "Set A holds spring sightings by site. Set B holds autumn sightings."
+      }
+    ],
+    [
+      {
+        "vi": "Đọc bảng theo cột địa điểm. Giữ cột có ghi nhận ở cả hai hàng mùa.",
+        "en": "Read the table by site. Keep columns with sightings in both seasonal rows."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn chấm là bốn điểm từ trái sang phải. Thanh trên chỉ mùa xuân, thanh dưới chỉ mùa thu.",
+    "en": "Four dots mark sites from left to right. The upper bar shows spring and the lower bar autumn."
+  },
+  "check": {
+    "question": {
+      "vi": "Điểm nào thuộc giao của A và B?",
+      "en": "Which sites belong to both A and B?"
+    },
+    "choices": [
+      {
+        "vi": "Cả bốn điểm",
+        "en": "All four sites"
+      },
+      {
+        "vi": "Điểm 2 và 3",
+        "en": "Sites 2 and 3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chỉ hai cột giữa có cả hai thanh. Bốn điểm là hợp của hai tập.",
+      "en": "Only the middle columns have both bars. All four sites form the union."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mùa thu còn ghi nhận chim ở điểm 1, giao thay đổi thế nào?",
+    "en": "If autumn records also include site 1, how does the intersection change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H65M35 45H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 21V39M65 21V39\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3551",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-migration",
+  "title": {
+    "vi": "Chim có thể nhận ra mùa sắp đổi bằng cách nào?",
+    "en": "How might birds sense a change of season?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-migration",
+        "tone": "gold",
+        "label": {
+          "vi": "Tín hiệu di cư",
+          "en": "Migration cue"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ dài ban ngày",
+          "en": "Day length"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Xu hướng theo tuần",
+          "en": "Weekly trend"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở một số loài chim, ngày ngắn dần là tín hiệu chuẩn bị di cư. Đo khoảng từ lúc Mặt Trời mọc đến lúc lặn.",
+        "en": "For some birds shorter days signal preparation for migration. Measure the interval from sunrise to sunset."
+      }
+    ],
+    [
+      {
+        "vi": "Tại cùng một trạm, bốn tuần liên tiếp ghi được 13 giờ, 12 giờ 50, 12 giờ 40 và 12 giờ 30 phút.",
+        "en": "At one station four weekly readings are 13 hours, then 12 hours and 50, 40 and 30 minutes respectively."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi chấm là một lần đo. Chấm thấp hơn ứng với ngày ngắn hơn.",
+    "en": "Each dot is a reading. Lower dots mean shorter days."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ lần đầu đến lần cuối, ngày ngắn đi bao lâu?",
+      "en": "How much shorter is the last day than the first?"
+    },
+    "choices": [
+      {
+        "vi": "30 phút",
+        "en": "30 minutes"
+      },
+      {
+        "vi": "40 phút",
+        "en": "40 minutes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bốn lần đo cách nhau ba khoảng. Mỗi khoảng giảm 10 phút.",
+      "en": "Four readings span three intervals. Each brings a ten minute decrease."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chưa thấy chim bay đi, con cần ghi thêm gì để biết ngày đàn chim thực sự rời trạm?",
+    "en": "If the birds have yet to depart, what else should you record to establish their actual departure date?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V52H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 14L41 22L66 30L91 38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"41\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"91\" cy=\"38\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3552",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-foodweb",
+  "title": {
+    "vi": "Chim còn đường nhận năng lượng nào khi sâu giảm?",
+    "en": "What other energy route remains when caterpillars decline?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-foodweb",
+        "tone": "gold",
+        "label": {
+          "vi": "Lưới thức ăn",
+          "en": "Food web"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-ecosystem",
+        "tone": "blue",
+        "label": {
+          "vi": "Sinh vật trong bụi cỏ",
+          "en": "Grassland organisms"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm đường truyền",
+          "en": "Counting paths"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cỏ nuôi sâu ăn lá và châu chấu. Một loài chim ăn cả hai loại côn trùng.",
+        "en": "Grass feeds caterpillars and grasshoppers. One bird species eats both insects."
+      }
+    ],
+    [
+      {
+        "vi": "Từ cỏ ở dưới, lần theo từng mũi tên qua sâu bên trái hoặc châu chấu bên phải đến chim ở trên.",
+        "en": "From grass below follow arrows via caterpillars on the left or grasshoppers on the right to birds above."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên đi từ thức ăn đến sinh vật ăn nó.",
+    "en": "Arrows point from food to consumer."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu mất hẳn nhánh sâu, còn mấy đường từ cỏ tới chim trong hình?",
+      "en": "If the caterpillar branch disappears, how many routes from grass to birds remain here?"
+    },
+    "choices": [
+      {
+        "vi": "Một đường",
+        "en": "One route"
+      },
+      {
+        "vi": "Không còn đường nào",
+        "en": "No route"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cỏ vẫn truyền năng lượng qua châu chấu tới chim. Chưa biết lượng thức ăn còn lại có đủ hay không.",
+      "en": "Grass still supplies energy through grasshoppers to birds. We cannot tell whether enough food remains."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chim còn ăn hạt cỏ trực tiếp, hãy vẽ thêm một mũi tên và đếm lại các đường.",
+    "en": "If birds also eat grass seeds directly, add an arrow and recount the routes."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 50L20 30L50 10L80 30Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21 37L20 30L27 29M73 29L80 30L79 37M42 10L50 10L47 17M53 17L50 10L58 10\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"10\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
