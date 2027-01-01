@@ -1753,6 +1753,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-xc-why', 'b8-winged-fruit', 'vì sao trái dầu có cánh lại có lợi cho cây con', 'how two wings help a falling fruit land away from its parent tree', 'b8xc-c1 b8xc-p1 b8xc-p2 b8xc-p3 b8xc-a1'),
+    S('b8-xc-act', 'b8-winged-fruit', 'tính số cây con mọc được xa gốc, đọc bảng bốn khoảng đất và chọn chỗ hợp', 'working out how many young trees grow away from the parent, reading a table of four planting spots and choosing one', 'b8xc-c2 b8xc-p4 b8xc-p5 b8xc-p6 b8xc-a2 b8xc-a3'),
     S('b8-hq-why', 'b8-night-cactus', 'vì sao bông hoa chọn nở lúc nửa đêm', 'why this flower opens late at night and fades by morning', 'b8hq-c1 b8hq-p1 b8hq-p2 b8hq-p3 b8hq-a1'),
     S('b8-hq-act', 'b8-night-cactus', 'tính số lượt bướm mang đúng hạt phấn, đọc bảng bốn chỗ đặt chậu và chọn chỗ hợp', 'working out how many moth visits bring the right pollen, reading a table of four spots for a pot and choosing one', 'b8hq-c2 b8hq-p4 b8hq-p5 b8hq-p6 b8hq-a2 b8hq-a3'),
     S('b8-sh-why', 'b8-blood-cockle', 'vì sao sò huyết có máu đỏ và máu đỏ hợp với chỗ nó ở ra sao', 'why this shellfish has red blood and how that fits its muddy home', 'b8sh-c1 b8sh-p1 b8sh-p2 b8sh-p3 b8sh-a1'),
