@@ -98560,5 +98560,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 12L85 12M15 12L85 48M15 48H85\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"12\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"48\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"12\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"48\" r=\"7\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3565",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-linear-inequality",
+  "title": {
+    "vi": "Bồn 12 lít đủ tưới những luống nào?",
+    "en": "Which beds can a 12 litre tank supply?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-linear-inequality",
+        "tone": "gold",
+        "label": {
+          "vi": "Bất phương trình",
+          "en": "Inequality"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-water-budget",
+        "tone": "blue",
+        "label": {
+          "vi": "Ngân sách nước",
+          "en": "Water budget"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc cặp số",
+          "en": "Reading pairs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Theo kế hoạch, mỗi luống nhỏ dùng 2 lít và mỗi luống lớn dùng 3 lít. Gọi số luống tương ứng là x và y.",
+        "en": "Each small bed is allotted 2 litres and each large bed 3 litres. Their counts are x and y respectively."
+      }
+    ],
+    [
+      {
+        "vi": "Các cặp số nguyên không âm thỏa 2x + 3y ≤ 12 nằm trong tam giác tô màu, kể cả biên.",
+        "en": "Nonnegative integer pairs satisfying 2x + 3y ≤ 12 lie in the shaded triangle including its boundary."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang đến giao điểm 6, trục đứng đến giao điểm 4. Xanh là (3, 2), cam là (3, 3).",
+    "en": "The horizontal intercept is 6 and the vertical intercept is 4. Teal marks (3, 2) and orange (3, 3)."
+  },
+  "check": {
+    "question": {
+      "vi": "Điểm nào dùng vừa hết 12 lít?",
+      "en": "Which point uses exactly 12 litres?"
+    },
+    "choices": [
+      {
+        "vi": "Điểm xanh",
+        "en": "Teal point"
+      },
+      {
+        "vi": "Điểm cam",
+        "en": "Orange point"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ba luống nhỏ và hai luống lớn cần 6 + 6 = 12 lít. Thêm một luống lớn sẽ cần 15 lít.",
+      "en": "Three small and two large beds need 6 + 6 = 12 litres. One more large bed would bring demand to 15 litres."
+    }
+  },
+  "apply": {
+    "vi": "Nếu dành riêng 2 lít cho cây mới, viết lại bất phương trình và tìm một cặp dùng hết phần còn lại.",
+    "en": "Reserve 2 litres for seedlings. Rewrite the inequality and find a pair using the remainder exactly."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 8V50H94M10 10L90 50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"20\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3566",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-plant-water",
+  "title": {
+    "vi": "Vệt màu trong thân cây cho biết điều gì?",
+    "en": "What does a coloured trace in a stem tell us?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-plant-water",
+        "tone": "gold",
+        "label": {
+          "vi": "Dòng nước đi lên",
+          "en": "Upward water movement"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-plant-transport",
+        "tone": "blue",
+        "label": {
+          "vi": "Mạch gỗ",
+          "en": "Xylem"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Độ cao vệt màu",
+          "en": "Trace height"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước mang chất màu đi qua mạch gỗ. Nước thoát qua lá góp phần tạo lực kéo dòng nước lên.",
+        "en": "Water carries dye through xylem. Water loss from leaves helps pull the water column upwards."
+      }
+    ],
+    [
+      {
+        "vi": "Sau cùng 20 phút, vệt màu tính từ gốc ở cành trái cao 8 cm, ở cành phải cao 4 cm.",
+        "en": "After the same 20 minutes the dye front is 8 cm above the base on the left and 4 cm on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vạch cam đánh dấu mép trên vệt màu. Hai cành dùng cùng thang đo.",
+    "en": "Orange marks the top of each trace. Both stems share one scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Kết luận nào được hình trực tiếp ủng hộ?",
+      "en": "Which conclusion follows directly from the picture?"
+    },
+    "choices": [
+      {
+        "vi": "Cành trái hút gấp đôi thể tích nước",
+        "en": "The left stem took up twice the water volume"
+      },
+      {
+        "vi": "Vệt trái lên cao gấp đôi",
+        "en": "The left trace reached twice as high"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tỉ số độ cao là 8 chia 4 bằng 2. Chưa biết số lượng và tiết diện các mạch dẫn nước.",
+      "en": "The height ratio is 8 divided by 4 or 2. Vessel counts and cross sections are unknown."
+    }
+  },
+  "apply": {
+    "vi": "Muốn so lượng nước hút vào, cần đo thêm gì ở bình nước và kiểm soát nước bay hơi thế nào?",
+    "en": "To compare uptake, what else would you measure in the vessels and how would you account for evaporation?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H90M25 50V9M74 50V9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 49V18M74 49V34\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 18H34M65 34H83\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3567",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-ecosystem",
+  "title": {
+    "vi": "Khoáng trong lá rụng đi đâu?",
+    "en": "Where do minerals in leaf litter go?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-ecosystem",
+        "tone": "gold",
+        "label": {
+          "vi": "Vòng vật chất",
+          "en": "Matter cycle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-minerals",
+        "tone": "blue",
+        "label": {
+          "vi": "Khoáng trong đất",
+          "en": "Soil minerals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần đã trở về",
+          "en": "Fraction returned"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Rễ hấp thụ ion khoáng từ đất. Lá rụng mang một phần nguyên tố khoáng trở lại mặt đất.",
+        "en": "Roots absorb mineral ions from soil. Fallen leaves carry some mineral elements back to the ground."
+      }
+    ],
+    [
+      {
+        "vi": "Khi lá phân giải, một phần khoáng trở lại dạng cây hấp thụ được. Trong mô hình, 6 trong 10 đơn vị kali đã về dung dịch đất.",
+        "en": "As litter breaks down some minerals become available again. In the model 6 of 10 potassium units have returned to soil solution."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đi từ đất bên trái lên cây, sang lá rụng bên phải rồi về đất. Hình chỉ theo dõi kali.",
+    "en": "Follow soil at left up to the plant, then to litter at right and back to soil. Only potassium is tracked."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu phần trăm kali ban đầu đã về dung dịch đất?",
+      "en": "What percentage of initial potassium has returned to soil solution?"
+    },
+    "choices": [
+      {
+        "vi": "40%",
+        "en": "40%"
+      },
+      {
+        "vi": "60%",
+        "en": "60%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Sáu phần trong mười là 60%. Phần còn lại chưa được tính vào dung dịch đất.",
+      "en": "Six parts in ten is 60%. The remainder has yet to be counted in soil solution."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mang toàn bộ lá rụng ra khỏi vườn ngay, đường nào đưa kali trở về đất vườn bị gián đoạn?",
+    "en": "If all litter is removed immediately, which route returning potassium to garden soil is interrupted?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M18 45L50 9L82 45Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 14L50 9L47 21M71 39L82 45L81 33M29 39L18 45L29 51\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"9\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"18\" cy=\"45\" r=\"5\" fill=\"#92400e\"/><circle cx=\"82\" cy=\"45\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
