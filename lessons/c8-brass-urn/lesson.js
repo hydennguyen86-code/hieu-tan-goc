@@ -533,7 +533,7 @@
               q('Gọi người lớn cất chai lên cao; không tự trộn chất nào với nhau.', 'Call an adult to put the bottle up high; never mix any substances.')
             ],
             model: q('Em dừng lại, đừng đụng chai nước tẩy bồn cầu! Acid trong đó mạnh hơn nước chanh nhiều, bắn vô da hay mắt rất nguy hiểm và còn làm ăn mòn hư luôn bộ lư đồng. Để mình gọi ba ra cất chai lên cao, rồi tụi mình coi ba chùi lư bằng chanh thôi.',
-              'Stop—do not touch the toilet cleaner! Its acid is far stronger than lemon juice, can injure skin and eyes, and will corrode and ruin the brass urn. Let us keep it out of reach and call Dad to clean the urn safely with lemon.'),
+              'Stop—do not touch the toilet cleaner! Its acid is far stronger than lemon juice, can injure skin and eyes, and will corrode and ruin the brass urn. I will call Dad to put it up high, and we can watch him clean the urn with lemon.'),
             explain: q('Câu trả lời tốt ngăn em chạm chai tẩy rửa, nêu rõ acid mạnh gây hại da, mắt và hư lư, rồi cất xa và gọi người lớn.',
               'A strong answer stops touching the cleaner, explains strong acid harms skin, eyes, and brass, and puts it away while calling an adult.')
           }
