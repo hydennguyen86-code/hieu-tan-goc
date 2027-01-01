@@ -1381,6 +1381,8 @@
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
+    S('c8-ld-why', 'c8-brass-urn', 'vì sao lư đồng để lâu thì xỉn nâu đen, và nước chanh làm nó vàng lại bằng cách nào', 'why lemon juice turns a dull brass urn golden again', 'c8ld-c1 c8ld-p1 c8ld-p2 c8ld-p3 c8ld-a1'),
+    S('c8-ld-act', 'c8-brass-urn', 'tính lượng đồng nằm trong lớp xỉn, đọc bảng bốn loại nước lau và chọn loại đạt', 'working out how much copper sits in the dull layer, reading a table of four cleaning liquids and choosing one', 'c8ld-c2 c8ld-p4 c8ld-p5 c8ld-p6 c8ld-a2 c8ld-a3'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
