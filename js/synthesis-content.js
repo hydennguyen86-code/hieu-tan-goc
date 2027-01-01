@@ -124432,5 +124432,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 5V55M10 30H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"16\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"72\" cy=\"16\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"44\" r=\"7\" fill=\"#0f766e\"/><path d=\"M65 37L79 51M65 51L79 37\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3859",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-tickle",
+  "title": {
+    "vi": "Đoán sớm và đoán muộn có triệt tiêu nhau không?",
+    "en": "Do early and late guesses cancel out?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-tickle",
+        "tone": "gold",
+        "label": {
+          "vi": "Dự đoán cảm giác",
+          "en": "Sensory prediction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "blue",
+        "label": {
+          "vi": "Sai số có dấu",
+          "en": "Signed error"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Độ lệch tuyệt đối",
+          "en": "Absolute error"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi tự vận động, não có thể dự đoán một phần cảm giác sắp đến. Trò chơi mô phỏng riêng việc đoán thời điểm.",
+        "en": "During movement the brain can predict some upcoming sensations. This game models timing predictions alone."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy thời điểm đoán trừ thời điểm thật. Dấu cho biết sớm hay muộn, còn giá trị tuyệt đối cho biết lệch bao xa.",
+        "en": "Subtract actual time from predicted time. The sign shows early or late and the absolute value shows how far off."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường dọc là mốc đúng. Chấm trên sớm 2 nhịp, chấm dưới muộn 2 nhịp. Mỗi hàng là một lượt.",
+    "en": "The vertical line marks correct timing. Top is two beats early and bottom two beats late. Each row is one turn."
+  },
+  "check": {
+    "question": {
+      "vi": "Sai số có dấu trung bình bằng 0. Người chơi đoán đúng mấy lượt?",
+      "en": "Mean signed error is zero. How many predictions were exactly right?"
+    },
+    "choices": [
+      {
+        "vi": "Không lượt nào.",
+        "en": "None."
+      },
+      {
+        "vi": "Cả hai lượt.",
+        "en": "Both."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai sai số −2 và +2 cộng thành 0 nhưng cả hai đều cách mốc đúng 2 nhịp.",
+      "en": "Errors of −2 and +2 sum to zero but each is two beats off."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một lượt đúng mốc. Tính lại trung bình sai số có dấu và trung bình độ lệch tuyệt đối. Số nào cho thấy tiến bộ?",
+    "en": "Add an exact guess. Recompute mean signed and mean absolute error. Which reveals improvement?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M50 6V54\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 15H50M50 45H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"15\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"45\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3860",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-sleepwalk",
+  "title": {
+    "vi": "Hai cảm biến báo cùng lúc trong bao lâu?",
+    "en": "How long do two sensor records overlap?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-sleepwalk",
+        "tone": "gold",
+        "label": {
+          "vi": "Vận động khi ngủ",
+          "en": "Movement during sleep"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Giao hai khoảng",
+          "en": "Interval intersection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian trùng nhau",
+          "en": "Overlapping time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhật ký chuyển động chỉ cho biết lúc có tín hiệu. Riêng tín hiệu này không xác định được một người có mộng du hay không.",
+        "en": "A movement log records signals. This alone cannot establish whether a person was sleepwalking."
+      }
+    ],
+    [
+      {
+        "vi": "Khi hai cảm biến cùng ghi một khoảng, cộng cả hai thời lượng sẽ tính phần chung hai lần.",
+        "en": "Adding both durations counts any shared time twice."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang từ phút 0 đến phút 8, mỗi vạch cách 2 phút. Cảm biến trên ghi từ 0 đến 6, dưới từ 4 đến 8.",
+    "en": "The axis runs from minute 0 to 8 in two minute steps. The top sensor records 0 to 6 and the lower 4 to 8."
+  },
+  "check": {
+    "question": {
+      "vi": "Cả hai cùng ghi tín hiệu trong bao lâu?",
+      "en": "How long do both register a signal together?"
+    },
+    "choices": [
+      {
+        "vi": "4 phút",
+        "en": "4 minutes"
+      },
+      {
+        "vi": "2 phút",
+        "en": "2 minutes"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Phần giao nằm giữa hai vạch cam từ phút 4 đến phút 6, dài 2 phút.",
+      "en": "The overlap between orange marks runs from minute 4 to 6, lasting two minutes."
+    }
+  },
+  "apply": {
+    "vi": "Tính thời gian có ít nhất một tín hiệu bằng hai cách. So độ dài đoạn phủ trên trục với tổng hai thời lượng trừ phần giao.",
+    "en": "Find the time with at least one signal in two ways. Compare the covered span with the sum of durations minus overlap."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 49H90M10 45V53M30 45V53M50 45V53M70 45V53M90 45V53\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 13H70M50 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 8V40M70 8V40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3861",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-telomere",
+  "title": {
+    "vi": "Cùng độ dài cuối có nghĩa là ngắn đi cùng tốc độ?",
+    "en": "Does equal final length mean equal shortening rates?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-telomere",
+        "tone": "gold",
+        "label": {
+          "vi": "Đoạn đầu mút nhiễm sắc thể",
+          "en": "Chromosome ends"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đường thẳng",
+          "en": "Two straight lines"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Độ giảm mỗi bước",
+          "en": "Decrease per step"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình dùng các dải màu để so hai đoạn đầu mút qua bốn lần sao chép giả định.",
+        "en": "A model uses strips to compare two chromosome ends across four fictional copying steps."
+      }
+    ],
+    [
+      {
+        "vi": "Khi mức giảm đều, lấy độ dài ban đầu trừ độ dài cuối rồi chia cho số bước.",
+        "en": "For uniform shortening subtract final length from starting length and divide by the number of steps."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh từ 16 xuống 8 đơn vị, cam từ 12 xuống 8 trong cùng bốn bước. Đây là mô hình toán học, không phải đồng hồ đo tuổi.",
+    "en": "Teal falls from 16 to 8 units and orange from 12 to 8 over four steps. This is a maths model, not an age clock."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường nào giảm nhanh gấp đôi đường kia?",
+      "en": "Which line falls twice as fast as the other?"
+    },
+    "choices": [
+      {
+        "vi": "Đường cam.",
+        "en": "Orange."
+      },
+      {
+        "vi": "Đường xanh.",
+        "en": "Teal."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Xanh giảm 8 trong 4 bước, tức 2 mỗi bước. Cam giảm 4 trong 4 bước, tức 1 mỗi bước.",
+      "en": "Teal loses eight over four steps, or two per step. Orange loses four, or one per step."
+    }
+  },
+  "apply": {
+    "vi": "Ghi độ dài từng dải tại bước thứ hai. Nếu chỉ có điểm cuối, cần thêm thông tin gì để tính mức giảm trung bình mỗi bước?",
+    "en": "Mark each length at step two. With only the final point, what else is needed to calculate average loss per step?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 20L90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20L50 25L90 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
