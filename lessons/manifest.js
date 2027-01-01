@@ -355,6 +355,10 @@ KL.defineManifest({
       title: { vi: 'Khối lượng riêng', en: 'Density' },
       ref: { vi: 'KHTN 8 · Chương III Khối lượng riêng và áp suất', en: 'Science 8 · Chapter III Density and pressure' },
       prerequisites: [], related: ['p7-speed'] },
+    { id: 'p8-lava-lamp', grade: 8, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Đèn dung nham: cục sáp sao cứ nổi lên rồi chìm xuống hoài?', en: 'The lava lamp: why does the wax keep rising and sinking?' },
+      ref: { vi: 'KHTN 8 · Chương III và VI, khối lượng riêng và nhiệt (mở rộng)', en: 'Science 8 · Chapters III and VI, density and heat (extension)' },
+      prerequisites: ['p8-density'], related: ['p8-thermal-expansion'] },
     /* ---------- Grade 4 · đợt 2 (docs/DOT2-LOP4-LOP8.md) ---------- */
     { id: 'm4-expressions', grade: 4, subject: 'math', owner: 'Opus',
       title: { vi: 'Biểu thức chứa chữ', en: 'Expressions with letters' },

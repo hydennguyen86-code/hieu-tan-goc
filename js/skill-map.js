@@ -1867,6 +1867,8 @@
     S('p8-dn-concept', 'p8-density', 'ý nghĩa khối lượng riêng và phân biệt với khối lượng', 'meaning of density vs mass', 'c-same p-meaning p-cut p-error p-sort'),
     S('p8-dn-units-calc', 'p8-density', 'công thức D = m/V và đổi đơn vị khối lượng riêng', 'D = m/V formula and density unit conversion', 'c-units p-calc p-same-mass a-tank p8-den-whatif-swap-copper'),
     S('p8-dn-measure', 'p8-density', 'đo khối lượng riêng và nhận biết vật liệu', 'measuring density and identifying materials', 'p-steps a-ring a-bottle a-connect'),
+    S('p8-dn-why', 'p8-lava-lamp', 'vì sao sáp trong đèn tự nổi rồi tự chìm, lặp lại hoài', 'how a hidden bulb keeps wax rising and sinking in a lava lamp', 'p8dn-c1 p8dn-p1 p8dn-p2 p8dn-p3 p8dn-a1'),
+    S('p8-dn-act', 'p8-lava-lamp', 'tính khối lượng riêng của sáp lúc nóng, đọc bảng bốn cây đèn và chọn cây đạt', 'working out the density of warm wax, reading a table of four lamps and choosing one', 'p8dn-c2 p8dn-p4 p8dn-p5 p8dn-p6 p8dn-a2 p8dn-a3'),
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
