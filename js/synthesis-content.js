@@ -120208,5 +120208,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10V50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 10V50\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 10V50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23 10V50\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 10V50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 10V50\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 10V50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 10V50\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 10H94V50H60Z\" fill=\"#818c9c\" stroke=\"#818c9c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3811",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-prokaryote",
+  "title": {
+    "vi": "Vì sao phải chia đôi hiệu hai đường kính?",
+    "en": "Why halve the difference between two diameters?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-prokaryote",
+        "tone": "gold",
+        "label": {
+          "vi": "Lớp bao tế bào",
+          "en": "Cell envelope"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-circle-intro",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đường tròn đồng tâm",
+          "en": "Concentric circles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-measure",
+        "tone": "green",
+        "label": {
+          "vi": "Bề dày một phía",
+          "en": "Thickness on one side"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên mô hình mặt cắt tròn, dải cam biểu diễn một lớp bao đều quanh tế bào nhân sơ.",
+        "en": "In a circular cross section model the orange band represents a uniform layer around a prokaryotic cell."
+      }
+    ],
+    [
+      {
+        "vi": "Đường qua tâm cắt lớp bao hai lần nên hiệu đường kính bằng hai lần bề dày.",
+        "en": "A line through the centre crosses the layer twice, so the diameter difference equals twice its thickness."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên bản vẽ phóng đại, đường kính ngoài 52 mm, đường kính đến mép trong của dải cam 40 mm. Đây là số đo trên giấy.",
+    "en": "On the enlarged drawing the outer diameter is 52 mm and the inner diameter of the orange band is 40 mm. These are paper measurements."
+  },
+  "check": {
+    "question": {
+      "vi": "Dải cam rộng bao nhiêu trên giấy?",
+      "en": "How wide is the orange band on paper?"
+    },
+    "choices": [
+      {
+        "vi": "6 mm",
+        "en": "6 mm"
+      },
+      {
+        "vi": "12 mm",
+        "en": "12 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Phần chênh 12 mm gồm hai đoạn bằng nhau ở hai đầu đường kính.",
+      "en": "The 12 mm difference includes two equal segments at opposite ends."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lớp bao lệch tâm, hãy vẽ một phía dày hơn phía kia. Cùng hiệu đường kính còn cho biết chính xác bề dày từng phía không?",
+    "en": "Draw an off-centre inner circle so one side is thicker. Does the same diameter difference still give each thickness exactly?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"26\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"20\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"17\" fill=\"#ccfbf1\"/><path d=\"M24 30H76M30 25V35M70 25V35\" fill=\"none\" stroke=\"#172554\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3812",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-circulation",
+  "title": {
+    "vi": "Theo một giọt máu cá, khi nào tính đủ một vòng?",
+    "en": "Following fish blood, when is one lap complete?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-circulation",
+        "tone": "gold",
+        "label": {
+          "vi": "Tuần hoàn đơn ở cá",
+          "en": "Single circulation in fish"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-circulation",
+        "tone": "blue",
+        "label": {
+          "vi": "Tim và mang",
+          "en": "Heart and gills"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Ghi thứ tự qua trạm",
+          "en": "Log checkpoints in order"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở mô hình cá xương, máu rời tim tới mang rồi đi nuôi cơ thể trước khi trở về tim.",
+        "en": "In a bony fish model blood leaves the heart for the gills, supplies the body and returns to the heart."
+      }
+    ],
+    [
+      {
+        "vi": "Chọn một trạm làm mốc. Mỗi lần trở lại trạm ấy sau khi đi hết đường là một vòng.",
+        "en": "Choose a checkpoint. Each return after traversing the path completes one lap."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Theo chiều kim đồng hồ từ chấm cam là tim, mang, mao mạch cơ thể và tĩnh mạch về tim.",
+    "en": "Clockwise from orange the stations are heart, gills, body capillaries and veins returning to the heart."
+  },
+  "check": {
+    "question": {
+      "vi": "Bắt đầu ở mang rồi trở lại mang lần đầu, giọt máu đã qua tim mấy lần?",
+      "en": "Starting at the gills and returning there for the first time, how often has the drop passed the heart?"
+    },
+    "choices": [
+      {
+        "vi": "Hai lần",
+        "en": "Twice"
+      },
+      {
+        "vi": "Một lần",
+        "en": "Once"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ mang, máu qua cơ thể rồi theo tĩnh mạch về tim trước khi tới mang lần nữa.",
+      "en": "From the gills blood passes through the body and returns by veins to the heart before reaching the gills again."
+    }
+  },
+  "apply": {
+    "vi": "Lập bảng hai vòng bắt đầu tại mang. Khoanh các lần qua tim rồi so với số lần qua tim trong hai vòng đầy đủ ở người.",
+    "en": "Tabulate two laps starting at the gills. Circle heart passages and compare with two complete circuits in humans."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 30L50 9L85 30L50 51Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 16L37 17L33 25M68 13L73 23L63 23M72 44L63 43L67 35M32 47L27 37L37 37\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"30\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"9\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"30\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"51\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3813",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-evidence",
+  "title": {
+    "vi": "Hai dạng hóa thạch từng xuất hiện trong cùng tầng nào?",
+    "en": "Which layer contains both fossil forms?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-evidence",
+        "tone": "gold",
+        "label": {
+          "vi": "Dấu tích sinh vật",
+          "en": "Traces of life"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-livingfossil",
+        "tone": "blue",
+        "label": {
+          "vi": "Các tầng trầm tích",
+          "en": "Sedimentary layers"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "So khoảng xuất hiện",
+          "en": "Compare occurrences"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở chuỗi trầm tích không bị đảo lộn, lớp dưới hình thành trước lớp trên.",
+        "en": "In an undisturbed sedimentary sequence lower layers formed before upper ones."
+      }
+    ],
+    [
+      {
+        "vi": "Đọc từng tầng từ dưới lên rồi đánh dấu dạng hóa thạch tìm thấy. Một tầng có thể chứa nhiều dạng.",
+        "en": "Read upward and record fossil forms found in each layer. One layer can contain several forms."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm cam và xanh là hai dạng hóa thạch khác nhau. Giả sử chúng không bị chuyển từ tầng cũ sang tầng mới.",
+    "en": "Orange and teal mark different fossil forms. Assume none were redeposited from older layers."
+  },
+  "check": {
+    "question": {
+      "vi": "Dạng nào có dấu tích cổ hơn trong mặt cắt này?",
+      "en": "Which form has the older record in this section?"
+    },
+    "choices": [
+      {
+        "vi": "Dạng cam.",
+        "en": "Orange."
+      },
+      {
+        "vi": "Dạng xanh.",
+        "en": "Teal."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Dạng xanh có ở tầng dưới cùng. Cả hai cùng có ở tầng giữa, nhưng chưa thể suy ra dạng này là tổ tiên trực tiếp của dạng kia.",
+      "en": "Teal occurs in the bottom layer. Both occur in the middle, but that does not establish direct ancestry."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tìm thêm một chấm cam ở tầng đáy, kết luận nào về lần xuất hiện sớm nhất trong mặt cắt phải thay đổi?",
+    "en": "If an orange fossil is also found in the bottom layer, how must the conclusion about first appearances in this section change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 6H88V22H12Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 22H88V38H12Z\" fill=\"#fef3c7\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 38H88V54H12Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"68\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
