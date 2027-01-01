@@ -112288,5 +112288,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10H91M9 30H91M9 50H91\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 14V26M20 34V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 14V26M40 34V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 14V26M60 34V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 14V26M80 34V46\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3721",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-meiosis",
+  "title": {
+    "vi": "Vì sao nhân đôi DNA không tạo thêm loại allele?",
+    "en": "Why does copying DNA not create another allele type?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-meiosis",
+        "tone": "gold",
+        "label": {
+          "vi": "Giảm phân",
+          "en": "Meiosis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai allele",
+          "en": "Two alleles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm bản sao",
+          "en": "Counting copies"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét cây Aa và một lần nhân đôi DNA chính xác trước giảm phân. Hai allele A và a đều được sao chép.",
+        "en": "Consider an Aa plant with accurate DNA replication before meiosis. Both A and a are copied."
+      }
+    ],
+    [
+      {
+        "vi": "Sau nhân đôi có hai bản A và hai bản a. Sau giảm phân bình thường mỗi sản phẩm đơn bội chỉ mang một bản tại vị trí này.",
+        "en": "After replication there are two A copies and two a copies. Each normal haploid product carries one copy at this locus."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bên trái là bốn bản sau nhân đôi. Bên phải minh họa hai trong bốn sản phẩm. Xanh là A, cam là a.",
+    "en": "Left shows the four copies after replication. Right illustrates two of the four products. Teal is A and orange is a."
+  },
+  "check": {
+    "question": {
+      "vi": "Ngay sau nhân đôi có mấy loại allele tại vị trí xét?",
+      "en": "How many allele types are present just after copying?"
+    },
+    "choices": [
+      {
+        "vi": "Hai loại",
+        "en": "Two types"
+      },
+      {
+        "vi": "Bốn loại",
+        "en": "Four types"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đếm màu khác nhau được hai loại. Đếm mọi chấm bên trái mới được bốn bản.",
+      "en": "Two colours mean two types. All four left dots count copies."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cây ban đầu là AA thì hình bên trái cần đổi màu mấy chấm và còn mấy loại allele?",
+    "en": "For an AA plant how many left dots must change colour and how many allele types remain?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 14H40M12 46H40M60 14H88M60 46H88\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"46\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3722",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-plant-repro",
+  "title": {
+    "vi": "Vỏ hạt và phôi có nhất thiết cùng kiểu gene?",
+    "en": "Must the seed coat and embryo have the same genotype?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-plant-repro",
+        "tone": "gold",
+        "label": {
+          "vi": "Hạt của cây hoa",
+          "en": "Flowering plant seed"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-gene",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguồn allele",
+          "en": "Allele origins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh hai phần",
+          "en": "Comparing parts"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vỏ hạt phát triển từ vỏ noãn của cây mẹ. Phôi phát triển từ hợp tử sau thụ tinh.",
+        "en": "The seed coat develops from maternal ovule integuments. The embryo develops from the fertilised egg."
+      }
+    ],
+    [
+      {
+        "vi": "Cây mẹ AA cho tế bào trứng mang A. Cây cho phấn aa cung cấp giao tử đực mang a. Phôi nhận cả hai.",
+        "en": "An AA mother supplies an A egg. An aa pollen donor supplies an a male gamete. The embryo receives both."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Viền xanh là vỏ hạt. Trong phôi trắng, chấm xanh là A và cam là a. Hình lược bỏ nội nhũ.",
+    "en": "Teal outline represents the coat. Inside the white embryo teal is A and orange is a. Endosperm is omitted."
+  },
+  "check": {
+    "question": {
+      "vi": "Kiểu gene nào thuộc về vỏ hạt trong ví dụ?",
+      "en": "Which genotype belongs to the seed coat here?"
+    },
+    "choices": [
+      {
+        "vi": "Aa",
+        "en": "Aa"
+      },
+      {
+        "vi": "AA",
+        "en": "AA"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Vỏ là mô của cây mẹ AA. Chỉ phôi trong hai phần đang so có thêm allele a từ cây cho phấn.",
+      "en": "The coat is maternal AA tissue. Of these two parts only the embryo also has a from the pollen donor."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đổi vai hai cây bố mẹ, dự đoán kiểu gene mới của vỏ hạt và phôi.",
+    "en": "Reverse the parents and predict the genotypes of the coat and embryo."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"15\" fill=\"#fff\"/><circle cx=\"43\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3723",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-mendel",
+  "title": {
+    "vi": "Trong nhóm đậu vàng, bao nhiêu phần có thể mang allele lặn?",
+    "en": "What fraction of yellow peas can carry the recessive allele?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-mendel",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân li Mendel",
+          "en": "Mendelian segregation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "blue",
+        "label": {
+          "vi": "Kết quả đồng khả năng",
+          "en": "Equally likely outcomes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Thu hẹp tập xét",
+          "en": "Restricting the set"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mô hình Aa kết hợp với Aa, A trội hoàn toàn cho hạt vàng. Bốn ô AA, Aa, aA và aa có xác suất bằng nhau.",
+        "en": "In an Aa by Aa model A is fully dominant for yellow seeds. The outcomes AA, Aa, aA and aa are equally likely."
+      }
+    ],
+    [
+      {
+        "vi": "Biết hạt đã chọn có màu vàng nên bỏ ô aa. Trong ba ô còn lại, hai ô mang cả A và a.",
+        "en": "Knowing the chosen seed is yellow excludes aa. Two of the three remaining outcomes contain both A and a."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô là một cách kết hợp. Xanh biểu diễn A, cam biểu diễn a, không phải màu hạt.",
+    "en": "Each cell is one pairing. Teal denotes A and orange a, not seed colour."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong số hạt vàng, xác suất hạt được chọn ngẫu nhiên mang a là bao nhiêu?",
+      "en": "Among yellow seeds what is the chance a randomly selected one carries a?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần hai",
+        "en": "One half"
+      },
+      {
+        "vi": "Hai phần ba",
+        "en": "Two thirds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai ô dị hợp trên ba ô vàng cho hai phần ba. Một phần hai là xác suất dị hợp trước khi biết màu.",
+      "en": "Two mixed pairs among three yellow outcomes give two thirds. One half applies before learning the colour."
+    }
+  },
+  "apply": {
+    "vi": "Cũng chỉ xét hạt vàng, xác suất hạt có kiểu gene AA là bao nhiêu?",
+    "en": "Still considering yellow seeds only, what is the probability of AA?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M28 7H72V53H28ZM50 7V53M28 30H72\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"18\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"66\" cy=\"18\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"41\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"56\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"41\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
