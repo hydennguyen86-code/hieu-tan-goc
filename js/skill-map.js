@@ -1753,6 +1753,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-lt-why', 'b8-fighting-fish', 'vì sao cá lia thia đực phùng mang khi gặp con đực khác', 'why two male fighting fish flare their gills when they meet in a rice field', 'b8lt-c1 b8lt-p1 b8lt-p2 b8lt-p3 b8lt-a1'),
+    S('b8-lt-act', 'b8-fighting-fish', 'tính số ổ bọt trong một con mương, đọc bảng bốn khoảnh nước và chọn khoảnh hợp', 'working out how many nests a ditch may hold, reading a table of four patches of water and choosing one', 'b8lt-c2 b8lt-p4 b8lt-p5 b8lt-p6 b8lt-a2 b8lt-a3'),
     S('b8-xc-why', 'b8-winged-fruit', 'vì sao trái dầu có cánh lại có lợi cho cây con', 'how two wings help a falling fruit land away from its parent tree', 'b8xc-c1 b8xc-p1 b8xc-p2 b8xc-p3 b8xc-a1'),
     S('b8-xc-act', 'b8-winged-fruit', 'tính số cây con mọc được xa gốc, đọc bảng bốn khoảng đất và chọn chỗ hợp', 'working out how many young trees grow away from the parent, reading a table of four planting spots and choosing one', 'b8xc-c2 b8xc-p4 b8xc-p5 b8xc-p6 b8xc-a2 b8xc-a3'),
     S('b8-hq-why', 'b8-night-cactus', 'vì sao bông hoa chọn nở lúc nửa đêm', 'why this flower opens late at night and fades by morning', 'b8hq-c1 b8hq-p1 b8hq-p2 b8hq-p3 b8hq-a1'),
