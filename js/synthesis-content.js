@@ -106744,5 +106744,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 10L37 30L62 38L87 38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"37\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"38\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"87\" cy=\"38\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3658",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-newton-laws",
+  "title": {
+    "vi": "Xe đang chạy đều có cần lực kéo không?",
+    "en": "Does a steadily moving cart need a pull?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-newton-laws",
+        "tone": "gold",
+        "label": {
+          "vi": "Định luật Newton",
+          "en": "Newton laws"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-friction",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực cản",
+          "en": "Resistance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng vectơ",
+          "en": "Vector sum"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một xe chạy thẳng đều sang phải trên đường ngang. Mô hình có lực cản 6 N sang trái và lực kéo ngang.",
+        "en": "A cart moves right at constant velocity on level ground. The model includes 6 N of resistance to the left and a horizontal pull."
+      }
+    ],
+    [
+      {
+        "vi": "Vận tốc không đổi nên gia tốc bằng không. Hai thành phần lực ngang phải cộng thành không.",
+        "en": "Constant velocity means zero acceleration. The two horizontal forces must sum to zero."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên cam tách hàng để so độ lớn, không chỉ điểm đặt lực.",
+    "en": "Orange arrows are separated for comparing magnitudes and do not mark application points."
+  },
+  "check": {
+    "question": {
+      "vi": "Lực kéo bằng bao nhiêu?",
+      "en": "What is the pulling force?"
+    },
+    "choices": [
+      {
+        "vi": "0 N vì xe chạy đều",
+        "en": "0 N because speed is constant"
+      },
+      {
+        "vi": "6 N sang phải",
+        "en": "6 N to the right"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hợp lực bằng không khi lực kéo 6 N cân bằng lực cản 6 N.",
+      "en": "The net force vanishes when a 6 N pull balances 6 N of resistance."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lực cản giảm còn 4 N mà lực kéo giữ nguyên, xe 2 kg có gia tốc bao nhiêu?",
+    "en": "If resistance falls to 4 N with the same pull, what is the acceleration of a 2 kg cart?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M5 49H95M31 24H69V42H31Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"39\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"61\" cy=\"45\" r=\"4\" fill=\"#0f766e\"/><path d=\"M50 13H90L84 8M90 13L84 18M50 33H10L16 28M10 33L16 38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3659",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-coulomb",
+  "title": {
+    "vi": "Hai lực điện khác không có thể cho tổng bằng không?",
+    "en": "Can two nonzero electric forces cancel?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-coulomb",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực Coulomb",
+          "en": "Coulomb force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-charges",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện tích cùng dấu",
+          "en": "Like charges"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-vector-sum",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng lực",
+          "en": "Adding forces"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai điện tích dương bằng nhau được giữ cố định. Điện tích thử dương nằm đúng giữa chúng trong môi trường đồng nhất.",
+        "en": "Two equal positive charges are fixed. A positive test charge sits halfway between them in a uniform medium."
+      }
+    ],
+    [
+      {
+        "vi": "Hai khoảng cách bằng nhau nên hai lực đẩy có cùng độ lớn. Lực từ bên trái hướng sang phải và ngược lại.",
+        "en": "Equal distances give equal repulsions. The left charge pushes right and the right charge pushes left."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai chấm xanh là điện tích cố định. Hai mũi tên biểu diễn lực lên chấm cam, vẽ lệch hàng cho dễ đọc.",
+    "en": "Teal dots are fixed charges. Arrows show forces on orange, offset for clarity."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng hai lực điện lên chấm cam ở giữa là bao nhiêu?",
+      "en": "What is the net electric force on the central orange dot?"
+    },
+    "choices": [
+      {
+        "vi": "Bằng không",
+        "en": "Zero"
+      },
+      {
+        "vi": "Gấp đôi một lực",
+        "en": "Twice either force"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai vectơ bằng nhau về độ lớn nhưng ngược hướng nên triệt tiêu.",
+      "en": "The two vectors cancel because they have equal magnitude and opposite directions."
+    }
+  },
+  "apply": {
+    "vi": "Dịch chấm cam sang trái một chút giữa hai điện tích. Lực nào lớn hơn và hợp lực hướng nào?",
+    "en": "Shift orange slightly left between the charges. Which force is stronger and where does the net force point?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"14\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"30\" r=\"7\" fill=\"#0f766e\"/><path d=\"M50 17H73L68 13M73 17L68 21M50 43H27L32 39M27 43L32 47\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3660",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-neodymium",
+  "title": {
+    "vi": "Nam châm giữ được tấm thép thì đã biết lực hút lớn nhất chưa?",
+    "en": "Does holding a steel plate reveal the maximum pull?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-neodymium",
+        "tone": "gold",
+        "label": {
+          "vi": "Nam châm neodymium",
+          "en": "Neodymium magnet"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-magnet",
+        "tone": "blue",
+        "label": {
+          "vi": "Lực hút từ",
+          "en": "Magnetic attraction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-weight-gravity",
+        "tone": "green",
+        "label": {
+          "vi": "Trọng lượng",
+          "en": "Weight"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, nam châm cố định giữ tấm thép 200 g sát mặt dưới. Tấm thép đứng yên.",
+        "en": "In a simulation a fixed magnet holds a 200 g steel plate against its underside. The plate is stationary."
+      }
+    ],
+    [
+      {
+        "vi": "Lấy g bằng 10 N trên mỗi kg. Trọng lượng là 2 N. Mặt nam châm còn có thể ép tấm thép xuống.",
+        "en": "Use 10 N per kilogram for gravity. Weight is 2 N. The contact surface can also press down on the plate."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là nam châm, xám là thép. Hình chỉ vẽ trọng lực màu cam.",
+    "en": "Teal is the magnet and grey is steel. Only weight is drawn in orange."
+  },
+  "check": {
+    "question": {
+      "vi": "Có thể kết luận gì về lực hút hướng lên?",
+      "en": "What follows about the upward magnetic pull?"
+    },
+    "choices": [
+      {
+        "vi": "Ít nhất 2 N",
+        "en": "At least 2 N"
+      },
+      {
+        "vi": "Chắc chắn đúng 2 N",
+        "en": "Exactly 2 N for certain"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lực hút cân bằng cả trọng lực và lực ép nếu có. Chỉ biết tấm chưa rơi thì chưa xác định được giới hạn.",
+      "en": "Attraction balances weight and any contact force. Holding alone does not establish the limit."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mô phỏng báo lực ép xuống là 1 N, tính lực hút lúc tấm đứng yên.",
+    "en": "If the simulation reports 1 N downward contact force, calculate the attraction at rest."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 7H86V19H14Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20H65V30H35Z\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 30V53L45 48M50 53L55 48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
