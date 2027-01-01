@@ -1381,6 +1381,8 @@
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
+    S('c8-gb-why', 'c8-rust-concrete', 'vì sao sắt nằm kín trong bê tông ở gần biển vẫn rỉ và làm bê tông bung ra', 'why steel sealed inside concrete still rusts and cracks it open near the sea', 'c8gb-c1 c8gb-p1 c8gb-p2 c8gb-p3 c8gb-a1'),
+    S('c8-gb-act', 'c8-rust-concrete', 'tính khối lượng calcium hydroxide bị khí carbon dioxide dùng hết, đọc bảng bốn loại bê tông và chọn loại hợp', 'working out how much calcium hydroxide is used up by carbon dioxide, reading a table of four concretes and choosing one', 'c8gb-c2 c8gb-p4 c8gb-p5 c8gb-p6 c8gb-a2 c8gb-a3'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
