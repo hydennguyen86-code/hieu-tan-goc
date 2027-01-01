@@ -207,7 +207,7 @@
             {"vi":"1/4 vòng tròn","en":"1/4 of a circle","loi":{"vi":"1/4 vòng tròn là góc vuông 90° (như lúc 3 giờ), còn lúc 2 giờ góc giữa hai kim nhỏ hơn.","en":"1/4 of a circle is a 90° right angle (at 3:00), whereas at 2:00 the angle is smaller."}},
             {"vi":"1/3 vòng tròn","en":"1/3 of a circle","loi":{"vi":"Cách này lấy 60 : 180. Một vòng tròn đầy đủ là bao nhiêu độ?","en":"This is 60 : 180. How many degrees are in a full circle?"}}],
           {"vi":"Lúc 2 giờ, hai kim cách nhau 2 khoảng giờ nên tạo góc 2 · 30° = 60°. Tỉ số so với cả vòng tròn là 60/360 = 1/6 vòng tròn.","en":"At 2:00 the hands span 2 spaces, making 2 · 30° = 60°. As a fraction of 360°, 60/360 = 1/6."},
-          {"loai":"dong-ho","mat":[{"gio":2,"phut":0,"nhan":{"vi":"2 giờ chiều","en":"2:00 PM"}}],"alt":{"vi":"Mặt đồng hồ kim chỉ đúng 2 giờ chiều: kim phút chỉ số 12, kim giờ chỉ số 2.","en":"Analog clock showing 2:00 PM: minute hand on 12, hour hand on 2."}}),
+          {"loai":"dong-ho","mat":[{"gio":2,"phut":0,"nhan":{"vi":"2 giờ chiều","en":"2:00 PM"}}],"alt":{"vi":"Mặt đồng hồ kim chỉ đúng 2 giờ chiều: kim phút chỉ số 12, kim giờ chỉ số 2.","en":"Analogue clock showing 2:00 PM: minute hand on 12, hour hand on 2."}}),
         q("m6-fr-apply-tt6", "m6-fractions", 0,
           {"vi":"Biểu đồ hình quạt tròn ghi tỉ lệ thời gian tự học trong 120 phút buổi tối của Hoa. Thời gian Hoa học môn Văn bằng bao nhiêu phần của một giờ (viết phân số tối giản)?","en":"The pie chart shows how Hoa splits 120 minutes of evening study. What fraction of one hour does Hoa spend on Literature (in simplest form)?"},
           {"vi":"1/2 giờ","en":"1/2 hour"},

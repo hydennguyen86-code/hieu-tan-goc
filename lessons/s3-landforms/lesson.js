@@ -141,7 +141,7 @@
         }),
         question('p-flat', 'what-if', q('Hai nơi đều phẳng. Con so sánh gì để phân biệt đồng bằng với cao nguyên?', 'Two places are flat. What should you compare to tell a plain from a plateau?'), [
           choice(q('Độ rộng của mặt đất', 'Width of the land'), q('Cả hai dạng địa hình đều có thể rộng.', 'Both kinds of land can be broad.')),
-          choice(q('Màu của đất đá', 'Color of the ground'), q('Màu đất khác nhau ở nhiều nơi.', 'Soil color varies from place to place.')),
+          choice(q('Màu của đất đá', 'Colour of the ground'), q('Màu đất khác nhau ở nhiều nơi.', 'Soil colour varies from place to place.')),
           choice(q('Độ cao của mặt đất', 'Height of the land'), q('Cao nguyên có mặt phẳng nằm cao hơn vùng xung quanh.', 'A plateau has a flat surface high above nearby land.'), true)
         ], q('Độ cao giúp phân biệt đồng bằng với cao nguyên.', 'Height helps tell a plain from a plateau.')),
         question('p-flow', 'explain', q('Vùng nước dài, uốn theo dòng trong hình gọi là gì?', 'What is the long, winding body of water in the picture?'), [
@@ -250,21 +250,21 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,154 92,56 308,56 356,154\" fill=\"#d97706\" opacity=\"0.7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"56\" x2=\"308\" y2=\"56\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cao nguyên: cao và khá phẳng</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Plateau: high &amp; fairly flat</text></g></svg>",
    "alt": {
     "vi": "Vùng đất cao có mặt đỉnh bằng phẳng rộng lớn ghi Cao nguyên cao và khá phẳng.",
-    "en": "High land with a wide flat top labeled Plateau high and flat."
+    "en": "High land with a wide flat top labelled Plateau high and flat."
    }
   },
   "river": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><polygon points=\"36,72 60,34 84,72\" fill=\"#94a3b8\"/><polygon points=\"62,72 90,28 118,72\" fill=\"#64748b\"/><path d=\"M68,62 Q112,86 76,112 Q122,128 156,136\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"12\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sông: chảy</text><text class=\"en\" x=\"103\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">River: flows</text></g><rect x=\"210\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"234\" y=\"38\" width=\"126\" height=\"96\" rx=\"14\" fill=\"#86efac\"/><ellipse cx=\"297\" cy=\"86\" rx=\"40\" ry=\"26\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hồ: kín bờ</text><text class=\"en\" x=\"297\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Lake: enclosed</text></g></svg>",
    "alt": {
     "vi": "Dòng sông chảy dài từ núi ra biển cạnh hồ tròn kín bờ có nhãn Sông nước chảy.",
-    "en": "Flowing river from mountains to sea beside an enclosed round lake labeled River flows and Lake enclosed."
+    "en": "Flowing river from mountains to sea beside an enclosed round lake labelled River flows and Lake enclosed."
    }
   },
   "sea": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"352\" height=\"104\" rx=\"14\" fill=\"#0284c7\"/><path d=\"M44,86 Q76,66 108,86 Q140,106 172,86 Q204,66 236,86 Q268,106 300,86 Q332,66 356,86\" fill=\"none\" stroke=\"#bae6fd\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"172\" y=\"110\" width=\"14\" height=\"14\" fill=\"#fff\"/><rect x=\"206\" y=\"114\" width=\"12\" height=\"12\" fill=\"#fff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đại dương: mênh mông, mặn</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ocean: vast &amp; salty</text></g></svg>",
    "alt": {
     "vi": "Sóng đại dương xanh rộng kèm hạt muối nhỏ ghi Đại dương mênh mông nước mặn.",
-    "en": "Wide blue ocean waves with salt crystals labeled Ocean vast salty water."
+    "en": "Wide blue ocean waves with salt crystals labelled Ocean vast salty water."
    }
   }
  },

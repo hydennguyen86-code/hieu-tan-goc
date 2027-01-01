@@ -420,7 +420,7 @@
             id: 's3lp-a3',
             type: 'mcq',
             kind: 'real-world',
-            prompt: b('Gia đình con đến thăm một xưởng làm gốm thủ công. Hành động nào lịch sự và an toàn nhất?', 'Your family visits a handicraft pottery workshop. Which behavior is polite and safe?'),
+            prompt: b('Gia đình con đến thăm một xưởng làm gốm thủ công. Hành động nào lịch sự và an toàn nhất?', 'Your family visits a handicraft pottery workshop. Which behaviour is polite and safe?'),
             options: [
               { text: b('Chạy đùa quanh kệ bình gốm chưa nung còn mềm', 'Run around shelves of soft unfired clay pots'), correct: false,
                 feedback: b('Đụng vào kệ dễ làm vỡ hàng chục sản phẩm cô chú nghệ nhân mất công nặn.', 'Bumping shelves can ruin dozens of pots artisans worked hard to shape.') },
@@ -476,7 +476,7 @@
           { id: 's3lp-r4', front: b('Rau quả bán trong siêu thị thuộc nhóm sản xuất nào?', 'Which production group do supermarket vegetables belong to?'),
             back: b('Nông nghiệp — siêu thị chỉ là nơi bày bán, còn nông dân trồng ra rau quả.', 'Farming — the supermarket only sells them; farmers grew them.') },
           { id: 's3lp-r5', front: b('Sản xuất cần chú ý gì để không làm hại môi trường?', 'What must production do to protect the environment?'),
-            back: b('Xử lí nước thải, khói bụi và rác thải đúng cách trước khi đưa ra môi trường.', 'Treat wastewater, smoke, and trash properly before releasing them.') },
+            back: b('Xử lí nước thải, khói bụi và rác thải đúng cách trước khi đưa ra môi trường.', 'Treat wastewater, smoke, and rubbish properly before releasing them.') },
           { id: 's3lp-r6', front: b('Học sinh lớp 3 làm gì để trân trọng người lao động sản xuất?', 'How can a Grade 3 student respect production workers?'),
             back: b('Ăn hết phần cơm, dùng tiết kiệm vở bút và giữ gìn đồ dùng hằng ngày.', 'Finish meals, avoid wasting paper, and take care of everyday items.') }
         ]

@@ -184,7 +184,7 @@
             vi: 'Theo Nghị định 84/2019/NĐ-CP và QCVN 01-189:2019/BNNPTNT ở Việt Nam, ba chỉ số NPK ghi phần trăm khối lượng của N, P₂O₅ và K₂O.',
             en: 'Under Vietnam’s Decree 84/2019/ND-CP and QCVN 01-189:2019/BNNPTNT, the three NPK figures state mass percentages of N, P₂O₅, and K₂O.'
           } },
-          { type: 'chain', title: { vi: 'Nguyên tố N–P–K và cách tính phần trăm khối lượng', en: 'N–P–K elements and mass percentage math' }, items: [
+          { type: 'chain', title: { vi: 'Nguyên tố N–P–K và cách tính phần trăm khối lượng', en: 'N–P–K elements and mass percentage maths' }, items: [
             { svg: picNPK, alt: { vi: 'N (Nitrogen) giúp thân lá, P (Phosphorus, ghi P2O5) giúp rễ hoa, K (Potassium, ghi K2O) giúp quả củ.', en: 'N (Nitrogen) for stems/leaves, P (Phosphorus as P2O5) for roots/flowers, K (Potassium as K2O) for fruit/tubers.' },
               text: { vi: '**N** nuôi thân lá, **P** giúp rễ hoa, **K** giúp quả củ chắc khoẻ.', en: '**N** grows stems/leaves, **P** aids roots/flowers, **K** supports fruit/tubers.' } },
             { svg: picPct, alt: { vi: 'Ba chỉ số NPK là phần trăm khối lượng của N, P2O5, K2O; tính số kg bằng phần trăm nhân khối lượng bao.', en: 'The three NPK numbers are mass % of N, P2O5, K2O; multiply % by bag mass to get kg.' },

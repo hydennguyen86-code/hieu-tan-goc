@@ -267,7 +267,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"124,74 218,74 218,168 124,168\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"124,74 164,38 258,38 218,74\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"218,74 258,38 258,132 218,168\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"171\" y1=\"162\" x2=\"171\" y2=\"174\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"130\" y1=\"121\" x2=\"118\" y2=\"121\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"234\" y1=\"145.5\" x2=\"242\" y2=\"154.5\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"171\" y=\"196\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a</text><text x=\"102\" y=\"126\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a</text><text x=\"252\" y=\"166\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a</text></svg>",
    "alt": {
     "vi": "Hình lập phương cạnh a đánh dấu bằng nhau cả ba chiều dài, rộng và cao.",
-    "en": "Cube with equal length, width, and height edges each labeled a."
+    "en": "Cube with equal length, width, and height edges each labelled a."
    }
   },
   "lateral": {

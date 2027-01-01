@@ -403,7 +403,7 @@
           { type: 'check', question: { id: 'c-contact', type: 'mcq',
             prompt: q('Lực nào sau đây là lực không tiếp xúc?', 'Which of these is a non-contact force?'),
             options: [
-              { text: q('Chân con đá vào quả bóng', 'Your foot kicks a soccer ball'), feedback: q('Chân phải chạm vào bóng mới đá được, nên đây là lực tiếp xúc.', 'Your foot has to touch the ball to kick it, so this is a contact force.') },
+              { text: q('Chân con đá vào quả bóng', 'Your foot kicks a football'), feedback: q('Chân phải chạm vào bóng mới đá được, nên đây là lực tiếp xúc.', 'Your foot has to touch the ball to kick it, so this is a contact force.') },
               { text: q('Lược vừa chải tóc hút giấy vụn', 'A comb rubbed on hair lifts paper'), correct: true, feedback: q('Mẩu giấy bay lên khi lược còn ở cách nó một khoảng.', 'The paper bits jump up while the comb is still a gap away.') },
               { text: q('Sợi dây kéo căng con diều', 'A string pulls a flying kite'), feedback: q('Sợi dây buộc vào diều, chạm vào diều, nên đây là lực tiếp xúc.', 'The string is tied to the kite and touches it, so this is a contact force.') }
             ],

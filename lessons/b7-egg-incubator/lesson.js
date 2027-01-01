@@ -187,7 +187,7 @@
           { text: q('Giúp phôi được đảo đủ hai mặt nên lớn nhanh gấp đôi.', 'It turns both sides so the embryo grows twice as fast.') },
           { text: q('Giúp trứng đổi mặt nằm mỗi đêm để phôi không dính vào màng vỏ.', 'It alternates the egg’s overnight resting side so embryos do not stick.') },
           { text: q('Giúp rút ngắn thời gian ấp trứng gà từ 21 ngày xuống còn 14 ngày.', 'It shortens chicken egg incubation from 21 days down to 14 days.') },
-          { text: q('Giúp làm ấm lõi trứng nhanh hơn so với cách đảo trứng 4 lần chẵn.', 'It warms the egg center faster than turning an even 4 times daily.') }
+          { text: q('Giúp làm ấm lõi trứng nhanh hơn so với cách đảo trứng 4 lần chẵn.', 'It warms the egg centre faster than turning an even 4 times daily.') }
         ],
         answer: 1,
         reveal: q(
@@ -380,7 +380,7 @@
             options: [
               { text: q('Cần TĂNG độ ẩm 3 ngày cuối để màng vỏ mềm, không dính chặt gà.', 'The final 3 days need HIGHER humidity so inner membranes stay soft.'), correct: true, feedback: q('Chính xác! Nếu không khí quá khô lúc trứng vừa khẽ mỏ, màng trong vỏ khô cứng và dính chặt vào lông khiến gà con không chui ra được.', 'Correct! Dry air dries out the inner membrane after pipping, trapping the chick inside.') },
               { text: q('Bạn nói đúng: không khí càng khô ráo thì gà con tách vỏ càng nhanh.', 'The student is right: drier air helps chicks break out faster.'), feedback: q('Không khí quá khô làm màng trong bị khô cứng dính vào thân gà con, gây kẹt vỏ nguy hiểm.', 'Overly dry air toughens and glues the inner membrane to the chick, trapping it inside.') },
-              { text: q('Độ ẩm không ảnh hưởng gì vì vỏ vôi cứng chặn toàn bộ hơi nước.', 'Humidity never matters because hard shells block all water vapor.'), feedback: q('Vỏ trứng có hàng nghìn lỗ khí trao đổi hơi nước; độ ẩm phù hợp rất quan trọng, đặc biệt trong 3 ngày cuối.', 'Eggshells have thousands of pores; proper humidity matters throughout and especially in the last 3 days.') },
+              { text: q('Độ ẩm không ảnh hưởng gì vì vỏ vôi cứng chặn toàn bộ hơi nước.', 'Humidity never matters because hard shells block all water vapour.'), feedback: q('Vỏ trứng có hàng nghìn lỗ khí trao đổi hơi nước; độ ẩm phù hợp rất quan trọng, đặc biệt trong 3 ngày cuối.', 'Eggshells have thousands of pores; proper humidity matters throughout and especially in the last 3 days.') },
               { text: q('Cần phun nước lạnh trực tiếp lên trứng mỗi giờ cho vỏ mềm hẳn ra.', 'Spray cold water directly onto every egg hourly to soften shells.'), feedback: q('Phun nước lạnh gây sốc nhiệt; chỉ cần thêm nước ấm vào khay ẩm phía dưới để tăng hơi ẩm không khí trong máy.', 'Cold water causes thermal shock; raise air humidity via the warm water tray below the eggs.') }
             ],
             explain: q('Trong 3 ngày cuối trước khi nở cần tăng độ ẩm không khí trong máy để màng vỏ trong luôn mềm, giúp gà con xoay mình thoát vỏ an toàn.', 'Raising air humidity in the final 3 days keeps the inner shell membrane soft so chicks can rotate and hatch safely.')

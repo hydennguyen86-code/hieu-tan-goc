@@ -180,9 +180,9 @@
         blocks: [
           { type: 'text', text: {
             vi: 'Chọn bữa sáng tốt cần cả hai: đủ nhóm chất cho tiêu hoá và cộng trừ đúng tiền.',
-            en: 'A smart breakfast combines balanced nutrients for digestion with accurate money math.'
+            en: 'A smart breakfast combines balanced nutrients for digestion with accurate money maths.'
           } },
-          { type: 'chain', title: { vi: 'Đủ nhóm chất và tính đúng tiền', en: 'Balanced nutrients & money math' }, items: [
+          { type: 'chain', title: { vi: 'Đủ nhóm chất và tính đúng tiền', en: 'Balanced nutrients & money maths' }, items: [
             { svg: picGroups, alt: { vi: 'Bữa sáng cần bột đường, đạm, vitamin; nước ngọt không thay được sữa.', en: 'Breakfast needs carbs, protein, vitamins; soda cannot replace milk.' },
               text: { vi: 'Kết hợp **bột đường, đạm và trái cây**; tránh thay sữa bằng nước ngọt.', en: 'Combine **carbs, protein, and fruit**; do not swap milk for soda.' } },
             { svg: picMoney, alt: { vi: 'Cộng tổng 12 000 + 8 000 + 5 000 = 25 000 đ; tiền thừa 30 000 - 25 000 = 5 000 đ.', en: 'Total 12k + 8k + 5k = 25k; change 30k - 25k = 5k.' },

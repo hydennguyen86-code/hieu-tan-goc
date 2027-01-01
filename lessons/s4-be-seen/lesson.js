@@ -262,7 +262,7 @@
             text: q('Chờ chỗ sáng, đi cùng người lớn.', 'Wait in bright spots with adults.') }
         ],
         links: [
-          { lesson: 's3-school-route', note: q('Ở lớp 3 con chọn đường đến trường có vỉa hè; bài này thêm cách giúp xe thấy con khi về muộn lúc trời tối.', 'Grade 3 chose safe routes with sidewalks; this lesson adds how to be seen when walking after dark.') },
+          { lesson: 's3-school-route', note: q('Ở lớp 3 con chọn đường đến trường có vỉa hè; bài này thêm cách giúp xe thấy con khi về muộn lúc trời tối.', 'Grade 3 chose safe routes with pavements; this lesson adds how to be seen when walking after dark.') },
           { lesson: 'p7-light-shadow', note: q('Lên lớp 7 con sẽ học sâu hơn về tia sáng truyền thẳng và cách tạo bóng tối.', 'In grade 7 you will study straight light rays and shadows in more detail.') }
         ]
       },
@@ -306,7 +306,7 @@
                 feedback: q('Chỗ sáng nhưng quá sát xe chạy.', 'It is bright but too close to passing cars.') },
               { text: q('Dưới đèn trong cổng, gần bác bảo vệ', 'Under the gate lamp, near the guard'), correct: true,
                 feedback: q('Đúng rồi. Vừa sáng, vừa xa xe, vừa có người lớn.', 'Right. Bright, away from cars and near an adult.') },
-              { text: q('Trên vỉa hè, phía sau gốc cây to', 'On the sidewalk, behind a big tree'),
+              { text: q('Trên vỉa hè, phía sau gốc cây to', 'On the pavement, behind a big tree'),
                 feedback: q('Xa xe nhưng bị cây che, mẹ và tài xế không thấy con.', 'Away from cars, but hidden from Mum and drivers.') }
             ],
             explain: q('Chỗ chờ tốt cần đủ ba điều: sáng, xa lòng đường, có người lớn.', 'A good spot has all three: light, distance from the road and an adult.') },
@@ -347,7 +347,7 @@
             prompt: q('Nối bài Đường đến trường: trời tối, đèn trước xe đạp của bố hỏng, đèn hậu còn sáng. Hai bố con nên làm gì?',
               'Link to School Route: it is dark, Dad’s front bike lamp is broken, the tail light works. What should you both do?'),
             options: [
-              { text: q('Dắt xe trên vỉa hè, tìm chỗ sửa đèn', 'Walk the bike on the sidewalk, get it fixed'), correct: true,
+              { text: q('Dắt xe trên vỉa hè, tìm chỗ sửa đèn', 'Walk the bike on the pavement, get it fixed'), correct: true,
                 feedback: q('Đúng rồi. Thiếu đèn trước thì không thấy đường, xe ngược chiều cũng khó thấy mình.', 'Right. With no front lamp you cannot see the road, and oncoming cars can hardly see you.') },
               { text: q('Đạp tiếp, vì đèn hậu của xe vẫn sáng tốt', 'Keep riding, since the tail light still works well'),
                 feedback: q('Đèn hậu chỉ báo cho xe phía sau.', 'A tail light only warns traffic behind.') },
@@ -397,7 +397,7 @@
           { id: 's4sn-r4', front: q('Nên gắn dải phản quang ở những vị trí nào trên người?', 'Where should you wear reflective strips?'),
             back: q('Gắn cả mặt trước, mặt sau và ở chỗ hay cử động như cổ tay, cổ chân.', 'On both front and back, plus moving spots like wrists and ankles.') },
           { id: 's4sn-r5', front: q('Chờ bố mẹ đón lúc trời tối nên đứng ở đâu?', 'Where should you wait for a ride after dark?'),
-            back: q('Đứng dưới đèn sáng, trên vỉa hè, cách mép đường và không đứng sau xe đang đỗ.', 'Under a bright lamp, on the sidewalk back from the curb, never behind a parked car.') }
+            back: q('Đứng dưới đèn sáng, trên vỉa hè, cách mép đường và không đứng sau xe đang đỗ.', 'Under a bright lamp, on the pavement back from the kerb, never behind a parked car.') }
         ]
       }
     }

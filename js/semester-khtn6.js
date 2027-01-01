@@ -465,7 +465,7 @@
           review: 'b6-organisms',
           question: q('k6-p3-8', 'explain',
             'Thứ tự đúng các cấp độ tổ chức của cơ thể đa bào từ nhỏ đến lớn là gì?',
-            'What is the correct order of organization levels in a multicellular organism from smallest to largest?',
+            'What is the correct order of organisation levels in a multicellular organism from smallest to largest?',
             [
               o('Tế bào → mô → cơ quan → hệ cơ quan → cơ thể', 'Cell → tissue → organ → system → organism', 'Nhiều tế bào cùng chức năng tạo mô; nhiều mô tạo cơ quan; nhiều cơ quan tạo hệ cơ quan và cơ thể.', 'Cells form tissues, tissues form organs, organs form systems, and systems form an organism.', true),
               o('Mô → tế bào → cơ quan → hệ cơ quan → cơ thể', 'Tissue → cell → organ → system → organism', 'Tế bào là đơn vị nhỏ nhất nên phải đứng trước mô con nhé.', 'Cells are smaller than tissues and must come first.'),
@@ -479,7 +479,7 @@
           review: 'b6-organisms',
           question: q('k6-p3-9', 'real-world',
             'Chiếc lá lúa trên cánh đồng đồng bằng sông Cửu Long gồm nhiều loại mô (mô biểu bì, mô mềm, mô dẫn) cùng thực hiện quang hợp. Lá lúa thuộc cấp độ tổ chức nào?',
-            'A rice leaf in the Mekong Delta contains several tissues working together for photosynthesis. Which level of organization is it?',
+            'A rice leaf in the Mekong Delta contains several tissues working together for photosynthesis. Which level of organisation is it?',
             [
               o('Cơ quan', 'Organ', 'Cơ quan là tập hợp nhiều mô cùng phối hợp thực hiện một chức năng nhất định (như lá cây).', 'An organ is made of different tissues working together for a function.', true),
               o('Tế bào đơn lẻ', 'Single cell', 'Một chiếc lá chứa rất nhiều tế bào thuộc nhiều loại mô khác nhau.', 'A leaf contains millions of cells across multiple tissues.'),
@@ -524,7 +524,7 @@
       id: 'w3',
       prompt: {
         vi: '**Bài 3** (1 điểm).\na) Một tế bào thực vật sinh sản (phân chia) liên tiếp 4 lần sẽ tạo ra bao nhiêu tế bào con? Viết phép tính.\nb) Kể tên 5 cấp độ tổ chức của cơ thể người theo thứ tự từ nhỏ đến lớn và nêu 1 ví dụ về cấp độ cơ quan ở người.',
-        en: '**Problem 3** (1 pt).\na) One plant cell divides 4 times consecutively. How many daughter cells form? Show your calculation.\nb) List the 5 organization levels of the human body from smallest to largest and give 1 example of a human organ.'
+        en: '**Problem 3** (1 pt).\na) One plant cell divides 4 times consecutively. How many daughter cells form? Show your calculation.\nb) List the 5 organisation levels of the human body from smallest to largest and give 1 example of a human organ.'
       },
       solution: {
         vi: '• a) Số tế bào con tạo thành sau 4 lần phân chia: 2⁴ = 2 × 2 × 2 × 2 = **16 tế bào** (0,5 điểm)\n' +

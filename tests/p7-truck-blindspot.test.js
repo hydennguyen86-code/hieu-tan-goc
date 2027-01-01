@@ -363,7 +363,7 @@ test('p7-truck-blindspot: the map keeps the view hidden until the visible spot i
 test('p7-truck-blindspot: positions, answers, option balance, hints without the answer', () => {
   assert.equal(lesson.steps.hook.answer, 2);
   assert.ok(/vỉa hè/i.test(lesson.steps.hook.options[2].text.vi), 'Hook spot C is safely on sidewalk');
-  assert.ok(/sidewalk/i.test(lesson.steps.hook.options[2].text.en), 'Hook spot C EN mentions sidewalk');
+  assert.ok(/pavement/i.test(lesson.steps.hook.options[2].text.en), 'Hook spot C EN mentions pavement');
   checkQuestions({ 'p7tb-c1': 0, 'p7tb-c2': 1, 'p7tb-p1': 0, 'p7tb-p2': 20 * 440 / 40, 'p7tb-p3': 0, 'p7tb-p4': 0, 'p7tb-p5': 0, 'p7tb-a1': 53 - 18, 'p7tb-a2': 1, 'p7tb-a3': 1 });
 
   /* c2: same eye, lower windshield edge -> the sightline lands closer (eye 2.4 m high, edge 1 m ahead) */
@@ -381,7 +381,7 @@ test('p7-truck-blindspot: positions, answers, option balance, hints without the 
 test('p7-truck-blindspot: safety texts', () => {
   const byId = Object.fromEntries(allQuestions().map((q) => [q.id, q]));
   const a2 = byId['p7tb-a2'].options.find((o) => o.correct), a3 = byId['p7tb-a3'].options.find((o) => o.correct);
-  assert.ok(/vỉa hè/i.test(a2.text.vi) && /sidewalk/i.test(a2.text.en));
+  assert.ok(/vỉa hè/i.test(a2.text.vi) && /pavement/i.test(a2.text.en));
   assert.ok(/người lớn/i.test(a3.text.vi) && /adult/i.test(a3.text.en));
   assert.ok(/chưa phải là đã thấy/.test(byId['p7tb-p4'].explain.vi) && /not that they have/.test(byId['p7tb-p4'].explain.en), 'seeing the face means the driver can see, not has seen');
   ['p7tb-c2', 'p7tb-p1', 'p7tb-p3', 'p7tb-p4', 'p7tb-a2', 'p7tb-a3'].forEach((id) => assert.ok(/đứng xa|vỉa hè|vùng khuất/.test(byId[id].explain.vi), id + ' ends with the safe place or the danger'));

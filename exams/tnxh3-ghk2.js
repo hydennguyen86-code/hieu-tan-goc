@@ -103,7 +103,7 @@
     T(198, 72, '1', '', { size: 22, weight: 900, fill: RED }) +
     T(180, 136, '2', '', { size: 22, weight: 900, fill: AMBER }) +
     T(50, 72, 'Trên', 'Upper', { size: 18, weight: 700, fill: INK }) +
-    T(310, 134, 'Quanh rốn', 'Center', { size: 18, weight: 700, fill: INK }),
+    T(310, 134, 'Quanh rốn', 'Centre', { size: 18, weight: 700, fill: INK }),
     192
   ), 'Hình phần bụng người: số 1 là túi nằm ở bụng trên lệch trái, số 2 nằm ở vùng quanh rốn.', 'Torso diagram: number 1 is the pouch in the upper-left belly, and number 2 is around the navel.');
 

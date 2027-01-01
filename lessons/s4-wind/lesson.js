@@ -506,7 +506,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bếp củi quê Việt Nam đang cháy lửa ấm áp với những mẩu tàn tro xám nhẹ bay bổng lên cao phía trên.",
-   "en": "A rustic Vietnamese wood-burning stove with a warm glowing fire and tiny light gray ash flecks drifting gently upward."
+   "en": "A rustic Vietnamese wood-burning stove with a warm glowing fire and tiny light grey ash flecks drifting gently upward."
   }
  },
  {
@@ -533,7 +533,7 @@
   "h": 225,
   "alt": {
    "vi": "Ba chiếc áo nhiều màu phơi ngay ngắn trên dây ngoài sân nắng Việt Nam đang tung bay phấp phới trong gió.",
-   "en": "Three colorful cotton shirts hanging on an outdoor clothesline fluttering briskly in a sunny breeze across an open yard."
+   "en": "Three colourful cotton shirts hanging on an outdoor clothesline fluttering briskly in a sunny breeze across an open yard."
   }
  },
  {

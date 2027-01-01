@@ -183,7 +183,7 @@
         blocks: [
           { type: 'text', text: {
             vi: 'Đọc đúng độ cao bằng mét giúp con phân biệt đồi với núi và so sánh chúng thật chính xác.',
-            en: 'Reading heights in meters lets you tell hills from mountains and compare them accurately.'
+            en: 'Reading heights in metres lets you tell hills from mountains and compare them accurately.'
           } },
           { type: 'chain', title: { vi: 'Núi, đồi và cách so sánh, làm tròn số', en: 'Mountains, hills & comparing numbers' }, items: [
             { svg: picForms, alt: { vi: 'Đồi thấp đỉnh tròn sườn thoải; đồng bằng thấp phẳng; núi cao dốc.', en: 'Hills are low and round; plains flat; mountains tall and steep.' },
@@ -196,7 +196,7 @@
             options: [
               { text: { vi: 'Đồi thấp hơn, đỉnh tròn, sườn thoải', en: 'Hills are lower with gentle slopes' }, correct: true, feedback: { vi: 'Chuẩn! Đồi có đỉnh tròn, sườn thoải và thấp hơn nhiều so với núi cao.', en: 'Right! Hills are lower with rounded tops and gentle slopes.' } },
               { text: { vi: 'Đồi và núi giống hệt nhau hoàn toàn', en: 'Hills and mountains are fully alike' }, feedback: { vi: 'Núi cao hơn hẳn, thường có đỉnh nhọn và sườn dốc hơn đồi.', en: 'Mountains are much taller and steeper than hills.' } },
-              { text: { vi: 'Đồi lúc nào cũng cao hơn 3 000 mét', en: 'Hills are always over 3,000 meters' }, feedback: { vi: 'Cao trên 3 000 m là núi rất cao (như Phan-xi-păng 3 147 m), không phải đồi.', en: 'Over 3,000 m is a very tall mountain like Fansipan, not a hill.' } },
+              { text: { vi: 'Đồi lúc nào cũng cao hơn 3 000 mét', en: 'Hills are always over 3,000 metres' }, feedback: { vi: 'Cao trên 3 000 m là núi rất cao (như Phan-xi-păng 3 147 m), không phải đồi.', en: 'Over 3,000 m is a very tall mountain like Fansipan, not a hill.' } },
               { text: { vi: 'Đồi là vùng đất hoàn toàn bằng phẳng', en: 'Hills are completely flat lowlands' }, feedback: { vi: 'Vùng đất thấp và bằng phẳng là đồng bằng, còn đồi vẫn nhô cao nhẹ.', en: 'Flat lowlands are plains, whereas hills rise gently.' } }
             ],
             explain: { vi: 'Đồi thấp hơn núi, đỉnh tròn và sườn thoải; núi cao hơn hẳn và sườn dốc.', en: 'Hills are lower with rounded tops and gentle slopes; mountains are taller and steeper.' } } },
@@ -233,7 +233,7 @@
             text: { vi: 'Trừ hai độ cao để so chênh.', en: 'Subtract heights to compare.' } }
         ],
         links: [
-          { lesson: 's3-landforms', note: { vi: 'Bài Bề mặt Trái Đất giúp con nhận biết núi, đồi, cao nguyên và đồng bằng.', en: 'Landforms teaches how to recognize mountains, hills, and plains.' } },
+          { lesson: 's3-landforms', note: { vi: 'Bài Bề mặt Trái Đất giúp con nhận biết núi, đồi, cao nguyên và đồng bằng.', en: 'Landforms teaches how to recognise mountains, hills, and plains.' } },
           { lesson: 'm3-numbers-100000', note: { vi: 'Bài Các số đến 100 000 giúp con so sánh, xếp thứ tự và làm tròn số lớn.', en: 'Numbers to 100,000 builds skill in comparing and rounding large numbers.' } }
         ]
       },
@@ -255,7 +255,7 @@
             explain: { vi: 'Vì 140 < 986 < 1 296 < 3 147 nên thứ tự từ thấp đến cao là Đồi → Bà Đen → Ba Vì → Phan-xi-păng.', en: 'Since 140 < 986 < 1,296 < 3,147, the order is Hill → Ba Den → Ba Vi → Fansipan.' } },
 
           { id: 's3mh-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Đỉnh Phan-xi-păng cao 3 147 m (theo công bố năm 2010 của Bộ Tài nguyên và Môi trường). Làm tròn 3 147 đến hàng trăm được bao nhiêu mét?', en: 'Fansipan is 3,147 m tall (MONRE 2010). What is 3,147 rounded to the nearest hundred meters?' },
+            prompt: { vi: 'Đỉnh Phan-xi-păng cao 3 147 m (theo công bố năm 2010 của Bộ Tài nguyên và Môi trường). Làm tròn 3 147 đến hàng trăm được bao nhiêu mét?', en: 'Fansipan is 3,147 m tall (MONRE 2010). What is 3,147 rounded to the nearest hundred metres?' },
             answer: 3100, tolerance: 0, unit: { vi: 'm', en: 'm' },
             commonErrors: [
               { value: 3200, feedback: { vi: 'Chữ số hàng chục là 4 (< 5) nên làm tròn xuống thành 3 100 m.', en: 'The tens digit is 4 (< 5), so round down to 3,100 m.' } }
@@ -274,7 +274,7 @@
             explain: { vi: 'Hai số cùng có 4 chữ số, hàng nghìn và trăm giống nhau, hàng chục 4 < 9 nên 2 145 < 2 190.', en: 'Compare left to right: tens digit 4 < 9, so 2,145 < 2,190.' } },
 
           { id: 's3mh-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Núi Ba Vì cao 1 296 m, còn núi Bà Đen cao 986 m. Núi Ba Vì cao hơn núi Bà Đen bao nhiêu mét?', en: 'Ba Vi Mountain is 1,296 m tall and Ba Den Mountain is 986 m tall. How many meters taller is Ba Vi?' },
+            prompt: { vi: 'Núi Ba Vì cao 1 296 m, còn núi Bà Đen cao 986 m. Núi Ba Vì cao hơn núi Bà Đen bao nhiêu mét?', en: 'Ba Vi Mountain is 1,296 m tall and Ba Den Mountain is 986 m tall. How many metres taller is Ba Vi?' },
             answer: 310, tolerance: 0, unit: { vi: 'm', en: 'm' },
             commonErrors: [
               { value: 2282, feedback: { vi: 'Hỏi cao hơn bao nhiêu mét thì trừ: 1 296 − 986 = 310 m.', en: 'Subtract 1,296 − 986 = 310 m, do not add.' } }
@@ -305,7 +305,7 @@
         },
         questions: [
           { id: 's3mh-a1', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Theo bảng trên, đỉnh Phu Luông (2 985 m) cao hơn núi Chứa Chan (837 m) bao nhiêu mét?', en: 'From the table, how many meters taller is Phu Luong Peak (2,985 m) than Chua Chan Mountain (837 m)?' },
+            prompt: { vi: 'Theo bảng trên, đỉnh Phu Luông (2 985 m) cao hơn núi Chứa Chan (837 m) bao nhiêu mét?', en: 'From the table, how many metres taller is Phu Luong Peak (2,985 m) than Chua Chan Mountain (837 m)?' },
             answer: 2148, tolerance: 0, unit: { vi: 'm', en: 'm' },
             commonErrors: [
               { value: 3822, feedback: { vi: 'Tìm hơn kém thì trừ: 2 985 − 837 = 2 148 m.', en: 'Subtract 2,985 − 837 = 2,148 m.' } }
@@ -314,7 +314,7 @@
             explain: { vi: '2 985 − 837 = 2 148 (m).', en: '2,985 − 837 = 2,148 m.' } },
 
           { id: 's3mh-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Làm tròn độ cao đỉnh Phu Luông (2 985 m) đến hàng trăm được bao nhiêu mét?', en: 'Round Phu Luong Peak\'s height (2,985 m) to the nearest hundred meters.' },
+            prompt: { vi: 'Làm tròn độ cao đỉnh Phu Luông (2 985 m) đến hàng trăm được bao nhiêu mét?', en: 'Round Phu Luong Peak\'s height (2,985 m) to the nearest hundred metres.' },
             answer: 3000, tolerance: 0, unit: { vi: 'm', en: 'm' },
             commonErrors: [
               { value: 2900, feedback: { vi: 'Chữ số hàng chục là 8 (từ 5 trở lên) nên làm tròn lên: 2 985 ≈ 3 000 m.', en: 'Tens digit is 8 (5 or more), so round up to 3,000 m.' } }

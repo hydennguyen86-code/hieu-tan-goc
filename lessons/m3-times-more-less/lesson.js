@@ -379,10 +379,10 @@
             id: 'm3tm-p5',
             type: 'mcq',
             kind: 'connect',
-            prompt: q('Kết nối bài Nhân, chia trong bảng: Một hộp có 7 chiếc bút màu. Số bút màu ở kệ trưng bày gấp 8 lần số bút trong một hộp. Hỏi kệ trưng bày có bao nhiêu chiếc bút màu?', 'Connecting to Times Tables: One box holds 7 colored pencils. A display shelf holds 8 times as many. How many pencils are on the shelf?'),
+            prompt: q('Kết nối bài Nhân, chia trong bảng: Một hộp có 7 chiếc bút màu. Số bút màu ở kệ trưng bày gấp 8 lần số bút trong một hộp. Hỏi kệ trưng bày có bao nhiêu chiếc bút màu?', 'Connecting to Times Tables: One box holds 7 coloured pencils. A display shelf holds 8 times as many. How many pencils are on the shelf?'),
             figure: {
               svg: figConnectMulDiv(),
-              alt: q('Sơ đồ 8 phần bằng nhau, mỗi phần 7 chiếc bút màu.', 'Bar model showing 8 equal parts of 7 colored pencils each.')
+              alt: q('Sơ đồ 8 phần bằng nhau, mỗi phần 7 chiếc bút màu.', 'Bar model showing 8 equal parts of 7 coloured pencils each.')
             },
             options: [
               {

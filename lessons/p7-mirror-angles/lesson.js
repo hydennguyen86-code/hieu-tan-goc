@@ -307,7 +307,7 @@
           },
           {
             lesson: 'm6-symmetry',
-            note: q('Ôn lại trục đối xứng và tâm đối xứng của hình phẳng (Toán 6).', 'Review axes and centers of symmetry in Maths 6.')
+            note: q('Ôn lại trục đối xứng và tâm đối xứng của hình phẳng (Toán 6).', 'Review axes and centres of symmetry in Maths 6.')
           }
         ]
       },
@@ -328,8 +328,8 @@
             options: [
               { text: q('Vật và mọi ảnh cách đều đỉnh gương, cùng nằm trên đường tròn R.', 'Object and all images lie equally far (R) from the hinge on one circle.'), correct: true, feedback: q('Chính xác! Mỗi phép đối xứng qua gương giữ nguyên khoảng cách R tới đỉnh gương.', 'Correct! Each reflection preserves distance R to the hinge.') },
               { text: q('Mỗi lần phản xạ đẩy ảnh ra xa đỉnh gương gấp đôi ảnh trước đó.', 'Each reflection pushes the next image twice as far from the hinge.'), feedback: q('Gương phẳng đối xứng giữ nguyên khoảng cách tới đỉnh gương bằng R.', 'Plane mirrors reflect symmetrically, keeping distance fixed at R.') },
-              { text: q('Chỉ ảnh phản xạ lẻ nằm trên đường tròn, ảnh chẵn nằm tại đỉnh.', 'Only odd-bounce images sit on the circle while even ones hit center.'), feedback: q('Cả chấm lam (lẻ) và chấm lục (chẵn) đều nằm trên cùng đường tròn R.', 'Both blue (odd) and green (even) dots lie on the same circle R.') },
-              { text: q('Các ảnh xếp dọc một đường thẳng đứng đi qua vật thật ban đầu.', 'All images line up along one vertical straight line through the object.'), feedback: q('Hai gương gặp nhau tại đỉnh nên ảnh xếp quanh đường tròn tâm tại đỉnh.', 'Mirrors meet at a hinge, arranging images around a hinge-centered circle.') }
+              { text: q('Chỉ ảnh phản xạ lẻ nằm trên đường tròn, ảnh chẵn nằm tại đỉnh.', 'Only odd-bounce images sit on the circle while even ones hit centre.'), feedback: q('Cả chấm lam (lẻ) và chấm lục (chẵn) đều nằm trên cùng đường tròn R.', 'Both blue (odd) and green (even) dots lie on the same circle R.') },
+              { text: q('Các ảnh xếp dọc một đường thẳng đứng đi qua vật thật ban đầu.', 'All images line up along one vertical straight line through the object.'), feedback: q('Hai gương gặp nhau tại đỉnh nên ảnh xếp quanh đường tròn tâm tại đỉnh.', 'Mirrors meet at a hinge, arranging images around a hinge-centred circle.') }
             ],
             explain: q('Phép đối xứng qua hai gương cắt nhau tại đỉnh bảo toàn khoảng cách R tới đỉnh, nên vật và mọi ảnh nằm trên cùng đường tròn.', 'Reflections across hinged mirrors preserve distance R to the hinge, placing object and all images on one circle.')
           },
@@ -378,10 +378,10 @@
               'Standing before two 90° mirrors and waving your right hand, how does the middle corner image differ from a single flat mirror?'
             ),
             options: [
-              { text: q('Qua 2 lần phản xạ nên ảnh ở giữa không trông như đảo trái–phải.', 'After 2 reflections, the center image no longer looks reversed.'), correct: true, feedback: q('Chuẩn xác! Hai lần phản xạ khử sự đảo trước–sau của gương đơn.', 'Spot on! Two reflections cancel the single mirror’s front–back reversal.') },
-              { text: q('Gương vuông góc đảo phương đứng nên ảnh ở giữa bị lộn ngược đầu–chân.', 'Right-angle mirrors invert vertically, flipping the center upside down.'), feedback: q('Hai gương dựng thẳng đứng chỉ phản xạ theo phương ngang, không lộn ngược đầu–chân.', 'Vertical mirrors reflect horizontally and never flip head-to-toe.') },
-              { text: q('Ảnh ở giữa vẫn trông như đảo trái–phải y hệt khi soi một gương đơn.', 'The center image still appears left–right reversed like one mirror.'), feedback: q('Ảnh 1 lần phản xạ mới trông như đảo; ảnh góc giữa qua 2 lần nên thuận chiều.', 'Single-bounce images appear reversed; the 2-bounce corner image is unreversed.') },
-              { text: q('Ảnh ở giữa phóng to gấp đôi kích thước thật nhờ ghép hai gương phẳng.', 'The center image doubles in true size by combining two flat mirrors.'), feedback: q('Gương phẳng không phóng đại ảnh; mọi ảnh đều bằng vật thật.', 'Flat mirrors never magnify; every image keeps the object’s true size.') }
+              { text: q('Qua 2 lần phản xạ nên ảnh ở giữa không trông như đảo trái–phải.', 'After 2 reflections, the centre image no longer looks reversed.'), correct: true, feedback: q('Chuẩn xác! Hai lần phản xạ khử sự đảo trước–sau của gương đơn.', 'Spot on! Two reflections cancel the single mirror’s front–back reversal.') },
+              { text: q('Gương vuông góc đảo phương đứng nên ảnh ở giữa bị lộn ngược đầu–chân.', 'Right-angle mirrors invert vertically, flipping the centre upside down.'), feedback: q('Hai gương dựng thẳng đứng chỉ phản xạ theo phương ngang, không lộn ngược đầu–chân.', 'Vertical mirrors reflect horizontally and never flip head-to-toe.') },
+              { text: q('Ảnh ở giữa vẫn trông như đảo trái–phải y hệt khi soi một gương đơn.', 'The centre image still appears left–right reversed like one mirror.'), feedback: q('Ảnh 1 lần phản xạ mới trông như đảo; ảnh góc giữa qua 2 lần nên thuận chiều.', 'Single-bounce images appear reversed; the 2-bounce corner image is unreversed.') },
+              { text: q('Ảnh ở giữa phóng to gấp đôi kích thước thật nhờ ghép hai gương phẳng.', 'The centre image doubles in true size by combining two flat mirrors.'), feedback: q('Gương phẳng không phóng đại ảnh; mọi ảnh đều bằng vật thật.', 'Flat mirrors never magnify; every image keeps the object’s true size.') }
             ],
             explain: q('Ảnh ở chính giữa góc 90° qua 2 lần phản xạ liên tiếp nên khử sự đảo chiều của gương đơn.', 'The 90° corner image bounces twice, cancelling single-mirror reversal.')
           },
@@ -391,13 +391,13 @@
             kind: 'explain',
             prompt: q(
               'Trong thang máy có hai gương song song đối diện nhau, dãy ảnh kéo sâu vào trong nhưng càng sâu càng tối và mờ dần. Nguyên nhân chính là gì?',
-              'In an elevator with two parallel facing mirrors, a deep tunnel of images grows darker and dimmer further in. What is the main cause?'
+              'In a lift with two parallel facing mirrors, a deep tunnel of images grows darker and dimmer further in. What is the main cause?'
             ),
             options: [
               { text: q('Mỗi lần phản xạ mặt gương hấp thụ một phần ánh sáng nên tối dần.', 'Each bounce absorbs part of the light, making deeper images dimmer.'), correct: true, feedback: q('Đúng rồi! Gương thật không phản xạ 100%; hao hụt tích lũy làm ảnh sâu tối dần.', 'Correct! Real mirrors reflect under 100%; accumulated loss dims deeper images.') },
               { text: q('Gương phản xạ đủ 100% ánh sáng nhưng ảnh ở xa tự tối màu đi.', 'Mirrors reflect 100% of light, yet distant images darken on their own.'), feedback: q('Sự tối dần chủ yếu do mặt gương và lớp kính hấp thụ một phần ánh sáng mỗi lần phản xạ.', 'Dimming comes mainly from light absorbed by the glass and coating on each bounce.') },
-              { text: q('Mỗi lần phản xạ làm ảnh nhỏ đi nửa nên mắt không nhận ra màu sắc.', 'Each bounce halves image size so human eyes lose color detail.'), feedback: q('Gương phẳng giữ nguyên kích thước ảnh; ảnh tối đi là do hao hụt ánh sáng.', 'Plane mirrors preserve size; dimming is caused by reflection light loss.') },
-              { text: q('Không khí trong thang máy chặn hết ánh sáng sau đúng 2 lần phản xạ.', 'Air inside the elevator blocks all light after just two bounces.'), feedback: q('Không khí rất trong suốt; hao hụt xảy ra ngay trên mặt phản xạ của gương.', 'Air is very clear; light loss occurs on the mirror surfaces at each bounce.') }
+              { text: q('Mỗi lần phản xạ làm ảnh nhỏ đi nửa nên mắt không nhận ra màu sắc.', 'Each bounce halves image size so human eyes lose colour detail.'), feedback: q('Gương phẳng giữ nguyên kích thước ảnh; ảnh tối đi là do hao hụt ánh sáng.', 'Plane mirrors preserve size; dimming is caused by reflection light loss.') },
+              { text: q('Không khí trong thang máy chặn hết ánh sáng sau đúng 2 lần phản xạ.', 'Air inside the lift blocks all light after just two bounces.'), feedback: q('Không khí rất trong suốt; hao hụt xảy ra ngay trên mặt phản xạ của gương.', 'Air is very clear; light loss occurs on the mirror surfaces at each bounce.') }
             ],
             explain: q('Mỗi lần phản xạ trên gương thực tế đều bị hấp thụ một phần ánh sáng, làm các ảnh sâu tối và mờ dần.', 'Every bounce on a real mirror absorbs some light, making deeper reflections progressively dimmer.')
           }
@@ -431,10 +431,10 @@
               'When turning a kaleidoscope, beads tumble randomly yet the eyepiece always shows a neat symmetric flower. Why?'
             ),
             options: [
-              { text: q('Hệ gương ghép góc đều phản xạ lặp cụm cườm thật quanh 360°.', 'Evenly angled mirrors reflect the real bead pile around 360°.'), correct: true, feedback: q('Đúng rồi! Cụm cườm ngẫu nhiên được nhân bản đối xứng sang mọi phần quạt quanh tâm.', 'Correct! Reflections copy the single random cluster symmetrically around the center.') },
+              { text: q('Hệ gương ghép góc đều phản xạ lặp cụm cườm thật quanh 360°.', 'Evenly angled mirrors reflect the real bead pile around 360°.'), correct: true, feedback: q('Đúng rồi! Cụm cườm ngẫu nhiên được nhân bản đối xứng sang mọi phần quạt quanh tâm.', 'Correct! Reflections copy the single random cluster symmetrically around the centre.') },
               { text: q('Các hạt cườm tự trượt vào các rãnh đối xứng khắc sẵn ở đáy ống.', 'The beads slide into symmetric grooves pre-cut at the tube base.'), feedback: q('Ngăn đựng cườm phẳng không có rãnh; chính hệ gương tạo ra sự đối xứng.', 'The chamber has no grooves; the angled mirrors create the symmetry.') },
               { text: q('Hạt cườm được dán cố định sẵn thành 6 cụm giống nhau ở đáy ống.', 'Beads are glued down into 6 identical clusters at the bottom.'), feedback: q('Hạt cườm rơi tự do nên mỗi lần xoay lại tạo ra một hoa văn mới.', 'Beads move freely, forming a new symmetric pattern on every turn.') },
-              { text: q('Đầu ống ngắm dùng tấm kính màu in sẵn họa tiết 6 cánh cố định.', 'The eyepiece uses colored glass pre-printed with 6 fixed petals.'), feedback: q('Đầu ngắm chỉ là kính trong; hoa văn đổi theo hạt cườm nhờ phản xạ gương.', 'The eyepiece is clear glass; reflections of moving beads make the changing flower.') }
+              { text: q('Đầu ống ngắm dùng tấm kính màu in sẵn họa tiết 6 cánh cố định.', 'The eyepiece uses coloured glass pre-printed with 6 fixed petals.'), feedback: q('Đầu ngắm chỉ là kính trong; hoa văn đổi theo hạt cườm nhờ phản xạ gương.', 'The eyepiece is clear glass; reflections of moving beads make the changing flower.') }
             ],
             explain: q('Hệ gương ghép góc đều phản xạ lặp lại cụm cườm thật sang mọi phần quạt quanh 360°.', 'Angled mirrors reflect the single random cluster into every wedge around 360°.')
           },
@@ -442,7 +442,7 @@
             id: 'p7ma-a3',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q('Ghép góc 120°: hạt cườm ở chính giữa cho 2 ảnh, dịch sang bên lại cho 3 ảnh. Góc nào giữ số ảnh không đổi dù hạt nằm ở đâu?', 'At 120°, a centered bead gives 2 images, but 3 when it moves aside. Which angle keeps the count the same wherever the bead sits?'),
+            prompt: q('Ghép góc 120°: hạt cườm ở chính giữa cho 2 ảnh, dịch sang bên lại cho 3 ảnh. Góc nào giữ số ảnh không đổi dù hạt nằm ở đâu?', 'At 120°, a centred bead gives 2 images, but 3 when it moves aside. Which angle keeps the count the same wherever the bead sits?'),
             options: [
               { text: q('15°', '15°'), correct: true, feedback: q('Đúng! 360° chia cho 15° được 24, là số chẵn nên số ảnh không đổi.', 'Right! 360° ÷ 15° = 24, an even number, so the count stays the same.') },
               { text: q('24°', '24°'), feedback: q('Chia 360° cho 24° rồi xem thương là số chẵn hay số lẻ.', 'Divide 360° by 24° and check whether the result is even or odd.') },
@@ -473,7 +473,7 @@
           { id: 'p7ma-r1', front: q('Công thức n = 360° / θ − 1 đúng cho mọi vị trí vật khi nào?', 'When does n = 360° / θ − 1 hold for every object position?'), back: q('Chỉ khi 360° / θ là số chẵn (90°, 60°, 45°, 30°); trừ 1 phần chứa vật thật.', 'Only when 360° / θ is an even integer (90°, 60°, 45°, 30°); minus 1 for the object.') },
           { id: 'p7ma-r2', front: q('Khép góc hai gương phẳng nhỏ dần thì số ảnh đổi thế nào?', 'How does image count change as you close two flat mirrors?'), back: q('Số ảnh tăng lên vì vòng 360° chia được nhiều phần quạt đối xứng hơn.', 'Image count increases as 360° splits into more symmetric wedges.') },
           { id: 'p7ma-r3', front: q('Vì sao vật thật và mọi ảnh trong hai gương ghép góc cùng nằm trên một đường tròn?', 'Why do the object and all images in angled mirrors lie on one circle?'), back: q('Vì mỗi phép đối xứng qua gương giữ nguyên khoảng cách tới đỉnh ghép gương.', 'Because each reflection across a mirror preserves distance to the hinge.') },
-          { id: 'p7ma-r4', front: q('Ảnh ở giữa trong hai gương vuông góc 90° có trông như đảo trái–phải không?', 'Does the center image in 90° mirrors appear left–right reversed?'), back: q('Không, vì qua 2 lần phản xạ liên tiếp nên khử sự đảo chiều của gương đơn.', 'No, because 2 successive reflections cancel the single mirror’s reversal.') },
+          { id: 'p7ma-r4', front: q('Ảnh ở giữa trong hai gương vuông góc 90° có trông như đảo trái–phải không?', 'Does the centre image in 90° mirrors appear left–right reversed?'), back: q('Không, vì qua 2 lần phản xạ liên tiếp nên khử sự đảo chiều của gương đơn.', 'No, because 2 successive reflections cancel the single mirror’s reversal.') },
           { id: 'p7ma-r5', front: q('Vì sao dãy ảnh trong hai gương song song càng sâu càng tối dần?', 'Why do deeper images between parallel mirrors grow dimmer?'), back: q('Vì mỗi lần phản xạ mặt gương thực tế đều hấp thụ một phần ánh sáng.', 'Because real mirrors absorb part of the light at every reflection.') }
         ]
       }

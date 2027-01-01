@@ -252,7 +252,7 @@
           'Why can water dissolve many minerals and nutrients for transport inside organisms?',
           [
             o('Vì phân tử nước có tính phân cực', 'Because water molecules are polar', 'Tính phân cực giúp phân tử nước liên kết và hoà tan được nhiều chất.', 'Polarity allows water molecules to attract and dissolve many substances.', true),
-            o('Vì nước không màu và không mùi', 'Because water is colorless and odorless', 'Không màu, không mùi không quyết định khả năng hoà tan của nước.', 'Being colorless and odorless does not cause water’s dissolving power.'),
+            o('Vì nước không màu và không mùi', 'Because water is colourless and odourless', 'Không màu, không mùi không quyết định khả năng hoà tan của nước.', 'Being colourless and odorless does not cause water’s dissolving power.'),
             o('Vì nước chỉ cấu tạo từ nguyên tố oxygen', 'Because water contains only oxygen', 'Nước được cấu tạo từ hai nguyên tố là hydrogen và oxygen.', 'Water is made of two elements: hydrogen and oxygen.'),
             o('Vì nước luôn ở thể rắn trong tế bào', 'Because water stays solid inside cells', 'Trong cơ thể sống, nước chủ yếu ở thể lỏng để hoà tan và vận chuyển chất.', 'Water stays liquid in living cells so it can transport dissolved substances.')
           ],
@@ -283,7 +283,7 @@
           'Trimming some leaves reduces transpiration and prevents wilting while roots recover.'),
         q('hk7-15', 'real-world', 'b7-water-nutrients',
           'Ở bệnh viện, trẻ bị tiêu chảy mất nhiều nước được cho uống dung dịch bù nước oresol. Vì sao mất nước nặng rất nguy hiểm?',
-          'At a hospital, a child with diarrhea is given oral rehydration solution. Why is severe water loss dangerous?',
+          'At a hospital, a child with diarrhoea is given oral rehydration solution. Why is severe water loss dangerous?',
           [
             o('Rối loạn trao đổi chất, vận chuyển chất và điều hoà thân nhiệt', 'Disrupts metabolism, transport, and body temperature control', 'Nước chiếm phần lớn cơ thể, làm dung môi, vận chuyển chất và điều hoà nhiệt.', 'Water is vital for metabolism, transport, and regulating body temperature.', true),
             o('Làm xương lập tức biến thành chất lỏng', 'Causes bones to immediately turn liquid', 'Mất nước không làm tan xương mà làm rối loạn trao đổi chất và tuần hoàn.', 'Dehydration disrupts metabolism and blood circulation, not liquefying bones.'),
@@ -336,10 +336,10 @@
           figFrog),
         q('hk7-19', 'real-world', 'b7-growth',
           'Trên ruộng lúa, bà con bón phân cân đối theo từng giai đoạn đẻ nhánh và làm đòng. Biện pháp này tác động vào nhân tố nào?',
-          'Rice farmers apply balanced fertilizer at tillering and heading stages. Which growth factor are they managing?',
+          'Rice farmers apply balanced fertiliser at tillering and heading stages. Which growth factor are they managing?',
           [
-            o('Chất dinh dưỡng', 'Nutrients', 'Phân bón cung cấp chất khoáng cần thiết giúp cây lúa sinh trưởng, phát triển tốt.', 'Fertilizer supplies mineral nutrients needed for healthy rice growth.', true),
-            o('Từ trường của đất ruộng', 'Magnetic field of the soil', 'Phân bón cung cấp chất dinh dưỡng, không tạo ra từ trường.', 'Fertilizer supplies nutrients, not a magnetic field.'),
+            o('Chất dinh dưỡng', 'Nutrients', 'Phân bón cung cấp chất khoáng cần thiết giúp cây lúa sinh trưởng, phát triển tốt.', 'Fertiliser supplies mineral nutrients needed for healthy rice growth.', true),
+            o('Từ trường của đất ruộng', 'Magnetic field of the soil', 'Phân bón cung cấp chất dinh dưỡng, không tạo ra từ trường.', 'Fertiliser supplies nutrients, not a magnetic field.'),
             o('Tập tính bẩm sinh của cây lúa', 'Innate behaviour of rice', 'Thực vật không có tập tính; bón phân tác động vào dinh dưỡng.', 'Plants do not have behaviours; fertilizing adjusts nutrition.'),
             o('Độ dài ngày và đêm trong năm', 'Day and night length', 'Bón phân không làm thay đổi thời gian chiếu sáng của Mặt Trời.', 'Fertilizing does not change daylight duration.')
           ],

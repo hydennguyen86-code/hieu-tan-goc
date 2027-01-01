@@ -734,7 +734,7 @@
   "h": 225,
   "alt": {
    "vi": "Một chú chim rừng nhỏ nhiều màu bị nhốt trong chiếc lồng tre tròn đặt trên sạp gỗ ở chợ.",
-   "en": "A small colorful wild forest bird sitting inside a small round bamboo cage on a wooden stall at a market."
+   "en": "A small colourful wild forest bird sitting inside a small round bamboo cage on a wooden stall at a market."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

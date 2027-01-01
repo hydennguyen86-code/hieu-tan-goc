@@ -5,18 +5,18 @@
 
   var CARDS = [
     { id: 'ong-noi', side: 'paternal', vi: 'Ông nội (bố của bố)', en: 'Paternal grandfather (dad’s dad)' },
-    { id: 'ba-noi', side: 'paternal', vi: 'Bà nội (mẹ của bố)', en: 'Paternal grandmother (dad’s mom)' },
+    { id: 'ba-noi', side: 'paternal', vi: 'Bà nội (mẹ của bố)', en: 'Paternal grandmother (dad’s mum)' },
     { id: 'co', side: 'paternal', vi: 'Cô (em gái của bố)', en: 'Aunt Co (dad’s younger sister)' },
     { id: 'chu', side: 'paternal', vi: 'Chú (em trai của bố)', en: 'Uncle Chu (dad’s younger brother)' },
-    { id: 'ong-ngoai', side: 'maternal', vi: 'Ông ngoại (bố của mẹ)', en: 'Maternal grandfather (mom’s dad)' },
-    { id: 'ba-ngoai', side: 'maternal', vi: 'Bà ngoại (mẹ của mẹ)', en: 'Maternal grandmother (mom’s mom)' },
-    { id: 'di', side: 'maternal', vi: 'Dì (em gái của mẹ)', en: 'Aunt Di (mom’s younger sister)' },
-    { id: 'cau', side: 'maternal', vi: 'Cậu (em trai của mẹ)', en: 'Uncle Cau (mom’s younger brother)' }
+    { id: 'ong-ngoai', side: 'maternal', vi: 'Ông ngoại (bố của mẹ)', en: 'Maternal grandfather (mum’s dad)' },
+    { id: 'ba-ngoai', side: 'maternal', vi: 'Bà ngoại (mẹ của mẹ)', en: 'Maternal grandmother (mum’s mum)' },
+    { id: 'di', side: 'maternal', vi: 'Dì (em gái của mẹ)', en: 'Aunt Di (mum’s younger sister)' },
+    { id: 'cau', side: 'maternal', vi: 'Cậu (em trai của mẹ)', en: 'Uncle Cau (mum’s younger brother)' }
   ];
 
   var TASKS = [
     { id: 't-paternal', text: { vi: 'Xếp đủ 4 thẻ họ nội (bên bố)', en: 'Sort all 4 dad’s-side relative cards' } },
-    { id: 't-maternal', text: { vi: 'Xếp đủ 4 thẻ họ ngoại (bên mẹ)', en: 'Sort all 4 mom’s-side relative cards' } },
+    { id: 't-maternal', text: { vi: 'Xếp đủ 4 thẻ họ ngoại (bên mẹ)', en: 'Sort all 4 mum’s-side relative cards' } },
     { id: 't-all', text: { vi: 'Hoàn thành cả sơ đồ họ hàng không nhầm thẻ nào', en: 'Complete the whole chart with zero mistakes' } }
   ];
 

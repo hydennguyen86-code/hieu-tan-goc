@@ -83,7 +83,7 @@
         'A vehicle travels at 54 km/h (15 m/s). If the driver glances at a phone for 2 s before braking, it travels a long distance first (illustrative).'),
       draw: function () { return drawRoad(54, 2, false); },
       alt: B('Thanh đường chia vạch mỗi 10 m thể hiện xe 54 km/h đi được 30 m trong 2 giây trước khi kịp đạp phanh.',
-        'Road scale marked every 10 m showing a 54 km/h vehicle traveling 30 m in 2 s before braking.')
+        'Road scale marked every 10 m showing a 54 km/h vehicle travelling 30 m in 2 s before braking.')
     },
     predict: {
       question: B('Giữ nguyên thời gian phản ứng, nếu tốc độ xe tăng gấp đôi thì quãng đường đi trong lúc phản ứng thay đổi thế nào?',

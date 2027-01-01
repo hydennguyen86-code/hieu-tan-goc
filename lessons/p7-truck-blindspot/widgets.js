@@ -43,7 +43,7 @@
     { id: 'front', code: 'A', x: 160, y: 24, vi: 'A: Sát đầu xe', en: 'A: Front bumper' },
     { id: 'beside', code: 'B', x: 241, y: 170, vi: 'B: Sát hông phải', en: 'B: Close to its right side' },
     { id: 'rear', code: 'D', x: 160, y: 252, vi: 'D: Sát đuôi xe', en: 'D: Right behind rear' },
-    { id: 'safe', code: 'C', x: 346, y: 206, vi: 'C: Trên vỉa hè, ngoài tầm rẽ', en: 'C: On sidewalk, outside turn' }
+    { id: 'safe', code: 'C', x: 346, y: 206, vi: 'C: Trên vỉa hè, ngoài tầm rẽ', en: 'C: On pavement, outside turn' }
   ];
 
   function checkVisibleSpot(posId) {
@@ -122,7 +122,7 @@
           symBtn.disabled = false;
           feedback.appendChild(ui.bi({
             vi: 'Đúng! Điểm C trên vỉa hè nằm trong nón gương phải và ngoài tầm rẽ. Hãy bấm thêm A, B, D để so sánh vùng mù.',
-            en: 'Right! Spot C on the sidewalk is inside the right mirror cone and outside the turn sweep. Now click A, B, and D to compare blind spots.'
+            en: 'Right! Spot C on the pavement is inside the right mirror cone and outside the turn sweep. Now click A, B, and D to compare blind spots.'
           }, 'span'));
           finished = 'find-visible';
         } else {
@@ -136,7 +136,7 @@
         var vis = inMirrorCone(pos.x, pos.y);
         feedback.appendChild(ui.bi({
           vi: pos.vi + ': ' + (vis ? 'nằm TRONG vùng gương phải. Tài xế có thể thấy con nếu đang nhìn gương. Con vẫn chờ trên vỉa hè.' : 'nằm trong VÙNG MÙ nguy hiểm (tuyệt đối không đứng chờ).'),
-          en: pos.en + ': ' + (vis ? 'INSIDE the right mirror view. The driver can see you if they are looking. Still wait on the sidewalk.' : 'in a dangerous BLIND SPOT (never wait here).')
+          en: pos.en + ': ' + (vis ? 'INSIDE the right mirror view. The driver can see you if they are looking. Still wait on the pavement.' : 'in a dangerous BLIND SPOT (never wait here).')
         }, 'span'));
         if (Object.keys(state.inspected).length >= 3) {
           finished = 'inspect-zones';
@@ -158,7 +158,7 @@
       /* Roadway and sidewalk */
       svg.appendChild(S.el('rect', { x: 86, y: 4, width: 212, height: 278, fill: '#f1f5f9' }));
       svg.appendChild(S.el('rect', { x: 298, y: 4, width: 98, height: 278, rx: 8, fill: '#ecfdf5', stroke: '#86efac', 'stroke-width': 1.5 }));
-      addBiText(S, svg, 347, 84, 'Vỉa hè', 'Sidewalk', { size: 21, weight: 800, fill: '#15803d' });
+      addBiText(S, svg, 347, 84, 'Vỉa hè', 'Pavement', { size: 21, weight: 800, fill: '#15803d' });
 
       if (state.unlocked) {
         var xL = rayXAtY(MIRROR_X1, 274);
@@ -222,7 +222,7 @@
         var count = Object.keys(state.inspected).length;
         readout.appendChild(ui.bi({
           vi: 'Đã kiểm tra ' + count + '/4 điểm quanh xe (xanh = trong nón gương trên vỉa hè, đỏ = vùng mù).',
-          en: 'Inspected ' + count + '/4 spots around the truck (green = in mirror cone on sidewalk, red = blind spot).'
+          en: 'Inspected ' + count + '/4 spots around the truck (green = in mirror cone on pavement, red = blind spot).'
         }, 'span'));
       }
       svgWrap.appendChild(svg);

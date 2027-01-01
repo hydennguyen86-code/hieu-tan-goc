@@ -863,7 +863,7 @@
   "h": 225,
   "alt": {
    "vi": "Một nhúm đinh sắt màu xám bóng đặt cạnh một thanh sắt đặc màu xám đậm trên mặt bàn gỗ sạch.",
-   "en": "A small pile of shiny gray iron nails next to a solid dark gray iron bar on a clean wooden workbench."
+   "en": "A small pile of shiny grey iron nails next to a solid dark grey iron bar on a clean wooden workbench."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

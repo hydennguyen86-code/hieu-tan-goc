@@ -841,7 +841,7 @@
   "h": 225,
   "alt": {
    "vi": "Một học sinh THCS Việt Nam đang cúi nhìn vào kính hiển vi quang học trên bàn thí nghiệm gỗ, có đặt một miếng giấy nhôm bạc nhỏ trên mâm kính.",
-   "en": "A Vietnamese middle school student looking into a light microscope on a wooden lab desk with a small piece of silver aluminum foil on the stage."
+   "en": "A Vietnamese middle school student looking into a light microscope on a wooden lab desk with a small piece of silver aluminium foil on the stage."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

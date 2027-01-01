@@ -39,7 +39,7 @@
       '<text x="' + xB + '" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">B</text>' +
       '<text x="' + ((xA + xM) / 2) + '" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="' + ORANGE + '">4 cm</text>' +
       '<text x="' + ((xM + xB) / 2) + '" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="' + BLUE + '">8 cm</text>' +
-      t(200, 174, 'ĐÈN TREO LỆCH', 'LANTERN OFF-CENTER', { size: 22, weight: 800, fill: ORANGE, anchor: 'middle' }),
+      t(200, 174, 'ĐÈN TREO LỆCH', 'LANTERN OFF-CENTRE', { size: 22, weight: 800, fill: ORANGE, anchor: 'middle' }),
       242
     );
   }
@@ -208,7 +208,7 @@
         ),
         figure: {
           svg: figHook(),
-          alt: q('Thanh tre AB dài 12 cm, điểm M nằm trên thanh cách A 4 cm và cách B 8 cm, treo đèn bị lệch.', 'A 12 cm stick AB with point M at 4 cm from A and 8 cm from B, making the lantern hang off-center.')
+          alt: q('Thanh tre AB dài 12 cm, điểm M nằm trên thanh cách A 4 cm và cách B 8 cm, treo đèn bị lệch.', 'A 12 cm stick AB with point M at 4 cm from A and 8 cm from B, making the lantern hang off-centre.')
         },
         prompt: q('Điểm M đã phải là trung điểm của đoạn AB chưa?', 'Is point M the midpoint of segment AB?'),
         options: [

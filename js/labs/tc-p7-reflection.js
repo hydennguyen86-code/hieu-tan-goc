@@ -105,7 +105,7 @@
       options: [
         B('Sai: góc tới và góc phản xạ đo giữa tia sáng với đường pháp tuyến, không đo với mặt gương', 'Wrong: incident and reflected angles are measured from the normal line, not the mirror surface'),
         B('Đúng: góc tới là góc giữa tia tới với mặt gương còn góc phản xạ ở phía đối xứng', 'Right: the incident angle is between the ray and the mirror, with reflection symmetric'),
-        B('Chỉ đúng khi chiếu tia sáng tới gương phẳng bằng đèn pin đặt sát mặt bàn', 'Only right when shining a flashlight flat along the table toward the mirror')
+        B('Chỉ đúng khi chiếu tia sáng tới gương phẳng bằng đèn pin đặt sát mặt bàn', 'Only right when shining a torch flat along the table toward the mirror')
       ],
       answer: 0
     },

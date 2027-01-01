@@ -127,7 +127,7 @@
           drawClock(200, 140, 72, 465, 'base'));
       },
       alt: B('Mặt đồng hồ kim chỉ 7 giờ 45: kim giờ gần số 8, kim phút chỉ số 9.',
-        'An analog clock showing 7:45: hour hand near 8, minute hand pointing to 9.')
+        'An analogue clock showing 7:45: hour hand near 8, minute hand pointing to 9.')
     },
     predict: {
       question: B('7 giờ 45 cộng thêm 30 phút thì thành mấy giờ?',
@@ -271,7 +271,7 @@
             drawClock(200, 140, 72, 650, 'q3-start'));
         },
         alt: B('Đồng hồ kim chỉ lúc bắt đầu là 10 giờ 50: kim giờ gần số 11, kim phút chỉ số 10.',
-          'An analog clock showing the start time 10:50: hour hand near 11, minute hand pointing to 10.'),
+          'An analogue clock showing the start time 10:50: hour hand near 11, minute hand pointing to 10.'),
         options: [
           { text: B('11 giờ 10', '11:10') },
           { text: B('10 giờ 70', '10:70'),

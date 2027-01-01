@@ -859,7 +859,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"32\" width=\"144\" height=\"144\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"116\" y1=\"176\" x2=\"260\" y2=\"32\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"188\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1 m</text><text x=\"84\" y=\"110\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1 m</text><text x=\"322\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">√2 m</text></svg>",
    "alt": {
     "vi": "Viên gạch vuông cạnh 1 m tô đậm đường chéo ghi √2 m.",
-    "en": "1 m square tile with a bold diagonal labeled √2 m."
+    "en": "1 m square tile with a bold diagonal labelled √2 m."
    }
   }
  }

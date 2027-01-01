@@ -123,7 +123,7 @@
     rootEl.appendChild(wRow);
     rootEl.appendChild(hRow);
     rootEl.appendChild(readout);
-    rootEl.appendChild(ui.bi({ vi: '2. Bể dài 5 dm, rộng 3 dm, mực nước 3 dm chứa bao nhiêu lít?', en: '2. How many liters in a 5 × 3 × 3 dm tank?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '2. Bể dài 5 dm, rộng 3 dm, mực nước 3 dm chứa bao nhiêu lít?', en: '2. How many litres in a 5 × 3 × 3 dm tank?' }, 'div'));
     rootEl.appendChild(q1Row);
     rootEl.appendChild(q1Msg);
     rootEl.appendChild(ui.bi({ vi: '3. Trong hai bể 36 lít, bể nào có mặt thoáng lớn hơn?', en: '3. Between two 36 L tanks, which has larger surface area?' }, 'div'));

@@ -45,14 +45,14 @@
         { id: 'splash', safe: false, text: q('Té nước ướt hết sàn nhà', 'Splash water all over the floor'),
           reason: q('Nguy hiểm! Sàn ướt rất trơn, bạn đi vào sau dễ trượt ngã.', 'Unsafe! A wet floor is slippery and makes the next student fall.') },
         { id: 'skip-wash', safe: false, text: q('Đi ra luôn không xả nước', 'Leave without flushing or washing'),
-          reason: q('Mất vệ sinh! Không xả nước gây mùi hôi và lây vi khuẩn cho mọi người.', 'Unsanitary! Not flushing creates bad odors and spreads germs.') }
+          reason: q('Mất vệ sinh! Không xả nước gây mùi hôi và lây vi khuẩn cho mọi người.', 'Unsanitary! Not flushing creates bad odours and spreads germs.') }
       ]
     },
     {
       id: 'classroom',
       name: q('Lớp học', 'Classroom'),
       choices: [
-        { id: 'tidy-bin', safe: true, text: q('Bỏ rác đúng thùng, ngồi xa cửa sổ', 'Use trash bin, stay back from window'),
+        { id: 'tidy-bin', safe: true, text: q('Bỏ rác đúng thùng, ngồi xa cửa sổ', 'Use rubbish bin, stay back from window'),
           reason: q('Sạch và an toàn! Lớp gọn gàng và không leo trèo cửa sổ tầng cao.', 'Clean and safe! A tidy room and staying off windowsills keep everyone safe.') },
         { id: 'lean-window', safe: false, text: q('Chồm người ra ngoài cửa sổ tầng 2', 'Lean out of the second-floor window'),
           reason: q('Rất nguy hiểm! Con lùi lại, đứng xa cửa sổ nhé.', 'Very unsafe! Step back and stay away from the window.') },

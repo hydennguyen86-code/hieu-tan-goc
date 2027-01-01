@@ -457,7 +457,7 @@
       id: "tnxh3-kh-nha-sach-phong-chay", title: {"vi":"TNXH 3 · Ghép hai bài: nhà sạch và phòng cháy","en":"Science 3 · Two lessons in one: a clean home and fire safety"}, goal: GOAL,
       levels: [
         lv("s3-hh-mosquito", "Nước đọng và muỗi", "Standing water and mosquitoes"),
-        lv("s3-hh-clean", "Phân loại rác, rửa tay", "Sorting trash, washing hands"),
+        lv("s3-hh-clean", "Phân loại rác, rửa tay", "Sorting rubbish, washing hands"),
         lv("s3-fs-hazard", "Nguy cơ cháy trong nhà", "Fire hazards at home"),
         lv("s3-fs-escape", "Thoát nạn khi có khói", "Escaping smoke")
       ],

@@ -228,7 +228,7 @@
               id: 's5bs-c2',
               type: 'mcq',
               kind: 'explain',
-              prompt: b('Bố dặn giữ kín món quà tặng mẹ tới tối. Người khác dặn giấu mãi chuyện làm con sợ. Con làm gì?', 'Dad asks you to keep Mom’s gift secret until tonight. Someone else tells you to always hide something that scares you. What do you do?'),
+              prompt: b('Bố dặn giữ kín món quà tặng mẹ tới tối. Người khác dặn giấu mãi chuyện làm con sợ. Con làm gì?', 'Dad asks you to keep Mum’s gift secret until tonight. Someone else tells you to always hide something that scares you. What do you do?'),
               options: [
                 opt('Giữ kín cả hai chuyện vì con đã lỡ hứa rồi', 'Keep both secret because you already promised', 'Chuyện làm con sợ thì không cần giữ lời hứa. Con kể ngay cho người lớn tin cậy; đó không bao giờ là lỗi của con.', 'You never have to keep a promise about something that scares you. Tell a trusted adult right away; it is never your fault.'),
                 opt('Giữ kín chuyện quà, kể ngay chuyện làm con sợ', 'Keep the gift secret, tell about the scary thing', 'Đúng. Món quà là bí mật vui, tối nay mọi người sẽ biết. Chuyện làm con sợ thì kể cho người lớn tin cậy, kể tiếp tới khi được giúp.', 'Right. The gift is a good secret that everyone will know tonight. Tell a trusted adult about the scary thing, and keep telling until you are helped.', true),
@@ -264,7 +264,7 @@
               opt('An đúng, chỉ cần tránh xa người lạ là đủ', 'An is right; just avoiding strangers is enough', 'Tránh người lạ là tốt nhưng chưa đủ: người quen cũng phải tôn trọng cơ thể con; thấy khó chịu con cứ nói không và kể bố mẹ.', 'Avoiding strangers helps, yet people you know must also respect your body; say no and tell parents if uneasy.'),
               opt('Con nên tránh nói chuyện với tất cả thầy cô và họ hàng', 'You should stop talking to all teachers and relatives', 'Không cần sợ mọi người; con chỉ cần nhớ quy tắc ranh giới và giữ danh sách 5 người đáng tin cậy để kể khi cần.', 'No need to fear everyone; just know your boundaries and your 5 trusted adults to talk to anytime.')
             ],
-            explain: b('Người làm hại không chỉ là người lạ mà có thể là người quen; con luôn có quyền nói không, rời đi và kể với người đáng tin.', 'Unsafe behavior can come from people you know too; always say no, leave and tell a trusted adult.')
+            explain: b('Người làm hại không chỉ là người lạ mà có thể là người quen; con luôn có quyền nói không, rời đi và kể với người đáng tin.', 'Unsafe behaviour can come from people you know too; always say no, leave and tell a trusted adult.')
           },
           {
             id: 's5bs-p2',
@@ -354,7 +354,7 @@
             id: 's5bs-a3',
             type: 'open',
             kind: 'real-world',
-            prompt: b('Con hãy lập danh sách 3–5 người lớn đáng tin cậy của mình (chỉ nêu vai trò như bố, mẹ, thầy cô, không ghi tên thật hay số điện thoại) và viết 2 câu ngắn con sẽ nói khi cần nhờ họ giúp đỡ.', 'List 3–5 trusted adults by role only (e.g., mom, dad, teacher—no real names or phone numbers) and write 2 short sentences you could say when asking them for help.'),
+            prompt: b('Con hãy lập danh sách 3–5 người lớn đáng tin cậy của mình (chỉ nêu vai trò như bố, mẹ, thầy cô, không ghi tên thật hay số điện thoại) và viết 2 câu ngắn con sẽ nói khi cần nhờ họ giúp đỡ.', 'List 3–5 trusted adults by role only (e.g., mum, dad, teacher—no real names or phone numbers) and write 2 short sentences you could say when asking them for help.'),
             points: [
               b('Nêu được 3–5 vai trò người lớn đáng tin cậy trong gia đình hoặc nhà trường.', 'Names 3–5 trusted adult roles from family or school (no real names or phone numbers).'),
               b('Viết được lời nhờ giúp rõ ràng, bình tĩnh khi bản thân hoặc bạn bè thấy bất an.', 'Writes a clear, calm request for help when self or a friend feels unsafe.'),
@@ -362,7 +362,7 @@
             ],
             model: b(
               '5 người lớn đáng tin của con: bố, mẹ, bà ngoại, cô giáo chủ nhiệm, cô y tế trường. Nếu cần giúp con sẽ nói: "Thưa mẹ/cô, con có chuyện làm con thấy rất lo và không an toàn. Con cần mẹ/cô nghe và giúp con ngay ạ."',
-              'My 5 trusted adults: mom, dad, grandmother, homeroom teacher, school nurse. If I need help I will say: "Mom/Teacher, something happened that makes me feel scared and unsafe. Please listen and help me right now."'
+              'My 5 trusted adults: mum, dad, grandmother, homeroom teacher, school nurse. If I need help I will say: "Mum/Teacher, something happened that makes me feel scared and unsafe. Please listen and help me right now."'
             ),
             explain: b('Có sẵn bàn tay tin cậy và câu mở lời, con dễ nhờ giúp hơn. Khi thấy không an toàn, con nói không, rời đi rồi kể cho người lớn tin cậy, kể tiếp tới khi được giúp. Con cũng có thể gọi 111 (miễn phí, 24/7); nguy hiểm khẩn cấp gọi 113. Không bao giờ là lỗi của con.', 'With your trusted hand and words ready, asking for help is easier. When something is not safe, say no, leave and tell a trusted adult, and keep telling until you are helped. You can also call 111 (free, 24/7); in immediate danger call 113. It is never your fault.')
           }

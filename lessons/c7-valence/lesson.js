@@ -615,7 +615,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"312\" height=\"172\" rx=\"18\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#166534\">CO(NH₂)₂</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">KLPT = 60 · 2N = 28</text><text class=\"en\" x=\"200\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Molecular mass = 60 · 2N = 28</text></g><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">% N = ?</text></svg>",
    "alt": {
     "vi": "Bao phân đạm urê ghi CO(NH2)2, KLPT 60 amu, 2 nguyên tử N (28 amu), hỏi % N.",
-    "en": "Urea fertilizer sack CO(NH2)2, mass 60 amu, 2 N atoms (28 amu), asking % N."
+    "en": "Urea fertiliser sack CO(NH2)2, mass 60 amu, 2 N atoms (28 amu), asking % N."
    }
   }
  },
@@ -777,7 +777,7 @@
   "h": 225,
   "alt": {
    "vi": "Hai cục đá quặng sắt hematite sần sùi màu nâu đỏ sẫm ánh xám kim loại đặt trên khay gỗ sạch dưới ánh sáng tự nhiên.",
-   "en": "Two rough chunks of dark reddish-brown metallic gray hematite iron ore rock resting on a clean wooden tray in natural light."
+   "en": "Two rough chunks of dark reddish-brown metallic grey hematite iron ore rock resting on a clean wooden tray in natural light."
   }
  },
  {
@@ -786,7 +786,7 @@
   "h": 225,
   "alt": {
    "vi": "Vài cục than đen sần sùi đặt bên trong một chiếc bếp đất nhỏ màu xám trên nền gạch, ngay cạnh một ô cửa sổ gỗ đang đóng kín.",
-   "en": "Several rough black lumps of charcoal inside a small round gray clay stove on a tiled floor beside a closed wooden window."
+   "en": "Several rough black lumps of charcoal inside a small round grey clay stove on a tiled floor beside a closed wooden window."
   }
  },
  {

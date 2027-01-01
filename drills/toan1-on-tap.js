@@ -19,7 +19,7 @@
     var right = options[0], list = options.slice(1);
     right.correct = true;
     list.splice(at, 0, right);
-    var x = { id: id, type: 'mcq', kind: kind, level: id.replace(/-(de|tt)\d$/, ''), review: review, prompt: { vi: pVi, en: pEn }, options: list, explain: { vi: eVi, en: eEn } };
+    var x = { id: id, type: 'mcq', kind: kind, level: id.replace(/-(de|tt)\d+$/, ''), review: review, prompt: { vi: pVi, en: pEn }, options: list, explain: { vi: eVi, en: eEn } };
     if (figure) x.figure = figure;
     return x;
   }

@@ -270,7 +270,7 @@
             kind: 'model',
             text: q(
               'Ghi chú: Số đo dây cờ là ví dụ giả sử, vận dụng bài toán nhiều bước tính (Chương trình GDPT 2018 lớp 4; bài Biểu thức chứa chữ).',
-              'Note: Flag sizes are assumed examples using multi-step math (2018 Grade 4 curriculum; Expressions lesson).'
+              'Note: Flag sizes are assumed examples using multi-step maths (2018 Grade 4 curriculum; Expressions lesson).'
             )
           },
           {

@@ -127,7 +127,7 @@
       options: [
         B('Đường dốc hơn là đi nhanh hơn', 'A steeper line means moving faster'),
         B('Đường dốc hơn là đang leo dốc', 'A steeper line means riding uphill'),
-        B('Đường dốc hơn là đi được lâu hơn', 'A steeper line means traveling longer')
+        B('Đường dốc hơn là đi được lâu hơn', 'A steeper line means travelling longer')
       ],
       answer: 0
     },
@@ -185,7 +185,7 @@
       title: B('Độ dốc là tốc độ, đoạn nằm ngang là đứng yên', 'Slope shows speed; a horizontal segment means standing still'),
       lines: [
         B('Đồ thị quãng đường – thời gian không vẽ hình con đường lên hay xuống dốc; nó biểu diễn quãng đường đi được theo thời gian.',
-          'A distance-time graph is not a picture of a hill; it plots distance traveled against elapsed time.'),
+          'A distance-time graph is not a picture of a hill; it plots distance travelled against elapsed time.'),
         B('Trong cùng một khoảng thời gian, vật đi nhanh hơn tăng quãng đường nhiều hơn nên đoạn đồ thị dốc hơn.',
           'Over the same time interval, a faster object covers more distance, producing a steeper line.'),
         B('Khi vật đứng yên (như Bình nghỉ từ 0,5 giờ đến 1 giờ), thời gian vẫn trôi còn quãng đường giữ nguyên nên đồ thị là đoạn nằm ngang.',
@@ -247,7 +247,7 @@
           { text: B('Hai bạn cùng dừng lại nghỉ ở mốc 16 km', 'Both stop to rest at the 16 km mark'),
             hint: B('Dừng nghỉ được biểu diễn bằng đoạn nằm ngang, không phải điểm cắt nhau của hai đường nghiêng.',
               'Stopping is shown by a horizontal segment, not where two sloped lines intersect.') },
-          { text: B('Hoa và Dũng đã đi tổng cộng 16 km cộng 16 km là 32 km', 'Together they traveled 32 km before crossing'),
+          { text: B('Hoa và Dũng đã đi tổng cộng 16 km cộng 16 km là 32 km', 'Together they travelled 32 km before crossing'),
             hint: B('Tọa độ (2 giờ; 16 km) chỉ vị trí của mỗi bạn tại thời điểm 2 giờ: cả hai đều ở đúng mốc 16 km.',
               'The point (2 h, 16 km) gives each person\'s position at 2 hours: both are at the 16 km mark.') }
         ],
@@ -257,6 +257,6 @@
       }
     ],
     done: B('Trên đồ thị quãng đường – thời gian: đường càng dốc tốc độ càng lớn, đoạn nằm ngang là đứng yên, còn giao điểm hai đường (hai vật cùng xuất phát một chỗ, đi cùng hướng) là lúc hai vật gặp nhau.',
-      'On a distance-time graph: steeper slope means faster speed, a flat line means standing still, and where two lines cross (same start, same direction) the travelers meet.')
+      'On a distance-time graph: steeper slope means faster speed, a flat line means standing still, and where two lines cross (same start, same direction) the travellers meet.')
   });
 })((typeof window !== 'undefined' ? window : globalThis).KL);

@@ -369,7 +369,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"12\" width=\"352\" height=\"46\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">50 000 + 30 000 = ?</text><rect x=\"6\" y=\"72\" width=\"90\" height=\"38\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"51\" y=\"99\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">10 000</text><rect x=\"100\" y=\"72\" width=\"90\" height=\"38\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"145\" y=\"99\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">10 000</text><rect x=\"6\" y=\"118\" width=\"90\" height=\"38\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"51\" y=\"145\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">10 000</text><rect x=\"100\" y=\"118\" width=\"90\" height=\"38\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"145\" y=\"145\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">10 000</text><rect x=\"53\" y=\"164\" width=\"90\" height=\"38\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"98\" y=\"191\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">10 000</text><text x=\"200\" y=\"148\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">+</text><rect x=\"210\" y=\"72\" width=\"90\" height=\"38\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"255\" y=\"99\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">10 000</text><rect x=\"304\" y=\"72\" width=\"90\" height=\"38\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"349\" y=\"99\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">10 000</text><rect x=\"257\" y=\"118\" width=\"90\" height=\"38\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"302\" y=\"145\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">10 000</text></svg>",
    "alt": {
     "vi": "Phép nhẩm 50 000 + 30 000 = ?",
-    "en": "Mental math 50 000 + 30 000 = ?"
+    "en": "Mental maths 50 000 + 30 000 = ?"
    }
   },
   "p-whatif-div": {
@@ -431,7 +431,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">3 000 + 4 000</text><line x1=\"200\" y1=\"60\" x2=\"200\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"200,94 195,84 205,84\" fill=\"#64748b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"124\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 nghìn + 4 nghìn = 7 nghìn</text><text class=\"en\" x=\"200\" y=\"150\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">3 thousand + 4 thousand = 7 thousand</text></g><text x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#166534\">= 7 000</text></svg>",
    "alt": {
     "vi": "Sơ đồ nhẩm 3 000 + 4 000 = 7 000",
-    "en": "Mental math 3 000 + 4 000 = 7 000"
+    "en": "Mental maths 3 000 + 4 000 = 7 000"
    }
   },
   "double": {
@@ -647,7 +647,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"52\" width=\"320\" height=\"114\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"176\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">5 000 × 2 = 1 000 ?</text><circle cx=\"364\" cy=\"62\" r=\"22\" fill=\"#ea580c\"/><text x=\"364\" y=\"70\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Bài tính sai của Lan 5 000 × 2 = 1 000 ?",
-    "en": "Lan wrong math 5 000 x 2 = 1 000 ?"
+    "en": "Lan wrong maths 5 000 x 2 = 1 000 ?"
    }
   }
  }
