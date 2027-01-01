@@ -121264,5 +121264,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 46H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"29\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"43\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"57\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"71\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"29\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"43\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"57\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"71\" cy=\"46\" r=\"5\" fill=\"#84648e\"/><circle cx=\"85\" cy=\"46\" r=\"5\" fill=\"#84648e\"/></svg>"
   }
+},
+{
+  "id": "s3823",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-enzyme-tech",
+  "title": {
+    "vi": "Vì sao một đường giảm khi đường kia tăng?",
+    "en": "Why does one curve fall as the other rises?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-enzyme-tech",
+        "tone": "gold",
+        "label": {
+          "vi": "Enzyme lactase",
+          "en": "Lactase enzyme"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-glucose",
+        "tone": "blue",
+        "label": {
+          "vi": "Glucose được giải phóng",
+          "en": "Glucose released"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-data-charts",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc hai đường",
+          "en": "Read both curves"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lactase xúc tác thủy phân lactose. Mỗi phân tử lactose bị tách cho một glucose và một galactose.",
+        "en": "Lactase catalyses lactose hydrolysis. Each split lactose molecule gives one glucose and one galactose."
+      }
+    ],
+    [
+      {
+        "vi": "Khi chỉ xét phản ứng này, số phân tử glucose mới bằng số phân tử lactose đã mất.",
+        "en": "For this reaction alone the count of new glucose molecules equals the count of lactose molecules consumed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mô hình bắt đầu với 8 lactose, chưa có glucose. Cam là lactose còn lại, xanh là glucose tạo ra. Không vẽ galactose.",
+    "en": "The model starts with eight lactose molecules and no glucose. Orange tracks remaining lactose and teal new glucose. Galactose is omitted."
+  },
+  "check": {
+    "question": {
+      "vi": "Tại giao điểm, đã tạo bao nhiêu phân tử glucose?",
+      "en": "How many glucose molecules have formed at the crossing?"
+    },
+    "choices": [
+      {
+        "vi": "4 phân tử",
+        "en": "4 molecules"
+      },
+      {
+        "vi": "8 phân tử",
+        "en": "8 molecules"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai số bằng nhau và tổng luôn là 8. Bốn lactose đã tách nên cũng có bốn galactose.",
+      "en": "The two counts are equal and sum to eight. Four lactose molecules have split so there are also four galactose molecules."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ đường galactose nếu ban đầu không có galactose. Làm sao ghi chú để người xem biết vì sao chỉ nhìn thấy hai đường?",
+    "en": "Plot galactose starting at zero. How could you label the chart to explain why only two curves are visible?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 10L34 30L60 40L86 45\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50L34 30L60 20L86 15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3824",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-functional-groups",
+  "title": {
+    "vi": "Vì sao vệt hấp thụ trên phổ lại lõm xuống?",
+    "en": "Why does an absorption band dip down?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-functional-groups",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhóm chức",
+          "en": "Functional groups"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-em-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Bức xạ hồng ngoại",
+          "en": "Infrared radiation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "green",
+        "label": {
+          "vi": "Trục truyền qua",
+          "en": "Transmission axis"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Liên kết trong phân tử có thể hấp thụ bức xạ hồng ngoại ở những vùng đặc trưng.",
+        "en": "Molecular bonds can absorb infrared radiation in characteristic regions."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu trục đứng ghi phần trăm truyền qua, hấp thụ mạnh làm ít ánh sáng tới đầu thu hơn khi các hao hụt khác không đổi.",
+        "en": "On a percent transmission axis stronger absorption sends less light to the detector when other losses stay fixed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Phổ minh họa có một hõm rộng bên trái và một hõm sâu, hẹp bên phải. Trục đứng tăng từ dưới lên.",
+    "en": "The sketch has a broad left dip and a deep narrow right dip. The vertical scale increases upwards."
+  },
+  "check": {
+    "question": {
+      "vi": "Tại đáy hõm nào phần trăm truyền qua nhỏ hơn?",
+      "en": "Which dip has lower transmission at its minimum?"
+    },
+    "choices": [
+      {
+        "vi": "Hõm bên trái vì rộng hơn.",
+        "en": "Left dip because it is wider."
+      },
+      {
+        "vi": "Hõm bên phải.",
+        "en": "Right dip."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đọc độ cao của đáy để tìm giá trị nhỏ nhất. Độ rộng mô tả khoảng trên trục ngang.",
+      "en": "Read the height of the bottom for the minimum value. Width describes an interval on the horizontal axis."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ có hấp thụ và truyền qua, hãy phác đồ thị phần trăm hấp thụ bằng cách lấy 100 trừ từng giá trị truyền qua. Hõm sâu thành hình gì?",
+    "en": "Assume only absorption and transmission. Sketch percent absorbed by subtracting each transmission percentage from 100. What replaces the deep dip?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 7V51H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 12H20Q30 12 34 27Q38 12 48 12H59L64 44L69 12H92\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3825",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-amine",
+  "title": {
+    "vi": "Điện tích dương đi đâu khi amine nhận proton?",
+    "en": "Where does the positive charge go when an amine accepts a proton?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-amine",
+        "tone": "gold",
+        "label": {
+          "vi": "Cặp electron trên N",
+          "en": "Lone pair on N"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-acids-bases",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhận proton",
+          "en": "Proton acceptance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Bảo toàn điện tích",
+          "en": "Charge conservation"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Methylamine CH₃NH₂ có thể dùng cặp electron tự do trên N để tạo liên kết với H⁺.",
+        "en": "Methylamine CH₃NH₂ can use the nitrogen lone pair to form a bond with H⁺."
+      }
+    ],
+    [
+      {
+        "vi": "Cộng điện tích trước và sau để tìm điện tích của hạt mới. Đây là sơ đồ nhận proton rút gọn.",
+        "en": "Add charges before and after to determine the product charge. This is a shorthand proton transfer model."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh tượng trưng cho methylamine ban đầu, cam là proton. Cặp chấm dưới biểu diễn một ion duy nhất.",
+    "en": "Teal stands for the original methylamine and orange for the proton. The bottom pair represents a single ion."
+  },
+  "check": {
+    "question": {
+      "vi": "Điện tích của CH₃NH₃ trong sản phẩm là bao nhiêu?",
+      "en": "What is the charge on the CH₃NH₃ product?"
+    },
+    "choices": [
+      {
+        "vi": "0",
+        "en": "0"
+      },
+      {
+        "vi": "+1",
+        "en": "+1"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Phân tử ban đầu trung hòa. Nhận thêm H⁺ cho tổng điện tích 0 + 1 = +1, tạo CH₃NH₃⁺.",
+      "en": "The original molecule is neutral. Adding H⁺ gives a total charge of 0 + 1 = +1, forming CH₃NH₃⁺."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ thêm ion Cl⁻ ở cả hai phía. Kiểm tra tổng điện tích toàn hình và giải thích vì sao ion chứa N vẫn có điện tích dương.",
+    "en": "Add a Cl⁻ ion on each side. Check total charge and explain why the nitrogen containing ion remains positive."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H38M62 15H92M50 21V39M44 33L50 39L56 33\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"15\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"77\" cy=\"15\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"44\" cy=\"48\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"48\" r=\"6\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
