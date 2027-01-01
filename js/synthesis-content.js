@@ -92752,5 +92752,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16Q30 -4 50 16T90 16M10 44Q20 24 30 44T50 44T70 44T90 44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3499",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-stability",
+  "title": {
+    "vi": "Khay nước có nhô ra ngoài bàn thì sẽ lật?",
+    "en": "Will an overhanging drink tray tip?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-stability",
+        "tone": "gold",
+        "label": {
+          "vi": "Cân bằng của khay",
+          "en": "Tray balance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "blue",
+        "label": {
+          "vi": "Mép tựa",
+          "en": "Pivot edge"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng cách tới mép",
+          "en": "Distance to the edge"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khay cứng đặt trên một bệ hẹp ở rạp phim. Khi chỉ chịu trọng lực và lực đỡ, khay có thể đứng yên dù hai đầu nhô ra.",
+        "en": "A rigid tray rests on a narrow cinema stand. With only gravity and support forces it can balance even with both ends overhanging."
+      }
+    ],
+    [
+      {
+        "vi": "Bệ trải từ vạch 15 đến 35 cm trên thước ngang. Đường cam qua trọng tâm chung của khay và đồ uống cắt thước tại 32 cm.",
+        "en": "The base spans marks 15 to 35 cm on a horizontal ruler. The orange vertical through the combined centre of mass crosses at 32 cm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các mốc cùng đo từ một gốc. Xét khay đứng yên trên mặt phẳng ngang.",
+    "en": "All positions share one origin. Consider a stationary tray on a level support."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường cam cách mép phải của bệ bao xa?",
+      "en": "How far is the orange line from the right support edge?"
+    },
+    "choices": [
+      {
+        "vi": "3 cm",
+        "en": "3 cm"
+      },
+      {
+        "vi": "17 cm",
+        "en": "17 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mép phải ở 35 cm. Trừ 32 còn 3 cm. Khoảng 17 cm là khoảng cách tới mép trái.",
+      "en": "The right edge is at 35 cm. Subtract 32 to get 3 cm. The 17 cm gap is to the left edge."
+    }
+  },
+  "apply": {
+    "vi": "Dời cả khay cùng hai cốc sang phải 4 cm trên hình, giữ bệ cố định. Trọng lực sẽ làm khay quay về phía nào?",
+    "en": "Shift the tray and cups 4 cm right on paper with the base fixed. Which way will gravity tip it?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 39H92M30 50H70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 39V50M70 39V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 14V39H30V14ZM70 14V39H82V14Z\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"27\" r=\"4\" fill=\"#c2410c\"/><path d=\"M64 27V54\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3500",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-cinema",
+  "title": {
+    "vi": "Vì sao kính 3D có thể để lọt bóng ảnh thứ hai?",
+    "en": "Why might 3D glasses show a ghost image?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-cinema",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai ảnh trên màn",
+          "en": "Two screen images"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-polarised",
+        "tone": "blue",
+        "label": {
+          "vi": "Bộ lọc phân cực",
+          "en": "Polarisation filters"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ ánh sáng lọt qua",
+          "en": "Leakage fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong rạp chiếu phân cực, mỗi mắt cần nhận hình dành cho mình. Nếu một phần hình của mắt kia cũng lọt qua, ta có thể thấy bóng mờ.",
+        "en": "In a polarised cinema each eye should receive its intended image. Light leaking from the other image can create a ghost."
+      }
+    ],
+    [
+      {
+        "vi": "Hai thanh là hai kính mẫu khi đo ở mắt trái. Trong 100 đơn vị ánh sáng nhận được, kính trên có 90 đơn vị ảnh đúng, kính dưới có 80. Cam là phần lọt nhầm.",
+        "en": "Two sample glasses are measured at the left eye. Of 100 received light units the upper pair has 90 intended units and the lower 80. Orange marks leakage."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đây là phép so sánh giả định với cùng tổng lượng sáng ở mắt trái.",
+    "en": "This example compares equal total light reaching the left eye."
+  },
+  "check": {
+    "question": {
+      "vi": "Tỉ lệ lọt nhầm ở kính dưới gấp mấy lần kính trên?",
+      "en": "How many times the upper leakage fraction is the lower one?"
+    },
+    "choices": [
+      {
+        "vi": "1,25 lần",
+        "en": "1.25 times"
+      },
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Phần cam chiếm 20% ở dưới và 10% ở trên. Lấy 20 chia 10 được 2.",
+      "en": "Orange accounts for 20% below and 10% above. Twenty divided by ten is two."
+    }
+  },
+  "apply": {
+    "vi": "Kính khác nhận 50 đơn vị ánh sáng, trong đó 6 đơn vị lọt nhầm. Xếp ba kính theo tỉ lệ lọt từ thấp tới cao.",
+    "en": "Another pair receives 50 units with 6 leaking through. Rank all three by leakage fraction from low to high."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H90M10 44H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H82M10 44H74\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 14H90M74 44H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3501",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-popcorn",
+  "title": {
+    "vi": "Một cốc bắp rang có nặng bằng một cốc hạt không?",
+    "en": "Does a cup of popcorn weigh as much as a cup of kernels?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-popcorn",
+        "tone": "gold",
+        "label": {
+          "vi": "Bắp nở khi rang",
+          "en": "Popcorn expansion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng thể tích",
+          "en": "Bulk density"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "So cùng thể tích",
+          "en": "Compare equal volumes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hơi nước làm hạt bắp nở khi vỏ vỡ. Bắp rang xốp và còn có khoảng trống giữa các miếng nên cùng khối lượng có thể chiếm nhiều chỗ hơn.",
+        "en": "Steam expands the kernel when the hull breaks. Popped corn is porous with gaps between pieces, so the same mass can occupy more space."
+      }
+    ],
+    [
+      {
+        "vi": "Hai ống cùng tiết diện chứa hai mẫu đều nặng 30 g. Hạt chưa rang chiếm 40 mL, bắp rang chiếm 240 mL.",
+        "en": "Equal-width cylinders hold two separate 30 g samples. Kernels occupy 40 mL and popped corn 240 mL."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đo thể tích cả phần khe hở. Hai mẫu được cân riêng, không giả sử rang xong khối lượng giữ nguyên.",
+    "en": "Volumes include gaps. Samples are weighed separately without assuming mass stays constant during popping."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng 40 mL, mẫu bắp rang nặng khoảng bao nhiêu nếu xếp như trên?",
+      "en": "How much would 40 mL of popped corn weigh with the same packing?"
+    },
+    "choices": [
+      {
+        "vi": "30 g",
+        "en": "30 g"
+      },
+      {
+        "vi": "5 g",
+        "en": "5 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "40 mL bằng một phần sáu của 240 mL. Một phần sáu của 30 g là 5 g.",
+      "en": "Forty millilitres is one sixth of 240 mL. One sixth of 30 g is 5 g."
+    }
+  },
+  "apply": {
+    "vi": "Nếu vẫn 30 g bắp rang nhưng xếp gọn còn 200 mL, khối lượng thể tích tăng hay giảm? Tính để kiểm tra.",
+    "en": "Pack the same 30 g into 200 mL. Does bulk density rise or fall? Calculate to check."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 6V52H38V6M62 6V52H88V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 43H35V49H15Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 13H85V49H65Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
