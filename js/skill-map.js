@@ -1379,6 +1379,8 @@
     S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
     S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
+    S('c8-hg-why', 'c8-gas-alarm', 'vì sao máy báo gas được gắn sát sàn', 'why a cooking-gas alarm is fixed near the floor and not on the ceiling', 'c8hg-c1 c8hg-p1 c8hg-p2 c8hg-p3 c8hg-a1'),
+    S('c8-hg-act', 'c8-gas-alarm', 'tính số lít khí sinh ra từ một lượng propane, đọc bảng bốn máy báo và chọn máy hợp', 'working out the litres of gas that come from some propane, reading a table of four alarms and choosing one', 'c8hg-c2 c8hg-p4 c8hg-p5 c8hg-p6 c8hg-a2 c8hg-a3'),
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
