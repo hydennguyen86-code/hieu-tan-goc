@@ -1884,6 +1884,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-ng-why', 'p8-hovercraft', 'vì sao lớp khí áp suất thấp mà đỡ nổi con tàu rất nặng', 'how soft low-pressure air can hold up a craft of hundreds of tonnes', 'p8ng-c1 p8ng-p1 p8ng-p2 p8ng-p3 p8ng-a1'),
+    S('p8-ng-act', 'p8-hovercraft', 'tính áp suất lớp khí dưới gầm, đọc bảng bốn con tàu và chọn tàu hợp', 'working out the cushion pressure under a craft, reading a table of four craft and choosing one', 'p8ng-c2 p8ng-p4 p8ng-p5 p8ng-p6 p8ng-a2 p8ng-a3'),
     S('p8-gd-why', 'p8-mud-sled', 'vì sao cùng một người mà đi chân thì lún, quỳ trên ván thì lướt', 'how a plank lets a fisher glide over mud that swallows a leg', 'p8gd-c1 p8gd-p1 p8gd-p2 p8gd-p3 p8gd-a1'),
     S('p8-gd-act', 'p8-mud-sled', 'tính áp suất của chiếc ván chở nặng, đọc bảng bốn tấm ván và chọn tấm đạt', 'working out the pressure of a loaded mud sled, reading a table of four planks and choosing one', 'p8gd-c2 p8gd-p4 p8gd-p5 p8gd-p6 p8gd-a2 p8gd-a3'),
     S('p8-km-why', 'p8-pressure-cooker', 'vì sao cùng một mớ xương mà nồi áp suất hầm mau mềm hơn nồi thường', 'why meat softens so much faster in a pressure cooker and why the little weight hisses', 'p8km-c1 p8km-p1 p8km-p2 p8km-p3 p8km-a1'),
