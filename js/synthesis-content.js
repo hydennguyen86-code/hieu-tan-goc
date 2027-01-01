@@ -99088,5 +99088,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V50H10ZM10 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 10V50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"20\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"34\" cy=\"20\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"20\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3571",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bikegears",
+  "title": {
+    "vi": "Chở rau lên dốc, líp lớn giúp gì?",
+    "en": "How does a larger rear sprocket help uphill deliveries?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bikegears",
+        "tone": "gold",
+        "label": {
+          "vi": "Líp sau",
+          "en": "Rear sprocket"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "blue",
+        "label": {
+          "vi": "Cánh tay đòn",
+          "en": "Lever arm"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-difference-ratio",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ số lực",
+          "en": "Force ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xích kéo tiếp tuyến với líp. Bán kính líp chính là cánh tay đòn của lực kéo đó.",
+        "en": "The chain pulls tangentially on the sprocket. Its radius is the lever arm of that pull."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình bỏ qua lực căng nhánh chùng, cùng moment cần tích lực kéo và bán kính như nhau.",
+        "en": "Ignoring slack side tension, equal torque requires the same product of pull and radius."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đường cam là phương kéo. Hai líp minh họa có bán kính 3 cm và 6 cm.",
+    "en": "Orange marks the pull line. The example sprockets have radii of 3 cm and 6 cm."
+  },
+  "check": {
+    "question": {
+      "vi": "Líp nhỏ cần lực 80 N. Líp lớn cần bao nhiêu để có cùng moment?",
+      "en": "The small sprocket needs 80 N. What pull gives equal torque on the larger one?"
+    },
+    "choices": [
+      {
+        "vi": "40 N",
+        "en": "40 N"
+      },
+      {
+        "vi": "160 N",
+        "en": "160 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "80 × 3 = 40 × 6. Bán kính tăng gấp đôi nên lực cần thiết giảm một nửa.",
+      "en": "80 × 3 = 40 × 6. Doubling radius halves the required pull."
+    }
+  },
+  "apply": {
+    "vi": "Nếu xích chạy cùng tốc độ, líp nào quay được nhiều vòng hơn trong một phút? Giải thích bằng chu vi.",
+    "en": "At equal chain speed which sprocket makes more turns per minute? Explain using circumference."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 8H94\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 18a10 10 0 1 0 20 0a10 10 0 1 0 -20 0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"18\" r=\"3\" fill=\"#0f766e\"/><path d=\"M48 28a20 20 0 1 0 40 0a20 20 0 1 0 -40 0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"68\" cy=\"28\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3572",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-respiration",
+  "title": {
+    "vi": "Rau trên xe giao hàng còn dùng oxygen không?",
+    "en": "Do vegetables still use oxygen during delivery?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-respiration",
+        "tone": "gold",
+        "label": {
+          "vi": "Rau sau thu hoạch",
+          "en": "Harvested greens"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-respiration",
+        "tone": "blue",
+        "label": {
+          "vi": "Hô hấp tế bào",
+          "en": "Cellular respiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Độ giảm oxygen",
+          "en": "Oxygen decrease"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tế bào rau còn sống vẫn dùng oxygen khi hô hấp hiếu khí. Nhiệt độ có thể ảnh hưởng tốc độ này.",
+        "en": "Living vegetable cells still use oxygen in aerobic respiration. Temperature can affect this rate."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mẫu rau cùng khối lượng trong mô hình có cùng lượng oxygen ban đầu. Sau một giờ, mẫu mát dùng 2 đơn vị, mẫu ấm dùng 4.",
+        "en": "Two equal masses of greens start with equal oxygen in the model. In an hour the cool sample uses 2 units and the warm one 4."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục đứng là oxygen còn lại, trục ngang là thời gian. Xanh là mẫu mát, cam là mẫu ấm.",
+    "en": "Height shows oxygen remaining over time. Teal is cool and orange is warm."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào có tốc độ dùng oxygen trung bình cao hơn?",
+      "en": "Which sample has the higher average oxygen use rate?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu mát",
+        "en": "Cool sample"
+      },
+      {
+        "vi": "Mẫu ấm",
+        "en": "Warm sample"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đường cam giảm nhiều hơn trong cùng một giờ. Lượng còn lại thấp hơn vì lượng đã dùng lớn hơn.",
+      "en": "Orange drops farther in the same hour. Less remains because more was used."
+    }
+  },
+  "apply": {
+    "vi": "Nếu khối lượng mẫu ấm gấp đôi mẫu mát, hãy so lại lượng dùng trên mỗi gam với các số đo trên.",
+    "en": "If the warm sample had twice the mass, compare use per gram with the same readings."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V51H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 20L90 30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10L50 30L90 50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3573",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-battery",
+  "title": {
+    "vi": "Đèn xe giao hàng sáng được bao lâu?",
+    "en": "How long can the delivery bike light run?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-battery",
+        "tone": "gold",
+        "label": {
+          "vi": "Pin điện hóa",
+          "en": "Electrochemical cell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Công suất đèn",
+          "en": "Lamp power"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-energy-forms",
+        "tone": "green",
+        "label": {
+          "vi": "Năng lượng hữu ích",
+          "en": "Usable energy"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phản ứng trong pin chuyển hóa năng thành điện năng cấp cho đèn. Giả sử pin cung cấp được 8 Wh điện năng.",
+        "en": "A cell reaction converts chemical energy to electrical energy for the lamp. Assume 8 Wh of usable electrical energy."
+      }
+    ],
+    [
+      {
+        "vi": "Đèn dùng đều 2 W nên mỗi giờ nhận 2 Wh. Bỏ qua mọi tải khác.",
+        "en": "At a constant 2 W the light receives 2 Wh each hour. Ignore other loads."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô là 1 Wh. Bốn chấm cam chỉ phần đã dùng sau hai giờ.",
+    "en": "Each cell represents 1 Wh. Four orange dots show energy used after two hours."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau hai giờ, đèn còn sáng thêm được bao lâu ở cùng công suất?",
+      "en": "After two hours how much longer can the light run at the same power?"
+    },
+    "choices": [
+      {
+        "vi": "4 giờ",
+        "en": "4 hours"
+      },
+      {
+        "vi": "2 giờ",
+        "en": "2 hours"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Còn 8 − 4 = 4 Wh. Chia 4 Wh cho 2 W được 2 giờ.",
+      "en": "8 − 4 = 4 Wh remain. Dividing 4 Wh by 2 W gives 2 hours."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lúc này chuyển sang chế độ 1 W, thời gian còn lại thay đổi thế nào?",
+    "en": "Switch to a 1 W mode now. How does the remaining time change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 12H88V48H12ZM12 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 12V48\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"21.5\" cy=\"21\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"40.5\" cy=\"21\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"59.5\" cy=\"21\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"78.5\" cy=\"21\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
