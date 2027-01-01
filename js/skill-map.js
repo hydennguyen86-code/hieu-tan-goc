@@ -1892,6 +1892,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-cr-why', 'p8-freezer-door', 'vì sao cửa tủ đông vừa đóng xong lại khó kéo ra', 'why a freezer door is hard to open again just after it is closed', 'p8cr-c1 p8cr-p1 p8cr-p2 p8cr-p3 p8cr-a1'),
+    S('p8-cr-act', 'p8-freezer-door', 'tính lực ép của không khí lên cả cánh cửa, đọc bảng bốn tủ đông và chọn tủ hợp', 'working out the total push of air on a freezer door, reading a table of four freezers and choosing one', 'p8cr-c2 p8cr-p4 p8cr-p5 p8cr-p6 p8cr-a2 p8cr-a3'),
     S('p8-ng-why', 'p8-hovercraft', 'vì sao lớp khí áp suất thấp mà đỡ nổi con tàu rất nặng', 'how soft low-pressure air can hold up a craft of hundreds of tonnes', 'p8ng-c1 p8ng-p1 p8ng-p2 p8ng-p3 p8ng-a1'),
     S('p8-ng-act', 'p8-hovercraft', 'tính áp suất lớp khí dưới gầm, đọc bảng bốn con tàu và chọn tàu hợp', 'working out the cushion pressure under a craft, reading a table of four craft and choosing one', 'p8ng-c2 p8ng-p4 p8ng-p5 p8ng-p6 p8ng-a2 p8ng-a3'),
     S('p8-gd-why', 'p8-mud-sled', 'vì sao cùng một người mà đi chân thì lún, quỳ trên ván thì lướt', 'how a plank lets a fisher glide over mud that swallows a leg', 'p8gd-c1 p8gd-p1 p8gd-p2 p8gd-p3 p8gd-a1'),
