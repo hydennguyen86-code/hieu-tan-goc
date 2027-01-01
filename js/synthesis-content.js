@@ -90904,5 +90904,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90\" fill=\"none\" stroke=\"#475569\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 29H58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 47H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3478",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-diving-bell",
+  "title": {
+    "vi": "Chuông tơ vẫn nhận oxygen, vì sao lượng oxygen có thể giảm?",
+    "en": "Why can oxygen fall even as it enters a silk bell?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-diving-bell",
+        "tone": "gold",
+        "label": {
+          "vi": "Chuông khí của nhện nước",
+          "en": "Water spider air bell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-breathing",
+        "tone": "blue",
+        "label": {
+          "vi": "Trao đổi khí",
+          "en": "Gas exchange"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cân đối hai dòng",
+          "en": "Balance two flows"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Oxygen hoà tan có thể đi từ nước vào chuông khí. Nhện cũng lấy oxygen từ chuông để hô hấp.",
+        "en": "Dissolved oxygen can enter the air bell from water. The spider also takes oxygen from the bell to breathe."
+      }
+    ],
+    [
+      {
+        "vi": "Ba chấm biểu diễn ba phần oxygen ban đầu. Trong một lượt mô phỏng, hai phần đi vào và ba phần được nhện sử dụng.",
+        "en": "Three dots represent three initial oxygen units. During one simulated turn two units enter and the spider uses three."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mũi tên chỉ chiều vào và ra khỏi kho oxygen. Độ dài không biểu diễn lượng khí.",
+    "en": "Arrows show additions to and withdrawals from the oxygen store. Length does not indicate quantity."
+  },
+  "check": {
+    "question": {
+      "vi": "Cuối lượt chuông còn bao nhiêu phần oxygen?",
+      "en": "How many oxygen units remain after the turn?"
+    },
+    "choices": [
+      {
+        "vi": "5 phần",
+        "en": "5 units"
+      },
+      {
+        "vi": "2 phần",
+        "en": "2 units"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lấy ba phần ban đầu cộng hai phần mới rồi trừ ba phần đã dùng. Chỉ đếm đầu vào sẽ bỏ sót hô hấp.",
+      "en": "Start with three, add two and subtract three used. Counting only arrivals leaves out respiration."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lượt sau lượng sử dụng vẫn là ba phần, cần bao nhiêu phần đi vào để lượng cuối lượt không đổi?",
+    "en": "If three units are used next turn, how many must enter to keep the final amount unchanged?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 47V26C9 1 91 1 91 26V47M9 47H91\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 54V22L21 27M25 22L29 27M75 22V54L71 49M75 54L79 49\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"32\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"32\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"32\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3479",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-tsunami",
+  "title": {
+    "vi": "Hai phao ghi cùng một đỉnh sóng lúc nào?",
+    "en": "When do two buoys record the same crest?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-tsunami",
+        "tone": "gold",
+        "label": {
+          "vi": "Sóng dài trên biển",
+          "en": "Long sea waves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-waves",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu dịch theo thời gian",
+          "en": "Time shift"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng cách giữa hai phao",
+          "en": "Buoy separation"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một đỉnh sóng dài lần lượt đi qua hai phao trên đường truyền. Phao ghi sự thay đổi mực nước tại chỗ.",
+        "en": "One long wave crest passes two buoys along its path. Each buoy records local water level changes."
+      }
+    ],
+    [
+      {
+        "vi": "Hai bản ghi mô phỏng cùng bắt đầu lúc 8 giờ và kết thúc lúc 8 giờ 40. Đỉnh trên ở phút 10, đỉnh dưới ở phút 25.",
+        "en": "Both simulated traces run from 08:00 to 08:40. The upper peak occurs at minute 10 and the lower at minute 25."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai phao cách nhau 120 km dọc đường truyền. Đây là bài đọc dữ liệu giả định.",
+    "en": "The buoys are 120 km apart along the path. These are fictional records."
+  },
+  "check": {
+    "question": {
+      "vi": "Tốc độ trung bình của đỉnh sóng giữa hai phao là bao nhiêu?",
+      "en": "What is the average crest speed between the buoys?"
+    },
+    "choices": [
+      {
+        "vi": "480 km mỗi giờ",
+        "en": "480 km per hour"
+      },
+      {
+        "vi": "288 km mỗi giờ",
+        "en": "288 km per hour"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Độ trễ là 25 trừ 10 bằng 15 phút, tức một phần tư giờ. Chia 120 cho một phần tư được 480.",
+      "en": "The delay is 25 minus 10 or 15 minutes, a quarter hour. Dividing 120 by a quarter gives 480."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đồng hồ phao dưới chạy nhanh 5 phút, hãy sửa giờ ghi đỉnh và tính lại tốc độ.",
+    "en": "If the lower clock runs five minutes fast, correct its peak time and recalculate the speed."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 20H90M10 46H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 20H26Q30 2 34 20H90M10 46H56Q60 28 64 46H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"11\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"60\" cy=\"37\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3480",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-boyle",
+  "title": {
+    "vi": "Bọt khí nổi lên, bán kính tăng gấp mấy lần?",
+    "en": "How much does a rising bubble’s radius grow?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-boyle",
+        "tone": "gold",
+        "label": {
+          "vi": "Định luật Boyle",
+          "en": "Boyle’s law"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-fluid-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Áp suất theo độ sâu",
+          "en": "Pressure with depth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Thể tích khối cầu",
+          "en": "Sphere volume"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Càng lên gần mặt nước, áp suất ngoài càng giảm. Giả sử bọt hình cầu giữ nguyên lượng khí và nhiệt độ, bỏ qua sức căng mặt ngoài.",
+        "en": "External pressure drops towards the surface. Assume a spherical bubble with fixed gas amount and temperature. Ignore surface tension."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình, áp suất tuyệt đối giảm từ 8 đơn vị xuống 1. Tích áp suất và thể tích không đổi nên thể tích tăng gấp tám.",
+        "en": "Absolute pressure drops from eight units to one. Pressure times volume stays constant so volume grows eightfold."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hình tròn vẽ đúng tỉ lệ bán kính. Khoảng cách theo chiều sâu chỉ minh hoạ.",
+    "en": "The circles show radii to scale. Vertical distances are illustrative only."
+  },
+  "check": {
+    "question": {
+      "vi": "Bán kính ở trên gấp mấy lần ở dưới?",
+      "en": "How many times the lower radius is the upper radius?"
+    },
+    "choices": [
+      {
+        "vi": "2 lần",
+        "en": "Twice"
+      },
+      {
+        "vi": "8 lần",
+        "en": "Eight times"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thể tích khối cầu tỉ lệ với lập phương bán kính. Hai nhân hai nhân hai bằng tám.",
+      "en": "Sphere volume scales with the cube of radius. Two times two times two is eight."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bán kính dưới là 3 mm, tính đường kính trên. Phân biệt đường kính với bán kính khi đo trên hình.",
+    "en": "If the lower radius is 3 mm, find the upper diameter. Distinguish diameter from radius in the picture."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H92M8 49H92\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"20\" r=\"10\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"41\" r=\"5\" fill=\"#0f766e\"/><path d=\"M29 41V20L25 24M29 20L33 24\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
