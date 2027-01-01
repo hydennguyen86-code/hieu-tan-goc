@@ -492,8 +492,8 @@
           {
             type: 'check',
             question: mc('c8ah-c2', 'real-world',
-              q('Giả sử mẻ nước tro vừa gạn đo được pH 13, thả thử vài hạt gạo thì thấy nát ngay. Con nên khuyên làm gì trước khi ngâm cả mẻ gạo?',
-                'Suppose fresh ash water reads pH 13, and a few test grains crumble right away. What should you advise before soaking the whole batch?'),
+              q('Giả sử mẻ nước tro vừa gạn đo được pH 13, thả thử vài hạt gạo thì nát ngay. Người lớn mang găng nên làm gì trước khi ngâm cả mẻ?',
+                'Suppose fresh ash water reads pH 13, and a few test grains crumble right away. What should the adult, wearing gloves, do before soaking the whole batch?'),
               [
                 [q('Pha thêm nước sạch, đo lại pH rồi thử lại vài hạt nếp', 'Mix in clean water, recheck pH, and test a few grains'),
                   q('Hạ độ kiềm về mức vừa rồi đo và thử hạt trước giúp tránh hỏng cả mẻ gạo.', 'Lowering the alkalinity, rechecking, and testing grains protects the whole batch.'), true],
