@@ -104368,5 +104368,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 45H92M8 31H92M8 17H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"19\" cy=\"9\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"6\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"65\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"6\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3631",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-cell",
+  "title": {
+    "vi": "Protein tơ đi qua đâu trước khi ra khỏi tế bào tuyến?",
+    "en": "Where does silk protein travel before leaving a gland cell?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-cell",
+        "tone": "gold",
+        "label": {
+          "vi": "Tế bào tiết",
+          "en": "Secretory cell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Protein tơ",
+          "en": "Silk protein"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Thứ tự xuất hiện",
+          "en": "Order of appearance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ribosome trên lưới nội chất hạt tổng hợp protein tiết. Protein được chuyển qua bộ máy Golgi rồi theo túi tiết tới màng.",
+        "en": "Ribosomes on rough endoplasmic reticulum make secreted proteins. Proteins pass through the Golgi apparatus and travel in vesicles to the membrane."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình theo dõi một nhóm protein, tín hiệu xuất hiện ở lưới nội chất sau 2 phút, Golgi sau 5 phút và túi tiết sau 9 phút.",
+        "en": "Tracking a protein group in a model gives first signals in the endoplasmic reticulum at 2 minutes, Golgi at 5 and secretory vesicles at 9."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba cột chấm từ trái qua phải là ba chặng. Vạch đứng là màng tế bào, cam là protein đã ra ngoài.",
+    "en": "Three dot columns show successive stages. The vertical line marks the cell membrane and orange marks released protein."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ lúc tín hiệu xuất hiện ở Golgi đến lúc thấy ở túi tiết là bao lâu?",
+      "en": "How long between first detection in Golgi and secretory vesicles?"
+    },
+    "choices": [
+      {
+        "vi": "4 phút",
+        "en": "4 minutes"
+      },
+      {
+        "vi": "9 phút",
+        "en": "9 minutes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai mốc cùng tính từ lúc bắt đầu. Khoảng cách là 9 − 5 = 4 phút.",
+      "en": "Both times start from the same origin. The gap is 9 − 5 = 4 minutes."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chỉ có ảnh ở phút thứ 9, con còn xác định được mốc xuất hiện đầu tiên ở Golgi không?",
+    "en": "Could a single image at minute 9 tell you when the first Golgi signal appeared?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 48H92M90 7V53\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"28\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"20\" cy=\"40\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"28\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"45\" cy=\"40\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"16\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"28\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"70\" cy=\"40\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"95\" cy=\"28\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3632",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-animal-growth",
+  "title": {
+    "vi": "Tằm nhả tơ trước hay sau khi hóa nhộng?",
+    "en": "Does a silkworm spin before or after pupation?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-animal-growth",
+        "tone": "gold",
+        "label": {
+          "vi": "Biến thái hoàn toàn",
+          "en": "Complete metamorphosis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-growth",
+        "tone": "blue",
+        "label": {
+          "vi": "Giai đoạn ấu trùng",
+          "en": "Larval stage"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng thời gian",
+          "en": "Time interval"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tằm là ấu trùng của bướm tằm. Cuối giai đoạn ấu trùng, tằm nhả tơ tạo kén rồi hóa nhộng bên trong.",
+        "en": "A silkworm is a moth larva. Late in the larval stage it spins a cocoon and then pupates inside."
+      }
+    ],
+    [
+      {
+        "vi": "Trong nhật ký giả định, tằm bắt đầu nhả tơ lúc 8 giờ thứ Hai và hóa nhộng lúc 8 giờ thứ Tư.",
+        "en": "In a fictional log spinning begins Monday at 8 am and pupation occurs Wednesday at 8 am."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các chấm theo thứ tự là trứng, nở, bắt đầu nhả tơ, hóa nhộng và bướm ra khỏi kén. Khoảng cách chỉ thứ tự.",
+    "en": "Dots show egg, hatching, start of spinning, pupation and adult emergence. Spacing indicates order only."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai mốc ghi trong nhật ký cách nhau bao lâu?",
+      "en": "How far apart are the two logged events?"
+    },
+    "choices": [
+      {
+        "vi": "72 giờ",
+        "en": "72 hours"
+      },
+      {
+        "vi": "48 giờ",
+        "en": "48 hours"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ sáng thứ Hai đến sáng thứ Ba là 24 giờ. Thêm một ngày nữa là 48 giờ.",
+      "en": "Monday morning to Tuesday morning takes 24 hours. Another day makes 48."
+    }
+  },
+  "apply": {
+    "vi": "Vì sao thấy một chiếc kén kín chưa đủ để biết bên trong đã là nhộng?",
+    "en": "Why does a closed cocoon alone not prove that pupation has occurred?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 30H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"82\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3633",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-silk",
+  "title": {
+    "vi": "Sợi tơ nào nhận nhiều công hơn trước khi đứt?",
+    "en": "Which fibre takes more work before breaking?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-silk",
+        "tone": "gold",
+        "label": {
+          "vi": "Tơ nhện",
+          "en": "Spider silk"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Công kéo giãn",
+          "en": "Stretching work"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đồ thị lực",
+          "en": "Force graph"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vùng có trật tự giúp tơ chịu lực. Vùng linh động giúp tơ giãn. Cả lực và độ giãn đều ảnh hưởng công kéo.",
+        "en": "Ordered regions help silk bear load. Flexible regions allow stretching. Both force and extension affect work."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình tuyến tính, hai sợi đứt ở cùng lực cực đại. Sợi cam giãn 4 mm, sợi xanh giãn 2 mm.",
+        "en": "In a linear model both fibres break at the same peak force. Orange stretches 4 mm and teal 2 mm."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là độ giãn, trục đứng là lực. Mỗi đường dừng ở điểm đứt.",
+    "en": "Extension is horizontal and force vertical. Each line ends at failure."
+  },
+  "check": {
+    "question": {
+      "vi": "Sợi nào nhận công kéo lớn hơn đến lúc đứt?",
+      "en": "Which fibre takes more work up to failure?"
+    },
+    "choices": [
+      {
+        "vi": "Hai sợi như nhau",
+        "en": "Both equally"
+      },
+      {
+        "vi": "Sợi cam",
+        "en": "Orange fibre"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Diện tích tam giác dưới đường cam có cùng chiều cao và đáy dài gấp đôi nên công gấp đôi.",
+      "en": "The triangle under orange has equal height and twice the base, so the work doubles."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lực cực đại của sợi cam giảm một nửa mà độ giãn khi đứt không đổi, so lại hai diện tích.",
+    "en": "Halve the orange peak force without changing extension at failure. Compare the two areas again."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 6V50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50L44 14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50L80 14\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
