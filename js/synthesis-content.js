@@ -115192,5 +115192,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 11H88V21H8ZM8 39H88V49H8Z\" fill=\"#b45309\" stroke=\"#b45309\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 39H94V49H88Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3754",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-enzyme",
+  "title": {
+    "vi": "Enzyme hoạt động tốt nhất ở đúng pH 7 sao?",
+    "en": "Is pH 7 necessarily best for this enzyme?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "gold",
+        "label": {
+          "vi": "Hoạt tính enzyme",
+          "en": "Enzyme activity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Cấu trúc protein",
+          "en": "Protein structure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc mẫu đo",
+          "en": "Reading samples"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Độ pH có thể ảnh hưởng tới vùng gắn cơ chất của enzyme. Mỗi enzyme có thể có khoảng hoạt động thuận lợi riêng.",
+        "en": "The pH can affect the substrate binding site. Different enzymes can have different favourable ranges."
+      }
+    ],
+    [
+      {
+        "vi": "Giữ nguyên nhiệt độ và lượng cơ chất. Ở pH 5, 7, 9 và 11, tốc độ ban đầu giả định lần lượt là 4, 9, 6 và 1 đơn vị.",
+        "en": "Keep temperature and substrate amount fixed. At pH 5, 7, 9 and 11 the model initial rates are 4, 9, 6 and 1 units."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trái qua phải pH tăng từng bước 2. Chiều cao cột biểu diễn tốc độ.",
+    "en": "From left to right pH increases in steps of two. Bar height represents rate."
+  },
+  "check": {
+    "question": {
+      "vi": "Kết luận nào được bốn phép đo hỗ trợ?",
+      "en": "Which conclusion do the four readings support?"
+    },
+    "choices": [
+      {
+        "vi": "Mọi enzyme đều đạt cực đại tại pH 7",
+        "en": "All enzymes peak at pH 7"
+      },
+      {
+        "vi": "Trong bốn mức đã đo, pH 7 cho tốc độ cao nhất",
+        "en": "Of the four values tested pH 7 gives the highest rate"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cột thứ hai cao nhất nhưng chưa đo các mức xen giữa hay enzyme khác.",
+      "en": "The second bar is tallest but intermediate values and other enzymes were not tested."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm hai mức pH để khảo sát quanh cột cao nhất, con sẽ chọn mức nào?",
+    "en": "Which two extra pH values would you choose around the highest bar?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 47V33M36 47V13M58 47V23M80 47V43\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3755",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-digestion",
+  "title": {
+    "vi": "Cắt chuỗi protein có làm mất các đơn vị amino acid không?",
+    "en": "Does splitting a protein chain remove amino acid units?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-digestion",
+        "tone": "gold",
+        "label": {
+          "vi": "Tiêu hóa protein",
+          "en": "Protein digestion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-peptide",
+        "tone": "blue",
+        "label": {
+          "vi": "Đoạn peptide",
+          "en": "Peptide fragments"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Kiểm kê đơn vị",
+          "en": "Counting units"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Enzyme tiêu hóa có thể cắt liên kết peptide. Một lần cắt trong chuỗi thẳng tạo hai đoạn ngắn hơn.",
+        "en": "Digestive enzymes can break peptide bonds. One cut inside a linear chain gives two shorter fragments."
+      }
+    ],
+    [
+      {
+        "vi": "Theo dõi năm gốc amino acid trước và sau khi cắt. Đếm chấm từng đoạn rồi cộng lại.",
+        "en": "Track five amino acid residues before and after cleavage. Count each fragment and add the results."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên là chuỗi ban đầu, hàng dưới là hai đoạn sau khi cắt. Nét xanh biểu diễn liên kết.",
+    "en": "Top is the original chain and bottom shows the two fragments. Teal lines mark bonds."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau lần cắt này có bao nhiêu amino acid tự do trong hình?",
+      "en": "How many free amino acids are shown after this cut?"
+    },
+    "choices": [
+      {
+        "vi": "Không có",
+        "en": "None"
+      },
+      {
+        "vi": "Hai",
+        "en": "Two"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai đoạn vẫn gồm hai và ba gốc liên kết với nhau. Chưa có chấm nào đứng riêng.",
+      "en": "The fragments still contain two and three linked residues. No dot stands alone."
+    }
+  },
+  "apply": {
+    "vi": "Để tách cả năm đơn vị thành amino acid tự do, còn phải cắt bao nhiêu liên kết trong hàng dưới?",
+    "en": "How many more bonds in the bottom row must break to free all five amino acids?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 13H86M14 44H32M50 44H86\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"13\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3756",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-tofu",
+  "title": {
+    "vi": "Protein duỗi ra đã đủ tạo mạng đậu hũ chưa?",
+    "en": "Does unfolding alone make a tofu network?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-tofu",
+        "tone": "gold",
+        "label": {
+          "vi": "Đông tụ",
+          "en": "Coagulation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-protein",
+        "tone": "blue",
+        "label": {
+          "vi": "Chuỗi protein",
+          "en": "Protein chains"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh mô hình",
+          "en": "Comparing models"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sữa đậu nành, nhiệt giúp protein mở cuộn. Muốn có mạng liên tục, các chuỗi còn cần tương tác với nhau.",
+        "en": "Heat helps soy proteins unfold. A connected network also requires interactions between chains."
+      }
+    ],
+    [
+      {
+        "vi": "Mô hình giữ nguyên ba chuỗi ở mỗi bên. Bên phải thêm hai điểm nối giữa các chuỗi khác nhau.",
+        "en": "Both models contain the same three chains. The right model adds two links between different chains."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét xanh là chuỗi, nét cam minh họa tương tác giữa chuỗi. Hình không biểu diễn công thức hóa học.",
+    "en": "Teal lines are chains and orange marks interchain interactions. This is not a chemical formula."
+  },
+  "check": {
+    "question": {
+      "vi": "Bên nào có đường nối liên tục từ chuỗi trên tới chuỗi dưới?",
+      "en": "Which side has a continuous path from the upper chain to the lower one?"
+    },
+    "choices": [
+      {
+        "vi": "Bên phải",
+        "en": "Right"
+      },
+      {
+        "vi": "Cả hai bên",
+        "en": "Both"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ở bên phải có thể đi từ chuỗi trên qua chuỗi giữa rồi tới chuỗi dưới. Bên trái ba chuỗi vẫn tách rời.",
+      "en": "On the right a path runs through the middle chain. The three left chains are separate."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bỏ nét cam dưới, chuỗi nào tách khỏi hai chuỗi còn lại?",
+    "en": "Remove the lower orange link. Which chain separates from the other two?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 12H40M8 30H40M8 48H40M58 12H90M58 30H90M58 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M64 12V30M83 30V48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
