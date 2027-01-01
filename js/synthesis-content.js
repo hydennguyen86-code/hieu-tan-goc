@@ -108064,5 +108064,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 6V51H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 40L78 14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 34L78 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"14\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"22\" cy=\"34\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"78\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3673",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-cloudseed",
+  "title": {
+    "vi": "Dưới 0 °C, mọi giọt mây đều đã thành băng chưa?",
+    "en": "Below zero Celsius are all cloud droplets frozen?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-cloudseed",
+        "tone": "gold",
+        "label": {
+          "vi": "Giọt siêu lạnh",
+          "en": "Supercooled droplets"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt độ",
+          "en": "Temperature"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-water-cycle",
+        "tone": "green",
+        "label": {
+          "vi": "Chuyển thể",
+          "en": "Phase change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Giọt nước nhỏ trong mây có thể vẫn lỏng dưới 0 °C khi chưa hình thành mầm băng thích hợp.",
+        "en": "Small cloud droplets can remain liquid below freezing when suitable ice nuclei have not formed."
+      }
+    ],
+    [
+      {
+        "vi": "Ở cùng −5 °C có thể quan sát cả giọt lỏng và tinh thể băng. Chỉ nhiệt độ chưa xác định duy nhất trạng thái.",
+        "en": "Liquid droplets and ice crystals can coexist at −5 °C. Temperature alone does not uniquely identify the phase."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hàng trên ở 2 °C, hàng dưới ở −5 °C. Tròn là giọt lỏng, hình sao là băng.",
+    "en": "Upper row is at 2 °C and lower at −5 °C. Circles show liquid and the star shows ice."
+  },
+  "check": {
+    "question": {
+      "vi": "Kí hiệu nào biểu diễn nước siêu lạnh?",
+      "en": "Which symbol represents supercooled water?"
+    },
+    "choices": [
+      {
+        "vi": "Chấm tròn dưới trái",
+        "en": "Lower left circle"
+      },
+      {
+        "vi": "Hình sao dưới phải",
+        "en": "Lower right star"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chấm dưới trái vừa ở dưới 0 °C vừa còn lỏng. Hình sao đã là chất rắn.",
+      "en": "The lower circle is below zero yet liquid. The star is already solid."
+    }
+  },
+  "apply": {
+    "vi": "Nếu tinh thể rơi qua lớp không khí ấm và tan hoàn toàn, nó tới đất ở thể nào nếu không đổi thể lần nữa?",
+    "en": "If a crystal melts completely in warmer air, in what phase does it reach the ground without further changes?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 30H91\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"15\" r=\"8\" fill=\"#0284c7\"/><circle cx=\"25\" cy=\"45\" r=\"8\" fill=\"#0284c7\"/><path d=\"M60 45H84M72 33V57M64 37L80 53M64 53L80 37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3674",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-pitcher",
+  "title": {
+    "vi": "Cây nắp ấm có thể thay nắng bằng côn trùng không?",
+    "en": "Can a pitcher plant replace sunlight with insects?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-pitcher",
+        "tone": "gold",
+        "label": {
+          "vi": "Cây nắp ấm",
+          "en": "Pitcher plant"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-minerals",
+        "tone": "blue",
+        "label": {
+          "vi": "Nguồn nitrogen",
+          "en": "Nitrogen source"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "green",
+        "label": {
+          "vi": "Nguồn năng lượng",
+          "en": "Energy source"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Côn trùng cung cấp thêm nitrogen và các nguyên tố khoáng khi đất nghèo dinh dưỡng.",
+        "en": "Insects supply extra nitrogen and other mineral nutrients where soils are poor."
+      }
+    ],
+    [
+      {
+        "vi": "Ánh sáng cung cấp năng lượng để cây quang hợp tạo chất hữu cơ từ CO₂ và nước. Hai nguồn có vai trò khác nhau.",
+        "en": "Light powers photosynthesis to make organic matter from carbon dioxide and water. The two sources play different roles."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bên trái là ánh sáng, bên phải là con mồi. Mũi tên chỉ hai nguồn cây sử dụng.",
+    "en": "Left represents light and right represents prey. Arrows mark two inputs used by the plant."
+  },
+  "check": {
+    "question": {
+      "vi": "Bổ sung con mồi có thay thế ánh sáng trong quang hợp không?",
+      "en": "Can extra prey replace light in photosynthesis?"
+    },
+    "choices": [
+      {
+        "vi": "Có, vì con mồi chứa nitrogen",
+        "en": "Yes, because prey contains nitrogen"
+      },
+      {
+        "vi": "Không, quang hợp vẫn cần ánh sáng",
+        "en": "No, photosynthesis still needs light"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nitrogen giúp cây tạo protein nhưng không thay thế năng lượng ánh sáng cho quang hợp.",
+      "en": "Nitrogen supports protein formation but cannot replace light energy in photosynthesis."
+    }
+  },
+  "apply": {
+    "vi": "Nếu muốn so ảnh hưởng của lượng con mồi lên cây, cần giữ ánh sáng giữa các nhóm thế nào?",
+    "en": "How should light be controlled when comparing the effects of prey supply on plants?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 10L42 28L33 28M42 28L37 20M91 10L58 28L63 20M58 28L67 28\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 53V29Q21 20 50 45Q79 20 50 29\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"10\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"91\" cy=\"10\" r=\"5\" fill=\"#475569\"/></svg>"
+  }
+},
+{
+  "id": "s3675",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-human-ecology",
+  "title": {
+    "vi": "Bồn trên mái còn nhận được bao nhiêu nước mưa?",
+    "en": "How much rain can a rooftop tank still collect?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-human-ecology",
+        "tone": "gold",
+        "label": {
+          "vi": "Con người và nước mưa",
+          "en": "People and rainwater"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-water-budget",
+        "tone": "blue",
+        "label": {
+          "vi": "Cân đối nước",
+          "en": "Water balance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Dung tích còn trống",
+          "en": "Free capacity"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vườn trường dùng nước mưa để tưới. Bồn chứa tối đa 100 lít và đã có 70 lít trước cơn mưa.",
+        "en": "A school garden uses rainwater. The tank holds 100 litres and contains 70 before rain."
+      }
+    ],
+    [
+      {
+        "vi": "Mưa đưa thêm 45 lít đến bồn. Trong lúc mưa không ai lấy nước và bỏ qua bay hơi.",
+        "en": "Rain delivers 45 more litres to the tank. No water is drawn during rain and evaporation is ignored."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là nước ban đầu, cam là phần trống trước mưa trong bồn có tiết diện đều.",
+    "en": "Blue shows initial water and orange the free space before rain in a uniform tank."
+  },
+  "check": {
+    "question": {
+      "vi": "Bao nhiêu lít tràn ra ngoài?",
+      "en": "How many litres overflow?"
+    },
+    "choices": [
+      {
+        "vi": "30 lít",
+        "en": "30 litres"
+      },
+      {
+        "vi": "15 lít",
+        "en": "15 litres"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bồn còn chỗ cho 100 − 70 = 30 lít. Trong 45 lít tới bồn có 15 lít không chứa được.",
+      "en": "Space remains for 100 − 70 = 30 litres. Of the 45 arriving litres, 15 cannot fit."
+    }
+  },
+  "apply": {
+    "vi": "Nếu vườn cần tưới 20 lít và dùng nước trong bồn ngay trước mưa, cuối trận bồn có bao nhiêu lít?",
+    "en": "If the garden uses 20 litres from the tank just before rain, how many litres remain after the storm?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M14 7V52H86V7\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 22H84V50H16Z\" fill=\"#bae6fd\" stroke=\"#bae6fd\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 10H84V21H16Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
