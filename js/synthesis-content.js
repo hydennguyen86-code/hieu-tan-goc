@@ -102520,5 +102520,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92M14 22H40M60 14H86\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 10H40M60 10H86\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 48Q14 22 27 22Q40 22 40 48ZM60 48Q60 14 73 14Q86 14 86 48Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3610",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-bow",
+  "title": {
+    "vi": "Vì sao lực cuối chưa cho biết công kéo?",
+    "en": "Why is final force alone insufficient for work?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-bow",
+        "tone": "gold",
+        "label": {
+          "vi": "Đàn hồi",
+          "en": "Elasticity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Công cơ học",
+          "en": "Mechanical work"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích tam giác",
+          "en": "Triangle area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình đàn hồi lí tưởng, lực kéo tăng đều từ 0 đến 10 N khi độ dãn tăng từ 0 đến 0,2 m.",
+        "en": "In an ideal elastic model force rises linearly from zero to 10 N over a stretch of 0.2 m."
+      }
+    ],
+    [
+      {
+        "vi": "Công bằng diện tích dưới đường lực theo độ dãn. Tam giác chiếm một nửa hình chữ nhật cùng đáy và chiều cao.",
+        "en": "Work equals the area under the force versus extension graph. The triangle fills half the corresponding rectangle."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang là độ dãn, trục đứng là lực. Nét cam chỉ lực trung bình.",
+    "en": "Extension runs horizontally and force vertically. Orange marks average force."
+  },
+  "check": {
+    "question": {
+      "vi": "Công kéo trong mô hình bằng bao nhiêu?",
+      "en": "How much work is done in this model?"
+    },
+    "choices": [
+      {
+        "vi": "2 J",
+        "en": "2 J"
+      },
+      {
+        "vi": "1 J",
+        "en": "1 J"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Lực trung bình là 5 N. Nhân với 0,2 m được 1 J. Dùng 10 N suốt đoạn sẽ tính gấp đôi.",
+      "en": "Average force is 5 N. Multiplying by 0.2 m gives 1 J. Using 10 N throughout doubles the result."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lực giữ nguyên ở 5 N suốt đoạn, hình dưới đồ thị thay đổi thế nào và công có đổi không?",
+    "en": "If force stays at 5 N throughout, how does the area shape change and does work change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L90 10V50Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3611",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-stethoscope",
+  "title": {
+    "vi": "Ống dẫn âm bị hở làm tín hiệu đổi ra sao?",
+    "en": "What does a leak do to a sound signal?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-stethoscope",
+        "tone": "gold",
+        "label": {
+          "vi": "Ống dẫn âm",
+          "en": "Acoustic tube"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "blue",
+        "label": {
+          "vi": "Biên độ",
+          "en": "Amplitude"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Đo đối chứng",
+          "en": "Controlled measurement"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ống kín dẫn dao động áp suất tới đầu thu. Khe hở có thể làm một phần năng lượng âm thoát ra.",
+        "en": "A sealed tube guides pressure oscillations to the receiver. A gap can let some sound energy escape."
+      }
+    ],
+    [
+      {
+        "vi": "Mô phỏng giữ nguyên nguồn âm, chiều dài ống và độ nhạy đầu thu. Chỉ thay độ kín của ống.",
+        "en": "The simulation fixes source, tube length and receiver sensitivity. Only the seal changes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là ống kín, dưới là ống hở. Hai đồ thị cùng thang thời gian và áp suất.",
+    "en": "Top is sealed and bottom leaky. Both plots share time and pressure scales."
+  },
+  "check": {
+    "question": {
+      "vi": "Đại lượng nào nhỏ hơn ở bản ghi dưới?",
+      "en": "Which quantity is smaller in the lower trace?"
+    },
+    "choices": [
+      {
+        "vi": "Biên độ áp suất",
+        "en": "Pressure amplitude"
+      },
+      {
+        "vi": "Số chu kì trong cùng thời gian",
+        "en": "Cycles over equal time"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Các đỉnh cách nhau như nhau nhưng đường cam lệch khỏi đường giữa ít hơn.",
+      "en": "Peak spacing matches but the orange trace moves less from its centre line."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đầu thu dưới được chỉnh kém nhạy hơn, còn tách riêng được tác động của khe hở không?",
+    "en": "If the lower receiver were less sensitive, could you isolate the effect of the leak?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 16H90M10 44H90\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 16 L15 26 L25 6 L35 26 L45 6 L55 26 L65 6 L75 26 L85 6L90 16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 44 L15 47 L25 41 L35 47 L45 41 L55 47 L65 41 L75 47 L85 41L90 44\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3612",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-materials",
+  "title": {
+    "vi": "Cùng polymer có thể làm cả tấm và vải không?",
+    "en": "Can one polymer form both sheets and fabrics?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-materials",
+        "tone": "gold",
+        "label": {
+          "vi": "Vật liệu polymer",
+          "en": "Polymer materials"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Tạo hình",
+          "en": "Shaping"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Mô tả cấu trúc",
+          "en": "Describing structure"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cùng một loại polymer như PET có thể tạo thành tấm liên tục hoặc được kéo thành sợi.",
+        "en": "A polymer such as PET can form a continuous sheet or be drawn into fibres."
+      }
+    ],
+    [
+      {
+        "vi": "Sợi dệt có thể để lại khoảng trống giữa các sợi. Đếm khe hở giúp mô tả cấu trúc ở thang nhìn thấy.",
+        "en": "Woven fibres can leave gaps. Counting gaps describes structure at the visible scale."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là tấm liền, phải là lưới sợi. Mỗi nét cam biểu diễn cả một sợi.",
+    "en": "Left is a solid sheet and right a fibre grid. Each orange line represents a whole fibre."
+  },
+  "check": {
+    "question": {
+      "vi": "Có thể dựa riêng vào khe dệt để kết luận hai vật khác loại polymer không?",
+      "en": "Can weave gaps alone prove different polymer types?"
+    },
+    "choices": [
+      {
+        "vi": "Không, cách tạo hình có thể khác",
+        "en": "No, shaping can differ"
+      },
+      {
+        "vi": "Có, mọi sợi đều khác chất dẻo",
+        "en": "Yes, fibres always differ from plastics"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Khoảng trống nằm giữa các sợi. Hình chưa cho biết thành phần hóa học của từng sợi.",
+      "en": "Gaps lie between fibres. The picture does not identify the chemistry of individual fibres."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại lưới với khoảng cách giữa các sợi giảm một nửa. Khe nào thay đổi nếu giữ nguyên bề dày sợi?",
+    "en": "Redraw the grid at half the spacing. How do openings change if fibre thickness stays fixed?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 10H42V50H8Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 10V50M56 10H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 10V50M56 18H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 10V50M56 26H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 10V50M56 34H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M92 10V50M56 42H96\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
