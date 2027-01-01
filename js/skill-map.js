@@ -1733,6 +1733,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-bq-why', 'b8-stick-insect', 'vì sao gió vừa thổi là con bọ que đung đưa cả thân như một cành cây', 'why a stick insect sways when the wind blows through the branches', 'b8bq-c1 b8bq-p1 b8bq-p2 b8bq-p3 b8bq-a1'),
+    S('b8-bq-act', 'b8-stick-insect', 'tính số trứng còn nguyên và nở được, đọc bảng bốn bụi cây và chọn bụi hợp', 'working out how many eggs survive and hatch, reading a table of four bushes and choosing one', 'b8bq-c2 b8bq-p4 b8bq-p5 b8bq-p6 b8bq-a2 b8bq-a3'),
     S('b8-bc-why', 'b8-scorpion', 'vì sao con bọ cạp nâu đen mà soi đèn tia cực tím lại sáng xanh lục', 'why a dull brown scorpion turns bright green under an ultraviolet lamp', 'b8bc-c1 b8bc-p1 b8bc-p2 b8bc-p3 b8bc-a1'),
     S('b8-bc-act', 'b8-scorpion', 'ước lượng số bọ cạp trên một bãi đá, đọc bảng bốn chỗ khảo sát và chọn chỗ hợp', 'estimating how many scorpions live on a rocky site, reading a table of four survey sites and choosing one', 'b8bc-c2 b8bc-p4 b8bc-p5 b8bc-p6 b8bc-a2 b8bc-a3'),
     S('b8-ki-why', 'b8-rooster-crow', 'vì sao gà trống gáy vang khi trời còn tối đen, chưa có tia nắng nào', 'how a rooster starts crowing while the sky is still dark', 'b8ki-c1 b8ki-p1 b8ki-p2 b8ki-p3 b8ki-a1'),
