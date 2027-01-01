@@ -109384,5 +109384,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V50H42V8M58 8V50H92V8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 17H39V47H11ZM61 32H89V47H61Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"25\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"25\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"25\" cy=\"39\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"39\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3688",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-dynamics",
+  "title": {
+    "vi": "Xe còn chạy về bên phải, sao gia tốc lại hướng trái?",
+    "en": "Why does a rightward cart accelerate left?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-dynamics",
+        "tone": "gold",
+        "label": {
+          "vi": "Chọn chiều dương",
+          "en": "Positive direction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Hợp lực",
+          "en": "Net force"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-acceleration",
+        "tone": "green",
+        "label": {
+          "vi": "Gia tốc",
+          "en": "Acceleration"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xe mô hình 2 kg đang chạy sang phải. Chọn phải là chiều dương. Lực hãm 6 N hướng trái là lực ngang duy nhất.",
+        "en": "A 2 kg cart moves right. Take right as positive. A 6 N braking force to the left is the only horizontal force."
+      }
+    ],
+    [
+      {
+        "vi": "Trọng lực và lực đỡ cân bằng. Lấy hợp lực ngang có dấu chia cho khối lượng để tìm gia tốc.",
+        "en": "Weight and support balance. Divide the signed horizontal force by mass to find acceleration."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mũi tên trên chỉ vận tốc, dưới chỉ lực hãm. Hai đại lượng dùng thang đo khác nhau.",
+    "en": "Upper arrow shows velocity and lower arrow braking force. Their scales differ."
+  },
+  "check": {
+    "question": {
+      "vi": "Gia tốc theo trục đã chọn bằng bao nhiêu?",
+      "en": "What is acceleration along the chosen axis?"
+    },
+    "choices": [
+      {
+        "vi": "+3 mét trên giây bình phương",
+        "en": "+3 metres per second squared"
+      },
+      {
+        "vi": "−3 mét trên giây bình phương",
+        "en": "−3 metres per second squared"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hợp lực là −6 N nên gia tốc bằng −6 chia 2. Xe đang chậm dần vì gia tốc ngược chiều vận tốc.",
+      "en": "Net force is −6 N so acceleration is −6 divided by 2. Opposite acceleration and velocity mean slowing down."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đổi chiều dương sang trái thì dấu gia tốc và hiện tượng chậm dần thay đổi thế nào?",
+    "en": "Reverse the positive direction. What happens to the acceleration sign and the slowing motion?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 48H93M27 29H73V39H27Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"44\" r=\"4\" fill=\"#0f766e\"/><path d=\"M50 20H14L20 14M14 20L20 26M50 10H83L78 5M83 10L78 15\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3689",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-airbag",
+  "title": {
+    "vi": "Cùng lực ép, đệm rộng thay đổi áp suất thế nào?",
+    "en": "How does a wider cushion change pressure at the same force?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-airbag",
+        "tone": "gold",
+        "label": {
+          "vi": "Đệm khí",
+          "en": "Air cushion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Áp suất trung bình",
+          "en": "Mean pressure"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-perimeter-area",
+        "tone": "green",
+        "label": {
+          "vi": "Diện tích tiếp xúc",
+          "en": "Contact area"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khí làm túi căng và tạo mặt tiếp xúc. Mô hình chỉ xét tác dụng của diện tích khi giữ lực ép bằng nhau.",
+        "en": "Gas inflates the cushion to form a contact surface. The model isolates area by holding normal force fixed."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mặt có cùng chiều sâu. Mặt trái có diện tích 0,02 m², mặt phải 0,04 m². Mỗi mặt chịu 200 N.",
+        "en": "Both surfaces have equal depth. The left area is 0.02 square metres and the right 0.04. Each carries 200 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét xanh là mặt tiếp xúc nhìn ngang. Hai mũi tên bằng nhau chỉ cùng độ lớn lực.",
+    "en": "Teal marks the contact surfaces in side view. Equal arrows show equal force magnitudes."
+  },
+  "check": {
+    "question": {
+      "vi": "Áp suất trung bình bên phải bằng bao nhiêu?",
+      "en": "What is the average pressure on the right?"
+    },
+    "choices": [
+      {
+        "vi": "5 000 Pa",
+        "en": "5,000 Pa"
+      },
+      {
+        "vi": "10 000 Pa",
+        "en": "10,000 Pa"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "200 chia 0,04 bằng 5 000. Diện tích tăng gấp đôi nên áp suất trung bình giảm một nửa.",
+      "en": "200 divided by 0.04 equals 5,000. Doubling the area halves average pressure."
+    }
+  },
+  "apply": {
+    "vi": "Nếu lực và diện tích cùng tăng gấp đôi, áp suất trung bình có đổi không?",
+    "en": "If force and area both double does average pressure change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 35H30M50 35H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 8V28L15 23M20 28L25 23M70 8V28L65 23M70 28L75 23\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 46H30M50 46H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3690",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-nitinol",
+  "title": {
+    "vi": "Cửa gió dùng dây nhớ hình mở dần trong khoảng nào?",
+    "en": "When does a shape memory vent open gradually?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-nitinol",
+        "tone": "gold",
+        "label": {
+          "vi": "Hợp kim nhớ hình",
+          "en": "Shape memory alloy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt độ dây",
+          "en": "Wire temperature"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Góc mở",
+          "en": "Vent angle"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, dây nitinol hồi phục hình dạng khi ấm lên và kéo cửa gió mở. Đồ thị chỉ xét lúc tăng nhiệt.",
+        "en": "In the model warming restores the nitinol wire shape and pulls the vent open. The graph covers heating only."
+      }
+    ],
+    [
+      {
+        "vi": "Cửa bắt đầu mở ở 30 °C và mở hết ở 50 °C. Giữa hai mốc, giả sử góc tăng đều từ 0° tới 60°.",
+        "en": "Opening begins at 30 °C and finishes at 50 °C. Assume the angle increases linearly from 0 to 60 degrees between them."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nhiệt độ tăng sang phải. Chiều cao chỉ góc mở. Cam đánh dấu hai đầu đoạn nghiêng.",
+    "en": "Temperature increases to the right. Height shows opening angle. Orange marks the sloping segment ends."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở 40 °C khi đang nóng lên, góc mở là bao nhiêu?",
+      "en": "At 40 °C while heating what is the angle?"
+    },
+    "choices": [
+      {
+        "vi": "30°",
+        "en": "30°"
+      },
+      {
+        "vi": "40°",
+        "en": "40°"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "40 °C ở giữa hai mốc nhiệt độ nên góc mở bằng nửa 60° theo mô hình tuyến tính.",
+      "en": "40 °C is midway between the thresholds so the linear model gives half of 60 degrees."
+    }
+  },
+  "apply": {
+    "vi": "Để biết góc mở ở 40 °C khi nguội dần, con cần đo thêm đường nào?",
+    "en": "Which additional curve would show the angle at 40 °C during cooling?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H92M10 50V7\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 45H34L66 13H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"66\" cy=\"13\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
