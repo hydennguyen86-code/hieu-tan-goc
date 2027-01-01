@@ -98,7 +98,7 @@
     rect(216, 18, 168, 108, '#fefce8', AMBER, 2, 10) +
     testTube(232, 32, 26, 76, PINK) + colorChart(270, 52, 22, 34) +
     path('M200,140 V266', '#cbd5e1', 2) +
-    lab(102, 168, 'clo hao dần', 'Cl drops', GREEN) +
+    lab(102, 168, 'chlorine hao', 'Cl drops', GREEN) +
     lab(298, 168, 'đo pH đổi màu', 'pH colour', PURPLE) +
     lab(102, 228, 'pH 7,0–7,8', 'pH 7.0–7.8', BLUE) +
     lab(298, 228, 'cấm đụng can', 'touch nothing', RED),
@@ -194,7 +194,7 @@
     ];
     var s = lab(56, 28, 'Hồ', 'Pool', INK) +
       same(172, 52, 'pH', PURPLE, 22) +
-      lab(312, 28, 'Clo (mg/L)', 'Cl (mg/L)', BLUE) +
+      lab(312, 28, 'Chlorine', 'Cl (mg/L)', BLUE) +
       path('M4,62 H396', SLATE, 2);
     rows.forEach(function (r, i) {
       var y0 = 68 + 62 * i;
