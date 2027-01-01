@@ -101728,5 +101728,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H92M10 50V6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 10L50 26L85 42\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 46L50 34L85 18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3601",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-weight-tension",
+  "title": {
+    "vi": "Hai dây treo tranh có cùng chịu toàn bộ trọng lượng?",
+    "en": "Does each cord carry the full picture weight?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-weight-tension",
+        "tone": "gold",
+        "label": {
+          "vi": "Lực căng dây",
+          "en": "Tension"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-force-sum",
+        "tone": "blue",
+        "label": {
+          "vi": "Cân bằng lực",
+          "en": "Force balance"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng tranh",
+          "en": "Picture mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tranh đồng chất đứng yên, hai dây thẳng đứng treo đối xứng. Hai lực căng bằng nhau và cùng hướng lên.",
+        "en": "A uniform picture hangs still from two symmetric vertical cords. Equal tensions act upwards."
+      }
+    ],
+    [
+      {
+        "vi": "Khối lượng 800 g bằng 0,8 kg. Lấy g bằng 10 N trên mỗi kg, trọng lượng tranh là 8 N.",
+        "en": "The mass is 800 g or 0.8 kg. With 10 N per kilogram the picture weighs 8 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai mũi tên cam chỉ lực dây tác dụng lên tranh. Trọng lực hướng xuống không vẽ.",
+    "en": "Orange arrows show cord forces on the picture. Downward gravity is omitted."
+  },
+  "check": {
+    "question": {
+      "vi": "Mỗi dây kéo tranh lên với lực bao nhiêu?",
+      "en": "How hard does each cord pull up?"
+    },
+    "choices": [
+      {
+        "vi": "4 N",
+        "en": "4 N"
+      },
+      {
+        "vi": "8 N",
+        "en": "8 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổng hai lực căng bằng 8 N. Do đối xứng mỗi dây chịu một nửa.",
+      "en": "The tensions total 8 N. Symmetry gives each cord half."
+    }
+  },
+  "apply": {
+    "vi": "Nếu gắn thêm vật ở góc trái, còn lí do nào để cho rằng hai lực căng bằng nhau không?",
+    "en": "If a weight is added at the left corner, is equal tension still justified?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 6H88M25 6V33M75 6V33M12 33H88V46H12Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 33V17L21 22M25 17L29 22M75 33V17L71 22M75 17L79 22\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3602",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-efield",
+  "title": {
+    "vi": "Hai hạt bụi ở hai vị trí có chịu lực điện khác nhau?",
+    "en": "Do two dust grains at different positions feel different electric forces?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-efield",
+        "tone": "gold",
+        "label": {
+          "vi": "Điện trường đều",
+          "en": "Uniform field"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-charges",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện tích hạt bụi",
+          "en": "Dust charge"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh lực",
+          "en": "Force comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ở vùng giữa hai bản trong mô hình, điện trường đều. Hai hạt bụi tích điện dương có điện tích bằng nhau.",
+        "en": "The model field between the plates is uniform. Two dust grains carry equal positive charges."
+      }
+    ],
+    [
+      {
+        "vi": "Độ lớn lực điện bằng điện tích dương nhân cường độ điện trường. Hai thừa số đều giống nhau tại hai vị trí.",
+        "en": "Electric force magnitude equals positive charge times field strength. Both factors match at the two positions."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Các mũi tên song song cách đều biểu diễn điện trường. Chấm xanh là hai hạt bụi.",
+    "en": "Equally spaced parallel arrows represent the field. Teal dots are dust grains."
+  },
+  "check": {
+    "question": {
+      "vi": "Hạt gần bản phải có chịu lực điện lớn hơn không?",
+      "en": "Does the grain nearer the right plate feel a larger electric force?"
+    },
+    "choices": [
+      {
+        "vi": "Có, vì khoảng cách nhỏ hơn",
+        "en": "Yes, because it is closer"
+      },
+      {
+        "vi": "Không, hai lực bằng nhau",
+        "en": "No, both forces are equal"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trong điện trường đều, vị trí không làm đổi cường độ. Cả hai hạt đều chịu lực sang phải.",
+      "en": "Position does not change a uniform field. Both forces point right."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hạt trái có điện tích dương gấp đôi còn trường giữ nguyên, vẽ lại hai vectơ lực.",
+    "en": "Double the positive charge on the left grain without changing the field. Redraw the force vectors."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 8V52M88 8V52\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 13H81L76 9M81 13L76 17\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 30H81L76 26M81 30L76 34\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 47H81L76 43M81 47L76 51\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"22\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"39\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3603",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-karat",
+  "title": {
+    "vi": "Huy chương có số K cao hơn có nhiều vàng hơn?",
+    "en": "Does higher karat mean more gold in a medal?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-karat",
+        "tone": "gold",
+        "label": {
+          "vi": "Tuổi vàng",
+          "en": "Karat rating"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-metals",
+        "tone": "blue",
+        "label": {
+          "vi": "Khối lượng hợp kim",
+          "en": "Alloy mass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Phần vàng nguyên chất",
+          "en": "Pure gold content"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình, hợp kim 18K chứa 18 phần vàng trong 24 phần khối lượng. Vàng 22K có tỉ lệ cao hơn.",
+        "en": "In this model 18K alloy contains 18 parts gold by mass out of 24. The 22K alloy has a higher fraction."
+      }
+    ],
+    [
+      {
+        "vi": "Huy chương trên nặng 32 g loại 18K. Huy chương dưới nặng 24 g loại 22K. Cả hai đều đặc và đồng nhất.",
+        "en": "The upper medal is 32 g of 18K alloy. The lower is 24 g of 22K alloy. Both are solid and uniform."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều dài thanh chỉ khối lượng trên cùng thang đo. Cam chỉ lượng vàng nguyên chất.",
+    "en": "Bar lengths show mass on one scale. Orange indicates pure gold content."
+  },
+  "check": {
+    "question": {
+      "vi": "Huy chương nào chứa nhiều vàng nguyên chất hơn?",
+      "en": "Which medal contains more pure gold?"
+    },
+    "choices": [
+      {
+        "vi": "Huy chương 22K",
+        "en": "The 22K medal"
+      },
+      {
+        "vi": "Huy chương 18K",
+        "en": "The 18K medal"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ba phần tư của 32 g là 24 g vàng. Huy chương 22K chỉ chứa 22 g vàng.",
+      "en": "Three quarters of 32 g is 24 g of gold. The 22K medal contains only 22 g of gold."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai huy chương cùng nặng 24 g thì chênh lệch lượng vàng là bao nhiêu?",
+    "en": "If both medals weighed 24 g how much would their gold contents differ?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90V23H10ZM10 37H70V50H10Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H70V23H10ZM10 37H65V50H10Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
