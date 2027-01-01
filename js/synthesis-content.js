@@ -109912,5 +109912,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H93M8 50V8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14H90M10 36H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"40\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"80\" cy=\"14\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"36\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"36\" r=\"4\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3694",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-hess",
+  "title": {
+    "vi": "Tính ngược đường năng lượng có phải đổi dấu?",
+    "en": "Does reversing an energy path change its sign?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-hess",
+        "tone": "gold",
+        "label": {
+          "vi": "Định luật Hess",
+          "en": "Hess law"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-energy-forms",
+        "tone": "blue",
+        "label": {
+          "vi": "Mức năng lượng",
+          "en": "Energy levels"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-rational",
+        "tone": "green",
+        "label": {
+          "vi": "Số có dấu",
+          "en": "Signed numbers"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sơ đồ enthalpy giả định, từ mức cao A xuống mức giữa B có ΔH = −40 kJ. Từ B xuống C là −60 kJ.",
+        "en": "On a model enthalpy diagram the change from high A to middle B is −40 kJ. From B to C it is −60 kJ."
+      }
+    ],
+    [
+      {
+        "vi": "Muốn đi từ C lên A qua B, đảo chiều cả hai chặng rồi cộng các biến thiên.",
+        "en": "To go from C to A via B reverse both steps and add their changes."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba vạch xanh từ trên xuống là A, B và C. Mũi tên cam chỉ hai cách bắt đầu từ C.",
+    "en": "Teal levels from top to bottom are A, B and C. Orange arrows show two routes starting at C."
+  },
+  "check": {
+    "question": {
+      "vi": "ΔH của chiều C lên A bằng bao nhiêu?",
+      "en": "What is the enthalpy change from C to A?"
+    },
+    "choices": [
+      {
+        "vi": "−100 kJ",
+        "en": "−100 kJ"
+      },
+      {
+        "vi": "+100 kJ",
+        "en": "+100 kJ"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "C lên B tăng 60 kJ, B lên A tăng 40 kJ. Tổng bằng +100 kJ.",
+      "en": "C to B gains 60 kJ and B to A gains 40 kJ. The sum is +100 kJ."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đi từ A xuống C rồi trở về B, tổng biến thiên bằng bao nhiêu? So với đi thẳng từ A đến B.",
+    "en": "Find the net change from A down to C and back to B. Compare with going directly from A to B."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8H42M58 24H92M8 48H42\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 45V12L20 18M25 12L30 18M43 45L69 28L60 28M69 28L66 36\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3695",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-alkane",
+  "title": {
+    "vi": "Cùng số phân tử nhiên liệu có tạo cùng số phân tử CO₂?",
+    "en": "Do equal fuel molecule counts give equal carbon dioxide counts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-alkane",
+        "tone": "gold",
+        "label": {
+          "vi": "Alkane",
+          "en": "Alkanes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c9-fuels",
+        "tone": "blue",
+        "label": {
+          "vi": "Cháy hoàn toàn",
+          "en": "Complete combustion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "green",
+        "label": {
+          "vi": "Bảo toàn carbon",
+          "en": "Carbon conservation"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Methane CH₄ có một carbon, propane C₃H₈ có ba. Khi cháy hoàn toàn mỗi nguyên tử carbon đi vào một phân tử CO₂.",
+        "en": "Methane has one carbon atom and propane three. In complete combustion each carbon atom ends up in one carbon dioxide molecule."
+      }
+    ],
+    [
+      {
+        "vi": "Để so hai lượng nhiên liệu có cùng số phân tử, đếm carbon trong từng phân tử trước khi nhân.",
+        "en": "To compare equal molecule counts first count the carbon atoms in each fuel molecule."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là khung carbon của methane, dưới là propane. Hydrogen được lược đi.",
+    "en": "Top shows the carbon skeleton of methane and bottom propane. Hydrogen is omitted."
+  },
+  "check": {
+    "question": {
+      "vi": "Bốn phân tử propane cháy hoàn toàn tạo bao nhiêu phân tử CO₂?",
+      "en": "How many carbon dioxide molecules result from complete combustion of four propane molecules?"
+    },
+    "choices": [
+      {
+        "vi": "12",
+        "en": "12"
+      },
+      {
+        "vi": "4",
+        "en": "4"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi phân tử propane có ba carbon nên bốn phân tử có 12 carbon. Mỗi CO₂ chỉ có một carbon.",
+      "en": "Four propane molecules contain twelve carbon atoms. Each carbon dioxide molecule contains just one."
+    }
+  },
+  "apply": {
+    "vi": "Muốn so lượng CO₂ trên cùng một đơn vị năng lượng, cần thêm dữ liệu nào về hai nhiên liệu?",
+    "en": "What extra fuel data would let you compare carbon dioxide per unit of energy?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M24 43H76\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"14\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"24\" cy=\"43\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"43\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"76\" cy=\"43\" r=\"7\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3696",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-fuelcell",
+  "title": {
+    "vi": "Pin nhiên liệu hết khí nào trước?",
+    "en": "Which gas runs out first in a fuel cell?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-fuelcell",
+        "tone": "gold",
+        "label": {
+          "vi": "Pin nhiên liệu",
+          "en": "Fuel cell"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân tử nước",
+          "en": "Water molecules"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Ghép nhóm",
+          "en": "Grouping"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Pin hydrogen tạo nước theo tỉ lệ 2H₂ + O₂ → 2H₂O. Dòng electron qua mạch ngoài cung cấp điện.",
+        "en": "A hydrogen fuel cell forms water in the ratio 2H₂ + O₂ → 2H₂O. Electrons flowing through the external circuit supply electricity."
+      }
+    ],
+    [
+      {
+        "vi": "Trong mô hình đếm hạt, ghép hai phân tử hydrogen với một phân tử oxygen cho mỗi nhóm phản ứng.",
+        "en": "In the particle model group two hydrogen molecules with one oxygen molecule for each reaction set."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba cặp xanh là ba H₂. Một cặp cam là một O₂.",
+    "en": "Three teal pairs represent three hydrogen molecules. One orange pair is one oxygen molecule."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi phản ứng đạt mức tối đa, còn dư gì?",
+      "en": "What remains after the maximum possible reaction?"
+    },
+    "choices": [
+      {
+        "vi": "Một phân tử H₂",
+        "en": "One hydrogen molecule"
+      },
+      {
+        "vi": "Một nguyên tử oxygen",
+        "en": "One oxygen atom"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Một O₂ kết hợp với hai H₂ tạo hai H₂O. Phân tử H₂ thứ ba thiếu oxygen để phản ứng.",
+      "en": "One oxygen molecule combines with two hydrogen molecules to make two water molecules. The third hydrogen molecule lacks oxygen."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bắt đầu với sáu H₂ và hai O₂, có thể tạo tối đa bao nhiêu phân tử nước?",
+    "en": "Starting with six hydrogen and two oxygen molecules, how many water molecules can form at most?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H26M10 30H26M10 48H26M57 30H79\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"26\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"57\" cy=\"30\" r=\"8\" fill=\"#c2410c\"/><circle cx=\"79\" cy=\"30\" r=\"8\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
