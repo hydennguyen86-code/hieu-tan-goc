@@ -98296,5 +98296,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 27H45V45H7ZM55 27H93V45H55Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 24H45M55 24H69M79 24H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"17\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"74\" cy=\"20\" r=\"5\" fill=\"#0284c7\"/></svg>"
   }
+},
+{
+  "id": "s3562",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-methods",
+  "title": {
+    "vi": "Ong ghé luống nào thường xuyên hơn?",
+    "en": "Which flower bed gets more bee visits?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "gold",
+        "label": {
+          "vi": "Quan sát lặp lại",
+          "en": "Repeated observations"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Lượt ghé mỗi phiên",
+          "en": "Visits per session"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Trung bình",
+          "en": "Mean"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Theo dõi đồng thời hai luống trong ba phiên, mỗi phiên 10 phút. Mỗi lần ong đáp xuống tính một lượt.",
+        "en": "Watch two beds simultaneously for three ten-minute sessions. Count each landing as a visit."
+      }
+    ],
+    [
+      {
+        "vi": "Luống xanh có 4, 6, 5 lượt. Luống cam có 6, 4, 8 lượt. Chia tổng mỗi luống cho ba.",
+        "en": "Teal has 4, 6, 5 visits. Orange has 6, 4, 8. Divide each total by three."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cột ứng với một phiên. Màu cột chỉ luống được quan sát.",
+    "en": "Each bar represents a session. Colour identifies the bed."
+  },
+  "check": {
+    "question": {
+      "vi": "Luống cam trung bình hơn luống xanh bao nhiêu lượt mỗi phiên?",
+      "en": "How many more visits per session does orange average than teal?"
+    },
+    "choices": [
+      {
+        "vi": "Ba lượt",
+        "en": "Three visits"
+      },
+      {
+        "vi": "Một lượt",
+        "en": "One visit"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai tổng là 18 và 15. Hiệu trung bình là 6 − 5 = 1 lượt. Một con ong có thể ghé nhiều lần.",
+      "en": "Totals are 18 and 15. The means differ by 6 − 5 = 1 visit. One bee may visit repeatedly."
+    }
+  },
+  "apply": {
+    "vi": "Nếu luống cam có nhiều hoa hơn, con cần ghi thêm gì để so số lượt ghé trên mỗi hoa?",
+    "en": "If orange has more flowers, what must you record to compare visits per flower?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 50H94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 46V30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 46V20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 46V25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 46V20\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M72 46V30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 46V10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3563",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-plant-growth",
+  "title": {
+    "vi": "Một chớp sáng giữa đêm có chia đôi đêm dài?",
+    "en": "Can a flash split a long night?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-plant-growth",
+        "tone": "gold",
+        "label": {
+          "vi": "Điều kiện ra hoa",
+          "en": "Flowering cue"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-day-length",
+        "tone": "blue",
+        "label": {
+          "vi": "Đêm liên tục",
+          "en": "Uninterrupted night"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-time",
+        "tone": "green",
+        "label": {
+          "vi": "Đo khoảng thời gian",
+          "en": "Measuring intervals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét cây ngày ngắn giả định cần ít nhất 10 giờ tối liên tục để nhận tín hiệu ra hoa.",
+        "en": "Consider a model short-day plant needing at least 10 continuous hours of darkness for a flowering signal."
+      }
+    ],
+    [
+      {
+        "vi": "Cả hai đêm từ 18 giờ tới 6 giờ sáng. Ở hàng dưới, đèn đủ mạnh lúc nửa đêm làm cây bắt đầu tính lại thời gian tối.",
+        "en": "Both nights run from 6 pm to 6 am. In the lower row a sufficient midnight light pulse resets the dark interval."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Thanh sẫm biểu diễn đêm. Chấm cam là lần bật đèn rất ngắn, được phóng to.",
+    "en": "Dark bars represent night. The orange dot enlarges a brief light pulse."
+  },
+  "check": {
+    "question": {
+      "vi": "Đêm nào đạt điều kiện trong mô hình?",
+      "en": "Which night meets the model requirement?"
+    },
+    "choices": [
+      {
+        "vi": "Chỉ hàng trên",
+        "en": "Only the upper row"
+      },
+      {
+        "vi": "Cả hai hàng",
+        "en": "Both rows"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hàng trên có 12 giờ liền. Hàng dưới chỉ có hai đoạn khoảng 6 giờ, mỗi đoạn dưới 10 giờ.",
+      "en": "The upper row has 12 continuous hours. The lower has two roughly six-hour stretches, each below ten."
+    }
+  },
+  "apply": {
+    "vi": "Nếu chuyển chớp sáng sang 19 giờ, đoạn tối phía sau có đủ dài không?",
+    "en": "Move the flash to 7 pm. Is the following dark interval long enough?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 16H92M8 44H92\" fill=\"none\" stroke=\"#334155\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 44V44.1\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3564",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-community",
+  "title": {
+    "vi": "Hoa nào mất hết đối tác nếu một loài ong rời vườn?",
+    "en": "Which flower loses all partners if one bee species leaves?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-community",
+        "tone": "gold",
+        "label": {
+          "vi": "Quan hệ trong quần xã",
+          "en": "Community interactions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-plant-repro",
+        "tone": "blue",
+        "label": {
+          "vi": "Thụ phấn",
+          "en": "Pollination"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Mạng liên kết",
+          "en": "Link network"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ong lấy mật và có thể chuyển phấn giữa các hoa cùng loài. Hai bên đều có thể hưởng lợi.",
+        "en": "Bees collect nectar and can transfer pollen between flowers of the same species. Both partners can benefit."
+      }
+    ],
+    [
+      {
+        "vi": "Nối mỗi loài ong với các loài hoa mà nó đã được ghi nhận thụ phấn.",
+        "en": "Connect each bee species to the flower species it has been recorded pollinating."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là hai loài ong, phải là hai loài hoa. Mỗi đường biểu diễn một quan hệ đã ghi nhận.",
+    "en": "Two bee species are on the left and two flower species on the right. Each line is a recorded interaction."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu ong phía trên biến mất, hoa nào mất mọi liên kết đã ghi nhận?",
+      "en": "If the upper bee disappears, which flower loses all recorded links?"
+    },
+    "choices": [
+      {
+        "vi": "Hoa phía trên",
+        "en": "Upper flower"
+      },
+      {
+        "vi": "Hoa phía dưới",
+        "en": "Lower flower"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hoa trên chỉ có một đường nối. Hoa dưới còn liên kết với ong dưới. Hình chưa cho biết số lần thụ phấn.",
+      "en": "The upper flower has just one link. The lower retains the lower bee. The diagram gives no pollination counts."
+    }
+  },
+  "apply": {
+    "vi": "Thêm đường nối từ ong dưới tới hoa trên rồi xét lại cùng tình huống.",
+    "en": "Add a link from the lower bee to the upper flower and reconsider the same loss."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 12L85 12M15 12L85 48M15 48H85\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"12\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"48\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"12\" r=\"7\" fill=\"#0f766e\"/><circle cx=\"85\" cy=\"48\" r=\"7\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
