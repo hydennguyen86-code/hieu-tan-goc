@@ -469,7 +469,7 @@
           { type: 'callout', kind: 'real', text: q('Nguồn Bộ Năng lượng Hoa Kỳ (2014): đốt 1 kg xăng tạo khoảng 1,4 kg nước; xe hơi chạy xăng thải khoảng 93 g nước mỗi km.', 'US Dept. of Energy (2014): burning 1 kg of petrol forms about 1.4 kg of water; a petrol car emits about 93 g per km.') },
           { type: 'callout', kind: 'myth', text: q('“Nước chảy ra là nước mưa tạt vô ống pô?” Không. Những sáng trời khô ráo, không mưa mà xe nổ máy vẫn nhỏ nước.', '“Is it rainwater splashed into the pipe?” No. On dry, rainless mornings a starting car still drips water.') },
           { type: 'callout', kind: 'model', text: q('Trừ hai con số có nguồn, mọi mẻ xăng, bảng ống pô trong câu hỏi và các ca ở trò 1 đều là số giả sử để luyện suy luận.', 'Apart from the two sourced figures, all fuel batches, exhaust tables and Game 1 cases are made-up models for practice.') },
-          { type: 'callout', kind: 'warning', text: q('Đứng xa ống pô xe đang nổ máy; ống pô nóng làm bỏng; khói xe có khí CO không mùi, rất độc, không nổ máy trong nhà hay ga ra kín.', 'Stay clear of a running car’s exhaust; hot exhausts burn; fumes hold odourless, deadly CO gas—never run an engine indoors or in a closed garage.') }
+          { type: 'callout', kind: 'warning', text: q('Đứng xa ống pô nóng kẻo bỏng. Không nổ máy trong ga ra kín: khói có khí CO rất độc. Nhức đầu, chóng mặt: ra chỗ thoáng, gọi 115 hoặc 113.', 'Stay clear of hot exhausts; they burn. Never run an engine in a closed garage: fumes hold deadly CO gas. Headache or dizziness: get to fresh air, call 115 or 113.') }
         ]
       },
       summary: {

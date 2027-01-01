@@ -64,7 +64,7 @@ test(ID + ': skills in the map name exactly these questions', () => {
 
 test(ID + ': safety, extension, assumptions, clean style, sources named', () => {
   const warn = S.why.blocks.filter((b) => b.kind === 'warning').map((b) => b.text.vi).join(' ');
-  [/đứng xa/i, /ống pô nóng/i, /bỏng/i, /khí CO/i, /rất độc/i, /ga ra kín/i].forEach((re) => assert.match(warn, re));
+  [/đứng xa/i, /ống pô nóng/i, /bỏng/i, /khí CO/i, /rất độc/i, /ga ra kín/i, /gọi 115 hoặc 113/i].forEach((re) => assert.match(warn, re));
   assert.doesNotMatch(words(lesson), /\balkane\b|\boctane\b|\bhydrocarbon\b|hệ số không khí|entanpi/i, 'no off-grade or disallowed terms');
   assert.match(S.apply.mission.vi, /người lớn/i);
   assert.match(S.apply.mission.vi, /3 m/i);
