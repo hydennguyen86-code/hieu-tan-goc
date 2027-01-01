@@ -1357,6 +1357,8 @@
     S('p8-ch-force', 'p8-charges', 'hút, đẩy giữa các vật nhiễm điện', 'attraction and repulsion between charged objects', 'p8ch-p2 p8ch-p3 p8ch-p4'),
     S('p8-ce-effects', 'p8-current-effects', 'các tác dụng nhiệt, phát sáng, hoá học, sinh lí của dòng điện', 'heating, light, chemical and physiological effects of current', 'p8ce-chk1 p8ce-p1 p8ce-p3 p8ce-a2'),
     S('p8-ce-use', 'p8-current-effects', 'lợi ích, tác hại và an toàn khi dùng điện', 'benefits, harms and electrical safety', 'p8ce-p2 p8ce-p4 p8ce-a1 p8ce-a3'),
+    S('p8-jl-why', 'p8-rear-defogger', 'vì sao mấy sợi mảnh trên kính sau làm kính hết mờ được', 'why thin lines on a rear car window can clear fog', 'p8jl-c1 p8jl-p1 p8jl-p2 p8jl-p3 p8jl-a1'),
+    S('p8-jl-act', 'p8-rear-defogger', 'tính cường độ dòng điện tổng khi vài sợi bị đứt, đọc bảng bốn kiểu kính và chọn kiểu hợp', 'working out the total current when a few lines are broken, reading a table of four designs and choosing one', 'p8jl-c2 p8jl-p4 p8jl-p5 p8jl-p6 p8jl-a2 p8jl-a3'),
     S('p8-me-connect', 'p8-meters', 'mắc ampe kế nối tiếp, vôn kế song song', 'connecting ammeters in series and voltmeters in parallel', 'p8me-chk1 p8me-p1 p8me-p3 p8me-p4'),
     S('p8-me-values', 'p8-meters', 'đơn vị, số ghi trên thiết bị và điện áp an toàn', 'units, device ratings and safe voltage', 'p8me-p2 p8me-a1 p8me-a2 p8me-a3'),
     S('p8-te-internal', 'p8-thermal-energy', 'nội năng và chuyển động phân tử', 'internal energy and particle motion', 'p8te-chk1 p8te-p1 p8te-a1 p8te-a2'),
