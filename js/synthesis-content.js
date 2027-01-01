@@ -124960,5 +124960,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 50H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 50V10h12V50Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 50V40h12V50Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M59 50V30h12V50Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 50V20h12V50Z\" fill=\"#c2410c\" stroke=\"#c2410c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3865",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-betel",
+  "title": {
+    "vi": "Vì sao bản in nâu đỏ trông tối dưới đèn xanh lam?",
+    "en": "Why does a reddish brown print look dark under blue light?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-betel",
+        "tone": "gold",
+        "label": {
+          "vi": "Tranh trầu cau",
+          "en": "Betel and areca print"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng tới mắt",
+          "en": "Light reaching the eye"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "So các kênh màu",
+          "en": "Compare colour channels"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong tranh về trầu cau, họa sĩ dùng mực nâu đỏ để gợi màu của sản phẩm oxi hóa. Ta chỉ xét mực in.",
+        "en": "An artist uses reddish brown ink to suggest the colour of oxidation products in a betel illustration. We examine only the ink."
+      }
+    ],
+    [
+      {
+        "vi": "Mắt nhận ánh sáng phản xạ từ trang giấy. Một vùng mực có thể phản xạ các màu với tỉ lệ khác nhau.",
+        "en": "The eye receives light reflected from the page. Ink can reflect different proportions of each colour."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Với cùng 100 đơn vị ánh sáng tới riêng từng màu, mực giả định phản xạ 36 đỏ, 18 lục và 9 lam.",
+    "en": "For separate inputs of 100 units per colour, model ink reflects 36 red, 18 green and 9 blue units."
+  },
+  "check": {
+    "question": {
+      "vi": "Lượng ánh sáng lam phản xạ bằng bao nhiêu phần lượng đỏ phản xạ?",
+      "en": "What fraction of the reflected red amount is the reflected blue amount?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      },
+      {
+        "vi": "Một nửa",
+        "en": "One half"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "So 9 với 36 được một phần tư. Một nửa là kết quả khi so 9 với 18.",
+      "en": "Nine compared with 36 gives one quarter. One half compares nine with 18."
+    }
+  },
+  "apply": {
+    "vi": "Giả sử các tỉ lệ giữ nguyên. Cần bao nhiêu đơn vị ánh sáng lam tới để phản xạ được 18 đơn vị lam? Vẽ cột mới.",
+    "en": "Assume fixed proportions. How much incident blue light gives 18 reflected blue units? Draw the new bar."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 50H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 50V14h14V50Z\" fill=\"#b91c1c\" stroke=\"#b91c1c\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 50V32h14V50Z\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M68 50V41h14V50Z\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3866",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-transition",
+  "title": {
+    "vi": "Vì sao hai oxide sắt cần số ion khác nhau?",
+    "en": "Why do two iron oxides need different ion counts?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-transition",
+        "tone": "gold",
+        "label": {
+          "vi": "Sắt có nhiều số oxi hóa",
+          "en": "Iron oxidation states"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-atom",
+        "tone": "blue",
+        "label": {
+          "vi": "Ion oxide",
+          "en": "Oxide ions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "green",
+        "label": {
+          "vi": "Tổng điện tích bằng không",
+          "en": "Zero net charge"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình ion, FeO gồm Fe²⁺ và O²⁻. Trong Fe₂O₃, sắt được biểu diễn bằng Fe³⁺.",
+        "en": "In an ionic model FeO contains Fe²⁺ and O²⁻. In Fe₂O₃ iron is represented as Fe³⁺."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi đơn vị công thức trung hòa nên tổng điện tích dương phải bù đúng tổng điện tích âm.",
+        "en": "A formula unit is neutral so total positive charge balances total negative charge."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi thanh xanh tượng trưng cho một điện tích dương. Mỗi chấm cam cũng là một điện tích dương. Hai hàng biểu diễn lần lượt Fe²⁺ và Fe³⁺.",
+    "en": "Each teal bar counts as one positive charge unit. Each orange dot adds one. Rows represent Fe²⁺ and Fe³⁺ respectively."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai ion Fe³⁺ cần mấy ion O²⁻ để tổng điện tích bằng 0?",
+      "en": "How many O²⁻ ions balance two Fe³⁺ ions?"
+    },
+    "choices": [
+      {
+        "vi": "2",
+        "en": "2"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai ion sắt góp +6. Mỗi ion oxide góp −2 nên cần ba ion để được −6.",
+      "en": "Two iron ions contribute +6. Three oxide ions at −2 each give −6."
+    }
+  },
+  "apply": {
+    "vi": "Dùng sáu thẻ dương và sáu thẻ âm để mô tả ba đơn vị FeO. So cách nhóm thẻ với một đơn vị Fe₂O₃.",
+    "en": "Use six positive and six negative counters for three FeO units. Compare their grouping with one Fe₂O₃ unit."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H68M8 45H68\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"76\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"45\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3867",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-complex",
+  "title": {
+    "vi": "Cùng bốn phối tử, xoay hình có trùng nhau không?",
+    "en": "Can rotation align two arrangements of four ligands?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-complex",
+        "tone": "gold",
+        "label": {
+          "vi": "Phức vuông phẳng",
+          "en": "Square planar complex"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-angles",
+        "tone": "blue",
+        "label": {
+          "vi": "Góc tại tâm",
+          "en": "Central angle"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "green",
+        "label": {
+          "vi": "Phép quay",
+          "en": "Rotation"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình vuông phẳng, bốn vị trí quanh ion trung tâm nằm cùng mặt phẳng và cách nhau từng góc vuông.",
+        "en": "In a square planar model four sites lie in one plane at successive right angles around the central ion."
+      }
+    ],
+    [
+      {
+        "vi": "Phép quay giữ nguyên góc giữa hai hướng. So góc giữa hai phối tử cùng màu để kiểm tra xem hai hình có trùng được không.",
+        "en": "Rotation preserves angles. Compare the angle between like coloured ligands to test whether the drawings can coincide."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh lục là ion trung tâm. Cam và lam là hai loại phối tử một càng. Mỗi hình có hai phối tử mỗi loại.",
+    "en": "Teal marks the central ion. Orange and blue are two kinds of single site ligands. Both diagrams have two of each."
+  },
+  "check": {
+    "question": {
+      "vi": "Góc nhỏ hơn giữa hai hướng cam ở hình trái là bao nhiêu?",
+      "en": "What is the smaller angle between orange directions on the left?"
+    },
+    "choices": [
+      {
+        "vi": "180°",
+        "en": "180°"
+      },
+      {
+        "vi": "90°",
+        "en": "90°"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai chấm cam bên trái kề nhau. Bên phải chúng đối diện, tạo góc 180°. Xoay cả hình không đổi được góc ấy.",
+      "en": "Orange dots are adjacent on the left and opposite on the right at 180°. Rotating the entire diagram preserves that difference."
+    }
+  },
+  "apply": {
+    "vi": "Đổi chỗ đúng một chấm cam và một chấm lam ở hình phải để được hình trái. Nêu vị trí hai chấm cần đổi.",
+    "en": "Swap one orange and one blue dot on the right to match the left. Name the two positions."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 30H45M27 12V48M55 30H91M73 12V48\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"27\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"45\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"27\" cy=\"48\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"9\" cy=\"30\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"73\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"73\" cy=\"48\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"55\" cy=\"30\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"91\" cy=\"30\" r=\"5\" fill=\"#2563eb\"/></svg>"
+  }
 }
 ];
