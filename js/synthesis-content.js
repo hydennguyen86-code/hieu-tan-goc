@@ -93280,5 +93280,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 28H80M10 46H50\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 28H90M50 46H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3505",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-siphon",
+  "title": {
+    "vi": "Nước có chảy hết sang bình bên phải không?",
+    "en": "Will all the water move to the right tank?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-siphon",
+        "tone": "gold",
+        "label": {
+          "vi": "Ống xi phông",
+          "en": "Siphon tube"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-fluid-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai mặt thoáng",
+          "en": "Two free surfaces"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Cân bằng thể tích",
+          "en": "Volume balance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai bình hở có đáy ngang nhau và cùng tiết diện không đổi. Một ống đầy nước nối hai bình, hai đầu luôn ngập. Nước ban đầu chảy từ trái sang phải.",
+        "en": "Two open tanks have level bases and equal constant cross sections. A water-filled tube links them with both ends submerged. Water initially flows right."
+      }
+    ],
+    [
+      {
+        "vi": "Mức ban đầu bên trái cao 30 cm, bên phải 10 cm. Bên trái hạ mỗi centimét thì bên phải dâng một centimét.",
+        "en": "The initial depths are 30 cm left and 10 cm right. Each centimetre lost on the left adds one on the right."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bỏ qua thể tích thành ống. Chờ dao động tắt hẳn, không có nước thất thoát.",
+    "en": "Ignore tube wall volume. Let oscillations die away without water loss."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi cân bằng, mỗi bình có mực nước cao bao nhiêu?",
+      "en": "What is the final depth in each tank?"
+    },
+    "choices": [
+      {
+        "vi": "20 cm",
+        "en": "20 cm"
+      },
+      {
+        "vi": "10 cm",
+        "en": "10 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Khi mặt nước ngang nhau thì không còn chênh lệch thúc đẩy dòng chảy. Tổng hai độ cao là 40 cm nên mỗi bên cao 20 cm.",
+      "en": "Level surfaces leave no driving head. The depths sum to 40 cm so each reaches 20 cm."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại nếu ban đầu hai mực nước là 26 và 14 cm. Mức cuối có đổi không? Lượng nước chuyển đi có đổi không?",
+    "en": "Start again at 26 and 14 cm. Does the final depth change? Does the amount transferred change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M6 14V52H40V14M60 14V52H94V14\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 20H38V50H8ZM62 40H92V50H62Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23 45V12Q23 6 30 6H70Q77 6 77 12V45\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 6H56L51 2M56 6L51 10\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3506",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-bubble",
+  "title": {
+    "vi": "Đếm vân trên màng xà phòng bằng ánh sáng một màu",
+    "en": "Counting soap film fringes in one colour"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-bubble",
+        "tone": "gold",
+        "label": {
+          "vi": "Màng xà phòng",
+          "en": "Soap film"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-interference",
+        "tone": "blue",
+        "label": {
+          "vi": "Giao thoa ánh sáng",
+          "en": "Light interference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đo khoảng vân",
+          "en": "Fringe spacing"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai tia phản xạ ở hai mặt màng có thể tăng cường hoặc làm yếu nhau. Khi bề dày thay đổi dọc màng, ta có thể thấy các dải sáng tối.",
+        "en": "Reflections from the two film surfaces can reinforce or weaken each other. A film of varying thickness can show bright and dark bands."
+      }
+    ],
+    [
+      {
+        "vi": "Trong ảnh mô phỏng, tâm ba dải tối lần lượt ở vạch 3, 11 và 19 mm trên thước ảnh. Hai dải nhạt xen giữa là vân sáng.",
+        "en": "In the simulated picture three dark centres lie at 3, 11 and 19 mm on the image ruler. Two pale bright bands lie between them."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đo khoảng cách trên ảnh theo chiều dọc, không đo trực tiếp bề dày màng.",
+    "en": "Measure vertical distances on the image, not the film thickness itself."
+  },
+  "check": {
+    "question": {
+      "vi": "Khoảng trung bình giữa hai tâm tối liên tiếp là bao nhiêu?",
+      "en": "What is the average gap between consecutive dark centres?"
+    },
+    "choices": [
+      {
+        "vi": "16 mm",
+        "en": "16 mm"
+      },
+      {
+        "vi": "8 mm",
+        "en": "8 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ tâm đầu đến tâm cuối là 16 mm gồm hai khoảng. Chia đôi được 8 mm.",
+      "en": "The first and last centres span 16 mm across two gaps. Halving gives 8 mm."
+    }
+  },
+  "apply": {
+    "vi": "Nếu phóng ảnh lên gấp ba mà giữ thước giấy bên ngoài, khoảng đo mới là bao nhiêu? Màng thật có đổi không?",
+    "en": "Triple the print size while keeping the external ruler fixed. What gap will you measure? Does the real film change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 9H88M12 51H88\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 15H86\" fill=\"none\" stroke=\"#075985\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 23H86\" fill=\"none\" stroke=\"#bae6fd\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 31H86\" fill=\"none\" stroke=\"#075985\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 39H86\" fill=\"none\" stroke=\"#bae6fd\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 47H86\" fill=\"none\" stroke=\"#075985\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3507",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-charles",
+  "title": {
+    "vi": "Túi khí phồng thêm đều khi nhiệt độ tăng đều?",
+    "en": "Does a gas bag expand evenly for equal temperature rises?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-charles",
+        "tone": "gold",
+        "label": {
+          "vi": "Định luật Charles",
+          "en": "Charles’s law"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p12-temperature",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt độ tuyệt đối",
+          "en": "Absolute temperature"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ thể tích",
+          "en": "Volume ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô phỏng, túi mềm kín chứa lượng khí lí tưởng cố định ở áp suất không đổi. Thể tích tỉ lệ thuận với nhiệt độ tính bằng kelvin.",
+        "en": "A sealed flexible bag holds a fixed amount of ideal gas at constant pressure in the simulation. Volume is proportional to kelvin temperature."
+      }
+    ],
+    [
+      {
+        "vi": "Ba thanh xanh ứng với 250 K, 275 K và 300 K. Thanh đầu biểu diễn 500 mL. Mỗi lần tăng 25 K thêm một đoạn bằng nhau.",
+        "en": "Teal bars correspond to 250 K, 275 K and 300 K. The first represents 500 mL. Each 25 K rise adds the same length."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chiều dài thanh biểu diễn thể tích khí, không phải chiều dài túi.",
+    "en": "Bar length represents gas volume, not the length of the bag."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở 300 K, thể tích tăng bao nhiêu so với 250 K?",
+      "en": "How much volume is gained from 250 K to 300 K?"
+    },
+    "choices": [
+      {
+        "vi": "50 mL",
+        "en": "50 mL"
+      },
+      {
+        "vi": "100 mL",
+        "en": "100 mL"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mỗi kelvin ứng với 500 chia 250 bằng 2 mL. Tăng 50 K thì thể tích tăng 100 mL.",
+      "en": "Each kelvin corresponds to 500 divided by 250 or 2 mL. A 50 K rise adds 100 mL."
+    }
+  },
+  "apply": {
+    "vi": "Đánh dấu 550 mL trên hình. Nếu túi được thay bằng hộp cứng giữ nguyên thể tích, vì sao không thể dùng ba thanh như cũ?",
+    "en": "Mark 550 mL. If a rigid fixed-volume box replaces the bag, why can the same three bars no longer apply?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 12H90M10 30H90M10 48H90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 12H70M10 30H76M10 48H82\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
