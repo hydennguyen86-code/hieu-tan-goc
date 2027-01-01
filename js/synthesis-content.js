@@ -119416,5 +119416,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 15H38V45H8ZM60 15H90V45H60ZM75 15V45M60 30H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23 12V5M23 48V55M57 30H50M93 30H98\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3802",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-odour",
+  "title": {
+    "vi": "Cùng chiếc áo, vì sao có ba nhận xét?",
+    "en": "Why three ratings for the same shirt?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-odour",
+        "tone": "gold",
+        "label": {
+          "vi": "Chất tạo mùi",
+          "en": "Odour compounds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Điểm cảm nhận",
+          "en": "Perceived intensity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "So theo từng người",
+          "en": "Compare within each person"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chất tạo mùi có thể sinh ra khi vi khuẩn phân giải chất trong dịch tiết. Điểm cảm nhận còn phụ thuộc người đánh giá.",
+        "en": "Odour compounds can arise when bacteria break down substances in secretions. Ratings also depend on the observer."
+      }
+    ],
+    [
+      {
+        "vi": "Đặt hai điểm của cùng người cạnh nhau để thấy họ xếp hai mẫu theo thứ tự nào.",
+        "en": "Put each observer’s two ratings side by side to see how they rank the samples."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba người chấm áo A xanh và B cam. Từng cặp điểm là (1, 2), (2, 3), (3, 1). Điểm cao chỉ mùi mạnh hơn.",
+    "en": "Three observers rate shirt A in teal and B in orange. Pairs are (1, 2), (2, 3), (3, 1). Higher means stronger smell."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai áo đều được tổng 6 điểm. Có ai chấm hai áo bằng nhau không?",
+      "en": "Both shirts total six points. Did anyone rate them equally?"
+    },
+    "choices": [
+      {
+        "vi": "Cả ba người.",
+        "en": "All three."
+      },
+      {
+        "vi": "Không ai.",
+        "en": "Nobody."
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai người thấy B mạnh hơn, người còn lại thấy A mạnh hơn. Tổng bằng nhau che mất sự khác biệt này.",
+      "en": "Two rate B stronger and one rates A stronger. Equal totals hide this difference."
+    }
+  },
+  "apply": {
+    "vi": "Đổi chỗ hai cột cam cuối. Tổng có đổi không? Đếm lại số người chấm hai áo bằng nhau.",
+    "en": "Swap the last two orange bars. Does the total change? Count tied ratings again."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 48H92M12 48V7\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 48V38M48 48V28M72 48V18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 48V28M56 48V18M80 48V38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3803",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-yawn",
+  "title": {
+    "vi": "Cùng ba bạn ngáp, có đúng ba bạn ấy không?",
+    "en": "Three yawners each time, but the same three?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-yawn",
+        "tone": "gold",
+        "label": {
+          "vi": "Phản xạ ngáp",
+          "en": "Yawning reflex"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "blue",
+        "label": {
+          "vi": "Ghép theo người",
+          "en": "Match by person"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ lặp lại",
+          "en": "Repeat fraction"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ngáp có thể xuất hiện khi xem người khác ngáp hoặc ngay cả khi không thấy ai ngáp.",
+        "en": "Yawning can occur when watching another person yawn or without seeing a yawn."
+      }
+    ],
+    [
+      {
+        "vi": "Theo dõi cùng nhóm ở hai lượt giúp tách người ngáp cả hai lần khỏi người chỉ ngáp một lần.",
+        "en": "Tracking the same group twice separates repeat yawners from those who yawn only once."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi cột là một bạn. Trên là lượt xem cảnh thường, dưới là lượt xem cảnh ngáp. Cam là có ngáp, xanh là không.",
+    "en": "Each column tracks one viewer. Top is a neutral clip and bottom a yawning clip. Orange means a yawn and teal means none."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong ba bạn ngáp ở lượt đầu, mấy bạn cũng ngáp ở lượt sau?",
+      "en": "Of the three who yawned first, how many did so again?"
+    },
+    "choices": [
+      {
+        "vi": "Hai bạn",
+        "en": "Two"
+      },
+      {
+        "vi": "Ba bạn",
+        "en": "Three"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Chỉ cột 2 và 3 có hai chấm cam. Cột 1 và 4 đổi trạng thái theo hai chiều ngược nhau.",
+      "en": "Only columns 2 and 3 have two orange dots. Columns 1 and 4 change in opposite directions."
+    }
+  },
+  "apply": {
+    "vi": "Tính phần trăm cả nhóm chỉ ngáp ở lượt sau. Vì sao chưa thể khẳng định cảnh ngáp là nguyên nhân duy nhất?",
+    "en": "What percentage of all viewers yawned only on the second viewing? Why is the clip not proven to be the sole cause?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 14H92M8 44H92\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"86\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"14\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"32\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3804",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-twins",
+  "title": {
+    "vi": "So anh chị em sinh đôi bằng khoảng cách nào?",
+    "en": "How can we compare twins within pairs?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-twins",
+        "tone": "gold",
+        "label": {
+          "vi": "Sinh đôi cùng và khác trứng",
+          "en": "Identical and fraternal twins"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "blue",
+        "label": {
+          "vi": "Chênh lệch trong cặp",
+          "en": "Within-pair difference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "green",
+        "label": {
+          "vi": "Giới hạn suy luận",
+          "en": "Limits of inference"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai người cùng trứng thường có DNA gần giống nhau. Một đặc điểm như chiều cao còn chịu ảnh hưởng môi trường.",
+        "en": "Identical twins usually have nearly identical DNA. Traits such as height also reflect environmental influences."
+      }
+    ],
+    [
+      {
+        "vi": "Đo chênh lệch trong từng cặp trước khi so các nhóm, tránh ghép nhầm người từ hai gia đình.",
+        "en": "Measure differences within each pair before comparing groups so different families do not get mixed."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi đoạn nối hai số đo chiều cao giả định của một cặp. Hai cặp cùng trứng bên trái lệch 1 cm mỗi cặp, hai cặp khác trứng bên phải lệch 3 cm mỗi cặp.",
+    "en": "Each line joins fictional heights for one pair. Left identical pairs differ by 1 cm each and right fraternal pairs by 3 cm each."
+  },
+  "check": {
+    "question": {
+      "vi": "Có thể dùng mốc 1 cm để xác định chắc chắn hai bạn bất kỳ là sinh đôi cùng trứng không?",
+      "en": "Can a 1 cm difference identify any two people as identical twins with certainty?"
+    },
+    "choices": [
+      {
+        "vi": "Không, dữ liệu chỉ mô tả bốn cặp.",
+        "en": "No, these data describe only four pairs."
+      },
+      {
+        "vi": "Có, hai cặp trái đều như thế.",
+        "en": "Yes, both left pairs show it."
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mẫu nhỏ không tạo thành quy tắc cho mọi người. Những người khác nguồn gốc vẫn có thể cao gần bằng nhau.",
+      "en": "A small sample cannot establish a universal rule. Unrelated people can have similar heights."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một cặp khác trứng cao bằng nhau. Tính lại chênh lệch trung bình của nhóm phải và giải thích vì sao không dùng nó để phân loại từng cặp.",
+    "en": "Add a fraternal pair of equal height. Recalculate the right group mean gap and explain why it cannot classify each pair."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 14V20\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"15\" cy=\"20\" r=\"3\" fill=\"#0f766e\"/><path d=\"M36 32V38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"32\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"36\" cy=\"38\" r=\"3\" fill=\"#0f766e\"/><path d=\"M64 10V28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"10\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"28\" r=\"3\" fill=\"#0f766e\"/><path d=\"M85 22V40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"85\" cy=\"22\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"85\" cy=\"40\" r=\"3\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
