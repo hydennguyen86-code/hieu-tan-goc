@@ -431,7 +431,7 @@
                 'The most reliable test uses 5 coated and 5 bare iron pieces of equal size, adds identical water drops, keeps them in the same spot, and checks daily for a week.'),
               { svg: figC2, alt: q('Hai miếng gang cạnh nhau: bên trái có màng đen, bên phải gang trần, đều có giọt nước xanh; ô dấu hỏi bên phải.', 'Two iron pieces side by side with blue water drops: left coated in black, right bare; question mark box on right.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Tôi chảo là việc của người lớn, dầu nóng bốc khói dễ bén lửa, cần mở cửa thoáng; tắt bếp chảo vẫn nóng lâu, không chạm.', 'Seasoning is for adults only: hot oil smokes and can ignite, so vent the room; pans stay scalding long after heat is off—never touch.') }
+          { type: 'callout', kind: 'warning', text: q('Người lớn mới tôi chảo, mở cửa vì dầu bốc khói dễ bén lửa; dầu cháy đừng tạt nước; tắt bếp chảo vẫn nóng lâu, không chạm.', 'Only adults season pans, with windows open because smoking oil can ignite; never throw water on burning oil; pans stay hot long after heat is off, so never touch.') }
         ]
       },
       summary: {
@@ -596,8 +596,8 @@
             ],
             model: q('Đừng rờ nha em! Chảo gang dày giữ nóng rất lâu, tắt bếp và hết khói rồi mà chạm vô vẫn bị bỏng nặng đó. Nhìn bằng mắt thường không biết được chảo còn nóng hay chưa đâu. Em muốn xem thì hỏi mẹ trước và đợi chảo nguội hẳn đã nhé.',
               'Don’t touch it! Thick cast iron holds heat for a long time—even with the stove off and no smoke, it can still burn badly. You can’t tell by looking if it’s still hot. Ask Mum first and wait until it’s completely cool.'),
-            explain: q('Cần đủ ba ý: ngăn em không rờ vì gang dày giữ nóng rất lâu và dễ gây bỏng; giải thích nhìn bằng mắt thường (hết khói) không biết còn nóng; nhắc hỏi người lớn và đợi nguội hẳn.',
-              'Cover three points: stop touching because thick iron stays scalding, explain eyes cannot judge heat even without smoke, and ask an adult to wait until fully cool.')
+            explain: q('Cần đủ ba ý: ngăn em không rờ vì gang dày giữ nóng rất lâu và dễ gây bỏng; giải thích nhìn bằng mắt thường (hết khói) không biết còn nóng; nhắc hỏi người lớn và đợi nguội hẳn. Lỡ bị phỏng thì xả nước mát 15–20 phút, không chườm đá, báo người lớn ngay.',
+              'Cover three points: stop touching because thick iron stays scalding, explain eyes cannot judge heat even without smoke, and ask an adult to wait until fully cool. For a burn, run cool water over it for 15–20 minutes, use no ice, and tell an adult at once.')
           }
         ],
         mission: q('Nhiệm vụ ở nhà (không dùng bếp): nhờ người lớn đưa 2 con ốc vít sắt cũ đã chà sáng; 1 con lau lớp dầu ăn mỏng, 1 con để trần; đặt trên 2 miếng khăn giấy ẩm như nhau, cùng một chỗ trong 5 ngày; mỗi ngày ghi có đốm cam không rồi kẻ bảng; viết 2 câu nói lớp dầu còn lỏng này khác lớp màng trên chảo ở điểm nào.',
@@ -614,7 +614,7 @@
           { id: 'c8cg-r4', front: q('Hai con số thật nào đáng nhớ khi tôi chảo gang?', 'Which two real numbers are worth remembering from cast-iron seasoning?'),
             back: q('Thí nghiệm đại học Mỹ nung ở khoảng 260 °C; hướng dẫn hoá học nhà bếp làm ít nhất 6 lớp, mỗi lớp nung 1 giờ rồi để nguội.', 'A US university test baked at about 260 °C; a kitchen-chemistry guide applies at least 6 layers, baking 1 hour each then cooling.') },
           { id: 'c8cg-r5', front: q('Cần nhớ quy tắc an toàn nào khi nhà có chảo gang đang tôi dầu hoặc vừa tắt bếp?', 'What safety rules matter when a cast-iron pan is seasoning or just off the heat?'),
-            back: q('Tôi chảo là việc của người lớn, mở cửa thoáng vì dầu nóng bốc khói dễ bén lửa; tắt bếp rồi gang dày vẫn nóng rất lâu, nhớ không chạm.', 'Seasoning is for adults with open windows because hot oil smokes and can ignite; thick iron stays scalding long after heat is off—never touch.') }
+            back: q('Tôi chảo là việc của người lớn, mở cửa vì dầu nóng dễ bén lửa. Dầu cháy: người lớn đậy nắp, tắt bếp, không tạt nước; không tắt được thì ra ngoài gọi 114. Gang nóng rất lâu, không chạm.', 'Seasoning is for adults with open windows because hot oil can ignite. Oil fire: an adult slides a lid on, turns off the heat, and never uses water; if it keeps burning, get out and call 114. Iron stays hot long, so never touch.') }
         ]
       }
     }

@@ -442,8 +442,7 @@
           },
           {
             type: 'callout', kind: 'warning',
-            text: q('Chỉ dùng pin nhỏ 1,5 V hoặc 3 V; không đem dây ổ điện tới gần nước; thử cùng người lớn, xong lau khô và tháo pin; không nếm nước thử.',
-              'Use only 1.5 V or 3 V cells; keep outlet wires away from water; test with an adult, then dry and remove cells; never taste test water.')
+            text: q('Chỉ dùng pin nhỏ 1,5 V hoặc 3 V; không đem dây ổ điện tới gần nước; thử cùng người lớn, xong lau khô, cất pin xa em nhỏ; không nếm nước thử.', 'Use only 1.5 V or 3 V cells; keep outlet wires away from water; test with an adult, then dry up and store cells away from small children; never taste test water.')
           },
           {
             type: 'check',
@@ -460,8 +459,8 @@
                 [q('Chỉ pha đúng một li nước muối, nhúng dây thấy ampe kế nhích kim lên là đủ kết luận ngay', 'Mix just one cup of salt water and conclude once the ammeter needle moves at all'),
                   q('Không có li nước 0 g muối và các mức khác để đối chiếu thì sao biết mạnh hơn hay không?', 'Without a 0 g cup and higher amounts to compare, how can you tell if current increases?')]
               ],
-              q('Muốn kiểm riêng lượng muối phải giữ giống thể tích 200 ml, hai đầu dây, khoảng cách, nguồn pin, chỉ đổi 0, 1, 2 g muối, đọc ampe kế và lặp 3 lần. Càng nhiều ion hoà tan, nước dẫn điện càng tốt.',
-                'To isolate salt, keep 200 ml volume, tips, spacing, and cell identical, vary only 0, 1, 2 g salt, read an ammeter, and run 3 trials. More dissolved ions let water conduct better.'),
+              q('Muốn kiểm riêng lượng muối phải giữ giống thể tích 200 ml, hai đầu dây, khoảng cách, nguồn pin, chỉ đổi 0, 1, 2 g muối, đọc ampe kế và lặp 3 lần. Càng nhiều ion hoà tan, nước dẫn điện càng tốt. Làm cùng thầy cô, chỗ thoáng, mỗi lần đo thật nhanh, vì điện qua nước muối có thể sinh chút khí chlorine độc.',
+                'To isolate salt, keep 200 ml volume, tips, spacing, and cell identical, vary only 0, 1, 2 g salt, read an ammeter, and run 3 trials. More dissolved ions let water conduct better. Do it with a teacher in an airy room and measure briefly, since current through salt water can release a little toxic chlorine.'),
               {
                 svg: figC2,
                 alt: q('Ba li nước giống nhau có cặp đầu dây nhúng ở cùng độ sâu và khoảng cách, bên phải là khung dấu hỏi.',

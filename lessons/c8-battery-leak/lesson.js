@@ -378,10 +378,7 @@
               type: 'mcq',
               kind: 'explain',
               skill: 'c8-vl-why',
-              prompt: q(
-                'Giả sử thầy có đĩa trái đựng bột trắng ở đầu pin rỉ, đĩa phải đựng muối ăn; thầy đeo găng nhỏ giấm, đĩa trái sủi bọt, đĩa phải im. Vì sao?',
-                'Suppose the teacher puts battery white powder on the left dish and table salt on the right; wearing gloves, vinegar fizzes on the left only. Why?'
-              ),
+              prompt: q('Giả sử thầy có đĩa trái đựng bột trắng ở đầu pin rỉ, đĩa phải đựng muối ăn; thầy đeo găng và kính, nhỏ giấm: đĩa trái sủi bọt, đĩa phải im. Vì sao?', 'Suppose the teacher puts battery white powder on the left dish and table salt on the right; wearing gloves and goggles, the teacher adds vinegar and only the left fizzes. Why?'),
               figure: { svg: D.figC1(), alt: q('Hai đĩa đựng bột trắng: đĩa trái có các bọt khí nhỏ nổi lên, đĩa phải nằm im', 'Two dishes of white powder: left dish fizzing with tiny gas bubbles, right dish calm') },
               options: [
                 {
@@ -424,7 +421,7 @@
           {
             type: 'callout',
             kind: 'warning',
-            text: q('Không chạm, thổi hay nếm bột đầu pin; dính da, mắt phải xối nước sạch, báo người lớn đi khám; không mở vỏ, đốt pin.', 'Never touch, blow, or taste battery dust; flush skin or eyes with water and tell an adult; never open or burn cells.')
+            text: q('Không chạm, thổi, nếm bột pin; dính da, mắt: xối nước sạch 15 phút, gọi người lớn, dính mắt đi khám ngay; không mở vỏ, đốt pin.', 'Never touch, blow, or taste battery dust; flush skin or eyes with clean water for 15 minutes and call an adult; see a doctor at once for eyes; never open or burn cells.')
           },
           {
             type: 'check',
@@ -544,8 +541,8 @@
             ],
             hint: q('Con soi từng vế trong lời Trí: pin kiềm chảy ra chất gì? Muốn trung hoà chất ấy thì cần nhóm nào?', 'Check each part of what Tri says: what leaks from an alkaline cell? Which group would neutralise it?'),
             explain: q(
-              'Trí nhầm chất rỉ là acid. Với pin kiềm, đó là base mạnh nên baking soda không trung hoà được; muốn trung hoà base cần acid yếu, và việc xử lí pin rỉ luôn của người lớn.',
-              'Tri mistook the leak for acid. In alkaline cells it is a strong base that baking soda cannot neutralize; neutralizing a base needs a weak acid and must be done by an adult.'
+              'Trí nhầm chất rỉ là acid. Với pin kiềm, đó là base mạnh nên baking soda không trung hoà được; muốn trung hoà base cần acid yếu, và việc xử lí pin rỉ luôn của người lớn. Lỡ dính da thì chỉ xối nước, đừng bôi giấm.',
+              'Tri mistook the leak for acid. In alkaline cells it is a strong base that baking soda cannot neutralize; neutralizing a base needs a weak acid and must be done by an adult. If it gets on skin, just flush with water; do not apply vinegar.'
             )
           },
           {
@@ -694,7 +691,7 @@
             figure: { svg: D.figA1(), alt: q('Hai ô so sánh: trái ghi Mới cộng cũ, phải ghi Hai pin mới', 'Two comparison boxes: left says New + old, right says Two new') },
             options: [
               {
-                text: q('Nghi trộn mới cũ làm viên yếu dễ sinh khí rỉ; người lớn lắp nhiều đồng hồ, nửa trộn nửa mới, đếm số rỉ', 'Suspect mixing new and old stresses the weak cell; adults test many clocks half mixed, half new'),
+                text: q('Nghi trộn mới cũ làm viên yếu dễ rỉ; phòng thử nghiệm lắp nhiều đồng hồ, nửa trộn nửa mới, đếm số rỉ', 'Suspect mixing new and old stresses the weak cell; a test lab runs many clocks, half mixed, half new'),
                 correct: true,
                 feedback: q('Trộn pin mới với cũ ép viên yếu quá sức nên dễ sinh khí và rỉ; thử trên nhiều đồng hồ chia hai nhóm cùng chỗ sẽ kiểm chắc nhất.', 'Mixing new and old stresses the weaker cell to make gas and leak; testing many identical clocks in two groups checks this reliably.')
               },
@@ -715,10 +712,7 @@
               }
             ],
             hint: q('Hai điều khiển khác nhau ở điều gì? Muốn tin chắc thì so một cái hay so hai nhóm nhiều cái?', 'What differs between the remotes? To be sure, do you compare one device or two groups of many?'),
-            explain: q(
-              'Nghi viên pin cũ yếu bị ép làm việc quá sức nên dễ sinh khí và rỉ. Kiểm bằng cách nhờ người lớn lắp nhiều đồng hồ giống nhau, một nửa trộn mới với cũ, một nửa hai viên mới, để cùng chỗ và đếm số cái rỉ.',
-              'Suspect the weak old cell is overdriven, producing gas and leaking. Adults can test many identical clocks—half mixed, half with two new cells—in the same spot and count leaks.'
-            )
+            explain: q('Nghi viên pin cũ yếu bị ép quá sức nên dễ sinh khí và rỉ. Phòng thử nghiệm lắp nhiều đồng hồ giống nhau, nửa trộn mới với cũ, nửa toàn pin mới, rồi đếm số cái rỉ. Ở nhà đừng thử trộn: người lớn thay cả bộ pin mới cùng loại.', 'Suspect the weak old cell is overdriven, producing gas and leaking. A test lab can run many identical clocks, half mixed and half all new, then count leaks. Never try mixing at home: an adult should replace the whole set with new cells of one type.')
           },
           {
             id: 'c8vl-a2',
@@ -771,22 +765,16 @@
             points: [
               q('Ngăn ngay: đừng chạm tay, đừng thổi vì bột đó ăn da và rất hại mắt.', 'Stop at once: never touch or blow it; the powder burns skin and harms eyes.'),
               q('Đặt điều khiển xuống, gọi người lớn đeo găng ra xử lí an toàn.', 'Set the remote down and call an adult to wear gloves and handle it.'),
-              q('Nếu lỡ dính da hay mắt thì xối nước sạch thật nhiều và báo người lớn ngay.', 'If it touches skin or eyes, flush with plenty of clean water and tell an adult.')
+              q('Lỡ dính da hay mắt thì xối nước sạch 15 phút, báo người lớn; dính mắt đi khám ngay.', 'If on skin or eyes, flush 15 minutes and tell an adult; for eyes, see a doctor now.')
             ],
-            model: q(
-              'Khoan đã em ơi, đừng lấy móng tay cạo và đừng thổi nha! Bột trắng ở đầu pin ăn da tay và bay vô mắt rất nguy hiểm. Em đặt cái điều khiển xuống để mình gọi ba mẹ đeo găng xử lí; lỡ dính tay hay mắt thì xối nước sạch thật nhiều rồi báo người lớn ngay.',
-              'Stop—do not scrape it with your nail or blow on it! That white battery powder irritates skin and harms eyes. Put the remote down so an adult can wear gloves to handle it; if any touches skin or eyes, flush with lots of clean water and tell an adult right away.'
-            ),
-            explain: q(
-              'Cần đủ ba ý: ngăn chạm và không thổi vì bột ăn da, hại mắt; đặt điều khiển xuống gọi người lớn đeo găng xử lí; lỡ dính thì xối nước sạch thật nhiều và báo người lớn ngay.',
-              'Cover three points: stop touching or blowing since it harms skin and eyes; put it down for an adult with gloves; flush with plenty of clean water and tell an adult if exposed.'
-            ),
+            model: q('Khoan đã em ơi, đừng cạo và đừng thổi nha! Bột trắng ở đầu pin ăn da và rất hại mắt. Em đặt điều khiển xuống để mình gọi ba mẹ đeo găng xử lí. Lỡ dính thì xối nước sạch 15 phút và báo người lớn ngay; dính mắt phải đi khám liền.', 'Stop, do not scrape it or blow on it! That white powder irritates skin and harms eyes. Put the remote down so an adult with gloves can handle it. If any gets on you, flush with water for 15 minutes and tell an adult; for eyes, see a doctor right away.'),
+            explain: q('Cần đủ ba ý: ngăn chạm và không thổi vì bột ăn da, hại mắt; đặt điều khiển xuống gọi người lớn đeo găng xử lí; lỡ dính thì xối nước sạch 15 phút, báo người lớn, dính mắt phải đi khám ngay.', 'Cover three points: stop touching or blowing since it harms skin and eyes; put it down for an adult with gloves; flush with clean water for 15 minutes, tell an adult, and see a doctor at once for eyes.'),
             hint: q('Bột trắng đầu pin gây hại gì cho da và mắt, cần nhờ ai xử lí và làm gì nếu lỡ dính phải?', 'How does battery powder harm skin and eyes, who should handle it, and what if some gets on you?')
           }
         ],
         mission: q(
-          'Nhiệm vụ ở nhà: cùng người lớn đi kiểm các món chạy pin trong nhà; con cầm giấy ghi bảng gồm tên món, mấy viên, lần cuối dùng khi nào; người lớn mở nắp coi và tháo pin của món lâu không xài; viết 2 câu nói vì sao món nằm yên vẫn cần kiểm.',
-          'At-home mission: check battery-powered items around home with an adult; record a table of item name, cell count, and last use; let the adult open covers and remove cells from unused items; write 2 sentences on why untouched devices still need checking.'
+          'Nhiệm vụ ở nhà: cùng người lớn đi kiểm các món chạy pin trong nhà; con cầm giấy ghi bảng gồm tên món, mấy viên, lần cuối dùng khi nào; người lớn mở nắp coi và tháo pin của món lâu không xài; viết 2 câu nói vì sao món nằm yên vẫn cần kiểm. Thấy bột trắng thì dừng, để người lớn đeo găng lo. Pin cúc áo cất xa em nhỏ; nghi em nuốt thì đi cấp cứu ngay.',
+          'At-home mission: check battery-powered items around home with an adult; record a table of item name, cell count, and last use; let the adult open covers and remove cells from unused items; write 2 sentences on why untouched devices still need checking. If you see white powder, stop and leave it to an adult with gloves. Keep button cells away from small children; if one may be swallowed, go to emergency care at once.'
         )
       },
 
@@ -796,7 +784,7 @@
           { id: 'c8vl-r2', front: q('Hai con số thật có nguồn về pin kiềm là gì?', 'What are two sourced facts about alkaline batteries?'), back: q('Dung dịch KOH chiếm khoảng 15% khối lượng pin cỡ AA; pin kiềm gia dụng được bán ra từ năm 1959.', 'KOH solution makes up about 15% of an AA battery mass; household alkaline cells have been sold since 1959.') },
           { id: 'c8vl-r3', front: q('Hai điều hay nhầm về pin kiềm bị rỉ là gì?', 'What are two common myths about leaking alkaline batteries?'), back: q('Chất rỉ ở pin kiềm là base mạnh (không phải acid), và pin hết điện bên trong vẫn còn phản ứng chậm.', 'Alkaline leaks are a strong base (not acid), and drained cells still undergo slow internal reactions.') },
           { id: 'c8vl-r4', front: q('Tính khối lượng K₂CO₃ từ khối lượng KOH theo phương trình gồm mấy bước?', 'How do you calculate K₂CO₃ mass from KOH mass?'), back: q('Đổi gam KOH ra số mol, chia 2 theo tỉ lệ 2:1 để ra số mol K₂CO₃ rồi nhân khối lượng mol 138.', 'Convert KOH grams to moles, divide by 2 using the 2:1 ratio for K₂CO₃ moles, then multiply by 138.') },
-          { id: 'c8vl-r5', front: q('Quy tắc an toàn khi thấy pin có bột trắng hoặc rỉ là gì?', 'What safety rules apply when a battery leaks white powder?'), back: q('Không chạm, thổi hay nếm; dính da, mắt thì xối nước sạch nhiều, báo người lớn đi khám; không mở vỏ, không đốt.', 'Never touch, blow, or taste; flush skin or eyes with water and tell an adult; never open or burn.') }
+          { id: 'c8vl-r5', front: q('Quy tắc an toàn khi thấy pin có bột trắng hoặc rỉ là gì?', 'What safety rules apply when a battery leaks white powder?'), back: q('Không chạm, thổi hay nếm; dính da, mắt thì xối nước sạch 15 phút, báo người lớn, dính mắt đi khám ngay; không mở vỏ, không đốt.', 'Never touch, blow, or taste; flush skin or eyes for 15 minutes, tell an adult, see a doctor at once for eyes; never open or burn.') }
         ]
       },
 

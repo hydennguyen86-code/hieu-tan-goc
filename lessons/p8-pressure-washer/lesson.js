@@ -18,7 +18,7 @@
  * - Sách hướng dẫn máy rửa K 5 Power Control,
  *   https://s1.kaercher-media.com/documents/manuals/raw/000/BTA-5775706-000-01.pdf [trích]:
  *   áp suất làm việc 11,7 MPa (11 700 kPa); lượng nước 5,0 lít mỗi phút; tia nước có thể xuyên
- *   da, bị trúng thì đi khám liền. Trong bài chỉ nói "một máy rửa gia đình", không ghi tên hiệu.
+ *   da, bị trúng thì đi bệnh viện liền. Trong bài chỉ nói "một máy rửa gia đình", không ghi tên hiệu.
  * - CDC, 2024, https://www.cdc.gov/natural-disasters/safety/pressure-washer-safety.html [trích]:
  *   tia nước mạnh gây vết thương nặng dù mới đầu nhìn nhỏ; không cho trẻ cầm máy; giữ trẻ ở
  *   khoảng cách an toàn.
@@ -423,7 +423,7 @@
                 'A reliable test prepares 10 identical muddy bricks dried alike, spraying 5 at 30 cm and 5 at 60 cm with the same washer and nozzle while timing how long each takes to clean.'),
               { svg: figC2, alt: q('Hai viên gạch dính bùn đặt ở hai mốc 30 cm và 60 cm bên trái, cạnh ô dấu hỏi bên phải.', 'Two muddy bricks marked at 30 cm and 60 cm on the left, beside a question mark box on the right.') })
           },
-          { type: 'callout', kind: 'warning', text: q('Tia nước đủ sức xuyên da; trẻ em không cầm máy, không chĩa vô người hay thú, đứng cách xa lúc người lớn đang xịt.', 'The jet can pierce skin; kids must never hold the washer, never aim at people or pets, and stand well back.') }
+          { type: 'callout', kind: 'warning', text: q('Tia nước đủ sức xuyên da; trẻ em không cầm máy, đứng cách xa, không chĩa vô người hay thú; trúng tia thì đi bệnh viện ngay dù vết nhỏ.', 'The jet can pierce skin; kids must never hold the washer, stand well back, and never aim at people or pets; if hit, go to hospital at once even for a tiny mark.') }
         ]
       },
       summary: {
@@ -583,12 +583,10 @@
             points: [
               q('Không được: tia nước rất mạnh, có thể xuyên qua da gây thương tích nặng.', 'Never: the high-pressure jet can pierce skin and cause serious injury.'),
               q('Trẻ em không cầm máy, phải đứng xa và chỉ rửa chân bằng vòi nước thường.', 'Kids must not hold the washer; stand back and rinse feet at a plain tap.'),
-              q('Lỡ ai bị tia trúng thì báo người lớn đưa đi khám ngay, dù vết nhìn nhỏ.', 'If anyone gets hit, tell an adult and see a doctor at once, even if it looks tiny.')
+              q('Ai bị tia trúng thì báo người lớn đưa đi bệnh viện ngay, dù vết nhìn nhỏ.', 'If anyone is hit, tell an adult and go to hospital at once, even if it looks tiny.')
             ],
-            model: q('Không được đâu em ơi, tia nước máy rửa xe mạnh tới mức xuyên qua da được đấy. Trẻ em không cầm máy và phải đứng xa, em ra vòi thường rửa chân nhé. Lỡ ai bị tia trúng thì báo người lớn đi khám liền, dù vết nhìn rất nhỏ.',
-              'Never do that—a pressure-washer jet is strong enough to pierce skin. Kids must not hold the gun and should stand well back; wash your feet at a normal tap. If anyone ever gets hit, tell an adult to see a doctor right away, even if it looks small.'),
-            explain: q('Câu khuyên đủ ý gồm ba phần: tia nước có thể xuyên da, trẻ không cầm máy và rửa chân bằng vòi thường, và lỡ bị trúng tia phải báo người lớn đi khám ngay dù vết ngoài nhìn nhỏ.',
-              'A complete reply covers three points: the jet can pierce skin, kids must stay back and use a plain tap, and any jet injury needs immediate medical care even if it looks minor.')
+            model: q('Không được đâu em ơi, tia nước máy rửa xe mạnh tới mức xuyên qua da được đấy. Trẻ em không cầm máy và phải đứng xa, em ra vòi thường rửa chân nhé. Lỡ ai bị tia trúng thì báo người lớn đưa đi bệnh viện liền, dù vết nhìn rất nhỏ.', 'Never do that: a pressure-washer jet is strong enough to pierce skin. Kids must not hold the gun and should stand well back; wash your feet at a normal tap. If anyone gets hit, tell an adult and go to hospital right away, even if it looks small.'),
+            explain: q('Câu khuyên đủ ý gồm ba phần: tia nước có thể xuyên da; trẻ không cầm máy và rửa chân bằng vòi thường; bị trúng tia phải đi bệnh viện ngay dù vết nhìn nhỏ, và kể rõ là bị tia nước áp lực cao. Người lớn cũng không chạy máy xăng trong chỗ kín vì có khí độc.', 'A complete reply covers three points: the jet can pierce skin; kids stay back and use a plain tap; any jet injury needs hospital care at once even if it looks minor, telling staff it was a high-pressure jet. Adults must not run petrol washers in closed spaces because of toxic gas.')
           }
         ],
         mission: q('Nhiệm vụ ở nhà (không cần máy): lấy hai chai nhựa giống nhau, nhờ người lớn chọc nắp chai một lỗ nhỏ, nắp chai kia năm lỗ y vậy. Đổ đầy nước, ra sân, bóp hai chai mạnh như nhau; đo nước vọt xa mấy gang, mỗi chai ba lần, kẻ bảng và viết 2 câu nói chai nào vọt xa hơn và vì sao.',
@@ -605,7 +603,7 @@
           { id: 'p8kn-r4', front: q('Áp suất của một máy rửa xe gia đình khác vòi nước máy thường cỡ nào?', 'How does a household pressure washer compare with plain tap water?'),
             back: q('Vòi nước máy thường chỉ khoảng 200 tới 300 kPa, trong khi một máy rửa gia đình đạt khoảng 11 700 kPa (cao hơn hàng chục lần) và dùng khoảng 5 lít mỗi phút.', 'Plain tap water is around 200 to 300 kPa, while a household pressure washer reaches about 11,700 kPa (dozens of times higher) using around 5 litres per minute.') },
           { id: 'p8kn-r5', front: q('Cần nhớ quy tắc an toàn nào khi quanh chỗ có máy rửa xe đang chạy?', 'What safety rules matter around a running pressure washer?'),
-            back: q('Tia nước đủ sức xuyên qua da gây vết thương nặng dù nhìn nhỏ. Trẻ em không cầm máy, không chĩa vô người hay thú, đứng cách xa khi người lớn xịt; lỡ bị trúng phải báo người lớn đi khám liền.', 'The jet can pierce skin and cause severe injury even if it looks small. Kids must never hold the gun, never aim at people or pets, stay well back, and seek medical care immediately if hit.') }
+            back: q('Tia nước đủ sức xuyên qua da gây vết thương nặng dù nhìn nhỏ. Trẻ em không cầm máy, không chĩa vô người hay thú, đứng cách xa khi người lớn xịt; lỡ bị trúng phải báo người lớn đưa đi bệnh viện liền.', 'The jet can pierce skin and cause severe injury even if it looks small. Kids must never hold the gun, never aim at people or pets, stay well back, and seek medical care immediately if hit.') }
         ]
       }
     }
