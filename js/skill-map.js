@@ -1353,6 +1353,8 @@
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
+    S('p8-ld-why', 'p8-fridge-light', 'vì sao cửa đóng đè nút vô mà đèn tủ lạnh lại tắt', 'why a fridge light goes off when the door closes although the door pushes its button in', 'p8ld-c1 p8ld-p1 p8ld-p2 p8ld-p3 p8ld-a1'),
+    S('p8-ld-act', 'p8-fridge-light', 'tính nhiệt một bóng đèn kẹt sáng toả ra, đọc bảng bốn loại đèn và chọn loại hợp', 'working out the heat a stuck light gives off, reading a table of four lamps and choosing one', 'p8ld-c2 p8ld-p4 p8ld-p5 p8ld-p6 p8ld-a2 p8ld-a3'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
     S('p8-ch-force', 'p8-charges', 'hút, đẩy giữa các vật nhiễm điện', 'attraction and repulsion between charged objects', 'p8ch-p2 p8ch-p3 p8ch-p4'),
     S('p8-ce-effects', 'p8-current-effects', 'các tác dụng nhiệt, phát sáng, hoá học, sinh lí của dòng điện', 'heating, light, chemical and physiological effects of current', 'p8ce-chk1 p8ce-p1 p8ce-p3 p8ce-a2'),
