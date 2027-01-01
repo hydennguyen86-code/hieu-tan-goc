@@ -126280,5 +126280,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M10 14H40M40 14H90M10 10V18M40 10V18M90 10V18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3880",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-clotting",
+  "title": {
+    "vi": "Bỏ một sợi, hai đầu lưới có còn nối nhau?",
+    "en": "Does removing one strand disconnect the net?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-clotting",
+        "tone": "gold",
+        "label": {
+          "vi": "Lưới fibrin",
+          "en": "Fibrin mesh"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-circulation",
+        "tone": "blue",
+        "label": {
+          "vi": "Các đường nối",
+          "en": "Connecting paths"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm đoạn ngắn nhất",
+          "en": "Count the fewest segments"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Các sợi fibrin giúp giữ cấu trúc cục máu đông. Ta dùng dây và nút để tìm hiểu tính liên thông của lưới.",
+        "en": "Fibrin strands help hold a clot together. A string and knot model illustrates connectivity."
+      }
+    ],
+    [
+      {
+        "vi": "Một đường nối có thể đi qua nhiều nút. Nếu mất một đoạn, hãy tìm đường khác giữa hai đầu.",
+        "en": "A path may pass several knots. If one segment disappears, look for another route between the ends."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm là nút. Mỗi nét giữa hai nút là một đoạn. Chỉ xét đường nối trên hình, không xét độ bền.",
+    "en": "Dots are knots. Each line between knots is one segment. The drawing models connectivity, not strength."
+  },
+  "check": {
+    "question": {
+      "vi": "Xóa đoạn cam. Từ nút ngoài cùng bên trái sang nút ngoài cùng bên phải cần ít nhất mấy đoạn?",
+      "en": "Erase orange. What is the fewest segments from the leftmost knot to the rightmost one?"
+    },
+    "choices": [
+      {
+        "vi": "4 đoạn",
+        "en": "4 segments"
+      },
+      {
+        "vi": "3 đoạn",
+        "en": "3 segments"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đi theo mép trên hoặc dưới đều qua bốn nút nhưng chỉ có ba đoạn nối.",
+      "en": "Both upper and lower routes visit four knots but use only three segments."
+    }
+  },
+  "apply": {
+    "vi": "Sau khi bỏ đoạn cam, xóa thêm một đoạn trên mép trên. Tìm đường còn lại rồi chỉ ra một đoạn nữa cần xóa để ngắt đường đó.",
+    "en": "After removing orange erase one upper segment. Trace the remaining path and name one more segment whose removal breaks it."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30L35 12L65 12L90 30L65 48L35 48Z\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 12L65 48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"65\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"65\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"35\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3881",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-leech",
+  "title": {
+    "vi": "Khi ghép cặp, thẻ nào còn tự do?",
+    "en": "Which card remains free after pairing?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-leech",
+        "tone": "gold",
+        "label": {
+          "vi": "Hirudin và thrombin",
+          "en": "Hirudin and thrombin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-enzyme",
+        "tone": "blue",
+        "label": {
+          "vi": "Enzyme bị ức chế",
+          "en": "Enzyme inhibition"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Ghép một với một",
+          "en": "One to one matching"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hirudin có thể gắn vào thrombin và ức chế hoạt động của enzyme này.",
+        "en": "Hirudin can bind thrombin and inhibit its enzyme activity."
+      }
+    ],
+    [
+      {
+        "vi": "Trong trò chơi, mỗi thẻ cam chỉ ghép với một thẻ xanh. Đếm thẻ xanh chưa ghép để phân biệt số có mặt với số còn tự do.",
+        "en": "In the game each orange card pairs with one teal card. Count unpaired teal cards to distinguish present from free."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xanh là thrombin, cam là hirudin, nét nối là một cặp. Đếm chung hai hàng của cùng một bộ thẻ.",
+    "en": "Teal represents thrombin, orange hirudin and a line one pair. Both rows belong to one deck."
+  },
+  "check": {
+    "question": {
+      "vi": "Có sáu thẻ xanh. Bao nhiêu thẻ xanh chưa ghép?",
+      "en": "Six teal cards are present. How many remain unpaired?"
+    },
+    "choices": [
+      {
+        "vi": "Một",
+        "en": "One"
+      },
+      {
+        "vi": "Năm",
+        "en": "Five"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Năm nét nối chỉ năm cặp. Thẻ xanh cuối hàng dưới đứng riêng.",
+      "en": "Five lines indicate five pairs. The last teal card in the bottom row stands alone."
+    }
+  },
+  "apply": {
+    "vi": "Tách hai cặp nhưng giữ toàn bộ thẻ trên bàn. Đếm riêng số thẻ xanh tự do và tổng số thẻ xanh. Đại lượng nào không đổi?",
+    "en": "Separate two pairs but keep every card. Count free teal cards and total teal cards. Which stays constant?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 14H28M44 14H62M78 14H92M10 44H28M44 44H62\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"14\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"44\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"78\" cy=\"44\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"92\" cy=\"14\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"44\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3882",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-chromosome",
+  "title": {
+    "vi": "Hai hình chữ X có phải bốn nhiễm sắc thể?",
+    "en": "Do two X shapes mean four chromosomes?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-chromosome",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhiễm sắc thể",
+          "en": "Chromosomes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-cell-cycle",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhân đôi DNA",
+          "en": "DNA replication"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm đúng đơn vị",
+          "en": "Choose the counting unit"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trước khi hai chromatid chị em tách nhau, mỗi cặp còn gắn nhau được tính là một nhiễm sắc thể kép.",
+        "en": "Before sister chromatids separate, each joined pair counts as one duplicated chromosome."
+      }
+    ],
+    [
+      {
+        "vi": "Phân biệt số nhiễm sắc thể với số phân tử DNA bằng cách ghi hai cột riêng.",
+        "en": "Use separate columns for chromosome count and DNA molecule count."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là hai nhiễm sắc thể đơn. Phải là cùng bộ sau nhân đôi. Mỗi chấm cam đánh dấu một đơn vị nhiễm sắc thể đang đếm.",
+    "en": "Left shows two unreplicated chromosomes. Right shows the same set after replication. Each orange dot marks one chromosome counting unit."
+  },
+  "check": {
+    "question": {
+      "vi": "Bên phải có bao nhiêu phân tử DNA trong hai nhiễm sắc thể kép?",
+      "en": "How many DNA molecules are in the two duplicated chromosomes on the right?"
+    },
+    "choices": [
+      {
+        "vi": "4",
+        "en": "4"
+      },
+      {
+        "vi": "2",
+        "en": "2"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mỗi hình X có hai chromatid, mỗi chromatid chứa một phân tử DNA. Hai hình X vẫn chỉ là hai nhiễm sắc thể kép.",
+      "en": "Each X has two chromatids with one DNA molecule each. The two X shapes still count as two duplicated chromosomes."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai nhóm sau khi các chromatid chị em tách đều về hai cực. Đếm số nhiễm sắc thể và phân tử DNA tại mỗi cực.",
+    "en": "Draw the groups after sister chromatids separate equally to opposite poles. Count chromosomes and DNA molecules at each pole."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M16 10V50M35 10V50M56 10L72 50M72 10L56 50M80 10L96 50M96 10L80 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"35\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"64\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"88\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
