@@ -100408,5 +100408,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"10\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"12\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"37\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"12\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"19\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"28\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"37\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"30\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"10\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"19\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"28\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"37\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"55\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"64\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"73\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"82\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"91\" cy=\"48\" r=\"3\" fill=\"#0f766e\"/></svg>"
   }
+},
+{
+  "id": "s3586",
+  "grade": 10,
+  "course": "cross",
+  "home": "m10-inequality-system",
+  "title": {
+    "vi": "Xe thu gom chở được những thùng nào?",
+    "en": "Which bins can the collection cart carry?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m10-inequality-system",
+        "tone": "gold",
+        "label": {
+          "vi": "Hệ bất phương trình",
+          "en": "System of inequalities"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-data",
+        "tone": "blue",
+        "label": {
+          "vi": "Số chỗ trên xe",
+          "en": "Cart capacity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-mass-units",
+        "tone": "green",
+        "label": {
+          "vi": "Khối lượng hàng",
+          "en": "Load mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xe có 6 chỗ. Mỗi thùng chiếm một chỗ nên số thùng giấy x và thùng nhựa y thỏa x + y ≤ 6.",
+        "en": "The cart has six slots. Each bin takes one so paper bins x and plastic bins y satisfy x + y ≤ 6."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi thùng giấy nặng 1 kg, mỗi thùng nhựa nặng 2 kg. Giới hạn 9 kg cho x + 2y ≤ 9.",
+        "en": "Each paper bin weighs 1 kg and each plastic bin 2 kg. A 9 kg limit gives x + 2y ≤ 9."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trục ngang đếm thùng giấy, trục đứng đếm thùng nhựa. Chỉ lấy các điểm nguyên trong miền xanh kể cả biên.",
+    "en": "Horizontal counts paper bins and vertical counts plastic bins. Use integer points in the teal region including its boundary."
+  },
+  "check": {
+    "question": {
+      "vi": "Cách nào dùng hết cả số chỗ lẫn tải trọng?",
+      "en": "Which load uses every slot and the full mass allowance?"
+    },
+    "choices": [
+      {
+        "vi": "2 giấy và 4 nhựa",
+        "en": "2 paper and 4 plastic"
+      },
+      {
+        "vi": "3 giấy và 3 nhựa",
+        "en": "3 paper and 3 plastic"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chấm cam (3, 3) dùng 6 chỗ và nặng 9 kg. Cặp (2, 4) nặng tới 10 kg.",
+      "en": "Orange (3, 3) uses six slots and weighs 9 kg. The pair (2, 4) weighs 10 kg."
+    }
+  },
+  "apply": {
+    "vi": "Nếu thêm một thùng giấy và bỏ một thùng nhựa từ điểm cam, giới hạn nào còn đạt đúng bằng?",
+    "en": "From orange swap one plastic bin for one paper bin. Which constraint remains tight?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 4V50H90M10 5L85 42.5M25 5L70 50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 5L40 20L70 50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"40\" cy=\"20\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3587",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-highlighter",
+  "title": {
+    "vi": "Tại sao cùng nhãn dạ quang lại kém sáng sau tấm lọc?",
+    "en": "Why does a fluorescent label look dimmer behind a filter?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-highlighter",
+        "tone": "gold",
+        "label": {
+          "vi": "Huỳnh quang",
+          "en": "Fluorescence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng tới",
+          "en": "Incident light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "Đối chứng",
+          "en": "Control"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phân tử mực hấp thụ ánh sáng kích thích rồi phát ánh sáng nhìn thấy. Tấm lọc có thể chặn bớt ánh sáng kích thích.",
+        "en": "Ink molecules absorb exciting light and emit visible light. A filter can block some exciting light."
+      }
+    ],
+    [
+      {
+        "vi": "So hai nhãn giống nhau với cùng đèn và khoảng cách. Chỉ đường chiếu bên phải có tấm lọc.",
+        "en": "Compare identical labels at equal distances from one lamp. Only the right beam passes through a filter."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tím là ánh sáng kích thích, xám là tấm lọc, cam chỉ ánh sáng phát ra ở mẫu trái.",
+    "en": "Purple shows exciting light, grey the filter and orange the emission on the left."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhãn phải sáng lại khi bỏ lọc. Giải thích nào phù hợp?",
+      "en": "The right label brightens when the filter is removed. What fits?"
+    },
+    "choices": [
+      {
+        "vi": "Mực nhận thêm ánh sáng kích thích",
+        "en": "Ink receives more exciting light"
+      },
+      {
+        "vi": "Tấm lọc đã tẩy sạch mực",
+        "en": "The filter erased the ink"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mực vẫn có thể phát sáng khi nhận đủ ánh sáng thích hợp.",
+      "en": "The ink can still emit when enough suitable light reaches it."
+    }
+  },
+  "apply": {
+    "vi": "Đổi chỗ hai nhãn nhưng giữ tấm lọc. Nếu nguyên nhân là tấm lọc, bên nào sẽ kém sáng?",
+    "en": "Swap the labels but keep the filter fixed. If the filter is responsible, which side will be dimmer?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10L30 38M60 10L70 24\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M55 24H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 44H43M67 44H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 35V25M20 36L14 30M40 36L46 30\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3588",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-pet",
+  "title": {
+    "vi": "Nhựa giữ đủ mắt xích mà mạch vẫn ngắn đi được không?",
+    "en": "Can plastic retain all units while chains get shorter?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-pet",
+        "tone": "gold",
+        "label": {
+          "vi": "Tái chế PET",
+          "en": "PET recycling"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c12-polymer",
+        "tone": "blue",
+        "label": {
+          "vi": "Đứt mạch",
+          "en": "Chain breakage"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-average",
+        "tone": "green",
+        "label": {
+          "vi": "Độ dài trung bình",
+          "en": "Mean length"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong một mô hình đơn giản, một liên kết trong mạch PET bị đứt khi gia công lại.",
+        "en": "In a simplified model one bond along a PET chain breaks during reprocessing."
+      }
+    ],
+    [
+      {
+        "vi": "Đếm tổng số mắt xích rồi chia cho số mạch riêng biệt để tìm số mắt xích trung bình mỗi mạch.",
+        "en": "Divide total repeat units by separate chain count to get mean units per chain."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là trước, dưới là sau. Chấm cam là mắt xích, đường xanh biểu diễn liên kết.",
+    "en": "Top is before and bottom after. Orange dots are repeat units and teal lines are links."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi đứt, trung bình mỗi mạch có mấy mắt xích?",
+      "en": "After breakage how many units are there per chain on average?"
+    },
+    "choices": [
+      {
+        "vi": "3",
+        "en": "3"
+      },
+      {
+        "vi": "6",
+        "en": "6"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Sáu mắt xích chia thành hai mạch. Số mắt xích không đổi nhưng số mạch tăng.",
+      "en": "Six units form two chains. The unit count stays fixed while chain count rises."
+    }
+  },
+  "apply": {
+    "vi": "Nếu mạch ban đầu tách thành một đoạn hai và một đoạn bốn mắt xích, trung bình có đổi không?",
+    "en": "If the original chain splits into lengths two and four, does the mean change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 15H90M10 44H42M58 44H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"15\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"10\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"42\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"44\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
