@@ -2058,6 +2058,8 @@
     S('p8-ap-diff', 'p8-air-pressure', 'dùng chênh lệch áp suất không khí để giải thích và dự đoán', 'using air pressure differences to explain and predict', 'p8ap-c2 p8ap-p4 p8ap-p5 p8ap-p6 p8ap-a2 p8ap-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-tb-why', 'p8-ice-ship', 'vì sao leo lên rồi đè lại dễ hơn húc thẳng', 'how an icebreaker breaks thick ice without ramming through it', 'p8tb-c1 p8tb-p1 p8tb-p2 p8tb-p3 p8tb-a1'),
+    S('p8-tb-act', 'p8-ice-ship', 'tính áp suất mũi tàu đè lên băng, đọc bảng bốn con tàu và chọn tàu hợp', 'working out the pressure a climbing bow puts on the ice, reading a table of four ships and choosing one', 'p8tb-c2 p8tb-p4 p8tb-p5 p8tb-p6 p8tb-a2 p8tb-a3'),
     S('p8-vm-why', 'p8-load-line', 'vì sao ghe chở thêm thì ngập sâu thêm và phải ngừng ở vạch sơn', 'why a loaded boat must stop at the line painted on its side', 'p8vm-c1 p8vm-p1 p8vm-p2 p8vm-p3 p8vm-a1'),
     S('p8-vm-act', 'p8-load-line', 'tính khối lượng cát từ mức ngập của sà lan, đọc bảng bốn chiếc ghe và chọn chiếc được rời bến', 'working out a cargo of sand from how deep the barge sits, reading a table of four boats and choosing one', 'p8vm-c2 p8vm-p4 p8vm-p5 p8vm-p6 p8vm-a2 p8vm-a3'),
     S('p8-tt-why', 'p8-basket-boat', 'vì sao một cái thúng tre trét kín nổi được và chở nặng, còn chính nó khi hở hay chở quá thì chìm', 'how a round basket of woven bamboo full of gaps can carry people at sea, and when it stops being able to', 'p8tt-c1 p8tt-p1 p8tt-p2 p8tt-p3 p8tt-a1'),
