@@ -103576,5 +103576,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M7 8H41V24H7ZM59 36H93V52H59Z\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M25 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 36v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M61 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M69 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M85 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M93 8v16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3622",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-glow",
+  "title": {
+    "vi": "Vì sao que sáng vẫn thấy được khi đèn tắt?",
+    "en": "Why can you still see a glow stick after lights go out?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-glow",
+        "tone": "gold",
+        "label": {
+          "vi": "Hóa phát quang",
+          "en": "Chemiluminescence"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-energy-forms",
+        "tone": "blue",
+        "label": {
+          "vi": "Hóa năng",
+          "en": "Chemical energy"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "green",
+        "label": {
+          "vi": "Ánh sáng phản xạ",
+          "en": "Reflected light"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong que đang sáng, phản ứng truyền năng lượng cho phân tử phát sáng. Phân tử nhả năng lượng dưới dạng ánh sáng.",
+        "en": "In an active glow stick a reaction supplies energy to light-emitting molecules. They release energy as light."
+      }
+    ],
+    [
+      {
+        "vi": "Dải phản quang chỉ gửi lại ánh sáng chiếu tới. Tắt mọi nguồn chiếu vào dải thì mắt không còn nhận ánh sáng từ nó.",
+        "en": "A reflector returns incident light. Remove all light falling on it and no light returns to the eye."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trái là que đang hoạt động, phải là dải phản quang trong ngăn tối riêng. Nét cam biểu diễn ánh sáng phát ra.",
+    "en": "Left is an active stick. Right is a reflector in a separate dark compartment. Orange marks emitted light."
+  },
+  "check": {
+    "question": {
+      "vi": "Vật nào tự cung cấp năng lượng cho ánh sáng trong hình?",
+      "en": "Which object supplies energy for the light shown?"
+    },
+    "choices": [
+      {
+        "vi": "Dải phản quang",
+        "en": "Reflector"
+      },
+      {
+        "vi": "Que sáng",
+        "en": "Glow stick"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Que chuyển hóa năng thành ánh sáng. Dải phản quang cần nguồn sáng bên ngoài.",
+      "en": "The stick converts chemical energy to light. The reflector needs an external light source."
+    }
+  },
+  "apply": {
+    "vi": "Nếu bỏ vách ngăn, dải phản quang có thể hiện ra nhờ que sáng không? Vẽ đường đi của ánh sáng.",
+    "en": "Remove the divider. Could the stick make the reflector visible? Trace the light path."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M65 30H93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 18V7M24 42V53M10 18L5 12M38 18L43 12M10 42L5 48M38 42L43 48\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3623",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-cateye",
+  "title": {
+    "vi": "Vì sao mắt mèo lóe sáng trong ảnh chụp đêm?",
+    "en": "Why do cat eyes shine in night photos?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-cateye",
+        "tone": "gold",
+        "label": {
+          "vi": "Mắt mèo",
+          "en": "Cat eye"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-vision",
+        "tone": "blue",
+        "label": {
+          "vi": "Võng mạc",
+          "en": "Retina"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-reflection",
+        "tone": "green",
+        "label": {
+          "vi": "Đường phản xạ",
+          "en": "Reflection path"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ánh sáng từ đèn gần máy ảnh đi qua võng mạc tới lớp phản xạ phía sau mắt mèo.",
+        "en": "Light from a lamp near the camera passes through the retina to a reflective layer behind it."
+      }
+    ],
+    [
+      {
+        "vi": "Một phần ánh sáng quay lại qua võng mạc và thoát ra gần hướng nguồn sáng. Máy ảnh có thể thu phần đó.",
+        "en": "Some light crosses the retina again and leaves toward the source. The camera may capture it."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Nét thẳng xanh là võng mạc, nét cong là lớp phản xạ. Mũi tên cam biểu diễn một đường sáng giản lược.",
+    "en": "The straight teal line is the retina and the curve the reflector. Orange traces a simplified light path."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu không có ánh sáng nào đi vào mắt, lớp phản xạ có tạo được ánh lóe không?",
+      "en": "Can the layer produce eyeshine if no light enters the eye?"
+    },
+    "choices": [
+      {
+        "vi": "Không, cần ánh sáng tới",
+        "en": "No, incident light is needed"
+      },
+      {
+        "vi": "Có, mắt phát sáng trong tối",
+        "en": "Yes, eyes emit light in darkness"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lớp này đổi hướng ánh sáng có sẵn. Không có tia tới thì không có tia phản xạ.",
+      "en": "The layer redirects existing light. Without incident light there is no reflection."
+    }
+  },
+  "apply": {
+    "vi": "Trên hình, đặt máy ảnh ở bên nào để nhận tia quay ra? Chỉ đầu mũi tên giúp con quyết định.",
+    "en": "Which side should the camera be on to catch the returning ray? Identify the arrowhead that tells you."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M64 8V52M80 6Q96 30 80 54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 20L88 30L9 40M44 20L51 25L43 28M37 32L29 37L38 40\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3624",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-photochromic",
+  "title": {
+    "vi": "Hai nơi sáng như nhau, kính có thể sẫm khác nhau không?",
+    "en": "Can equal visible brightness produce different lens tints?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-photochromic",
+        "tone": "gold",
+        "label": {
+          "vi": "Kính đổi màu",
+          "en": "Photochromic glass"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c11-highlighter",
+        "tone": "blue",
+        "label": {
+          "vi": "Tia tử ngoại",
+          "en": "Ultraviolet light"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b10-methods",
+        "tone": "green",
+        "label": {
+          "vi": "So sánh có đối chứng",
+          "en": "Controlled comparison"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét loại kính sẫm màu khi nhận tia tử ngoại. Độ sáng mắt thấy chưa cho biết lượng tia tử ngoại.",
+        "en": "Consider glass that darkens under ultraviolet light. Visible brightness alone does not reveal ultraviolet exposure."
+      }
+    ],
+    [
+      {
+        "vi": "Hai mẫu giống nhau nhận cùng ánh sáng nhìn thấy trong cùng thời gian và nhiệt độ. Chỉ đường dưới có bộ lọc chặn tử ngoại.",
+        "en": "Identical samples receive equal visible light for equal time at equal temperature. Only the lower path blocks ultraviolet light."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Tím biểu diễn tia tử ngoại. Hai chấm bên phải minh họa màu kính sau khi chiếu.",
+    "en": "Purple represents ultraviolet rays. The dots at right show the resulting tints."
+  },
+  "check": {
+    "question": {
+      "vi": "Mẫu nào được dự đoán sẫm hơn?",
+      "en": "Which sample is expected to darken more?"
+    },
+    "choices": [
+      {
+        "vi": "Mẫu trên",
+        "en": "Upper sample"
+      },
+      {
+        "vi": "Mẫu dưới",
+        "en": "Lower sample"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tia tử ngoại tới mẫu trên nhưng bị chặn ở đường dưới. Ánh sáng nhìn thấy được giữ như nhau.",
+      "en": "Ultraviolet reaches the upper sample but is blocked below. Visible illumination remains equal."
+    }
+  },
+  "apply": {
+    "vi": "Nếu hai mẫu ban đầu khác màu, cần ghi thêm số liệu nào để so mức thay đổi?",
+    "en": "If initial tints differ, what extra measurements let you compare the changes?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 18H90M9 43H49\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 32V54\" fill=\"none\" stroke=\"#475569\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"18\" r=\"7\" fill=\"#334155\"/><circle cx=\"90\" cy=\"43\" r=\"7\" fill=\"#cbd5e1\"/></svg>"
+  }
 }
 ];
