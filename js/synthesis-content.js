@@ -122584,5 +122584,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6H90V54H10Z\" fill=\"#ffedd5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 6h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 6h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 30h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 6h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 30h24v24h-24Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3838",
+  "grade": 10,
+  "course": "cross",
+  "home": "b10-virus-uses",
+  "title": {
+    "vi": "Một hiện vật có thể nằm trong hai mục lục không?",
+    "en": "Can one exhibit appear in two catalogues?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b10-virus-uses",
+        "tone": "gold",
+        "label": {
+          "vi": "Ứng dụng của virus",
+          "en": "Virus applications"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m10-sets",
+        "tone": "blue",
+        "label": {
+          "vi": "Giao hai tập hợp",
+          "en": "Set intersection"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm hiện vật",
+          "en": "Count exhibits"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Triển lãm có áp phích về thể thực khuẩn, một bảng tổng hợp và tranh về vai trò của virus trong bảo vệ cây trồng.",
+        "en": "An exhibition features a phage poster, an overview panel and a picture about viruses in crop protection."
+      }
+    ],
+    [
+      {
+        "vi": "Mục lục theo chủ đề có thể cùng trỏ đến bảng tổng hợp. Mỗi đường nối từ hiện vật tới chủ đề là một lượt ghi tên.",
+        "en": "Thematic catalogues can share the overview panel. Each exhibit to topic link represents a listing."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ba chấm xanh là hiện vật theo thứ tự từ trên xuống. Hai chấm cam là chủ đề thể thực khuẩn và bảo vệ cây trồng.",
+    "en": "Teal dots are exhibits in the order listed. Orange dots mark phages and crop protection."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai mục lục có tổng cộng bốn lượt ghi tên. Có mấy hiện vật chỉ thuộc một mục?",
+      "en": "Four listings appear across the catalogues. How many exhibits belong to exactly one topic?"
+    },
+    "choices": [
+      {
+        "vi": "Ba",
+        "en": "Three"
+      },
+      {
+        "vi": "Hai",
+        "en": "Two"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chỉ chấm trên và dưới có một đường nối. Bảng giữa thuộc cả hai mục nhưng vẫn là một hiện vật.",
+      "en": "Only the top and bottom dots have one link. The middle panel appears in both but remains one exhibit."
+    }
+  },
+  "apply": {
+    "vi": "Thêm một bảng tổng hợp thứ hai nối cả hai mục. Lập bảng so số hiện vật với số lượt ghi tên sau khi thêm.",
+    "en": "Add a second overview linked to both topics. Compare exhibit and listing counts in a table."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M15 12L46 12M15 30L46 12M15 30L46 46M15 48L46 46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"15\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"46\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"46\" cy=\"46\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3839",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-immunity",
+  "title": {
+    "vi": "Chờ bao lâu sau mỗi lần gặp lại cùng kháng nguyên?",
+    "en": "How long after each encounter with the same antigen?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-immunity",
+        "tone": "gold",
+        "label": {
+          "vi": "Trí nhớ miễn dịch",
+          "en": "Immune memory"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "blue",
+        "label": {
+          "vi": "Đỉnh trên đồ thị",
+          "en": "Graph peaks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian chờ",
+          "en": "Elapsed time"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tế bào nhớ có thể giúp cơ thể đáp ứng nhanh hơn khi gặp lại cùng kháng nguyên.",
+        "en": "Memory cells can support a faster response when the same antigen returns."
+      }
+    ],
+    [
+      {
+        "vi": "So thời gian từ từng lần gặp đến đỉnh tương ứng. Mốc bắt đầu của hai lần khác nhau.",
+        "en": "Compare the time from each encounter to its own peak. The two starting points differ."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên đồ thị giả lập, chấm cam đánh dấu ngày 0 và 21. Hai đỉnh tín hiệu ở ngày 12 và 27. Đây là số liệu minh họa.",
+    "en": "Orange dots mark days 0 and 21. Model signal peaks occur on days 12 and 27. These are illustrative values."
+  },
+  "check": {
+    "question": {
+      "vi": "Đỉnh thứ hai đến sau lần gặp thứ hai bao lâu?",
+      "en": "How long after the second encounter is its peak?"
+    },
+    "choices": [
+      {
+        "vi": "6 ngày",
+        "en": "6 days"
+      },
+      {
+        "vi": "15 ngày",
+        "en": "15 days"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lấy 27 trừ 21 được 6 ngày. Khoảng 15 ngày là khoảng giữa hai đỉnh.",
+      "en": "Subtract 21 from 27 to get six days. Fifteen days separates the peaks."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại hai đoạn với ngày gặp của mỗi lần đặt ở mốc 0. Đánh dấu hai đỉnh và so thời gian tới đỉnh.",
+    "en": "Redraw both intervals with each encounter at day zero. Mark the peaks and compare the delays."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 8V50H92M50 7V50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8 50L18 50L32 26L48 48L50 48L54 48L62 10L90 43\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"48\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3840",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-human-genetics",
+  "title": {
+    "vi": "Ô chưa biết có nghĩa là không có đặc điểm ấy?",
+    "en": "Does unknown mean a trait is absent?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-human-genetics",
+        "tone": "gold",
+        "label": {
+          "vi": "Phả hệ giả định",
+          "en": "Fictional pedigree"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "blue",
+        "label": {
+          "vi": "Ba trạng thái",
+          "en": "Three states"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-sets",
+        "tone": "green",
+        "label": {
+          "vi": "Dữ liệu còn thiếu",
+          "en": "Missing data"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Sơ đồ gia đình ghi quan hệ giữa các thế hệ. Mỗi người có thể có hoặc chưa có thông tin về một đặc điểm.",
+        "en": "A family diagram records relationships across generations. Information on a trait may be missing for some people."
+      }
+    ],
+    [
+      {
+        "vi": "Tách nhóm chưa biết khỏi nhóm đã xác nhận không có để tránh đếm nhầm.",
+        "en": "Keep unknown records separate from confirmed absence to avoid a counting error."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên là bố mẹ, dưới là ba con. Cam biểu thị có, xanh là không có, xám là chưa biết. Kí hiệu chỉ dùng trong trò chơi này.",
+    "en": "Parents are above and three children below. Orange means present, teal absent and grey unknown. Symbols are local to this game."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong ba người con, tối đa bao nhiêu người có thể có đặc điểm đó theo dữ liệu đã ghi?",
+      "en": "Given these records, at most how many children could show the trait?"
+    },
+    "choices": [
+      {
+        "vi": "Hai",
+        "en": "Two"
+      },
+      {
+        "vi": "Ba",
+        "en": "Three"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Một người có, một người không và một người chưa biết. Người chưa biết có thể nâng số có từ một lên hai.",
+      "en": "One is positive, one negative and one unknown. The unknown can raise the count from one to two."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hai phiên bản thay chấm xám bằng từng màu còn lại. So số người có đặc điểm trong cả gia đình mà không suy đoán cơ chế di truyền.",
+    "en": "Draw both versions replacing grey with each other colour. Compare family totals without assuming an inheritance mechanism."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M25 10H75M50 10V26M16 26H84M16 26V46M50 26V46M84 26V46\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"10\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"75\" cy=\"10\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"16\" cy=\"46\" r=\"6\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"46\" r=\"6\" fill=\"#94a3b8\"/><circle cx=\"84\" cy=\"46\" r=\"6\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
