@@ -116,8 +116,7 @@
 
   var figP1 = card(
     rect(16, 20, 214, 146, '#f8fafc', LINE, 2, 10) +
-    dot(76, 94, 18, '#e2e8f0', LINE, 2.5) + arm(76, 94, 174, 94) +
-    go(174, 94, 174, 54, RED, 3.5) + dot(76, 94, 5, INK) +
+    wheel(123, 93, 48) +
     rect(246, 36, 136, 114, '#f8fafc', SLATE, 2, 12, ' stroke-dasharray="6 4"') +
     same(314, 106, '?', RED, 38) +
     lab(200, 206, 'chuyện nào giống vô lăng?', 'which case works the same?', BLUE),
@@ -189,7 +188,7 @@
 
   var figA1 = card(
     rect(16, 20, 214, 146, '#f8fafc', LINE, 2, 10) +
-    frontWheels(76, 94, 0) + path('M123,34 V152', '#cbd5e1', 2) + frontWheels(172, 94, 0) +
+    wheel(72, 94, 34) + path('M123,34 V152', '#cbd5e1', 2) + wheel(174, 94, 34) +
     rect(246, 36, 136, 114, '#f8fafc', SLATE, 2, 12, ' stroke-dasharray="6 4"') +
     same(314, 106, '?', RED, 38) +
     lab(200, 206, 'nghi gì và kiểm sao?', 'suspect what and test how?', BLUE),
@@ -387,7 +386,7 @@
             ],
             q('Đổi tay quay ngắn của cái tời thành tay quay dài làm tăng khoảng cách từ trục tới điểm đặt lực, nên cần lực tay nhỏ hơn để tạo cùng moment như vô lăng to.',
               'Replacing a short winch crank with a longer one increases distance from the axis, so less hand force produces the same moment—just like a larger steering wheel.'),
-            { svg: figP1, alt: q('Trục quay hình tròn nối tay đòn xanh dương dài ra tới mũi tên lực đỏ ở đầu ngoài cạnh dấu hỏi.', 'Circular hub with a long blue lever arm out to a red force arrow beside a question mark.') }),
+            { svg: figP1, alt: q('Vô lăng to ba nan đặt cạnh khung dấu hỏi.', 'A large three-spoke steering wheel beside a question mark.') }),
           mc('p8lv-p2', 'find-error',
             q('Bạn Phúc nói: “Xe nào giờ cũng có trợ lực rồi, làm vô lăng nhỏ xíu cho gọn buồng lái cũng vậy thôi.” Bạn Phúc nhầm ở đâu?',
               'Phuc says: “Every bus has power assist now, so making the wheel tiny to save cab space is just as good.” Where is Phuc wrong?'),
@@ -490,7 +489,7 @@
             ],
             q('Nghi hai lốp trước chiếc phải bị non hơi làm tăng lực cản với mặt đường. Thợ đo hơi, bơm đúng mức chuẩn rồi đo lực kéo ở vành bằng lực kế 5 lần trước và 5 lần sau khi bơm.',
               'Suspect underinflated front tyres increasing road drag. A mechanic measures and inflates them to spec, then measures rim force with a spring scale 5 times before and 5 times after.'),
-            { svg: figA1, alt: q('Hai cặp bánh trước màu đen của hai xe buýt đặt hai bên vạch ngăn cạnh khung dấu hỏi.', 'Two pairs of black front bus tyres separated by a divider line beside a question mark.') }),
+            { svg: figA1, alt: q('Hai vô lăng y hệt nhau của hai xe buýt đặt hai bên vạch ngăn, cạnh khung dấu hỏi.', 'Two identical bus steering wheels either side of a divider line, beside a question mark.') }),
           mc('p8lv-a2', 'real-world',
             q('Giả sử hãng xe muốn biết chở đầy có làm vô lăng nặng hơn lúc xe trống không. So sao cho công bằng?',
               'Suppose a bus company wants to test whether a full load makes steering heavier than an empty bus. How compare fairly?'),
