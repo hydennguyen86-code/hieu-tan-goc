@@ -118624,5 +118624,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 9H90V22H10ZM10 37H50V50H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 37H70V50H50Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3793",
+  "grade": 10,
+  "course": "cross",
+  "home": "c10-halogens",
+  "title": {
+    "vi": "Vì sao bảng tuần hoàn ghi chlorine gần 35,5?",
+    "en": "Why is chlorine listed near 35.5?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c10-halogens",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai đồng vị chlorine",
+          "en": "Two chlorine isotopes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "blue",
+        "label": {
+          "vi": "Tỉ lệ trong mẫu",
+          "en": "Sample proportions"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Trung bình có trọng số",
+          "en": "Weighted mean"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai đồng vị có cùng số proton nhưng khác số neutron. Mô hình dùng khối lượng gần đúng 35 và 37 amu.",
+        "en": "The isotopes share a proton count but differ in neutron count. Model masses are approximately 35 and 37 amu."
+      }
+    ],
+    [
+      {
+        "vi": "Đồng vị phổ biến hơn đóng góp nhiều lần hơn khi tính trung bình.",
+        "en": "The more abundant isotope contributes more copies to the average."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mẫu minh họa có ba thẻ xanh ghi 35 và một thẻ cam ghi 37. Đây là tỉ lệ làm tròn.",
+    "en": "Three teal cards represent 35 and one orange card represents 37. The proportions are rounded."
+  },
+  "check": {
+    "question": {
+      "vi": "Khối lượng trung bình của bốn thẻ là bao nhiêu?",
+      "en": "What mean mass do the four cards represent?"
+    },
+    "choices": [
+      {
+        "vi": "35,5 amu",
+        "en": "35.5 amu"
+      },
+      {
+        "vi": "36 amu",
+        "en": "36 amu"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tổng là 3 × 35 + 37 = 142. Chia cho 4 được 35,5 dù không thẻ nào mang số đó.",
+      "en": "The sum is 3 × 35 + 37 = 142. Dividing by four gives 35.5 even though no card bears that number."
+    }
+  },
+  "apply": {
+    "vi": "Đổi một thẻ xanh thành cam. Tính trung bình mới và giải thích vì sao lần này có thể lấy trung bình cộng của 35 và 37.",
+    "en": "Change one teal card to orange. Find the new mean and explain why averaging 35 and 37 directly now works."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"20\" cy=\"30\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"30\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"60\" cy=\"30\" r=\"8\" fill=\"#0f766e\"/><circle cx=\"80\" cy=\"30\" r=\"8\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3794",
+  "grade": 11,
+  "course": "cross",
+  "home": "c11-haloalkane",
+  "title": {
+    "vi": "Vì sao một chất có thể cho hai đỉnh khối lượng?",
+    "en": "Why can one substance give two mass peaks?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c11-haloalkane",
+        "tone": "gold",
+        "label": {
+          "vi": "Phân tử CH₃Cl",
+          "en": "CH₃Cl molecule"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c10-halogens",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai đồng vị Cl",
+          "en": "Two Cl isotopes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-probability",
+        "tone": "green",
+        "label": {
+          "vi": "Xác suất gặp mỗi loại",
+          "en": "Chance of each kind"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Giữ carbon có số khối 12 và mỗi hydrogen có số khối 1. Phần CH₃ đóng góp 15 vào tổng số khối.",
+        "en": "Fix carbon at mass number 12 and each hydrogen at 1. The CH₃ group contributes 15 to the total."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu Cl có số khối 35 hoặc 37, ion phân tử mang một điện tích dương có thể cho hai đỉnh cách nhau 2 đơn vị.",
+        "en": "With chlorine mass number 35 or 37, singly charged molecular ions can yield two peaks two units apart."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Phổ mô phỏng chỉ xét ion phân tử. Đỉnh trái ở 50 cao gấp ba đỉnh phải ở 52, giả sử hai loại được ghi nhận như nhau.",
+    "en": "This model shows molecular ions only. The peak at 50 is three times as high as at 52, assuming equal detection efficiency."
+  },
+  "check": {
+    "question": {
+      "vi": "Chọn ngẫu nhiên một ion trong hai nhóm theo số đếm. Xác suất thuộc nhóm 52 là bao nhiêu?",
+      "en": "Pick a detected ion from these two groups by count. What is the probability it belongs to 52?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      },
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Có ba phần nhẹ và một phần nặng. Nhóm nặng chiếm một trong tổng bốn phần.",
+      "en": "Three light parts and one heavy part make four parts in total. The heavy group accounts for one."
+    }
+  },
+  "apply": {
+    "vi": "Thay một H có số khối 1 trong mọi phân tử bằng đồng vị có số khối 2. Hai đỉnh dịch đi đâu và khoảng cách có đổi không?",
+    "en": "Replace one hydrogen of mass number 1 in every molecule by its isotope of mass number 2. Where do the peaks move and does their spacing change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M9 8V50H93\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 50V14M70 50V38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
+},
+{
+  "id": "s3795",
+  "grade": 12,
+  "course": "cross",
+  "home": "c12-solder",
+  "title": {
+    "vi": "Một đường nối bị đứt, dòng điện còn đi được không?",
+    "en": "Can current still flow if one connection breaks?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c12-solder",
+        "tone": "gold",
+        "label": {
+          "vi": "Mối hàn dẫn điện",
+          "en": "Conducting joint"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-circuits",
+        "tone": "blue",
+        "label": {
+          "vi": "Ba nhánh song song",
+          "en": "Three parallel branches"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-resistance",
+        "tone": "green",
+        "label": {
+          "vi": "Dòng điện tổng",
+          "en": "Total current"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong sơ đồ mạch giả lập, mỗi mối hàn màu cam nối liền một nhánh giữa hai điểm chung.",
+        "en": "In this model each orange solder joint completes a branch between two common nodes."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi nhánh có cùng điện trở và cùng hiệu điện thế. Tổng dòng bằng tổng các dòng nhánh.",
+        "en": "Branches have equal resistance and the same voltage. Their currents add to give total current."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai chấm là hai đầu nối với nguồn giữ hiệu điện thế không đổi. Mỗi nhánh nguyên vẹn mang 2 mA.",
+    "en": "The dots connect to a fixed voltage source. Each intact branch carries 2 mA."
+  },
+  "check": {
+    "question": {
+      "vi": "Mối hàn giữa hở hoàn toàn. Dòng tổng còn bao nhiêu?",
+      "en": "The middle joint opens completely. What total current remains?"
+    },
+    "choices": [
+      {
+        "vi": "0 mA",
+        "en": "0 mA"
+      },
+      {
+        "vi": "4 mA",
+        "en": "4 mA"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai đường ngoài vẫn nối hai cực. Mỗi đường còn 2 mA nên tổng là 4 mA.",
+      "en": "Both outer paths still connect the terminals. Each carries 2 mA so the total is 4 mA."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ lại ba mối hàn nối tiếp trên một đường duy nhất. Đánh dấu chỗ hở và giải thích vì sao kết quả khác.",
+    "en": "Redraw all three joints in series on a single path. Mark the break and explain why the result differs."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M12 16H88V44H12ZM12 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M43 16H57M43 30H57M43 44H57\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
