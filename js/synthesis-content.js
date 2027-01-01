@@ -89848,5 +89848,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V50H94\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50L30 26L50 14L70 8H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"50\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"26\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"14\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"70\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"8\" r=\"3\" fill=\"#c2410c\"/></svg>"
   }
+},
+{
+  "id": "s3466",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-waterwheel",
+  "title": {
+    "vi": "Máng nước nhận một gáo sau mỗi vòng quay sao?",
+    "en": "Does the trough get just one scoop per turn?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-waterwheel",
+        "tone": "gold",
+        "label": {
+          "vi": "Cọn nước ven suối",
+          "en": "Stream waterwheel"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-circular",
+        "tone": "blue",
+        "label": {
+          "vi": "Chu kì quay",
+          "en": "Rotation period"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-time-calc",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng giữa hai lần đổ",
+          "en": "Time between pours"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dòng suối làm cọn quay, đưa nước lên máng. Mỗi ống tre đổ một lần khi đi qua vị trí cao nhất.",
+        "en": "The stream turns the wheel and lifts water. Each bamboo scoop empties once as it passes the top."
+      }
+    ],
+    [
+      {
+        "vi": "Tám chấm cam là tám ống cách đều. Cọn quay đều một vòng hết 24 giây. Mỗi lần cọn quay thêm một phần tám vòng, ống tiếp theo tới máng.",
+        "en": "Eight orange dots mark evenly spaced scoops. One steady turn takes 24 seconds. Every eighth of a turn brings another scoop to the trough."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử cả tám ống đều hoạt động và cùng đổ tại một vị trí.",
+    "en": "Assume all eight scoops work and empty at the same position."
+  },
+  "check": {
+    "question": {
+      "vi": "Sau khi một ống đổ, phải chờ bao lâu tới ống kế tiếp?",
+      "en": "How long after one pour until the next?"
+    },
+    "choices": [
+      {
+        "vi": "24 giây",
+        "en": "24 seconds"
+      },
+      {
+        "vi": "3 giây",
+        "en": "3 seconds"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chia 24 giây cho tám khoảng bằng nhau được 3 giây. Sau 24 giây mới gặp lại chính ống ban đầu.",
+      "en": "Dividing 24 seconds into eight gaps gives 3 seconds. The original scoop returns after 24 seconds."
+    }
+  },
+  "apply": {
+    "vi": "Một ống bị trống. Vẽ dấu các lần có nước đổ trong một vòng rồi tìm khoảng chờ dài nhất.",
+    "en": "One scoop is empty. Mark the pours during one rotation and find the longest gap."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"50\" cy=\"30\" r=\"26\" fill=\"#0f766e\"/><circle cx=\"50\" cy=\"30\" r=\"22\" fill=\"white\"/><path d=\"M24 30H76M50 4V56M32 12L68 48M32 48L68 12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"5\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"68\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"55\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"48\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"25\" cy=\"30\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"32\" cy=\"12\" r=\"4\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3467",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-current",
+  "title": {
+    "vi": "Ba đèn ven suối chia dòng điện thế nào?",
+    "en": "How do three riverside lamps share current?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-current",
+        "tone": "gold",
+        "label": {
+          "vi": "Cường độ dòng điện",
+          "en": "Electric current"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-circuits",
+        "tone": "blue",
+        "label": {
+          "vi": "Các nhánh song song",
+          "en": "Parallel branches"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "green",
+        "label": {
+          "vi": "Phần của tổng",
+          "en": "Share of total"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba đèn trên đường ven suối mắc song song. Khi dòng điện ổn định, tổng dòng qua các nhánh bằng dòng đi vào nút chia.",
+        "en": "Three path lamps are connected in parallel. At steady state the branch currents add up to the current entering the junction."
+      }
+    ],
+    [
+      {
+        "vi": "Dòng vào là 1,2 A. Nhánh trên nhận 0,5 A và nhánh giữa nhận 0,4 A. Ba đèn cam chỉ vị trí, không biểu diễn độ sáng.",
+        "en": "The input is 1.2 A. The upper branch takes 0.5 A and the middle takes 0.4 A. Orange discs mark lamp positions, not brightness."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hình chỉ vẽ đoạn phân nhánh, không vẽ nguồn điện.",
+    "en": "Only the branching section is shown, not the source."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhánh dưới nhận bao nhiêu phần dòng vào?",
+      "en": "What fraction of the input flows through the lower branch?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần tư",
+        "en": "One quarter"
+      },
+      {
+        "vi": "Một phần ba",
+        "en": "One third"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhánh dưới nhận 1,2 trừ 0,9 bằng 0,3 A. Chia 0,3 cho 1,2 được một phần tư.",
+      "en": "The remaining current is 1.2 minus 0.9 or 0.3 A. Dividing 0.3 by 1.2 gives one quarter."
+    }
+  },
+  "apply": {
+    "vi": "Trong một giây có bao nhiêu coulomb đi qua từng nhánh? Cộng lại để kiểm tra nút chia.",
+    "en": "How many coulombs pass through each branch in one second? Add them to check the junction."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H30V10H88V50H30V30M30 30H88\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"58\" cy=\"10\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"30\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"58\" cy=\"50\" r=\"7\" fill=\"#c2410c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3468",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-transformer",
+  "title": {
+    "vi": "Truyền điện qua suối, vì sao tăng điện áp trước khi đi xa?",
+    "en": "Why raise voltage before sending power across the stream?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-transformer",
+        "tone": "gold",
+        "label": {
+          "vi": "Máy biến áp",
+          "en": "Transformer"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhiệt hao phí trên dây",
+          "en": "Line heating"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ bình phương",
+          "en": "Square ratio"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong mô hình truyền tải xoay chiều lí tưởng với hệ số công suất bằng một, tăng điện áp gấp bảy ở cùng công suất gửi đi làm dòng điện giảm còn một phần bảy.",
+        "en": "In an ideal AC model with unity power factor, seven times the voltage at the same sending power means one seventh the current."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi chấm biểu diễn một đơn vị dòng điện. Hai đường dây có cùng điện trở. Công suất toả nhiệt trên dây tỉ lệ với bình phương dòng điện.",
+        "en": "Each dot represents one unit of current. Both lines have equal resistance. Heating power scales with current squared."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chấm biểu diễn dòng điện, không phải lượng nhiệt.",
+    "en": "Dots show current, not heating."
+  },
+  "check": {
+    "question": {
+      "vi": "Hao phí ở hàng dưới bằng bao nhiêu phần hàng trên?",
+      "en": "What fraction of the upper heating loss remains below?"
+    },
+    "choices": [
+      {
+        "vi": "Một phần bốn mươi chín",
+        "en": "One forty-ninth"
+      },
+      {
+        "vi": "Một phần bảy",
+        "en": "One seventh"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Bình phương một phần bảy được một phần bốn mươi chín. Chỉ dòng điện giảm bảy lần.",
+      "en": "Squaring one seventh gives one forty-ninth. It is the current that falls by a factor of seven."
+    }
+  },
+  "apply": {
+    "vi": "Nếu ban đầu dây toả nhiệt 98 W, tính hao phí mới và phần công suất tiết kiệm được.",
+    "en": "If the line originally lost 98 W, calculate the new loss and the power saved."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 14H92M8 46H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"26\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"38\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"62\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"74\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"86\" cy=\"14\" r=\"4\" fill=\"#c2410c\"/><circle cx=\"14\" cy=\"46\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
 }
 ];
