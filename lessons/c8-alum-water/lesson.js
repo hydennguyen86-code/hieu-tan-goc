@@ -658,7 +658,7 @@
               q('Nói rõ nước đánh phèn này chỉ để giặt đồ, tưới cây, không uống trực tiếp.', 'Explain this alum-cleared water is for washing or watering, not drinking.'),
               q('Lấy cho em ly nước đun sôi để nguội (hoặc nước uống sạch của nhà).', 'Bring them a glass of boiled, cooled water (or safe household drinking water).')
             ],
-            model: q('Em khoan uống nha! Xô nước này nhìn trong veo nhưng chưa sạch đâu, vi khuẩn nhỏ xíu mắt mình không thấy hết được. Nước đánh phèn bà để giặt đồ với tưới rau thôi. Đợi anh lấy cho em ly nước đun sôi để nguội uống cho mát nhé.',
+            model: q('Em khoan uống nha! Xô nước này nhìn trong veo nhưng chưa sạch đâu, vi khuẩn nhỏ xíu mắt mình không thấy hết được. Nước đánh phèn bà để giặt đồ với tưới rau thôi. Để mình lấy cho em ly nước đun sôi để nguội uống cho mát nhé.',
               'Wait, do not drink that! It looks clear, yet tiny germs invisible to our eyes can still be inside. Grandma uses alum water only for washing and watering plants. Let me get you a glass of boiled, cooled drinking water instead.'),
             explain: q('Câu trả lời tốt ngăn em ngay, nêu rõ trong chưa phải là sạch vì vi khuẩn mắt không thấy, nói công dụng của nước đánh phèn (giặt, tưới) và lấy nước đun sôi để nguội cho em.',
               'A strong answer stops the sibling at once, explains clear does not mean germ-free, states alum water is for washing or watering, and offers boiled, cooled drinking water.')
