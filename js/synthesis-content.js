@@ -126016,5 +126016,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 33H90V48H10Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 7V29M22 23L28 29L34 23M69 29V7M63 13L69 7L75 13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3877",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-asthma",
+  "title": {
+    "vi": "Một nhánh hẹp ảnh hưởng tới mấy đầu ra?",
+    "en": "How many outlets lie beyond one narrowing?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-asthma",
+        "tone": "gold",
+        "label": {
+          "vi": "Phế quản phân nhánh",
+          "en": "Branching airways"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-breathing",
+        "tone": "blue",
+        "label": {
+          "vi": "Đường không khí đi qua",
+          "en": "Air paths"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "green",
+        "label": {
+          "vi": "Đếm các đầu ra",
+          "en": "Counting outlets"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đường dẫn khí phân thành nhiều nhánh. Khi xét một chỗ hẹp, hãy tìm các đường đi qua đó.",
+        "en": "Airways divide into branches. For one narrowing, trace which paths pass through it."
+      }
+    ],
+    [
+      {
+        "vi": "Bắt đầu từ cửa trái và lần tới từng chấm. Ghi lại đường nào gặp dấu cam.",
+        "en": "Start at the left inlet and trace each dot. Record which paths cross orange."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bốn chấm là bốn đầu ra của mô hình. Dấu cam chỉ vị trí hẹp, không có nghĩa là tắc hoàn toàn.",
+    "en": "Four dots are model outlets. Orange marks narrowing, not complete blockage."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ trái sang phải, mấy đường tới đầu ra đi qua vị trí hẹp?",
+      "en": "How many paths from the left to the outlets pass the narrowing?"
+    },
+    "choices": [
+      {
+        "vi": "Hai",
+        "en": "Two"
+      },
+      {
+        "vi": "Một",
+        "en": "One"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Vị trí cam nằm trước lần chia đôi của nhánh trên. Cả hai đường phía trên cùng đi qua đó.",
+      "en": "Orange lies before the upper fork. Both upper paths share this section."
+    }
+  },
+  "apply": {
+    "vi": "Dời dấu cam tới đoạn ngay trước chấm cao nhất. Vẽ lại các đường liên quan và giải thích vì sao số đường chưa cho biết lượng khí.",
+    "en": "Move orange just before the highest dot. Trace the affected paths and explain why their count alone cannot give airflow."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M8 30H30L58 14L88 6M58 14L88 22M30 30L58 46L88 38M58 46L88 54\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 17L48 31M35 25L53 23\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"88\" cy=\"6\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"22\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"38\" r=\"4\" fill=\"#0f766e\"/><circle cx=\"88\" cy=\"54\" r=\"4\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3878",
+  "grade": 11,
+  "course": "cross",
+  "home": "b11-allergy",
+  "title": {
+    "vi": "Hai nhánh cùng gửi tin, nhánh nào đến trước?",
+    "en": "Which message arrives first after a fork?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b11-allergy",
+        "tone": "gold",
+        "label": {
+          "vi": "Đáp ứng dị ứng",
+          "en": "Allergic response"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b11-immunity",
+        "tone": "blue",
+        "label": {
+          "vi": "Tín hiệu miễn dịch",
+          "en": "Immune signals"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-compare",
+        "tone": "green",
+        "label": {
+          "vi": "Thời gian song song",
+          "en": "Parallel timing"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong một số đáp ứng dị ứng, tế bào giải phóng chất truyền tin tác động lên nhiều đích. Trò chơi dùng hai nhánh để mô tả ý này.",
+        "en": "In some allergic responses cells release messengers acting on multiple targets. A game represents this with two branches."
+      }
+    ],
+    [
+      {
+        "vi": "Nếu hai nhánh bắt đầu cùng lúc, cộng thời gian đoạn chung với từng nhánh riêng.",
+        "en": "When branches start together, add the shared delay to each branch separately."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đọc từ trái sang phải. Đoạn chung mất 2 nhịp, toàn nhánh trên mất thêm 3 nhịp, nhánh dưới thêm 5. Đây là thời gian trò chơi.",
+    "en": "Read from left to right. The shared stage takes two beats, then the upper route takes three more and the lower five. These are game times."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ lúc bắt đầu, sau mấy nhịp thì cả hai đích đều đã nhận tin?",
+      "en": "How many beats from the start until both targets have received a message?"
+    },
+    "choices": [
+      {
+        "vi": "10 nhịp",
+        "en": "10 beats"
+      },
+      {
+        "vi": "7 nhịp",
+        "en": "7 beats"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai đích nhận ở nhịp 5 và 7. Không cộng hai nhánh vì chúng chạy song song.",
+      "en": "Arrivals are at beats five and seven. Do not add parallel branches together."
+    }
+  },
+  "apply": {
+    "vi": "Nếu đoạn chung chậm thêm 1 nhịp, đặt lại hai mốc đến trên trục thời gian. Khoảng cách giữa chúng có đổi không?",
+    "en": "Add one beat to the shared delay. Mark both arrivals again. Does the gap change?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H40L67 12H90M40 30L67 48H90\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"67\" cy=\"12\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"67\" cy=\"48\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"12\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"90\" cy=\"48\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3879",
+  "grade": 12,
+  "course": "cross",
+  "home": "b12-linkage",
+  "title": {
+    "vi": "Đảo chiều bản đồ gene có đổi gene ở giữa?",
+    "en": "Does reversing a gene map change the middle gene?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b12-linkage",
+        "tone": "gold",
+        "label": {
+          "vi": "Gene liên kết",
+          "en": "Linked genes"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b12-chromosome",
+        "tone": "blue",
+        "label": {
+          "vi": "Thứ tự trên nhiễm sắc thể",
+          "en": "Chromosome order"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-map-scale",
+        "tone": "green",
+        "label": {
+          "vi": "Khoảng cách bản đồ",
+          "en": "Map distance"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ba gene trên cùng nhiễm sắc thể có thể được đặt trên một bản đồ liên kết tuyến tính.",
+        "en": "Three genes on one chromosome can be placed on a linear linkage map."
+      }
+    ],
+    [
+      {
+        "vi": "Trên cùng bản đồ, khoảng cách giữa hai mốc ngoài bằng tổng các khoảng liên tiếp. Đơn vị bản đồ không phải chiều dài DNA trên giấy.",
+        "en": "On one map the outer span sums consecutive intervals. Map units are not physical DNA lengths."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Từ trái là A, B, C. Khoảng AB là 6 đơn vị bản đồ, BC là 10. Các đoạn được vẽ cùng tỉ lệ.",
+    "en": "From left to right are A, B, C. AB spans six map units and BC ten. Both segments use the same scale."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu đọc từ C sang A thì B cách điểm bắt đầu bao xa?",
+      "en": "Starting from C toward A, how far is B from the start?"
+    },
+    "choices": [
+      {
+        "vi": "6 đơn vị",
+        "en": "6 units"
+      },
+      {
+        "vi": "10 đơn vị",
+        "en": "10 units"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đổi chiều đọc không đổi khoảng CB. B vẫn ở giữa và cả đoạn CA dài 16 đơn vị bản đồ.",
+      "en": "Reversing direction preserves CB. B stays in the middle and CA spans 16 map units."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ trục mới với C tại 0 và mỗi ô ứng với 2 đơn vị bản đồ. Đặt B và A rồi kiểm tra lại khoảng AB.",
+    "en": "Draw a new axis with C at zero and two map units per square. Place B and A and recheck AB."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 30H90M10 14H40M40 14H90M10 10V18M40 10V18M90 10V18\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"90\" cy=\"30\" r=\"5\" fill=\"#c2410c\"/></svg>"
+  }
 }
 ];
