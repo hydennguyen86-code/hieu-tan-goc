@@ -92224,5 +92224,269 @@ window.KL.synthesisContent = [
   "art": {
     "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><circle cx=\"12\" cy=\"30\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"88\" cy=\"30\" r=\"5\" fill=\"#64748b\"/><path d=\"M16 18H84L78 13M84 18L78 23\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 42H16L22 37M16 42L22 47\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
   }
+},
+{
+  "id": "s3493",
+  "grade": 10,
+  "course": "cross",
+  "home": "p10-elevator",
+  "title": {
+    "vi": "Thang máy đi lên mà cân lại chỉ nhẹ hơn?",
+    "en": "Can a scale read less while the lift moves up?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p10-elevator",
+        "tone": "gold",
+        "label": {
+          "vi": "Thang máy lên tầng",
+          "en": "Ascending lift"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-newton-laws",
+        "tone": "blue",
+        "label": {
+          "vi": "Gia tốc và lực đỡ",
+          "en": "Acceleration and support"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "green",
+        "label": {
+          "vi": "Đọc ba giai đoạn",
+          "en": "Read three stages"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một vali nằm trên cân trong thang máy đi lên. Cân đo lực đỡ. Lúc đứng yên, số đo là 200 N.",
+        "en": "A suitcase rests on a scale in an ascending lift. The scale measures support force. At rest it reads 200 N."
+      }
+    ],
+    [
+      {
+        "vi": "Ba đoạn từ trái sang phải là 220, 200 và 180 N. Vạch ngang xám là mức đứng yên. Trục đứng bắt đầu ở 160 N.",
+        "en": "From left to right the readings are 220, 200 and 180 N. Grey marks the resting value. The vertical axis starts at 160 N."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cả ba giai đoạn đều diễn ra trước khi cabin dừng ở tầng trên.",
+    "en": "All three stages occur before the lift stops upstairs."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi cân chỉ 180 N và cabin vẫn đi lên, tốc độ thay đổi thế nào?",
+      "en": "At 180 N while the lift still moves up, what happens to its speed?"
+    },
+    "choices": [
+      {
+        "vi": "Giảm dần",
+        "en": "It decreases"
+      },
+      {
+        "vi": "Tăng dần",
+        "en": "It increases"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Lực đỡ nhỏ hơn trọng lực 20 N nên gia tốc hướng xuống. Gia tốc ngược chiều vận tốc khiến cabin chậm lại.",
+      "en": "Support falls 20 N short of weight so acceleration points down. Opposite acceleration and velocity mean slowing down."
+    }
+  },
+  "apply": {
+    "vi": "Nếu cabin đi xuống và chậm dần, chọn một trong ba số đo phù hợp và vẽ hai lực lên vali.",
+    "en": "For a descending lift slowing down, choose a suitable reading and draw both forces on the suitcase."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 6V54H92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H92\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 18H36M39 30H61M64 42H86\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"18\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"50\" cy=\"30\" r=\"3\" fill=\"#c2410c\"/><circle cx=\"75\" cy=\"42\" r=\"3\" fill=\"#c2410c\"/></svg>"
+  }
+},
+{
+  "id": "s3494",
+  "grade": 11,
+  "course": "cross",
+  "home": "p11-loadcell",
+  "title": {
+    "vi": "Vali đặt lệch trên cân có nặng hơn không?",
+    "en": "Is a suitcase heavier off centre?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p11-loadcell",
+        "tone": "gold",
+        "label": {
+          "vi": "Cảm biến lực",
+          "en": "Load cells"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p10-deform",
+        "tone": "blue",
+        "label": {
+          "vi": "Biến dạng và tải",
+          "en": "Deformation and load"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportion",
+        "tone": "green",
+        "label": {
+          "vi": "Cộng hai số đo",
+          "en": "Add two readings"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cân hành lí mô hình có hai cảm biến dưới mặt cân. Khi dịch vali, tải phân bố lại nên hai thanh cảm biến biến dạng khác trước.",
+        "en": "A model luggage scale has two sensors under its platform. Moving the bag redistributes the load and changes how each sensor bends."
+      }
+    ],
+    [
+      {
+        "vi": "Mỗi hàng biểu diễn một vị trí vali. Hai cảm biến xanh và cam lần lượt báo 90 và 110 N ở hàng trên, 60 và 140 N ở hàng dưới.",
+        "en": "Each row represents a bag position. Teal and orange sensors read 90 and 110 N above, then 60 and 140 N below."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cân đã trừ tải mặt bàn. Vali đứng yên, không chạm vật ngoài.",
+    "en": "The platform weight has been removed. The bag is still and touches nothing else."
+  },
+  "check": {
+    "question": {
+      "vi": "Tổng lực đo được thay đổi bao nhiêu?",
+      "en": "How much does the total reading change?"
+    },
+    "choices": [
+      {
+        "vi": "30 N",
+        "en": "30 N"
+      },
+      {
+        "vi": "0 N",
+        "en": "0 N"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai tổng đều là 200 N. Một bên giảm 30 N thì bên kia tăng đúng 30 N.",
+      "en": "Both sums equal 200 N. One side loses 30 N while the other gains 30 N."
+    }
+  },
+  "apply": {
+    "vi": "Vẽ hàng thứ ba khi hai cảm biến chịu tải bằng nhau. Nếu chỉ đọc cảm biến cam thì kết luận sai thế nào?",
+    "en": "Draw a third row with equal loading. What false conclusion could come from reading only orange?"
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 50H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 10H46M10 50H34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 10H90M34 50H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"10\" r=\"5\" fill=\"#0f766e\"/><circle cx=\"34\" cy=\"50\" r=\"5\" fill=\"#0f766e\"/></svg>"
+  }
+},
+{
+  "id": "s3495",
+  "grade": 12,
+  "course": "cross",
+  "home": "p12-heatpump",
+  "title": {
+    "vi": "Khách sạn giảm tiền điện đun nước bằng cách nào?",
+    "en": "How can a hotel reduce electricity use for hot water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p12-heatpump",
+        "tone": "gold",
+        "label": {
+          "vi": "Bơm nhiệt nước nóng",
+          "en": "Water heating with a heat pump"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p11-electric-power",
+        "tone": "blue",
+        "label": {
+          "vi": "Điện năng mua vào",
+          "en": "Purchased electricity"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "green",
+        "label": {
+          "vi": "Tỉ lệ tiết kiệm",
+          "en": "Percentage saved"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Để cấp 12 kWh nhiệt cho nước, máy đun điện lí tưởng dùng 12 kWh điện. Bơm nhiệt có thể lấy thêm nhiệt từ không khí.",
+        "en": "To deliver 12 kWh of heat to water an ideal resistance heater uses 12 kWh of electricity. A heat pump can also collect heat from air."
+      }
+    ],
+    [
+      {
+        "vi": "Thanh xám là điện máy đun dùng. Thanh giữa ghép 3 kWh điện màu xanh và 9 kWh nhiệt từ không khí màu cam. Thanh cuối tách riêng phần điện của bơm.",
+        "en": "Grey shows heater electricity. The middle combines 3 kWh of electricity in teal and 9 kWh of air heat in orange. The last bar isolates pump electricity."
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Giả sử giá điện cố định và bỏ qua thất thoát ở bồn chứa.",
+    "en": "Assume a constant electricity price and ignore storage losses."
+  },
+  "check": {
+    "question": {
+      "vi": "Chi phí điện giảm bao nhiêu phần trăm so với máy đun?",
+      "en": "By what percentage does the electricity cost fall compared with the heater?"
+    },
+    "choices": [
+      {
+        "vi": "25%",
+        "en": "25%"
+      },
+      {
+        "vi": "75%",
+        "en": "75%"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tiết kiệm 12 trừ 3 bằng 9 kWh. Chia 9 cho 12 được 75%. Phần còn phải trả mới là 25%.",
+      "en": "Savings are 12 minus 3 or 9 kWh. Nine divided by twelve gives 75%. The remaining cost is 25%."
+    }
+  },
+  "apply": {
+    "vi": "Ngày lạnh hơn, bơm dùng 4 kWh điện để cấp cùng lượng nhiệt. Tính nhiệt lấy từ không khí và tỉ lệ tiết kiệm mới.",
+    "en": "On a colder day the pump uses 4 kWh for the same heat delivery. Find heat drawn from air and the new savings percentage."
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M10 10H90M10 30H90\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 50H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 30H30\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 30H90\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+  }
 }
 ];
