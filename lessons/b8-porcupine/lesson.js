@@ -477,7 +477,7 @@
             [
               [q('Gai nhím dính rất chặt nên không bao giờ rụng khỏi da', 'Porcupine quills stick so tightly they never fall out'),
                 q('Lúc đâm vô kẻ thù, gai nhím có rời ra khỏi da không?', 'When quills poke an attacker, do they detach from the porcupine’s skin?')],
-              [q('Gai bên cạnh sẽ dài dần ra rồi che kín chỗ trống đó', 'Nearby quills slowly grow longer and cover the bare spot'),
+              [q('Gai bên cạnh sẽ dài dần ra rồi che kín hết chỗ trống đó', 'Nearby quills slowly grow longer and cover the bare spot'),
                 q('Tóc con rụng một sợi thì chỗ đó về sau ra sao?', 'When you lose one hair, what happens at that spot later?')],
               [q('Nhím chỉ có gai lúc còn nhỏ, lớn lên gai tự rụng hết', 'Porcupines have quills only when young and lose them all'),
                 q('Nhím trưởng thành vẫn cần bộ gai để tự vệ suốt đời chứ, sao lại rụng hết?', 'Adult porcupines still need quills for defence all their lives, don’t they?')],
