@@ -1777,6 +1777,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-ti-why', 'b8-two-stomatopods', 'vì sao hai nhóm tôm tích có kiểu càng, chỗ ở và món ăn khác nhau', 'why some mantis shrimps smash shells while others hide in sand and spear fish', 'b8ti-c1 b8ti-p1 b8ti-p2 b8ti-p3 b8ti-a1'),
+    S('b8-ti-act', 'b8-two-stomatopods', 'ước lượng số tôm từ số hang đếm được, đọc bảng bốn bãi và chọn bãi hợp', 'estimating how many mantis shrimps live on a flat from counted burrows, reading a table of four flats and choosing one', 'b8ti-c2 b8ti-p4 b8ti-p5 b8ti-p6 b8ti-a2 b8ti-a3'),
     S('b8-hc-why', 'b8-tam-dao-newt', 'vì sao cá cóc cần hàng cây che trên bờ suối', 'why cutting trees on the bank can empty a stream of newts', 'b8hc-c1 b8hc-p1 b8hc-p2 b8hc-p3 b8hc-a1'),
     S('b8-hc-act', 'b8-tam-dao-newt', 'ước lượng số cá cóc của cả khúc suối từ năm đoạn mẫu, đọc bảng bốn khúc suối và chọn khúc hợp', 'estimating how many newts live along a stream from five sample stretches, reading a table of four streams and choosing one', 'b8hc-c2 b8hc-p4 b8hc-p5 b8hc-p6 b8hc-a2 b8hc-a3'),
     S('b8-ts-why', 'b8-giant-clam', 'vì sao trai tai tượng nằm yên mà vẫn đủ ăn nhờ ánh sáng và tảo', 'why a giant clam that never moves depends on sunlight to eat', 'b8ts-c1 b8ts-p1 b8ts-p2 b8ts-p3 b8ts-a1'),
