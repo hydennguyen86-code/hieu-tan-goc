@@ -305,6 +305,10 @@ KL.defineManifest({
       title: { vi: 'Áp suất trên một bề mặt', en: 'Pressure on a surface' },
       ref: { vi: 'KHTN 8 · Chương III Khối lượng riêng và áp suất', en: 'Science 8 · Chapter III Density and pressure' },
       prerequisites: [], related: ['p8-density', 'p7-friction'] },
+    { id: 'p8-cabin-window', grade: 8, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cửa sổ máy bay có cái lỗ nhỏ xíu: sao không khí không xì ra trời?', en: 'A tiny hole in an aeroplane window: why doesn’t the air leak out?' },
+      ref: { vi: 'KHTN 8 · Chương III, áp suất khí quyển (mở rộng)', en: 'Science 8 · Chapter III, atmospheric pressure (extension)' },
+      prerequisites: ['p8-pressure'], related: ['p8-fluid-pressure'] },
     /* ---------- Grade 7 · Sinh học (docs/DOT3-SINH.md) ---------- */
     { id: 'b7-photosynthesis', grade: 7, subject: 'biology', owner: 'Opus',
       title: { vi: 'Quang hợp ở thực vật', en: 'Photosynthesis in plants' },
