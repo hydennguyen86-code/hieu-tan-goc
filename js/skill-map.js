@@ -1924,6 +1924,8 @@
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-cs-why', 'p8-cabin-window', 'vì sao tấm giữa của cửa sổ máy bay có cái lỗ nhỏ', 'why an aeroplane window has a tiny hole in its middle pane', 'p8cs-c1 p8cs-p1 p8cs-p2 p8cs-p3 p8cs-a1'),
+    S('p8-cs-act', 'p8-cabin-window', 'so phần chênh lệch áp suất trên hai tấm, đọc bảng bốn kiểu cửa sổ và chọn kiểu hợp', 'comparing the pressure difference across two panes, reading a table of four window designs and choosing one', 'p8cs-c2 p8cs-p4 p8cs-p5 p8cs-p6 p8cs-a2 p8cs-a3'),
     S('p8-pb-why', 'p8-launch-airbag', 'vì sao mấy túi cao su đầy hơi đỡ nổi cả chiếc sà lan thép', 'why soft rubber bags full of air can hold up a steel barge', 'p8pb-c1 p8pb-p1 p8pb-p2 p8pb-p3 p8pb-a1'),
     S('p8-pb-act', 'p8-launch-airbag', 'tính số túi khí cần để đỡ sà lan, đọc bảng bốn loại túi và chọn loại hợp', 'working out how many air bags a barge needs, reading a table of four bags and choosing one', 'p8pb-c2 p8pb-p4 p8pb-p5 p8pb-p6 p8pb-a2 p8pb-a3'),
     S('p8-gn-why', 'p8-boot-studs', 'vì sao giày ít đinh dài bám đất mềm mà giày nhiều gai lùn lại hợp sân cứng', 'why studded football boots grip soft ground but feel awkward on a hard pitch', 'p8gn-c1 p8gn-p1 p8gn-p2 p8gn-p3 p8gn-a1'),
