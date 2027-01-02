@@ -1351,6 +1351,8 @@
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
+    S('p8-bt-why', 'p8-brake-lever', 'vì sao bóp tay thắng ở đầu ngoài thì nhẹ hơn', 'why a bicycle brake lever feels light at its tip and stiff near the pivot', 'p8bt-c1 p8bt-p1 p8bt-p2 p8bt-p3 p8bt-a1'),
+    S('p8-bt-act', 'p8-brake-lever', 'so lực ngón tay ở hai chỗ bóp, đọc bảng bốn tay thắng và chọn cái hợp', 'comparing the finger force at two places on the lever, reading a table of four levers and choosing one', 'p8bt-c2 p8bt-p4 p8bt-p5 p8bt-p6 p8bt-a2 p8bt-a3'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
